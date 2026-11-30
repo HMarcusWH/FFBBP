@@ -86,3 +86,8 @@ The 10D.2 main replay is closed and recorded. Retain the 306 exact prior named r
 ## Batch 11B.2a acceptance — 2026-11-30
 
 [B09–B11 accepted and merged](ABSTRACT_BATCH11B2A.md) on first attempt: 466 exact named empty-axiom reports, 71 tests, 183 build jobs, previous 439 ordered reports and manifest unchanged. main replay passed and reconciled. Actual normalized finite rational common-kernel TV contraction with unequal row denominators, support independence and deterministic-row agreement are verified. Proceed to [11B.2b detailed B12 plan](BATCH11B2B_PLAN.md) after replay. Legacy count-channel indexed/padded correspondence, 11C–D and later analytical and independent review remain open.
+
+
+## Batch 11B.2b R1 acceptance
+
+[B12 accepted and merged](ABSTRACT_BATCH11B2B.md): 521 exact named empty-axiom reports, 77 tests, 185 build jobs. The earlier 466 ordered reports and manifest are unchanged; initial failed compiler log and successful report retained. C01–C07 verified in equal-positive-input-total finite rational scope; optional unequal-input-denominator legacy generalization not asserted. B01–B12 accepted within planned finite scope, subject to final main replay. Next [11C detailed staged plan](BATCH11C_PLAN.md) after replay. 11D, Batch 12 and analytical extensions remain open.

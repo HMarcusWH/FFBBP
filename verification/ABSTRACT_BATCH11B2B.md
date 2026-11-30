@@ -83,3 +83,30 @@ The equal-total assumption is explicit and is not inferred from row normalizatio
 ## Disposition
 
 SUBMITTED — 55 new named candidate declarations (20 indexed representation, 35 legacy bridge), 521 required exact empty-axiom reports, 77 Python regression methods. All 466 prior audit entries and 71 methods are preserved, accepted foundation modules, lockfile, toolchain and frozen RC1 unchanged. Require successful native build, all exact named empty-axiom reports, regression, archive SHA-256 and CRC, exact report and manifest identity, tested tree versus merge equality, retained failed evidence, main replay and scope reconciliation before B12 and the planned Batch 11B finite bridge are accepted. Independent mathematical review, 11C–D, Batch 12 and analytical extensions remain separate.
+
+## R1 repair, observed acceptance and merge
+
+Initial head 0f81c40d6d234fe24f0394e24e6b1453aeae27fe, [run 46534173867](https://github.com/HMarcusWH/FFBBP/actions/runs/46534173867): 77 Python methods passed; IndexedCountLaws compiled; CountChannelBridge.columnMaxLeast at lines 211–212 produced a type-mismatch diagnostic and a following unexpected-token diagnostic. Native compilation failed before the strict audit. R1 commit 5929e33565585f495afaa5b109a0de951294c252 changes only the proof layout in the successor branch of columnMaxLeast, naming the induction-hypothesis proof before applying Nat.succ_le_succ. No mathematical statement, hypothesis, accepted module, dependency or audit policy changes.
+
+**ACCEPTED AND MERGED — C01–C07 within the stated equal-positive-input-total finite rational scope.** [R1 run 46535402096](https://github.com/HMarcusWH/FFBBP/actions/runs/46535402096), Lean job 142259886466 and Python job 142259886866: all 185 native build jobs succeeded, all 521 distinct exact named reports are axiom-free, all 77 Python methods passed, including all six new methods. All 466 earlier ordered reports match the previously accepted 11B.2a main replay exactly. Root audit order and workflow names match the successful report. No new axiom allowance.
+
+Three archives downloaded and checked directly with Python hashlib and zipfile in the working container. All SHA-256 digests match provider digests, all ZIP CRC checks pass, and the manifest bytes match in all three archives.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Initial 15432954333](https://github.com/HMarcusWH/FFBBP/actions/runs/46534173867/artifacts/15432954333) | 2612 | 5d3f0915d2d548de9f41d1bf1b58b711b7473df2a7b2fe3faf43497321b6cd88 |
+| [R1 15432868807](https://github.com/HMarcusWH/FFBBP/actions/runs/46535402096/artifacts/15432868807) | 12035 | d01718075a101da4f4e98dd4db6b9241c74114b5a767580c46c0dc6eb1bfc5d2 |
+| [11B.2a main 15429449524](https://github.com/HMarcusWH/FFBBP/actions/runs/46528531610/artifacts/15429449524) | 11028 | 370f3589fe0a9fc63ba774d348edbd0b317dc2733768e5cd3a99b54d9398324a |
+
+| Member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| Common lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| Initial lean-build.log | 14373 | 527aa98f64d9cae1a5574c1748c760c5b6b5366db23b86b7f4a48327ae199c53 | f8ce9f08c0e8e8a42b3851a138b2ca5d267d6f3b |
+| R1 lean-smoke.log | 38053 | a2b2b721d00b406450dd004f51027f8b9de11724c68325cfac53f87e48fbb784 | 9a3bfbd30de49ffde463abcddb9301b189e0d5bf |
+| R1 lean-build.log | 63379 | 3832d8dcf1b4d8c132dc44199ea48be8ca4701bfd127ef54386a662649c41179 | 47fa1e8d6dda9f3e53a0a9b317b059d782b2071a |
+
+The initial ZIP has only manifest and build log because the audit was skipped; the successful and prior-main archives have the three expected members. Permanent [initial failed compiler log](evidence/BATCH11B2B_INITIAL_BUILD_LOG.txt) and [521-line successful report](evidence/BATCH11B2B_R1_AXIOM_REPORT.txt) were reconstructed from hosted logs and matched by Git blob to the locally downloaded member bytes. The earlier 466-line report blob f809dc7ee74cab52a4b5c3fb7dca4fc4dd0da877 matches the successful prefix exactly.
+
+Tested PR checkout 7f7cc3dee764a4d6fbbcac1c2ad6a009f9c06cdb, repaired candidate head and [PR #14](https://github.com/HMarcusWH/FFBBP/pull/14) merge 917398af63b04fa386b8eaf89f3895c4fe0147d1 share tree f5fa1b913cbce2b825e9a83616a703d75c870f77. Source blobs: IndexedCountLaws 8d31f0dc0ce64a2099b7df35f700574ca476c0f2, CountChannelBridge 9ad7fefda6557e370794aa7d2519be7be871480a, root 487f50e282ba78a2ad94b94a0d59da299a244233, workflow 0ec1f0945cb4db2ba28e694c2d22659b67d5fd71, Python examples b7203ce5e447e5df1c95d0c48985c8abaa45695e. Previously accepted foundation modules, manifest, toolchain and RC1 unchanged.
+
+B12 exact legacy indexed and padded correspondence is verified under its explicit equal positive input mass M and positive common row total d. The generic unequal-row-denominator theorem in 11B.2a remains distinct. The optional unequal-input-denominator legacy bridge is not a Lean theorem in this batch; the cross-scaling test is a numerical witness only. The original forty-group denominator is unchanged (480 extension declarations + 40 original scoped declarations + 1 smoke theorem). Main replay [46537209125](https://github.com/HMarcusWH/FFBBP/actions/runs/46537209125) pending. Four new nonblocking if_pos/if_neg deprecations in IndexedCountLaws remain maintenance work. No independent peer review, general analytical limit, real-valued law or operational qualification is established. Next [11C plan](BATCH11C_PLAN.md) after replay.

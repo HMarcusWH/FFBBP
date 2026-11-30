@@ -56,3 +56,8 @@ Keep all definitions and all public proof endpoints auditable, record exact name
 ## Candidate implementation submission
 
 C01–C07 source candidates are submitted together in [11B.2b](ABSTRACT_BATCH11B2B.md). IndexedCountLaws.lean contains 20 named candidates and CountChannelBridge.lean contains 35. The legacy input contract explicitly requires equal positive totals M; row totals d are derived from the existing normalized-row premise. Unequal input-denominator normalization remains an optional separate Lean extension; the numerical cross-scale fixture does not establish that theorem. The exact old count theorem is used in the new candidate contraction proof. All 466 prior reports and 71 prior tests are preserved. Native compilation, strict audit and regression, archive verification, merge and main replay are required before B12 closure.
+
+
+## Batch 11B.2b R1 acceptance
+
+[B12 accepted and merged](ABSTRACT_BATCH11B2B.md): 521 exact named empty-axiom reports, 77 tests, 185 build jobs. The earlier 466 ordered reports and manifest are unchanged; initial failed compiler log and successful report retained. C01–C07 verified in equal-positive-input-total finite rational scope; optional unequal-input-denominator legacy generalization not asserted. B01–B12 accepted within planned finite scope, subject to final main replay. Next [11C detailed staged plan](BATCH11C_PLAN.md) after replay. 11D, Batch 12 and analytical extensions remain open.
