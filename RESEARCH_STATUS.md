@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 9 R1 accepted, merged and replayed; all 40 statement groups have scoped Lean evidence.**
+**30 November 2026 — Batch 10A finite-law candidates staged; Batch 9 R1 remains the accepted baseline.**
 
 | Area | Status |
 | --- | --- |
@@ -23,7 +23,8 @@
 | Batch 7 candidates | [Batch 7 R1 acceptance](verification/ABSTRACT_BATCH7.md): initial compiler failure repaired without statement changes; 32/32 axiom-free, 162 build jobs, 21 Python tests passed; evidence rehashed; [PR #3](https://github.com/HMarcusWH/FFBBP/pull/3) merged at b4b4c9b2d9ce4f1beac174960e557fcd046b57f0 |
 | Batch 8 candidates | [Batch 8 R1 acceptance](verification/ABSTRACT_BATCH8.md): parser repair only; 36/36 named axiom-free reports, 163 build jobs and 24 Python methods passed; downloaded evidence rehashed; [PR #4](https://github.com/HMarcusWH/FFBBP/pull/4) merged at 400db82370372d117689ee9b1bd1f180fe7f3a97 |
 | Batch 9 candidates | [Batch 9 R1 acceptance](verification/ABSTRACT_BATCH9.md): explicit factor type repaired elaboration; 41/41 reports, 164 build jobs and 29 Python methods passed; locally verified archive; [PR #5](https://github.com/HMarcusWH/FFBBP/pull/5) merged at 364578697f0bc22913c422611890046405103f50 |
-| Next construction campaign | [Batch 10 plan](verification/BATCH10_PLAN.md): finite probability bridge in four independently gated stages; planning only, no new proofs accepted. |
+| Next construction campaign | [Batch 10 plan](verification/BATCH10_PLAN.md): finite probability bridge in four independently gated stages; 10A submitted for verification; remaining stages planned, no new proof accepted. |
+| Batch 10A candidates | [10A register](verification/ABSTRACT_BATCH10A.md): 37 new public mathematical declarations across four proposed proof families; 78 exact named zero-axiom reports and 34 Python methods required. Draft pending native verification and evidence. Existing 40-group inventory unchanged. |
 | Abstract formalization scope | [G08 R1 proof register](verification/G08_R1_PROOF_REGISTER.md) and Batches 2–9: fixed examples, finite-count and structural propositions. Quotient, conditional-moment, cylinder-operation and score-perturbation premises remain explicit. Full analytical proof gaps tracked in [remaining build roadmap](verification/REMAINING_BUILD.md) |
 | Claim reconciliation | [G11 register](verification/G11_CLAIM_RECONCILIATION.md): historical baseline retained; sixteen sections with Lean evidence, fifteen also with Python evidence; M17 synthesis only |
 | Statement-level inventory | [Abstract statement inventory](verification/ABSTRACT_STATEMENT_INVENTORY.md): 40 editorial groups; 30 L+T, 10 L-only, 0 T-only, 0 prose; 40/40 corresponding Lean evidence; partial scopes retained |

@@ -3,6 +3,7 @@ import FFBBP.Foundations.Structural
 import FFBBP.Foundations.FiniteProbability
 import FFBBP.Foundations.PrefixLaws
 import FFBBP.Foundations.StatisticalLimits
+import FFBBP.Foundations.FiniteLaw
 
 namespace FFBBP
 
@@ -585,5 +586,43 @@ end AbstractExamples
 #print axioms StatisticalLimits.m12_commonLimitScoreBound
 #print axioms StatisticalLimits.m12_threeLabelBound
 #print axioms StatisticalLimits.m15_coverageDiameterCounts
+
+#print axioms FiniteLaw.ratioEqRefl
+#print axioms FiniteLaw.ratioEqSymm
+#print axioms FiniteLaw.ratioLeRefl
+#print axioms FiniteLaw.ratioLeTrans
+#print axioms FiniteLaw.ratioLeTotal
+#print axioms FiniteLaw.ratioEqTrans
+#print axioms FiniteLaw.ratioLeAntisymm
+#print axioms FiniteLaw.ratioLeCongr
+#print axioms FiniteLaw.ratioMulCongr
+#print axioms FiniteLaw.ratioAddCongr
+#print axioms FiniteLaw.ratioScaleEq
+#print axioms FiniteLaw.ratioAddCommon
+#print axioms FiniteLaw.normalizationExists
+#print axioms FiniteLaw.massZeroIff
+#print axioms FiniteLaw.noZeroLaw
+#print axioms FiniteLaw.eventCountBounds
+#print axioms FiniteLaw.eventCountWhole
+#print axioms FiniteLaw.eventCountEmpty
+#print axioms FiniteLaw.probabilityNormalization
+#print axioms FiniteLaw.eventCountComplement
+#print axioms FiniteLaw.eventCountDisjointUnion
+#print axioms FiniteLaw.probabilityComplement
+#print axioms FiniteLaw.probabilityDisjointUnion
+#print axioms FiniteLaw.lawAgreeRefl
+#print axioms FiniteLaw.lawAgreeSymm
+#print axioms FiniteLaw.lawAgreeTrans
+#print axioms FiniteLaw.scaleMass
+#print axioms FiniteLaw.scaleEventCount
+#print axioms FiniteLaw.rescaleAgreement
+#print axioms FiniteLaw.splitAtomCounts
+#print axioms FiniteLaw.splitAtomAgreement
+#print axioms FiniteLaw.mapMass
+#print axioms FiniteLaw.mapEventCount
+#print axioms FiniteLaw.pushforwardProbability
+#print axioms FiniteLaw.pushforwardCongr
+#print axioms FiniteLaw.pushforwardIdentity
+#print axioms FiniteLaw.pushforwardComposition
 
 end FFBBP

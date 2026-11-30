@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check forty-one named declarations and their axiom reports
+      - name: Check 78 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -108,7 +108,44 @@ jobs:
             FFBBP.StatisticalLimits.m11_binaryCommonLimitBound \
             FFBBP.StatisticalLimits.m12_commonLimitScoreBound \
             FFBBP.StatisticalLimits.m12_threeLabelBound \
-            FFBBP.StatisticalLimits.m15_coverageDiameterCounts
+            FFBBP.StatisticalLimits.m15_coverageDiameterCounts \
+            FFBBP.FiniteLaw.ratioEqRefl \
+            FFBBP.FiniteLaw.ratioEqSymm \
+            FFBBP.FiniteLaw.ratioLeRefl \
+            FFBBP.FiniteLaw.ratioLeTrans \
+            FFBBP.FiniteLaw.ratioLeTotal \
+            FFBBP.FiniteLaw.ratioEqTrans \
+            FFBBP.FiniteLaw.ratioLeAntisymm \
+            FFBBP.FiniteLaw.ratioLeCongr \
+            FFBBP.FiniteLaw.ratioMulCongr \
+            FFBBP.FiniteLaw.ratioAddCongr \
+            FFBBP.FiniteLaw.ratioScaleEq \
+            FFBBP.FiniteLaw.ratioAddCommon \
+            FFBBP.FiniteLaw.normalizationExists \
+            FFBBP.FiniteLaw.massZeroIff \
+            FFBBP.FiniteLaw.noZeroLaw \
+            FFBBP.FiniteLaw.eventCountBounds \
+            FFBBP.FiniteLaw.eventCountWhole \
+            FFBBP.FiniteLaw.eventCountEmpty \
+            FFBBP.FiniteLaw.probabilityNormalization \
+            FFBBP.FiniteLaw.eventCountComplement \
+            FFBBP.FiniteLaw.eventCountDisjointUnion \
+            FFBBP.FiniteLaw.probabilityComplement \
+            FFBBP.FiniteLaw.probabilityDisjointUnion \
+            FFBBP.FiniteLaw.lawAgreeRefl \
+            FFBBP.FiniteLaw.lawAgreeSymm \
+            FFBBP.FiniteLaw.lawAgreeTrans \
+            FFBBP.FiniteLaw.scaleMass \
+            FFBBP.FiniteLaw.scaleEventCount \
+            FFBBP.FiniteLaw.rescaleAgreement \
+            FFBBP.FiniteLaw.splitAtomCounts \
+            FFBBP.FiniteLaw.splitAtomAgreement \
+            FFBBP.FiniteLaw.mapMass \
+            FFBBP.FiniteLaw.mapEventCount \
+            FFBBP.FiniteLaw.pushforwardProbability \
+            FFBBP.FiniteLaw.pushforwardCongr \
+            FFBBP.FiniteLaw.pushforwardIdentity \
+            FFBBP.FiniteLaw.pushforwardComposition
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
