@@ -103,3 +103,8 @@ The rows above retain the Batch 9 statement-to-proof baseline and its 40-group d
 The next review can consider independent checking of the existing abstract examples and careful statement-level verification of the public prose. The named-declaration axiom check is not a library-wide audit. Independent reproduction, independent statement review, rights clearance and an owner licensing decision remain open. The original project-specific mathematical obligations, private archive, datasets and runtime are outside this register and remain unaccepted by it.
 
 No formalization of model-specific methods, new operational code, or migration of historical implementations is included. No new public release or license is granted.
+
+
+## Batch 11B.1 R2 finite product and word-law extension
+
+[11B.1 R2](ABSTRACT_BATCH11B1.md) adds 53 named declarations (398 extensions, 40 original groups' scoped declarations and 1 smoke theorem = 439 reports) and six exact Fraction methods (66 total). This dated overlay supersedes earlier open finite product-law wording only: M05.04 gains the actual finite full-word horizon identity; M11.01 gains actual normalized one-draw Bernoulli TV on the rational grid; M11.02 and M12.01–02 gain finite product and count-law variation bounds. Analytical limits and actual normalized randomized rules remain open. M14.01 general finite stochastic-row correspondence is the next B09–B12 campaign; earlier deterministic-map proof remains accepted. Historical forty-group classifications and original edition unchanged. Main replay pending.
