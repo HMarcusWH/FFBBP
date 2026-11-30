@@ -72,3 +72,5 @@ Batch 11 depends on this bridge for score inequalities and product-law decision 
 10B post-merge replay passed: [run 46421032681](https://github.com/HMarcusWH/FFBBP/actions/runs/46421032681), 146 named axiom-free reports and 39 tests; exact archive comparison recorded in [10B acceptance](ABSTRACT_BATCH10B.md). 10C is ready for implementation; no new 10C proofs are accepted yet.
 
 10C R2 accepted and merged: [47 added declarations](ABSTRACT_BATCH10C.md), including 13 arithmetic support, 193 exact axiom-free reports, 44 tests and 171 build jobs. C01–C11 scoped obligations verified; R1/R2 changed proof bodies only. 10C main replay pending at reconciliation. [Detailed Batch 10D implementation plan](BATCH10D_PLAN.md) prepared; no new conditional-total-variance theorem accepted yet.
+
+10C main replay passed: [run 46434779761](https://github.com/HMarcusWH/FFBBP/actions/runs/46434779761), 193 named reports and 44 tests, local direct archive comparison recorded. 10D will use separately gated grouping (D01–D04) and conditional-moment (D05–D12) stages; see [10D plan](BATCH10D_PLAN.md).

@@ -125,3 +125,17 @@ Tested checkout 9959ed51b9f90dbb48341b607e5b299e596bb1e0, repaired head 0ccf2232
 | lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 |
 
 C01–C11 have verified scoped evidence. M15.01 gains the general rational finite sampling theorem, not a real square-root, asymptotic or universal uncertainty-decomposition theorem. The 40-group baseline is unchanged. Extension declarations total 152 (37 + 68 + 47), including support. Post-merge main replay remains a separate check. [Next stage 10D](BATCH10D_PLAN.md) must derive conditional total variance from actual joint weights. No independent review, private-runtime qualification, license or release is established by this acceptance.
+
+## Post-merge native replay — 2026-11-30
+
+[Main push run 46434779761](https://github.com/HMarcusWH/FFBBP/actions/runs/46434779761) on merge commit 4581fa4007a12971b25795f2f8c4f34830f698ce passed both jobs. Lean job 141903723154: 171 successful build jobs, all 193 exact named axiom-free reports, no nonempty axiom reports. Python job 141903723743: 44/44 methods under Python 3.14.4. Hosted report lines exactly match the permanent report.
+
+[Artifact 15385504878](https://github.com/HMarcusWH/FFBBP/actions/runs/46434779761/artifacts/15385504878) was downloaded and locally rehashed in the working container: 5418 bytes, SHA-256 `04bbd51c48ff0648f664ea08f5098f7d933e30a6fcebf4a4e80f6cc13d06206c` matches provider; ZIP CRC passed, three expected members. PR artifact 15384393924 was downloaded again and rehashed in the same execution. Its 5426-byte archive SHA-256 matched provider. Direct comparison of the two archives established byte-identical manifest and compiler-report members.
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-smoke.log | 13721 | 7d5874c9a3d8007a2139bf5d9c97a632db41fb52384b14213dca112866039e95 |
+| lean-build.log | 19684 | 17cad375003412678a3bee1fc1268181025e20cb2e6f6cb05f7989b75aada3fb |
+
+Locally computed manifest Git blob d0d5afd6f802f8159255011089485e0806a64fc1 (nine packages); compiler report Git blob 51b6012ee46438de9be9cd1a7d2be03c6c82a04d (193 lines); build log Git blob f5db2ce4154b064b4cf88e610f7ba22f9817f19d. The build log differs from the PR log, as expected. The reconciliation since the merge modified documentation and evidence only. No executable inputs or frozen RC1 changed. 10C closed at scoped mathematical acceptance; repeat hosted verification is not independent third-party reproduction.
