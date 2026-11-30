@@ -1320,5 +1320,105 @@ class AbstractCounterexamples(unittest.TestCase):
                     self.assertEqual(self._b11b1_tv_oracle(zero,rows),expected)
 
 
+    @staticmethod
+    def _b11b2_compose_counts(law, rows, support):
+        from math import prod
+        masses={x:sum(w for _,w in rows[x]) for x in support}
+        assert all(m>0 for m in masses.values())
+        scale=prod(masses.values())
+        factors={x:prod(masses[y] for y in support if y!=x) for x in support}
+        assert len(set(support))==len(support)
+        assert all(factors[x]*masses[x]==scale for x in support)
+        return [(y,w*v*factors[x]) for x,w in law for y,v in rows[x]], scale
+
+    @staticmethod
+    def _b11b2_fraction_oracle(law, rows):
+        from collections import defaultdict
+        from fractions import Fraction
+        result=defaultdict(Fraction)
+        m=sum(w for _,w in law)
+        assert m>0
+        for x,w in law:
+            n=sum(v for _,v in rows[x])
+            assert n>0
+            for y,v in rows[x]:
+                result[y]+=Fraction(w,m)*Fraction(v,n)
+        return dict(result)
+
+    def test_b11b2_common_row_mass_and_events(self):
+        from itertools import product
+        laws=[[(0,1),(1,3)],[(0,2),(0,1),(1,0)],[(1,4)]]
+        for weights in product(range(4),repeat=2):
+            c=sum(weights)
+            if not c:
+                continue
+            rows={0:[(0,weights[0]),(1,weights[1])],
+                  1:[(0,weights[1]),(1,weights[0])]}
+            for law in laws:
+                actual=[(y,w*v) for x,w in law for y,v in rows[x]]
+                m=sum(w for _,w in law)
+                self.assertEqual(sum(w for _,w in actual),m*c)
+                for bits in product((False,True),repeat=2):
+                    event={x for x in range(2) if bits[x]}
+                    left=sum(w for y,w in actual if y in event)
+                    right=sum(w*sum(v for y,v in rows[x] if y in event)
+                              for x,w in law)
+                    self.assertEqual(left,right)
+                    oracle=self._b11b2_fraction_oracle(law,rows)
+                    self.assertEqual(F(left,m*c),sum((p for y,p in oracle.items() if y in event),F(0)))
+
+    def test_b11b2_unequal_row_denominators(self):
+        rows={0:[(0,1),(1,2)],1:[(0,2),(1,3),(1,1),(2,0)],
+              2:[(2,7)],3:[(0,1),(2,10)]}
+        for law in [[(0,1),(1,4),(2,0)],[(1,2),(1,3),(2,5)],[(2,4)]]:
+            keys=sorted({x for x,_ in law})
+            result,scale=self._b11b2_compose_counts(law,rows,keys)
+            total=sum(w for _,w in result)
+            self.assertEqual(total,sum(w for _,w in law)*scale)
+            oracle=self._b11b2_fraction_oracle(law,rows)
+            for y in range(3):
+                self.assertEqual(F(sum(w for k,w in result if k==y),total),oracle.get(y,F(0)))
+
+    def test_b11b2_support_independence(self):
+        rows={0:[(0,1),(1,2)],1:[(1,2),(2,3)],2:[(0,11)],
+              3:[(2,1),(0,12)]}
+        law=[(0,3),(0,1),(1,2)]
+        base,_=self._b11b2_compose_counts(law,rows,[0,1])
+        for keys in [[1,0],[0,1,2],[3,2,1,0]]:
+            expanded,_=self._b11b2_compose_counts(law,rows,keys)
+            self.assertEqual(self._b11b1_tv_oracle(base,expanded),0)
+        padded=law+[(2,0)]
+        a,_=self._b11b2_compose_counts(padded,rows,[0,1,2])
+        self.assertEqual(self._b11b1_tv_oracle(base,a),0)
+
+    def test_b11b2_common_channel_tv_contraction(self):
+        from itertools import product
+        rows_bank=[
+            {0:[(0,1),(1,2)],1:[(0,3),(1,1)],2:[(2,5)]},
+            {0:[(0,1)],1:[(0,5)],2:[(0,3)]},
+            {0:[(0,2),(0,1),(2,0)],1:[(1,2),(2,7)],2:[(0,1),(2,3)]}]
+        laws=[[(0,1)],[(1,4)],[(2,3)],[(0,1),(1,1)],
+              [(0,2),(0,1),(1,0),(2,3)],[(1,3),(2,5)]]
+        for rows,l,k in product(rows_bank,laws,laws):
+            left,_=self._b11b2_compose_counts(l,rows,sorted({x for x,_ in l}))
+            right,_=self._b11b2_compose_counts(k,rows,sorted({x for x,_ in k}))
+            self.assertLessEqual(self._b11b1_tv_oracle(left,right),self._b11b1_tv_oracle(l,k))
+            for law,raw in ((l,left),(k,right)):
+                oracle=self._b11b2_fraction_oracle(law,rows)
+                total=sum(w for _,w in raw)
+                for y in range(3):
+                    self.assertEqual(F(sum(w for x,w in raw if x==y),total),oracle.get(y,F(0)))
+
+    def test_b11b2_deterministic_row_boundary(self):
+        from itertools import product
+        laws=[[(0,1),(1,2),(2,3)],[(0,2),(0,3),(2,0)],[(2,7)]]
+        for mapping in product(range(2),repeat=3):
+            rows={x:[(mapping[x],1+x)] for x in range(3)}
+            for law in laws:
+                actual,_=self._b11b2_compose_counts(law,rows,sorted({x for x,_ in law}))
+                expected=[(mapping[x],w) for x,w in law]
+                self.assertEqual(self._b11b1_tv_oracle(actual,expected),0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

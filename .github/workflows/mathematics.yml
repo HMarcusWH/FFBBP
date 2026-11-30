@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 439 named declarations and their axiom reports
+      - name: Check 466 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -506,7 +506,34 @@ jobs:
             FFBBP.BernoulliVariation.zeroWordPowerBound \
             FFBBP.BernoulliVariation.zeroBernoulliPointAgreement \
             FFBBP.BernoulliVariation.pointWordHorizon \
-            FFBBP.BernoulliVariation.bernoulliHorizon
+            FFBBP.BernoulliVariation.bernoulliHorizon \
+            FFBBP.FiniteChannels.channelAtomsMass \
+            FFBBP.FiniteChannels.channelAtomsEvent \
+            FFBBP.FiniteChannels.commonMassOutputMass \
+            FFBBP.FiniteChannels.commonMassEvent \
+            FFBBP.FiniteChannels.weightedSumCross \
+            FFBBP.FiniteChannels.commonMassAgreement \
+            FFBBP.FiniteChannels.channelScalePositive \
+            FFBBP.FiniteChannels.rowCoeffPositive \
+            FFBBP.FiniteChannels.rowCoeffMass \
+            FFBBP.FiniteChannels.rowCoeffUnique \
+            FFBBP.FiniteChannels.scaledRowMass \
+            FFBBP.FiniteChannels.scaledRowAgreement \
+            FFBBP.FiniteChannels.coveringRowMass \
+            FFBBP.FiniteChannels.channelOnMass \
+            FFBBP.FiniteChannels.channelOnEvent \
+            FFBBP.FiniteChannels.channelOnAgreement \
+            FFBBP.FiniteChannels.ownSupportCovers \
+            FFBBP.FiniteChannels.channelOnCanonical \
+            FFBBP.FiniteChannels.channelCoverNonempty \
+            FFBBP.ChannelVariation.scaledRowEventBound \
+            FFBBP.ChannelVariation.channelOnVariation \
+            FFBBP.ChannelVariation.channelVariationBound \
+            FFBBP.ChannelVariation.channelInputAgreement \
+            FFBBP.ChannelVariation.deterministicRowMass \
+            FFBBP.ChannelVariation.deterministicRowEvent \
+            FFBBP.ChannelVariation.deterministicCommonMass \
+            FFBBP.ChannelVariation.deterministicChannelAgreement
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
