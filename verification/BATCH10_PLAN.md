@@ -64,3 +64,5 @@ Batch 11 depends on this bridge for score inequalities and product-law decision 
 ## Stage tracking — 2026-11-30
 
 10A accepted and merged: [37 finite-law declarations](ABSTRACT_BATCH10A.md), 78 named reports and 34 tests; main replay pending at reconciliation. 10B next. 10C and 10D remain planned. No change to the original 40-group inventory or foundational policy.
+
+10A post-merge replay passed: [run 46406656806](https://github.com/HMarcusWH/FFBBP/actions/runs/46406656806), 78 reports and 34 tests; verified archive and identical report/manifest bytes recorded in [10A acceptance](ABSTRACT_BATCH10A.md). 10B implementation is submitted separately as [draft PR #7](https://github.com/HMarcusWH/FFBBP/pull/7), not accepted pending its native verification.
