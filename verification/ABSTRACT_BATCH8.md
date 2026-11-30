@@ -26,3 +26,31 @@ Independent mathematical review, full probability-measure and asymptotic formali
 [Initial CI run 45923978753](https://github.com/HMarcusWH/FFBBP/actions/runs/45923978753) completed with failure. Python job 140260950818 passed 24/24 tests. Lean job 140260950612 reported nine parser diagnostics at lines 31–42 in PrefixLaws.lean: the parameter name prefix is reserved Lean syntax. Compilation failed before the 36-name audit. The failed-build artifact 15165343857 was retained (1600 bytes, provider SHA-256 b6ee1cbcae625c56e3e2d87e49f6f646833db01f913b101a38c67ec82b8008e9; metadata only, not a local rehash).
 
 R1 alpha-renames the bound identifier prefix to prefixWord in five source lines. The inverse rename recovers the exact initial source; no mathematical proposition or proof logic changes. The only intervening main change was the Batch 7 post-merge evidence receipt, included byte-for-byte in this repair merge. The [Batch 7 main replay](https://github.com/HMarcusWH/FFBBP/actions/runs/45923714162) passed 32 named reports and 21 tests. No acceptance-policy relaxation, Python change, dependency change, or frozen-edition change. Batch 8 remains unaccepted until all 36 exact reports, compilation, tests and evidence checks pass.
+
+## Observed R1 acceptance and merge — 2026-11-30
+
+**ACCEPTED — exact scoped propositions; strict zero-axiom gate passed.** [Run 46331802736](https://github.com/HMarcusWH/FFBBP/actions/runs/46331802736) on [R1 head 5edbc939152d18a41a9bb1f2cf67aa7987309d63](https://github.com/HMarcusWH/FFBBP/commit/5edbc939152d18a41a9bb1f2cf67aa7987309d63) completed both jobs. Lean job 141563116223: Lean 4.35.0, 163 successful build jobs and all 36 named axiom-free reports; no nonempty axiom report. Python job 141563116489: 24/24 under Python 3.14.4. No proposition change or policy relaxation.
+
+| Tested input | Git blob SHA |
+| --- | --- |
+| FFBBP.lean | 044879b3cf795842837b777084d6bebcb6ea6401 |
+| FFBBP/Foundations/Structural.lean | eea2612c1545242c695249d6da2b517e42672f99 |
+| FFBBP/Foundations/FiniteProbability.lean | 64abcc74f2d279b0d0017595b8042046a0a22cf9 |
+| FFBBP/Foundations/PrefixLaws.lean | eec550472181163872079f442816c8eb00048ebf |
+| .github/workflows/mathematics.yml | e90fd006b9119a5525194008c9360fb85699ede9 |
+| examples/abstract_counterexamples.py | 29eb2118a84233e563ee75b00d174043a7dc5dd8 |
+| lake-manifest.json | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 |
+| lakefile.toml | 327357be180e0cfa63b36fe6e78ad8b1f45f7eb5 |
+
+[Evidence artifact 15338198542](https://github.com/HMarcusWH/FFBBP/actions/runs/46331802736/artifacts/15338198542) was downloaded and locally rehashed: 2570 bytes, SHA-256 `ea1a3ed5eefe77abb4c3c7904d5e673b233d265fa7ed501dd8c76890a7e87751`, matching provider. ZIP CRCs passed; exactly three expected members. Manifest has nine package revisions and its independently computed Git blob matches the lockfile. All 36 distinct compiler report lines match the expected declaration list byte-for-byte.
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-smoke.log | 2810 | 7f9281b3340dc31fb6cb8aac24413bf9b28d318811cf4d77a725517a1b9af6d8 |
+| lean-build.log | 4315 | 85a935c8c8b339bdccb4c40c716ca7084abeb79f66b96b5865425c94aee29cf1 |
+
+Exact extracted report preserved at [BATCH8_R1_AXIOM_REPORT.txt](evidence/BATCH8_R1_AXIOM_REPORT.txt), Git blob `a34b7a326a431e46d4757f0199996279589656d2`, matched to extracted bytes. Tested PR checkout ce5c05a54f8cfcd3af37303638de451bfa58f5fa, repaired head 5edbc939152d18a41a9bb1f2cf67aa7987309d63, and [main merge 400db82370372d117689ee9b1bd1f180fe7f3a97](https://github.com/HMarcusWH/FFBBP/commit/400db82370372d117689ee9b1bd1f180fe7f3a97) have identical Git tree `a7db01d21ccf704667d39226580b53bd4d2dde14`. [PR #4](https://github.com/HMarcusWH/FFBBP/pull/4) merged. Main replay is a subsequent check.
+
+Accepted inventory: 35/40 (25 L+T, 10 L-only, 5 P); fifteen sections with Lean evidence, fourteen with Python evidence; 35 scoped mathematical declarations plus smoke theorem. Cylinder-operation hypotheses and the outstanding pi-lambda generation theorem remain explicit. Finite conditional agreement and Dirac metric separation do not prove the full general measure-theoretic or analytic statements. Frozen RC1 unchanged. Independent review, library-wide audit, maintenance migrations and release authorization remain outside this acceptance.
