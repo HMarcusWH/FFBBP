@@ -818,5 +818,212 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(F(sum(x*w for x, w in positive), 5), F(17, 5))
 
 
+    @staticmethod
+    def _b10d2_scaled_groups(groups):
+        # Recursive product of other positive mass factors, without division.
+        if not groups:
+            return 1, []
+        group, *tail = groups
+        mass = sum(w for _, w in group[1])
+        factor = mass or 1
+        tail_d, tail_scaled = AbstractCounterexamples._b10d2_scaled_groups(tail)
+        return factor*tail_d, [(group, tail_d)] + [
+            (g, factor*k) for g, k in tail_scaled
+        ]
+
+    def test_b10d2_common_scale_and_erasure(self):
+        from itertools import product
+        from math import prod
+        for n in range(5):
+            for masses in product(range(4), repeat=n):
+                groups = [(i, [(i+2,m)]) for i,m in enumerate(masses)]
+                d, pairs = self._b10d2_scaled_groups(groups)
+                factors = [m or 1 for m in masses]
+                self.assertEqual(d, prod(factors))
+                self.assertGreater(d, 0)
+                self.assertEqual([g for g,_ in pairs], groups)
+                for i, (g,k) in enumerate(pairs):
+                    self.assertGreater(k, 0)
+                    self.assertEqual(k, prod(factors[:i]+factors[i+1:]))
+                    self.assertEqual(k*factors[i], d)
+                    if masses[i]:
+                        self.assertEqual(k*masses[i], d)
+
+    def test_b10d2_mean_atoms_and_semantic_tower(self):
+        from itertools import product
+        for keys in product(range(2),repeat=4):
+            for weights in product(range(3),repeat=4):
+                if not sum(weights):
+                    continue
+                rows = [((g,x),w) for g,x,w in zip(keys,(0,3,3,8),weights)]
+                groups = self._b10d1_group_rows(rows)
+                d,pairs = self._b10d2_scaled_groups(groups)
+                m = sum(weights)
+                s = sum(x*w for (_,x),w in rows)
+                mean_atoms = []
+                terms = []
+                for (g,atoms),k in pairs:
+                    mg = sum(w for _,w in atoms)
+                    sg = sum(x*w for x,w in atoms)
+                    u = k*sg
+                    mean_atoms.append((u,mg))
+                    independent = [(x,w) for (key,x),w in rows if key==g]
+                    if mg:
+                        mu = F(sum(x*w for x,w in independent), mg)
+                        self.assertEqual(F(u,d), mu)
+                        terms.append(F(mg,m)*mu)
+                    else:
+                        self.assertEqual(u,0)
+                        terms.append(F(0))
+                    self.assertEqual(mg*u,d*sg)
+                self.assertEqual(sum(w for _,w in mean_atoms),m)
+                self.assertEqual(sum(u*w for u,w in mean_atoms),d*s)
+                self.assertEqual(sum(terms),F(s,m))
+                self.assertEqual(sum(F(w,m)*F(u,d) for u,w in mean_atoms),F(s,m))
+
+    def test_b10d2_exact_total_variance_and_normalized_folds(self):
+        from itertools import product
+        for weights in product(range(4),repeat=5):
+            if not sum(weights):
+                continue
+            rows = list(zip(((0,0),(1,3),(0,6),(1,3),(2,8)),weights))
+            groups = self._b10d1_group_rows(rows)
+            d,pairs = self._b10d2_scaled_groups(groups)
+            m = sum(weights)
+            s = sum(x*w for (_,x),w in rows)
+            t = sum(x*x*w for (_,x),w in rows)
+            v = m*t-s*s
+            mean_atoms = []
+            W = 0
+            within = F(0)
+            for (g,atoms),k in pairs:
+                mg = sum(w for _,w in atoms)
+                sg = sum(x*w for x,w in atoms)
+                tg = sum(x*x*w for x,w in atoms)
+                vg = mg*tg-sg*sg
+                u = k*sg
+                mean_atoms.append((u,mg))
+                addend = mg*k*k*vg
+                W += addend
+                self.assertEqual(d*d*tg,mg*u*u+addend)
+                if mg:
+                    # Independent centered-square oracle uses the joint rows.
+                    direct = [(x,w) for (key,x),w in rows if key==g]
+                    mu = F(sum(w*x for x,w in direct),mg)
+                    variance = sum(F(w,mg)*(x-mu)**2 for x,w in direct)
+                    within += F(mg,m)*variance
+                    self.assertEqual(F(mg,m)*variance,F(addend,m*d*d))
+                else:
+                    self.assertEqual((sg,tg,vg,addend),(0,0,0,0))
+            b = sum(u*w for u,w in mean_atoms)
+            a = sum(u*u*w for u,w in mean_atoms)
+            C = d*d*t
+            E = m*a-b*b
+            self.assertEqual(b,d*s)
+            self.assertEqual(C,a+W)
+            self.assertGreaterEqual(C,a)
+            self.assertGreaterEqual(m*a,b*b)
+            self.assertEqual(d*d*v,E+m*W)
+            self.assertEqual(m*C-b*b,m*(C-a)+(m*a-b*b))
+            overall_mu = F(s,m)
+            between = sum(F(w,m)*(F(u,d)-overall_mu)**2 for u,w in mean_atoms)
+            total = sum(F(w,m)*(x-overall_mu)**2 for (_,x),w in rows)
+            self.assertEqual(within,F(W,m*d*d))
+            self.assertEqual(between,F(E,m*m*d*d))
+            self.assertEqual(total,within+between)
+
+    def test_b10d2_common_coordinate_and_weight_scaling(self):
+        def oracle(rows,c):
+            m = sum(w for _,w in rows)
+            mu = sum(F(w,m)*F(x,c) for (_,x),w in rows)
+            total = sum(F(w,m)*(F(x,c)-mu)**2 for (_,x),w in rows)
+            within = F(0)
+            between = F(0)
+            for g in {g for (g,_),_ in rows}:
+                atoms = [(x,w) for (key,x),w in rows if key==g]
+                mg = sum(w for _,w in atoms)
+                if not mg:
+                    continue
+                mean = sum(F(w,mg)*F(x,c) for x,w in atoms)
+                var = sum(F(w,mg)*(F(x,c)-mean)**2 for x,w in atoms)
+                within += F(mg,m)*var
+                between += F(mg,m)*(mean-mu)**2
+            return mu,total,within,between
+        rows = [((0,0),2),((0,4),3),((1,5),7),((2,9),0)]
+        a = oracle(rows,1)
+        for c in (1,2,7):
+            mu,var,within,between = oracle(rows,c)
+            self.assertEqual((mu,var,within,between),
+                (a[0]/c,a[1]/(c*c),a[2]/(c*c),a[3]/(c*c)))
+            self.assertEqual(var,within+between)
+            for k in (1,3,11):
+                self.assertEqual(oracle([(key,k*w) for key,w in rows],c),
+                                 (mu,var,within,between))
+
+    def test_b10d2_outer_history_intersection(self):
+        from itertools import product
+        for weights in product(range(3),repeat=4):
+            rows = list(zip(((0,0,1),(0,1,7),(1,0,5),(1,1,9)),weights))
+            for history in ({0},{1},{0,1},set()):
+                mh = sum(w for (h,_,_),w in rows if h in history)
+                if not mh:
+                    with self.assertRaises(ZeroDivisionError):
+                        F(0,mh)
+                    continue
+                projected = [((g,x),w if h in history else 0) for (h,g,x),w in rows]
+                groups = dict(self._b10d1_group_rows(projected))
+                for g in (0,1,2):
+                    group = groups.get(g,[])
+                    intersection = [(x,w) for (h,k,x),w in rows if h in history and g==k]
+                    mg = sum(w for _,w in intersection)
+                    self.assertEqual(sum(w for _,w in group),mg)
+                    self.assertEqual(F(sum(w for _,w in group),mh),F(mg,mh))
+                    for f in (lambda x: 1,lambda x: x,lambda x: x*x,lambda x: x**3+1):
+                        self.assertEqual(sum(w*f(x) for x,w in group),
+                                         sum(w*f(x) for x,w in intersection))
+                    if not mg:
+                        with self.assertRaises(ZeroDivisionError):
+                            F(0,mg)
+                        continue
+                    for event in (set(),{1,5},{7,9},{1,5,7,9}):
+                        self.assertEqual(F(sum(w for x,w in group if x in event),mg),
+                                         F(sum(w for x,w in intersection if x in event),mg))
+                d,pairs = self._b10d2_scaled_groups(list(groups.items()))
+                s = sum(x*w for (_,x),w in projected)
+                mu = F(s,mh)
+                total = sum(F(w,mh)*(x-mu)**2 for (_,x),w in projected)
+                within = F(0)
+                between = F(0)
+                for (_,atoms),k in pairs:
+                    mg = sum(w for _,w in atoms)
+                    if mg:
+                        conditional_mu = F(sum(x*w for x,w in atoms),mg)
+                        within += sum(F(w,mh)*(x-conditional_mu)**2 for x,w in atoms)
+                        between += F(mg,mh)*(conditional_mu-mu)**2
+                        self.assertEqual(F(k*sum(x*w for x,w in atoms),d),conditional_mu)
+                self.assertEqual(total,within+between)
+
+    def test_b10d2_boundary_mixture_and_nonadditive_scope(self):
+        def oracle(rows):
+            m = sum(w for _,w in rows)
+            mu = F(sum(x*w for (_,x),w in rows),m)
+            within = F(0)
+            between = F(0)
+            for g in {g for (g,_),_ in rows}:
+                atoms = [(x,w) for (k,x),w in rows if k==g]
+                mg = sum(w for _,w in atoms)
+                if mg:
+                    mean = F(sum(x*w for x,w in atoms),mg)
+                    within += sum(F(w,m)*(x-mean)**2 for x,w in atoms)
+                    between += F(mg,m)*(mean-mu)**2
+            total = sum(F(w,m)*(x-mu)**2 for (_,x),w in rows)
+            return within,between,total
+        self.assertEqual(oracle([((0,0),1),((1,10),1)]),(0,25,25))
+        self.assertEqual(oracle([((0,0),1),((0,10),1),((1,8),0)]),(25,0,25))
+        self.assertEqual(oracle([((0,3),2),((0,3),4),((1,9),6),((0,99),0)]),(0,9,9))
+        # Unconditioned correlated variables do not obey independent variance addition.
+        self.assertNotEqual(F(1),F(1,4)+F(1,4))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

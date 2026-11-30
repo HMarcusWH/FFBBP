@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 10D.1 R1 accepted, merged and replayed; 223 named axiom-free reports and 48 tests.**
+**30 November 2026 — Batch 10D.2 conditional moments submitted; Batch 10D.1 R1 remains the accepted baseline.**
 
 | Area | Status |
 | --- | --- |
@@ -28,6 +28,7 @@
 | Batch 10B acceptance | [10B register](verification/ABSTRACT_BATCH10B.md): 68 added declarations including 19 reusable arithmetic helpers, four scoped mathematical families; 146/146 named axiom-free reports, 169 build jobs, 39/39 tests. [PR #7](https://github.com/HMarcusWH/FFBBP/pull/7) merged at 8d40266e4c78ed947d58d4454cd7dc6967e26725; main replay passed and reconciled. |
 | Batch 10C R2 acceptance | [10C register](verification/ABSTRACT_BATCH10C.md): 47 added declarations (34 sampling, 13 arithmetic support); R1 and R2 proof-body repairs retained every statement; 193/193 named axiom-free reports, 171 build jobs, 44/44 tests. [PR #8](https://github.com/HMarcusWH/FFBBP/pull/8) merged at 4581fa4007a12971b25795f2f8c4f34830f698ce; main replay passed and reconciled. |
 | Batch 10D.1 R1 acceptance | [Conditional-group register](verification/ABSTRACT_BATCH10D1.md): 30 added declarations for D01–D04; initial audit 211/223, R1 proof-only replacement of four simplifier calls resolves all twelve affected reports; 223/223 exact empty-axiom reports, 172 build jobs, 48/48 tests. [PR #9](https://github.com/HMarcusWH/FFBBP/pull/9) merged at f87818a7c61b3eb9f9f27efc333a0b838da426ef; main replay passed and reconciled. D05–D12 remain 10D.2 obligations. |
+| Batch 10D.2 candidates | [Conditional-moments register](verification/ABSTRACT_BATCH10D2.md): 83 new named candidates across D05–D12; 306 exact axiom reports and 54 tests required. Actual common-scale conditional-mean law, semantic tower, derived raw and normalized total variance, positive history and boundary cases. Draft pending native verification. |
 | Abstract formalization scope | [G08 R1 proof register](verification/G08_R1_PROOF_REGISTER.md) and Batches 2–10D.1: fixed examples, finite-count and structural propositions plus normalized finite laws, products, conditioning, weighted moment inequality, independent-sum variance, arbitrary-n rational Bernoulli sampling moments and actual conditional-group weighted-law accounting. Conditional total variance from joint weights, general real/analytic extensions, quotient, cylinder-operation and score-perturbation gaps remain explicit. Full analytical proof gaps tracked in [remaining build roadmap](verification/REMAINING_BUILD.md) |
 | Claim reconciliation | [G11 register](verification/G11_CLAIM_RECONCILIATION.md): historical baseline retained; sixteen sections with Lean evidence, fifteen also with Python evidence; M17 synthesis only |
 | Statement-level inventory | [Abstract statement inventory](verification/ABSTRACT_STATEMENT_INVENTORY.md): 40 editorial groups; 30 L+T, 10 L-only, 0 T-only, 0 prose; 40/40 corresponding Lean evidence; partial scopes retained |

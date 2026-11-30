@@ -7,6 +7,7 @@ import FFBBP.Foundations.FiniteLaw
 import FFBBP.Foundations.FiniteMoments
 import FFBBP.Foundations.SamplingMoments
 import FFBBP.Foundations.ConditionalGroups
+import FFBBP.Foundations.ConditionalHistory
 
 namespace FFBBP
 
@@ -775,5 +776,89 @@ end AbstractExamples
 #print axioms ConditionalGroups.groupLabelProbability
 #print axioms ConditionalGroups.groupWeightSumCommon
 #print axioms ConditionalGroups.groupWeightsNormalize
+
+#print axioms ConditionalScales.factorPositiveCase
+#print axioms ConditionalScales.factorZeroCase
+#print axioms ConditionalScales.factorPositive
+#print axioms ConditionalScales.commonScalePositive
+#print axioms ConditionalScales.eraseMultiplyCoeffs
+#print axioms ConditionalScales.eraseScaledGroups
+#print axioms ConditionalScales.multiplyCoeffsInvariant
+#print axioms ConditionalScales.scaledGroupsInvariant
+#print axioms ConditionalScales.occurrenceInvariant
+#print axioms ConditionalScales.eraseOccurrence
+#print axioms ConditionalScales.positiveCoeffMass
+#print axioms ConditionalScales.nullMeanCoordinate
+#print axioms ConditionalScales.meanAtomsMass
+#print axioms ConditionalScales.scaledMeanCross
+#print axioms ConditionalScales.rowMeanRatio
+#print axioms ConditionalScales.rowMeanWeighted
+#print axioms ConditionalScales.meanAtomsFirst
+#print axioms ConditionalScales.outcomeMass
+#print axioms ConditionalScales.jointMeanMass
+#print axioms ConditionalScales.jointMeanFirst
+#print axioms ConditionalScales.meanTower
+#print axioms ConditionalScales.occurrenceConditionalWeighted
+#print axioms ConditionalScales.occurrenceConditionalMass
+#print axioms ConditionalScales.occurrenceLabelProbability
+#print axioms ConditionalScales.occurrenceMeanCoordinate
+#print axioms ConditionalScales.meanTermCommon
+#print axioms ConditionalScales.meanFoldCommon
+#print axioms ConditionalScales.semanticTower
+#print axioms ConditionalScales.meanLawSemanticTower
+#print axioms ConditionalMoments.nullWithinRow
+#print axioms ConditionalMoments.rowSecondSplit
+#print axioms ConditionalMoments.secondSplit
+#print axioms ConditionalMoments.jointSecondSplit
+#print axioms ConditionalMoments.withinMomentOrder
+#print axioms ConditionalMoments.withinDifference
+#print axioms ConditionalMoments.betweenMomentOrder
+#print axioms ConditionalMoments.scaledVarianceIdentity
+#print axioms ConditionalMoments.commonNumeratorDecomposition
+#print axioms ConditionalMoments.ratioByComponents
+#print axioms ConditionalMoments.scaledWithinDenominator
+#print axioms ConditionalMoments.withinTermCommon
+#print axioms ConditionalMoments.withinFoldCommon
+#print axioms ConditionalMoments.commonDenominatorPositive
+#print axioms ConditionalMoments.withinScaleCommon
+#print axioms ConditionalMoments.betweenScaleCommon
+#print axioms ConditionalMoments.totalScaleCommon
+#print axioms ConditionalMoments.conditionalTotalVariance
+#print axioms ConditionalMoments.varianceAtOne
+#print axioms ConditionalMoments.conditionalTotalVarianceNatural
+#print axioms ConditionalMoments.occurrenceConditionalVariance
+#print axioms ConditionalHistory.historyJointMass
+#print axioms ConditionalHistory.historyProjectedAtoms
+#print axioms ConditionalHistory.historyRestrictionWeighted
+#print axioms ConditionalHistory.historyGroupWeighted
+#print axioms ConditionalHistory.historyGroupMass
+#print axioms ConditionalHistory.historyGroupPositiveIff
+#print axioms ConditionalHistory.historyNullIntersectionRejected
+#print axioms ConditionalHistory.intersectionWeighted
+#print axioms ConditionalHistory.intersectionMass
+#print axioms ConditionalHistory.historyIntersectionAgreement
+#print axioms ConditionalHistory.historyIntersectionExpectation
+#print axioms ConditionalHistory.historyIntersectionVariance
+#print axioms ConditionalHistory.historyGroupProbability
+#print axioms ConditionalHistory.historyTotalVariance
+#print axioms ConditionalHistory.nullHistoryRejected
+#print axioms ConditionalHistory.historyValueTotalVariance
+#print axioms ConditionalHistory.zeroGroupMeanAtoms
+#print axioms ConditionalHistory.oneGroupMeanAtoms
+#print axioms ConditionalHistory.oneAtomVarianceZero
+#print axioms ConditionalHistory.varianceZeroRatio
+#print axioms ConditionalHistory.ratioAddZeroRight
+#print axioms ConditionalHistory.ratioAddZeroLeft
+#print axioms ConditionalHistory.singlePositiveBetweenZero
+#print axioms ConditionalHistory.singlePositiveTotalWithin
+#print axioms ConditionalHistory.concentratedWeighted
+#print axioms ConditionalHistory.concentratedVarianceZero
+#print axioms ConditionalHistory.withinTermZero
+#print axioms ConditionalHistory.deterministicWithinFoldZero
+#print axioms ConditionalHistory.deterministicWithinZero
+#print axioms ConditionalHistory.deterministicTotalBetween
+#print axioms ConditionalHistory.mixtureWithin
+#print axioms ConditionalHistory.mixtureBetween
+#print axioms ConditionalHistory.mixtureTotal
 
 end FFBBP
