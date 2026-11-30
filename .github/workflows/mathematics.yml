@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 466 named declarations and their axiom reports
+      - name: Check 521 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -533,7 +533,62 @@ jobs:
             FFBBP.ChannelVariation.deterministicRowMass \
             FFBBP.ChannelVariation.deterministicRowEvent \
             FFBBP.ChannelVariation.deterministicCommonMass \
-            FFBBP.ChannelVariation.deterministicChannelAgreement
+            FFBBP.ChannelVariation.deterministicChannelAgreement \
+            FFBBP.IndexedCountLaws.indexedAtomsMass \
+            FFBBP.IndexedCountLaws.indexKeysLength \
+            FFBBP.IndexedCountLaws.indexKeysLower \
+            FFBBP.IndexedCountLaws.indexKeysUpper \
+            FFBBP.IndexedCountLaws.indexKeysContains \
+            FFBBP.IndexedCountLaws.indexKeysDistinct \
+            FFBBP.IndexedCountLaws.indexedAtomsOccurs \
+            FFBBP.IndexedCountLaws.indexedAtomsCover \
+            FFBBP.IndexedCountLaws.indexedOutsideZero \
+            FFBBP.IndexedCountLaws.indexedAtomCount \
+            FFBBP.IndexedCountLaws.indexedAtomHead \
+            FFBBP.IndexedCountLaws.indexedAtomTail \
+            FFBBP.IndexedCountLaws.indexedWeightedShift \
+            FFBBP.IndexedCountLaws.pairWeightsLength \
+            FFBBP.IndexedCountLaws.pairAtomsMass \
+            FFBBP.IndexedCountLaws.pairAtomsCover \
+            FFBBP.IndexedCountLaws.indexedPairL1 \
+            FFBBP.IndexedCountLaws.pairLawMass \
+            FFBBP.IndexedCountLaws.commonCountIndexedScale \
+            FFBBP.IndexedCountLaws.indexedPairVariation \
+            FFBBP.CountChannelBridge.inputPairsLength \
+            FFBBP.CountChannelBridge.inputPairL1 \
+            FFBBP.CountChannelBridge.rowLawMass \
+            FFBBP.CountChannelBridge.rowAtExists \
+            FFBBP.CountChannelBridge.rowWeightsAtMass \
+            FFBBP.CountChannelBridge.rowWeightsAtOccurrence \
+            FFBBP.CountChannelBridge.indexedKernelMass \
+            FFBBP.CountChannelBridge.indexedKernelOccurrence \
+            FFBBP.CountChannelBridge.indexedInputRowExists \
+            FFBBP.CountChannelBridge.pairWeightAdd \
+            FFBBP.CountChannelBridge.pairWeightMul \
+            FFBBP.CountChannelBridge.selectedPlus \
+            FFBBP.CountChannelBridge.scaleRowAtoms \
+            FFBBP.CountChannelBridge.scaleRowEvent \
+            FFBBP.CountChannelBridge.addRowsEvent \
+            FFBBP.CountChannelBridge.columnMaxLeft \
+            FFBBP.CountChannelBridge.columnMaxRight \
+            FFBBP.CountChannelBridge.columnMaxLeast \
+            FFBBP.CountChannelBridge.scaleRowLength \
+            FFBBP.CountChannelBridge.addRowsLength \
+            FFBBP.CountChannelBridge.maxRowLengthBound \
+            FFBBP.CountChannelBridge.maxRowLengthLeast \
+            FFBBP.CountChannelBridge.channelOutputLength \
+            FFBBP.CountChannelBridge.channelOutputCover \
+            FFBBP.CountChannelBridge.channelOutputWeightedEvent \
+            FFBBP.CountChannelBridge.channelOutputEvent \
+            FFBBP.CountChannelBridge.channelOutputAtomCount \
+            FFBBP.CountChannelBridge.channelOutputMass \
+            FFBBP.CountChannelBridge.legacyOutputMass \
+            FFBBP.CountChannelBridge.legacyOutputAgreement \
+            FFBBP.CountChannelBridge.legacyCanonicalAgreement \
+            FFBBP.CountChannelBridge.legacyInputVariation \
+            FFBBP.CountChannelBridge.legacyOutputVariation \
+            FFBBP.CountChannelBridge.legacyCountContraction \
+            FFBBP.CountChannelBridge.legacyCanonicalContraction
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
