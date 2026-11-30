@@ -396,16 +396,10 @@ theorem fairVarianceCross (r n : Nat) :
 
 theorem fairMeanCross (r : Nat) :
     (r * 2) = (1 * (r + r)) := by
-  have hl : (r * 2) = (r + r) := by
-    calc
-      (r * 2) = (r * (1 + 1)) := congrArg (fun z : Nat => (r * z)) ((rfl : (2 : Nat) = 1 + 1))
-      _ = ((r * 1) + (r * 1)) := repairMulAdd (r) (1) (1)
-      _ = (r + (r * 1)) := congrArg (fun z : Nat => (z + (r * 1))) (Nat.mul_one (r))
-      _ = (r + r) := congrArg (fun z : Nat => (r + z)) (Nat.mul_one (r))
-  have hr : (1 * (r + r)) = (r + r) := by
-    calc
-      (1 * (r + r)) = (r + r) := Nat.one_mul ((r + r))
-
-  exact hl.trans hr.symm
+  calc
+    r * 2 = r * (1 + 1) := rfl
+    _ = r * 1 + r * 1 := repairMulAdd r 1 1
+    _ = r + r := repairAddCongr (Nat.mul_one r) (Nat.mul_one r)
+    _ = 1 * (r + r) := (Nat.one_mul (r + r)).symm
 
 end FFBBP.SamplingArithmetic

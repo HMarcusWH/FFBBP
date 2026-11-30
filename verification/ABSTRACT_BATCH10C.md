@@ -45,3 +45,20 @@ SamplingArithmetic.lean contains 13 additional named supporting declarations. Sy
 Five new exact Fraction tests check arbitrary finite independent-sum moments and variance, small independent binary word enumeration and count support, combinatorial count moments on larger grids, empirical variance including rational rescaling, fair and deterministic endpoints and zero-trial rejection, and a dependence-scope counterexample. These numerical witnesses do not replace the universal Lean propositions.
 
 SUBMITTED — 47 added public theorem candidates, 193 required named empty axiom-dependency reports, 44 Python test methods. All public theorem candidates audited; private proof chains are covered by transitive dependencies of named endpoints. Require native compilation, full named audit, tests, archive integrity and source identity, followed by merge and main replay. No new proof accepted before these gates pass. Original 40-group inventory denominator unchanged. M15.01 general rational finite upgrade is candidate only. General signed and real coordinates, real standard deviation, asymptotics, and conditional total variance (10D) remain outside this submission. No licensing, operational or release change.
+
+## R1 compiler repair — 2026-11-30
+
+[Initial run 46424972395](https://github.com/HMarcusWH/FFBBP/actions/runs/46424972395) passed all 44 Python methods (job 141869481652, Python 3.14.4). Lean job 141869482000 failed at SamplingArithmetic.lean:409:24, with unexpected token 'end' expected ':=', unknown identifier 'exact', invalid calc step, and an unresolved fairMeanCross equality at 398:31. No other compilation failure was reported. The dependent SamplingMoments module was not successfully built and the 193-name axiom audit was skipped. Previously accepted modules compiled.
+
+The [failed-build artifact 15381405485](https://github.com/HMarcusWH/FFBBP/actions/runs/46424972395/artifacts/15381405485) was downloaded and locally inspected. Its 1763-byte archive SHA-256 `df071e5276179d3e2e7809f70a857505c5b919f9ca13d5afd4038de5afa901fd` matches provider; ZIP CRC passed. The archive has exactly two members, since the named audit did not execute:
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-build.log | 3079 | 7453d46da59357c977313937f40981db69a1e63e166d219b6b7cc73ab5f177c6 |
+
+The manifest Git blob matches pinned d0d5afd6f802f8159255011089485e0806a64fc1 (nine packages). Build log Git blob fd4035aefd7f796dba5aa14fae3b730dc75e120a.
+
+R1 replaces only the generated fairMeanCross proof body by a single four-step calc chain: r*2 = r*(1+1) = r*1+r*1 = r+r = 1*(r+r). It uses rfl, existing repairMulAdd/repairAddCongr and Nat.mul_one/Nat.one_mul. The original statement and all other declarations, including the complete SamplingMoments source, are unchanged. Reversing this proof-body substitution recovers the original SamplingArithmetic.lean source. No changes to the earlier 146 declarations, 193-name audit, 44 Python methods, toolchain, lockfile, frozen RC1 or acceptance policy.
+
+**R1 SUBMITTED — fresh native compilation and evidence review pending.** Next inspect any downstream SamplingMoments errors that were masked by the arithmetic build failure. Do not repair speculative issues or relax the gate. Batch 10B remains the accepted baseline until full verification, merge and replay.
