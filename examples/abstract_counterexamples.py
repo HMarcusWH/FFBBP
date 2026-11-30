@@ -721,5 +721,102 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(var(dependent),1)
 
 
+    @staticmethod
+    def _b10d1_group_rows(rows):
+        # Mirror recursive right-to-left insertion; no normalized summaries.
+        groups = []
+        for (g, x), w in reversed(rows):
+            for i, (key, atoms) in enumerate(groups):
+                if g == key:
+                    groups[i] = (key, [(x, w)] + atoms)
+                    break
+            else:
+                groups.append((g, [(x, w)]))
+        return groups
+
+    def test_b10d1_recursive_group_partition(self):
+        from itertools import product
+        self.assertEqual(self._b10d1_group_rows([]), [])
+        for keys in product(range(3), repeat=3):
+            for weights in product(range(3), repeat=3):
+                rows = [((g, x), w) for g, x, w in zip(keys, (0, 3, 0), weights)]
+                groups = self._b10d1_group_rows(rows)
+                self.assertEqual(len(groups), len(set(keys)))
+                self.assertEqual(len({g for g, _ in groups}), len(groups))
+                self.assertEqual(sum(len(atoms) for _, atoms in groups), len(rows))
+                self.assertTrue(all(atoms for _, atoms in groups))
+                by_key = dict(groups)
+                for k in range(4):
+                    self.assertEqual(by_key.get(k, []),
+                                     [(x, w) for (g, x), w in rows if g == k])
+
+    def test_b10d1_weighted_group_accounting(self):
+        from itertools import product
+        for keys in product(range(2), repeat=4):
+            for weights in product(range(3), repeat=4):
+                rows = [((g, x), w) for g, x, w in zip(keys, (0, 2, 2, 5), weights)]
+                groups = self._b10d1_group_rows(rows)
+                by_key = dict(groups)
+                for f in (lambda x: 1, lambda x: x, lambda x: x*x, lambda x: x**3+2):
+                    grand = sum(w*f(x) for (_, x), w in rows)
+                    grouped = sum(w*f(x) for _, atoms in groups for x, w in atoms)
+                    self.assertEqual(grouped, grand)
+                    for k in range(3):
+                        filtered = sum(w*f(x) for x, w in by_key.get(k, []))
+                        restricted = sum((w if g == k else 0)*f(x) for (g, x), w in rows)
+                        self.assertEqual(filtered, restricted)
+                for k in range(3):
+                    for event in (set(), {0}, {2}, {0, 2, 5}):
+                        self.assertEqual(sum(w for x, w in by_key.get(k, []) if x in event),
+                                         sum(w for (g, x), w in rows if g == k and x in event))
+
+    def test_b10d1_positive_group_conditional_semantics(self):
+        from itertools import product
+        for weights in product(range(3), repeat=4):
+            m = sum(weights)
+            if not m:
+                continue
+            rows = list(zip(((0, 0), (1, 2), (0, 4), (2, 5)), weights))
+            groups = self._b10d1_group_rows(rows)
+            by_key = dict(groups)
+            probabilities = []
+            for k in range(4):
+                atoms = by_key.get(k, [])
+                mk = sum(w for _, w in atoms)
+                restricted = [(x, w if g == k else 0) for (g, x), w in rows]
+                self.assertEqual(mk, sum(w for _, w in restricted))
+                probabilities.append(F(mk, m))
+                if not mk:
+                    with self.assertRaises(ZeroDivisionError):
+                        F(0, mk)
+                    continue
+                for event in (set(), {0}, {2, 4}, {0, 2, 4, 5}):
+                    observed = F(sum(w for x, w in atoms if x in event), mk)
+                    expected = F(sum(w for x, w in restricted if x in event), mk)
+                    self.assertEqual(observed, expected)
+                    self.assertEqual(F(mk, m)*observed,
+                                     F(sum(w for (g, x), w in rows if g == k and x in event), m))
+                for f in (lambda x: 1, lambda x: x, lambda x: x*x, lambda x: 3*x+1):
+                    self.assertEqual(F(sum(w*f(x) for x, w in atoms), mk),
+                                     F(sum(w*f(x) for x, w in restricted), mk))
+            self.assertEqual(sum(probabilities), 1)
+
+    def test_b10d1_null_groups_and_zero_moments(self):
+        rows = [((0, 3), 0), ((1, 7), 2), ((0, 9), 0),
+                ((1, 1), 3), ((2, 4), 0)]
+        groups = dict(self._b10d1_group_rows(rows))
+        for atoms in (groups[0], groups[2], groups.get(99, []), []):
+            self.assertTrue(all(w == 0 for _, w in atoms))
+            m = sum(w for _, w in atoms)
+            s = sum(x*w for x, w in atoms)
+            t = sum(x*x*w for x, w in atoms)
+            self.assertEqual((m, s, t, m*t-s*s), (0, 0, 0, 0))
+            with self.assertRaises(ZeroDivisionError):
+                F(0, m)
+        positive = groups[1]
+        self.assertEqual(sum(w for _, w in positive), 5)
+        self.assertEqual(F(sum(x*w for x, w in positive), 5), F(17, 5))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
