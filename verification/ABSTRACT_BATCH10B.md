@@ -134,3 +134,19 @@ Tested PR checkout 8b86973cc4a2ce30969b4b47a154aff49d1b6e9f and candidate head c
 | editions/ABSTRACT_MATH_0.1.0_RC1.md | 89375638560b1caa4ad1345d567fcc38a8202d36 |
 
 B10B.01–04 have verified scoped evidence. In particular the weighted pairwise-square identity derives the moment inequality and makes variance subtraction exact for all weighted natural-coordinate lists. General Bernoulli sampling moments and the derivation of conditional total variance from actual joint weights remain 10C and 10D obligations. The original 40-group denominator remains unchanged, and the 105 extension declarations in 10A–B are counted separately, including helpers. Post-merge replay is a separate gate. Independent review, general real/measure-theoretic results, maintenance, licensing and release authorization remain outstanding.
+
+## Post-merge native replay — 2026-11-30
+
+[Main push run 46421032681](https://github.com/HMarcusWH/FFBBP/actions/runs/46421032681) checked out merge commit 8d40266e4c78ed947d58d4454cd7dc6967e26725 and passed both jobs. Lean job 141855940640: 169 successful build jobs, all 146 exact named axiom-free reports, no nonempty axiom reports. Python job 141855941092: 39/39 methods under Python 3.14.4. Hosted report lines exactly match the permanent compiler report.
+
+[Artifact 15380030299](https://github.com/HMarcusWH/FFBBP/actions/runs/46421032681/artifacts/15380030299) was downloaded and locally verified: 4581 bytes, SHA-256 `3a2fee7e4c936a30a982209007410fd004f2a11ffcdf357cdd0335b9b416820f`, matching provider. ZIP CRC check passed and exactly three expected members were present. Independently computed member hashes:
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-smoke.log | 10239 | 7643571b174a1c4e1439e222b80ca79e69cd0797c9a89c7c1c21192fc485485b |
+| lean-build.log | 14954 | 6946a0f7720572dbbf7fb6b577a70917bd5ebb00cb3ad31ec2c64ad7d50306dd |
+
+The manifest and compiler-report member bytes were compared directly against downloaded PR artifact 15373611898 and were identical. Their Git blobs match the pinned manifest d0d5afd6f802f8159255011089485e0806a64fc1 and permanent report ad866ea04b3856ee077f2cbb6b563a2a988fbfb5. All nine dependency revisions remain unchanged. The build log differs in bytes and records 169 successful jobs. No executable inputs or frozen RC1 edition changed during reconciliation.
+
+Batch 10B is closed at its scoped mathematical acceptance level. Repeat hosted execution is not independent third-party reproduction. [Batch 10C plan](BATCH10C_PLAN.md) remains proposed work, not implemented or accepted.

@@ -1,6 +1,6 @@
 # Batch 10C — arbitrary-sample Bernoulli moments and empirical variance
 
-Date: 2026-11-30. Proposed implementation plan, based on [accepted Batch 10B](ABSTRACT_BATCH10B.md), the existing finite-law and moment interfaces and [Batch 10 plan](BATCH10_PLAN.md). Batch 10B passed 146 named zero-axiom checks and 39 Python methods; its main replay remains a separate gate at preparation. This is a plan, not accepted new mathematics or a release authorization.
+Date: 2026-11-30. Proposed implementation plan, based on [accepted Batch 10B](ABSTRACT_BATCH10B.md), the existing finite-law and moment interfaces and [Batch 10 plan](BATCH10_PLAN.md). Batch 10B passed 146 named zero-axiom checks and 39 Python methods; its [main replay](https://github.com/HMarcusWH/FFBBP/actions/runs/46421032681) has passed and is reconciled. This is a plan, not accepted new mathematics or a release authorization.
 
 ## Goal and exact scope
 
@@ -73,7 +73,7 @@ Add exact Python Fraction tests for arbitrary finite independent-sum moments and
 
 ## 5. Acceptance and dependency order
 
-1. Close and record Batch 10B main replay; its already verified merged executable inputs must remain identical to the tested PR source.
+1. Batch 10B main replay closed and recorded. Preserve the verified merged executable inputs, which match the tested PR source.
 2. Implement C01–C05 first, then C06–C11 in the same isolated 10C development branch (or separately gated sub-batches if needed); test the product/pushforward witness and boundary cases before the variance formulas.
 3. Freeze the statement and assumption map, enumerate exact new audit names and compare to source, preserve the original 40-group denominator, and run native CI with all prior 146 reports and 39 tests plus every new required check.
 4. Require compilation, exact zero-axiom reports, all Python methods, artifact hash/CRC/manifest verification, source identity and documented limitations before merge. Retain an exact durable report and run a main replay. Reconcile M15.01 only for its rational finite sampling result after verification.

@@ -48,4 +48,4 @@ Recommended next work: continue with 10C in the four-stage [Batch 10 implementat
 
 Batch 10A has been [accepted and merged](ABSTRACT_BATCH10A.md). The next product, conditional and moment layer must build on its verified finite-law interface.
 
-Batch 10B is [accepted and merged](ABSTRACT_BATCH10B.md): independent finite products, positive-event conditioning, weighted moments and exact constructive moment order. The [10C plan](BATCH10C_PLAN.md) uses these existing interfaces for arbitrary-n Bernoulli sampling variance. 10B replay remains a separate acceptance check.
+Batch 10B is [accepted and merged](ABSTRACT_BATCH10B.md): independent finite products, positive-event conditioning, weighted moments and exact constructive moment order. The [10C plan](BATCH10C_PLAN.md) uses these existing interfaces for arbitrary-n Bernoulli sampling variance. 10B main replay passed and is reconciled. 10C remains proposed.
