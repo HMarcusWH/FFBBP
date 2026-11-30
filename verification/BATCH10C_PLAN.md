@@ -80,3 +80,7 @@ Add exact Python Fraction tests for arbitrary finite independent-sum moments and
 5. Proceed to 10D: construct conditional-group mean scales from actual joint weights and derive conditional total variance using Batch 10B's moment order. 10D does not logically require the specialized Bernoulli formulas, but remains a separate acceptance campaign.
 
 No change to the frozen RC1, toolchain or lockfile. Do not mix refactoring, Node runtime or Lean module-system migrations with the new proof construction. The full original project-specific obligations, private runtime, real/measure-theoretic extensions, independent review and licensing remain outside this plan.
+
+## Acceptance update — 2026-11-30
+
+C01–C11 implemented and accepted after two proof-body repair rounds. [Batch 10C R2 register](ABSTRACT_BATCH10C.md) retains the original failures and exact verified evidence. 193 named reports, 44 tests, 171 successful build jobs; PR #8 merged, main replay pending at this reconciliation. [Batch 10D plan](BATCH10D_PLAN.md) is the next proposed work. No analytical or original project-specific closure is implied.

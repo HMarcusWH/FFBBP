@@ -86,3 +86,42 @@ The manifest locally computed Git blob is d0d5afd6f802f8159255011089485e0806a64f
 All four substitutions are confined to proof bodies; applying their exact inverses reproduces the original SamplingMoments.lean source (Git blob e8bb07147b7d9c39d19ff7a598760c141cbc9746). All 34 sampling theorem statements, 13 arithmetic statements, original 146 named declarations and every prior module remain unchanged. No alteration to the 193-entry audit, 44 Python methods, toolchain, lockfile, frozen RC1 or acceptance policy. No further speculative repair is included.
 
 **R2 SUBMITTED — fresh native compilation, full named audit, regression tests and evidence review pending.** No new mathematical declaration accepted until the gate passes. Batch 10B remains the accepted baseline.
+
+## Observed R2 acceptance and merge — 2026-11-30
+
+**ACCEPTED — all 47 new named declarations, including 13 arithmetic support declarations.** [Run 46431663651](https://github.com/HMarcusWH/FFBBP/actions/runs/46431663651) passed both jobs on candidate head 0ccf2232aaf7efbf0d59ecdbcd076f9c48a558af. Lean job 141892741427: Lean 4.35.0, 171 successful build jobs, 193 distinct expected axiom-free reports, no nonempty axiom reports. Python job 141892741817: 44/44 methods under Python 3.14.4. The previous 146 report lines match the permanent Batch 10B report exactly. R1 and R2 are proof-body repairs only; no theorem weakening, new premises or policy exception.
+
+[Artifact 15384393924](https://github.com/HMarcusWH/FFBBP/actions/runs/46431663651/artifacts/15384393924) downloaded and locally inspected: 5426 bytes, SHA-256 `7e8bed55d1dcd4332ba9debeaf4a4c953801c0caf2ed1fb1dd83421905e54867` matches provider; ZIP CRC passed, three expected members. Locally computed member hashes:
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-smoke.log | 13721 | 7d5874c9a3d8007a2139bf5d9c97a632db41fb52384b14213dca112866039e95 |
+| lean-build.log | 19690 | 44e89701661ac37c91b1ded029a9099d750ff7a9b628e0a1ff55dd468aafac0f |
+
+Manifest Git blob d0d5afd6f802f8159255011089485e0806a64fc1 contains nine pinned packages. The exact 193-line report has locally computed Git blob `51b6012ee46438de9be9cd1a7d2be03c6c82a04d`, matching the generated expected audit list and retained at [BATCH10C_R2_AXIOM_REPORT.txt](evidence/BATCH10C_R2_AXIOM_REPORT.txt). Its first 146 lines have Git blob ad866ea04b3856ee077f2cbb6b563a2a988fbfb5, matching Batch 10B. Build log Git blob 5bb56144401b1bebeda8abe8fcdf5b1786e78997; 171 successful jobs.
+
+Tested checkout 9959ed51b9f90dbb48341b607e5b299e596bb1e0, repaired head 0ccf2232aaf7efbf0d59ecdbcd076f9c48a558af, and [PR #8](https://github.com/HMarcusWH/FFBBP/pull/8) merge [4581fa4007a12971b25795f2f8c4f34830f698ce](https://github.com/HMarcusWH/FFBBP/commit/4581fa4007a12971b25795f2f8c4f34830f698ce) share tree `a458b17826b72a63a1c612856fe7acea5a8ebc98`. The actual tested checkout and merge have no file differences. Input identities:
+
+| Path | Git blob |
+| --- | --- |
+| .github/workflows/mathematics.yml | 0682940a9baac2bfb3384e182d7546f27e4c5c3d |
+| FFBBP.lean | 3c98c441b846be2feae730b8bb11265211a3106d |
+| FFBBP/Foundations/FiniteArithmetic.lean | 444644b2847d304bbafbd24e2ab0ebf74f617232 |
+| FFBBP/Foundations/FiniteConditioning.lean | 04f0e260791015b43cb9aa1bdb2ab11a361c0843 |
+| FFBBP/Foundations/FiniteLaw.lean | 9f4f50d48362d373117a52d0f0904508e28a9995 |
+| FFBBP/Foundations/FiniteMoments.lean | b32fcd6d3275885222e3a6a265cbe149378f482f |
+| FFBBP/Foundations/FiniteProbability.lean | 64abcc74f2d279b0d0017595b8042046a0a22cf9 |
+| FFBBP/Foundations/FiniteProducts.lean | 41a6dbf9d827d4af10739c6ce525c633fa880ba2 |
+| FFBBP/Foundations/PrefixLaws.lean | eec550472181163872079f442816c8eb00048ebf |
+| FFBBP/Foundations/SamplingArithmetic.lean | 3eb3e44b49f56dd176059f13939b45af0ce27eed |
+| FFBBP/Foundations/SamplingMoments.lean | 1398d97a6bf16f24813e91e9faea3ee40e77e918 |
+| FFBBP/Foundations/StatisticalLimits.lean | 359838c41381028b0b5b3d38333c09a94d30e901 |
+| FFBBP/Foundations/Structural.lean | eea2612c1545242c695249d6da2b517e42672f99 |
+| editions/ABSTRACT_MATH_0.1.0_RC1.md | 89375638560b1caa4ad1345d567fcc38a8202d36 |
+| examples/abstract_counterexamples.py | dff9bccee295cb824c975e8b0bd729b4269e03b6 |
+| lake-manifest.json | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| lakefile.toml | 327357be180e0cfa63b36fe6e78ad8b1f45f7eb5 |
+| lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 |
+
+C01–C11 have verified scoped evidence. M15.01 gains the general rational finite sampling theorem, not a real square-root, asymptotic or universal uncertainty-decomposition theorem. The 40-group baseline is unchanged. Extension declarations total 152 (37 + 68 + 47), including support. Post-merge main replay remains a separate check. [Next stage 10D](BATCH10D_PLAN.md) must derive conditional total variance from actual joint weights. No independent review, private-runtime qualification, license or release is established by this acceptance.
