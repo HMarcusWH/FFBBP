@@ -1167,5 +1167,158 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(self._b11a_tv([(0,2),(1,2)],r),tv)
 
 
+    @staticmethod
+    def _b11b1_product(left,right):
+        return [((x,y),w*v) for x,w in left for y,v in right]
+
+    @staticmethod
+    def _b11b1_words(law,n):
+        rows=[((),1)]
+        for _ in range(n):
+            rows=[((x,)+word,w*v) for word,w in rows for x,v in law]
+        return rows
+
+    @staticmethod
+    def _b11b1_tv_oracle(left,right):
+        from collections import Counter
+        a,b=Counter(),Counter()
+        m=sum(w for _,w in left)
+        n=sum(w for _,w in right)
+        for x,w in left:
+            a[x]+=F(w,m)
+        for x,w in right:
+            b[x]+=F(w,n)
+        return sum((abs(a[x]-b[x]) for x in set(a)|set(b)),F(0))/2
+
+    def test_b11b1_arbitrary_product_event_sections(self):
+        from itertools import product
+        for wa in product(range(3),repeat=3):
+            if not sum(wa):
+                continue
+            left=list(zip((0,0,1),wa))
+            for wb in product(range(3),repeat=2):
+                if not sum(wb):
+                    continue
+                right=list(zip((0,1),wb))
+                rows=self._b11b1_product(left,right)
+                m,n=sum(wa),sum(wb)
+                self.assertEqual(sum(w for _,w in rows),m*n)
+                for bits in product((False,True),repeat=4):
+                    event={(x,y) for x,y in product(range(2),repeat=2) if bits[2*x+y]}
+                    direct=sum(w for z,w in rows if z in event)
+                    left_sum=sum(w*sum(v for y,v in right if (x,y) in event) for x,w in left)
+                    right_sum=sum(v*sum(w for x,w in left if (x,y) in event) for y,v in right)
+                    self.assertEqual(direct,left_sum)
+                    self.assertEqual(direct,right_sum)
+                    self.assertTrue(all(0<=sum(v for y,v in right if (x,y) in event)<=n for x in (0,1)))
+                    self.assertTrue(all(0<=sum(w for x,w in left if (x,y) in event)<=m for y in (0,1)))
+                    self.assertEqual(F(direct,m*n),
+                        sum((F(w,m)*F(v,n) for x,w in left for y,v in right if (x,y) in event),F(0)))
+
+    def test_b11b1_common_factors_and_general_product_bound(self):
+        laws=[[(0,1)],[(1,3)],[(0,1),(1,1)],[(0,1),(0,1),(1,4),(2,0)],
+              [(0,2),(2,1)],[(1,3),(2,5)]]
+        for l in laws:
+            for k in laws:
+                delta=self._b11b1_tv_oracle(l,k)
+                for r in laws:
+                    self.assertEqual(self._b11b1_tv_oracle(self._b11b1_product(l,r),
+                                                          self._b11b1_product(k,r)),delta)
+                    self.assertEqual(self._b11b1_tv_oracle(self._b11b1_product(r,l),
+                                                          self._b11b1_product(r,k)),delta)
+                    for s in laws:
+                        actual=self._b11b1_tv_oracle(self._b11b1_product(l,r),
+                                                    self._b11b1_product(k,s))
+                        self.assertLessEqual(actual,delta+self._b11b1_tv_oracle(r,s))
+                        self.assertLessEqual(actual,1)
+
+    def test_b11b1_generic_word_mass_and_length(self):
+        from collections import Counter
+        from itertools import product
+        laws=[[(0,1),(1,2)],[(0,1),(0,2),(1,0)],[(0,2),(1,1),(2,3)]]
+        for law in laws:
+            m=sum(w for _,w in law)
+            for n in range(6):
+                rows=self._b11b1_words(law,n)
+                self.assertEqual(sum(w for _,w in rows),m**n)
+                self.assertTrue(all(len(word)==n for word,_ in rows))
+                actual=Counter()
+                for word,w in rows:
+                    actual[word]+=w
+                weights=Counter()
+                for x,w in law:
+                    weights[x]+=w
+                expected=Counter()
+                for word in product(weights,repeat=n):
+                    w=1
+                    for x in word:
+                        w*=weights[x]
+                    expected[word]=w
+                self.assertEqual(actual,expected)
+                if n==0:
+                    self.assertEqual(rows,[((),1)])
+
+    def test_b11b1_finite_word_bound_and_count_coarsening(self):
+        from itertools import product
+        laws=[[(0,q),(1,p)] for p,q in product(range(3),repeat=2) if p+q]
+        laws.extend([[(0,1),(0,1),(1,3),(2,0)],[(0,2),(1,1),(2,2)]])
+        for l in laws:
+            for k in laws:
+                delta=self._b11b1_tv_oracle(l,k)
+                for n in range(5):
+                    a=self._b11b1_words(l,n)
+                    b=self._b11b1_words(k,n)
+                    dw=self._b11b1_tv_oracle(a,b)
+                    self.assertLessEqual(dw,n*delta)
+                    self.assertLessEqual(dw,1)
+                    counts_a=[(sum(word),w) for word,w in a]
+                    counts_b=[(sum(word),w) for word,w in b]
+                    dc=self._b11b1_tv_oracle(counts_a,counts_b)
+                    self.assertLessEqual(dc,dw)
+                    self.assertLessEqual(dc,n*delta)
+
+    def test_b11b1_bernoulli_exact_distances_and_grid(self):
+        from itertools import product
+        params=[(p,q) for p,q in product(range(5),repeat=2) if p+q]
+        for p,q in params:
+            for r,s in params:
+                l,k=[(0,q),(1,p)],[(0,s),(1,r)]
+                actual=self._b11b1_tv_oracle(l,k)
+                cross=F(abs(p*(r+s)-r*(p+q)),(p+q)*(r+s))
+                self.assertEqual(actual,cross)
+                self.assertEqual(actual,abs(F(p,p+q)-F(r,r+s)))
+        for c in range(1,11):
+            for a in range(c+1):
+                plus=[(0,c-a),(1,c+a)]
+                minus=[(0,c+a),(1,c-a)]
+                fair=[(0,c),(1,c)]
+                t=F(a,2*c)
+                self.assertEqual(self._b11b1_tv_oracle(plus,minus),2*t)
+                self.assertEqual(self._b11b1_tv_oracle(plus,fair),t)
+                self.assertEqual(self._b11b1_tv_oracle(minus,fair),t)
+                if 0<a and 2*a<=c:
+                    self.assertTrue(0<t<=F(1,4))
+
+    def test_b11b1_actual_zero_word_horizon(self):
+        from itertools import product
+        for p,q in product(range(4),repeat=2):
+            if not p+q:
+                continue
+            for n in range(6):
+                z=(0,)*n
+                rows=self._b11b1_words([(0,q),(1,p)],n)
+                total=sum(w for _,w in rows)
+                mass=sum(w for word,w in rows if word==z)
+                self.assertEqual(total,(p+q)**n)
+                self.assertEqual(mass,q**n)
+                self.assertLessEqual(mass,total)
+                expected=F(total-mass,total)
+                self.assertEqual(self._b11b1_tv_oracle([(z,1)],rows),expected)
+                for r in (1,3):
+                    zero=self._b11b1_words([(0,r),(1,0)],n)
+                    self.assertEqual(self._b11b1_tv_oracle([(z,1)],zero),0)
+                    self.assertEqual(self._b11b1_tv_oracle(zero,rows),expected)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
