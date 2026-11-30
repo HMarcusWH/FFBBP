@@ -52,7 +52,9 @@ theorem sumLawFirstMoment (L K : Law Nat) :
     _ = weightedSum (productAtoms L.atoms K.atoms) (fun z => z.1) +
         weightedSum (productAtoms L.atoms K.atoms) (fun z => z.2) :=
       weightedSumAdd _ _ _
-    _ = _ := repairAddCongr (weightedLeft _ _ _) (weightedRight _ _ _)
+    _ = _ := repairAddCongr
+      (weightedLeft L.atoms K.atoms (fun x : Nat => x))
+      (weightedRight L.atoms K.atoms (fun x : Nat => x))
 
 theorem sumLawSecondMoment (L K : Law Nat) :
     secondMoment (sumLaw L K).atoms =
@@ -80,8 +82,10 @@ theorem sumLawSecondMoment (L K : Law Nat) :
         weightedSum rows h :=
       repairAddCongr (repairAddCongr rfl (weightedSumAdd _ _ _)) rfl
     _ = _ := repairAddCongr
-      (repairAddCongr (weightedLeft _ _ _) (repairAddCongr hc hc))
-      (weightedRight _ _ _)
+      (repairAddCongr
+        (weightedLeft L.atoms K.atoms (fun x : Nat => x * x))
+        (repairAddCongr hc hc))
+      (weightedRight L.atoms K.atoms (fun x : Nat => x * x))
 
 /-- C06: exact raw variance addition for the independent sum.
     The input variance order is a theorem for every weighted list. -/
@@ -365,7 +369,9 @@ theorem sampleWordCountAtoms (p q : Nat) (hd : 0 < p + q) (n : Nat) :
           (productAtoms xs ys) := mapCompose _ _ _
       _ = mapAtoms (fun z : Nat × Nat => z.1 + z.2)
           (mapAtoms (fun z : List Nat × Nat => (wordCount z.1, z.2)) (productAtoms xs ys)) :=
-        (mapCompose _ _ _).symm
+        (mapCompose
+          (fun z : List Nat × Nat => (wordCount z.1, z.2))
+          (fun z : Nat × Nat => z.1 + z.2) (productAtoms xs ys)).symm
       _ = mapAtoms (fun z : Nat × Nat => z.1 + z.2)
           (productAtoms (mapAtoms wordCount xs) ys) :=
         congrArg (mapAtoms (fun z : Nat × Nat => z.1 + z.2)) (mapProductLeft wordCount xs ys)
@@ -405,8 +411,13 @@ theorem sampleSecondSucc (p q : Nat) (hd : 0 < p + q) (n : Nat) :
 theorem sampleFirstClosed (p q : Nat) (hd : 0 < p + q) (n : Nat) :
     (p + q) * sampleFirst p q hd n = n * p * sampleMass p q hd n := by
   induction n with
-  | zero => exact (Nat.mul_zero (p + q)).trans
-      ((congrArg (fun z : Nat => z * 1) (Nat.zero_mul p)).trans (Nat.zero_mul 1)).symm
+  | zero =>
+    change (p + q) * 0 = (0 * p) * 1
+    calc
+      (p + q) * 0 = 0 := Nat.mul_zero (p + q)
+      _ = (0 * p) * 1 :=
+        ((congrArg (fun z : Nat => z * 1) (Nat.zero_mul p)).trans
+          (Nat.zero_mul 1)).symm
   | succ n ih =>
     let d := p + q
     let m := sampleMass p q hd n

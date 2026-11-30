@@ -62,3 +62,27 @@ The manifest Git blob matches pinned d0d5afd6f802f8159255011089485e0806a64fc1 (n
 R1 replaces only the generated fairMeanCross proof body by a single four-step calc chain: r*2 = r*(1+1) = r*1+r*1 = r+r = 1*(r+r). It uses rfl, existing repairMulAdd/repairAddCongr and Nat.mul_one/Nat.one_mul. The original statement and all other declarations, including the complete SamplingMoments source, are unchanged. Reversing this proof-body substitution recovers the original SamplingArithmetic.lean source. No changes to the earlier 146 declarations, 193-name audit, 44 Python methods, toolchain, lockfile, frozen RC1 or acceptance policy.
 
 **R1 SUBMITTED — fresh native compilation and evidence review pending.** Next inspect any downstream SamplingMoments errors that were masked by the arithmetic build failure. Do not repair speculative issues or relax the gate. Batch 10B remains the accepted baseline until full verification, merge and replay.
+
+## R2 proof-elaboration repair — 2026-11-30
+
+[Run 46426050314](https://github.com/HMarcusWH/FFBBP/actions/runs/46426050314) on R1 head a5651cc7500d8bbfae08e743aacd83ebaf335404 successfully built SamplingArithmetic.lean (2.3 s) and the existing foundational modules. Lean job 141873146125 then failed compiling SamplingMoments.lean at four sites, producing six diagnostics: 55:49 and 84:6 weightedRight application type mismatches; 368:8 mapCompose type mismatch; 408:12 partial Eq.trans application, 407:2 missing succ alternative and 409:6 unexpected '(' (the latter three arise from the same zero-case layout). The 193-name axiom audit was skipped. Python job 141873145622 passed all 44 methods under Python 3.14.4.
+
+[Failed-build artifact 15383036480](https://github.com/HMarcusWH/FFBBP/actions/runs/46426050314/artifacts/15383036480) was downloaded and independently verified in the local container: 2151 bytes, SHA-256 `46538500fb3c3ff41c609fffaf85df6d4139f519eb6fdd0b8a0898e520efd3ff` matches provider; ZIP CRC passed. Both expected members were present; no lean-smoke.log was produced because compilation failed.
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-build.log | 4511 | 60de1729ecc8173e9d272dc3aea2b0540fa29d2a2f087b2e2c0eb6d7690a9788 |
+
+The manifest locally computed Git blob is d0d5afd6f802f8159255011089485e0806a64fc1, matching the pinned nine-package lockfile. Build log Git blob d925c653941a9c902f2d0ff0e2a67cdea30551bf; all six diagnostics and successful SamplingArithmetic build independently confirmed in the archived log.
+
+| Repair | Location in R1 | Change |
+| --- | --- | --- |
+| R2.01 | sumLawFirstMoment, line 55 | Pass L.atoms, K.atoms and the explicit Nat identity coordinate function to both weighted marginal lemmas. |
+| R2.02 | sumLawSecondMoment, lines 82–84 | Pass the same explicit lists and the Nat square function to both weighted marginal lemmas. |
+| R2.03 | sampleWordCountAtoms, line 368 | Pass explicitly typed word-count/second-coordinate pair mapping, addition mapping and the product atom list to mapCompose before symmetry. |
+| R2.04 | sampleFirstClosed, lines 408–409 | Use a separate zero induction case with explicit reduction to (p+q)*0=(0*p)*1 and a properly indented two-step equality chain. |
+
+All four substitutions are confined to proof bodies; applying their exact inverses reproduces the original SamplingMoments.lean source (Git blob e8bb07147b7d9c39d19ff7a598760c141cbc9746). All 34 sampling theorem statements, 13 arithmetic statements, original 146 named declarations and every prior module remain unchanged. No alteration to the 193-entry audit, 44 Python methods, toolchain, lockfile, frozen RC1 or acceptance policy. No further speculative repair is included.
+
+**R2 SUBMITTED — fresh native compilation, full named audit, regression tests and evidence review pending.** No new mathematical declaration accepted until the gate passes. Batch 10B remains the accepted baseline.
