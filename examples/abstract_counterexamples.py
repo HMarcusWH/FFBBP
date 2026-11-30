@@ -515,5 +515,104 @@ class AbstractCounterexamples(unittest.TestCase):
                                  p(twice, lambda y: y == label))
 
 
+    def test_b10b_product_normalization_and_marginals(self):
+        from itertools import product
+        for wx in product(range(3), repeat=3):
+            if not sum(wx):
+                continue
+            xs = list(zip((0, 1, 0), wx))
+            for wy in product(range(3), repeat=2):
+                if not sum(wy):
+                    continue
+                ys = list(zip((0, 1), wy))
+                rows = [((x, y), a * b) for x, a in xs for y, b in ys]
+                m = sum(w for _, w in rows)
+                self.assertEqual(m, sum(wx) * sum(wy))
+                for a, b in product((0, 1), repeat=2):
+                    px = F(sum(w for x, w in xs if x == a), sum(wx))
+                    py = F(sum(w for y, w in ys if y == b), sum(wy))
+                    pxy = F(sum(w for z, w in rows if z == (a, b)), m)
+                    self.assertEqual(pxy, px * py)
+                    self.assertEqual(F(sum(w for z, w in rows if z[0] == a), m), px)
+                    self.assertEqual(F(sum(w for z, w in rows if z[1] == b), m), py)
+
+    def test_b10b_conditional_multiplication_and_null_rejection(self):
+        from itertools import product
+        for weights in product(range(3), repeat=4):
+            m = sum(weights)
+            if not m:
+                continue
+            rows = list(zip((0, 1, 0, 2), weights))
+            for b in (set(), {0}, {1, 2}, {0, 1, 2}, {9}):
+                bm = sum(w for x, w in rows if x in b)
+                restricted = [(x, w if x in b else 0) for x, w in rows]
+                self.assertEqual(sum(w for _, w in restricted), bm)
+                if bm == 0:
+                    with self.assertRaises(ZeroDivisionError):
+                        F(0, bm)
+                    continue
+                for a in (set(), {0, 1}, {2}, {0, 1, 2}):
+                    joint = F(sum(w for x, w in rows if x in a and x in b), m)
+                    conditional = F(sum(w for x, w in restricted if x in a), bm)
+                    self.assertEqual(F(bm, m) * conditional, joint)
+                    scaled = [(x, 7 * w) for x, w in restricted]
+                    self.assertEqual(F(sum(w for x, w in scaled if x in a), 7 * bm), conditional)
+                self.assertEqual(F(sum(w for x, w in restricted if x in b), bm), 1)
+
+    def test_b10b_weighted_expectation_operations(self):
+        from itertools import product
+        for weights in product(range(3), repeat=3):
+            m = sum(weights)
+            if not m:
+                continue
+            xs = list(zip((0, 2, 3), weights))
+            def e(rows, f):
+                return F(sum(w * f(x) for x, w in rows), sum(w for _, w in rows))
+            f, g = lambda x: x + 1, lambda x: x * x
+            self.assertEqual(e(xs, lambda x: f(x) + g(x)), e(xs, f) + e(xs, g))
+            self.assertEqual(e(xs, lambda x: 5), 5)
+            self.assertEqual(e(xs, lambda x: int(x == 2)), F(weights[1], m))
+            self.assertEqual(e([(x, 7*w) for x,w in xs], f), e(xs, f))
+            self.assertEqual(e([(f(x), w) for x,w in xs], g), e(xs, lambda x: g(f(x))))
+            ys = [(1, 2), (4, 3)]
+            joint = [((x, y), a*b) for x,a in xs for y,b in ys]
+            self.assertEqual(e(joint, lambda z: f(z[0])*g(z[1])), e(xs, f)*e(ys, g))
+
+    def test_b10b_pairwise_moment_identity_and_variance(self):
+        from itertools import product
+        for coords in product(range(4), repeat=3):
+            for weights in product(range(3), repeat=3):
+                rows = list(zip(coords, weights))
+                m = sum(weights)
+                s = sum(w*x for x,w in rows)
+                t = sum(w*x*x for x,w in rows)
+                pairs = sum(weights[i]*weights[j]*(coords[i]-coords[j])**2
+                            for i in range(3) for j in range(i+1,3))
+                self.assertEqual(m*t, s*s + pairs)
+                self.assertGreaterEqual(m*t, s*s)
+                if m:
+                    mean = F(s,m)
+                    centered = sum(F(w,m)*(F(x)-mean)**2 for x,w in rows)
+                    self.assertEqual(centered, F(m*t-s*s,m*m))
+                    self.assertEqual(centered, F(pairs,m*m))
+                    self.assertGreaterEqual(centered, 0)
+
+    def test_b10b_coordinate_scales(self):
+        for rows in ([(0,1),(3,2),(7,4)], [(5,2),(5,7)], [(0,0),(4,2),(9,0)]):
+            m = sum(w for _,w in rows)
+            s = sum(x*w for x,w in rows)
+            t = sum(x*x*w for x,w in rows)
+            for c in (1,2,3,7):
+                mean = F(s,m*c)
+                variance = F(m*t-s*s,m*m*c*c)
+                self.assertEqual(mean, sum(F(w,m)*F(x,c) for x,w in rows))
+                self.assertEqual(variance, sum(F(w,m)*(F(x,c)-mean)**2 for x,w in rows))
+                for k in (1,2,5):
+                    scaled = [(k*x,w) for x,w in rows]
+                    self.assertEqual(sum(x*w for x,w in scaled), k*s)
+                    self.assertEqual(sum(x*x*w for x,w in scaled), k*k*t)
+                    self.assertEqual(F(sum(x*w for x,w in scaled),m*k*c), mean)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

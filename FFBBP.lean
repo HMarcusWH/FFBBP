@@ -4,6 +4,7 @@ import FFBBP.Foundations.FiniteProbability
 import FFBBP.Foundations.PrefixLaws
 import FFBBP.Foundations.StatisticalLimits
 import FFBBP.Foundations.FiniteLaw
+import FFBBP.Foundations.FiniteMoments
 
 namespace FFBBP
 
@@ -624,5 +625,74 @@ end AbstractExamples
 #print axioms FiniteLaw.pushforwardCongr
 #print axioms FiniteLaw.pushforwardIdentity
 #print axioms FiniteLaw.pushforwardComposition
+
+#print axioms FiniteLaw.Arithmetic.repairAddCongr
+#print axioms FiniteLaw.Arithmetic.repairSubCancel
+#print axioms FiniteLaw.Arithmetic.repairSubSelfAdd
+#print axioms FiniteLaw.Arithmetic.repairSubZeroOfLe
+#print axioms FiniteLaw.Arithmetic.repairAddSubOfLe
+#print axioms FiniteLaw.Arithmetic.repairMulLeRight
+#print axioms FiniteLaw.Arithmetic.repairMulLeLeft
+#print axioms FiniteLaw.Arithmetic.repairMulAdd
+#print axioms FiniteLaw.Arithmetic.repairMulAssoc
+#print axioms FiniteLaw.Arithmetic.addFour
+#print axioms FiniteLaw.Arithmetic.addMul
+#print axioms FiniteLaw.Arithmetic.mulSwap
+#print axioms FiniteLaw.Arithmetic.mulLtRight
+#print axioms FiniteLaw.Arithmetic.cancelMulRight
+#print axioms FiniteLaw.Arithmetic.mulCongr
+#print axioms FiniteLaw.Arithmetic.mulRightSwap
+#print axioms FiniteLaw.Arithmetic.mulFour
+#print axioms FiniteLaw.Arithmetic.cancelMulEqRight
+#print axioms FiniteLaw.Arithmetic.positiveMulLeft
+#print axioms FiniteLaw.totalMassAppend
+#print axioms FiniteLaw.eventCountAppend
+#print axioms FiniteLaw.eventCountCongr
+#print axioms FiniteLaw.probabilityCongr
+#print axioms FiniteLaw.ratioMulOneRight
+#print axioms FiniteLaw.ratioMulOneLeft
+#print axioms FiniteLaw.rowMass
+#print axioms FiniteLaw.productMass
+#print axioms FiniteLaw.rowRectCount
+#print axioms FiniteLaw.productRectCount
+#print axioms FiniteLaw.productRectProbability
+#print axioms FiniteLaw.productMarginalLeft
+#print axioms FiniteLaw.productMarginalRight
+#print axioms FiniteLaw.restrictMass
+#print axioms FiniteLaw.restrictEventCount
+#print axioms FiniteLaw.conditionExists
+#print axioms FiniteLaw.nullConditionRejected
+#print axioms FiniteLaw.conditionProbability
+#print axioms FiniteLaw.conditionMultiplication
+#print axioms FiniteLaw.conditionCertain
+#print axioms FiniteLaw.conditioningPositiveCongr
+#print axioms FiniteLaw.conditionCongr
+#print axioms FiniteLaw.weightedSumCongr
+#print axioms FiniteLaw.weightedSumAppend
+#print axioms FiniteLaw.weightedSumConst
+#print axioms FiniteLaw.weightedSumAdd
+#print axioms FiniteLaw.weightedSumMulLeft
+#print axioms FiniteLaw.weightedSumScale
+#print axioms FiniteLaw.weightedSumMap
+#print axioms FiniteLaw.weightedSumIndicator
+#print axioms FiniteLaw.expectationIndicator
+#print axioms FiniteLaw.expectationConst
+#print axioms FiniteLaw.expectationAdd
+#print axioms FiniteLaw.expectationRescale
+#print axioms FiniteLaw.expectationPushforward
+#print axioms FiniteLaw.rowWeightedProduct
+#print axioms FiniteLaw.weightedSumProduct
+#print axioms FiniteLaw.expectationProduct
+#print axioms FiniteLaw.firstMomentScaleCoordinates
+#print axioms FiniteLaw.secondMomentScaleCoordinates
+#print axioms FiniteLaw.gapSquareIdentity
+#print axioms FiniteLaw.pairGapMomentIdentity
+#print axioms FiniteLaw.weightedMomentIdentity
+#print axioms FiniteLaw.weightedMomentOrder
+#print axioms FiniteLaw.varianceNumeratorPairwise
+#print axioms FiniteLaw.variancePairwise
+#print axioms FiniteLaw.varianceNonnegative
+#print axioms FiniteLaw.coordinateMeanScale
+#print axioms FiniteLaw.coordinateVarianceScale
 
 end FFBBP

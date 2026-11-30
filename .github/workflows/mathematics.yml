@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 78 named declarations and their axiom reports
+      - name: Check 146 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -145,7 +145,75 @@ jobs:
             FFBBP.FiniteLaw.pushforwardProbability \
             FFBBP.FiniteLaw.pushforwardCongr \
             FFBBP.FiniteLaw.pushforwardIdentity \
-            FFBBP.FiniteLaw.pushforwardComposition
+            FFBBP.FiniteLaw.pushforwardComposition \
+            FFBBP.FiniteLaw.Arithmetic.repairAddCongr \
+            FFBBP.FiniteLaw.Arithmetic.repairSubCancel \
+            FFBBP.FiniteLaw.Arithmetic.repairSubSelfAdd \
+            FFBBP.FiniteLaw.Arithmetic.repairSubZeroOfLe \
+            FFBBP.FiniteLaw.Arithmetic.repairAddSubOfLe \
+            FFBBP.FiniteLaw.Arithmetic.repairMulLeRight \
+            FFBBP.FiniteLaw.Arithmetic.repairMulLeLeft \
+            FFBBP.FiniteLaw.Arithmetic.repairMulAdd \
+            FFBBP.FiniteLaw.Arithmetic.repairMulAssoc \
+            FFBBP.FiniteLaw.Arithmetic.addFour \
+            FFBBP.FiniteLaw.Arithmetic.addMul \
+            FFBBP.FiniteLaw.Arithmetic.mulSwap \
+            FFBBP.FiniteLaw.Arithmetic.mulLtRight \
+            FFBBP.FiniteLaw.Arithmetic.cancelMulRight \
+            FFBBP.FiniteLaw.Arithmetic.mulCongr \
+            FFBBP.FiniteLaw.Arithmetic.mulRightSwap \
+            FFBBP.FiniteLaw.Arithmetic.mulFour \
+            FFBBP.FiniteLaw.Arithmetic.cancelMulEqRight \
+            FFBBP.FiniteLaw.Arithmetic.positiveMulLeft \
+            FFBBP.FiniteLaw.totalMassAppend \
+            FFBBP.FiniteLaw.eventCountAppend \
+            FFBBP.FiniteLaw.eventCountCongr \
+            FFBBP.FiniteLaw.probabilityCongr \
+            FFBBP.FiniteLaw.ratioMulOneRight \
+            FFBBP.FiniteLaw.ratioMulOneLeft \
+            FFBBP.FiniteLaw.rowMass \
+            FFBBP.FiniteLaw.productMass \
+            FFBBP.FiniteLaw.rowRectCount \
+            FFBBP.FiniteLaw.productRectCount \
+            FFBBP.FiniteLaw.productRectProbability \
+            FFBBP.FiniteLaw.productMarginalLeft \
+            FFBBP.FiniteLaw.productMarginalRight \
+            FFBBP.FiniteLaw.restrictMass \
+            FFBBP.FiniteLaw.restrictEventCount \
+            FFBBP.FiniteLaw.conditionExists \
+            FFBBP.FiniteLaw.nullConditionRejected \
+            FFBBP.FiniteLaw.conditionProbability \
+            FFBBP.FiniteLaw.conditionMultiplication \
+            FFBBP.FiniteLaw.conditionCertain \
+            FFBBP.FiniteLaw.conditioningPositiveCongr \
+            FFBBP.FiniteLaw.conditionCongr \
+            FFBBP.FiniteLaw.weightedSumCongr \
+            FFBBP.FiniteLaw.weightedSumAppend \
+            FFBBP.FiniteLaw.weightedSumConst \
+            FFBBP.FiniteLaw.weightedSumAdd \
+            FFBBP.FiniteLaw.weightedSumMulLeft \
+            FFBBP.FiniteLaw.weightedSumScale \
+            FFBBP.FiniteLaw.weightedSumMap \
+            FFBBP.FiniteLaw.weightedSumIndicator \
+            FFBBP.FiniteLaw.expectationIndicator \
+            FFBBP.FiniteLaw.expectationConst \
+            FFBBP.FiniteLaw.expectationAdd \
+            FFBBP.FiniteLaw.expectationRescale \
+            FFBBP.FiniteLaw.expectationPushforward \
+            FFBBP.FiniteLaw.rowWeightedProduct \
+            FFBBP.FiniteLaw.weightedSumProduct \
+            FFBBP.FiniteLaw.expectationProduct \
+            FFBBP.FiniteLaw.firstMomentScaleCoordinates \
+            FFBBP.FiniteLaw.secondMomentScaleCoordinates \
+            FFBBP.FiniteLaw.gapSquareIdentity \
+            FFBBP.FiniteLaw.pairGapMomentIdentity \
+            FFBBP.FiniteLaw.weightedMomentIdentity \
+            FFBBP.FiniteLaw.weightedMomentOrder \
+            FFBBP.FiniteLaw.varianceNumeratorPairwise \
+            FFBBP.FiniteLaw.variancePairwise \
+            FFBBP.FiniteLaw.varianceNonnegative \
+            FFBBP.FiniteLaw.coordinateMeanScale \
+            FFBBP.FiniteLaw.coordinateVarianceScale
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

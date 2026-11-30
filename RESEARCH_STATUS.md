@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 10A accepted and merged; 78 named axiom-free reports and 34 tests.**
+**30 November 2026 — Batch 10B submitted; Batch 10A remains the accepted baseline.**
 
 | Area | Status |
 | --- | --- |
@@ -25,6 +25,7 @@
 | Batch 9 candidates | [Batch 9 R1 acceptance](verification/ABSTRACT_BATCH9.md): explicit factor type repaired elaboration; 41/41 reports, 164 build jobs and 29 Python methods passed; locally verified archive; [PR #5](https://github.com/HMarcusWH/FFBBP/pull/5) merged at 364578697f0bc22913c422611890046405103f50 |
 | Next construction campaign | [Batch 10 plan](verification/BATCH10_PLAN.md): finite probability bridge in four independently gated stages; 10A accepted; 10B next, 10C/10D planned. |
 | Batch 10A acceptance | [10A register](verification/ABSTRACT_BATCH10A.md): 37 new declarations, four scoped proof families; 78/78 axiom-free reports, 165 build jobs, 34/34 tests. [PR #6](https://github.com/HMarcusWH/FFBBP/pull/6) merged at edfce779591897c372a9c9f70d258c11a1f30ee0; replay pending. Existing 40-group inventory unchanged. |
+| Batch 10B candidates | [10B register](verification/ABSTRACT_BATCH10B.md): 68 added named declarations (including reusable arithmetic support), 146 total strict reports and 39 tests required. Four scoped proof families, draft pending verification and Batch 10A replay. |
 | Abstract formalization scope | [G08 R1 proof register](verification/G08_R1_PROOF_REGISTER.md) and Batches 2–9: fixed examples, finite-count and structural propositions. Quotient, conditional-moment, cylinder-operation and score-perturbation premises remain explicit. Full analytical proof gaps tracked in [remaining build roadmap](verification/REMAINING_BUILD.md) |
 | Claim reconciliation | [G11 register](verification/G11_CLAIM_RECONCILIATION.md): historical baseline retained; sixteen sections with Lean evidence, fifteen also with Python evidence; M17 synthesis only |
 | Statement-level inventory | [Abstract statement inventory](verification/ABSTRACT_STATEMENT_INVENTORY.md): 40 editorial groups; 30 L+T, 10 L-only, 0 T-only, 0 prose; 40/40 corresponding Lean evidence; partial scopes retained |
