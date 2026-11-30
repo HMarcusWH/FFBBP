@@ -324,5 +324,82 @@ class AbstractCounterexamples(unittest.TestCase):
             self.assertLess(F(1, k + 1), F(1, k))
 
 
+    def test_m07_misspecified_growth_counts(self):
+        for k in range(11):
+            for h in range(3 * k + 1):
+                for t in range(2 * k, 2 * k + 5):
+                    ratio = F(3, 4) ** h * 2 ** t
+                    self.assertGreaterEqual(ratio, F(27, 16) ** k)
+        for n in range(1, 17):
+            h = t = n
+            self.assertEqual(F(3, 4) ** h * 2 ** t, F(3, 2) ** n)
+
+    def test_m11_binary_common_limit_bound(self):
+        from itertools import product
+        for n in range(1, 4):
+            words = list(product((0, 1), repeat=n))
+            for delta in (F(1, 8), F(1, 32), F(1, 128)):
+                laws = []
+                for p in (F(1, 2) - delta, F(1, 2) + delta):
+                    laws.append([p ** sum(w) * (1 - p) ** (n - sum(w))
+                                 for w in words])
+                neutral = [F(1, 2) ** n] * len(words)
+                eps = max(sum(abs(x - y) for x, y in zip(law, neutral)) / 2
+                          for law in laws)
+                for rule in product((0, 1), repeat=len(words)):
+                    errors = [sum(m for a, m in zip(rule, law) if a != i)
+                              for i, law in enumerate(laws)]
+                    self.assertGreaterEqual(max(errors), F(1, 2) - eps)
+                self.assertEqual(sum(laws[0]) / 2, F(1, 2))
+
+    def test_m12_common_limit_score_bound(self):
+        from random import Random
+        rng = Random(912)
+        for k in range(1, 12):
+            for _ in range(30):
+                raw = [rng.randrange(1, 9) for _ in range(k)]
+                scores = [F(x, sum(raw)) for x in raw]
+                eps = F(rng.randrange(0, 5), 20)
+                perturbed = [min(F(1), s + eps) for s in scores]
+                self.assertEqual(sum(scores), 1)
+                self.assertGreaterEqual(max(1 - s for s in perturbed),
+                                        1 - F(1, k) - eps)
+                self.assertEqual(F(1, k) + F(k - 1, k), 1)
+
+    def test_m12_three_label_bound(self):
+        from itertools import product
+        for n in (1, 2):
+            words = list(product((0, 1), repeat=n))
+            for delta in (F(1, 8), F(1, 32), F(1, 128)):
+                params = [F(1, 2) - delta, F(1, 2), F(1, 2) + delta]
+                self.assertLess(params[0], params[1])
+                self.assertLess(params[1], params[2])
+                laws = [[p ** sum(w) * (1 - p) ** (n - sum(w)) for w in words]
+                        for p in params]
+                eps = max(sum(abs(x - y) for x, y in zip(law, laws[1])) / 2
+                          for law in laws)
+                for rule in product(range(3), repeat=len(words)):
+                    errors = [sum(m for a, m in zip(rule, law) if a != i)
+                              for i, law in enumerate(laws)]
+                    self.assertGreaterEqual(max(errors), F(2, 3) - eps)
+                self.assertEqual(F(1, 3) + F(2, 3), 1)
+
+    def test_m15_coverage_diameter_counts(self):
+        from itertools import product
+        for both, a, b, neither in product(range(4), repeat=4):
+            d = both + a + b + neither
+            if not d:
+                continue
+            alpha = max(a + neither, b + neither)
+            if 2 * alpha >= d:
+                continue
+            for gap in range(5):
+                # Joint-inclusion outcomes have diameter at least gap.
+                moment = both * gap + a * 2 + b
+                self.assertGreaterEqual(F(both, d), 1 - F(2 * alpha, d))
+                self.assertGreaterEqual(F(moment, d),
+                                        (1 - F(2 * alpha, d)) * gap)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
