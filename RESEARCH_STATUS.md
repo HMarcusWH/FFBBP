@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 8 R1 accepted and merged; finite prefix and conditional-law evidence reconciled.**
+**30 November 2026 — Batch 9 R1 elaboration repair submitted; Batch 8 R1 accepted and replayed.**
 
 | Area | Status |
 | --- | --- |
@@ -22,6 +22,7 @@
 | Batch 6 structural candidates | [Batch 6 acceptance](verification/ABSTRACT_BATCH6.md): five generic structural propositions, 26/26 axiom-free reports, 161 successful build jobs, 15 Python methods passed; downloaded archive and lockfile verified; [PR #2](https://github.com/HMarcusWH/FFBBP/pull/2) merged at 855f9c2f61d62ef0879cf169e6ec7f8a8dc41143; explicit quotient premises retained |
 | Batch 7 candidates | [Batch 7 R1 acceptance](verification/ABSTRACT_BATCH7.md): initial compiler failure repaired without statement changes; 32/32 axiom-free, 162 build jobs, 21 Python tests passed; evidence rehashed; [PR #3](https://github.com/HMarcusWH/FFBBP/pull/3) merged at b4b4c9b2d9ce4f1beac174960e557fcd046b57f0 |
 | Batch 8 candidates | [Batch 8 R1 acceptance](verification/ABSTRACT_BATCH8.md): parser repair only; 36/36 named axiom-free reports, 163 build jobs and 24 Python methods passed; downloaded evidence rehashed; [PR #4](https://github.com/HMarcusWH/FFBBP/pull/4) merged at 400db82370372d117689ee9b1bd1f180fe7f3a97 |
+| Batch 9 candidates | [Batch 9 register](verification/ABSTRACT_BATCH9.md): initial compilation failed at one implicit-factor inference site; all 29 Python methods passed. R1 types the positive cancellation factor explicitly and integrates accepted Batch 8. Native verification and evidence pending; accepted inventory remains 35/40. |
 | Abstract formalization scope | [G08 R1 proof register](verification/G08_R1_PROOF_REGISTER.md) and Batches 2–8: fixed examples, finite-count and structural propositions. Quotient, conditional-moment and cylinder-operation premises explicit; full product sigma-algebra generation and general real/measure-theoretic results remain outside scope |
 | Claim reconciliation | [G11 register](verification/G11_CLAIM_RECONCILIATION.md): historical baseline retained; fifteen sections with Lean evidence, fourteen also with Python evidence; two prose/synthesis only |
 | Statement-level inventory | [Abstract statement inventory](verification/ABSTRACT_STATEMENT_INVENTORY.md): 40 editorial groups; 25 L+T, 10 L-only, 0 T-only, 5 prose; 35/40 corresponding Lean evidence; partial scopes retained |

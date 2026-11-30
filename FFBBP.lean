@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Basic
 import FFBBP.Foundations.Structural
 import FFBBP.Foundations.FiniteProbability
 import FFBBP.Foundations.PrefixLaws
+import FFBBP.Foundations.StatisticalLimits
 
 namespace FFBBP
 
@@ -578,5 +579,11 @@ end AbstractExamples
 #print axioms PrefixLaws.m02_cylinderDynkinUniqueness
 #print axioms PrefixLaws.m02_conditionalLawAgreement
 #print axioms MetricExamples.m05_diracMetricSeparation
+
+#print axioms StatisticalLimits.m07_misspecifiedGrowthCounts
+#print axioms StatisticalLimits.m11_binaryCommonLimitBound
+#print axioms StatisticalLimits.m12_commonLimitScoreBound
+#print axioms StatisticalLimits.m12_threeLabelBound
+#print axioms StatisticalLimits.m15_coverageDiameterCounts
 
 end FFBBP
