@@ -8,6 +8,7 @@ import FFBBP.Foundations.FiniteMoments
 import FFBBP.Foundations.SamplingMoments
 import FFBBP.Foundations.ConditionalGroups
 import FFBBP.Foundations.ConditionalHistory
+import FFBBP.Foundations.VariationProperties
 
 namespace FFBBP
 
@@ -860,5 +861,86 @@ end AbstractExamples
 #print axioms ConditionalHistory.mixtureWithin
 #print axioms ConditionalHistory.mixtureBetween
 #print axioms ConditionalHistory.mixtureTotal
+
+#print axioms FiniteSupport.insertOccurs
+#print axioms FiniteSupport.insertDistinct
+#print axioms FiniteSupport.supportDistinct
+#print axioms FiniteSupport.supportExact
+#print axioms FiniteSupport.inputAppend
+#print axioms FiniteSupport.commonSupportDistinct
+#print axioms FiniteSupport.commonSupportExact
+#print axioms FiniteSupport.commonSupportCoversLeft
+#print axioms FiniteSupport.commonSupportCoversRight
+#print axioms FiniteSupport.atomProbabilityCount
+#print axioms FiniteSupport.absentAtomCount
+#print axioms FiniteSupport.sumOnCongr
+#print axioms FiniteSupport.sumOnLe
+#print axioms FiniteSupport.sumOnAdd
+#print axioms FiniteSupport.sumOnMulRight
+#print axioms FiniteSupport.sumOnMulLeft
+#print axioms FiniteSupport.sumOnZero
+#print axioms FiniteSupport.singleContribution
+#print axioms FiniteSupport.aggregateWeighted
+#print axioms FiniteSupport.aggregateMass
+#print axioms FiniteSupport.aggregateEvent
+#print axioms FiniteSupport.commonDenPositive
+#print axioms FiniteSupport.commonCountMass
+#print axioms FiniteSupport.commonCountWeighted
+#print axioms FiniteSupport.commonCountEvent
+#print axioms FiniteSupport.commonSupportMasses
+#print axioms FiniteVariation.pointBalance
+#print axioms FiniteVariation.pointUpper
+#print axioms FiniteVariation.excessBalance
+#print axioms FiniteVariation.excessBound
+#print axioms FiniteVariation.l1Excess
+#print axioms FiniteVariation.l1Balanced
+#print axioms FiniteVariation.weightedExcessBound
+#print axioms FiniteVariation.commonCountsBalanced
+#print axioms FiniteVariation.variationOnHalfL1
+#print axioms FiniteVariation.variationHalfL1
+#print axioms FiniteVariation.variationOnNonnegative
+#print axioms FiniteVariation.variationOnUnitBound
+#print axioms FiniteVariation.variationOnSymmetry
+#print axioms FiniteVariation.scoreOnAgreement
+#print axioms FiniteVariation.boundedExpectationOn
+#print axioms FiniteVariation.boundedExpectation
+#print axioms FiniteVariation.eventScoreAgreement
+#print axioms FiniteVariation.eventUpperOn
+#print axioms FiniteVariation.eventUpper
+#print axioms FiniteVariation.positiveEventPoint
+#print axioms FiniteVariation.positiveEventCounts
+#print axioms FiniteVariation.eventAttainmentOn
+#print axioms FiniteVariation.eventAttainment
+#print axioms VariationProperties.ratioAddLE
+#print axioms VariationProperties.ratioAddComm
+#print axioms VariationProperties.ratioAddAssoc
+#print axioms VariationProperties.ratioAddCancelLeft
+#print axioms VariationProperties.variationOnIndependent
+#print axioms VariationProperties.variationSymmetry
+#print axioms VariationProperties.variationNonnegative
+#print axioms VariationProperties.variationUnitBound
+#print axioms VariationProperties.eventLower
+#print axioms VariationProperties.eventTwoSided
+#print axioms VariationProperties.variationLeast
+#print axioms VariationProperties.variationCharacterization
+#print axioms VariationProperties.variationZeroOfAgreement
+#print axioms VariationProperties.agreementOfVariationZero
+#print axioms VariationProperties.variationZeroIff
+#print axioms VariationProperties.variationReflexive
+#print axioms VariationProperties.boundedExpectationBoth
+#print axioms VariationProperties.indicatorAttainment
+#print axioms VariationProperties.boundedExpectationAgreement
+#print axioms VariationProperties.variationTriangle
+#print axioms VariationProperties.variationPushforward
+#print axioms VariationProperties.variationCongr
+#print axioms VariationProperties.variationRescale
+#print axioms VariationProperties.splitHeadVariation
+#print axioms VariationProperties.zeroPadAgreement
+#print axioms VariationProperties.zeroPadVariation
+#print axioms VariationProperties.swapHeadAgreement
+#print axioms VariationProperties.swapHeadVariation
+#print axioms VariationProperties.toyOverlapVariation
+#print axioms VariationProperties.toyDisjointVariation
+#print axioms VariationProperties.toyEquivalentVariation
 
 end FFBBP

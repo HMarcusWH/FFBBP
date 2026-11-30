@@ -1025,5 +1025,147 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertNotEqual(F(1),F(1,4)+F(1,4))
 
 
+    @staticmethod
+    def _b11a_support(rows):
+        keys = []
+        for x,_ in reversed(rows):
+            if x not in keys:
+                keys.append(x)
+        return keys
+
+    @staticmethod
+    def _b11a_counts(left,right):
+        keys = AbstractCounterexamples._b11a_support(left+right)
+        m = sum(w for _,w in left)
+        n = sum(w for _,w in right)
+        return keys,[(x,n*sum(w for y,w in left if x==y),
+                          m*sum(w for y,w in right if x==y)) for x in keys],m*n
+
+    @staticmethod
+    def _b11a_tv(left,right):
+        _,rows,d = AbstractCounterexamples._b11a_counts(left,right)
+        return F(sum(max(p-q,0) for _,p,q in rows),d)
+
+    def test_b11a_distinct_support_and_accounting(self):
+        from itertools import product
+        from collections import Counter
+        self.assertEqual(self._b11a_support([]),[])
+        for labels in product(range(3),repeat=3):
+            for weights in product(range(3),repeat=3):
+                rows=list(zip(labels,weights))
+                keys=self._b11a_support(rows)
+                self.assertEqual(len(keys),len(set(keys)))
+                self.assertEqual(set(keys),set(labels))
+                direct=Counter()
+                for x,w in rows:
+                    direct[x]+=w
+                for f in (lambda x: 1,lambda x: x,lambda x: x*x+1):
+                    self.assertEqual(sum(sum(w for y,w in rows if x==y)*f(x) for x in keys),
+                                     sum(w*f(x) for x,w in rows))
+                    self.assertEqual(sum(direct[x]*f(x) for x in keys),
+                                     sum(w*f(x) for x,w in rows))
+                self.assertEqual(sum(w for x,w in rows if x==9),0)
+
+    def test_b11a_common_denominator_and_balanced_excess(self):
+        from itertools import product
+        from collections import Counter
+        for wa in product(range(3),repeat=3):
+            if not sum(wa):
+                continue
+            l=list(zip((0,0,1),wa))
+            for wb in product(range(3),repeat=2):
+                if not sum(wb):
+                    continue
+                r=list(zip((0,2),wb))
+                keys,rows,d=self._b11a_counts(l,r)
+                self.assertEqual(sum(p for _,p,_ in rows),d)
+                self.assertEqual(sum(q for _,_,q in rows),d)
+                plus=sum(max(p-q,0) for _,p,q in rows)
+                minus=sum(max(q-p,0) for _,p,q in rows)
+                self.assertEqual(plus,minus)
+                self.assertEqual(sum(abs(p-q) for _,p,q in rows),2*plus)
+                self.assertTrue(0<=plus<=d)
+                a,b=Counter(),Counter()
+                for x,w in l:
+                    a[x]+=F(w,sum(wa))
+                for x,w in r:
+                    b[x]+=F(w,sum(wb))
+                oracle=sum(abs(a[x]-b[x]) for x in set(a)|set(b))/2
+                self.assertEqual(F(plus,d),oracle)
+                self.assertEqual(self._b11a_tv(l,r),self._b11a_tv(r,l))
+
+    def test_b11a_event_characterization_and_indicator_witness(self):
+        from itertools import product
+        for wa in product(range(3),repeat=3):
+            if not sum(wa):
+                continue
+            l=list(zip((0,1,1),wa))
+            for wb in product(range(3),repeat=2):
+                if not sum(wb):
+                    continue
+                r=list(zip((0,2),wb))
+                keys,rows,d=self._b11a_counts(l,r)
+                tv=self._b11a_tv(l,r)
+                def delta(event):
+                    return (F(sum(w for x,w in l if x in event),sum(wa))-
+                            F(sum(w for x,w in r if x in event),sum(wb)))
+                deltas=[delta({x for x,b in zip(keys,bits) if b})
+                        for bits in product((False,True),repeat=len(keys))]
+                self.assertEqual(max(deltas),tv)
+                self.assertEqual(max(map(abs,deltas)),tv)
+                event={x for x,p,q in rows if q<=p}
+                self.assertEqual(delta(event),tv)
+                self.assertEqual(tv==0,all(v==0 for v in deltas))
+
+    def test_b11a_bounded_expectations(self):
+        from itertools import product
+        for wa in product(range(3),repeat=3):
+            if not sum(wa):
+                continue
+            l=list(zip((0,0,1),wa))
+            for wb in product(range(3),repeat=2):
+                if not sum(wb):
+                    continue
+                r=list(zip((1,2),wb))
+                tv=self._b11a_tv(l,r)
+                for c in (1,2,3):
+                    for vals in product(range(c+1),repeat=3):
+                        pl=F(sum(w*vals[x] for x,w in l),sum(wa)*c)
+                        pr=F(sum(w*vals[x] for x,w in r),sum(wb)*c)
+                        self.assertLessEqual(abs(pl-pr),tv)
+                keys,rows,d=self._b11a_counts(l,r)
+                f={x:int(q<=p) for x,p,q in rows}
+                self.assertEqual(F(sum(w*f[x] for x,w in l),sum(wa))-
+                                 F(sum(w*f[x] for x,w in r),sum(wb)),tv)
+
+    def test_b11a_triangle_and_common_pushforward(self):
+        from itertools import product
+        laws=[list(zip(range(3),w)) for w in product(range(3),repeat=3) if sum(w)]
+        for l in laws:
+            for r in laws:
+                tv=self._b11a_tv(l,r)
+                for j in laws:
+                    self.assertLessEqual(tv,self._b11a_tv(l,j)+self._b11a_tv(j,r))
+                for f in product(range(2),repeat=3):
+                    lp=[(f[x],w) for x,w in l]
+                    rp=[(f[x],w) for x,w in r]
+                    self.assertLessEqual(self._b11a_tv(lp,rp),tv)
+
+    def test_b11a_representation_invariance_and_boundaries(self):
+        l=[(0,1),(0,1),(1,2),(3,0)]
+        r=[(0,1),(2,2)]
+        tv=self._b11a_tv(l,r)
+        self.assertEqual(tv,F(2,3))
+        self.assertEqual(self._b11a_tv(l,[(4,3)]),1)
+        self.assertEqual(self._b11a_tv(l,[(1,6),(0,6),(5,0)]),0)
+        self.assertEqual(self._b11a_tv(l,l),0)
+        for a,b in ((1,1),(2,7),(9,3)):
+            self.assertEqual(self._b11a_tv([(x,a*w) for x,w in l],
+                                          [(x,b*w) for x,w in r]),tv)
+        self.assertEqual(self._b11a_tv(list(reversed(l)),list(reversed(r))),tv)
+        self.assertEqual(self._b11a_tv([(9,0)]+l,[(8,0)]+r),tv)
+        self.assertEqual(self._b11a_tv([(0,2),(1,2)],r),tv)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
