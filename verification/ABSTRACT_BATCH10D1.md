@@ -24,3 +24,26 @@ Four new exact Fraction/finite-grid methods cover recursive grouping against an 
 SUBMITTED — 30 new named theorem candidates, 223 required exact empty-axiom reports, 48 Python test methods. Require native compilation, full named audit, regression tests, local artifact verification, tested-tree matching, merge and main replay. All new public theorem candidates included in the exact audit; private helper dependency chains are covered by the named endpoints. No new proof accepted until these gates pass.
 
 This is only the first stage of Batch 10D. D05–D12 (common positive factors, actual conditional-mean law, tower identity, normalized within/between variance, outer-history theorem and boundary mixture) remain separate proof obligations for 10D.2. M06.01 and M06.02 are not yet upgraded to the full finite conditional-total-variance theorem. Original 40-group inventory and publication scope remain unchanged; no license or release granted.
+
+## R1 strict axiom-dependency repair — 2026-11-30
+
+[Initial run 46438052892](https://github.com/HMarcusWH/FFBBP/actions/runs/46438052892) on head 9a121459f88255022f112b01466a04dd31fafbf7 completed 172 Lean build jobs. Python job 141915268787 passed all 48 methods under Python 3.14.4. Lean job 141915268980 produced all 223 named reports, of which 211 were empty-axiom and 12 reported exactly [propext, Quot.sound]. All earlier 193 accepted reports remained exact and empty-axiom. The new group-accounting definitions compiled successfully; the failure was the strict axiom audit, not a compiler error.
+
+[Failed audit artifact 15388127307](https://github.com/HMarcusWH/FFBBP/actions/runs/46438052892/artifacts/15388127307) has provider-reported size 6328 bytes and SHA-256 `75528b4b6ce49c1f7533cacb1a162b51d214cb0407abbce3307c26c0cdbd9aeb`. The complete 223-line failed report was reconstructed exactly from the hosted compiler log in root audit order and retained as [BATCH10D1_INITIAL_AXIOM_REPORT.txt](evidence/BATCH10D1_INITIAL_AXIOM_REPORT.txt), Git blob `669b97e5d9847b0c23dd9295cd03aa01088bb1d6`. Unlike a successful report, it explicitly retains all twelve nonempty dependency lists:
+
+- FFBBP.ConditionalGroups.lookupInsert
+- FFBBP.ConditionalGroups.lookupGrouped
+- FFBBP.ConditionalGroups.groupedOccurrenceRows
+- FFBBP.ConditionalGroups.lookupWeightedRestriction
+- FFBBP.ConditionalGroups.lookupEventCount
+- FFBBP.ConditionalGroups.lookupMass
+- FFBBP.ConditionalGroups.groupPositiveIff
+- FFBBP.ConditionalGroups.groupNullRejected
+- FFBBP.ConditionalGroups.groupConditionalMass
+- FFBBP.ConditionalGroups.groupConditionalAgreement
+- FFBBP.ConditionalGroups.groupConditionalExpectation
+- FFBBP.ConditionalGroups.groupLabelProbability
+
+The earliest affected declaration is lookupInsert; the remaining eleven depend directly or transitively on it. Its four simp only invocations are the suspected origin of the dependencies. R1 retains the original statement, induction, decidable-equality cases and all definitions. Each of the four simplifier calls is replaced by explicit branch equalities using if_pos/if_neg, congrArg, a calc chain, and the original induction hypothesis where applicable. These are explicit proof terms, with no simplifier or propositional-equivalence rewrite. Reversing the four exact substitutions reproduces original ConditionalGroups.lean Git blob d292dfda91d27847742f4699c4b4d8bdfccdfe03. All 30 new theorem names and statements, every other proof body, all accepted modules, root audit list, workflow, Python methods, toolchain, lockfile and frozen RC1 are unchanged.
+
+**R1 SUBMITTED — require fresh compilation and all 223 named axiom-free reports and 48 regression methods.** The suspected dependency source is not confirmed until the repaired audit passes. No new theorem acceptance, policy exception or merge authorized by this record.

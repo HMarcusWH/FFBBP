@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 10D.1 conditional-group candidates submitted; Batch 10C R2 remains the accepted baseline.**
+**30 November 2026 — Batch 10D.1 R1 strict-axiom repair submitted; Batch 10C R2 remains the accepted baseline.**
 
 | Area | Status |
 | --- | --- |
@@ -27,7 +27,7 @@
 | Batch 10A acceptance | [10A register](verification/ABSTRACT_BATCH10A.md): 37 new declarations, four scoped proof families; 78/78 axiom-free reports, 165 build jobs, 34/34 tests. [PR #6](https://github.com/HMarcusWH/FFBBP/pull/6) merged at edfce779591897c372a9c9f70d258c11a1f30ee0; main replay passed and reconciled. Existing 40-group inventory unchanged. |
 | Batch 10B acceptance | [10B register](verification/ABSTRACT_BATCH10B.md): 68 added declarations including 19 reusable arithmetic helpers, four scoped mathematical families; 146/146 named axiom-free reports, 169 build jobs, 39/39 tests. [PR #7](https://github.com/HMarcusWH/FFBBP/pull/7) merged at 8d40266e4c78ed947d58d4454cd7dc6967e26725; main replay passed and reconciled. |
 | Batch 10C R2 acceptance | [10C register](verification/ABSTRACT_BATCH10C.md): 47 added declarations (34 sampling, 13 arithmetic support); R1 and R2 proof-body repairs retained every statement; 193/193 named axiom-free reports, 171 build jobs, 44/44 tests. [PR #8](https://github.com/HMarcusWH/FFBBP/pull/8) merged at 4581fa4007a12971b25795f2f8c4f34830f698ce; main replay passed and reconciled. |
-| Batch 10D.1 candidates | [Conditional-group register](verification/ABSTRACT_BATCH10D1.md): 30 new named candidates for D01–D04, 223 total exact axiom reports and 48 Python methods required. Common-scale, tower and total variance D05–D12 deferred to 10D.2; no new proof accepted before native gates. |
+| Batch 10D.1 candidates | [Conditional-group register](verification/ABSTRACT_BATCH10D1.md): 30 new named candidates for D01–D04; initial build passed (172 jobs), Python 48/48, strict audit 211/223; twelve nonempty reports trace to lookupInsert. R1 replaces only its four simplifier calls by explicit equality proofs. All 223 exact empty-axiom reports and 48 Python methods remain required. D05–D12 deferred to 10D.2; fresh native evidence pending. |
 | Abstract formalization scope | [G08 R1 proof register](verification/G08_R1_PROOF_REGISTER.md) and Batches 2–10C: fixed examples, finite-count and structural propositions plus normalized finite laws, products, conditioning, weighted moment inequality, independent-sum variance and arbitrary-n rational Bernoulli sampling moments. Conditional total variance from joint weights, general real/analytic extensions, quotient, cylinder-operation and score-perturbation gaps remain explicit. Full analytical proof gaps tracked in [remaining build roadmap](verification/REMAINING_BUILD.md) |
 | Claim reconciliation | [G11 register](verification/G11_CLAIM_RECONCILIATION.md): historical baseline retained; sixteen sections with Lean evidence, fifteen also with Python evidence; M17 synthesis only |
 | Statement-level inventory | [Abstract statement inventory](verification/ABSTRACT_STATEMENT_INVENTORY.md): 40 editorial groups; 30 L+T, 10 L-only, 0 T-only, 0 prose; 40/40 corresponding Lean evidence; partial scopes retained |

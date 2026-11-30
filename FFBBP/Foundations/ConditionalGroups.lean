@@ -127,17 +127,64 @@ theorem lookupInsert {G : Type u} [DecidableEq G] (k g : G)
       cases (inferInstance : Decidable (k = g)) with
       | isTrue hk =>
         have hka : k = a.key := hk.trans h
-        simp only [insertGroup, if_pos h, lookupRows, if_pos hka, if_pos hk]
+        have hi : insertGroup g r (a :: as) =
+            (⟨a.key, r :: a.rows⟩ : Group G) :: as :=
+          if_pos h
+        have hl : lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) =
+            r :: a.rows :=
+          if_pos hka
+        have ho : lookupRows k (a :: as) = a.rows := if_pos hka
+        calc
+          _ = lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) :=
+            congrArg (lookupRows k) hi
+          _ = r :: a.rows := hl
+          _ = r :: lookupRows k (a :: as) :=
+            congrArg (fun rs : List (Nat × Nat) => r :: rs) ho.symm
+          _ = _ := (if_pos hk).symm
       | isFalse hk =>
         have hka : k ≠ a.key := fun he => hk (he.trans h.symm)
-        simp only [insertGroup, if_pos h, lookupRows, if_neg hka, if_neg hk]
+        have hi : insertGroup g r (a :: as) =
+            (⟨a.key, r :: a.rows⟩ : Group G) :: as :=
+          if_pos h
+        have hl : lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) =
+            lookupRows k as :=
+          if_neg hka
+        have ho : lookupRows k (a :: as) = lookupRows k as := if_neg hka
+        calc
+          _ = lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) :=
+            congrArg (lookupRows k) hi
+          _ = lookupRows k as := hl
+          _ = lookupRows k (a :: as) := ho.symm
+          _ = _ := (if_neg hk).symm
     | isFalse h =>
       cases (inferInstance : Decidable (k = a.key)) with
       | isTrue hka =>
         have hk : k ≠ g := fun he => h (he.symm.trans hka)
-        simp only [insertGroup, if_neg h, lookupRows, if_pos hka, if_neg hk]
+        have hi : insertGroup g r (a :: as) = a :: insertGroup g r as :=
+          if_neg h
+        have hl : lookupRows k (a :: insertGroup g r as) = a.rows :=
+          if_pos hka
+        have ho : lookupRows k (a :: as) = a.rows := if_pos hka
+        calc
+          _ = lookupRows k (a :: insertGroup g r as) :=
+            congrArg (lookupRows k) hi
+          _ = a.rows := hl
+          _ = lookupRows k (a :: as) := ho.symm
+          _ = _ := (if_neg hk).symm
       | isFalse hka =>
-        simp only [insertGroup, if_neg h, lookupRows, if_neg hka, ih]
+        have hi : insertGroup g r (a :: as) = a :: insertGroup g r as :=
+          if_neg h
+        have hl : lookupRows k (a :: insertGroup g r as) =
+            lookupRows k (insertGroup g r as) :=
+          if_neg hka
+        have ho : lookupRows k (a :: as) = lookupRows k as := if_neg hka
+        calc
+          _ = lookupRows k (a :: insertGroup g r as) :=
+            congrArg (lookupRows k) hi
+          _ = lookupRows k (insertGroup g r as) := hl
+          _ = (if k = g then r :: lookupRows k as else lookupRows k as) := ih
+          _ = _ := congrArg (fun rs : List (Nat × Nat) =>
+            if k = g then r :: rs else rs) ho.symm
 
 theorem lookupGrouped {G : Type u} [DecidableEq G] (k : G)
     (xs : List ((G × Nat) × Nat)) :
