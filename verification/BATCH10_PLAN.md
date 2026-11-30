@@ -66,3 +66,5 @@ Batch 11 depends on this bridge for score inequalities and product-law decision 
 10A accepted and merged: [37 finite-law declarations](ABSTRACT_BATCH10A.md), 78 named reports and 34 tests; main replay pending at reconciliation. 10B next. 10C and 10D remain planned. No change to the original 40-group inventory or foundational policy.
 
 10A post-merge replay passed: [run 46406656806](https://github.com/HMarcusWH/FFBBP/actions/runs/46406656806), 78 reports and 34 tests; verified archive and identical report/manifest bytes recorded in [10A acceptance](ABSTRACT_BATCH10A.md). 10B implementation is submitted separately as [draft PR #7](https://github.com/HMarcusWH/FFBBP/pull/7), not accepted pending its native verification.
+
+10B accepted and merged: [68 added declarations](ABSTRACT_BATCH10B.md), including 19 reusable arithmetic helpers; 146 exact axiom-free reports and 39 Python methods, 169 build jobs. 10A replay is closed. 10B replay pending at this reconciliation. 10C implementation is now specified in [the detailed sampling-moment plan](BATCH10C_PLAN.md), with 10D remaining separate. No new 10C proofs have been implemented or accepted.
