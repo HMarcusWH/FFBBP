@@ -60,3 +60,7 @@ For each stage: freeze the statement/assumption map; implement on a draft branch
 Start with 10A only. 10B establishes reusable product and moment machinery, after which 10C and 10D can be developed with separate gates. If a stage fails the strict axiom audit, isolate the dependency and repair the earliest helper without weakening a theorem. If a proposed definition cannot support constructive proof under the existing policy, report the design blocker before altering the scope.
 
 Batch 11 depends on this bridge for score inequalities and product-law decision bounds. Batches 12–15, maintenance migrations, complete project/library-wide dependency audit, independent human review/reproduction and licensing remain separate. The original private runtime and project-specific obligations are outside this roadmap. Frozen 0.1.0-rc.1 remains unchanged. This plan is not a new candidate edition or license grant.
+
+## Stage tracking — 2026-11-30
+
+10A accepted and merged: [37 finite-law declarations](ABSTRACT_BATCH10A.md), 78 named reports and 34 tests; main replay pending at reconciliation. 10B next. 10C and 10D remain planned. No change to the original 40-group inventory or foundational policy.

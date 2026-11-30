@@ -44,4 +44,6 @@ Acceptance requires exact theorem-to-prose comparison, audited assumptions, and 
 
 This roadmap does not assess or authorize migration of the historical private runtime, original project-specific mathematical obligations, data, or operational components. Their qualification and release decisions are separate; public group coverage is not evidence of scientific validation or operational readiness.
 
-Recommended next work: start the four-stage [Batch 10 implementation plan](BATCH10_PLAN.md), maintaining a per-claim obligation register as each stage is implemented. The broader statement-gap audit remains open. Preserve the accepted zero-axiom baseline throughout.
+Recommended next work: continue with 10B in the four-stage [Batch 10 implementation plan](BATCH10_PLAN.md), maintaining a per-claim obligation register as each stage is implemented. The broader statement-gap audit remains open. Preserve the accepted zero-axiom baseline throughout.
+
+Batch 10A has been [accepted and merged](ABSTRACT_BATCH10A.md). The next product, conditional and moment layer must build on its verified finite-law interface.
