@@ -108,3 +108,8 @@ No formalization of model-specific methods, new operational code, or migration o
 ## Batch 11B.1 R2 finite product and word-law extension
 
 [11B.1 R2](ABSTRACT_BATCH11B1.md) adds 53 named declarations (398 extensions, 40 original groups' scoped declarations and 1 smoke theorem = 439 reports) and six exact Fraction methods (66 total). This dated overlay supersedes earlier open finite product-law wording only: M05.04 gains the actual finite full-word horizon identity; M11.01 gains actual normalized one-draw Bernoulli TV on the rational grid; M11.02 and M12.01–02 gain finite product and count-law variation bounds. Analytical limits and actual normalized randomized rules remain open. M14.01 general finite stochastic-row correspondence is the next B09–B12 campaign; earlier deterministic-map proof remains accepted. Historical forty-group classifications and original edition unchanged. main replay passed and reconciled.
+
+
+## Batch 11B.2a finite stochastic-channel extension
+
+[11B.2a](ABSTRACT_BATCH11B2A.md) adds 27 named declarations and five exact regression methods. Totals: 425 extension declarations, 40 original scoped declarations, one smoke theorem, 466 named axiom-free reports and 71 tests. M14.01 gains the actual normalized common finite rational row-kernel contraction, including unequal positive row denominators and deterministic-row law agreement. The B12 exact representation correspondence to the existing CountChannelRow right-zero-padding inequality is still open; do not claim that correspondence follows merely from the new generic theorem. Original forty-group baseline classifications and frozen RC1 are unchanged. Main replay pending; [11B.2b](BATCH11B2B_PLAN.md) is next.

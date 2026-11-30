@@ -35,3 +35,8 @@ After B09–B12 acceptance, review M14.01 only within the proven finite rational
 ## Staged implementation decision — 2026-11-30
 
 B09–B11 are submitted independently as 11B.2a to keep the constructive generic row-law normalization and contraction isolated from the legacy indexed ragged-matrix encoding. B12 remains required for full 11B.2 closure and will have a separate 11B.2b proof campaign after 11B.2a acceptance/replay. No obligation removed or counted as discharged. See [11B.2a candidates](ABSTRACT_BATCH11B2A.md) and [B12 staged plan](BATCH11B2B_PLAN.md).
+
+
+## Batch 11B.2a acceptance — 2026-11-30
+
+[B09–B11 accepted and merged](ABSTRACT_BATCH11B2A.md) on first attempt: 466 exact named empty-axiom reports, 71 tests, 183 build jobs, previous 439 ordered reports and manifest unchanged. Main replay pending. Actual normalized finite rational common-kernel TV contraction with unequal row denominators, support independence and deterministic-row agreement are verified. Proceed to [11B.2b detailed B12 plan](BATCH11B2B_PLAN.md) after replay. Legacy count-channel indexed/padded correspondence, 11C–D and later analytical and independent review remain open.
