@@ -1,6 +1,6 @@
 # Batch 11C — finite randomized decision inequalities
 
-Proposed after the verified and merged [11B.2b R1](ABSTRACT_BATCH11B2B.md), merge 917398af63b04fa386b8eaf89f3895c4fe0147d1. The baseline is 521 named empty-axiom reports, 77 exact Python methods, 185 Lean build jobs. Reconcile the main replay before new executable source. This document is a construction plan, not an accepted proof. Scope: abstract finite rational probability and textbook counterexamples only; no application-specific inference, operational decision procedures, real-data evaluation or deployment.
+Proposed after the verified and merged [11B.2b R1](ABSTRACT_BATCH11B2B.md), merge 917398af63b04fa386b8eaf89f3895c4fe0147d1. The baseline is 521 named empty-axiom reports, 77 exact Python methods, 185 Lean build jobs. The main replay passed and is reconciled; new executable source may proceed. This document is a construction plan, not an accepted proof. Scope: abstract finite rational probability and textbook counterexamples only; no application-specific inference, operational decision procedures, real-data evaluation or deployment.
 
 ## 1. Statement-level targets and source of truth
 
