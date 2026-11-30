@@ -28,8 +28,8 @@ private theorem eventMassCongr {X : Type u} (P Q : X → Nat)
 
 /-- Prefix-event mass under a long-word count law. -/
 def prefixMass {X : Type u} [DecidableEq X] (P : List X → Nat)
-    (words : List (List X)) (n : Nat) (prefix : List X) : Nat :=
-  eventMass P (fun word => decide (word.take n = prefix)) words
+    (words : List (List X)) (n : Nat) (prefixWord : List X) : Nat :=
+  eventMass P (fun word => decide (word.take n = prefixWord)) words
 
 /-- M02.01: equality of the complete long-word count laws implies equality
     of every common finite prefix projection and every prefix event mass.
@@ -37,9 +37,9 @@ def prefixMass {X : Type u} [DecidableEq X] (P : List X → Nat)
 theorem m02_prefixMarginalization {X : Type u} [DecidableEq X]
     (P Q : List X → Nat) (words : List (List X))
     (agree : ∀ word, P word = Q word) :
-    ∀ n prefix, prefixMass P words n prefix = prefixMass Q words n prefix := by
-  intro n prefix
-  exact eventMassCongr P Q (fun word => decide (word.take n = prefix)) words agree
+    ∀ n prefixWord, prefixMass P words n prefixWord = prefixMass Q words n prefixWord := by
+  intro n prefixWord
+  exact eventMassCongr P Q (fun word => decide (word.take n = prefixWord)) words agree
 
 /-- A cylinder is represented by a finite horizon and a prefix event.
     The type of prefix-event descriptions may be shared across horizons. -/
