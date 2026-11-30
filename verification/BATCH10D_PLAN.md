@@ -78,3 +78,7 @@ If the gates pass, Batch 10's planned finite probability bridge is complete with
 ## Implementation split — 2026-11-30
 
 For independently reviewable proof boundaries, stage 10D.1 will implement D01–D04 in ConditionalGroups.lean and require its own native acceptance and replay before relying on its interface. Stage 10D.2 will implement D05–D12 from that verified grouping layer, including the constructed common scale, tower identity, normalized variance decomposition and outer-history wrapper. This split changes no proposed mathematical target, original inventory denominator or strict gate. 10D.1 alone does not close M06.01 or Batch 10.
+
+## 10D.1 acceptance — 2026-11-30
+
+D01–D04 accepted after R1 proof-only repair: [conditional-group register](ABSTRACT_BATCH10D1.md), 223 exact axiom-free reports, 48 tests, 172 build jobs; PR #9 merged, main replay pending at reconciliation. [Detailed Batch 10D.2 plan](BATCH10D2_PLAN.md) specifies the remaining eight families against the now-accepted group interface. 10D.1 does not close M06.01 or Batch 10 by itself.

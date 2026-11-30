@@ -44,7 +44,7 @@ Acceptance requires exact theorem-to-prose comparison, audited assumptions, and 
 
 This roadmap does not assess or authorize migration of the historical private runtime, original project-specific mathematical obligations, data, or operational components. Their qualification and release decisions are separate; public group coverage is not evidence of scientific validation or operational readiness.
 
-Recommended next work: continue with 10D in the four-stage [Batch 10 implementation plan](BATCH10_PLAN.md), maintaining a per-claim obligation register as each stage is implemented. The broader statement-gap audit remains open. Preserve the accepted zero-axiom baseline throughout.
+Recommended next work: continue with 10D.2 in the four-stage [Batch 10 implementation plan](BATCH10_PLAN.md), maintaining a per-claim obligation register as each stage is implemented. The broader statement-gap audit remains open. Preserve the accepted zero-axiom baseline throughout.
 
 Batch 10A has been [accepted and merged](ABSTRACT_BATCH10A.md). The next product, conditional and moment layer must build on its verified finite-law interface.
 
@@ -53,3 +53,5 @@ Batch 10B is [accepted and merged](ABSTRACT_BATCH10B.md): independent finite pro
 Batch 10C R2 is [accepted and merged](ABSTRACT_BATCH10C.md): independent-sum variance and general rational finite Bernoulli sampling moments, including the full word/count pushforward construction. 193 named reports and 44 tests passed. Main replay passed and is reconciled. [Batch 10D plan](BATCH10D_PLAN.md) closes the remaining proposed finite probability bridge stage by constructing positive conditional groups, deriving a common mean scale and proving exact conditional total variance with normalized semantics. 10D remains proposed.
 
 The next proof campaign is staged at the grouping interface: 10D.1 (D01–D04), then 10D.2 (D05–D12). Both require native evidence before the finite conditional-total-variance upgrade can be accepted.
+
+Batch 10D.1 R1 is [accepted and merged](ABSTRACT_BATCH10D1.md): actual recursive conditional groups, unique and complete per-key row accounting, positive-group conditional-law and expectation semantics, and normalized group probabilities. The 223-report, 48-test gate passed; main replay pending. [10D.2](BATCH10D2_PLAN.md) remains the common-scale, tower and total-variance proof obligation, not yet implemented.
