@@ -31,3 +31,41 @@ Six new exact Fraction tests compare recursive support and count accounting agai
 ## Disposition
 
 SUBMITTED — 80 new public theorem candidates (FiniteSupport: 26; FiniteVariation: 23; VariationProperties: 31), 386 total required exact zero-axiom reports, 60 Python test methods. A01–A08 have source candidates, not accepted proofs. All public theorem candidates and exposed support lemmas are explicitly listed in the strict audit. Native compilation, complete audit, regression, archive verification, tested source identity, merge and main replay are required. No local native Lean verification is claimed. Original 40-group inventory denominator unchanged. Batch 11B–D, full permutation and unbounded-expectation bridges where needed, analytical and independent review, rights and release decisions remain outstanding. No private implementation or operational changes.
+
+## R1 constructive cancellation repair — 2026-11-30
+
+[Initial run 46456267602](https://github.com/HMarcusWH/FFBBP/actions/runs/46456267602) on head 24ac4a1ecc64e458faeaa05c001d0264f80701f0 completed 178 Lean build jobs. Python job 141979999947 passed all 60 methods under Python 3.14.4. Lean job 141979999207 emitted all 386 named reports: 373 empty-axiom and 13 nonempty, each exactly [propext]. All earlier 306 reports matched their accepted baseline. All three new modules compiled; the strict audit, not compilation or Python regression, failed.
+
+[Failed audit artifact 15395413768](https://github.com/HMarcusWH/FFBBP/actions/runs/46456267602/artifacts/15395413768) was inspected in the local working container using hashlib and zipfile: 9465 bytes, SHA-256 `4ce6a6ac993034476ed1a1738eec19dd16c72be12896eb9d19ba1df52e849ec3`, matching the provider digest; ZIP CRC passed, three expected members.
+
+| Member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| lean-smoke.log | 28093 | ee4ee3b4824fce3ab41fa07da1269d1b629c8e40569792d71950029b38f376bc | f2415a60c02274360f6aede0d073cb0d84143ba4 |
+| lean-build.log | 47608 | 06297e4b467381d2c1842c2a29190a4017a89adc4382a229d6c7bcf0649c6cf2 | 0993491c677a79de03ca2c293aab75e670f70e93 |
+
+The first 306 report lines have locally computed Git blob 45078da80e26ef38f2e9f22b226e78dcb86b3212, matching the permanent Batch 10D.2 report. The full report reconstructed from the hosted log in root audit order has the exact same Git blob as the downloaded lean-smoke.log. Retained permanently at [BATCH11A_INITIAL_AXIOM_REPORT.txt](evidence/BATCH11A_INITIAL_AXIOM_REPORT.txt), including all thirteen nonempty reports:
+
+- FFBBP.FiniteVariation.excessBalance
+- FFBBP.FiniteVariation.l1Balanced
+- FFBBP.FiniteVariation.variationOnHalfL1
+- FFBBP.FiniteVariation.variationHalfL1
+- FFBBP.FiniteVariation.variationOnSymmetry
+- FFBBP.VariationProperties.variationOnIndependent
+- FFBBP.VariationProperties.variationSymmetry
+- FFBBP.VariationProperties.eventLower
+- FFBBP.VariationProperties.eventTwoSided
+- FFBBP.VariationProperties.agreementOfVariationZero
+- FFBBP.VariationProperties.variationZeroIff
+- FFBBP.VariationProperties.boundedExpectationBoth
+- FFBBP.VariationProperties.boundedExpectationAgreement
+
+The earliest affected roots are FiniteVariation.excessBalance and VariationProperties.variationOnIndependent. Both use Nat.add_left_cancel directly; their other named dependencies are axiom-free. The remaining affected declarations follow their transitive dependency chains. This pattern implicates the cancellation lemma; the repaired native audit is required to confirm elimination.
+
+R1.01 replaces only the terminal cancellation proof in excessBalance with two explicit equalities derived using the already accepted SamplingArithmetic.exactDifference theorem: from b+x=b+y, derive (b+x)-b=x by reflexivity and (b+x)-b=y by the equality, then compose in the required direction.
+
+R1.02 replaces only the concluding body of variationOnIndependent with explicit common event count b, excess numerators a,c, the equality b+a=b+c and the same two exactDifference applications; ratioByComponents uses the resulting equality a=c and the unchanged common denominator. No new public theorem, axiom, definition, hypothesis, or import. The existing SamplingArithmetic module is reached by the current dependency chain.
+
+Reversing the two exact substitutions recovers the original FiniteVariation.lean blob 14234499f3a984cfcdda70119183232b0f569794 and VariationProperties.lean blob 5f69690ab37c25e028e9630a27283aba5b68c2f2. All 80 new theorem statements, earlier 306 declarations, FiniteSupport, all other accepted modules, root audit list, workflow, Python methods, toolchain, lockfile and frozen RC1 are unchanged.
+
+**R1 SUBMITTED — require fresh native compilation, all 386 exact named empty-axiom reports, and 60 regression methods.** No new mathematical acceptance or policy exception. PR #11 remains draft pending verification.

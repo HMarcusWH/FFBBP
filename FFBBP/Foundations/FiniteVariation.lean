@@ -43,7 +43,13 @@ theorem excessBalance {X : Type u} (ks : List X) (p q : X → Nat)
       _ = _ := sumOnAdd ks _ _
   have he' : sumOn ks q + excess ks q p = sumOn ks q + excess ks p q :=
     (congrArg (fun n : Nat => n + excess ks q p) h).symm.trans he
-  exact (Nat.add_left_cancel he').symm
+  have hleft : (sumOn ks q + excess ks q p) - sumOn ks q =
+      excess ks q p :=
+    SamplingArithmetic.exactDifference _ _ _ rfl
+  have hright : (sumOn ks q + excess ks q p) - sumOn ks q =
+      excess ks p q :=
+    SamplingArithmetic.exactDifference _ _ _ he'
+  exact hright.symm.trans hleft
 
 theorem excessBound {X : Type u} (ks : List X) (p q : X → Nat) :
     excess ks p q ≤ sumOn ks p :=

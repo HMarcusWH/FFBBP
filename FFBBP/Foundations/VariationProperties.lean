@@ -99,9 +99,17 @@ theorem variationOnIndependent {X : Type u} [DecidableEq X] (L K : Law X)
     (ks ts : List X) (hd : distinct ks) (hl : covers ks L.atoms) (hk : covers ks K.atoms)
     (he : distinct ts) (tl : covers ts L.atoms) (tk : covers ts K.atoms) :
     RatioEq (totalVariationOn L K ks) (totalVariationOn L K ts) := by
-  have h := (positiveEventCounts L K ks hd hl hk).symm.trans
-    (positiveEventCounts L K ts he tl tk)
-  exact ratioByComponents _ _ (Nat.add_left_cancel h) rfl
+  let b := eventCount K.atoms (positiveEvent L K) * totalMass L.atoms
+  let a := excess ks (commonCount L K) (commonCount K L)
+  let c := excess ts (commonCount L K) (commonCount K L)
+  have h : b + a = b + c :=
+    (positiveEventCounts L K ks hd hl hk).symm.trans
+      (positiveEventCounts L K ts he tl tk)
+  have hleft : (b + a) - b = a :=
+    SamplingArithmetic.exactDifference (b + a) b a rfl
+  have hright : (b + a) - b = c :=
+    SamplingArithmetic.exactDifference (b + a) b c h
+  exact ratioByComponents _ _ (hleft.symm.trans hright) rfl
 
 theorem variationSymmetry {X : Type u} [DecidableEq X] (L K : Law X) :
     RatioEq (totalVariation L K) (totalVariation K L) :=
