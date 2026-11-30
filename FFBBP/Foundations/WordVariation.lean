@@ -1,4 +1,5 @@
 import FFBBP.Foundations.ProductVariation
+import FFBBP.Foundations.SamplingMoments
 
 namespace FFBBP.WordVariation
 
