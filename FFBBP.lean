@@ -10,6 +10,7 @@ import FFBBP.Foundations.ConditionalGroups
 import FFBBP.Foundations.ConditionalHistory
 import FFBBP.Foundations.VariationProperties
 import FFBBP.Foundations.BernoulliVariation
+import FFBBP.Foundations.ChannelVariation
 
 namespace FFBBP
 
@@ -997,5 +998,33 @@ end AbstractExamples
 #print axioms BernoulliVariation.zeroBernoulliPointAgreement
 #print axioms BernoulliVariation.pointWordHorizon
 #print axioms BernoulliVariation.bernoulliHorizon
+
+#print axioms FiniteChannels.channelAtomsMass
+#print axioms FiniteChannels.channelAtomsEvent
+#print axioms FiniteChannels.commonMassOutputMass
+#print axioms FiniteChannels.commonMassEvent
+#print axioms FiniteChannels.weightedSumCross
+#print axioms FiniteChannels.commonMassAgreement
+#print axioms FiniteChannels.channelScalePositive
+#print axioms FiniteChannels.rowCoeffPositive
+#print axioms FiniteChannels.rowCoeffMass
+#print axioms FiniteChannels.rowCoeffUnique
+#print axioms FiniteChannels.scaledRowMass
+#print axioms FiniteChannels.scaledRowAgreement
+#print axioms FiniteChannels.coveringRowMass
+#print axioms FiniteChannels.channelOnMass
+#print axioms FiniteChannels.channelOnEvent
+#print axioms FiniteChannels.channelOnAgreement
+#print axioms FiniteChannels.ownSupportCovers
+#print axioms FiniteChannels.channelOnCanonical
+#print axioms FiniteChannels.channelCoverNonempty
+#print axioms ChannelVariation.scaledRowEventBound
+#print axioms ChannelVariation.channelOnVariation
+#print axioms ChannelVariation.channelVariationBound
+#print axioms ChannelVariation.channelInputAgreement
+#print axioms ChannelVariation.deterministicRowMass
+#print axioms ChannelVariation.deterministicRowEvent
+#print axioms ChannelVariation.deterministicCommonMass
+#print axioms ChannelVariation.deterministicChannelAgreement
 
 end FFBBP

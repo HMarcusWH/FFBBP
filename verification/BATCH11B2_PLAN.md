@@ -31,3 +31,7 @@ Use independent exact Fraction aggregation on small toy laws only. Fixtures: equ
 Preserve all 439 prior exact named reports and 66 methods. Require new named theorem map, exact empty-axiom reports for all new exposed material lemmas, successful native build, all old and new exact regressions, archive SHA-256/CRC, exact report and manifest identity, tested tree versus merge equality, retained failed evidence, main replay and explicit per-family scope reconciliation. No relaxation of the strict policy: constructive arithmetic and explicit equality transport; no unchecked quotient/extensionality, classical choice, native_decide, placeholders, or axiom allowlists. Do not mix warning cleanup, real/measure-theoretic extensions, private runtime, or release decisions into this campaign.
 
 After B09–B12 acceptance, review M14.01 only within the proven finite rational scope; 11C (abstract randomized finite decision inequalities) and 11D (normalized risk/coverage) remain planned. Independent mathematical review and analytical Batches 13–15 remain open.
+
+## Staged implementation decision — 2026-11-30
+
+B09–B11 are submitted independently as 11B.2a to keep the constructive generic row-law normalization and contraction isolated from the legacy indexed ragged-matrix encoding. B12 remains required for full 11B.2 closure and will have a separate 11B.2b proof campaign after 11B.2a acceptance/replay. No obligation removed or counted as discharged. See [11B.2a candidates](ABSTRACT_BATCH11B2A.md) and [B12 staged plan](BATCH11B2B_PLAN.md).

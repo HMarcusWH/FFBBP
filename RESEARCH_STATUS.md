@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 11B.1 R2 accepted and merged; 439 named axiom-free reports and 66 tests; main replay passed and reconciled.**
+**30 November 2026 — Batch 11B.2a candidates submitted; Batch 11B.1 R2 remains the accepted and replayed baseline (439 reports, 66 tests).**
 
 | Area | Status |
 | --- | --- |
@@ -42,3 +42,5 @@
 | Operational or full release | Not authorized |
 
 The supplementary series explains established mathematical limitations and does not resolve the original numbered mathematical obligations. Historical regression results and archival checks are not proof or independent empirical qualification. This acceptance is limited to the exact named public mathematical declarations and corresponding executed examples. It does not grant acceptance of original project-specific obligations, independent scientific qualification or deployment.
+
+Batch 11B.2a: [B09–B11 channel-law candidate register](verification/ABSTRACT_BATCH11B2A.md). 27 additional named candidates, 466 strict named reports and 71 Python methods required. B12 legacy count-channel correspondence is a separate follow-on gate. No new proof accepted before native verification.
