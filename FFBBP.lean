@@ -9,6 +9,7 @@ import FFBBP.Foundations.SamplingMoments
 import FFBBP.Foundations.ConditionalGroups
 import FFBBP.Foundations.ConditionalHistory
 import FFBBP.Foundations.VariationProperties
+import FFBBP.Foundations.BernoulliVariation
 
 namespace FFBBP
 
@@ -942,5 +943,59 @@ end AbstractExamples
 #print axioms VariationProperties.toyOverlapVariation
 #print axioms VariationProperties.toyDisjointVariation
 #print axioms VariationProperties.toyEquivalentVariation
+
+#print axioms ProductVariation.rowEventSection
+#print axioms ProductVariation.productEventLeft
+#print axioms ProductVariation.sectionSumSwap
+#print axioms ProductVariation.productEventRight
+#print axioms ProductVariation.productSectionLeft
+#print axioms ProductVariation.productSectionRight
+#print axioms ProductVariation.productCommonRightUpper
+#print axioms ProductVariation.productCommonRight
+#print axioms ProductVariation.productCommonLeftUpper
+#print axioms ProductVariation.productCommonLeft
+#print axioms ProductVariation.productVariationBound
+#print axioms ProductVariation.productVariationUnit
+#print axioms ProductVariation.productAgreement
+#print axioms WordVariation.iidWordMassSucc
+#print axioms WordVariation.iidWordMassPower
+#print axioms WordVariation.iidWordMassPositive
+#print axioms WordVariation.wordLengthStep
+#print axioms WordVariation.iidWordLength
+#print axioms WordVariation.iidWordZeroAgreement
+#print axioms WordVariation.ratioTimesZero
+#print axioms WordVariation.ratioTimesSucc
+#print axioms WordVariation.ratioTimesCongr
+#print axioms WordVariation.ratioTimesLE
+#print axioms WordVariation.iidWordVariationBound
+#print axioms WordVariation.iidWordVariationUnit
+#print axioms WordVariation.iidBernoulliAtoms
+#print axioms WordVariation.iidBernoulliAgreement
+#print axioms WordVariation.bernoulliWordVariationBound
+#print axioms WordVariation.bernoulliCountVariationBound
+#print axioms BernoulliVariation.twoPointExcess
+#print axioms BernoulliVariation.binarySupportDistinct
+#print axioms BernoulliVariation.bernoulliSupportCovers
+#print axioms BernoulliVariation.bernoulliCommonSuccess
+#print axioms BernoulliVariation.bernoulliDistance
+#print axioms BernoulliVariation.subScaleRight
+#print axioms BernoulliVariation.gapScaleRight
+#print axioms BernoulliVariation.bernoulliEqualMassDistance
+#print axioms BernoulliVariation.gridMassPlus
+#print axioms BernoulliVariation.gridMassMinus
+#print axioms BernoulliVariation.gridDenPositive
+#print axioms BernoulliVariation.gridOppositeDistance
+#print axioms BernoulliVariation.gridPlusFairDistance
+#print axioms BernoulliVariation.gridMinusFairDistance
+#print axioms BernoulliVariation.pointVariation
+#print axioms BernoulliVariation.pointAgreementOfFullMass
+#print axioms BernoulliVariation.sampleWordMassPower
+#print axioms BernoulliVariation.zeroWordCountSucc
+#print axioms BernoulliVariation.zeroWordCountPower
+#print axioms BernoulliVariation.wordDenPositive
+#print axioms BernoulliVariation.zeroWordPowerBound
+#print axioms BernoulliVariation.zeroBernoulliPointAgreement
+#print axioms BernoulliVariation.pointWordHorizon
+#print axioms BernoulliVariation.bernoulliHorizon
 
 end FFBBP

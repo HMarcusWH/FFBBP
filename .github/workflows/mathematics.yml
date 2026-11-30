@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 386 named declarations and their axiom reports
+      - name: Check 439 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -453,7 +453,60 @@ jobs:
             FFBBP.VariationProperties.swapHeadVariation \
             FFBBP.VariationProperties.toyOverlapVariation \
             FFBBP.VariationProperties.toyDisjointVariation \
-            FFBBP.VariationProperties.toyEquivalentVariation
+            FFBBP.VariationProperties.toyEquivalentVariation \
+            FFBBP.ProductVariation.rowEventSection \
+            FFBBP.ProductVariation.productEventLeft \
+            FFBBP.ProductVariation.sectionSumSwap \
+            FFBBP.ProductVariation.productEventRight \
+            FFBBP.ProductVariation.productSectionLeft \
+            FFBBP.ProductVariation.productSectionRight \
+            FFBBP.ProductVariation.productCommonRightUpper \
+            FFBBP.ProductVariation.productCommonRight \
+            FFBBP.ProductVariation.productCommonLeftUpper \
+            FFBBP.ProductVariation.productCommonLeft \
+            FFBBP.ProductVariation.productVariationBound \
+            FFBBP.ProductVariation.productVariationUnit \
+            FFBBP.ProductVariation.productAgreement \
+            FFBBP.WordVariation.iidWordMassSucc \
+            FFBBP.WordVariation.iidWordMassPower \
+            FFBBP.WordVariation.iidWordMassPositive \
+            FFBBP.WordVariation.wordLengthStep \
+            FFBBP.WordVariation.iidWordLength \
+            FFBBP.WordVariation.iidWordZeroAgreement \
+            FFBBP.WordVariation.ratioTimesZero \
+            FFBBP.WordVariation.ratioTimesSucc \
+            FFBBP.WordVariation.ratioTimesCongr \
+            FFBBP.WordVariation.ratioTimesLE \
+            FFBBP.WordVariation.iidWordVariationBound \
+            FFBBP.WordVariation.iidWordVariationUnit \
+            FFBBP.WordVariation.iidBernoulliAtoms \
+            FFBBP.WordVariation.iidBernoulliAgreement \
+            FFBBP.WordVariation.bernoulliWordVariationBound \
+            FFBBP.WordVariation.bernoulliCountVariationBound \
+            FFBBP.BernoulliVariation.twoPointExcess \
+            FFBBP.BernoulliVariation.binarySupportDistinct \
+            FFBBP.BernoulliVariation.bernoulliSupportCovers \
+            FFBBP.BernoulliVariation.bernoulliCommonSuccess \
+            FFBBP.BernoulliVariation.bernoulliDistance \
+            FFBBP.BernoulliVariation.subScaleRight \
+            FFBBP.BernoulliVariation.gapScaleRight \
+            FFBBP.BernoulliVariation.bernoulliEqualMassDistance \
+            FFBBP.BernoulliVariation.gridMassPlus \
+            FFBBP.BernoulliVariation.gridMassMinus \
+            FFBBP.BernoulliVariation.gridDenPositive \
+            FFBBP.BernoulliVariation.gridOppositeDistance \
+            FFBBP.BernoulliVariation.gridPlusFairDistance \
+            FFBBP.BernoulliVariation.gridMinusFairDistance \
+            FFBBP.BernoulliVariation.pointVariation \
+            FFBBP.BernoulliVariation.pointAgreementOfFullMass \
+            FFBBP.BernoulliVariation.sampleWordMassPower \
+            FFBBP.BernoulliVariation.zeroWordCountSucc \
+            FFBBP.BernoulliVariation.zeroWordCountPower \
+            FFBBP.BernoulliVariation.wordDenPositive \
+            FFBBP.BernoulliVariation.zeroWordPowerBound \
+            FFBBP.BernoulliVariation.zeroBernoulliPointAgreement \
+            FFBBP.BernoulliVariation.pointWordHorizon \
+            FFBBP.BernoulliVariation.bernoulliHorizon
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
