@@ -71,3 +71,17 @@ Tested checkout ffcd5289162869d7df78507e8be27a7b9ae139c9, candidate head 952fc64
 | lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 |
 
 D05–D12 have verified scoped evidence. M06.01 gains the finite rational tower and conditional-total-variance identity with actual positive-history and intersection-law semantics, and M06.02 gains the actual normalized 0/10 mixture within=0, between=25 and total=25. Both variance terms are independently defined. The 40-group original denominator is unchanged; 265 extension declarations plus forty original mathematical declarations and one smoke theorem make 306 named reports. Batch 10's planned finite bridge is implemented, verified and merged within this scope; its final main replay remains pending. General signed and real coordinates, measure-theoretic conditional expectation, regular conditional distributions, real/analytic limits and independent review remain outside acceptance. No private operational build, licensing or release authorized. Nonblocking module-system, Node.js and if_pos/if_neg/dif_pos/dif_neg deprecations are separate maintenance work.
+
+## Post-merge native replay — 2026-11-30
+
+[Main push run 46451137144](https://github.com/HMarcusWH/FFBBP/actions/runs/46451137144) on merge b5c1d33cdd8ee18bc81cf6a4e5b08111682a77b4 passed both jobs. Lean job 141961686261: 175 successful build jobs, 306 exact named axiom-free reports matching the permanent report. Python job 141961685240: 54/54 methods under Python 3.14.4.
+
+[Artifact 15393793817](https://github.com/HMarcusWH/FFBBP/actions/runs/46451137144/artifacts/15393793817) was downloaded and locally rehashed using hashlib and zipfile: 7932 bytes, SHA-256 `4b7cda340e10bdb6630a3cce9203035d6307347f13127f3e7bf14677c50fe90d`, matching provider; ZIP CRC passed. PR artifact 15392599127 was downloaded again and rehashed in the same execution (7931 bytes, SHA-256 ff18878f726baa2c3f1964bab622f71d4c133bfba96160bb8338a2d9ff088c62). Both have three expected members; direct byte comparison confirms identical manifest and compiler report.
+
+| Replay member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| lean-smoke.log | 22328 | cc43596b29a5bbc4ee05e04962b93770252e278f1987b0ffb02b741999b94549 | 45078da80e26ef38f2e9f22b226e78dcb86b3212 |
+| lean-build.log | 38933 | d683d051dcdbe0a13c1faffd947a693644602345f052fd1c49e5f48b10b8fcad | 610b569aeb69552842ab24af085beb82df922b7f |
+
+Batch 10's planned finite bridge is closed within its scoped mathematical acceptance. No executable input or frozen RC1 changed in reconciliation. Repeated hosted execution is not independent third-party reproduction. Batch 11 remains proposed; no analytical closure or release authorization implied.

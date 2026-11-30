@@ -44,7 +44,7 @@ Acceptance requires exact theorem-to-prose comparison, audited assumptions, and 
 
 This roadmap does not assess or authorize migration of the historical private runtime, original project-specific mathematical obligations, data, or operational components. Their qualification and release decisions are separate; public group coverage is not evidence of scientific validation or operational readiness.
 
-Recommended next work: close the final Batch 10 replay, then continue with 11A in the [Batch 11 implementation plan](BATCH11_PLAN.md), maintaining a per-claim obligation register as each stage is implemented. The broader statement-gap audit remains open. Preserve the accepted zero-axiom baseline throughout.
+Recommended next work: continue with 11A in the [Batch 11 implementation plan](BATCH11_PLAN.md), maintaining a per-claim obligation register as each stage is implemented. The broader statement-gap audit remains open. Preserve the accepted zero-axiom baseline throughout.
 
 Batch 10A has been [accepted and merged](ABSTRACT_BATCH10A.md). The next product, conditional and moment layer must build on its verified finite-law interface.
 
@@ -56,4 +56,4 @@ The next proof campaign is staged at the grouping interface: 10D.1 (D01–D04), 
 
 Batch 10D.1 R1 is [accepted and merged](ABSTRACT_BATCH10D1.md): actual recursive conditional groups, unique and complete per-key row accounting, positive-group conditional-law and expectation semantics, and normalized group probabilities. The 223-report, 48-test gate and main replay passed. [10D.2](BATCH10D2_PLAN.md) was subsequently accepted.
 
-Batch 10D.2 is [accepted and merged](ABSTRACT_BATCH10D2.md): actual conditional-mean law, finite tower and normalized conditional total variance, positive-history semantics and boundary cases; 306 exact reports and 54 tests. Final main replay pending. Batch 10's planned finite bridge is accepted within scope. The next [Batch 11 plan](BATCH11_PLAN.md) includes a targeted review of remaining finite interpretation obligations, starting with normalized finite total variation and bounded expectations. An exhaustive statement-level review of every subclaim of all forty groups remains a distinct assurance task.
+Batch 10D.2 is [accepted and merged](ABSTRACT_BATCH10D2.md): actual conditional-mean law, finite tower and normalized conditional total variance, positive-history semantics and boundary cases; 306 exact reports and 54 tests. Final main replay passed and is reconciled. Batch 10's planned finite bridge is closed within scope. The next [Batch 11 plan](BATCH11_PLAN.md) includes a targeted review of remaining finite interpretation obligations, starting with normalized finite total variation and bounded expectations. An exhaustive statement-level review of every subclaim of all forty groups remains a distinct assurance task.

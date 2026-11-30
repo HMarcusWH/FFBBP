@@ -86,3 +86,5 @@ D01–D04 accepted after R1 proof-only repair: [conditional-group register](ABST
 10D.1 main replay passed and is reconciled in [the acceptance register](ABSTRACT_BATCH10D1.md); 223 reports and 48 tests. D05–D12 remain proposed in the [10D.2 plan](BATCH10D2_PLAN.md).
 
 10D.2 accepted and merged: [83 added declarations](ABSTRACT_BATCH10D2.md), all 306 reports axiom-free, 54 tests, 175 build jobs. D01–D12 now have scoped mathematical evidence. The final main replay remains pending; no full measure-theoretic claim is implied.
+
+10D.2 main replay passed and is reconciled; D01–D12 accepted within finite rational scope.

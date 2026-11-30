@@ -98,3 +98,5 @@ Require native compilation, exact named axiom-free reports, all tests, independe
 ## Acceptance update — 2026-11-30
 
 D05–D12 implemented and accepted on first submission: [10D.2 register](ABSTRACT_BATCH10D2.md), 306 exact named reports, 54 tests and 175 build jobs. PR #10 merged at b5c1d33cdd8ee18bc81cf6a4e5b08111682a77b4; main replay pending at reconciliation. No proof-body repairs required. The planned Batch 10 finite bridge is accepted within its finite rational scope; next is [Batch 11](BATCH11_PLAN.md), with 11A first and replay closure required before opening that mathematical PR.
+
+10D.2 main replay passed and is reconciled in [the acceptance register](ABSTRACT_BATCH10D2.md). All 306 reports and 54 tests passed; the finite bridge is closed within scope.

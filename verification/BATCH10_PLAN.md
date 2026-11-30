@@ -80,3 +80,5 @@ Batch 11 depends on this bridge for score inequalities and product-law decision 
 10D.1 main replay passed: [run 46445298169](https://github.com/HMarcusWH/FFBBP/actions/runs/46445298169), 223 named reports and 48 tests, local archive comparison confirmed. 10D.2 can proceed.
 
 10D.2 accepted and merged: [83 added declarations](ABSTRACT_BATCH10D2.md), 306 exact axiom-free reports, 54 tests and 175 build jobs, no repairs needed. The planned finite probability bridge 10A–D.2 is accepted within scope; final main replay pending at reconciliation. M06.01–02 and M15.01 have their finite rational upgrades. Continue with [Batch 11](BATCH11_PLAN.md). General real, measure-theoretic, structural and analytical obligations remain separate.
+
+10D.2 main replay passed: [run 46451137144](https://github.com/HMarcusWH/FFBBP/actions/runs/46451137144), 306 exact named reports and 54 tests, local archive comparison confirmed. Batch 10's planned finite bridge is closed within scope. Proceed to [11A](BATCH11_PLAN.md).
