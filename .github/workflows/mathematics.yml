@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 223 named declarations and their axiom reports
+      - name: Check 306 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -290,7 +290,90 @@ jobs:
             FFBBP.ConditionalGroups.groupConditionalExpectation \
             FFBBP.ConditionalGroups.groupLabelProbability \
             FFBBP.ConditionalGroups.groupWeightSumCommon \
-            FFBBP.ConditionalGroups.groupWeightsNormalize
+            FFBBP.ConditionalGroups.groupWeightsNormalize \
+            FFBBP.ConditionalScales.factorPositiveCase \
+            FFBBP.ConditionalScales.factorZeroCase \
+            FFBBP.ConditionalScales.factorPositive \
+            FFBBP.ConditionalScales.commonScalePositive \
+            FFBBP.ConditionalScales.eraseMultiplyCoeffs \
+            FFBBP.ConditionalScales.eraseScaledGroups \
+            FFBBP.ConditionalScales.multiplyCoeffsInvariant \
+            FFBBP.ConditionalScales.scaledGroupsInvariant \
+            FFBBP.ConditionalScales.occurrenceInvariant \
+            FFBBP.ConditionalScales.eraseOccurrence \
+            FFBBP.ConditionalScales.positiveCoeffMass \
+            FFBBP.ConditionalScales.nullMeanCoordinate \
+            FFBBP.ConditionalScales.meanAtomsMass \
+            FFBBP.ConditionalScales.scaledMeanCross \
+            FFBBP.ConditionalScales.rowMeanRatio \
+            FFBBP.ConditionalScales.rowMeanWeighted \
+            FFBBP.ConditionalScales.meanAtomsFirst \
+            FFBBP.ConditionalScales.outcomeMass \
+            FFBBP.ConditionalScales.jointMeanMass \
+            FFBBP.ConditionalScales.jointMeanFirst \
+            FFBBP.ConditionalScales.meanTower \
+            FFBBP.ConditionalScales.occurrenceConditionalWeighted \
+            FFBBP.ConditionalScales.occurrenceConditionalMass \
+            FFBBP.ConditionalScales.occurrenceLabelProbability \
+            FFBBP.ConditionalScales.occurrenceMeanCoordinate \
+            FFBBP.ConditionalScales.meanTermCommon \
+            FFBBP.ConditionalScales.meanFoldCommon \
+            FFBBP.ConditionalScales.semanticTower \
+            FFBBP.ConditionalScales.meanLawSemanticTower \
+            FFBBP.ConditionalMoments.nullWithinRow \
+            FFBBP.ConditionalMoments.rowSecondSplit \
+            FFBBP.ConditionalMoments.secondSplit \
+            FFBBP.ConditionalMoments.jointSecondSplit \
+            FFBBP.ConditionalMoments.withinMomentOrder \
+            FFBBP.ConditionalMoments.withinDifference \
+            FFBBP.ConditionalMoments.betweenMomentOrder \
+            FFBBP.ConditionalMoments.scaledVarianceIdentity \
+            FFBBP.ConditionalMoments.commonNumeratorDecomposition \
+            FFBBP.ConditionalMoments.ratioByComponents \
+            FFBBP.ConditionalMoments.scaledWithinDenominator \
+            FFBBP.ConditionalMoments.withinTermCommon \
+            FFBBP.ConditionalMoments.withinFoldCommon \
+            FFBBP.ConditionalMoments.commonDenominatorPositive \
+            FFBBP.ConditionalMoments.withinScaleCommon \
+            FFBBP.ConditionalMoments.betweenScaleCommon \
+            FFBBP.ConditionalMoments.totalScaleCommon \
+            FFBBP.ConditionalMoments.conditionalTotalVariance \
+            FFBBP.ConditionalMoments.varianceAtOne \
+            FFBBP.ConditionalMoments.conditionalTotalVarianceNatural \
+            FFBBP.ConditionalMoments.occurrenceConditionalVariance \
+            FFBBP.ConditionalHistory.historyJointMass \
+            FFBBP.ConditionalHistory.historyProjectedAtoms \
+            FFBBP.ConditionalHistory.historyRestrictionWeighted \
+            FFBBP.ConditionalHistory.historyGroupWeighted \
+            FFBBP.ConditionalHistory.historyGroupMass \
+            FFBBP.ConditionalHistory.historyGroupPositiveIff \
+            FFBBP.ConditionalHistory.historyNullIntersectionRejected \
+            FFBBP.ConditionalHistory.intersectionWeighted \
+            FFBBP.ConditionalHistory.intersectionMass \
+            FFBBP.ConditionalHistory.historyIntersectionAgreement \
+            FFBBP.ConditionalHistory.historyIntersectionExpectation \
+            FFBBP.ConditionalHistory.historyIntersectionVariance \
+            FFBBP.ConditionalHistory.historyGroupProbability \
+            FFBBP.ConditionalHistory.historyTotalVariance \
+            FFBBP.ConditionalHistory.nullHistoryRejected \
+            FFBBP.ConditionalHistory.historyValueTotalVariance \
+            FFBBP.ConditionalHistory.zeroGroupMeanAtoms \
+            FFBBP.ConditionalHistory.oneGroupMeanAtoms \
+            FFBBP.ConditionalHistory.oneAtomVarianceZero \
+            FFBBP.ConditionalHistory.varianceZeroRatio \
+            FFBBP.ConditionalHistory.ratioAddZeroRight \
+            FFBBP.ConditionalHistory.ratioAddZeroLeft \
+            FFBBP.ConditionalHistory.singlePositiveBetweenZero \
+            FFBBP.ConditionalHistory.singlePositiveTotalWithin \
+            FFBBP.ConditionalHistory.concentratedWeighted \
+            FFBBP.ConditionalHistory.concentratedVarianceZero \
+            FFBBP.ConditionalHistory.withinTermZero \
+            FFBBP.ConditionalHistory.deterministicWithinFoldZero \
+            FFBBP.ConditionalHistory.deterministicWithinZero \
+            FFBBP.ConditionalHistory.deterministicTotalBetween \
+            FFBBP.ConditionalHistory.mixtureWithin \
+            FFBBP.ConditionalHistory.mixtureBetween \
+            FFBBP.ConditionalHistory.mixtureTotal
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
