@@ -614,5 +614,112 @@ class AbstractCounterexamples(unittest.TestCase):
                     self.assertEqual(F(sum(x*w for x,w in scaled),m*k*c), mean)
 
 
+    def test_b10c_independent_sum_moments_and_variance(self):
+        from itertools import product
+        def moments(rows):
+            m = sum(w for _, w in rows)
+            s = sum(x*w for x,w in rows)
+            t = sum(x*x*w for x,w in rows)
+            return m,s,t,m*t-s*s
+        for wa in product(range(3), repeat=3):
+            if not sum(wa):
+                continue
+            xs = list(zip((0,2,2),wa))
+            a,s,t,vl = moments(xs)
+            for wb in product(range(3), repeat=2):
+                if not sum(wb):
+                    continue
+                ys = list(zip((1,4),wb))
+                b,u,v,vk = moments(ys)
+                joint = [(x+y,w*z) for x,w in xs for y,z in ys]
+                m,f,g,k = moments(joint)
+                self.assertEqual((m,f,g),(a*b,s*b+a*u,t*b+2*s*u+a*v))
+                self.assertEqual(k,b*b*vl+a*a*vk)
+                self.assertEqual(F(k,m*m),F(vl,a*a)+F(vk,b*b))
+
+    def test_b10c_word_pushforward_and_support(self):
+        from itertools import product
+        from math import prod
+        for p,q in product(range(4), repeat=2):
+            if not p+q:
+                continue
+            counts=[(0,1)]
+            for n in range(7):
+                words=[(word,prod(p if bit else q for bit in word))
+                       for word in product((0,1), repeat=n)]
+                oracle=Counter()
+                actual=Counter()
+                for word,w in words:
+                    self.assertEqual(len(word),n)
+                    oracle[sum(word)]+=w
+                for c,w in counts:
+                    self.assertTrue(0<=c<=n)
+                    actual[c]+=w
+                self.assertEqual(actual,oracle)
+                self.assertEqual(len(counts),2**n)
+                self.assertEqual(sum(w for _,w in counts),(p+q)**n)
+                counts=[(c+b,w*z) for c,w in counts for b,z in ((0,q),(1,p))]
+
+    def test_b10c_sampling_moment_recurrences(self):
+        from itertools import product
+        from math import comb
+        for p,q in product(range(5), repeat=2):
+            d=p+q
+            if not d:
+                continue
+            old=None
+            for n in range(21):
+                rows=[(k,comb(n,k)*p**k*q**(n-k)) for k in range(n+1)]
+                m=sum(w for _,w in rows)
+                s=sum(k*w for k,w in rows)
+                t=sum(k*k*w for k,w in rows)
+                v=m*t-s*s
+                self.assertEqual(m,d**n)
+                self.assertEqual(d*s,n*p*m)
+                self.assertEqual(d*d*v,n*p*q*m*m)
+                if old is not None:
+                    a,b,c,e=old
+                    self.assertEqual((m,s,t,v),
+                        (d*a,d*b+p*a,d*c+2*p*b+p*a,d*d*e+a*a*p*q))
+                else:
+                    self.assertEqual((m,s,t,v),(1,0,0,0))
+                old=(m,s,t,v)
+
+    def test_b10c_empirical_formula_and_boundaries(self):
+        from itertools import product
+        from math import comb
+        for p,q in product(range(5), repeat=2):
+            d=p+q
+            if not d:
+                continue
+            theta=F(p,d)
+            for n in (1,2,3,7,16):
+                rows=[(k,F(comb(n,k)*p**k*q**(n-k),d**n)) for k in range(n+1)]
+                mean=sum(w*F(k,n) for k,w in rows)
+                var=sum(w*(F(k,n)-mean)**2 for k,w in rows)
+                self.assertEqual(sum(w for _,w in rows),1)
+                self.assertEqual(mean,theta)
+                self.assertEqual(var,theta*(1-theta)/n)
+                self.assertEqual(var,F(p*q,n*d*d))
+                self.assertEqual(var,F((3*p)*(3*q),n*(3*d)**2))
+                if p==q:
+                    self.assertEqual(mean,F(1,2))
+                    self.assertEqual(var,F(1,4*n))
+                if p==0 or q==0:
+                    self.assertEqual(var,0)
+            with self.assertRaises(ZeroDivisionError):
+                F(0,0)
+
+    def test_b10c_dependence_scope(self):
+        # Same fair marginals, but a shared bit gives positive covariance.
+        independent=[(a+b,F(1,4)) for a in (0,1) for b in (0,1)]
+        dependent=[(0,F(1,2)),(2,F(1,2))]
+        def var(rows):
+            mean=sum(x*w for x,w in rows)
+            return sum(w*(x-mean)**2 for x,w in rows)
+        self.assertEqual(var(independent),F(1,2))
+        self.assertEqual(var(dependent),1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 10B accepted, merged and replayed; 146 named axiom-free reports and 39 tests.**
+**30 November 2026 — Batch 10C R2 elaboration repair submitted; Batch 10B remains the accepted baseline.**
 
 | Area | Status |
 | --- | --- |
@@ -26,6 +26,7 @@
 | Next construction campaign | [Batch 10 plan](verification/BATCH10_PLAN.md): finite probability bridge in four independently gated stages; 10A accepted and replayed; 10B accepted and merged; [10C plan](verification/BATCH10C_PLAN.md) prepared; 10D planned. |
 | Batch 10A acceptance | [10A register](verification/ABSTRACT_BATCH10A.md): 37 new declarations, four scoped proof families; 78/78 axiom-free reports, 165 build jobs, 34/34 tests. [PR #6](https://github.com/HMarcusWH/FFBBP/pull/6) merged at edfce779591897c372a9c9f70d258c11a1f30ee0; main replay passed and reconciled. Existing 40-group inventory unchanged. |
 | Batch 10B acceptance | [10B register](verification/ABSTRACT_BATCH10B.md): 68 added declarations including 19 reusable arithmetic helpers, four scoped mathematical families; 146/146 named axiom-free reports, 169 build jobs, 39/39 tests. [PR #7](https://github.com/HMarcusWH/FFBBP/pull/7) merged at 8d40266e4c78ed947d58d4454cd7dc6967e26725; main replay passed and reconciled. |
+| Batch 10C candidates | [10C register](verification/ABSTRACT_BATCH10C.md): 47 new named declarations (34 sampling, 13 arithmetic support), 193 total strict reports and 44 tests required. R1 fixed fairMeanCross and SamplingArithmetic compiled; all 44 Python methods passed. R2 repairs four SamplingMoments proof-body elaboration sites without changing statements. Fresh native verification pending. |
 | Abstract formalization scope | [G08 R1 proof register](verification/G08_R1_PROOF_REGISTER.md) and Batches 2–10B: fixed examples, finite-count and structural propositions plus normalized finite laws, products, conditioning and weighted moment inequality. Conditional total variance from joint weights, general sampling variance, quotient, cylinder-operation and score-perturbation gaps remain explicit. Full analytical proof gaps tracked in [remaining build roadmap](verification/REMAINING_BUILD.md) |
 | Claim reconciliation | [G11 register](verification/G11_CLAIM_RECONCILIATION.md): historical baseline retained; sixteen sections with Lean evidence, fifteen also with Python evidence; M17 synthesis only |
 | Statement-level inventory | [Abstract statement inventory](verification/ABSTRACT_STATEMENT_INVENTORY.md): 40 editorial groups; 30 L+T, 10 L-only, 0 T-only, 0 prose; 40/40 corresponding Lean evidence; partial scopes retained |

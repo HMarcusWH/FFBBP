@@ -5,6 +5,7 @@ import FFBBP.Foundations.PrefixLaws
 import FFBBP.Foundations.StatisticalLimits
 import FFBBP.Foundations.FiniteLaw
 import FFBBP.Foundations.FiniteMoments
+import FFBBP.Foundations.SamplingMoments
 
 namespace FFBBP
 
@@ -694,5 +695,53 @@ end AbstractExamples
 #print axioms FiniteLaw.varianceNonnegative
 #print axioms FiniteLaw.coordinateMeanScale
 #print axioms FiniteLaw.coordinateVarianceScale
+
+#print axioms SamplingArithmetic.exactDifference
+#print axioms SamplingArithmetic.squareSum
+#print axioms SamplingArithmetic.rawSumExpansion
+#print axioms SamplingArithmetic.varianceSumExpansion
+#print axioms SamplingArithmetic.firstStepExpand
+#print axioms SamplingArithmetic.firstStepCollect
+#print axioms SamplingArithmetic.varianceStepExpand
+#print axioms SamplingArithmetic.varianceStepCollect
+#print axioms SamplingArithmetic.empiricalVarianceRegroup
+#print axioms SamplingArithmetic.empiricalVarianceCollect
+#print axioms SamplingArithmetic.empiricalMeanCollect
+#print axioms SamplingArithmetic.fairVarianceCross
+#print axioms SamplingArithmetic.fairMeanCross
+#print axioms SamplingMoments.sumLawMass
+#print axioms SamplingMoments.sumLawFirstMoment
+#print axioms SamplingMoments.sumLawSecondMoment
+#print axioms SamplingMoments.sumLawVarianceNumerator
+#print axioms SamplingMoments.sumLawVariance
+#print axioms SamplingMoments.bernoulliMass
+#print axioms SamplingMoments.bernoulliSuccess
+#print axioms SamplingMoments.bernoulliFailure
+#print axioms SamplingMoments.bernoulliParameterBounds
+#print axioms SamplingMoments.bernoulliFirstMoment
+#print axioms SamplingMoments.bernoulliSecondMoment
+#print axioms SamplingMoments.bernoulliVarianceNumerator
+#print axioms SamplingMoments.bernoulliVariance
+#print axioms SamplingMoments.sampleBase
+#print axioms SamplingMoments.sampleMassPositive
+#print axioms SamplingMoments.sampleMassSucc
+#print axioms SamplingMoments.sampleMassPower
+#print axioms SamplingMoments.bernoulliSupport
+#print axioms SamplingMoments.sampleCountSupport
+#print axioms SamplingMoments.sampleWordSupport
+#print axioms SamplingMoments.sampleWordCountAtoms
+#print axioms SamplingMoments.sampleWordCountAgreement
+#print axioms SamplingMoments.sampleFirstSucc
+#print axioms SamplingMoments.sampleSecondSucc
+#print axioms SamplingMoments.sampleFirstClosed
+#print axioms SamplingMoments.sampleVarianceSucc
+#print axioms SamplingMoments.sampleVarianceClosed
+#print axioms SamplingMoments.empiricalMeanFormula
+#print axioms SamplingMoments.empiricalVarianceFormula
+#print axioms SamplingMoments.fairEmpiricalMean
+#print axioms SamplingMoments.fairEmpiricalVariance
+#print axioms SamplingMoments.empiricalVarianceZeroSuccess
+#print axioms SamplingMoments.empiricalVarianceZeroFailure
+#print axioms SamplingMoments.zeroTrialsNotEmpirical
 
 end FFBBP
