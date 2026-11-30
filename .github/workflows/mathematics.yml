@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 146 named declarations and their axiom reports
+      - name: Check 193 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -213,7 +213,54 @@ jobs:
             FFBBP.FiniteLaw.variancePairwise \
             FFBBP.FiniteLaw.varianceNonnegative \
             FFBBP.FiniteLaw.coordinateMeanScale \
-            FFBBP.FiniteLaw.coordinateVarianceScale
+            FFBBP.FiniteLaw.coordinateVarianceScale \
+            FFBBP.SamplingArithmetic.exactDifference \
+            FFBBP.SamplingArithmetic.squareSum \
+            FFBBP.SamplingArithmetic.rawSumExpansion \
+            FFBBP.SamplingArithmetic.varianceSumExpansion \
+            FFBBP.SamplingArithmetic.firstStepExpand \
+            FFBBP.SamplingArithmetic.firstStepCollect \
+            FFBBP.SamplingArithmetic.varianceStepExpand \
+            FFBBP.SamplingArithmetic.varianceStepCollect \
+            FFBBP.SamplingArithmetic.empiricalVarianceRegroup \
+            FFBBP.SamplingArithmetic.empiricalVarianceCollect \
+            FFBBP.SamplingArithmetic.empiricalMeanCollect \
+            FFBBP.SamplingArithmetic.fairVarianceCross \
+            FFBBP.SamplingArithmetic.fairMeanCross \
+            FFBBP.SamplingMoments.sumLawMass \
+            FFBBP.SamplingMoments.sumLawFirstMoment \
+            FFBBP.SamplingMoments.sumLawSecondMoment \
+            FFBBP.SamplingMoments.sumLawVarianceNumerator \
+            FFBBP.SamplingMoments.sumLawVariance \
+            FFBBP.SamplingMoments.bernoulliMass \
+            FFBBP.SamplingMoments.bernoulliSuccess \
+            FFBBP.SamplingMoments.bernoulliFailure \
+            FFBBP.SamplingMoments.bernoulliParameterBounds \
+            FFBBP.SamplingMoments.bernoulliFirstMoment \
+            FFBBP.SamplingMoments.bernoulliSecondMoment \
+            FFBBP.SamplingMoments.bernoulliVarianceNumerator \
+            FFBBP.SamplingMoments.bernoulliVariance \
+            FFBBP.SamplingMoments.sampleBase \
+            FFBBP.SamplingMoments.sampleMassPositive \
+            FFBBP.SamplingMoments.sampleMassSucc \
+            FFBBP.SamplingMoments.sampleMassPower \
+            FFBBP.SamplingMoments.bernoulliSupport \
+            FFBBP.SamplingMoments.sampleCountSupport \
+            FFBBP.SamplingMoments.sampleWordSupport \
+            FFBBP.SamplingMoments.sampleWordCountAtoms \
+            FFBBP.SamplingMoments.sampleWordCountAgreement \
+            FFBBP.SamplingMoments.sampleFirstSucc \
+            FFBBP.SamplingMoments.sampleSecondSucc \
+            FFBBP.SamplingMoments.sampleFirstClosed \
+            FFBBP.SamplingMoments.sampleVarianceSucc \
+            FFBBP.SamplingMoments.sampleVarianceClosed \
+            FFBBP.SamplingMoments.empiricalMeanFormula \
+            FFBBP.SamplingMoments.empiricalVarianceFormula \
+            FFBBP.SamplingMoments.fairEmpiricalMean \
+            FFBBP.SamplingMoments.fairEmpiricalVariance \
+            FFBBP.SamplingMoments.empiricalVarianceZeroSuccess \
+            FFBBP.SamplingMoments.empiricalVarianceZeroFailure \
+            FFBBP.SamplingMoments.zeroTrialsNotEmpirical
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
