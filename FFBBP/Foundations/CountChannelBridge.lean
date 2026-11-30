@@ -208,8 +208,11 @@ theorem columnMaxLeast (a b c : Nat) (ha : a ≤ c) (hb : b ≤ c) :
     | succ b =>
       cases c with
       | zero => exact False.elim ((Nat.not_le_of_lt (Nat.zero_lt_succ a)) ha)
-      | succ c => exact Nat.succ_le_succ
-          (ih b c (Nat.le_of_succ_le_succ ha) (Nat.le_of_succ_le_succ hb))
+      | succ c =>
+        have h := ih b c
+          (Nat.le_of_succ_le_succ ha)
+          (Nat.le_of_succ_le_succ hb)
+        exact Nat.succ_le_succ h
 
 theorem scaleRowLength (p q : Nat) (ws : List Nat) :
     (scaleRow p q ws).length = ws.length := by
