@@ -1420,5 +1420,156 @@ class AbstractCounterexamples(unittest.TestCase):
                 self.assertEqual(self._b11b1_tv_oracle(actual,expected),0)
 
 
+    @staticmethod
+    def _b11b2b_add_rows(xs, ys):
+        from itertools import zip_longest
+        return [(p+r,q+s) for (p,q),(r,s) in zip_longest(xs,ys,fillvalue=(0,0))]
+
+    @classmethod
+    def _b11b2b_output(cls, rows):
+        out=[]
+        for p,q,weights in rows:
+            out=cls._b11b2b_add_rows(out,[(w*p,w*q) for w in weights])
+        return out
+
+    @staticmethod
+    def _b11b2b_input_contract(rows):
+        if not rows:
+            raise ValueError("empty input")
+        mp=sum(p for p,_,_ in rows)
+        mq=sum(q for _,q,_ in rows)
+        d=sum(rows[0][2])
+        if mp<=0 or mq!=mp or d<=0 or any(sum(ws)!=d for _,_,ws in rows):
+            raise ValueError("require common positive input and row masses")
+        return mp,d
+
+    def test_b11b2b_indexed_support_and_half_l1(self):
+        from itertools import product
+        for n in range(1,4):
+            vectors=[v for v in product(range(3),repeat=n) if sum(v)]
+            for p in vectors:
+                for q in vectors:
+                    if sum(p)!=sum(q):
+                        continue
+                    m=sum(p)
+                    for start in (0,3):
+                        left=list(zip(range(start,start+n),p))
+                        right=list(zip(range(start,start+n),q))
+                        self.assertEqual(len({x for x,_ in left}),n)
+                        self.assertEqual(sum(w for _,w in left),m)
+                        self.assertEqual(sum(w for _,w in right),m)
+                        for x in range(start+n+2):
+                            expected=p[x-start] if start<=x<start+n else 0
+                            self.assertEqual(sum(w for y,w in left if y==x),expected)
+                        self.assertEqual(self._b11b1_tv_oracle(left,right),
+                                         F(sum(abs(a-b) for a,b in zip(p,q)),2*m))
+
+    def test_b11b2b_ragged_arbitrary_event_linearity(self):
+        from itertools import product
+        lists=[[],[(2,0)],[(1,3),(0,4)],[(0,1),(3,0),(2,2)]]
+        for xs,ys in product(lists,repeat=2):
+            out=self._b11b2b_add_rows(xs,ys)
+            width=max(len(xs),len(ys))
+            self.assertEqual(len(out),width)
+            for i,z in enumerate(out):
+                a=xs[i] if i<len(xs) else (0,0)
+                b=ys[i] if i<len(ys) else (0,0)
+                self.assertEqual(z,(a[0]+b[0],a[1]+b[1]))
+            for bits in product((False,True),repeat=width):
+                for side in (0,1):
+                    for start in (0,4):
+                        event={start+j for j,b in enumerate(bits) if b}
+                        score=lambda zs: sum(z[side] for j,z in enumerate(zs)
+                                             if start+j in event)
+                        self.assertEqual(score(out),score(xs)+score(ys))
+
+    def test_b11b2b_indexed_kernel_occurrences(self):
+        rows=[(0,2,[0,3]),(2,0,[1,0,2]),(0,0,[3])]
+        m,d=self._b11b2b_input_contract(rows)
+        self.assertEqual((m,d),(2,3))
+        kernel=lambda n: list(enumerate(rows[n][2] if n<len(rows) else [d]))
+        for side in (0,1):
+            actual_input=[(n,row[side]) for n,row in enumerate(rows)]
+            for n,w in actual_input:
+                self.assertLess(n,len(rows))
+                self.assertEqual(kernel(n),list(enumerate(rows[n][2])))
+                self.assertEqual(sum(v for _,v in kernel(n)),d)
+                self.assertGreaterEqual(w,0)
+        self.assertEqual(kernel(len(rows)),[(0,d)])
+        self.assertEqual(kernel(len(rows)+2),[(0,d)])
+
+    def test_b11b2b_legacy_output_event_and_mass(self):
+        from itertools import product
+        fixtures=[[(1,0,[0,2]),(0,1,[1,0,1])],
+                  [(0,2,[3]),(1,1,[1,0,2]),(2,0,[0,3])],
+                  [(1,2,[0,0,4]),(2,1,[4]),(0,0,[2,2])],
+                  [(1,2,[1,2]),(2,1,[1,2])]]
+        for rows in fixtures:
+            m,d=self._b11b2b_input_contract(rows)
+            out=self._b11b2b_output(rows)
+            self.assertEqual(len(out),max(len(ws) for _,_,ws in rows))
+            for side in (0,1):
+                input_law=[(n,row[side]) for n,row in enumerate(rows)]
+                kernel={n:list(enumerate(row[2])) for n,row in enumerate(rows)}
+                mixture=self._b11b2_fraction_oracle(input_law,kernel)
+                self.assertEqual(sum(z[side] for z in out),m*d)
+                for bits in product((False,True),repeat=len(out)):
+                    event={j for j,b in enumerate(bits) if b}
+                    actual=sum(z[side] for j,z in enumerate(out) if j in event)
+                    direct=sum(row[side]*sum(w for j,w in enumerate(row[2])
+                                             if j in event) for row in rows)
+                    self.assertEqual(actual,direct)
+                    self.assertEqual(F(actual,m*d),
+                        sum((v for y,v in mixture.items() if y in event),F(0)))
+
+    def test_b11b2b_count_to_canonical_contraction(self):
+        from itertools import product
+        matrices=[[[1,2],[3],[0,1,2]],[[0,3],[0,3,0],[0,3]],
+                  [[3],[0,0,3],[2,1]],[[1,1,1],[1,1,1],[1,1,1]]]
+        inputs=[p for p in product(range(3),repeat=3) if sum(p)]
+        for weights,p,q in product(matrices,inputs,inputs):
+            if sum(p)!=sum(q):
+                continue
+            rows=list(zip(p,q,weights))
+            m,d=self._b11b2b_input_contract(rows)
+            out=self._b11b2b_output(rows)
+            il1=sum(abs(a-b) for a,b in zip(p,q))
+            ol1=sum(abs(a-b) for a,b in out)
+            self.assertLessEqual(ol1,d*il1)
+            raw=[list(enumerate([z[side] for z in out])) for side in (0,1)]
+            ins=[list(enumerate(v)) for v in (p,q)]
+            self.assertEqual(self._b11b1_tv_oracle(*ins),F(il1,2*m))
+            self.assertEqual(self._b11b1_tv_oracle(*raw),F(ol1,2*m*d))
+            kernel={n:list(enumerate(ws)) for n,ws in enumerate(weights)}
+            canonical=[self._b11b2_compose_counts(law,kernel,list(range(len(weights))))[0]
+                       for law in ins]
+            for a,b in zip(raw,canonical):
+                self.assertEqual(self._b11b1_tv_oracle(a,b),0)
+            self.assertLessEqual(self._b11b1_tv_oracle(*canonical),F(il1,2*m))
+
+    def test_b11b2b_equal_mass_contract_and_cross_scale_fixture(self):
+        for rows in ([],[(0,0,[1])],[(1,2,[1])],[(1,1,[0])],
+                     [(1,0,[1]),(0,1,[2])]):
+            with self.assertRaises(ValueError):
+                self._b11b2b_input_contract(rows)
+        # Numerical witness only: the optional unequal-input-denominator
+        # generalization is not part of the equal-total Lean theorem.
+        p,q=[1,2,0],[0,2,3]
+        mp,mq=sum(p),sum(q)
+        self.assertNotEqual(mp,mq)
+        cp,cq=[x*mq for x in p],[y*mp for y in q]
+        self.assertEqual(sum(cp),mp*mq)
+        self.assertEqual(sum(cq),mp*mq)
+        self.assertEqual(self._b11b1_tv_oracle(list(enumerate(p)),list(enumerate(cp))),0)
+        self.assertEqual(self._b11b1_tv_oracle(list(enumerate(q)),list(enumerate(cq))),0)
+        rows=list(zip(cp,cq,[[1,2],[3],[0,0,3]]))
+        m,d=self._b11b2b_input_contract(rows)
+        out=self._b11b2b_output(rows)
+        self.assertEqual(m,mp*mq)
+        self.assertEqual(d,3)
+        self.assertLessEqual(F(sum(abs(a-b) for a,b in out),2*m*d),
+                             self._b11b1_tv_oracle(list(enumerate(p)),list(enumerate(q))))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

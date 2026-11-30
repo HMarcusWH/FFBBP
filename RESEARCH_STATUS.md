@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 11B.2a accepted and merged; 466 named axiom-free reports, 71 tests, 183 build jobs; main replay passed and reconciled.**
+**Batch 11B.2b candidates submitted — B12 indexed count-channel correspondence. Accepted baseline remains 466 axiom-free reports, 71 tests and 183 build jobs.**
 
 | Area | Status |
 | --- | --- |
@@ -44,3 +44,5 @@
 The supplementary series explains established mathematical limitations and does not resolve the original numbered mathematical obligations. Historical regression results and archival checks are not proof or independent empirical qualification. This acceptance is limited to the exact named public mathematical declarations and corresponding executed examples. It does not grant acceptance of original project-specific obligations, independent scientific qualification or deployment.
 
 Batch 11B.2a: [B09–B11 channel-law acceptance register](verification/ABSTRACT_BATCH11B2A.md). All 27 new named declarations accepted, 466 exact empty-axiom reports and 71 tests. [PR #13](https://github.com/HMarcusWH/FFBBP/pull/13) merged; both archives locally rehashed and compared, tested and merged trees identical. main replay passed and reconciled. B12 remains open.
+
+Batch 11B.2b: [candidate register](verification/ABSTRACT_BATCH11B2B.md), 55 additional named candidates; 521 exact named reports and 77 Python methods required. No new proof accepted before native verification.

@@ -11,6 +11,7 @@ import FFBBP.Foundations.ConditionalHistory
 import FFBBP.Foundations.VariationProperties
 import FFBBP.Foundations.BernoulliVariation
 import FFBBP.Foundations.ChannelVariation
+import FFBBP.Foundations.CountChannelBridge
 
 namespace FFBBP
 
@@ -1026,5 +1027,61 @@ end AbstractExamples
 #print axioms ChannelVariation.deterministicRowEvent
 #print axioms ChannelVariation.deterministicCommonMass
 #print axioms ChannelVariation.deterministicChannelAgreement
+
+#print axioms IndexedCountLaws.indexedAtomsMass
+#print axioms IndexedCountLaws.indexKeysLength
+#print axioms IndexedCountLaws.indexKeysLower
+#print axioms IndexedCountLaws.indexKeysUpper
+#print axioms IndexedCountLaws.indexKeysContains
+#print axioms IndexedCountLaws.indexKeysDistinct
+#print axioms IndexedCountLaws.indexedAtomsOccurs
+#print axioms IndexedCountLaws.indexedAtomsCover
+#print axioms IndexedCountLaws.indexedOutsideZero
+#print axioms IndexedCountLaws.indexedAtomCount
+#print axioms IndexedCountLaws.indexedAtomHead
+#print axioms IndexedCountLaws.indexedAtomTail
+#print axioms IndexedCountLaws.indexedWeightedShift
+#print axioms IndexedCountLaws.pairWeightsLength
+#print axioms IndexedCountLaws.pairAtomsMass
+#print axioms IndexedCountLaws.pairAtomsCover
+#print axioms IndexedCountLaws.indexedPairL1
+#print axioms IndexedCountLaws.pairLawMass
+#print axioms IndexedCountLaws.commonCountIndexedScale
+#print axioms IndexedCountLaws.indexedPairVariation
+#print axioms CountChannelBridge.inputPairsLength
+#print axioms CountChannelBridge.inputPairL1
+#print axioms CountChannelBridge.rowLawMass
+#print axioms CountChannelBridge.rowAtExists
+#print axioms CountChannelBridge.rowWeightsAtMass
+#print axioms CountChannelBridge.rowWeightsAtOccurrence
+#print axioms CountChannelBridge.indexedKernelMass
+#print axioms CountChannelBridge.indexedKernelOccurrence
+#print axioms CountChannelBridge.indexedInputRowExists
+#print axioms CountChannelBridge.pairWeightAdd
+#print axioms CountChannelBridge.pairWeightMul
+#print axioms CountChannelBridge.selectedPlus
+#print axioms CountChannelBridge.scaleRowAtoms
+#print axioms CountChannelBridge.scaleRowEvent
+#print axioms CountChannelBridge.addRowsEvent
+#print axioms CountChannelBridge.columnMaxLeft
+#print axioms CountChannelBridge.columnMaxRight
+#print axioms CountChannelBridge.columnMaxLeast
+#print axioms CountChannelBridge.scaleRowLength
+#print axioms CountChannelBridge.addRowsLength
+#print axioms CountChannelBridge.maxRowLengthBound
+#print axioms CountChannelBridge.maxRowLengthLeast
+#print axioms CountChannelBridge.channelOutputLength
+#print axioms CountChannelBridge.channelOutputCover
+#print axioms CountChannelBridge.channelOutputWeightedEvent
+#print axioms CountChannelBridge.channelOutputEvent
+#print axioms CountChannelBridge.channelOutputAtomCount
+#print axioms CountChannelBridge.channelOutputMass
+#print axioms CountChannelBridge.legacyOutputMass
+#print axioms CountChannelBridge.legacyOutputAgreement
+#print axioms CountChannelBridge.legacyCanonicalAgreement
+#print axioms CountChannelBridge.legacyInputVariation
+#print axioms CountChannelBridge.legacyOutputVariation
+#print axioms CountChannelBridge.legacyCountContraction
+#print axioms CountChannelBridge.legacyCanonicalContraction
 
 end FFBBP
