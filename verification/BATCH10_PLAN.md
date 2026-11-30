@@ -76,3 +76,5 @@ Batch 11 depends on this bridge for score inequalities and product-law decision 
 10C main replay passed: [run 46434779761](https://github.com/HMarcusWH/FFBBP/actions/runs/46434779761), 193 named reports and 44 tests, local direct archive comparison recorded. 10D will use separately gated grouping (D01–D04) and conditional-moment (D05–D12) stages; see [10D plan](BATCH10D_PLAN.md).
 
 10D.1 R1 accepted and merged: [30 added declarations](ABSTRACT_BATCH10D1.md), 223 exact axiom-free reports and 48 tests. The original strict audit failed at 211/223; a proof-body repair of lookupInsert resolved all twelve affected dependencies. Main replay pending. The [10D.2 plan](BATCH10D2_PLAN.md) covers D05–D12 and remains proposed.
+
+10D.1 main replay passed: [run 46445298169](https://github.com/HMarcusWH/FFBBP/actions/runs/46445298169), 223 named reports and 48 tests, local archive comparison confirmed. 10D.2 can proceed.

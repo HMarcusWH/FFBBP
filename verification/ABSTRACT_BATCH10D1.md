@@ -89,3 +89,17 @@ Tested checkout c1c9d505ea9b0971f70a307c341b943dfa18392b, repaired head 6973a66c
 | lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 |
 
 D01–D04 have verified scoped evidence. D05–D12 are separate proposed obligations in [the detailed 10D.2 plan](BATCH10D2_PLAN.md), not accepted by this register. The original 40-group denominator is unchanged; 182 extension declarations plus forty original mathematical declarations and one smoke theorem make 223 named reports. M06.01's finite total-variance derivation is still open. Nonblocking maintenance warnings remain for if_pos/if_neg deprecations, old Lean module style and Node.js action runtime migration. No warning-driven refactoring was mixed into the mathematical repair. Main replay is pending at acceptance; no independent third-party reproduction, general measure-theoretic result or release authorization is established.
+
+## Post-merge native replay — 2026-11-30
+
+[Main push run 46445298169](https://github.com/HMarcusWH/FFBBP/actions/runs/46445298169) on merge f87818a7c61b3eb9f9f27efc333a0b838da426ef passed both jobs. Lean job 141940999999: 172 successful build jobs and 223 exact named axiom-free reports, identical to the permanent report. Python job 141941000325: 48/48 methods under Python 3.14.4.
+
+[Artifact 15389859746](https://github.com/HMarcusWH/FFBBP/actions/runs/46445298169/artifacts/15389859746) was downloaded and locally rehashed with Python hashlib and zipfile: 6271 bytes, SHA-256 `35f30da9e2f909a0aeeddc4d9d2567fd1fbe7ac42e804ca90c1a494c71908b94` matches provider; ZIP CRC passed. PR artifact 15390028405 was downloaded again and rehashed in the same execution: 6277 bytes, SHA-256 f67d24db1fcb548b3e0aa807c9849d366b24c86c4a076d4e989fd6f3d568ea72; ZIP CRC passed. Each has exactly three expected members. Direct comparison confirms byte-identical manifest and compiler report.
+
+| Replay member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| lean-smoke.log | 15961 | f700f7be43c823d6314ec492e22ca3e7f164de7cc343ec360c7887e226072c33 | 63d7f3a29f2fbb42eed364afa94dd120cdfb3b8e |
+| lean-build.log | 28471 | ba18deded5ed41de8748313020cfcaddaea676089f123b712cd31939ef4e433f | f513cc87db6035ba7b04afda4c9602d793f84464 |
+
+10D.1 closed within its scoped mathematical acceptance. No executable inputs or frozen RC1 changed in reconciliation; repeated hosted execution is not independent third-party reproduction. D05–D12 remain 10D.2 obligations.

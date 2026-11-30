@@ -54,4 +54,4 @@ Batch 10C R2 is [accepted and merged](ABSTRACT_BATCH10C.md): independent-sum var
 
 The next proof campaign is staged at the grouping interface: 10D.1 (D01–D04), then 10D.2 (D05–D12). Both require native evidence before the finite conditional-total-variance upgrade can be accepted.
 
-Batch 10D.1 R1 is [accepted and merged](ABSTRACT_BATCH10D1.md): actual recursive conditional groups, unique and complete per-key row accounting, positive-group conditional-law and expectation semantics, and normalized group probabilities. The 223-report, 48-test gate passed; main replay pending. [10D.2](BATCH10D2_PLAN.md) remains the common-scale, tower and total-variance proof obligation, not yet implemented.
+Batch 10D.1 R1 is [accepted and merged](ABSTRACT_BATCH10D1.md): actual recursive conditional groups, unique and complete per-key row accounting, positive-group conditional-law and expectation semantics, and normalized group probabilities. The 223-report, 48-test gate and main replay passed. [10D.2](BATCH10D2_PLAN.md) remains the common-scale, tower and total-variance proof obligation, not yet implemented.

@@ -82,3 +82,5 @@ For independently reviewable proof boundaries, stage 10D.1 will implement D01–
 ## 10D.1 acceptance — 2026-11-30
 
 D01–D04 accepted after R1 proof-only repair: [conditional-group register](ABSTRACT_BATCH10D1.md), 223 exact axiom-free reports, 48 tests, 172 build jobs; PR #9 merged, main replay pending at reconciliation. [Detailed Batch 10D.2 plan](BATCH10D2_PLAN.md) specifies the remaining eight families against the now-accepted group interface. 10D.1 does not close M06.01 or Batch 10 by itself.
+
+10D.1 main replay passed and is reconciled in [the acceptance register](ABSTRACT_BATCH10D1.md); 223 reports and 48 tests. D05–D12 remain proposed in the [10D.2 plan](BATCH10D2_PLAN.md).
