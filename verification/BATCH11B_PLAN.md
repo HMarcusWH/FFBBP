@@ -100,4 +100,4 @@ After both 11B stages pass, update M05.04, M11.01–02, M12.01–02 and M14.01 o
 
 ## Batch 11B.1 R2 acceptance — 2026-11-30
 
-[11B.1 R2](ABSTRACT_BATCH11B1.md) accepted and merged, 439 exact named empty-axiom reports, 66 Python tests, 181 build jobs. Previous 386 ordered reports identical; failed compilation logs retained. Main replay pending reconciliation. B01–B08 closed within finite rational scope. Proceed to [11B.2 detailed plan](BATCH11B2_PLAN.md) after replay; B09–B12, 11C–D and analytical extensions remain open.
+[11B.1 R2](ABSTRACT_BATCH11B1.md) accepted and merged, 439 exact named empty-axiom reports, 66 Python tests, 181 build jobs. Previous 386 ordered reports identical; failed compilation logs retained. main replay passed and reconciled. B01–B08 closed within finite rational scope. Proceed to [11B.2 detailed plan](BATCH11B2_PLAN.md) after replay; B09–B12, 11C–D and analytical extensions remain open.

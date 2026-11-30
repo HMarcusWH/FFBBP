@@ -1,6 +1,6 @@
 # Batch 11B.2 — normalized finite stochastic-row laws
 
-Date: 2026-11-30. Proposed abstract finite rational probability campaign following [11B.1 R2](ABSTRACT_BATCH11B1.md), accepted and merged at fc9fd7ce39203fbe9db08475343b1541f8a619ed. The 439 exact named empty-axiom reports, 66 Python methods and 181 build jobs passed PR verification; post-merge native replay must be reconciled before new executable changes. No proof is accepted by this plan.
+Date: 2026-11-30. Proposed abstract finite rational probability campaign following [11B.1 R2](ABSTRACT_BATCH11B1.md), accepted and merged at fc9fd7ce39203fbe9db08475343b1541f8a619ed. The 439 exact named empty-axiom reports, 66 Python methods and 181 build jobs passed PR verification; post-merge native replay has passed and is reconciled. No proof is accepted by this plan.
 
 ## 1. Scope and interfaces
 
