@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 306 named declarations and their axiom reports
+      - name: Check 386 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -373,7 +373,87 @@ jobs:
             FFBBP.ConditionalHistory.deterministicTotalBetween \
             FFBBP.ConditionalHistory.mixtureWithin \
             FFBBP.ConditionalHistory.mixtureBetween \
-            FFBBP.ConditionalHistory.mixtureTotal
+            FFBBP.ConditionalHistory.mixtureTotal \
+            FFBBP.FiniteSupport.insertOccurs \
+            FFBBP.FiniteSupport.insertDistinct \
+            FFBBP.FiniteSupport.supportDistinct \
+            FFBBP.FiniteSupport.supportExact \
+            FFBBP.FiniteSupport.inputAppend \
+            FFBBP.FiniteSupport.commonSupportDistinct \
+            FFBBP.FiniteSupport.commonSupportExact \
+            FFBBP.FiniteSupport.commonSupportCoversLeft \
+            FFBBP.FiniteSupport.commonSupportCoversRight \
+            FFBBP.FiniteSupport.atomProbabilityCount \
+            FFBBP.FiniteSupport.absentAtomCount \
+            FFBBP.FiniteSupport.sumOnCongr \
+            FFBBP.FiniteSupport.sumOnLe \
+            FFBBP.FiniteSupport.sumOnAdd \
+            FFBBP.FiniteSupport.sumOnMulRight \
+            FFBBP.FiniteSupport.sumOnMulLeft \
+            FFBBP.FiniteSupport.sumOnZero \
+            FFBBP.FiniteSupport.singleContribution \
+            FFBBP.FiniteSupport.aggregateWeighted \
+            FFBBP.FiniteSupport.aggregateMass \
+            FFBBP.FiniteSupport.aggregateEvent \
+            FFBBP.FiniteSupport.commonDenPositive \
+            FFBBP.FiniteSupport.commonCountMass \
+            FFBBP.FiniteSupport.commonCountWeighted \
+            FFBBP.FiniteSupport.commonCountEvent \
+            FFBBP.FiniteSupport.commonSupportMasses \
+            FFBBP.FiniteVariation.pointBalance \
+            FFBBP.FiniteVariation.pointUpper \
+            FFBBP.FiniteVariation.excessBalance \
+            FFBBP.FiniteVariation.excessBound \
+            FFBBP.FiniteVariation.l1Excess \
+            FFBBP.FiniteVariation.l1Balanced \
+            FFBBP.FiniteVariation.weightedExcessBound \
+            FFBBP.FiniteVariation.commonCountsBalanced \
+            FFBBP.FiniteVariation.variationOnHalfL1 \
+            FFBBP.FiniteVariation.variationHalfL1 \
+            FFBBP.FiniteVariation.variationOnNonnegative \
+            FFBBP.FiniteVariation.variationOnUnitBound \
+            FFBBP.FiniteVariation.variationOnSymmetry \
+            FFBBP.FiniteVariation.scoreOnAgreement \
+            FFBBP.FiniteVariation.boundedExpectationOn \
+            FFBBP.FiniteVariation.boundedExpectation \
+            FFBBP.FiniteVariation.eventScoreAgreement \
+            FFBBP.FiniteVariation.eventUpperOn \
+            FFBBP.FiniteVariation.eventUpper \
+            FFBBP.FiniteVariation.positiveEventPoint \
+            FFBBP.FiniteVariation.positiveEventCounts \
+            FFBBP.FiniteVariation.eventAttainmentOn \
+            FFBBP.FiniteVariation.eventAttainment \
+            FFBBP.VariationProperties.ratioAddLE \
+            FFBBP.VariationProperties.ratioAddComm \
+            FFBBP.VariationProperties.ratioAddAssoc \
+            FFBBP.VariationProperties.ratioAddCancelLeft \
+            FFBBP.VariationProperties.variationOnIndependent \
+            FFBBP.VariationProperties.variationSymmetry \
+            FFBBP.VariationProperties.variationNonnegative \
+            FFBBP.VariationProperties.variationUnitBound \
+            FFBBP.VariationProperties.eventLower \
+            FFBBP.VariationProperties.eventTwoSided \
+            FFBBP.VariationProperties.variationLeast \
+            FFBBP.VariationProperties.variationCharacterization \
+            FFBBP.VariationProperties.variationZeroOfAgreement \
+            FFBBP.VariationProperties.agreementOfVariationZero \
+            FFBBP.VariationProperties.variationZeroIff \
+            FFBBP.VariationProperties.variationReflexive \
+            FFBBP.VariationProperties.boundedExpectationBoth \
+            FFBBP.VariationProperties.indicatorAttainment \
+            FFBBP.VariationProperties.boundedExpectationAgreement \
+            FFBBP.VariationProperties.variationTriangle \
+            FFBBP.VariationProperties.variationPushforward \
+            FFBBP.VariationProperties.variationCongr \
+            FFBBP.VariationProperties.variationRescale \
+            FFBBP.VariationProperties.splitHeadVariation \
+            FFBBP.VariationProperties.zeroPadAgreement \
+            FFBBP.VariationProperties.zeroPadVariation \
+            FFBBP.VariationProperties.swapHeadAgreement \
+            FFBBP.VariationProperties.swapHeadVariation \
+            FFBBP.VariationProperties.toyOverlapVariation \
+            FFBBP.VariationProperties.toyDisjointVariation \
+            FFBBP.VariationProperties.toyEquivalentVariation
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
