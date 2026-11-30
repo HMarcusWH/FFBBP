@@ -60,3 +60,19 @@ Batch 8 has now been accepted and merged, with the 36-name main replay independe
 Exact report preserved at [BATCH9_R1_AXIOM_REPORT.txt](evidence/BATCH9_R1_AXIOM_REPORT.txt), Git blob `7e6ac451e89f7e426bb7bf932182d29dfc3a3527`, matched to the independently computed archive member Git blob. Tested checkout e8909b453017d1abce9ad26e1281f3447667270d, repaired head a3068adee328a99d84cc216598d368d68697dd26, and [main merge 364578697f0bc22913c422611890046405103f50](https://github.com/HMarcusWH/FFBBP/commit/364578697f0bc22913c422611890046405103f50) share tree `30cff5a4d1cb9a589eaf1364685313d6334d3fb8`. [PR #5](https://github.com/HMarcusWH/FFBBP/pull/5) merged. Main replay is a subsequent check.
 
 Inventory: 40/40 scoped statement groups (30 L+T, 10 L-only, 0 P); sixteen sections with Lean evidence, fifteen with Python evidence; M17 synthesis. This closes the original group-coverage campaign only, not all analytical proof obligations. See [remaining build roadmap](REMAINING_BUILD.md). Frozen RC1 unchanged. No independent third-party reproduction, library-wide audit, license or operational release is granted.
+
+## Post-merge native replay — 2026-11-30
+
+[Main push run 46341210110](https://github.com/HMarcusWH/FFBBP/actions/runs/46341210110) on merge commit 364578697f0bc22913c422611890046405103f50 passed both jobs. Lean job 141593080925: Lean 4.35.0, 164 successful build jobs, all 41 distinct named axiom-free reports, no nonempty axiom report. Python job 141593081216: 29/29 methods passed under Python 3.14.4. The named report lines in the hosted logs matched the committed report exactly.
+
+[Evidence artifact 15342412327](https://github.com/HMarcusWH/FFBBP/actions/runs/46341210110/artifacts/15342412327) was downloaded and locally opened and rehashed: 2747 bytes, SHA-256 `8295a546423f086432a2f0cab499f7c22dbbc57bc783aa2b88f4276ecc01017a`, matching provider. ZIP CRC verification passed, with exactly the three expected members. Member hashes computed locally:
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-smoke.log | 3219 | 8a756ff8c04a46f14b3ca6f7ee9a6e20f189e2333b4171ab0dcf1ad807d2afb3 |
+| lean-build.log | 4908 | be1ed9be033df223276734d10dc73522c3d9de61a7bf3140507b82eefcf96720 |
+
+The manifest has nine pinned packages and locally computed Git blob d0d5afd6f802f8159255011089485e0806a64fc1. The compiler report contains exactly 41 unique axiom-free lines and its locally computed Git blob is 7e6ac451e89f7e426bb7bf932182d29dfc3a3527, matching the permanent report. Both member hashes match the PR archive receipt. The build log is not byte-identical to the PR log. The executable source and frozen RC1 edition are unchanged by this documentation receipt. The module-system and Node runtime migration warnings remain nonblocking. Repeat hosted execution is not independent third-party reproduction.
+
+Batch 9 main replay is closed. The next construction campaign is specified in [Batch 10 plan](BATCH10_PLAN.md); it extends exact finite probability while keeping every existing accepted declaration and the strict named gate intact.

@@ -4,7 +4,7 @@ Date: 2026-11-30. Scope: this public abstract mathematical repository only. Sour
 
 ## Completed layer
 
-40/40 editorial groups have corresponding scoped Lean evidence (30 L+T, 10 L-only). All 41 named declarations including smoke theorem passed the strict zero-axiom audit; 29 Python methods passed. Sixteen sections have Lean evidence; M17 is synthesis, not a missing theorem group. This coverage does not count all implications, normalization steps or analytic statements as proved. Final main replay is a separate gate.
+40/40 editorial groups have corresponding scoped Lean evidence (30 L+T, 10 L-only). All 41 named declarations including smoke theorem passed the strict zero-axiom audit; 29 Python methods passed. Sixteen sections have Lean evidence; M17 is synthesis, not a missing theorem group. This coverage does not count all implications, normalization steps or analytic statements as proved. The [final Batch 9 main replay](https://github.com/HMarcusWH/FFBBP/actions/runs/46341210110) has passed; locally rehashed evidence and exact report/manifest matches are recorded in [Batch 9 acceptance](ABSTRACT_BATCH9.md).
 
 ## A. Upgrade exact finite and structural results
 
@@ -32,7 +32,7 @@ Acceptance requires exact theorem-to-prose comparison, audited assumptions, and 
 
 | Priority | Work | Required evidence |
 | --- | --- | --- |
-| Immediate | Final Batch 9 post-merge replay | Exact matching executable inputs; both jobs pass; download/rehash archive, retain exact report. |
+| Complete | Final Batch 9 post-merge replay | Both jobs passed (41 reports, 29 tests, 164 jobs); archive locally rehashed and report/manifest matched. |
 | High | Full statement-level audit beyond group counts | Decompose all 40 groups into exact claims, definitions, interpretation steps and unproved assumptions; trace each to declaration or explicit gap. Reconcile historical G09/G11 without rewriting their pinned baselines. |
 | High | Reusable library cleanup | Consolidate duplicated private arithmetic helpers and separate old fixed examples from root imports; preserve public theorem names/types and all axiom reports. Independently verify every refactor. |
 | High | Maintain CI | Resolve Lean module-system warnings and migrate deprecated Node.js action runtime using separately verified, pinned versions. Add drift detection for complete project-owned declarations and evidence register; audit assumptions rather than only named endpoints. |
@@ -44,4 +44,4 @@ Acceptance requires exact theorem-to-prose comparison, audited assumptions, and 
 
 This roadmap does not assess or authorize migration of the historical private runtime, original project-specific mathematical obligations, data, or operational components. Their qualification and release decisions are separate; public group coverage is not evidence of scientific validation or operational readiness.
 
-Recommended next work: first finish the main replay and statement-gap register; then build the reusable finite probability bridge in Batch 10. Preserve the accepted zero-axiom baseline throughout.
+Recommended next work: start the four-stage [Batch 10 implementation plan](BATCH10_PLAN.md), maintaining a per-claim obligation register as each stage is implemented. The broader statement-gap audit remains open. Preserve the accepted zero-axiom baseline throughout.
