@@ -16,7 +16,7 @@ Suggested separate modules IndexedCountLaws.lean and CountChannelBridge.lean if 
 
 ## Detailed implementation map against accepted B09–B11 — 2026-11-30
 
-Baseline: [11B.2a accepted](ABSTRACT_BATCH11B2A.md), merged at ae8629ce1ca8ffbc1fd9037dffe58f58d7f54477. Require main replay reconciliation before committing new executable source. Preserve all 466 named empty-axiom reports and 71 tests, all existing theorem statements and modules, lockfile, toolchain and RC1. The source of truth for the old representation is FiniteProbability.lean (blob 64abcc74f2d279b0d0017595b8042046a0a22cf9); the new finite mixture construction is FiniteChannels.lean (33c04b2179e69a7afe584d5df81e26d4d9cabf6b). The generic canonical contraction in ChannelVariation.lean (36909e002d2222496c2e921c46c3d83a892aaf49) is already accepted. B12 is a correspondence theorem, not another proof of that generic result.
+Baseline: [11B.2a accepted](ABSTRACT_BATCH11B2A.md), merged at ae8629ce1ca8ffbc1fd9037dffe58f58d7f54477. Main replay passed and is reconciled; the next executable source may proceed. Preserve all 466 named empty-axiom reports and 71 tests, all existing theorem statements and modules, lockfile, toolchain and RC1. The source of truth for the old representation is FiniteProbability.lean (blob 64abcc74f2d279b0d0017595b8042046a0a22cf9); the new finite mixture construction is FiniteChannels.lean (33c04b2179e69a7afe584d5df81e26d4d9cabf6b). The generic canonical contraction in ChannelVariation.lean (36909e002d2222496c2e921c46c3d83a892aaf49) is already accepted. B12 is a correspondence theorem, not another proof of that generic result.
 
 ### 1. IndexedCountLaws.lean — C01 and C05 support
 

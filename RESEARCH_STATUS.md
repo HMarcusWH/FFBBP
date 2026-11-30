@@ -1,6 +1,6 @@
 # Research status
 
-**30 November 2026 — Batch 11B.2a accepted and merged; 466 named axiom-free reports, 71 tests, 183 build jobs; main replay pending.**
+**30 November 2026 — Batch 11B.2a accepted and merged; 466 named axiom-free reports, 71 tests, 183 build jobs; main replay passed and reconciled.**
 
 | Area | Status |
 | --- | --- |
@@ -23,7 +23,7 @@
 | Batch 7 candidates | [Batch 7 R1 acceptance](verification/ABSTRACT_BATCH7.md): initial compiler failure repaired without statement changes; 32/32 axiom-free, 162 build jobs, 21 Python tests passed; evidence rehashed; [PR #3](https://github.com/HMarcusWH/FFBBP/pull/3) merged at b4b4c9b2d9ce4f1beac174960e557fcd046b57f0 |
 | Batch 8 candidates | [Batch 8 R1 acceptance](verification/ABSTRACT_BATCH8.md): parser repair only; 36/36 named axiom-free reports, 163 build jobs and 24 Python methods passed; downloaded evidence rehashed; [PR #4](https://github.com/HMarcusWH/FFBBP/pull/4) merged at 400db82370372d117689ee9b1bd1f180fe7f3a97 |
 | Batch 9 candidates | [Batch 9 R1 acceptance](verification/ABSTRACT_BATCH9.md): explicit factor type repaired elaboration; 41/41 reports, 164 build jobs and 29 Python methods passed; locally verified archive; [PR #5](https://github.com/HMarcusWH/FFBBP/pull/5) merged at 364578697f0bc22913c422611890046405103f50 |
-| Next construction campaign | Batch 10 and 11A closed; 11B.1 accepted and replayed; 11B.2a B09–B11 accepted and merged. Next [11B.2b B12 representation bridge](verification/BATCH11B2B_PLAN.md) after main replay. |
+| Next construction campaign | Batch 10 and 11A closed; 11B.1 accepted and replayed; 11B.2a B09–B11 accepted and merged. Next [11B.2b B12 representation bridge](verification/BATCH11B2B_PLAN.md) after the accepted main replay. |
 | Batch 10A acceptance | [10A register](verification/ABSTRACT_BATCH10A.md): 37 new declarations, four scoped proof families; 78/78 axiom-free reports, 165 build jobs, 34/34 tests. [PR #6](https://github.com/HMarcusWH/FFBBP/pull/6) merged at edfce779591897c372a9c9f70d258c11a1f30ee0; main replay passed and reconciled. Existing 40-group inventory unchanged. |
 | Batch 10B acceptance | [10B register](verification/ABSTRACT_BATCH10B.md): 68 added declarations including 19 reusable arithmetic helpers, four scoped mathematical families; 146/146 named axiom-free reports, 169 build jobs, 39/39 tests. [PR #7](https://github.com/HMarcusWH/FFBBP/pull/7) merged at 8d40266e4c78ed947d58d4454cd7dc6967e26725; main replay passed and reconciled. |
 | Batch 10C R2 acceptance | [10C register](verification/ABSTRACT_BATCH10C.md): 47 added declarations (34 sampling, 13 arithmetic support); R1 and R2 proof-body repairs retained every statement; 193/193 named axiom-free reports, 171 build jobs, 44/44 tests. [PR #8](https://github.com/HMarcusWH/FFBBP/pull/8) merged at 4581fa4007a12971b25795f2f8c4f34830f698ce; main replay passed and reconciled. |
@@ -43,4 +43,4 @@
 
 The supplementary series explains established mathematical limitations and does not resolve the original numbered mathematical obligations. Historical regression results and archival checks are not proof or independent empirical qualification. This acceptance is limited to the exact named public mathematical declarations and corresponding executed examples. It does not grant acceptance of original project-specific obligations, independent scientific qualification or deployment.
 
-Batch 11B.2a: [B09–B11 channel-law acceptance register](verification/ABSTRACT_BATCH11B2A.md). All 27 new named declarations accepted, 466 exact empty-axiom reports and 71 tests. [PR #13](https://github.com/HMarcusWH/FFBBP/pull/13) merged; both archives locally rehashed and compared, tested and merged trees identical. Main replay pending. B12 remains open.
+Batch 11B.2a: [B09–B11 channel-law acceptance register](verification/ABSTRACT_BATCH11B2A.md). All 27 new named declarations accepted, 466 exact empty-axiom reports and 71 tests. [PR #13](https://github.com/HMarcusWH/FFBBP/pull/13) merged; both archives locally rehashed and compared, tested and merged trees identical. main replay passed and reconciled. B12 remains open.
