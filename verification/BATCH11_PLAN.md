@@ -74,3 +74,5 @@ The 10D.2 main replay is closed and recorded. Retain the 306 exact prior named r
 ## 11A acceptance and next stage — 2026-11-30
 
 [11A R1](ABSTRACT_BATCH11A.md) accepted and merged: 80 added declarations, 386 exact axiom-free reports, 60 tests and 178 build jobs. The initial 373/386 audit was repaired by replacing two cancellation proof bodies, eliminating all thirteen nonempty reports. Main replay pending. The normalized finite TV and bounded-expectation bridge is accepted; no product-distance, stochastic-channel or minimax closure implied. [Detailed Batch 11B plan](BATCH11B_PLAN.md) stages 11B.1 (independent-product and word-law variation) before 11B.2 (common normalized stochastic-row laws), with independent acceptance gates. 11C–D remain proposed.
+
+11A main replay passed: [run 46464478952](https://github.com/HMarcusWH/FFBBP/actions/runs/46464478952), 386 exact named reports and 60 tests, local archive comparison confirmed. Proceed to 11B.1.

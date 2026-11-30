@@ -117,3 +117,17 @@ Tested checkout 615d6fece75e3b5a3b9d26fcbd001ee706124001, repaired head 73b10290
 | lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 |
 
 The 80 new declarations establish distinct complete finite support, raw and common-scale mass/weighted-integral accounting, normalized TV and half-L1 identity, event characterization and attaining event, bounded natural-coordinate expectation inequalities, symmetry and triangle, deterministic pushforward contraction, and representation congruence through LawAgree. Explicit raw representation operations cover positive rescaling, head splitting, head swapping and zero-weight padding. Full arbitrary-list permutation and unbounded-expectation congruence are not separately asserted. This discharges the finite bounded-score perturbation inequality needed by M11–M12, and establishes the finite deterministic-map part of M14.01, not the complete decision, stochastic-channel or analytic claims. The original 40-group historical denominator is unchanged; 345 extension declarations plus forty original mathematical declarations and one smoke theorem make 386 named reports. Main replay is pending at acceptance. Nonblocking module-system, Node.js and conditional-expression deprecations remain separate maintenance; no independent third-party checking, real/measure-theoretic extension, private operational work, licensing or release authorization established. See [11B plan](BATCH11B_PLAN.md).
+
+## Post-merge native replay — 2026-11-30
+
+[Main push run 46464478952](https://github.com/HMarcusWH/FFBBP/actions/runs/46464478952) on merge 728ab3b15ec3957383b085d9f7c1e711c5506d2f passed both jobs: 178 Lean build jobs, 386 distinct exact empty-axiom reports, and 60/60 Python 3.14.4 methods. Lean job 142009292119, Python job 142009291480. The exact ordered hosted reports match the permanent report.
+
+[Replay artifact 15400957140](https://github.com/HMarcusWH/FFBBP/actions/runs/46464478952/artifacts/15400957140) downloaded and directly checked using Python hashlib and zipfile: 9406 bytes, SHA-256 a2f4fed66f0332561578a353353967aab849c27fe1b01540708ced51ba3af3e8 matches provider. PR artifact 15398821453 was also downloaded and checked in the same execution: 9407 bytes, SHA-256 c204b4d479bd57b9db9bd3bfef1d5275c92ebcec062af60d92e09455fe92984a. Both ZIP CRC checks passed with the three expected members; the manifest and compiler report are byte-identical across archives.
+
+| Replay member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| lean-smoke.log | 28106 | 7690361b4e14ff2a39b8c9f18c0f057d429b9c07df1911996bca3a5814bb78fc | 265a66893a1ced8f5bf96f390ee26158ff6cc0c4 |
+| lean-build.log | 47617 | 52db636b162247eae00fe08db5af1288a2fd0b5979d15215a415533d2dc0d7d6 | fea2aa4abbd09f1fe6fbd8ffe2005b8f73ac5994 |
+
+11A closed within finite rational scope. No executable input or frozen RC1 changed in this reconciliation; repeat hosted verification is not independent third-party checking. Next [11B](BATCH11B_PLAN.md).
