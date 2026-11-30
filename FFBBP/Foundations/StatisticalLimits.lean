@@ -195,8 +195,9 @@ theorem m07_misspecifiedGrowthCounts (h t k : Nat)
   obtain ⟨u, hu⟩ := Nat.le.dest hh
   have hp : (3 : Nat) ^ u ≤ 4 ^ u := repairPowLe (by decide) u
   have htail : (2 : Nat) ^ (2 * k) ≤ 2 ^ t := powerExponentLe (by decide) ht
+  have hpos : 0 < (4 : Nat) ^ u := Nat.pow_pos (by decide)
   refine ⟨Nat.pow_pos (by decide), Nat.pow_pos (by decide),
-    cancelMulRight (Nat.pow_pos (a := 4) (by decide)) ?_⟩
+    cancelMulRight hpos ?_⟩
   calc
     (27 ^ k * 4 ^ h) * 4 ^ u = 27 ^ k * (4 ^ h * 4 ^ u) := repairMulAssoc _ _ _
     _ = 27 ^ k * 4 ^ (h + u) :=
