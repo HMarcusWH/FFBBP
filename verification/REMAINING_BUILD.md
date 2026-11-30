@@ -1,0 +1,47 @@
+# Remaining build roadmap — after Batch 9 R1
+
+Date: 2026-11-30. Scope: this public abstract mathematical repository only. Sources: the [40-group inventory](ABSTRACT_STATEMENT_INVENTORY.md), [foundations exposition](../mathematics/FOUNDATIONS.md), [Batch 6–9 acceptance records](ABSTRACT_BATCH9.md), [G09](G09_PROOF_ASSURANCE.md), [G10](G10_REPRODUCIBILITY.md), [G12 frozen candidate](../editions/ABSTRACT_MATH_0.1.0_RC1.md) and [publication scope](../governance/PUBLICATION_SCOPE.md). This is a proposed roadmap, not an accepted theorem or release authorization.
+
+## Completed layer
+
+40/40 editorial groups have corresponding scoped Lean evidence (30 L+T, 10 L-only). All 41 named declarations including smoke theorem passed the strict zero-axiom audit; 29 Python methods passed. Sixteen sections have Lean evidence; M17 is synthesis, not a missing theorem group. This coverage does not count all implications, normalization steps or analytic statements as proved. Final main replay is a separate gate.
+
+## A. Upgrade exact finite and structural results
+
+| Proposed batch | Required mathematical work | Acceptance boundary |
+| --- | --- | --- |
+| 10 — finite probability bridge | Reusable normalized finite rational probability representation, weighted sums, pushforwards, normalization and equal-law interpretations. Generalize M15.01 to arbitrary n and p; prove finite conditional mean and total variance from joint weights (M06.01), including moment-order premises. | Prove normalization and moment equations; cover empty support, zero masses, endpoints; preserve all current statements. |
+| 11 — finite statistical decision bridge | Prove TV-to-bounded-score inequality, finite product-law distance bounds, randomized decision rule normalization and exact finite risk/coverage interpretations (M11.02, M12.01–02, M15.02). Complete the finite rational identification, TV and risk interpretations of M01, M09–M14. | Prove the missing count-to-probability and score bounds instead of taking them as input; establish sharpness under the actual finite rule representation. No claim of real or analytic convergence. |
+| 12 — constructive structural closure | Extend prefix marginals, show cylinder intersection closure and prove the generated-class bridge under precise event algebra premises (M02.01–02). Supply a relation/image-based version of M01.01 and M03.01 with no hidden quotient-soundness assumption; distinguish it from Lean quotient equality. | Explicit theorem equivalences and premise discharge; no unapproved axioms. Full standard quotient equality may require a separately approved foundational policy. |
+
+These batches are proposed groupings, not a fixed theorem count. Some finite examples (M03.02, M04, M05.01/03, M06.02, M08, M16) still require explicit probability/covariance interpretation where the inventory only verifies counts. They should use the finite bridge, not be reclassified as new independent scientific claims.
+
+## B. Analytical extensions (requires a foundational decision)
+
+The current named zero-axiom policy has deliberately avoided ordinary Lean quotient equality and extensionality. Before attempting the full Mathlib real/measure-theoretic layer, inspect exact dependency reports for candidate library theorems. Decide whether to retain a constructive-only formalization with explicit premises or approve a separate, clearly labeled standard-foundations track. Never silently change the existing 41-name gate or present conditional hypotheses as discharged. Standard foundational axioms and incomplete proofs are different; any proposed policy must explicitly distinguish them.
+
+| Proposed batch | Outstanding analytical obligations |
+| --- | --- |
+| 13 — real-valued finite laws | Real-valued finite probability normalization, real risks and midpoint sharpness (M01.02–03, M09.02, M10.01), real identified intervals (M13.02–03), stochastic-matrix TV contraction (M14.01), general variance and confidence diameter interpretations (M15). |
+| 14 — measure-theoretic probability | Full pushforward and cylinder uniqueness on the sequence product sigma-algebra (M02.01–02), regular conditional law a.s. uniqueness (M02.04), conditional law of total variance with integrability and tower property (M06.01), general event inequalities (M08.02), general measurable confidence-set probability and expectation bound (M15.02), posterior odds under equal laws (M01.02). |
+| 15 — limits and decision theory | Weak/Wasserstein convergence with constant TV and lack of absolute continuity (M05.02); horizon limits (M05.04); balanced and a.s. misspecified posterior concentration/log-likelihood limit using SLLN (M07.01–02); finite-product TV convergence and common-limit minimax bounds including randomized sharpness (M11.02, M12.01–02). |
+
+Acceptance requires exact theorem-to-prose comparison, audited assumptions, and mathematical proofs of the actual target statements. These are open obligations, not guaranteed achievable with the current strict empty dependency policy. Maintain separate evidence categories for scoped, full-statement and assumption-discharge status.
+
+## C. Engineering and release assurance
+
+| Priority | Work | Required evidence |
+| --- | --- | --- |
+| Immediate | Final Batch 9 post-merge replay | Exact matching executable inputs; both jobs pass; download/rehash archive, retain exact report. |
+| High | Full statement-level audit beyond group counts | Decompose all 40 groups into exact claims, definitions, interpretation steps and unproved assumptions; trace each to declaration or explicit gap. Reconcile historical G09/G11 without rewriting their pinned baselines. |
+| High | Reusable library cleanup | Consolidate duplicated private arithmetic helpers and separate old fixed examples from root imports; preserve public theorem names/types and all axiom reports. Independently verify every refactor. |
+| High | Maintain CI | Resolve Lean module-system warnings and migrate deprecated Node.js action runtime using separately verified, pinned versions. Add drift detection for complete project-owned declarations and evidence register; audit assumptions rather than only named endpoints. |
+| High | Reproduction and review | Cold-source reproduction on an independently controlled environment; inspect dependency/cache provenance; record independent mathematical review and project/library-wide axiom audit. Current repeat GitHub-hosted checks are not independent third-party attestations. |
+| Owner decision | Rights and licensing | Resolve project-wide license and redistribution rights before a new public release. |
+| After agreed gates | New candidate edition and release review | Pin a new immutable source/evidence manifest, document exact verified scope and open assumptions, reproduce and review it. Do not overwrite 0.1.0-rc.1. A tag/release is a separate owner-authorized action. |
+
+## Boundary
+
+This roadmap does not assess or authorize migration of the historical private runtime, original project-specific mathematical obligations, data, or operational components. Their qualification and release decisions are separate; public group coverage is not evidence of scientific validation or operational readiness.
+
+Recommended next work: first finish the main replay and statement-gap register; then build the reusable finite probability bridge in Batch 10. Preserve the accepted zero-axiom baseline throughout.

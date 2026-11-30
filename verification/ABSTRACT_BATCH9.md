@@ -31,3 +31,32 @@ The failed-build [artifact 15338308490](https://github.com/HMarcusWH/FFBBP/actio
 R1 supplies the typed intermediate proof `have hpos : 0 < (4 : Nat) ^ u := Nat.pow_pos (by decide)` and passes hpos to cancelMulRight. Reversing this exact proof-body substitution recovers the original StatisticalLimits.lean blob ca81df77d36bf744901874fd51f19d4c6568e662. All five public propositions and every other proof body, the 29 Python methods, dependency pins and 41-name strict audit are unchanged.
 
 Batch 8 has now been accepted and merged, with the 36-name main replay independently rehashed and reconciled at 0c7cb61904905f5de0e7a79454738c5261daf8c9. This R1 branch integrates that accepted main tree and preserves all its inventory and evidence records. Only the Batch 9 executable changes and its scoped submission status/register are overlaid; the current accepted inventory is 35/40 (25 L+T, 10 L-only, 5 P). Fresh native verification, all 41 exact axiom-free reports, all 29 tests and evidence reconciliation are still required before merging PR #5. No theorem weakening, policy exception or release authorization.
+
+## Observed R1 acceptance and merge — 2026-11-30
+
+**ACCEPTED — exact scoped propositions, strict zero-axiom gate passed.** [Run 46336521352](https://github.com/HMarcusWH/FFBBP/actions/runs/46336521352) on R1 head a3068adee328a99d84cc216598d368d68697dd26 passed both jobs. Lean job 141578009955: Lean 4.35.0, 164 successful build jobs, all 41 named axiom-free reports; no nonempty axiom report. Python job 141578009683: 29/29 under Python 3.14.4. No statement change or policy relaxation.
+
+| Tested input | Git blob SHA |
+| --- | --- |
+| FFBBP.lean | 7e55026712e16735336bc1b79d362e65369be3f5 |
+| FFBBP/Foundations/Structural.lean | eea2612c1545242c695249d6da2b517e42672f99 |
+| FFBBP/Foundations/FiniteProbability.lean | 64abcc74f2d279b0d0017595b8042046a0a22cf9 |
+| FFBBP/Foundations/PrefixLaws.lean | eec550472181163872079f442816c8eb00048ebf |
+| FFBBP/Foundations/StatisticalLimits.lean | 359838c41381028b0b5b3d38333c09a94d30e901 |
+| .github/workflows/mathematics.yml | 52081e8e5e639076c6a8cba50c19d25293096557 |
+| examples/abstract_counterexamples.py | 57645848bfc3c6c72afe0e52ce8f2a2d52cd2cef |
+| lake-manifest.json | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| lean-toolchain | a6aff065db2882c535684f8c5bcd4f16e9a23915 |
+| lakefile.toml | 327357be180e0cfa63b36fe6e78ad8b1f45f7eb5 |
+
+[Artifact 15340369288](https://github.com/HMarcusWH/FFBBP/actions/runs/46336521352/artifacts/15340369288) downloaded and independently rehashed in the local container: 2741 bytes, SHA-256 `a99560f79f58c157db7106131f52bd1e513295e3670687731d0978031e729676`, matching provider. ZIP CRCs passed, exactly three members present. Manifest contains nine package revisions, Git blob matches pinned lockfile. The compiler report is exactly the 41 expected lines.
+
+| Member | Bytes | SHA-256 |
+| --- | ---: | --- |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a |
+| lean-smoke.log | 3219 | 8a756ff8c04a46f14b3ca6f7ee9a6e20f189e2333b4171ab0dcf1ad807d2afb3 |
+| lean-build.log | 4904 | 0a0128b92810dcaef140fd069dcb76ec18cc7a741b2ca6302e931999fb99371f |
+
+Exact report preserved at [BATCH9_R1_AXIOM_REPORT.txt](evidence/BATCH9_R1_AXIOM_REPORT.txt), Git blob `7e6ac451e89f7e426bb7bf932182d29dfc3a3527`, matched to the independently computed archive member Git blob. Tested checkout e8909b453017d1abce9ad26e1281f3447667270d, repaired head a3068adee328a99d84cc216598d368d68697dd26, and [main merge 364578697f0bc22913c422611890046405103f50](https://github.com/HMarcusWH/FFBBP/commit/364578697f0bc22913c422611890046405103f50) share tree `30cff5a4d1cb9a589eaf1364685313d6334d3fb8`. [PR #5](https://github.com/HMarcusWH/FFBBP/pull/5) merged. Main replay is a subsequent check.
+
+Inventory: 40/40 scoped statement groups (30 L+T, 10 L-only, 0 P); sixteen sections with Lean evidence, fifteen with Python evidence; M17 synthesis. This closes the original group-coverage campaign only, not all analytical proof obligations. See [remaining build roadmap](REMAINING_BUILD.md). Frozen RC1 unchanged. No independent third-party reproduction, library-wide audit, license or operational release is granted.
