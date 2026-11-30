@@ -6,6 +6,7 @@ import FFBBP.Foundations.StatisticalLimits
 import FFBBP.Foundations.FiniteLaw
 import FFBBP.Foundations.FiniteMoments
 import FFBBP.Foundations.SamplingMoments
+import FFBBP.Foundations.ConditionalGroups
 
 namespace FFBBP
 
@@ -743,5 +744,36 @@ end AbstractExamples
 #print axioms SamplingMoments.empiricalVarianceZeroSuccess
 #print axioms SamplingMoments.empiricalVarianceZeroFailure
 #print axioms SamplingMoments.zeroTrialsNotEmpirical
+
+#print axioms ConditionalGroups.insertAbsent
+#print axioms ConditionalGroups.insertUnique
+#print axioms ConditionalGroups.groupedUnique
+#print axioms ConditionalGroups.insertNonempty
+#print axioms ConditionalGroups.groupedNonempty
+#print axioms ConditionalGroups.lookupInsert
+#print axioms ConditionalGroups.lookupGrouped
+#print axioms ConditionalGroups.lookupAbsent
+#print axioms ConditionalGroups.lookupOccurrence
+#print axioms ConditionalGroups.groupedOccurrenceRows
+#print axioms ConditionalGroups.groupWeightedInsert
+#print axioms ConditionalGroups.groupWeightedAccounting
+#print axioms ConditionalGroups.selectedRowsWeighted
+#print axioms ConditionalGroups.lookupWeightedRestriction
+#print axioms ConditionalGroups.lookupEventCount
+#print axioms ConditionalGroups.groupMassWeightedOne
+#print axioms ConditionalGroups.groupMassAccounting
+#print axioms ConditionalGroups.groupFirstAccounting
+#print axioms ConditionalGroups.groupSecondAccounting
+#print axioms ConditionalGroups.lookupMass
+#print axioms ConditionalGroups.weightedAllZero
+#print axioms ConditionalGroups.zeroMassMoments
+#print axioms ConditionalGroups.groupPositiveIff
+#print axioms ConditionalGroups.groupNullRejected
+#print axioms ConditionalGroups.groupConditionalMass
+#print axioms ConditionalGroups.groupConditionalAgreement
+#print axioms ConditionalGroups.groupConditionalExpectation
+#print axioms ConditionalGroups.groupLabelProbability
+#print axioms ConditionalGroups.groupWeightSumCommon
+#print axioms ConditionalGroups.groupWeightsNormalize
 
 end FFBBP
