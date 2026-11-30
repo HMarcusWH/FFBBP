@@ -401,5 +401,119 @@ class AbstractCounterexamples(unittest.TestCase):
                                         (1 - F(2 * alpha, d)) * gap)
 
 
+    def test_b10a_normalization_and_zero_mass(self):
+        def probability(rows, event):
+            mass = sum(w for _, w in rows)
+            if mass <= 0:
+                raise ValueError("normalization requires positive mass")
+            return F(sum(w for x, w in rows if event(x)), mass)
+        for rows in ([], [("a", 0)], [("a", 0), ("b", 0)]):
+            with self.assertRaises(ValueError):
+                probability(rows, lambda _: True)
+        for rows in ([("a", 3)], [("a", 0), ("b", 5), ("b", 1)],
+                     [("a", 2), ("b", 3), ("a", 4), ("c", 0)]):
+            self.assertEqual(probability(rows, lambda _: True), 1)
+            self.assertEqual(probability(rows, lambda _: False), 0)
+            by_label = Counter()
+            for x, w in rows:
+                by_label[x] += w
+            for x in ("a", "b", "c", "absent"):
+                p = probability(rows, lambda y: x == y)
+                self.assertEqual(p, F(by_label[x], sum(by_label.values())))
+                self.assertGreaterEqual(p, 0)
+                self.assertLessEqual(p, 1)
+
+    def test_b10a_event_algebra(self):
+        from itertools import product
+        labels = (0, 1, 2)
+        subsets = [set(x for x, chosen in zip(labels, mask) if chosen)
+                   for mask in product((False, True), repeat=len(labels))]
+        for weights in product(range(3), repeat=4):
+            total = sum(weights)
+            if total == 0:
+                continue
+            rows = list(zip((0, 1, 0, 2), weights))
+            def p(event):
+                return F(sum(w for x, w in rows if x in event), total)
+            for a in subsets:
+                self.assertEqual(p(a) + p(set(labels) - a), 1)
+                for b in subsets:
+                    if a.isdisjoint(b):
+                        self.assertEqual(p(a | b), p(a) + p(b))
+                    else:
+                        self.assertEqual(p(a | b) + p(a & b), p(a) + p(b))
+
+    def test_b10a_ratio_equivalence_and_operations(self):
+        from itertools import product
+        def eq(a, b):
+            return a[0] * b[1] == b[0] * a[1]
+        def le(a, b):
+            return a[0] * b[1] <= b[0] * a[1]
+        def add(a, b):
+            return (a[0] * b[1] + a[1] * b[0], a[1] * b[1])
+        def mul(a, b):
+            return (a[0] * b[0], a[1] * b[1])
+        pairs = list(product(range(5), range(1, 6)))
+        for a, b in product(pairs, repeat=2):
+            a2 = (a[0] * 2, a[1] * 2)
+            b3 = (b[0] * 3, b[1] * 3)
+            self.assertTrue(eq(a, a2))
+            self.assertTrue(eq(a2, a))
+            self.assertEqual(eq(a, b), F(*a) == F(*b))
+            self.assertEqual(le(a, b), F(*a) <= F(*b))
+            self.assertEqual(le(a, b), le(a2, b3))
+            self.assertTrue(eq(add(a, b), add(a2, b3)))
+            self.assertTrue(eq(mul(a, b), mul(a2, b3)))
+            self.assertEqual(F(*add(a, b)), F(*a) + F(*b))
+            self.assertEqual(F(*mul(a, b)), F(*a) * F(*b))
+            if a[1] == b[1]:
+                self.assertTrue(eq(add(a, b), (a[0] + b[0], a[1])))
+        for a, b, c in product(pairs, repeat=3):
+            if eq(a, b) and eq(b, c):
+                self.assertTrue(eq(a, c))
+            if le(a, b) and le(b, c):
+                self.assertTrue(le(a, c))
+
+    def test_b10a_rescale_and_split_atoms(self):
+        from itertools import product
+        def p(rows, labels):
+            return F(sum(w for x, w in rows if x in labels), sum(w for _, w in rows))
+        for a, b, c in product(range(4), repeat=3):
+            if a + b + c == 0:
+                continue
+            left = [("x", a + b), ("y", c), ("z", 0)]
+            right = [("x", a), ("x", b), ("y", c), ("z", 0)]
+            for k in (1, 2, 7):
+                scaled = [(x, w * k) for x, w in right]
+                self.assertEqual(sum(w for _, w in scaled), k * sum(w for _, w in left))
+                for labels in (set(), {"x"}, {"y"}, {"z"}, {"x", "y", "z"}):
+                    self.assertEqual(p(left, labels), p(right, labels))
+                    self.assertEqual(p(right, labels), p(scaled, labels))
+
+    def test_b10a_pushforward_and_composition(self):
+        from itertools import product
+        def p(rows, event):
+            return F(sum(w for x, w in rows if event(x)), sum(w for _, w in rows))
+        f = lambda x: x % 3
+        g = lambda y: y == 0
+        for weights in product(range(3), repeat=4):
+            if sum(weights) == 0:
+                continue
+            rows = list(zip((0, 1, 3, 4), weights))
+            pushed = [(f(x), w) for x, w in rows]
+            twice = [(g(y), w) for y, w in pushed]
+            direct = [(g(f(x)), w) for x, w in rows]
+            self.assertEqual(sum(w for _, w in pushed), sum(weights))
+            for label in range(4):
+                self.assertEqual(p(pushed, lambda y: y == label),
+                                 p(rows, lambda x: f(x) == label))
+            for label in (False, True):
+                self.assertEqual(p(twice, lambda y: y == label),
+                                 p(direct, lambda y: y == label))
+                scaled = [(f(x), w * 5) for x, w in rows]
+                self.assertEqual(p(scaled, lambda y: g(y) == label),
+                                 p(twice, lambda y: y == label))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
