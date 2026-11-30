@@ -70,3 +70,7 @@ The 10D.2 main replay is closed and recorded. Retain the 306 exact prior named r
 ## 6. Subsequent gates
 
 11B–D have the dependency and scope boundaries above, but their detailed theorem maps must be fixed against the actual accepted 11A interface before implementation. Batch 12 remains structural proof closure. Batches 13–15 remain real/measure-theoretic/analytic campaigns requiring an explicit foundational decision. Do not claim that completion of Batch 10 or finite TV identities closes analytical limits, scientific validation, or any application. Complete statement-level auditing beyond the targeted gap review, independent third-party checking, rights, licensing and release authorization remain separate. Existing deprecation and action-runtime warnings are maintenance work; avoid mixing them with the next mathematical PR.
+
+## 11A acceptance and next stage — 2026-11-30
+
+[11A R1](ABSTRACT_BATCH11A.md) accepted and merged: 80 added declarations, 386 exact axiom-free reports, 60 tests and 178 build jobs. The initial 373/386 audit was repaired by replacing two cancellation proof bodies, eliminating all thirteen nonempty reports. Main replay pending. The normalized finite TV and bounded-expectation bridge is accepted; no product-distance, stochastic-channel or minimax closure implied. [Detailed Batch 11B plan](BATCH11B_PLAN.md) stages 11B.1 (independent-product and word-law variation) before 11B.2 (common normalized stochastic-row laws), with independent acceptance gates. 11C–D remain proposed.
