@@ -1,6 +1,6 @@
 # Research status
 
-**Batch 11B.2b R1 accepted and merged; 521 named axiom-free reports, 77 tests, 185 build jobs; main replay passed and reconciled.**
+**Batch 11C.1 candidates submitted — actual finite label-law normalization and binary error inequality. Accepted and replayed baseline remains 521 named axiom-free reports, 77 tests and 185 build jobs.**
 
 | Area | Status |
 | --- | --- |
@@ -46,3 +46,5 @@ The supplementary series explains established mathematical limitations and does 
 Batch 11B.2a: [B09–B11 channel-law acceptance register](verification/ABSTRACT_BATCH11B2A.md). All 27 new named declarations accepted, 466 exact empty-axiom reports and 71 tests. [PR #13](https://github.com/HMarcusWH/FFBBP/pull/13) merged; both archives locally rehashed and compared, tested and merged trees identical. main replay passed and reconciled. B12 remains open.
 
 Batch 11B.2b R1: [B12 acceptance register](verification/ABSTRACT_BATCH11B2B.md). All 55 new declarations accepted, 521 exact empty-axiom reports and 77 tests. [PR #14](https://github.com/HMarcusWH/FFBBP/pull/14) merged; initial failed log and successful report retained, three archives directly checked, tested and merged trees identical. main replay passed and reconciled. Optional unequal-input-denominator legacy extension remains open.
+
+Batch 11C.1: [candidate register](verification/ABSTRACT_BATCH11C1.md), 38 additional named candidates; 559 exact named reports and 83 Python methods required. No new proof accepted before native verification. D05–D08 remain separate 11C.2 obligations.
