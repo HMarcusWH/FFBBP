@@ -96,3 +96,8 @@ The 10D.2 main replay is closed and recorded. Retain the 306 exact prior named r
 ## Batch 11C.1 R1 acceptance — 2026-12-01
 
 [D01–D04 accepted and merged](ABSTRACT_BATCH11C1.md): 559 exact named empty-axiom reports, 83 tests, 187 build jobs. Earlier 521 ordered reports and manifest unchanged; original failed log and successful report retained. Actual finite label-law normalization, complement identities and binary sum-of-errors lower bound verified in finite rational scope. main replay passed and reconciled. Next [11C.2 detailed plan](BATCH11C2_PLAN.md) after replay. D05–D08, 11D, Batch 12 and analytical extensions remain open.
+
+
+## Batch 11C.2a acceptance — 2026-12-01
+
+[D05–D06 accepted and merged](ABSTRACT_BATCH11C2A.md) on the first attempt: 586 exact named empty-axiom reports, 88 tests, 188 build jobs, previous 559 ordered reports and manifest unchanged. Verified finite common-reference mathematical lower bounds, represented-label averaging and actual uniform-law equality witness, within finite rational scope. Main replay pending. Next [11C.2b detailed plan](BATCH11C2B_PLAN.md) after replay. D07–D08, 11D, Batch 12 and analytical extensions remain open.

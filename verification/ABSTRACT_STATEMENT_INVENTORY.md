@@ -123,3 +123,8 @@ No formalization of model-specific methods, new operational code, or migration o
 ## Batch 11C.1 R1 finite label-law extension
 
 [11C.1 R1](ABSTRACT_BATCH11C1.md) adds 38 named declarations and six exact regression methods. Totals: 518 extension declarations, 40 original scoped declarations, one smoke theorem, 559 named axiom-free reports and 83 tests. M11.02 gains actual finite randomized row-law normalization and the binary sum-of-errors inequality under complete distinct two-label premises. M12.01–02 gain the relevant finite normalization, complement and probability perturbation foundations, not the full common-reference bound. D05–D08, the analytical limits and infinite-family minimax results remain open. Original forty-group baseline classifications and frozen RC1 remain unchanged. main replay passed and reconciled; [11C.2](BATCH11C2_PLAN.md) is next.
+
+
+## Batch 11C.2a finite common-reference mathematical extension
+
+[11C.2a](ABSTRACT_BATCH11C2A.md) adds 27 named declarations and five exact regression methods. Totals: 545 extension declarations, 40 original scoped declarations, one smoke theorem, 586 named axiom-free reports and 88 tests. M12.01 gains actual finite common-reference mathematical lower bounds and uniform-law equality witness; M11.02 and M12.02 gain the relevant finite foundations. The historical score-count correspondence and stipulated finite rational-grid example endpoints remain D07–D08, not inferred from generic lemmas. Analytical convergence and infinite-family minimax results remain open. Original forty-group baseline classifications and frozen RC1 remain unchanged. Main replay pending; [11C.2b](BATCH11C2B_PLAN.md) is next.
