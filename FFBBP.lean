@@ -1455,7 +1455,6 @@ end FixedBivariateExamples
 #print axioms FixedMetricConditioningExamples.metricHistoricalCounts
 #print axioms FixedMetricConditioningExamples.exampleHistoricalCounts
 
-end FFBBP
 #print axioms FixedBivariateExamples.binaryRows
 #print axioms FixedBivariateExamples.binaryMasses
 #print axioms FixedBivariateExamples.binaryFirstMarginals
@@ -1483,3 +1482,5 @@ end FFBBP
 #print axioms FixedBivariateExamples.allocationHistoricalAggregate
 #print axioms FixedBivariateExamples.allocationHistoricalVariances
 #print axioms FixedBivariateExamples.allocationHistoricalSwap
+
+end FFBBP
