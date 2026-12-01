@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 521 named declarations and their axiom reports
+      - name: Check 559 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -588,7 +588,45 @@ jobs:
             FFBBP.CountChannelBridge.legacyInputVariation \
             FFBBP.CountChannelBridge.legacyOutputVariation \
             FFBBP.CountChannelBridge.legacyCountContraction \
-            FFBBP.CountChannelBridge.legacyCanonicalContraction
+            FFBBP.CountChannelBridge.legacyCanonicalContraction \
+            FFBBP.FiniteDecisionLaws.scaledAtomsOccurrence \
+            FFBBP.FiniteDecisionLaws.scaledAtomsCover \
+            FFBBP.FiniteDecisionLaws.channelAtomsLabelCover \
+            FFBBP.FiniteDecisionLaws.ruleOutputCover \
+            FFBBP.FiniteDecisionLaws.ruleOutputMass \
+            FFBBP.FiniteDecisionLaws.ruleOutputEventScore \
+            FFBBP.FiniteDecisionLaws.labelSuccessCount \
+            FFBBP.FiniteDecisionLaws.labelSuccessErrorCounts \
+            FFBBP.FiniteDecisionLaws.labelErrorCount \
+            FFBBP.FiniteDecisionLaws.labelSuccessError \
+            FFBBP.FiniteDecisionLaws.labelSuccessBounds \
+            FFBBP.FiniteDecisionLaws.labelErrorBounds \
+            FFBBP.FiniteDecisionLaws.labelProbabilitySumCount \
+            FFBBP.FiniteDecisionLaws.labelMassUnit \
+            FFBBP.FiniteDecisionLaws.labelCountNormalization \
+            FFBBP.FiniteDecisionLaws.labelProbabilityNormalization \
+            FFBBP.FiniteDecisionLaws.ruleLabelCountNormalization \
+            FFBBP.FiniteDecisionLaws.ruleLabelProbabilityNormalization \
+            FFBBP.FiniteDecisionLaws.labelZeroSuccess \
+            FFBBP.FiniteDecisionLaws.ruleOutsideLabelZero \
+            FFBBP.FiniteDecisionLaws.noEmptyLabelCover \
+            FFBBP.FiniteDecisionLaws.noZeroWeightLaw \
+            FFBBP.FiniteDecisionLaws.singletonCount \
+            FFBBP.FiniteDecisionLaws.singletonSuccess \
+            FFBBP.FiniteDecisionLaws.singletonError \
+            FFBBP.FiniteDecisionLaws.ruleSuccessScore \
+            FFBBP.FiniteDecisionLaws.ruleEventPerturbation \
+            FFBBP.FiniteDecisionLaws.ruleSuccessPerturbation \
+            FFBBP.FiniteDecisionLaws.ruleErrorPerturbation \
+            FFBBP.FiniteDecisionLaws.deterministicRuleAgreement \
+            FFBBP.BinaryDecisionBounds.binaryKeysDistinct \
+            FFBBP.BinaryDecisionBounds.binaryCountNormalization \
+            FFBBP.BinaryDecisionBounds.binarySuccessNormalization \
+            FFBBP.BinaryDecisionBounds.binaryErrorIdentities \
+            FFBBP.BinaryDecisionBounds.binaryLawErrorBound \
+            FFBBP.BinaryDecisionBounds.binaryRuleNormalization \
+            FFBBP.BinaryDecisionBounds.binaryRuleErrorBound \
+            FFBBP.BinaryDecisionBounds.binaryRuleErrorCrossBound
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

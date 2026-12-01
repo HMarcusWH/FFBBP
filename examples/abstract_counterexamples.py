@@ -1571,5 +1571,128 @@ class AbstractCounterexamples(unittest.TestCase):
                              self._b11b1_tv_oracle(list(enumerate(p)),list(enumerate(q))))
 
 
+    @staticmethod
+    def _b11c1_label_contract(labels, row_laws):
+        if not labels or len(set(labels))!=len(labels):
+            raise ValueError("require nonempty distinct labels")
+        for law in row_laws:
+            if any(y not in labels or w<0 for y,w in law):
+                raise ValueError("uncovered raw atom or negative weight")
+            if sum(w for _,w in law)<=0:
+                raise ValueError("require positive row mass")
+        return True
+
+    def test_b11c1_label_support_contract(self):
+        for labels,rows in [([], [[(0,1)]]),([0,0],[[(0,1)]]),
+                            ([0,1],[[(0,1),(2,0)]]),([0,1],[[]]),
+                            ([0,1],[[(0,0),(1,0)]])]:
+            with self.assertRaises(ValueError):
+                self._b11c1_label_contract(labels,rows)
+        labels=[0,1,2]
+        rows={0:[(0,1),(0,2),(1,0)],1:[(1,2),(2,5)],
+              2:[(2,1),(0,3),(2,0)]}
+        self.assertTrue(self._b11c1_label_contract(labels,list(rows.values())))
+        law=[(0,2),(0,1),(1,3),(2,0)]
+        output,scale=self._b11b2_compose_counts(law,rows,[0,1,2])
+        self.assertTrue(all(y in labels for y,_ in output))
+        self.assertEqual(sum(w for _,w in output),sum(w for _,w in law)*scale)
+        self.assertEqual({y for y,_ in output},{0,1,2})
+
+    def test_b11c1_label_probability_and_complement(self):
+        fixtures=[
+            ([0,1,2],[(0,1),(0,2),(1,0),(2,5)]),
+            ([0,1],[(0,0),(1,3),(1,1)]),
+            ([5],[(5,1),(5,0),(5,4)]),
+            ([0,1,2],[(0,2)])]
+        for labels,law in fixtures:
+            self.assertTrue(self._b11c1_label_contract(labels,[law]))
+            m=sum(w for _,w in law)
+            counts={y:sum(w for z,w in law if z==y) for y in labels}
+            self.assertEqual(sum(counts.values()),m)
+            self.assertEqual(sum((F(c,m) for c in counts.values()),F(0)),1)
+            for y in labels+[99]:
+                s=sum(w for z,w in law if z==y)
+                e=sum(w for z,w in law if z!=y)
+                self.assertEqual(e,m-s)
+                self.assertEqual(F(s,m)+F(e,m),1)
+                self.assertTrue(0<=F(s,m)<=1)
+                self.assertTrue(0<=F(e,m)<=1)
+            self.assertEqual(sum(w for z,w in law if z==99),0)
+            if len(labels)==1:
+                self.assertEqual(counts[labels[0]],m)
+
+    def test_b11c1_actual_mixture_label_scores(self):
+        from itertools import product
+        labels=[0,1,2]
+        rows={0:[(0,1),(1,2),(2,0)],1:[(0,2),(0,1),(2,2)]}
+        for p,q in product(range(4),repeat=2):
+            if p+q==0:
+                continue
+            law=[(0,p),(1,q),(0,0)]
+            output,scale=self._b11b2_compose_counts(law,rows,[0,1])
+            m=p+q
+            oracle=self._b11b2_fraction_oracle(law,rows)
+            for y in labels:
+                count=sum(w for z,w in output if z==y)
+                direct=sum(F(w,m)*F(sum(v for z,v in rows[x] if z==y),
+                            sum(v for _,v in rows[x])) for x,w in law)
+                self.assertEqual(F(count,m*scale),direct)
+                self.assertEqual(direct,oracle.get(y,F(0)))
+            self.assertEqual(sum((oracle.get(y,F(0)) for y in labels),F(0)),1)
+
+    def test_b11c1_finite_event_perturbation(self):
+        from itertools import product
+        labels=[0,1,2]
+        families=[
+            {0:[(0,1),(1,2)],1:[(0,3),(2,1)]},
+            {0:[(1,2),(1,1),(2,0)],1:[(0,1),(1,4)]},
+            {0:[(2,1)],1:[(2,5)]}]
+        laws=[[(0,1)],[(1,3)],[(0,2),(1,1)],
+              [(0,1),(0,2),(1,0)],[(0,2),(1,5)]]
+        for rows,l,q in product(families,laws,laws):
+            left=self._b11b2_fraction_oracle(l,rows)
+            right=self._b11b2_fraction_oracle(q,rows)
+            delta=self._b11b1_tv_oracle(l,q)
+            for bits in product((False,True),repeat=len(labels)):
+                event={y for y,b in zip(labels,bits) if b}
+                a=sum((left.get(y,F(0)) for y in event),F(0))
+                b=sum((right.get(y,F(0)) for y in event),F(0))
+                self.assertLessEqual(a,b+delta)
+                self.assertLessEqual(b,a+delta)
+
+    def test_b11c1_deterministic_point_row_agreement(self):
+        from itertools import product
+        laws=[[(0,1),(1,2)],[(0,3),(0,1),(1,0)],[(1,4)]]
+        for f,law in product(product(range(3),repeat=2),laws):
+            rows={x:[(f[x],1)] for x in range(2)}
+            output,_=self._b11b2_compose_counts(law,rows,sorted({x for x,_ in law}))
+            self.assertEqual(self._b11b1_tv_oracle(output,
+                              [(f[x],w) for x,w in law]),0)
+
+    def test_b11c1_binary_error_lower_bound(self):
+        from itertools import product
+        row_weights=[w for w in product(range(3),repeat=2) if sum(w)]
+        input_weights=[w for w in product(range(3),repeat=2) if sum(w)]
+        for a,b,p,q in product(row_weights,row_weights,input_weights,input_weights):
+            rows={0:list(enumerate(a)),1:list(enumerate(b))}
+            left=list(enumerate(p))
+            right=list(enumerate(q))
+            pl=self._b11b2_fraction_oracle(left,rows)
+            pq=self._b11b2_fraction_oracle(right,rows)
+            sl=pl.get(0,F(0))
+            sq=pq.get(1,F(0))
+            el=pl.get(1,F(0))
+            eq=pq.get(0,F(0))
+            self.assertEqual(sl+el,1)
+            self.assertEqual(sq+eq,1)
+            dv=self._b11b1_tv_oracle(left,right)
+            dout=abs(sl-eq)
+            self.assertLessEqual(dout,dv)
+            self.assertLessEqual(1,el+eq+dout)
+            self.assertLessEqual(1,el+eq+dv)
+            if dv==0:
+                self.assertEqual(el+eq,1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

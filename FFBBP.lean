@@ -12,6 +12,7 @@ import FFBBP.Foundations.VariationProperties
 import FFBBP.Foundations.BernoulliVariation
 import FFBBP.Foundations.ChannelVariation
 import FFBBP.Foundations.CountChannelBridge
+import FFBBP.Foundations.BinaryDecisionBounds
 
 namespace FFBBP
 
@@ -1083,5 +1084,44 @@ end AbstractExamples
 #print axioms CountChannelBridge.legacyOutputVariation
 #print axioms CountChannelBridge.legacyCountContraction
 #print axioms CountChannelBridge.legacyCanonicalContraction
+
+#print axioms FiniteDecisionLaws.scaledAtomsOccurrence
+#print axioms FiniteDecisionLaws.scaledAtomsCover
+#print axioms FiniteDecisionLaws.channelAtomsLabelCover
+#print axioms FiniteDecisionLaws.ruleOutputCover
+#print axioms FiniteDecisionLaws.ruleOutputMass
+#print axioms FiniteDecisionLaws.ruleOutputEventScore
+#print axioms FiniteDecisionLaws.labelSuccessCount
+#print axioms FiniteDecisionLaws.labelSuccessErrorCounts
+#print axioms FiniteDecisionLaws.labelErrorCount
+#print axioms FiniteDecisionLaws.labelSuccessError
+#print axioms FiniteDecisionLaws.labelSuccessBounds
+#print axioms FiniteDecisionLaws.labelErrorBounds
+#print axioms FiniteDecisionLaws.labelProbabilitySumCount
+#print axioms FiniteDecisionLaws.labelMassUnit
+#print axioms FiniteDecisionLaws.labelCountNormalization
+#print axioms FiniteDecisionLaws.labelProbabilityNormalization
+#print axioms FiniteDecisionLaws.ruleLabelCountNormalization
+#print axioms FiniteDecisionLaws.ruleLabelProbabilityNormalization
+#print axioms FiniteDecisionLaws.labelZeroSuccess
+#print axioms FiniteDecisionLaws.ruleOutsideLabelZero
+#print axioms FiniteDecisionLaws.noEmptyLabelCover
+#print axioms FiniteDecisionLaws.noZeroWeightLaw
+#print axioms FiniteDecisionLaws.singletonCount
+#print axioms FiniteDecisionLaws.singletonSuccess
+#print axioms FiniteDecisionLaws.singletonError
+#print axioms FiniteDecisionLaws.ruleSuccessScore
+#print axioms FiniteDecisionLaws.ruleEventPerturbation
+#print axioms FiniteDecisionLaws.ruleSuccessPerturbation
+#print axioms FiniteDecisionLaws.ruleErrorPerturbation
+#print axioms FiniteDecisionLaws.deterministicRuleAgreement
+#print axioms BinaryDecisionBounds.binaryKeysDistinct
+#print axioms BinaryDecisionBounds.binaryCountNormalization
+#print axioms BinaryDecisionBounds.binarySuccessNormalization
+#print axioms BinaryDecisionBounds.binaryErrorIdentities
+#print axioms BinaryDecisionBounds.binaryLawErrorBound
+#print axioms BinaryDecisionBounds.binaryRuleNormalization
+#print axioms BinaryDecisionBounds.binaryRuleErrorBound
+#print axioms BinaryDecisionBounds.binaryRuleErrorCrossBound
 
 end FFBBP
