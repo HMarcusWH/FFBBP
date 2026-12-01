@@ -142,3 +142,8 @@ No formalization of model-specific methods, new operational code, or migration o
 ## Batch 11D.1 fixed-example statement audit
 
 [Detailed audit](BATCH11D_FIXED_EXAMPLE_AUDIT.md) reviews twelve original groups against actual accepted theorem statements and later normalized-law overlays. M05.04 and the numerical variance core of M06.02 are already verified on actual finite laws; ten groups retain direct fixed-example interpretation or representation gaps, including signed covariance and the limited finite metric statement. No new Lean declaration is accepted by this audit. The original forty-group historical classifications, 667-name baseline and frozen RC1 remain unchanged. Other 11D statement reviews and analytic/general work remain open.
+
+
+## Batch 11D.1 acceptance — 2026-12-01
+
+[M05.01 and M08.01 accepted and merged](ABSTRACT_BATCH11D1.md) on the first native compilation attempt: 685 exact named empty-axiom reports, 102 tests, 192 build jobs, previous 667 ordered reports and manifest unchanged. Verified actual normalized fixed laws, equal-mean TV-one example, overlapping fair-die event example and original data correspondence. Two new groups pass native verification; main replay pending. Eight other reviewed direct interpretation gaps remain. Next [11D.2 fixed parity examples plan](BATCH11D2_PLAN.md). No general inference, signed covariance or analytical result asserted.

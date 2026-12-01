@@ -115,3 +115,8 @@ The 10D.2 main replay is closed and recorded. Retain the 306 exact prior named r
 ## 11C closure and 11D.1 audit
 
 Final [11C.2b2 replay](ABSTRACT_BATCH11C2B2.md) passed and reconciled. All planned finite 11C obligations are closed. [11D.1 fixed-example audit](BATCH11D_FIXED_EXAMPLE_AUDIT.md) records twelve reviewed groups and remaining interpretation gaps, without duplicating accepted normalized proofs. Next scoped fixed-example mathematical assurance; other 11D statement review and later work remain separate.
+
+
+## Batch 11D.1 acceptance — 2026-12-01
+
+[M05.01 and M08.01 accepted and merged](ABSTRACT_BATCH11D1.md) on the first native compilation attempt: 685 exact named empty-axiom reports, 102 tests, 192 build jobs, previous 667 ordered reports and manifest unchanged. Verified actual normalized fixed laws, equal-mean TV-one example, overlapping fair-die event example and original data correspondence. Two new groups pass native verification; main replay pending. Eight other reviewed direct interpretation gaps remain. Next [11D.2 fixed parity examples plan](BATCH11D2_PLAN.md). No general inference, signed covariance or analytical result asserted.
