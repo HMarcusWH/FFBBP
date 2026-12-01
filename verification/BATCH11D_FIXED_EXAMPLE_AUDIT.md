@@ -70,3 +70,8 @@ The other previously listed 11D obligations (M01.02–03, M08.02, M09.02, M10.01
 ## 11D.3 candidate submission
 
 [Narrow M05.02 and M05.03 fixed example candidates](ABSTRACT_BATCH11D3.md) are submitted against the replayed 707-report baseline. For M05.03, one rational witness at d=4, e=1 is submitted; the arbitrary-parameter normalized interpretation remains outstanding. Do not equate this example with closure of the parameterized group. No classification change until acceptance and replay.
+
+
+## Batch 11D.3 acceptance — 2026-12-01
+
+[Finite metric interpretation and single fixed conditioning witness accepted and merged](ABSTRACT_BATCH11D3.md) on the first native compilation attempt: 728 exact named empty-axiom reports, 106 tests, 194 build jobs, previous 707 ordered reports and manifest unchanged. Verified M05.02 within the finite rational scope and the M05.03 denominator-four witness only; no full parameterized normalized interpretation asserted. Seven of twelve reviewed groups have accepted normalized finite cores or interpretations (one newly merged, replay pending); one further group has partial normalized witness evidence and four retain direct interpretation gaps. Real-metric, signed covariance, other statement reviews and independent mathematical review remain separate. [Main replay](https://github.com/HMarcusWH/FFBBP/actions/runs/46699151844) pending.

@@ -108,3 +108,8 @@ Final [11C.2b2 replay](ABSTRACT_BATCH11C2B2.md) passed and reconciled. All plann
 ## Batch 11D.2 acceptance — 2026-12-01
 
 [M03.02 and M14.02 accepted and merged](ABSTRACT_BATCH11D2.md) on the first native compilation attempt: 707 exact named empty-axiom reports, 104 tests, 193 build jobs, previous 685 ordered reports and manifest unchanged. Verified actual normalized fixed parity counterexamples and original data correspondence. Two new groups pass native verification; main replay passed and reconciled. Six other reviewed direct interpretation gaps remain. Next [11D.3 finite mathematical review](BATCH11D3_PLAN.md). No general inference, signed covariance or analytical result asserted.
+
+
+## Batch 11D.3 acceptance — 2026-12-01
+
+[Finite metric interpretation and single fixed conditioning witness accepted and merged](ABSTRACT_BATCH11D3.md) on the first native compilation attempt: 728 exact named empty-axiom reports, 106 tests, 194 build jobs, previous 707 ordered reports and manifest unchanged. Verified M05.02 within the finite rational scope and the M05.03 denominator-four witness only; no full parameterized normalized interpretation asserted. Seven of twelve reviewed groups have accepted normalized finite cores or interpretations (one newly merged, replay pending); one further group has partial normalized witness evidence and four retain direct interpretation gaps. Real-metric, signed covariance, other statement reviews and independent mathematical review remain separate. [Main replay](https://github.com/HMarcusWH/FFBBP/actions/runs/46699151844) pending.
