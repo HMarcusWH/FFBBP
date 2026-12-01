@@ -2066,5 +2066,53 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertGreater(1-prob(a|b),0)
 
 
+    @staticmethod
+    def _b11d2_normalized(rows):
+        from collections import Counter
+        counts=Counter()
+        for value,weight in rows:
+            assert weight>=0
+            counts[value]+=weight
+        mass=sum(counts.values())
+        assert mass>0
+        return {value:F(weight,mass) for value,weight in counts.items()}
+
+    def _b11d2_tv(self,left,right):
+        p,q=self._b11d2_normalized(left),self._b11d2_normalized(right)
+        return sum((abs(p.get(x,F(0))-q.get(x,F(0))) for x in p.keys() | q.keys()),F(0))/2
+
+    def test_b11d2_coin_product_parity(self):
+        def coin(p):
+            return [(0,24-p),(1,p)]
+        def joint(a,b):
+            return [((x,y),u*v) for x,u in coin(a) for y,v in coin(b)]
+        p,q=joint(6,6),joint(3,8)
+        normalized=self._b11d2_normalized
+        self.assertEqual(normalized(coin(6))[1],F(1,4))
+        self.assertEqual(normalized(coin(3))[1],F(1,8))
+        self.assertEqual(normalized(coin(8))[1],F(1,3))
+        self.assertEqual([sum(w for _,w in law) for law in (p,q)],[576,576])
+        parity_p=[((x+y)%2,w) for (x,y),w in p]
+        parity_q=[((x+y)%2,w) for (x,y),w in q]
+        self.assertEqual([sum(w for x,w in law if x==1) for law in (parity_p,parity_q)],[216,216])
+        self.assertEqual(normalized(parity_p),{0:F(5,8),1:F(3,8)})
+        self.assertEqual(normalized(parity_p),normalized(parity_q))
+        self.assertEqual(self._b11d2_tv(parity_p,parity_q),0)
+        self.assertEqual(normalized(p)[(1,1)],F(1,16))
+        self.assertEqual(normalized(q)[(1,1)],F(1,24))
+        self.assertNotEqual(normalized(p),normalized(q))
+        self.assertNotIn((6,6),((3,8),(8,3)))
+
+    def test_b11d2_fixed_face_parity(self):
+        p,q=[(1,1),(2,1)],[(3,1),(4,1)]
+        self.assertEqual([sum(w for _,w in law) for law in (p,q)],[2,2])
+        self.assertEqual(self._b11d2_tv(p,q),1)
+        parity_p=[(x%2,w) for x,w in p]
+        parity_q=[(x%2,w) for x,w in q]
+        self.assertEqual(self._b11d2_normalized(parity_p),{0:F(1,2),1:F(1,2)})
+        self.assertEqual(self._b11d2_normalized(parity_p),self._b11d2_normalized(parity_q))
+        self.assertEqual(self._b11d2_tv(parity_p,parity_q),0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

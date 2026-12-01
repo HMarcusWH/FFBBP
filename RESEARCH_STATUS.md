@@ -1,6 +1,6 @@
 # Research status
 
-**Batch 11D.1 accepted and merged on the first attempt; 685 named axiom-free reports, 102 tests, 192 build jobs; main replay passed and reconciled.**
+**Batch 11D.2 fixed parity candidates submitted (M03.02 and M14.02); accepted and replayed baseline remains 685 named axiom-free reports, 102 tests, 192 build jobs.**
 
 | Area | Status |
 | --- | --- |
@@ -56,3 +56,5 @@ Batch 11C.2b1: [D07 acceptance register](verification/ABSTRACT_BATCH11C2B1.md). 
 Batch 11C.2b2: [D08 acceptance register](verification/ABSTRACT_BATCH11C2B2.md). All 41 new declarations accepted, 667 exact empty-axiom reports and 100 tests. [PR #18](https://github.com/HMarcusWH/FFBBP/pull/18) merged on first attempt; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. All D01–D08 groups passed their native proof gates. General analytical extensions and statement-level review remain open.
 
 Batch 11D.1: [fixed probability examples acceptance register](verification/ABSTRACT_BATCH11D1.md). All 18 new declarations accepted, 685 exact empty-axiom reports and 102 tests. [PR #19](https://github.com/HMarcusWH/FFBBP/pull/19) merged; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. M05.01 and M08.01 alone receive the normalized fixed-example upgrade.
+
+Batch 11D.2: [fixed parity examples candidate register](verification/ABSTRACT_BATCH11D2.md). 22 named candidates, 707 required exact empty-axiom reports, 104 regression methods. These two fixed examples alone are submitted for native proof assurance; no other reviewed gap is closed by this submission.

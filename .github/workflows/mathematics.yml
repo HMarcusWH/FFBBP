@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 685 named declarations and their axiom reports
+      - name: Check 707 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -752,7 +752,29 @@ jobs:
             FFBBP.FixedProbabilityExamples.dieOverlapPositive \
             FFBBP.FixedProbabilityExamples.dieUncoveredPositive \
             FFBBP.FixedProbabilityExamples.meanHistoricalCounts \
-            FFBBP.FixedProbabilityExamples.dieHistoricalFacesAndEvents
+            FFBBP.FixedProbabilityExamples.dieHistoricalFacesAndEvents \
+            FFBBP.FixedParityExamples.coinMasses \
+            FFBBP.FixedParityExamples.quarterCoinProbability \
+            FFBBP.FixedParityExamples.eighthCoinProbability \
+            FFBBP.FixedParityExamples.thirdCoinProbability \
+            FFBBP.FixedParityExamples.coinJointMasses \
+            FFBBP.FixedParityExamples.coinParityPProbability \
+            FFBBP.FixedParityExamples.coinParityQProbability \
+            FFBBP.FixedParityExamples.coinParityTVZero \
+            FFBBP.FixedParityExamples.coinParityAgreement \
+            FFBBP.FixedParityExamples.coinJointPProbability \
+            FFBBP.FixedParityExamples.coinJointQProbability \
+            FFBBP.FixedParityExamples.coinJointProductDifference \
+            FFBBP.FixedParityExamples.coinJointNonagreement \
+            FFBBP.FixedParityExamples.faceMasses \
+            FFBBP.FixedParityExamples.faceBeforeTVOne \
+            FFBBP.FixedParityExamples.faceBeforeNonagreement \
+            FFBBP.FixedParityExamples.faceParityProbabilities \
+            FFBBP.FixedParityExamples.faceAfterTVZero \
+            FFBBP.FixedParityExamples.faceParityAgreement \
+            FFBBP.FixedParityExamples.coinHistoricalWeights \
+            FFBBP.FixedParityExamples.coinHistoricalNumerators \
+            FFBBP.FixedParityExamples.faceHistoricalRows
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
