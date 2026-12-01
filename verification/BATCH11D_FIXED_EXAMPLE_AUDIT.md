@@ -66,3 +66,7 @@ The other previously listed 11D obligations (M01.02–03, M08.02, M09.02, M10.01
 ## Batch 11D.2 acceptance — 2026-12-01
 
 [M03.02 and M14.02 accepted and merged](ABSTRACT_BATCH11D2.md) on the first native compilation attempt: 707 exact named empty-axiom reports, 104 tests, 193 build jobs, previous 685 ordered reports and manifest unchanged. Verified actual normalized fixed parity counterexamples and original data correspondence. Two new groups pass native verification; main replay passed and reconciled. Six other reviewed direct interpretation gaps remain. Next [11D.3 finite mathematical review](BATCH11D3_PLAN.md). No general inference, signed covariance or analytical result asserted.
+
+## 11D.3 candidate submission
+
+[Narrow M05.02 and M05.03 fixed example candidates](ABSTRACT_BATCH11D3.md) are submitted against the replayed 707-report baseline. For M05.03, one rational witness at d=4, e=1 is submitted; the arbitrary-parameter normalized interpretation remains outstanding. Do not equate this example with closure of the parameterized group. No classification change until acceptance and replay.

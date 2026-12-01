@@ -18,6 +18,7 @@ import FFBBP.Foundations.ScoreCountCorrespondence
 import FFBBP.Foundations.FiniteDecisionExamples
 import FFBBP.Foundations.FixedProbabilityExamples
 import FFBBP.Foundations.FixedParityExamples
+import FFBBP.Foundations.FixedMetricConditioningExamples
 
 namespace FFBBP
 
@@ -602,6 +603,39 @@ theorem faceHistoricalRows :
   ⟨rfl,rfl,rfl,rfl,fun _ => rfl⟩
 
 end FixedParityExamples
+
+namespace FixedMetricConditioningExamples
+
+/-- The actual two point-law counts agree with the historical site counts. -/
+theorem metricHistoricalCounts :
+    FiniteLaw.eventCount metricPointP.atoms (fun x => decide (x=0)) =
+      MetricExamples.diracCount 1 0 ∧
+    FiniteLaw.eventCount metricPointQ.atoms (fun x => decide (x=0)) =
+      MetricExamples.diracCount 0 0 ∧
+    FiniteLaw.eventCount metricPointP.atoms (fun x => decide (x=1)) =
+      MetricExamples.diracCount 1 1 ∧
+    FiniteLaw.eventCount metricPointQ.atoms (fun x => decide (x=1)) =
+      MetricExamples.diracCount 0 1 :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+/-- Specialize the original count theorem to this exact fixed witness. -/
+theorem exampleHistoricalCounts :
+    let p : Nat × Nat × Nat :=
+      (FiniteLaw.eventCount exampleP.atoms (fun x => decide (x=0)),
+       FiniteLaw.eventCount exampleP.atoms (fun x => decide (x=1)),
+       FiniteLaw.eventCount exampleP.atoms (fun x => decide (x=2)))
+    let q : Nat × Nat × Nat :=
+      (FiniteLaw.eventCount exampleQ.atoms (fun x => decide (x=0)),
+       FiniteLaw.eventCount exampleQ.atoms (fun x => decide (x=1)),
+       FiniteLaw.eventCount exampleQ.atoms (fun x => decide (x=2)))
+    p = (4-1,1,0) ∧ q = (4-1,0,1) ∧
+      AbstractExamples.batch4TripleL1 p q = 2 ∧
+      AbstractExamples.batch4PairL1 p.2 q.2 = 2 := by
+  obtain ⟨_,_,_,_,hfull,_,_,_,_,hrestricted⟩ :=
+    AbstractExamples.m05_conditioningAmplification 4 1 (by decide) (by decide)
+  exact ⟨rfl,rfl,hfull,hrestricted⟩
+
+end FixedMetricConditioningExamples
 
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
@@ -1331,5 +1365,27 @@ end FixedParityExamples
 #print axioms FixedParityExamples.coinHistoricalWeights
 #print axioms FixedParityExamples.coinHistoricalNumerators
 #print axioms FixedParityExamples.faceHistoricalRows
+
+#print axioms FixedMetricConditioningExamples.metricPointRows
+#print axioms FixedMetricConditioningExamples.metricPointMasses
+#print axioms FixedMetricConditioningExamples.metricPointTV
+#print axioms FixedMetricConditioningExamples.metricOppositeEvents
+#print axioms FixedMetricConditioningExamples.metricPointNonagreement
+#print axioms FixedMetricConditioningExamples.metricGroundCostValue
+#print axioms FixedMetricConditioningExamples.metricForcedCouplingCost
+#print axioms FixedMetricConditioningExamples.metricCostThreshold
+#print axioms FixedMetricConditioningExamples.exampleMasses
+#print axioms FixedMetricConditioningExamples.exampleEventCounts
+#print axioms FixedMetricConditioningExamples.exampleEventPositiveP
+#print axioms FixedMetricConditioningExamples.exampleEventPositiveQ
+#print axioms FixedMetricConditioningExamples.exampleEventProbabilities
+#print axioms FixedMetricConditioningExamples.exampleBeforeTV
+#print axioms FixedMetricConditioningExamples.exampleRestrictedRows
+#print axioms FixedMetricConditioningExamples.exampleRestrictedMasses
+#print axioms FixedMetricConditioningExamples.exampleRestrictedPointAgreement
+#print axioms FixedMetricConditioningExamples.exampleAfterTV
+#print axioms FixedMetricConditioningExamples.exampleNullBoundary
+#print axioms FixedMetricConditioningExamples.metricHistoricalCounts
+#print axioms FixedMetricConditioningExamples.exampleHistoricalCounts
 
 end FFBBP
