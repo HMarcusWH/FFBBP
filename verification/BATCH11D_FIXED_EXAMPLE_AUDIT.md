@@ -48,3 +48,7 @@ Twelve groups reviewed: two with already accepted normalized numerical cores (A)
 For a subsequent finite fixed-example assurance PR, start with the narrow elementary examples M05.01 and M08.01; confirm the actual theorem statements and exact law objects before expanding scope. Review the remaining fixed examples separately, including signed arithmetic and coordinate scaling. Keep the existing accepted proofs and audit inventory unchanged unless a separately reviewed PR adds exact evidence. No new executable source is part of this audit. No arbitrary signed, real, measure-theoretic, or analytic extension claimed.
 
 The other previously listed 11D obligations (M01.02–03, M08.02, M09.02, M10.01, M13.02–03, M14.03, M15.02) remain distinct statement-review entries, not reviewed to completion in this fixed-example pass. No applied inference/estimation or operational implementation is authorized. Independent mathematical review, general analytical statements, structural closure, maintenance, licensing and release authorization remain separate.
+
+## Follow-on candidate submission
+
+[M05.01 and M08.01 candidates](ABSTRACT_BATCH11D1.md) are submitted for the narrow fixed-example assurance gate. Classification B remains until acceptance and replay. No other group has changed classification.

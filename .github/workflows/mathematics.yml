@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 667 named declarations and their axiom reports
+      - name: Check 685 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -734,7 +734,25 @@ jobs:
             FFBBP.FiniteDecisionExamples.uniformBinaryError \
             FFBBP.FiniteDecisionExamples.uniformThreeError \
             FFBBP.FiniteDecisionExamples.uniformBinaryZeroEquality \
-            FFBBP.FiniteDecisionExamples.uniformThreeZeroEquality
+            FFBBP.FiniteDecisionExamples.uniformThreeZeroEquality \
+            FFBBP.FixedProbabilityExamples.meanLawMasses \
+            FFBBP.FixedProbabilityExamples.meanPointAgreement \
+            FFBBP.FixedProbabilityExamples.meanPExpectation \
+            FFBBP.FixedProbabilityExamples.meanQExpectation \
+            FFBBP.FixedProbabilityExamples.equalMeanValues \
+            FFBBP.FixedProbabilityExamples.equalMeanTVOne \
+            FFBBP.FixedProbabilityExamples.equalMeanLawsDistinct \
+            FFBBP.FixedProbabilityExamples.dieMass \
+            FFBBP.FixedProbabilityExamples.dieAProbability \
+            FFBBP.FixedProbabilityExamples.dieBProbability \
+            FFBBP.FixedProbabilityExamples.dieIntersectionProbability \
+            FFBBP.FixedProbabilityExamples.dieUnionProbability \
+            FFBBP.FixedProbabilityExamples.dieUncoveredProbability \
+            FFBBP.FixedProbabilityExamples.dieMarginalSum \
+            FFBBP.FixedProbabilityExamples.dieOverlapPositive \
+            FFBBP.FixedProbabilityExamples.dieUncoveredPositive \
+            FFBBP.FixedProbabilityExamples.meanHistoricalCounts \
+            FFBBP.FixedProbabilityExamples.dieHistoricalFacesAndEvents
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

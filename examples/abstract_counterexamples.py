@@ -2028,5 +2028,43 @@ class AbstractCounterexamples(unittest.TestCase):
                                 self.assertEqual(1-result[y]+F(1,k),1)
 
 
+    def test_b11d1_equal_mean_actual_laws(self):
+        # The original M05.01 rows, including zero weights.
+        p=[(0,0),(1,2),(2,0)]
+        q=[(0,1),(1,0),(2,1)]
+        point=[(1,1)]
+        self.assertEqual([w for _,w in p],[0,2,0])
+        self.assertEqual([w for _,w in q],[1,0,1])
+        for law in (p,q):
+            m=sum(w for _,w in law)
+            self.assertEqual(m,2)
+            self.assertEqual(F(sum(x*w for x,w in law),m),1)
+        self.assertEqual(self._b11b1_tv_oracle(p,point),0)
+        self.assertEqual(self._b11b1_tv_oracle(p,q),1)
+        self.assertEqual(F(sum(w for x,w in p if x==1),2),1)
+        self.assertEqual(F(sum(w for x,w in q if x==1),2),0)
+        from itertools import product
+        for flags in product((False,True),repeat=3):
+            mass=F(sum(w for x,w in p if flags[x]),2)
+            self.assertEqual(mass,F(int(flags[1])))
+
+    def test_b11d1_overlapping_die_actual_law(self):
+        rows=[(face,1) for face in range(1,7)]
+        a={2,4,6}
+        b={4,5,6}
+        mass=sum(w for _,w in rows)
+        self.assertEqual(mass,6)
+        prob=lambda event:F(sum(w for x,w in rows if x in event),mass)
+        self.assertEqual([prob({face}) for face,_ in rows],[F(1,6)]*6)
+        self.assertEqual(prob(a),F(1,2))
+        self.assertEqual(prob(b),F(1,2))
+        self.assertEqual(prob(a&b),F(1,3))
+        self.assertEqual(prob(a|b),F(2,3))
+        self.assertEqual(prob(set(range(1,7))-(a|b)),F(1,3))
+        self.assertEqual(prob(a)+prob(b),1)
+        self.assertGreater(prob(a&b),0)
+        self.assertGreater(1-prob(a|b),0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

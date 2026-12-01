@@ -38,3 +38,7 @@ Keep the general real, measure-theoretic and analytical extensions open; indepen
 ## First audit pass — 2026-12-01
 
 The [fixed-example statement audit](BATCH11D_FIXED_EXAMPLE_AUDIT.md) is complete for the twelve groups in section 2. Two have accepted normalized numerical cores and ten retain direct interpretation gaps. Start subsequent scoped mathematical proof assurance with M05.01 and M08.01; avoid repeating M05.04 and the numerical mixture proof of M06.02. Other section 3 statement-review entries remain open. The 667-report, 100-test and 191-job baseline has passed final main replay. No new executable source or general proof is introduced by this audit.
+
+## First fixed-example source submission
+
+[11D.1 candidates](ABSTRACT_BATCH11D1.md): M05.01 and M08.01 only, using the original mass and event lists, actual normalized finite laws and direct data correspondence to the historical examples. Sixteen named theorem candidates in FixedProbabilityExamples.lean, two representation correspondence theorem candidates in FFBBP.lean, and two additional exact Fraction regression methods. 685 exact named audit entries and 102 test methods required. Other fixed examples and statement-review obligations remain open. No new proof accepted before native verification and replay.
