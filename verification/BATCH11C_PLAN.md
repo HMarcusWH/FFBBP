@@ -54,3 +54,8 @@ Only after both stages pass may M11.02 and M12.01–02 be updated within their a
 ## 11C.1 candidate submission — 2026-12-01
 
 D01–D04 source candidates are submitted in [11C.1](ABSTRACT_BATCH11C1.md). FiniteDecisionLaws.lean contains 30 named candidates and BinaryDecisionBounds.lean contains 8. The nonempty distinct label-space contract explicitly requires coverage of every raw row label, even zero-weight occurrences. Actual canonical finite output composition, normalization and complement counts, abstract event perturbation and finite binary error lower bound are linked to accepted finite-law interfaces. The inequality is additive in nonnegative ratios; no limiting minimax result is claimed. D05–D08 remain 11C.2. All 521 prior ordered reports, 77 methods, accepted modules, toolchain, manifest and frozen RC1 are preserved. Native compilation, strict audit, regression, evidence, merge and main replay are required before acceptance.
+
+
+## Batch 11C.1 R1 acceptance — 2026-12-01
+
+[D01–D04 accepted and merged](ABSTRACT_BATCH11C1.md): 559 exact named empty-axiom reports, 83 tests, 187 build jobs. Earlier 521 ordered reports and manifest unchanged; original failed log and successful report retained. Actual finite label-law normalization, complement identities and binary sum-of-errors lower bound verified in finite rational scope. Main replay pending. Next [11C.2 detailed plan](BATCH11C2_PLAN.md) after replay. D05–D08, 11D, Batch 12 and analytical extensions remain open.

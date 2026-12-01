@@ -74,3 +74,8 @@ Batch 11A R1 is [accepted and merged](ABSTRACT_BATCH11A.md): actual finite-suppo
 ## Batch 11B.2b R1 acceptance
 
 [B12 accepted and merged](ABSTRACT_BATCH11B2B.md): 521 exact named empty-axiom reports, 77 tests, 185 build jobs. The earlier 466 ordered reports and manifest are unchanged; initial failed compiler log and successful report retained. C01–C07 verified in equal-positive-input-total finite rational scope; optional unequal-input-denominator legacy generalization not asserted. B01–B12 accepted within planned finite scope, with final main replay passed and reconciled. Next [11C detailed staged plan](BATCH11C_PLAN.md) after replay. 11D, Batch 12 and analytical extensions remain open.
+
+
+## Batch 11C.1 R1 acceptance — 2026-12-01
+
+[D01–D04 accepted and merged](ABSTRACT_BATCH11C1.md): 559 exact named empty-axiom reports, 83 tests, 187 build jobs. Earlier 521 ordered reports and manifest unchanged; original failed log and successful report retained. Actual finite label-law normalization, complement identities and binary sum-of-errors lower bound verified in finite rational scope. Main replay pending. Next [11C.2 detailed plan](BATCH11C2_PLAN.md) after replay. D05–D08, 11D, Batch 12 and analytical extensions remain open.
