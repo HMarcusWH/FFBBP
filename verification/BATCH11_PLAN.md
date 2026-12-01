@@ -110,4 +110,8 @@ The 10D.2 main replay is closed and recorded. Retain the 306 exact prior named r
 
 ## Batch 11C.2b2 acceptance — 2026-12-01
 
-[D08 / E06–E09 accepted and merged](ABSTRACT_BATCH11C2B2.md) on the first attempt: 667 exact named empty-axiom reports, 100 tests, 191 build jobs, previous 626 ordered reports and manifest unchanged. Verified the textbook finite rational-grid Bernoulli mathematical limitations, actual independent word laws, historical theorem instantiations and zero-observation/equality boundaries. All planned D01–D08 groups passed native verification. Main replay pending before formal 11C closure. Next [11D statement audit](BATCH11D_PLAN.md); general risk/coverage interpretation gaps, Batch 12 and analytical extensions remain open.
+[D08 / E06–E09 accepted and merged](ABSTRACT_BATCH11C2B2.md) on the first attempt: 667 exact named empty-axiom reports, 100 tests, 191 build jobs, previous 626 ordered reports and manifest unchanged. Verified the textbook finite rational-grid Bernoulli mathematical limitations, actual independent word laws, historical theorem instantiations and zero-observation/equality boundaries. All planned D01–D08 groups passed native verification. Main replay passed and reconciled; all planned finite Batch 11C obligations are closed. Next [11D statement audit](BATCH11D_PLAN.md); general risk/coverage interpretation gaps, Batch 12 and analytical extensions remain open.
+
+## 11C closure and 11D.1 audit
+
+Final [11C.2b2 replay](ABSTRACT_BATCH11C2B2.md) passed and reconciled. All planned finite 11C obligations are closed. [11D.1 fixed-example audit](BATCH11D_FIXED_EXAMPLE_AUDIT.md) records twelve reviewed groups and remaining interpretation gaps, without duplicating accepted normalized proofs. Next scoped fixed-example mathematical assurance; other 11D statement review and later work remain separate.

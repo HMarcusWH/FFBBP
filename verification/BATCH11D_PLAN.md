@@ -1,6 +1,6 @@
 # Batch 11D — finite mathematical statement audit and fixed-example interpretation
 
-2026-12-01 UTC. Proposed against [11C.2b2 acceptance](ABSTRACT_BATCH11C2B2.md), merge de96220c8ed5ff88e42d5de9c321011fdb9c6728. The native pre-merge baseline is 667 named empty-axiom reports, 100 Python methods and 191 build jobs. Reconcile the main replay before any new executable source. This document records the remaining statement-level gaps and a proposed audit sequence, not new accepted proofs.
+2026-12-01 UTC. Proposed against [11C.2b2 acceptance](ABSTRACT_BATCH11C2B2.md), merge de96220c8ed5ff88e42d5de9c321011fdb9c6728. The native pre-merge baseline is 667 named empty-axiom reports, 100 Python methods and 191 build jobs. The main replay passed and is reconciled; this baseline is available for the next scoped assurance stage. This document records the remaining statement-level gaps and a proposed audit sequence, not new accepted proofs.
 
 ## 1. Scope
 
@@ -34,3 +34,7 @@ The earlier roadmap also records M01.02–03, M08.02, M09.02, M10.01, M13.02–0
 Preserve the accepted module statements, 667 ordered named empty-axiom reports, 100 existing regression methods, pinned manifest and toolchain, and frozen RC1. Use separately auditable source changes and the existing strict native gate for any new mathematical candidate. Require exact statement-to-proof correspondence, retained evidence, regression, verified archive hashes/CRC, identical tested and merged trees and main replay. Do not invent a declaration count before the actual candidate inventory exists.
 
 Keep the general real, measure-theoretic and analytical extensions open; independent mathematical review, library-wide dependency auditing, maintenance, licensing and release authorization remain separate. This statement audit does not establish scientific validation or operational readiness.
+
+## First audit pass — 2026-12-01
+
+The [fixed-example statement audit](BATCH11D_FIXED_EXAMPLE_AUDIT.md) is complete for the twelve groups in section 2. Two have accepted normalized numerical cores and ten retain direct interpretation gaps. Start subsequent scoped mathematical proof assurance with M05.01 and M08.01; avoid repeating M05.04 and the numerical mixture proof of M06.02. Other section 3 statement-review entries remain open. The 667-report, 100-test and 191-job baseline has passed final main replay. No new executable source or general proof is introduced by this audit.
