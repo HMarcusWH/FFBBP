@@ -1,6 +1,6 @@
 # Batch 11D.3 — finite metric and conditioning counterexamples
 
-Status: proposed, not accepted; 2026-12-01 UTC. Proposed against [11D.2 acceptance](ABSTRACT_BATCH11D2.md), merge 50d3d720cadb493ca53f2ee8d7769f7a326eaea9. Native pre-merge baseline: 707 exact named empty-axiom reports, 104 Python methods and 193 native build jobs. Reconcile [main replay 46691637603](https://github.com/HMarcusWH/FFBBP/actions/runs/46691637603) before any new executable source. This document updates the earlier local plan to reflect the accepted merge.
+Status: proposed, not accepted; 2026-12-01 UTC. Proposed against [11D.2 acceptance](ABSTRACT_BATCH11D2.md), merge 50d3d720cadb493ca53f2ee8d7769f7a326eaea9. Native pre-merge baseline: 707 exact named empty-axiom reports, 104 Python methods and 193 native build jobs. [Main replay 46691637603](https://github.com/HMarcusWH/FFBBP/actions/runs/46691637603) passed and is reconciled; the next scoped assurance stage may proceed. This document updates the earlier local plan to reflect the accepted merge.
 
 ## Scope and evidence
 
@@ -23,8 +23,8 @@ Reviewed sources: mathematics/FOUNDATIONS.md (M05), the [fixed-example statement
 
 Start with exact statement-to-proof review. Any subsequent source candidate is restricted to fixed textbook mathematical examples, using already accepted finite law and point-law semantics. Do not modify accepted definitions or add general conditioning or estimation machinery. Proposed module name for narrow example assurance: FixedMetricConditioningExamples.lean. Freeze the exact declaration/assumption inventory before submitting a source candidate; the count is deliberately not yet specified.
 
-Require the preceding replay to pass before executable source submission. Preserve every earlier ordered audit report, regression method, accepted theorem, pinned manifest and toolchain, and frozen RC1. Require native compilation, strict exact named zero-axiom reports, regression, downloaded artifact digest/CRC verification, exact prior-report prefix and manifest, tested/merged tree identity, and successful main replay. Retain any failure evidence. No gate relaxation.
+The preceding replay has passed and is reconciled. Preserve every earlier ordered audit report, regression method, accepted theorem, pinned manifest and toolchain, and frozen RC1. Require native compilation, strict exact named zero-axiom reports, regression, downloaded artifact digest/CRC verification, exact prior-report prefix and manifest, tested/merged tree identity, and successful main replay. Retain any failure evidence. No gate relaxation.
 
 ## Remaining work
 
-Six of twelve reviewed fixed-example groups have accepted normalized numerical cores or interpretations, including two newly merged examples awaiting replay. M05.02–03, M04.02 and M16.01–03 retain their separate interpretation gaps. M05.02's real weak convergence, real Wasserstein interpretation and general measure-theoretic assertions remain outstanding, as do the analytical limits and the other 11D statement-review entries. This plan is not a complete Batch 11D closure or release authorization. No independent review is established.
+Six of twelve reviewed fixed-example groups have accepted normalized numerical cores or interpretations, all six accepted and replayed. M05.02–03, M04.02 and M16.01–03 retain their separate interpretation gaps. M05.02's real weak convergence, real Wasserstein interpretation and general measure-theoretic assertions remain outstanding, as do the analytical limits and the other 11D statement-review entries. This plan is not a complete Batch 11D closure or release authorization. No independent review is established.
