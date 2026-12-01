@@ -28,3 +28,7 @@ The preceding replay has passed and is reconciled. Preserve every earlier ordere
 ## Remaining work
 
 Six of twelve reviewed fixed-example groups have accepted normalized numerical cores or interpretations, all six accepted and replayed. M05.02–03, M04.02 and M16.01–03 retain their separate interpretation gaps. M05.02's real weak convergence, real Wasserstein interpretation and general measure-theoretic assertions remain outstanding, as do the analytical limits and the other 11D statement-review entries. This plan is not a complete Batch 11D closure or release authorization. No independent review is established.
+
+## Narrow source submission
+
+[11D.3 candidates](ABSTRACT_BATCH11D3.md): 19 module theorems and two historical correspondence theorems, with two exact Fraction regression methods. F01–F02: actual two-site point laws, exact rational ground cost, and original unit-count coupling margins. F03–F05: a fixed witness at d=4, e=1 only; the general parameterized historical count theorem remains unchanged, and the arbitrary-parameter normalized-law extension is not asserted. F06: actual fixed rows/counts and historical theorem invocation. 728 exact audit entries and 106 methods required. No general transport, real convergence, or conditioning/estimation procedure is added. No acceptance before native checks and replay.

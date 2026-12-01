@@ -2114,5 +2114,41 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(self._b11d2_tv(parity_p,parity_q),0)
 
 
+    def test_b11d3_two_site_rational_cost(self):
+        p,q=[(1,1)],[(0,1)]
+        self.assertEqual(self._b11d2_tv(p,q),1)
+        self.assertEqual(self._b11d2_normalized(p),{1:F(1)})
+        self.assertEqual(self._b11d2_normalized(q),{0:F(1)})
+        # Exactly the original four unit-count margins.
+        from itertools import product
+        admissible=[(a,b,c,d) for a,b,c,d in product(range(2),repeat=4)
+                    if a+b==0 and c+d==1 and a+c==1 and b+d==0]
+        self.assertEqual(admissible,[(0,0,1,0)])
+        a,b,c,d=admissible[0]
+        for n in (1,2,4,8):
+            self.assertEqual(F(b+c,n),F(1,n))
+        for k in (1,2,4,8):
+            self.assertLess(F(b+c,k+1),F(1,k))
+
+    def test_b11d3_fixed_conditioning_counterexample(self):
+        # One stipulated textbook witness, not a general conditioning method.
+        p,q=[(0,3),(1,1),(2,0)],[(0,3),(1,0),(2,1)]
+        p0,q0=[w for _,w in p],[w for _,w in q]
+        self.assertEqual(p0,[3,1,0])
+        self.assertEqual(q0,[3,0,1])
+        self.assertEqual(sum(p0),4)
+        self.assertEqual(sum(q0),4)
+        self.assertEqual(sum(abs(a-b) for a,b in zip(p0,q0)),2)
+        self.assertEqual(self._b11d2_tv(p,q),F(1,4))
+        cp,cq=[(0,0),(1,1),(2,0)],[(0,0),(1,0),(2,1)]
+        self.assertEqual(sum(w for x,w in p if x in (1,2)),1)
+        self.assertEqual(sum(w for x,w in q if x in (1,2)),1)
+        self.assertEqual(cp,[(x,w if x in (1,2) else 0) for x,w in p])
+        self.assertEqual(cq,[(x,w if x in (1,2) else 0) for x,w in q])
+        self.assertEqual(self._b11d2_tv(cp,[(1,1)]),0)
+        self.assertEqual(self._b11d2_tv(cq,[(2,1)]),0)
+        self.assertEqual(self._b11d2_tv(cp,cq),1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

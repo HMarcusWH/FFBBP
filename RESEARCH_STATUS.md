@@ -1,6 +1,6 @@
 # Research status
 
-**Batch 11D.2 accepted and merged on the first attempt; 707 named axiom-free reports, 104 tests, 193 build jobs; main replay passed and reconciled.**
+**Batch 11D.3 narrow fixed-example candidates submitted (M05.02 and one M05.03 witness); accepted and replayed baseline remains 707 named axiom-free reports, 104 tests, 193 build jobs.**
 
 | Area | Status |
 | --- | --- |
@@ -58,3 +58,5 @@ Batch 11C.2b2: [D08 acceptance register](verification/ABSTRACT_BATCH11C2B2.md). 
 Batch 11D.1: [fixed probability examples acceptance register](verification/ABSTRACT_BATCH11D1.md). All 18 new declarations accepted, 685 exact empty-axiom reports and 102 tests. [PR #19](https://github.com/HMarcusWH/FFBBP/pull/19) merged; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. M05.01 and M08.01 alone receive the normalized fixed-example upgrade.
 
 Batch 11D.2: [fixed parity examples acceptance register](verification/ABSTRACT_BATCH11D2.md). All 22 new declarations accepted, 707 exact empty-axiom reports and 104 tests. [PR #20](https://github.com/HMarcusWH/FFBBP/pull/20) merged; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. M03.02 and M14.02 alone receive the fixed-example upgrade.
+
+Batch 11D.3: [fixed metric and conditioning example candidate register](verification/ABSTRACT_BATCH11D3.md). 21 named candidates, 728 required exact empty-axiom reports, 106 regression methods. The two-site unit-count cost example and one fixed positive-event probability witness are the only submitted scope. The general parameterized normalized conditioning interpretation and real analytical claims remain open.

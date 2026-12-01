@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 707 named declarations and their axiom reports
+      - name: Check 728 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -774,7 +774,28 @@ jobs:
             FFBBP.FixedParityExamples.faceParityAgreement \
             FFBBP.FixedParityExamples.coinHistoricalWeights \
             FFBBP.FixedParityExamples.coinHistoricalNumerators \
-            FFBBP.FixedParityExamples.faceHistoricalRows
+            FFBBP.FixedParityExamples.faceHistoricalRows \
+            FFBBP.FixedMetricConditioningExamples.metricPointRows \
+            FFBBP.FixedMetricConditioningExamples.metricPointMasses \
+            FFBBP.FixedMetricConditioningExamples.metricPointTV \
+            FFBBP.FixedMetricConditioningExamples.metricOppositeEvents \
+            FFBBP.FixedMetricConditioningExamples.metricPointNonagreement \
+            FFBBP.FixedMetricConditioningExamples.metricGroundCostValue \
+            FFBBP.FixedMetricConditioningExamples.metricForcedCouplingCost \
+            FFBBP.FixedMetricConditioningExamples.metricCostThreshold \
+            FFBBP.FixedMetricConditioningExamples.exampleMasses \
+            FFBBP.FixedMetricConditioningExamples.exampleEventCounts \
+            FFBBP.FixedMetricConditioningExamples.exampleEventPositiveP \
+            FFBBP.FixedMetricConditioningExamples.exampleEventPositiveQ \
+            FFBBP.FixedMetricConditioningExamples.exampleEventProbabilities \
+            FFBBP.FixedMetricConditioningExamples.exampleBeforeTV \
+            FFBBP.FixedMetricConditioningExamples.exampleRestrictedRows \
+            FFBBP.FixedMetricConditioningExamples.exampleRestrictedMasses \
+            FFBBP.FixedMetricConditioningExamples.exampleRestrictedPointAgreement \
+            FFBBP.FixedMetricConditioningExamples.exampleAfterTV \
+            FFBBP.FixedMetricConditioningExamples.exampleNullBoundary \
+            FFBBP.FixedMetricConditioningExamples.metricHistoricalCounts \
+            FFBBP.FixedMetricConditioningExamples.exampleHistoricalCounts
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
