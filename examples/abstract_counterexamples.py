@@ -1900,5 +1900,133 @@ class AbstractCounterexamples(unittest.TestCase):
                         self.assertLessEqual(F(k-1,k),1-actual[i]+radius)
 
 
+    @staticmethod
+    def _b11c2b2_grid_fixture(c,a):
+        if c<=0 or a<=0 or 2*a>c:
+            raise ValueError("positive center, separation and quarter restriction")
+        return ([(0,c-a),(1,c+a)],[(0,c+a),(1,c-a)],[(0,c),(1,c)])
+
+    def test_b11c2b2_rational_grid_contract(self):
+        for c in range(2,15):
+            for a in range(1,c//2+1):
+                plus,minus,fair=self._b11c2b2_grid_fixture(c,a)
+                t=F(a,2*c)
+                self.assertTrue(0<t<=F(1,4))
+                self.assertEqual(F(plus[1][1],2*c),F(1,2)+t)
+                self.assertEqual(F(minus[1][1],2*c),F(1,2)-t)
+                self.assertEqual(F(fair[1][1],2*c),F(1,2))
+                self.assertEqual(self._b11b1_tv_oracle(plus,minus),2*t)
+                self.assertEqual(self._b11b1_tv_oracle(plus,fair),t)
+                self.assertEqual(self._b11b1_tv_oracle(minus,fair),t)
+                self.assertTrue(plus!=minus and plus!=fair and minus!=fair)
+                if 2*a==c:
+                    self.assertEqual(t,F(1,4))
+        for c,a in ((0,1),(2,0),(1,1),(3,2),(-2,1),(4,-1)):
+            with self.assertRaises(ValueError):
+                self._b11c2b2_grid_fixture(c,a)
+
+    def test_b11c2b2_actual_word_mass_and_variation(self):
+        for c,a in ((2,1),(4,1),(7,2),(8,4)):
+            plus,minus,fair=self._b11c2b2_grid_fixture(c,a)
+            t=F(a,2*c)
+            for n in range(6):
+                p,q,z=[self._b11b1_words(law,n) for law in (plus,minus,fair)]
+                for law in (p,q,z):
+                    self.assertEqual(sum(w for _,w in law),(2*c)**n)
+                    self.assertTrue(all(len(word)==n for word,_ in law))
+                self.assertLessEqual(self._b11b1_tv_oracle(p,q),2*n*t)
+                self.assertLessEqual(self._b11b1_tv_oracle(p,z),n*t)
+                self.assertLessEqual(self._b11b1_tv_oracle(q,z),n*t)
+                if n==1:
+                    self.assertEqual(self._b11b1_tv_oracle(p,q),2*t)
+                    self.assertEqual(self._b11b1_tv_oracle(p,z),t)
+                self.assertEqual(self._b11b1_tv_oracle(z,z),0)
+
+    def _b11c2b2_fixed_output_fixture(self,laws,k):
+        # Predetermined small abstract rows; no optimization or empirical data.
+        keys=[word for word,_ in laws[0]]
+        rows={word:[(j,1+(i+j)%k) for j in range(k)]
+              for i,word in enumerate(keys)}
+        raw=[]
+        for law in laws:
+            out=[(y,w*v) for word,w in law for y,v in rows[word]]
+            oracle=self._b11b2_fraction_oracle(law,rows)
+            counts,m=self._b11c2a_label_counts(list(range(k)),out)
+            self.assertEqual(sum(counts),m)
+            self.assertEqual([F(c,m) for c in counts],[oracle[j] for j in range(k)])
+            raw.append(out)
+        return raw
+
+    def test_b11c2b2_binary_historical_bound(self):
+        for c,a in ((2,1),(4,1),(7,2)):
+            for n in range(4):
+                p,q,z=[self._b11b1_words(law,n)
+                       for law in self._b11c2b2_grid_fixture(c,a)]
+                outputs=self._b11c2b2_fixed_output_fixture((p,q,z),2)
+                eps=F(n*a,2*c)
+                errors=[]
+                for i,out in enumerate(outputs[:2]):
+                    cs,d=self._b11c2a_label_counts([0,1],out)
+                    errors.append(1-F(cs[i],d))
+                self.assertLessEqual(1,sum(errors)+self._b11b1_tv_oracle(p,q))
+                self.assertLessEqual(1,sum(errors)+2*eps)
+                self.assertLessEqual(F(1,2),max(errors)+eps)
+                D,pairs,e=self._b11c2b1_count_fixture([0,1],outputs[2],outputs[:2],eps)
+                self.assertEqual(sum(x for x,_ in pairs),D)
+                self.assertTrue(all(b<=x+e and b<=D for x,b in pairs))
+                self.assertTrue(any(2*D<=D+2*e+2*(D-b) for _,b in pairs))
+
+    def test_b11c2b2_three_label_historical_bound(self):
+        for c,a in ((2,1),(5,1),(8,4)):
+            for n in range(4):
+                laws=[self._b11b1_words(law,n)
+                      for law in self._b11c2b2_grid_fixture(c,a)]
+                outputs=self._b11c2b2_fixed_output_fixture(laws,3)
+                labels=[0,1,2]
+                eps=F(n*a,2*c)
+                errors=[]
+                for i,out in enumerate(outputs):
+                    cs,d=self._b11c2a_label_counts(labels,out)
+                    errors.append(1-F(cs[i],d))
+                D,pairs,e=self._b11c2b1_count_fixture(labels,outputs[2],outputs,eps)
+                self.assertEqual(sum(x for x,_ in pairs),D)
+                self.assertEqual(pairs[2][0],pairs[2][1])
+                self.assertTrue(all(b<=x+e and b<=D for x,b in pairs))
+                self.assertTrue(any(3*D<=D+3*e+3*(D-b) for _,b in pairs))
+                self.assertLessEqual(F(2,3),max(errors)+eps)
+
+    def test_b11c2b2_empty_word_boundary(self):
+        for c,a in ((2,1),(9,2)):
+            laws=[self._b11b1_words(law,0)
+                  for law in self._b11c2b2_grid_fixture(c,a)]
+            self.assertEqual(laws,[[ ((),1) ]]*3)
+            self.assertEqual(self._b11b1_tv_oracle(laws[0],laws[1]),0)
+            for k in (2,3):
+                outputs=self._b11c2b2_fixed_output_fixture(laws,k)
+                errors=[]
+                for i in range(k):
+                    cs,d=self._b11c2a_label_counts(list(range(k)),outputs[i])
+                    errors.append(1-F(cs[i],d))
+                self.assertGreaterEqual(max(errors),F(k-1,k))
+
+    def test_b11c2b2_uniform_law_equality(self):
+        for c,a in ((2,1),(7,1)):
+            for n in (0,1,3):
+                laws=[self._b11b1_words(law,n)
+                      for law in self._b11c2b2_grid_fixture(c,a)]
+                for k in (2,3):
+                    labels=list(range(k))
+                    unit=[(j,1) for j in labels]
+                    for law in laws:
+                        rows={word:unit for word,_ in law}
+                        result=self._b11b2_fraction_oracle(law,rows)
+                        self.assertEqual(sum(result.values()),1)
+                        for y in labels:
+                            self.assertEqual(result[y],F(1,k))
+                            self.assertEqual(1-result[y],F(k-1,k))
+                            if n==0:
+                                self.assertEqual(1-result[y]+F(1,k),1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

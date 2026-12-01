@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 626 named declarations and their axiom reports
+      - name: Check 667 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -693,7 +693,48 @@ jobs:
             FFBBP.ScoreCountCorrespondence.binaryHistoricalErrorBound \
             FFBBP.ScoreCountCorrespondence.threeHistoricalErrorBound \
             FFBBP.ScoreCountCorrespondence.tableFromRulePerturbation \
-            FFBBP.ScoreCountCorrespondence.ruleHistoricalErrorBound
+            FFBBP.ScoreCountCorrespondence.ruleHistoricalErrorBound \
+            FFBBP.FiniteDecisionExamples.gridDeltaLe \
+            FFBBP.FiniteDecisionExamples.gridBiasPositive \
+            FFBBP.FiniteDecisionExamples.gridBiasUpper \
+            FFBBP.FiniteDecisionExamples.gridBiasEndpoint \
+            FFBBP.FiniteDecisionExamples.plusMass \
+            FFBBP.FiniteDecisionExamples.minusMass \
+            FFBBP.FiniteDecisionExamples.fairMass \
+            FFBBP.FiniteDecisionExamples.plusMinusDistance \
+            FFBBP.FiniteDecisionExamples.plusFairDistance \
+            FFBBP.FiniteDecisionExamples.minusFairDistance \
+            FFBBP.FiniteDecisionExamples.positiveRatioNotZero \
+            FFBBP.FiniteDecisionExamples.nonzeroDistanceNotAgree \
+            FFBBP.FiniteDecisionExamples.gridLawsDistinct \
+            FFBBP.FiniteDecisionExamples.plusWordMass \
+            FFBBP.FiniteDecisionExamples.minusWordMass \
+            FFBBP.FiniteDecisionExamples.fairWordMass \
+            FFBBP.FiniteDecisionExamples.plusMinusWordBound \
+            FFBBP.FiniteDecisionExamples.plusFairWordBound \
+            FFBBP.FiniteDecisionExamples.minusFairWordBound \
+            FFBBP.FiniteDecisionExamples.ratioNonnegative \
+            FFBBP.FiniteDecisionExamples.fairWordRadiusBound \
+            FFBBP.FiniteDecisionExamples.threeKeysDistinct \
+            FFBBP.FiniteDecisionExamples.binaryUniformErrorValue \
+            FFBBP.FiniteDecisionExamples.threeUniformErrorValue \
+            FFBBP.FiniteDecisionExamples.neutralWordIdentity \
+            FFBBP.FiniteDecisionExamples.binaryFamilyRadius \
+            FFBBP.FiniteDecisionExamples.threeFamilyRadius \
+            FFBBP.FiniteDecisionExamples.binaryErrorSumBound \
+            FFBBP.FiniteDecisionExamples.binaryReferenceBound \
+            FFBBP.FiniteDecisionExamples.threeReferenceBound \
+            FFBBP.FiniteDecisionExamples.binaryHistoricalBound \
+            FFBBP.FiniteDecisionExamples.threeHistoricalBound \
+            FFBBP.FiniteDecisionExamples.zeroWordAgree \
+            FFBBP.FiniteDecisionExamples.zeroWordRadius \
+            FFBBP.FiniteDecisionExamples.zeroOppositeRadius \
+            FFBBP.FiniteDecisionExamples.binaryZeroBound \
+            FFBBP.FiniteDecisionExamples.threeZeroBound \
+            FFBBP.FiniteDecisionExamples.uniformBinaryError \
+            FFBBP.FiniteDecisionExamples.uniformThreeError \
+            FFBBP.FiniteDecisionExamples.uniformBinaryZeroEquality \
+            FFBBP.FiniteDecisionExamples.uniformThreeZeroEquality
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
