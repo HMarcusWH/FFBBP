@@ -14,6 +14,7 @@ import FFBBP.Foundations.ChannelVariation
 import FFBBP.Foundations.CountChannelBridge
 import FFBBP.Foundations.BinaryDecisionBounds
 import FFBBP.Foundations.CommonReferenceBounds
+import FFBBP.Foundations.ScoreCountCorrespondence
 
 namespace FFBBP
 
@@ -1152,5 +1153,46 @@ end AbstractExamples
 #print axioms CommonReferenceBounds.uniformRuleError
 #print axioms CommonReferenceBounds.uniformRuleZeroRadiusEquality
 #print axioms CommonReferenceBounds.singletonUniformError
+
+#print axioms ScoreCountArithmetic.commonDenominatorPositive
+#print axioms ScoreCountArithmetic.referenceFactorPositive
+#print axioms ScoreCountArithmetic.familyFactorPositive
+#print axioms ScoreCountArithmetic.radiusFactorPositive
+#print axioms ScoreCountArithmetic.referenceFactorIdentity
+#print axioms ScoreCountArithmetic.familyFactorIdentity
+#print axioms ScoreCountArithmetic.radiusFactorIdentity
+#print axioms ScoreCountArithmetic.commonDenominatorRatio
+#print axioms ScoreCountArithmetic.sameDenominatorLE
+#print axioms ScoreCountArithmetic.sameDenominatorAddLE
+#print axioms ScoreCountArithmetic.scoreRowsLength
+#print axioms ScoreCountArithmetic.scoreRowsSum
+#print axioms ScoreCountArithmetic.scoreRowsOccurrence
+#print axioms ScoreCountArithmetic.scaledComplement
+#print axioms ScoreCountArithmetic.historicalErrorBoundRatio
+#print axioms ScoreCountCorrespondence.tableDenPositive
+#print axioms ScoreCountCorrespondence.referenceCountRatio
+#print axioms ScoreCountCorrespondence.alternativeCountRatio
+#print axioms ScoreCountCorrespondence.radiusCountRatio
+#print axioms ScoreCountCorrespondence.referenceCountSum
+#print axioms ScoreCountCorrespondence.alternativeCountBound
+#print axioms ScoreCountCorrespondence.referenceCountBound
+#print axioms ScoreCountCorrespondence.perturbationCount
+#print axioms ScoreCountCorrespondence.tableRowsLength
+#print axioms ScoreCountCorrespondence.tableRowsNormalization
+#print axioms ScoreCountCorrespondence.tableRowsPremises
+#print axioms ScoreCountCorrespondence.historicalRowsBound
+#print axioms ScoreCountCorrespondence.tableHistoricalWitness
+#print axioms ScoreCountCorrespondence.tableErrorAgreement
+#print axioms ScoreCountCorrespondence.tableErrorTransport
+#print axioms ScoreCountCorrespondence.tableHistoricalErrorBound
+#print axioms ScoreCountCorrespondence.binaryReferenceSum
+#print axioms ScoreCountCorrespondence.threeReferenceSum
+#print axioms ScoreCountCorrespondence.binaryHistoricalCountBound
+#print axioms ScoreCountCorrespondence.threeHistoricalCountBound
+#print axioms ScoreCountCorrespondence.tableErrorAtLength
+#print axioms ScoreCountCorrespondence.binaryHistoricalErrorBound
+#print axioms ScoreCountCorrespondence.threeHistoricalErrorBound
+#print axioms ScoreCountCorrespondence.tableFromRulePerturbation
+#print axioms ScoreCountCorrespondence.ruleHistoricalErrorBound
 
 end FFBBP

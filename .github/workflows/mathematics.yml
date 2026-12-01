@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 586 named declarations and their axiom reports
+      - name: Check 626 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -653,7 +653,47 @@ jobs:
             FFBBP.CommonReferenceBounds.uniformRuleSuccess \
             FFBBP.CommonReferenceBounds.uniformRuleError \
             FFBBP.CommonReferenceBounds.uniformRuleZeroRadiusEquality \
-            FFBBP.CommonReferenceBounds.singletonUniformError
+            FFBBP.CommonReferenceBounds.singletonUniformError \
+            FFBBP.ScoreCountArithmetic.commonDenominatorPositive \
+            FFBBP.ScoreCountArithmetic.referenceFactorPositive \
+            FFBBP.ScoreCountArithmetic.familyFactorPositive \
+            FFBBP.ScoreCountArithmetic.radiusFactorPositive \
+            FFBBP.ScoreCountArithmetic.referenceFactorIdentity \
+            FFBBP.ScoreCountArithmetic.familyFactorIdentity \
+            FFBBP.ScoreCountArithmetic.radiusFactorIdentity \
+            FFBBP.ScoreCountArithmetic.commonDenominatorRatio \
+            FFBBP.ScoreCountArithmetic.sameDenominatorLE \
+            FFBBP.ScoreCountArithmetic.sameDenominatorAddLE \
+            FFBBP.ScoreCountArithmetic.scoreRowsLength \
+            FFBBP.ScoreCountArithmetic.scoreRowsSum \
+            FFBBP.ScoreCountArithmetic.scoreRowsOccurrence \
+            FFBBP.ScoreCountArithmetic.scaledComplement \
+            FFBBP.ScoreCountArithmetic.historicalErrorBoundRatio \
+            FFBBP.ScoreCountCorrespondence.tableDenPositive \
+            FFBBP.ScoreCountCorrespondence.referenceCountRatio \
+            FFBBP.ScoreCountCorrespondence.alternativeCountRatio \
+            FFBBP.ScoreCountCorrespondence.radiusCountRatio \
+            FFBBP.ScoreCountCorrespondence.referenceCountSum \
+            FFBBP.ScoreCountCorrespondence.alternativeCountBound \
+            FFBBP.ScoreCountCorrespondence.referenceCountBound \
+            FFBBP.ScoreCountCorrespondence.perturbationCount \
+            FFBBP.ScoreCountCorrespondence.tableRowsLength \
+            FFBBP.ScoreCountCorrespondence.tableRowsNormalization \
+            FFBBP.ScoreCountCorrespondence.tableRowsPremises \
+            FFBBP.ScoreCountCorrespondence.historicalRowsBound \
+            FFBBP.ScoreCountCorrespondence.tableHistoricalWitness \
+            FFBBP.ScoreCountCorrespondence.tableErrorAgreement \
+            FFBBP.ScoreCountCorrespondence.tableErrorTransport \
+            FFBBP.ScoreCountCorrespondence.tableHistoricalErrorBound \
+            FFBBP.ScoreCountCorrespondence.binaryReferenceSum \
+            FFBBP.ScoreCountCorrespondence.threeReferenceSum \
+            FFBBP.ScoreCountCorrespondence.binaryHistoricalCountBound \
+            FFBBP.ScoreCountCorrespondence.threeHistoricalCountBound \
+            FFBBP.ScoreCountCorrespondence.tableErrorAtLength \
+            FFBBP.ScoreCountCorrespondence.binaryHistoricalErrorBound \
+            FFBBP.ScoreCountCorrespondence.threeHistoricalErrorBound \
+            FFBBP.ScoreCountCorrespondence.tableFromRulePerturbation \
+            FFBBP.ScoreCountCorrespondence.ruleHistoricalErrorBound
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
