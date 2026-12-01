@@ -1,0 +1,34 @@
+# Batch 11D.4 — fixed bivariate probability and covariance examples
+
+2026-12-01 UTC. Proposed against [11D.3 accepted and replayed scope](ABSTRACT_BATCH11D3.md), merge e8d79163375f9685907c2e046473fe7ea9c90489. Accepted baseline: 728 exact named empty-axiom reports, 106 regression methods, 194 native build jobs. Main replay 46699151844 passed and its evidence was compared byte for byte. This plan is documentary only, not a new proof or authorization for applied inference.
+
+## 1. Scope and sequencing
+
+The four remaining direct fixed-example gaps are M04.02 and M16.01–03 in the [fixed-example audit](BATCH11D_FIXED_EXAMPLE_AUDIT.md). They use two original pairs of equally weighted two-variable textbook fixtures. Split their review into 11D.4a, the already-supported finite-law and nonnegative moment interpretation, and 11D.4b, the separate signed fixed-example arithmetic review. The M05.03 arbitrary-parameter normalized-law extension remains open and is outside this campaign. No new application-specific inference, estimation, optimization, or deployment method. No new general covariance or signed arithmetic library is proposed.
+
+Reviewed primary sources: mathematics/FOUNDATIONS.md (M04, M16); the four exact historical statements in FFBBP.lean; FiniteMoments.lean and FiniteLaw.lean; VariationProperties.lean; the existing fixed-example regressions.
+
+## 2. First stage: 11D.4a — normalized fixed laws
+
+| ID | Source group | Review/acceptance criterion |
+| --- | --- | --- |
+| B01 | M04.02 | Preserve the original equalBits and oppositeBits lists and equal unit weights, with positive total mass and direct original row correspondence. |
+| B02 | M04.02 | Review normalized marginal agreement of the two fixed binary examples, their equality-event probabilities and distinct joint laws. Do not equate marginal agreement with joint agreement. |
+| B03 | M16.01 | Preserve the original allocationA and allocationB lists, including repeated rows, unit weights and coordinate scale two. Review the exact normalized sum law, component means and equality-event probabilities for these fixtures. |
+| B04 | M16.02 | Review the nonnegative coordinate variances for the four fixed component projections using the accepted coordinateVariance definition; signed covariance is deferred to 11D.4b. |
+| B05 | M16.03 | Review the coordinate-swap symmetry of each fixed law using the existing pushforward and LawAgree statements. Distinguish each law's invariance from equivalence of the two laws. |
+| B06 | M04.02 / M16.01–03 | Trace every accepted fixed-example statement to the original row lists, weights, coordinate conventions and applicable historical count theorem. Preserve original proof statements unchanged. |
+
+Expected mathematical values are drawn from the existing public textbook exposition and historical count statements. In M04.02 the rows are [(0,0),(1,1)] and [(0,1),(1,0)], with mass two each, matching individual Bernoulli(1/2) marginals and equality-event probabilities one and zero. In M16 the rows are [(1,1),(1,1)] and [(2,0),(0,2)] with unit weights and coordinate scale two. The actual component values are the natural-coordinate labels divided by two. The sum is one and both component means are one-half in each example; component variances are zero in the first and one-quarter in the second. Equality-event probabilities are one and zero; each original joint law is invariant under exchange of its two coordinates. No claim follows for arbitrary families merely from these fixed examples.
+
+Proposed narrow module name: FixedBivariateExamples.lean. Reuse accepted finite law, pushforward, LawAgree, coordinateMean and coordinateVariance semantics. The exact declaration inventory must be frozen from reviewed source before submission; no predicted theorem or test count.
+
+## 3. Second stage: 11D.4b — signed fixed-example review
+
+Only after acceptance and replay of 11D.4a, review the historical signed centered-product count statements and the corresponding scalar values for these same four fixtures. For M04.02 the doubled-centered cross sums are +2 and -2, with denominator 8, giving +1/4 and -1/4. For M16.02 the centered cross sums are 0 and -2, with denominator 8, giving 0 and -1/4. Trace the scaling to the original row count and centered-coordinate convention. FiniteLaw.Ratio has a Nat numerator, so a negative covariance cannot be represented directly by that type. Do not silently erase the sign, introduce a new unrestricted numeric abstraction, or infer a general covariance theorem. The signed interpretation is a separate statement-level review; any executable fixed-example candidate requires its own exact inventory and native gates. If no suitable narrow representation is established, retain the signed arithmetic evidence and record the normalized interpretation as open.
+
+## 4. Verification and closure
+
+Preserve the 728 existing ordered named reports, 106 prior regression methods, previously accepted modules and theorem types, pinned manifest and toolchain, and frozen RC1. Each submitted stage requires native compilation, exact named empty-axiom audit, full numerical regression, actual archive SHA-256 and CRC checks, prior-report prefix and manifest equality, tested/merged tree equality, final main replay and evidence reconciliation. Retain all failed evidence. No relaxed gate or theorem count until exact source inventory exists. Repeat hosted execution is not independent mathematical review.
+
+If 11D.4a passes, M16.01 and M16.03 may be upgraded within the fixed mathematical scope after replay; M04.02 and M16.02 remain partial until their signed interpretation is separately resolved. If both stages pass their scoped obligations, eleven of the twelve reviewed fixed-example groups would have accepted normalized cores or interpretations, with M05.03 remaining partial. This is not completion of all M01–M17 claims, all 11D statement reviews, Batch 12 structural closure, later analytical work or release readiness. The real-metric and analytical gaps, independent review, maintenance, licensing and release authorization remain separate.
