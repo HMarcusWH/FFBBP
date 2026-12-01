@@ -17,6 +17,7 @@ import FFBBP.Foundations.CommonReferenceBounds
 import FFBBP.Foundations.ScoreCountCorrespondence
 import FFBBP.Foundations.FiniteDecisionExamples
 import FFBBP.Foundations.FixedProbabilityExamples
+import FFBBP.Foundations.FixedParityExamples
 
 namespace FFBBP
 
@@ -571,6 +572,36 @@ theorem dieHistoricalFacesAndEvents :
   ⟨rfl,rfl,fun _ => rfl,fun _ => rfl⟩
 
 end FixedProbabilityExamples
+
+namespace FixedParityExamples
+
+/-- The historical denominator-24 coin coordinates are the actual rows. -/
+theorem coinHistoricalWeights :
+    quarterCoin.atoms = [(0,18),(1,6)] ∧
+    eighthCoin.atoms = [(0,21),(1,3)] ∧
+    thirdCoin.atoms = [(0,16),(1,8)] :=
+  ⟨rfl,rfl,rfl⟩
+
+/-- Exact historical numerator correspondence for the two fixed products. -/
+theorem coinHistoricalNumerators :
+    FiniteLaw.eventCount coinParityP.atoms (fun x => decide (x=1)) =
+      24*(6+6)-2*6*6 ∧
+    FiniteLaw.eventCount coinParityQ.atoms (fun x => decide (x=1)) =
+      24*(3+8)-2*3*8 ∧
+    FiniteLaw.eventCount coinJointP.atoms (fun x => decide (x=(1,1))) = 6*6 ∧
+    FiniteLaw.eventCount coinJointQ.atoms (fun x => decide (x=(1,1))) = 3*8 :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+/-- Actual unit-weight rows and the same original face lists and map. -/
+theorem faceHistoricalRows :
+    faceLawP.atoms.map Prod.fst = AbstractExamples.facesP ∧
+    faceLawQ.atoms.map Prod.fst = AbstractExamples.facesQ ∧
+    faceLawP.atoms.map Prod.snd = [1,1] ∧
+    faceLawQ.atoms.map Prod.snd = [1,1] ∧
+    (∀ x : Nat, faceParity x = x % 2) :=
+  ⟨rfl,rfl,rfl,rfl,fun _ => rfl⟩
+
+end FixedParityExamples
 
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
@@ -1277,5 +1308,28 @@ end FixedProbabilityExamples
 #print axioms FixedProbabilityExamples.dieUncoveredPositive
 #print axioms FixedProbabilityExamples.meanHistoricalCounts
 #print axioms FixedProbabilityExamples.dieHistoricalFacesAndEvents
+
+#print axioms FixedParityExamples.coinMasses
+#print axioms FixedParityExamples.quarterCoinProbability
+#print axioms FixedParityExamples.eighthCoinProbability
+#print axioms FixedParityExamples.thirdCoinProbability
+#print axioms FixedParityExamples.coinJointMasses
+#print axioms FixedParityExamples.coinParityPProbability
+#print axioms FixedParityExamples.coinParityQProbability
+#print axioms FixedParityExamples.coinParityTVZero
+#print axioms FixedParityExamples.coinParityAgreement
+#print axioms FixedParityExamples.coinJointPProbability
+#print axioms FixedParityExamples.coinJointQProbability
+#print axioms FixedParityExamples.coinJointProductDifference
+#print axioms FixedParityExamples.coinJointNonagreement
+#print axioms FixedParityExamples.faceMasses
+#print axioms FixedParityExamples.faceBeforeTVOne
+#print axioms FixedParityExamples.faceBeforeNonagreement
+#print axioms FixedParityExamples.faceParityProbabilities
+#print axioms FixedParityExamples.faceAfterTVZero
+#print axioms FixedParityExamples.faceParityAgreement
+#print axioms FixedParityExamples.coinHistoricalWeights
+#print axioms FixedParityExamples.coinHistoricalNumerators
+#print axioms FixedParityExamples.faceHistoricalRows
 
 end FFBBP
