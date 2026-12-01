@@ -1,6 +1,6 @@
 # Batch 11C.2b — historical finite score-count correspondence and textbook Bernoulli limitations
 
-2026-12-01 UTC. Proposed against [11C.2a acceptance](ABSTRACT_BATCH11C2A.md), merge 1fa4bed20d38fc929a05199297f9343ffc0c2b0e. Baseline: 586 named empty-axiom reports, 88 Python regression methods, 188 native build jobs. Reconcile the main replay before executable source. This document is a proof construction plan, not an accepted proof.
+2026-12-01 UTC. Proposed against [11C.2a acceptance](ABSTRACT_BATCH11C2A.md), merge 1fa4bed20d38fc929a05199297f9343ffc0c2b0e. Baseline: 586 named empty-axiom reports, 88 Python regression methods, 188 native build jobs. The main replay passed and is reconciled; executable source may proceed. This document is a proof construction plan, not an accepted proof.
 
 ## 1. Exact remaining scope
 
