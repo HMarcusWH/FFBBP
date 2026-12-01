@@ -36,3 +36,8 @@ The remaining reviewed groups M04.02, M05.02–03 and M16.01–03 retain their s
 ## Source submission
 
 [11D.2 candidates](ABSTRACT_BATCH11D2.md): M03.02 and M14.02 only, using the original fixed Bernoulli pairs and face lists, actual normalized finite laws and direct data correspondence to the historical examples. Nineteen named theorem candidates in FixedParityExamples.lean, three additive historical correspondence theorem candidates in FFBBP.lean, and two additional exact Fraction regression methods. 707 exact named audit entries and 104 test methods required. Other fixed examples and statement-review obligations remain open. No new proof accepted before native verification and replay.
+
+
+## Batch 11D.2 acceptance — 2026-12-01
+
+[M03.02 and M14.02 accepted and merged](ABSTRACT_BATCH11D2.md) on the first native compilation attempt: 707 exact named empty-axiom reports, 104 tests, 193 build jobs, previous 685 ordered reports and manifest unchanged. Verified actual normalized fixed parity counterexamples and original data correspondence. Two new groups pass native verification; main replay pending. Six other reviewed direct interpretation gaps remain. Next [11D.3 finite mathematical review](BATCH11D3_PLAN.md). No general inference, signed covariance or analytical result asserted.

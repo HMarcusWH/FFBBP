@@ -1,0 +1,30 @@
+# Batch 11D.3 — finite metric and conditioning counterexamples
+
+Status: proposed, not accepted; 2026-12-01 UTC. Proposed against [11D.2 acceptance](ABSTRACT_BATCH11D2.md), merge 50d3d720cadb493ca53f2ee8d7769f7a326eaea9. Native pre-merge baseline: 707 exact named empty-axiom reports, 104 Python methods and 193 native build jobs. Reconcile [main replay 46691637603](https://github.com/HMarcusWH/FFBBP/actions/runs/46691637603) before any new executable source. This document updates the earlier local plan to reflect the accepted merge.
+
+## Scope and evidence
+
+Review the finite mathematical interpretation of the original textbook examples M05.02 and M05.03 only. No applied inference, estimation, optimization, deployment, new empirical data, or general real-valued convergence claims.
+
+Reviewed sources: mathematics/FOUNDATIONS.md (M05), the [fixed-example statement audit](BATCH11D_FIXED_EXAMPLE_AUDIT.md), MetricExamples.m05_diracMetricSeparation in PrefixLaws.lean, AbstractExamples.m05_conditioningAmplification in FFBBP.lean, and the accepted point-law and positive-event conditioning definitions and mathematical statements. Preserve all original theorem types and explicit hypotheses.
+
+## Proposed obligation inventory
+
+| ID | Statement | Acceptance criterion |
+| --- | --- | --- |
+| F01 | M05.02 normalized finite point-law interpretation | Review the original two distinct unit-weight sites and the normalized TV-one mathematical interpretation. Preserve the existing count theorem. |
+| F02 | M05.02 finite rational cost interpretation | Audit the original forced two-site coupling and positive-denominator ground-cost statement. Keep the coordinate scale explicit; distinguish the chosen denominator from the unused positive parameter in the original theorem. No real Wasserstein or weak-convergence claim. |
+| F03 | M05.03 original three-element example | Review the original two probability vectors, rational parameter contract and normalization interpretation against the accepted count statement. |
+| F04 | M05.03 positive-event boundary | Audit the stipulated event and strictly positive mass premise. Keep zero-mass conditioning excluded. |
+| F05 | M05.03 finite conditional counterexample | Compare the original mathematical count conclusion to the stated fixed-example conditional-law interpretation. Record any missing proof boundary explicitly; no generalized conditioning, estimation, or inference procedure. |
+| F06 | Historical statement correspondence | Preserve and explicitly trace the original theorem statements and data/parameter conventions; separate verified finite statements from outstanding analytical claims. |
+
+## Source and verification boundary
+
+Start with exact statement-to-proof review. Any subsequent source candidate is restricted to fixed textbook mathematical examples, using already accepted finite law and point-law semantics. Do not modify accepted definitions or add general conditioning or estimation machinery. Proposed module name for narrow example assurance: FixedMetricConditioningExamples.lean. Freeze the exact declaration/assumption inventory before submitting a source candidate; the count is deliberately not yet specified.
+
+Require the preceding replay to pass before executable source submission. Preserve every earlier ordered audit report, regression method, accepted theorem, pinned manifest and toolchain, and frozen RC1. Require native compilation, strict exact named zero-axiom reports, regression, downloaded artifact digest/CRC verification, exact prior-report prefix and manifest, tested/merged tree identity, and successful main replay. Retain any failure evidence. No gate relaxation.
+
+## Remaining work
+
+Six of twelve reviewed fixed-example groups have accepted normalized numerical cores or interpretations, including two newly merged examples awaiting replay. M05.02–03, M04.02 and M16.01–03 retain their separate interpretation gaps. M05.02's real weak convergence, real Wasserstein interpretation and general measure-theoretic assertions remain outstanding, as do the analytical limits and the other 11D statement-review entries. This plan is not a complete Batch 11D closure or release authorization. No independent review is established.

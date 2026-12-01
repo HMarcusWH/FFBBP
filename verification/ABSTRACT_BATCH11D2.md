@@ -38,3 +38,25 @@ The three root correspondence theorems identify actual coin weights, historical 
 Nineteen module theorem candidates and three representation-correspondence theorem candidates. The Lean module and correspondence fragment were previously prepared in the local candidate package; its two exact Fraction fixtures passed locally. The two fixture methods are integrated into the existing regression class with private helpers. Numerical tests are finite witnesses rather than proofs.
 
 Require native compilation, 707 distinct exact named empty-axiom reports, 104 Python regression methods, exact preservation of the 685 prior report prefix, unchanged manifest/toolchain and accepted theorem statements, actual artifact hashes and CRC, tested/merged tree equality, retained failed evidence, main replay and scope reconciliation. No acceptance or claim-boundary changes yet. Other fixed examples, signed covariance, other statement reviews, structural and analytical work and independent review remain separate. Frozen RC1 unchanged.
+
+## Observed acceptance and merge — 2026-12-01 UTC
+
+**ACCEPTED AND MERGED on the initial native compilation attempt — M03.02 and M14.02 only, within the stipulated fixed finite probability examples.** Candidate b569fb4c783aeb83b4ac74d7f765d6a9807c94ea, [CI run 46669175080](https://github.com/HMarcusWH/FFBBP/actions/runs/46669175080), Lean job 142719352387 and Python job 142719351720: 193 successful native build jobs, 707 distinct exact named axiom-free reports, zero nonempty reports, 104/104 Python methods (1.679 seconds). All 22 new named declarations passed. No warning in FixedParityExamples.lean. Existing module-system and deprecation warnings remain separate maintenance work.
+
+Both evidence archives were downloaded and inspected directly using Python hashlib and zipfile in the working container. Both ZIP CRC checks passed with the three expected members; provider digests matched, manifest bytes were identical, and the 685-line earlier report was an exact byte-for-byte prefix of the 707-line new report. Root audit order and all workflow names matched hosted reports. The reconstructed permanent report matches the downloaded member by Git blob identity.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [PR 15505341747](https://github.com/HMarcusWH/FFBBP/actions/runs/46669175080/artifacts/15505341747) | 15328 | dd60c6ba407a16faf567d717c12b47073b848c16ab3427fb9a0e8e474c6357ea |
+| [11D.1 main 15498000790](https://github.com/HMarcusWH/FFBBP/actions/runs/46658207464/artifacts/15498000790) | 14925 | 5592de3746f518dbc851bff2bf7606e6e4c02cbb7d2d05fadae9dc73745153e1 |
+
+| Member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| Common lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| PR lean-smoke.log | 52946 | 2f74c072f398288c4deac73750fd051dbe6841f5055ed566da1c5ce7d66b0d35 | da70c720fd20de49bb2c98f0954b510057bb7348 |
+| PR lean-build.log | 83517 | 909fdec378e6cbb6ec900ed5f9d7928ef589f61f669eaa21f9f0c19fcc72c161 | c2466acd25cdcac2329c138865bf7fa367144ea5 |
+| Prior main lean-smoke.log | 51225 | 489f08e866cb3c12800f0444d145e4b33836d63aa136acf6518e5a3176a2c321 | 7e2f9193d12c2cdead315603f83c70c720090ec6 |
+
+Permanent [707-line compiler report](evidence/BATCH11D2_AXIOM_REPORT.txt). Tested PR checkout 9192f1e51eaf5a8b49de94e324c347fb0513e7d8, candidate head and [PR #20](https://github.com/HMarcusWH/FFBBP/pull/20) merge 50d3d720cadb493ca53f2ee8d7769f7a326eaea9 share tree c1790370a3d7496cd436ca3b8d77246cc354f9b0. Source blobs: FixedParityExamples db4499676246ae3aa2a64783867609f378457231, root d385c6661656f1f33f348c1b4a5f72d58c804ef6, workflow 29f44b43f007accedea1ae39c8caa78eb39dc722, Python examples 75511fa7378a816f0da5044e76c1b011ed27911a. One new foundation module, additive root imports/representation correspondence/audit entries, two new regression methods. All previously accepted declarations, pinned manifest and toolchain, and frozen RC1 unchanged.
+
+M03.02 verifies the stipulated two fixed independent coin pairs, their equal parity probabilities and mapped-law agreement, differing joint probabilities and joint-law nonagreement. M14.02 verifies the original face-law masses, pre-map TV one, post-map TV zero, and actual mapped-law agreement. The three historical correspondence endpoints link the original coin weights, numerator expressions and face rows to the actual law objects. Totals: 666 extension declarations, forty original scoped declarations, one smoke theorem, 707 reports and 104 tests. Six of twelve reviewed groups now have accepted normalized cores or interpretations, two of these subject to the final main replay. Six direct fixed-example gaps remain. [Main replay 46691637603](https://github.com/HMarcusWH/FFBBP/actions/runs/46691637603) was in progress at the initial post-merge check. Next [11D.3 finite mathematical review](BATCH11D3_PLAN.md). No general inference, real convergence, independent mathematical review or release authorization established.

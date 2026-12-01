@@ -103,3 +103,8 @@ Final [11C.2b2 replay](ABSTRACT_BATCH11C2B2.md) passed and reconciled. All plann
 ## Batch 11D.1 acceptance — 2026-12-01
 
 [M05.01 and M08.01 accepted and merged](ABSTRACT_BATCH11D1.md) on the first native compilation attempt: 685 exact named empty-axiom reports, 102 tests, 192 build jobs, previous 667 ordered reports and manifest unchanged. Verified actual normalized fixed laws, equal-mean TV-one example, overlapping fair-die event example and original data correspondence. Two new groups pass native verification; main replay passed and reconciled. Eight other reviewed direct interpretation gaps remain. Next [11D.2 fixed parity examples plan](BATCH11D2_PLAN.md). No general inference, signed covariance or analytical result asserted.
+
+
+## Batch 11D.2 acceptance — 2026-12-01
+
+[M03.02 and M14.02 accepted and merged](ABSTRACT_BATCH11D2.md) on the first native compilation attempt: 707 exact named empty-axiom reports, 104 tests, 193 build jobs, previous 685 ordered reports and manifest unchanged. Verified actual normalized fixed parity counterexamples and original data correspondence. Two new groups pass native verification; main replay pending. Six other reviewed direct interpretation gaps remain. Next [11D.3 finite mathematical review](BATCH11D3_PLAN.md). No general inference, signed covariance or analytical result asserted.

@@ -61,3 +61,8 @@ The other previously listed 11D obligations (M01.02–03, M08.02, M09.02, M10.01
 ## 11D.2 candidate submission
 
 [M03.02 and M14.02 candidates](ABSTRACT_BATCH11D2.md) are submitted for narrow fixed-example proof assurance after the successful 11D.1 replay. Classification B remains until acceptance and replay. No other group has changed classification.
+
+
+## Batch 11D.2 acceptance — 2026-12-01
+
+[M03.02 and M14.02 accepted and merged](ABSTRACT_BATCH11D2.md) on the first native compilation attempt: 707 exact named empty-axiom reports, 104 tests, 193 build jobs, previous 685 ordered reports and manifest unchanged. Verified actual normalized fixed parity counterexamples and original data correspondence. Two new groups pass native verification; main replay pending. Six other reviewed direct interpretation gaps remain. Next [11D.3 finite mathematical review](BATCH11D3_PLAN.md). No general inference, signed covariance or analytical result asserted.
