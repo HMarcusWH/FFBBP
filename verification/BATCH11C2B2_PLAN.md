@@ -1,6 +1,6 @@
 # Batch 11C.2b2 — textbook finite Bernoulli limitations
 
-2026-12-01 UTC. Proposed against [11C.2b1 acceptance](ABSTRACT_BATCH11C2B1.md), merge b01d12bc44f48adc88255823e0a19f8e90b7b691. Baseline: 626 named empty-axiom reports, 94 Python methods, 190 native build jobs. Reconcile the main replay before executable source. This document is a proof construction plan, not an accepted proof.
+2026-12-01 UTC. Proposed against [11C.2b1 acceptance](ABSTRACT_BATCH11C2B1.md), merge b01d12bc44f48adc88255823e0a19f8e90b7b691. Baseline: 626 named empty-axiom reports, 94 Python methods, 190 native build jobs. The main replay passed and is reconciled; executable source may proceed. This document is a proof construction plan, not an accepted proof.
 
 ## 1. Scope and source dependencies
 

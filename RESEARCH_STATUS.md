@@ -1,6 +1,6 @@
 # Research status
 
-**Batch 11C.2b1 accepted and merged on the first attempt; 626 named axiom-free reports, 94 tests, 190 build jobs; main replay pending.**
+**Batch 11C.2b1 accepted and merged on the first attempt; 626 named axiom-free reports, 94 tests, 190 build jobs; main replay passed and reconciled.**
 
 | Area | Status |
 | --- | --- |
@@ -51,4 +51,4 @@ Batch 11C.1 R1: [D01–D04 acceptance register](verification/ABSTRACT_BATCH11C1.
 
 Batch 11C.2a: [D05–D06 acceptance register](verification/ABSTRACT_BATCH11C2A.md). All 27 new declarations accepted, 586 exact empty-axiom reports and 88 tests. [PR #16](https://github.com/HMarcusWH/FFBBP/pull/16) merged on first attempt; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. D07–D08 remain required in 11C.2b.
 
-Batch 11C.2b1: [D07 acceptance register](verification/ABSTRACT_BATCH11C2B1.md). All 40 new declarations accepted, 626 exact empty-axiom reports and 94 tests. [PR #17](https://github.com/HMarcusWH/FFBBP/pull/17) merged on first attempt; both archives directly verified, exact report retained, tested and merged trees identical. Main replay pending. D08 remains required in 11C.2b2.
+Batch 11C.2b1: [D07 acceptance register](verification/ABSTRACT_BATCH11C2B1.md). All 40 new declarations accepted, 626 exact empty-axiom reports and 94 tests. [PR #17](https://github.com/HMarcusWH/FFBBP/pull/17) merged on first attempt; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. D08 remains required in 11C.2b2.
