@@ -68,3 +68,25 @@ The binary and three-label spaces are complete distinct finite lists. Their fami
 Six new exact Fraction methods cover rational-grid contracts and invalid fixtures, actual finite word mass and variation, binary and three-label historical bound correspondence on fixed textbook toy rows, empty-word boundary and actual uniform-law equality. These are numerical witnesses, not universal proofs. No application data or optimization.
 
 SUBMITTED — 41 new named candidate declarations in FiniteDecisionExamples.lean, 667 required exact empty-axiom reports, 100 Python regression methods. All 626 prior ordered audit entries and 94 methods preserved; accepted foundation modules, manifest, toolchain and frozen RC1 unchanged. Native build, strict exact named audit, regression, actual archive SHA-256 and CRC, exact report and manifest identity, tested tree versus merge equality, retained failed evidence, main replay and scope reconciliation required. D08 remains a candidate until all gates pass; only then may planned finite 11C scope close. Original forty-group baseline unchanged. Analytical limits, independent mathematical review and release authorization remain separate.
+
+## Observed acceptance and merge — 2026-12-01 UTC
+
+**ACCEPTED AND MERGED on the initial attempt — D08 / E06–E09 within abstract finite rational probability scope.** Candidate 25f52806a7e04b50b49acff9ab1cbaf22d0b4b04, [CI run 46590394663](https://github.com/HMarcusWH/FFBBP/actions/runs/46590394663), Lean job 142446531967 and Python job 142446532271: 191 successful native build jobs, 667 distinct exact named axiom-free reports, zero nonempty reports, 100/100 Python methods (1.633 seconds). No compiler error or warning in the new module. No repair cycle required. Existing repository maintenance warnings remain separate.
+
+Both evidence archives were downloaded and inspected directly using Python hashlib and zipfile in the working container. Both ZIP CRC checks passed with the three expected members; provider digests matched, manifest bytes were identical, and the 626-line earlier report was an exact byte-for-byte prefix of the 667-line new report. Root audit order and all workflow names matched hosted reports. The reconstructed permanent report matches the downloaded member by Git blob identity.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [PR 15458474253](https://github.com/HMarcusWH/FFBBP/actions/runs/46590394663/artifacts/15458474253) | 14615 | 5c894080014726b69cdf6f9aa01a8653ce3ec34a4528638941055d83fce76643 |
+| [11C.2b1 main 15458235177](https://github.com/HMarcusWH/FFBBP/actions/runs/46587121494/artifacts/15458235177) | 13941 | 382d192de5a043d2ed31901f77f93287fe94b407639a66ca358ff170e5a6cb72 |
+
+| Member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| Common lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| PR lean-smoke.log | 49756 | bd77ec4c6829fa84f99796850c4589a705bd3db09ebc19f6c7435b7024c6fda8 | 1099e5fd8b97477317af8d31e7a5678de5ee3a35 |
+| PR lean-build.log | 79143 | 7bb76bfa7acce378c0242020051e02ae040c017feba2e9d34736c238f49d8682 | 5f47a5ae131d530655761c8bcf548fcece582d1d |
+| Prior main lean-smoke.log | 46526 | d071606c145aae6bc0a800e857ce06dc0fa56588ebee890ccae681a6f2c017fc | 561181112fc42ab2d0d121b249e771f47202f780 |
+
+Permanent [667-line compiler report](evidence/BATCH11C2B2_AXIOM_REPORT.txt). Tested PR checkout 035f99b0dd596d224d3a7698386d78e6e65d7c2b, candidate head and [PR #18](https://github.com/HMarcusWH/FFBBP/pull/18) merge de96220c8ed5ff88e42d5de9c321011fdb9c6728 share tree d356d0d7a8988627f76909aeebeecabf1efdad73. Source blobs: FiniteDecisionExamples 6f053ad933384f10ba8cf554ef59421cb2242790, root 697408b90d49367e166d0d3b78938d32e8215c68, workflow 14393661b65ceda92f9d145d57a326f8cfdc77b3, Python examples 9cdec20da7d30b73e7913d1a4dec8d49d518a260. Only one new foundation module; previous modules, toolchain, manifest and frozen RC1 unchanged.
+
+D08 verifies the original positive rational-grid contract, exact one-draw masses/distances and distinctness, actual independent finite word-law masses and finite TV upper bounds, textbook binary and three-label lower-bound instances with historical count-theorem correspondence, and empty-word and uniform-law equality boundaries. All eight D01–D08 and all E01–E09 obligation groups passed their native proof gates. Totals: 626 extension declarations, 40 original scoped declarations, one smoke theorem, 667 reports and 100 tests. Original forty-group classification unchanged. Main replay [46592230622](https://github.com/HMarcusWH/FFBBP/actions/runs/46592230622) pending. Formal closure of the planned finite Batch 11C scope requires the replay. No real convergence, infinite-family minimax result, independent third-party checking, application-specific inference or release authorization established. Next [11D statement audit](BATCH11D_PLAN.md).

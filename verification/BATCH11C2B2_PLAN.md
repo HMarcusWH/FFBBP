@@ -44,3 +44,8 @@ After D08 passes and replays, reconcile all D01–D08 and E01–E09 in the state
 ## Candidate submission — 2026-12-01
 
 D08 / E06–E09 source candidates are submitted in [11C.2b2](ABSTRACT_BATCH11C2B2.md). FiniteDecisionExamples.lean contains 41 named declarations. The CoinGrid contract preserves positive center, positive separation and 2*delta <= center, the original one-draw laws and actual independent finite word laws are reused, and finite binary and three-label lower bounds invoke the accepted mathematical limitation and historical count-correspondence theorems. Six additional exact Fraction regression methods; 667 total required audit entries and 100 test methods. Empty-word agreement, zero-radius bounds, the actual uniform-law equality example and the admitted grid endpoint are explicit. Native verification, evidence checks, merge and main replay required before closure. No analytical limit or application-specific procedure is asserted.
+
+
+## Batch 11C.2b2 acceptance — 2026-12-01
+
+[D08 / E06–E09 accepted and merged](ABSTRACT_BATCH11C2B2.md) on the first attempt: 667 exact named empty-axiom reports, 100 tests, 191 build jobs, previous 626 ordered reports and manifest unchanged. Verified the textbook finite rational-grid Bernoulli mathematical limitations, actual independent word laws, historical theorem instantiations and zero-observation/equality boundaries. All planned D01–D08 groups passed native verification. Main replay pending before formal 11C closure. Next [11D statement audit](BATCH11D_PLAN.md); general risk/coverage interpretation gaps, Batch 12 and analytical extensions remain open.

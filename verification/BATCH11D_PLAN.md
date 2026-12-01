@@ -1,0 +1,36 @@
+# Batch 11D — finite mathematical statement audit and fixed-example interpretation
+
+2026-12-01 UTC. Proposed against [11C.2b2 acceptance](ABSTRACT_BATCH11C2B2.md), merge de96220c8ed5ff88e42d5de9c321011fdb9c6728. The native pre-merge baseline is 667 named empty-axiom reports, 100 Python methods and 191 build jobs. Reconcile the main replay before any new executable source. This document records the remaining statement-level gaps and a proposed audit sequence, not new accepted proofs.
+
+## 1. Scope
+
+This stage concerns public abstract mathematical exposition, elementary fixed counterexamples and exact proof assurance. It does not develop applied inference, tracking, operational estimation, data-driven decisions or system integrations. The accepted finite probability and finite impossibility statements must be kept separate from general real or measure-theoretic assertions, and the historical forty-group baseline must not be changed.
+
+Sources: mathematics/FOUNDATIONS.md; verification/ABSTRACT_STATEMENT_INVENTORY.md; verification/BATCH11_PLAN.md; the actual accepted Lean declarations and named audit reports. Earlier inventory text is historical, not automatically a current gap list; compare its subsequent overlays before treating a claim as open.
+
+## 2. First review group — fixed mathematical examples
+
+| Group | Existing evidence and next statement-audit obligation |
+| --- | --- |
+| M03.02 | m03_coinParityCounts: compare the fixed parity and product counts with the stated exact rational probabilities and the non-swap claim. |
+| M04.02 | m04_binaryMarginalCounts: compare the fixed binary pair laws, marginal counts and signed centered products with the stated normalized covariance interpretation. |
+| M05.01 | m05_equalMeanCounts: review the stated point-mass/mixture equality of means and total variation one against the accepted normalized finite-law results. |
+| M05.02 | m05_diracMetricSeparation: preserve the exact finite separation and rational cost facts; do not infer real Wasserstein or weak convergence. |
+| M05.03 | m05_conditioningAmplification: review the fixed three-element mathematical counterexample and explicit event positivity. Preserve the restriction on the rational parameter. |
+| M05.04 | m05_horizonGapCounts: reconcile the already accepted 11B.1 actual finite-word identity with the original count statement; distinguish finite identities from both analytic limits. |
+| M06.02 | Already upgraded in 10D.2; review traceability, do not duplicate the accepted normalized mixture proof. |
+| M08.01 | m08_overlapCounts: check the stated fixed fair-die example against the exact normalized event counts. |
+| M14.02 | m14_parityLoss: check the fixed four-face example against the already established finite pushforward semantics. |
+| M16.01–03 | m16_aggregateAmbiguity, m16_centeredSums, m16_swapCounts: audit the fixed two-allocation example. Explicitly distinguish centered integer sums, normalized variances and signed covariance. |
+
+Begin with an evidence inventory: exact statement, actual theorem type, required hypotheses, existing accepted dependencies, and uncovered interpretation step. A count identity does not alone establish its prose probability interpretation. Classify each claim as proved, fixed example, conditional on explicit premises, or remaining gap.
+
+## 3. Other previously listed Batch 11D obligations
+
+The earlier roadmap also records M01.02–03, M08.02, M09.02, M10.01, M13.02–03, M14.03 and M15.02. Retain these entries as outstanding statement-review obligations where not already discharged. Audit their current proof statements and assumptions, and record the precise finite versus general scope. Do not mark the risk, coverage or identified-set statements complete by citing unrelated finite lemmas. This plan does not authorize implementation of application-specific inference, estimation, coverage or identification machinery. The next executable candidate, if any, is limited to the fixed textbook mathematical examples after the audit and replay.
+
+## 4. Verification gates
+
+Preserve the accepted module statements, 667 ordered named empty-axiom reports, 100 existing regression methods, pinned manifest and toolchain, and frozen RC1. Use separately auditable source changes and the existing strict native gate for any new mathematical candidate. Require exact statement-to-proof correspondence, retained evidence, regression, verified archive hashes/CRC, identical tested and merged trees and main replay. Do not invent a declaration count before the actual candidate inventory exists.
+
+Keep the general real, measure-theoretic and analytical extensions open; independent mathematical review, library-wide dependency auditing, maintenance, licensing and release authorization remain separate. This statement audit does not establish scientific validation or operational readiness.
