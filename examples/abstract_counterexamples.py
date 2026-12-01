@@ -2150,5 +2150,44 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(self._b11d2_tv(cp,cq),1)
 
 
+    def test_b11d4a_binary_fixed_joint_laws(self):
+        p = [((0, 0), 1), ((1, 1), 1)]
+        q = [((0, 1), 1), ((1, 0), 1)]
+        normalized = self._b11d2_normalized
+        for rows in (p, q):
+            self.assertEqual(sum(w for _, w in rows), 2)
+            for i in (0, 1):
+                self.assertEqual(normalized([(xy[i], w) for xy, w in rows]),
+                                 {0: F(1, 2), 1: F(1, 2)})
+        self.assertEqual(sum(w for (x, y), w in p if x == y), 2)
+        self.assertEqual(sum(w for (x, y), w in q if x == y), 0)
+        self.assertEqual(self._b11d2_tv(p, q), 1)
+        self.assertNotEqual(normalized(p), normalized(q))
+
+    def test_b11d4a_scaled_allocation_laws(self):
+        a = [((1, 1), 1), ((1, 1), 1)]
+        b = [((2, 0), 1), ((0, 2), 1)]
+        normalized = self._b11d2_normalized
+        self.assertEqual(a[0], a[1])
+        self.assertEqual(self._b11d2_tv(a, b), 1)
+        for rows, expected_var, expected_eq in ((a, F(0), F(1)), (b, F(1, 4), F(0))):
+            mass = sum(w for _, w in rows)
+            self.assertEqual(mass, 2)
+            self.assertEqual(normalized([(F(x + y, 2), w) for (x, y), w in rows]), {F(1): F(1)})
+            for i in (0, 1):
+                values = [(F(xy[i], 2), w) for xy, w in rows]
+                mean = sum((x * w for x, w in values), F(0)) / mass
+                variance = sum(((x - mean) ** 2 * w for x, w in values), F(0)) / mass
+                self.assertEqual(mean, F(1, 2))
+                self.assertEqual(variance, expected_var)
+                centered = sum(w * (xy[i] - 1) ** 2 for xy, w in rows)
+                self.assertEqual(F(centered, mass * 4), variance)
+            self.assertEqual(F(sum(w for (x, y), w in rows if x == y), mass), expected_eq)
+            swapped = [((y, x), w) for (x, y), w in rows]
+            self.assertEqual(normalized(swapped), normalized(rows))
+            self.assertEqual(self._b11d2_tv(swapped, rows), 0)
+        self.assertNotEqual(normalized(a), normalized(b))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

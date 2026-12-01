@@ -80,3 +80,7 @@ The other previously listed 11D obligations (M01.02–03, M08.02, M09.02, M10.01
 ## Next fixed-example review — 2026-12-01
 
 The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples plan](BATCH11D4_PLAN.md) stages the four remaining direct fixed-example interpretation gaps, M04.02 and M16.01–03, into a narrow fixed-law/nonnegative-moment review followed by a separate signed fixed-example arithmetic review. Seven of twelve groups have accepted and replayed normalized finite cores or interpretations; M05.03 is partial, and four remain open. No new executable source or general covariance/inference theorem introduced by this planning commit. All other statement reviews and analytic gaps remain open.
+
+## 11D.4a candidate submission
+
+[Normalized fixed bivariate law candidates](ABSTRACT_BATCH11D4A.md) for M04.02 and M16.01–03 submitted against the replayed 728-report baseline. No classification change until native acceptance and replay. M04.02 and M16.02 signed covariance is deferred to 11D.4b; the M05.03 parameterized interpretation remains partial.
