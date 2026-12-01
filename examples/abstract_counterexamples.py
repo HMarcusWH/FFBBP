@@ -1794,5 +1794,111 @@ class AbstractCounterexamples(unittest.TestCase):
             self.assertEqual(max(1-F(c,m) for c in counts)+F(1,k),1)
 
 
+    @staticmethod
+    def _b11c2b1_factor_fixture(m, ds, rden):
+        from math import prod
+        if m<=0 or rden<=0 or any(d<=0 for d in ds):
+            raise ValueError("positive denominators required")
+        dprod=prod(ds)
+        D=m*dprod*rden
+        return D,dprod*rden,[m*prod(ds[:i]+ds[i+1:])*rden
+                            for i in range(len(ds))],m*dprod
+
+    def _b11c2b1_count_fixture(self, labels, ref, family, radius):
+        ac,m=self._b11c2a_label_counts(labels,ref)
+        if len(family)!=len(labels) or radius<0:
+            raise ValueError("finite family and nonnegative radius required")
+        rows=[self._b11c2a_label_counts(labels,law) for law in family]
+        ds=[d for _,d in rows]
+        D,f0,fs,fe=self._b11c2b1_factor_fixture(m,ds,radius.denominator)
+        pairs=[(ac[i]*f0,cs[i]*fs[i]) for i,(cs,_) in enumerate(rows)]
+        return D,pairs,radius.numerator*fe
+
+    def test_b11c2b1_positive_denominator_factors(self):
+        for m,ds,rden in [(3,[2,7,5],11),(5,[3,3,3],2),
+                           (1,[1],1),(6,[2,4,8,2],9)]:
+            D,f0,fs,fe=self._b11c2b1_factor_fixture(m,ds,rden)
+            self.assertGreater(D,0)
+            self.assertEqual(m*f0,D)
+            self.assertEqual(rden*fe,D)
+            self.assertTrue(all(f>0 for f in fs))
+            self.assertEqual([d*f for d,f in zip(ds,fs)],[D]*len(ds))
+        for m,ds,rden in [(0,[1],1),(1,[0],1),(1,[1],0)]:
+            with self.assertRaises(ValueError):
+                self._b11c2b1_factor_fixture(m,ds,rden)
+
+    def test_b11c2b1_actual_count_normalization(self):
+        labels=[2,4,7]
+        ref=[(2,1),(4,2),(4,1),(7,0)]
+        family=[[(2,2),(4,1),(7,0)],[(2,0),(4,3),(7,2)],
+                [(2,1),(4,2),(7,4),(7,1)]]
+        radius=F(3,7)
+        D,pairs,e=self._b11c2b1_count_fixture(labels,ref,family,radius)
+        self.assertEqual(sum(a for a,_ in pairs),D)
+        self.assertEqual(F(e,D),radius)
+        for i,y in enumerate(labels):
+            a,b=pairs[i]
+            self.assertEqual(F(a,D),F(sum(w for z,w in ref if z==y),
+                                       sum(w for _,w in ref)))
+            self.assertEqual(F(b,D),F(sum(w for z,w in family[i] if z==y),
+                                       sum(w for _,w in family[i])))
+            self.assertEqual(F(D-b,D),F(sum(w for z,w in family[i] if z!=y),
+                                         sum(w for _,w in family[i])))
+            self.assertTrue(0<=a<=D and 0<=b<=D)
+
+    def test_b11c2b1_perturbation_cross_multiplication(self):
+        from itertools import product
+        labels=[0,1]
+        laws=[list(zip(labels,w)) for w in product(range(3),repeat=2) if sum(w)]
+        for ref,u,v,radius in product(laws,laws,laws,(F(0),F(1,7),F(2,3),F(5,4))):
+            family=[u,v]
+            D,pairs,e=self._b11c2b1_count_fixture(labels,ref,family,radius)
+            for i,(a,b) in enumerate(pairs):
+                actual_ref=F(ref[i][1],sum(w for _,w in ref))
+                actual_alt=F(family[i][i][1],sum(w for _,w in family[i]))
+                self.assertEqual(b<=a+e,actual_alt<=actual_ref+radius)
+                self.assertEqual(F(D-b,D),1-actual_alt)
+
+    def test_b11c2b1_positional_repeated_pairs(self):
+        labels=[9,2,7]
+        ref=[(9,1),(2,1),(7,1)]
+        family=[[(y,i+1) for y in labels] for i in range(3)]
+        D,pairs,e=self._b11c2b1_count_fixture(labels,ref,family,F(0))
+        self.assertEqual(len(pairs),len(labels))
+        self.assertEqual(len(set(pairs)),1)
+        self.assertEqual([y for y,p in zip(labels,pairs) if p==pairs[0]],labels)
+        self.assertEqual(sum(a for a,_ in pairs),D)
+        self.assertEqual(e,0)
+
+    def test_b11c2b1_historical_error_ratio_equivalence(self):
+        from itertools import product
+        for k,D in product(range(1,6),range(1,10)):
+            for s,e in product(range(D+1),range(2*D+1)):
+                old=k*D<=D+k*e+k*(D-s)
+                actual=F(k-1,k)<=F(D-s,D)+F(e,D)
+                self.assertEqual(old,actual)
+
+    def test_b11c2b1_historical_finite_witness(self):
+        from itertools import product
+        for k in (1,2,3):
+            labels=list(range(k))
+            # Abstract positive finite laws; these are numerical witnesses.
+            laws=[list(zip(labels,w)) for w in product(range(2),repeat=k) if sum(w)]
+            for ref in laws:
+                for family in product(laws,repeat=k):
+                    ref_counts,m=self._b11c2a_label_counts(labels,ref)
+                    actual=[F(law[i][1],sum(w for _,w in law))
+                            for i,law in enumerate(family)]
+                    radius=max([F(0)]+[p-F(c,m) for p,c in zip(actual,ref_counts)])
+                    D,pairs,e=self._b11c2b1_count_fixture(labels,ref,list(family),radius)
+                    self.assertEqual(sum(a for a,_ in pairs),D)
+                    self.assertTrue(all(b<=a+e and b<=D for a,b in pairs))
+                    witnesses=[i for i,(_,b) in enumerate(pairs)
+                               if k*b<=D+k*e and k*D<=D+k*e+k*(D-b)]
+                    self.assertTrue(witnesses)
+                    for i in witnesses:
+                        self.assertLessEqual(F(k-1,k),1-actual[i]+radius)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

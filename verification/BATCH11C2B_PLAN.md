@@ -51,3 +51,7 @@ Preserve all 586 ordered existing axiom reports, all 88 test methods, accepted m
 ## 5. Closure boundary
 
 Only after E01–E09 pass and replay may planned finite rational Batch 11C close. Update M11.02 and M12.01–02 in the statement inventory within the exact verified scope; retain the historical forty-group baseline and frozen RC1. Batch 11D remaining finite risk/coverage mathematical interpretation, Batch 12 structural closure, Batches 13–15 foundational decisions and analytical work, optional legacy unequal-input-denominator bridge, maintenance and independent review remain separate. No release authorization changes.
+
+## Staged source submission — 2026-12-01
+
+D07 / E01–E05 are submitted as [11C.2b1](ABSTRACT_BATCH11C2B1.md) for an independent native acceptance gate. ScoreCountArithmetic.lean contains 15 named candidates for exact denominator, ratio and list identities; ScoreCountCorrespondence.lean contains 25 named candidates linking actual finite probability data to the original arbitrary-k, binary and three-label count theorems. Six additional exact Fraction methods; 626 total audit entries and 94 methods required. D08 / E06–E09 remains a required separate 11C.2b2 stage. No obligation removed or analytical limit asserted. No application-specific inference or operational procedure.
