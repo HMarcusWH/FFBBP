@@ -43,7 +43,13 @@ theorem binarySuccessNormalization {Y : Type v} [DecidableEq Y]
     ratioEqTrans (ratioAddCongr (labelSuccessCount L a) (labelSuccessCount L b))
       (ratioAddCommon _ _ _ L.positive)
   exact ratioEqTrans he
-    (ratioEqTrans (ratioByComponents _ _ (binaryCountNormalization L a b hab hc) rfl)
+    (ratioEqTrans
+      (ratioByComponents
+        ⟨atomCount L.atoms a +
+          atomCount L.atoms b,m,L.positive⟩
+        ⟨m,m,L.positive⟩
+        (binaryCountNormalization L a b hab hc)
+        rfl)
       (labelMassUnit L.positive))
 
 /-- The error for one label is precisely the success for the other.

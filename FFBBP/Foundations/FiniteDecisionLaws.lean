@@ -159,7 +159,12 @@ theorem labelProbabilityNormalization {Y : Type v} [DecidableEq Y] (L : Law Y)
     RatioEq (labelProbabilitySum L ks) oneRatio :=
   ratioEqTrans (labelProbabilitySumCount L ks)
     (ratioEqTrans
-      (ratioByComponents _ _ (labelCountNormalization L ks hd hc) rfl)
+      (ratioByComponents
+        ⟨sumOn ks (atomCount L.atoms),
+          totalMass L.atoms, L.positive⟩
+        ⟨totalMass L.atoms,
+          totalMass L.atoms, L.positive⟩
+        (labelCountNormalization L ks hd hc) rfl)
       (labelMassUnit L.positive))
 
 theorem ruleLabelCountNormalization {X : Type u} {Y : Type v}
@@ -203,7 +208,13 @@ theorem singletonCount {Y : Type v} [DecidableEq Y] (L : Law Y) (y : Y)
 theorem singletonSuccess {Y : Type v} [DecidableEq Y] (L : Law Y) (y : Y)
     (hc : covers [y] L.atoms) : RatioEq (labelSuccess L y) oneRatio :=
   ratioEqTrans (labelSuccessCount L y)
-    (ratioEqTrans (ratioByComponents _ _ (singletonCount L y hc) rfl)
+    (ratioEqTrans
+      (ratioByComponents
+        ⟨atomCount L.atoms y,
+          totalMass L.atoms, L.positive⟩
+        ⟨totalMass L.atoms,
+          totalMass L.atoms, L.positive⟩
+        (singletonCount L y hc) rfl)
       (labelMassUnit L.positive))
 
 theorem singletonError {Y : Type v} [DecidableEq Y] (L : Law Y) (y : Y)
