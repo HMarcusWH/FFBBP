@@ -15,6 +15,7 @@ import FFBBP.Foundations.CountChannelBridge
 import FFBBP.Foundations.BinaryDecisionBounds
 import FFBBP.Foundations.CommonReferenceBounds
 import FFBBP.Foundations.ScoreCountCorrespondence
+import FFBBP.Foundations.FiniteDecisionExamples
 
 namespace FFBBP
 
@@ -1194,5 +1195,47 @@ end AbstractExamples
 #print axioms ScoreCountCorrespondence.threeHistoricalErrorBound
 #print axioms ScoreCountCorrespondence.tableFromRulePerturbation
 #print axioms ScoreCountCorrespondence.ruleHistoricalErrorBound
+
+#print axioms FiniteDecisionExamples.gridDeltaLe
+#print axioms FiniteDecisionExamples.gridBiasPositive
+#print axioms FiniteDecisionExamples.gridBiasUpper
+#print axioms FiniteDecisionExamples.gridBiasEndpoint
+#print axioms FiniteDecisionExamples.plusMass
+#print axioms FiniteDecisionExamples.minusMass
+#print axioms FiniteDecisionExamples.fairMass
+#print axioms FiniteDecisionExamples.plusMinusDistance
+#print axioms FiniteDecisionExamples.plusFairDistance
+#print axioms FiniteDecisionExamples.minusFairDistance
+#print axioms FiniteDecisionExamples.positiveRatioNotZero
+#print axioms FiniteDecisionExamples.nonzeroDistanceNotAgree
+#print axioms FiniteDecisionExamples.gridLawsDistinct
+#print axioms FiniteDecisionExamples.plusWordMass
+#print axioms FiniteDecisionExamples.minusWordMass
+#print axioms FiniteDecisionExamples.fairWordMass
+#print axioms FiniteDecisionExamples.plusMinusWordBound
+#print axioms FiniteDecisionExamples.plusFairWordBound
+#print axioms FiniteDecisionExamples.minusFairWordBound
+#print axioms FiniteDecisionExamples.ratioNonnegative
+#print axioms FiniteDecisionExamples.fairWordRadiusBound
+#print axioms FiniteDecisionExamples.threeKeysDistinct
+#print axioms FiniteDecisionExamples.binaryUniformErrorValue
+#print axioms FiniteDecisionExamples.threeUniformErrorValue
+#print axioms FiniteDecisionExamples.neutralWordIdentity
+#print axioms FiniteDecisionExamples.binaryFamilyRadius
+#print axioms FiniteDecisionExamples.threeFamilyRadius
+#print axioms FiniteDecisionExamples.binaryErrorSumBound
+#print axioms FiniteDecisionExamples.binaryReferenceBound
+#print axioms FiniteDecisionExamples.threeReferenceBound
+#print axioms FiniteDecisionExamples.binaryHistoricalBound
+#print axioms FiniteDecisionExamples.threeHistoricalBound
+#print axioms FiniteDecisionExamples.zeroWordAgree
+#print axioms FiniteDecisionExamples.zeroWordRadius
+#print axioms FiniteDecisionExamples.zeroOppositeRadius
+#print axioms FiniteDecisionExamples.binaryZeroBound
+#print axioms FiniteDecisionExamples.threeZeroBound
+#print axioms FiniteDecisionExamples.uniformBinaryError
+#print axioms FiniteDecisionExamples.uniformThreeError
+#print axioms FiniteDecisionExamples.uniformBinaryZeroEquality
+#print axioms FiniteDecisionExamples.uniformThreeZeroEquality
 
 end FFBBP
