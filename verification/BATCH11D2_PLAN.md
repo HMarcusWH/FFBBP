@@ -1,6 +1,6 @@
 # Batch 11D.2 — normalized fixed parity examples
 
-2026-12-01 UTC. Proposed against [11D.1 acceptance](ABSTRACT_BATCH11D1.md), merge 913bf04271f2bfcfc2cba934bf6fc52ba83ee2fd. Native pre-merge baseline: 685 exact named empty-axiom reports, 102 Python methods and 192 native build jobs. Reconcile the main replay before any new executable source. This document proposes a narrowly scoped mathematical proof-assurance stage, not accepted proofs.
+2026-12-01 UTC. Proposed against [11D.1 acceptance](ABSTRACT_BATCH11D1.md), merge 913bf04271f2bfcfc2cba934bf6fc52ba83ee2fd. Native pre-merge baseline: 685 exact named empty-axiom reports, 102 Python methods and 192 native build jobs. The main replay passed and is reconciled; executable source may proceed. This document proposes a narrowly scoped mathematical proof-assurance stage, not accepted proofs.
 
 ## 1. Scope and choice
 
