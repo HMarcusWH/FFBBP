@@ -1,6 +1,6 @@
 # Research status
 
-**Batch 11C closed within planned finite rational scope; 667 named axiom-free reports, 100 tests, 191 build jobs, final main replay reconciled. Batch 11D.1 fixed-example statement audit recorded.**
+**Batch 11D.1 fixed-example assurance candidates submitted (M05.01 and M08.01); accepted and replayed baseline remains 667 named axiom-free reports, 100 tests, 191 build jobs.**
 
 | Area | Status |
 | --- | --- |
@@ -54,3 +54,5 @@ Batch 11C.2a: [D05–D06 acceptance register](verification/ABSTRACT_BATCH11C2A.m
 Batch 11C.2b1: [D07 acceptance register](verification/ABSTRACT_BATCH11C2B1.md). All 40 new declarations accepted, 626 exact empty-axiom reports and 94 tests. [PR #17](https://github.com/HMarcusWH/FFBBP/pull/17) merged on first attempt; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. D08 remains required in 11C.2b2.
 
 Batch 11C.2b2: [D08 acceptance register](verification/ABSTRACT_BATCH11C2B2.md). All 41 new declarations accepted, 667 exact empty-axiom reports and 100 tests. [PR #18](https://github.com/HMarcusWH/FFBBP/pull/18) merged on first attempt; both archives directly verified, exact report retained, tested and merged trees identical. main replay passed and reconciled. All D01–D08 groups passed their native proof gates. General analytical extensions and statement-level review remain open.
+
+Batch 11D.1: [fixed probability examples candidate register](verification/ABSTRACT_BATCH11D1.md). 18 named candidates, 685 required exact empty-axiom reports, 102 regression methods. These two examples alone are submitted for native proof assurance; no other reviewed gap is closed by this submission.

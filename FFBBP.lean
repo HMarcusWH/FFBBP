@@ -16,6 +16,7 @@ import FFBBP.Foundations.BinaryDecisionBounds
 import FFBBP.Foundations.CommonReferenceBounds
 import FFBBP.Foundations.ScoreCountCorrespondence
 import FFBBP.Foundations.FiniteDecisionExamples
+import FFBBP.Foundations.FixedProbabilityExamples
 
 namespace FFBBP
 
@@ -550,6 +551,26 @@ theorem m15_samplingVarianceCounts :
   decide
 
 end AbstractExamples
+
+namespace FixedProbabilityExamples
+
+/-- Exact representation correspondence to the original M05.01 data. -/
+theorem meanHistoricalCounts :
+    meanLawP.atoms.map Prod.fst = [0,1,2] ∧
+    meanLawQ.atoms.map Prod.fst = [0,1,2] ∧
+    meanLawP.atoms.map Prod.snd = AbstractExamples.massCountsP ∧
+    meanLawQ.atoms.map Prod.snd = AbstractExamples.massCountsQ :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+/-- Exact representation correspondence to the original M08.01 data. -/
+theorem dieHistoricalFacesAndEvents :
+    dieLaw.atoms.map Prod.fst = AbstractExamples.dieFaces ∧
+    dieLaw.atoms.map Prod.snd = [1,1,1,1,1,1] ∧
+    (∀ x : Nat, dieEventA x = AbstractExamples.eventA.contains x) ∧
+    (∀ x : Nat, dieEventB x = AbstractExamples.eventB.contains x) :=
+  ⟨rfl,rfl,fun _ => rfl,fun _ => rfl⟩
+
+end FixedProbabilityExamples
 
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
@@ -1237,5 +1258,24 @@ end AbstractExamples
 #print axioms FiniteDecisionExamples.uniformThreeError
 #print axioms FiniteDecisionExamples.uniformBinaryZeroEquality
 #print axioms FiniteDecisionExamples.uniformThreeZeroEquality
+
+#print axioms FixedProbabilityExamples.meanLawMasses
+#print axioms FixedProbabilityExamples.meanPointAgreement
+#print axioms FixedProbabilityExamples.meanPExpectation
+#print axioms FixedProbabilityExamples.meanQExpectation
+#print axioms FixedProbabilityExamples.equalMeanValues
+#print axioms FixedProbabilityExamples.equalMeanTVOne
+#print axioms FixedProbabilityExamples.equalMeanLawsDistinct
+#print axioms FixedProbabilityExamples.dieMass
+#print axioms FixedProbabilityExamples.dieAProbability
+#print axioms FixedProbabilityExamples.dieBProbability
+#print axioms FixedProbabilityExamples.dieIntersectionProbability
+#print axioms FixedProbabilityExamples.dieUnionProbability
+#print axioms FixedProbabilityExamples.dieUncoveredProbability
+#print axioms FixedProbabilityExamples.dieMarginalSum
+#print axioms FixedProbabilityExamples.dieOverlapPositive
+#print axioms FixedProbabilityExamples.dieUncoveredPositive
+#print axioms FixedProbabilityExamples.meanHistoricalCounts
+#print axioms FixedProbabilityExamples.dieHistoricalFacesAndEvents
 
 end FFBBP
