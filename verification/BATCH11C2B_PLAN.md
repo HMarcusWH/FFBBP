@@ -55,3 +55,8 @@ Only after E01–E09 pass and replay may planned finite rational Batch 11C close
 ## Staged source submission — 2026-12-01
 
 D07 / E01–E05 are submitted as [11C.2b1](ABSTRACT_BATCH11C2B1.md) for an independent native acceptance gate. ScoreCountArithmetic.lean contains 15 named candidates for exact denominator, ratio and list identities; ScoreCountCorrespondence.lean contains 25 named candidates linking actual finite probability data to the original arbitrary-k, binary and three-label count theorems. Six additional exact Fraction methods; 626 total audit entries and 94 methods required. D08 / E06–E09 remains a required separate 11C.2b2 stage. No obligation removed or analytical limit asserted. No application-specific inference or operational procedure.
+
+
+## Batch 11C.2b1 acceptance — 2026-12-01
+
+[D07 / E01–E05 accepted and merged](ABSTRACT_BATCH11C2B1.md) on the first attempt: 626 exact named empty-axiom reports, 94 tests, 190 build jobs, previous 586 ordered reports and manifest unchanged. Verified actual finite normalized score-count correspondence and original arbitrary-k, binary and three-label finite count-theorem transport. Main replay pending. Next [11C.2b2 detailed plan](BATCH11C2B2_PLAN.md) after replay. D08 / E06–E09, 11D, Batch 12 and analytical extensions remain open.

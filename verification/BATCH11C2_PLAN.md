@@ -39,3 +39,8 @@ D05–D06 are submitted as [11C.2a](ABSTRACT_BATCH11C2A.md) for a separate nativ
 ## Batch 11C.2a acceptance — 2026-12-01
 
 [D05–D06 accepted and merged](ABSTRACT_BATCH11C2A.md) on the first attempt: 586 exact named empty-axiom reports, 88 tests, 188 build jobs, previous 559 ordered reports and manifest unchanged. Verified finite common-reference mathematical lower bounds, represented-label averaging and actual uniform-law equality witness, within finite rational scope. main replay passed and reconciled. Next [11C.2b detailed plan](BATCH11C2B_PLAN.md) after replay. D07–D08, 11D, Batch 12 and analytical extensions remain open.
+
+
+## Batch 11C.2b1 acceptance — 2026-12-01
+
+[D07 / E01–E05 accepted and merged](ABSTRACT_BATCH11C2B1.md) on the first attempt: 626 exact named empty-axiom reports, 94 tests, 190 build jobs, previous 586 ordered reports and manifest unchanged. Verified actual finite normalized score-count correspondence and original arbitrary-k, binary and three-label finite count-theorem transport. Main replay pending. Next [11C.2b2 detailed plan](BATCH11C2B2_PLAN.md) after replay. D08 / E06–E09, 11D, Batch 12 and analytical extensions remain open.
