@@ -13,6 +13,7 @@ import FFBBP.Foundations.BernoulliVariation
 import FFBBP.Foundations.ChannelVariation
 import FFBBP.Foundations.CountChannelBridge
 import FFBBP.Foundations.BinaryDecisionBounds
+import FFBBP.Foundations.CommonReferenceBounds
 
 namespace FFBBP
 
@@ -1123,5 +1124,33 @@ end AbstractExamples
 #print axioms BinaryDecisionBounds.binaryRuleNormalization
 #print axioms BinaryDecisionBounds.binaryRuleErrorBound
 #print axioms BinaryDecisionBounds.binaryRuleErrorCrossBound
+
+#print axioms CommonReferenceBounds.sumOnConstant
+#print axioms CommonReferenceBounds.minimumCountOnCons
+#print axioms CommonReferenceBounds.finiteCountAtMostMean
+#print axioms CommonReferenceBounds.uniformComplement
+#print axioms CommonReferenceBounds.referenceSuccessAtMostMean
+#print axioms CommonReferenceBounds.ruleReferenceSuccessAtMostMean
+#print axioms CommonReferenceBounds.commonReferenceAdditiveBound
+#print axioms CommonReferenceBounds.commonReferenceErrorBound
+#print axioms CommonReferenceBounds.addZeroRightEq
+#print axioms CommonReferenceBounds.commonReferenceZeroRadius
+#print axioms CommonReferenceBounds.unitAtomsMass
+#print axioms CommonReferenceBounds.unitAtomsOccurrence
+#print axioms CommonReferenceBounds.unitAtomsCover
+#print axioms CommonReferenceBounds.unitAtomsOutsideZero
+#print axioms CommonReferenceBounds.unitAtomsPresentCount
+#print axioms CommonReferenceBounds.uniformLawMass
+#print axioms CommonReferenceBounds.uniformLawCover
+#print axioms CommonReferenceBounds.uniformLawSuccess
+#print axioms CommonReferenceBounds.uniformLawError
+#print axioms CommonReferenceBounds.uniformLawNormalization
+#print axioms CommonReferenceBounds.constantCommonMassAgreement
+#print axioms CommonReferenceBounds.constantChannelAgreement
+#print axioms CommonReferenceBounds.uniformRuleAgreement
+#print axioms CommonReferenceBounds.uniformRuleSuccess
+#print axioms CommonReferenceBounds.uniformRuleError
+#print axioms CommonReferenceBounds.uniformRuleZeroRadiusEquality
+#print axioms CommonReferenceBounds.singletonUniformError
 
 end FFBBP

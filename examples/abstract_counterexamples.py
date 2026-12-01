@@ -1694,5 +1694,105 @@ class AbstractCounterexamples(unittest.TestCase):
                 self.assertEqual(el+eq,1)
 
 
+    @staticmethod
+    def _b11c2a_label_counts(labels, atoms):
+        if not labels or len(set(labels))!=len(labels):
+            raise ValueError("nonempty distinct labels required")
+        if any(y not in labels or w<0 for y,w in atoms):
+            raise ValueError("raw label coverage and nonnegative weights required")
+        mass=sum(w for _,w in atoms)
+        if mass<=0:
+            raise ValueError("positive mass required")
+        return [sum(w for z,w in atoms if z==y) for y in labels],mass
+
+    def test_b11c2a_actual_reference_averaging(self):
+        from itertools import product
+        for k in range(1,5):
+            labels=list(range(k))
+            for weights in product(range(3),repeat=k):
+                if not sum(weights):
+                    continue
+                atoms=list(zip(labels,weights))
+                atoms+=[(0,0)]
+                counts,m=self._b11c2a_label_counts(labels,atoms)
+                self.assertEqual(sum(counts),m)
+                self.assertEqual(sum((F(c,m) for c in counts),F(0)),1)
+                witnesses=[y for y,c in zip(labels,counts) if k*c<=m]
+                self.assertTrue(witnesses)
+                self.assertTrue(all(y in labels for y in witnesses))
+                if k==1:
+                    self.assertEqual(counts,[m])
+
+    def test_b11c2a_finite_common_reference_bound(self):
+        # Small abstract finite probability families; no empirical data.
+        from itertools import product
+        for k in (1,2,3):
+            labels=list(range(k))
+            weights=[v for v in product(range(2),repeat=k) if sum(v)]
+            outputs=[list(zip(labels,w)) for w in weights]
+            for ref in outputs:
+                counts,m=self._b11c2a_label_counts(labels,ref)
+                for family in product(outputs,repeat=k):
+                    eps=max(self._b11b1_tv_oracle(law,ref) for law in family)
+                    errors=[]
+                    for y,law in zip(labels,family):
+                        cs,d=self._b11c2a_label_counts(labels,law)
+                        errors.append(1-F(cs[y],d))
+                        self.assertLessEqual(F(cs[y],d),F(counts[y],m)+eps)
+                    self.assertTrue(any(F(k-1,k)<=err+eps for err in errors))
+                    self.assertTrue(any(1<=err+F(1,k)+eps for err in errors))
+                    if eps==0:
+                        self.assertGreaterEqual(max(errors),F(k-1,k))
+
+    def test_b11c2a_uniform_unit_weight_law(self):
+        from itertools import product
+        for labels in ([0],[2,5],[3,1,7],[0,2,4,8]):
+            k=len(labels)
+            atoms=[(y,1) for y in labels]
+            counts,m=self._b11c2a_label_counts(labels,atoms)
+            self.assertEqual(m,k)
+            self.assertEqual(counts,[1]*k)
+            self.assertEqual(sum(w for y,w in atoms if y==-1),0)
+            for y in labels:
+                success=F(sum(w for z,w in atoms if z==y),m)
+                error=F(sum(w for z,w in atoms if z!=y),m)
+                self.assertEqual(success,F(1,k))
+                self.assertEqual(error,F(k-1,k))
+                self.assertEqual(success+error,1)
+            for bits in product((False,True),repeat=k):
+                event={y for y,b in zip(labels,bits) if b}
+                self.assertEqual(F(sum(w for y,w in atoms if y in event),m),F(len(event),k))
+
+    def test_b11c2a_constant_law_composition(self):
+        from itertools import product
+        inputs=[[(0,1)],[(0,1),(1,3)],[(0,0),(1,2),(1,5),(2,0)]]
+        for k,law in product(range(1,5),inputs):
+            labels=list(range(k))
+            unit=[(y,1) for y in labels]
+            rows={x:unit for x,_ in law}
+            raw=[(y,w*v) for x,w in law for y,v in rows[x]]
+            counts,m=self._b11c2a_label_counts(labels,raw)
+            self.assertEqual(m,k*sum(w for _,w in law))
+            self.assertEqual(self._b11b1_tv_oracle(raw,unit),0)
+            oracle=self._b11b2_fraction_oracle(law,rows)
+            for y in labels:
+                self.assertEqual(oracle.get(y,F(0)),F(1,k))
+                self.assertEqual(1-F(counts[y],m),F(k-1,k))
+                self.assertEqual(1-F(counts[y],m)+F(1,k),1)
+
+    def test_b11c2a_finite_boundary_contract(self):
+        for labels,atoms in [([],[(0,1)]),([0,0],[(0,1)]),
+                             ([0],[(0,1),(1,0)]),([0],[(0,0)]),
+                             ([0],[(0,-1)])]:
+            with self.assertRaises(ValueError):
+                self._b11c2a_label_counts(labels,atoms)
+        for k in range(1,7):
+            labels=list(range(k))
+            ref=[(y,1) for y in labels]
+            counts,m=self._b11c2a_label_counts(labels,ref)
+            self.assertEqual(max(1-F(c,m) for c in counts),F(k-1,k))
+            self.assertEqual(max(1-F(c,m) for c in counts)+F(1,k),1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

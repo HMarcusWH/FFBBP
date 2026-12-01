@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 559 named declarations and their axiom reports
+      - name: Check 586 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -626,7 +626,34 @@ jobs:
             FFBBP.BinaryDecisionBounds.binaryLawErrorBound \
             FFBBP.BinaryDecisionBounds.binaryRuleNormalization \
             FFBBP.BinaryDecisionBounds.binaryRuleErrorBound \
-            FFBBP.BinaryDecisionBounds.binaryRuleErrorCrossBound
+            FFBBP.BinaryDecisionBounds.binaryRuleErrorCrossBound \
+            FFBBP.CommonReferenceBounds.sumOnConstant \
+            FFBBP.CommonReferenceBounds.minimumCountOnCons \
+            FFBBP.CommonReferenceBounds.finiteCountAtMostMean \
+            FFBBP.CommonReferenceBounds.uniformComplement \
+            FFBBP.CommonReferenceBounds.referenceSuccessAtMostMean \
+            FFBBP.CommonReferenceBounds.ruleReferenceSuccessAtMostMean \
+            FFBBP.CommonReferenceBounds.commonReferenceAdditiveBound \
+            FFBBP.CommonReferenceBounds.commonReferenceErrorBound \
+            FFBBP.CommonReferenceBounds.addZeroRightEq \
+            FFBBP.CommonReferenceBounds.commonReferenceZeroRadius \
+            FFBBP.CommonReferenceBounds.unitAtomsMass \
+            FFBBP.CommonReferenceBounds.unitAtomsOccurrence \
+            FFBBP.CommonReferenceBounds.unitAtomsCover \
+            FFBBP.CommonReferenceBounds.unitAtomsOutsideZero \
+            FFBBP.CommonReferenceBounds.unitAtomsPresentCount \
+            FFBBP.CommonReferenceBounds.uniformLawMass \
+            FFBBP.CommonReferenceBounds.uniformLawCover \
+            FFBBP.CommonReferenceBounds.uniformLawSuccess \
+            FFBBP.CommonReferenceBounds.uniformLawError \
+            FFBBP.CommonReferenceBounds.uniformLawNormalization \
+            FFBBP.CommonReferenceBounds.constantCommonMassAgreement \
+            FFBBP.CommonReferenceBounds.constantChannelAgreement \
+            FFBBP.CommonReferenceBounds.uniformRuleAgreement \
+            FFBBP.CommonReferenceBounds.uniformRuleSuccess \
+            FFBBP.CommonReferenceBounds.uniformRuleError \
+            FFBBP.CommonReferenceBounds.uniformRuleZeroRadiusEquality \
+            FFBBP.CommonReferenceBounds.singletonUniformError
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

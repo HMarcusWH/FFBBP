@@ -30,3 +30,7 @@ Preserve all 559 ordered empty-axiom reports, all 83 prior tests, accepted modul
 ## 4. Closure
 
 After both proof families pass, reconcile M11.02 and M12.01–02 only within the actually proved finite rational scope. Keep infinite-family and real-valued analytical limits in Batch 15. Batch 11D (remaining finite interpretation obligations), Batch 12 structural closure, later foundational decisions, optional legacy unequal-input-denominator extension, maintenance and independent mathematical review remain separate. No release authorization changes.
+
+## Staged source submission — 2026-12-01
+
+D05–D06 are submitted as [11C.2a](ABSTRACT_BATCH11C2A.md) for a separate native acceptance gate. The source derives a represented-label averaging witness from the actual finite count sum, both additive and equivalent finite error lower bounds, zero-radius and singleton boundary identities, and an actual uniform unit-weight law equality witness. CommonReferenceBounds.lean contains 27 named candidate declarations. Five new exact Fraction methods; 586 total required audit entries and 88 test methods. D07–D08 are explicitly deferred to the required 11C.2b stage after acceptance and replay; no obligation removed. No analytical limit or application-specific inference claim.
