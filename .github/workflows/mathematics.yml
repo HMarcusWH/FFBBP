@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 777 named declarations and their axiom reports
+      - name: Check 794 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -844,7 +844,24 @@ jobs:
             FFBBP.FixedSignedCovarianceExamples.binaryHistoricalCentered \
             FFBBP.FixedSignedCovarianceExamples.allocationHistoricalCentered \
             FFBBP.FixedSignedCovarianceExamples.binaryHistoricalNormalization \
-            FFBBP.FixedSignedCovarianceExamples.allocationHistoricalNormalization
+            FFBBP.FixedSignedCovarianceExamples.allocationHistoricalNormalization \
+            FFBBP.ThreeElementConditioningExample.originalMasses \
+            FFBBP.ThreeElementConditioningExample.originalRows \
+            FFBBP.ThreeElementConditioningExample.beforeL1 \
+            FFBBP.ThreeElementConditioningExample.beforeTV \
+            FFBBP.ThreeElementConditioningExample.eventCounts \
+            FFBBP.ThreeElementConditioningExample.eventPositiveP \
+            FFBBP.ThreeElementConditioningExample.eventPositiveQ \
+            FFBBP.ThreeElementConditioningExample.eventProbabilities \
+            FFBBP.ThreeElementConditioningExample.restrictedRows \
+            FFBBP.ThreeElementConditioningExample.restrictedMasses \
+            FFBBP.ThreeElementConditioningExample.restrictedPairMasses \
+            FFBBP.ThreeElementConditioningExample.restrictedL1 \
+            FFBBP.ThreeElementConditioningExample.conditionedPointAgreement \
+            FFBBP.ThreeElementConditioningExample.afterTV \
+            FFBBP.ThreeElementConditioningExample.conditionedEventProbabilities \
+            FFBBP.ThreeElementConditioningExample.fixedWitnessAgreement \
+            FFBBP.ThreeElementConditioningExample.nullBoundary
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
