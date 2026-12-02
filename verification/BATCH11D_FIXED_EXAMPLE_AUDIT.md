@@ -100,3 +100,28 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## 11D.5 candidate submission
 
 [Original three-element rational example](ABSTRACT_BATCH11D5.md) submitted against accepted 11D.4b. Narrow M05.03 actual normalized finite-law statement only, with historical counts preserved. Eleven accepted, one partial until verification and replay.
+
+## Batch 11D.5 R1 acceptance and fixed-example closure — 2026-12-03
+
+[Original three-element rational textbook example accepted, merged and replayed](ABSTRACT_BATCH11D5.md): 794 exact named empty-axiom reports, 111 tests and 196 native build jobs. All 17 additions passed following a one-expression constructive associativity repair; the failed initial report is permanently retained. Two successful PR runs and the final main replay have byte-identical reports, the previous 777 reports are their exact byte prefix, all five checked manifests agree, and candidate, tested and merged trees are identical. M05.03 receives its normalized interpretation upgrade for the original three-element rational family with 0<e<d. Twelve of twelve reviewed example groups now have accepted normalized finite-rational numerical cores or interpretations within the declared scopes. The fixed-example interpretation campaign is closed. This is not closure of all original forty editorial groups at full-statement level, all Batch 11D obligations, general real or measure-theoretic claims, Batch 12 structural closure, independent external review, or release authorization. The historical classifications above remain a record of the earlier audit; see the [current closure register](BATCH11D_FIXED_EXAMPLE_AUDIT.md#current-twelve-group-closure-register). Next: documentary review of the remaining abstract statement obligations listed in section 3 of the Batch 11D plan, without expanding the scope to applied or operational methods.
+
+## Current twelve-group closure register
+
+As of the reconciled Batch 11D.5 R1 main replay, the original twelve groups in section 2 have accepted finite-rational cores or interpretations as follows. The original section 2 table remains an immutable historical review snapshot; this table supersedes its earlier gap statuses only within the listed scopes.
+
+| Group | Accepted scope | Evidence | Current classification |
+| --- | --- | --- | --- |
+| M03.02 | Original normalized fixed coin-parity examples and correspondence | [11D.2](ABSTRACT_BATCH11D2.md) | A — fixed examples |
+| M04.02 | Original normalized binary joint laws, marginal agreement and signed fixed covariance | [11D.4a](ABSTRACT_BATCH11D4A.md), [11D.4b](ABSTRACT_BATCH11D4B.md) | A — fixed examples |
+| M05.01 | Original equal-mean point/mixed laws, TV one | [11D.1](ABSTRACT_BATCH11D1.md) | A — fixed example |
+| M05.02 | Finite rational point-law separation and stipulated two-site cost | [11D.3](ABSTRACT_BATCH11D3.md) | A — finite only |
+| M05.03 | Original three-element rational family, actual normalized laws, historical counts and positive event premise | [11D.5 R1](ABSTRACT_BATCH11D5.md) | A — rational family only |
+| M05.04 | Actual finite rational-word TV identity | [11B.1](ABSTRACT_BATCH11B1.md) and original audit | A — finite identity |
+| M06.02 | Original numerical mixture variance core | [10D.2](ABSTRACT_BATCH10D2.md) and original audit | A — numerical core only |
+| M08.01 | Original normalized overlapping fair-die event example | [11D.1](ABSTRACT_BATCH11D1.md) | A — fixed example |
+| M14.02 | Original normalized parity counterexample | [11D.2](ABSTRACT_BATCH11D2.md) | A — fixed example |
+| M16.01 | Original aggregate and component mean/equality-event example | [11D.4a](ABSTRACT_BATCH11D4A.md) | A — fixed example |
+| M16.02 | Original fixed coordinate variances and signed covariance | [11D.4a](ABSTRACT_BATCH11D4A.md), [11D.4b](ABSTRACT_BATCH11D4B.md) | A — fixed examples |
+| M16.03 | Original fixed coordinate-swap invariance | [11D.4a](ABSTRACT_BATCH11D4A.md) | A — fixed examples |
+
+**12/12 accepted within the declared finite scopes; 0 remaining direct finite-example interpretation gaps in this reviewed set.** This does not close real Wasserstein or weak convergence (M05.02), analytic horizon limits (M05.04), the separate observation-law premise of M06.02, general real or measure-theoretic conditioning, or other statements beyond the accepted numerical cores. The scope of the historical forty-group inventory remains unchanged.
