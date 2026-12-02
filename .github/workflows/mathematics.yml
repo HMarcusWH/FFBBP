@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 755 named declarations and their axiom reports
+      - name: Check 777 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -822,7 +822,29 @@ jobs:
             FFBBP.FixedBivariateExamples.allocationHistoricalRows \
             FFBBP.FixedBivariateExamples.allocationHistoricalAggregate \
             FFBBP.FixedBivariateExamples.allocationHistoricalVariances \
-            FFBBP.FixedBivariateExamples.allocationHistoricalSwap
+            FFBBP.FixedBivariateExamples.allocationHistoricalSwap \
+            FFBBP.FixedSignedCovarianceExamples.coordinateScalePositive \
+            FFBBP.FixedSignedCovarianceExamples.doubledScaleIdentity \
+            FFBBP.FixedSignedCovarianceExamples.fixtureMass \
+            FFBBP.FixedSignedCovarianceExamples.commonMeans \
+            FFBBP.FixedSignedCovarianceExamples.binaryProductMoments \
+            FFBBP.FixedSignedCovarianceExamples.allocationProductMoments \
+            FFBBP.FixedSignedCovarianceExamples.meanProductQuarter \
+            FFBBP.FixedSignedCovarianceExamples.momentDenominatorPositive \
+            FFBBP.FixedSignedCovarianceExamples.centeredDenominatorPositive \
+            FFBBP.FixedSignedCovarianceExamples.centeredDenominatorEight \
+            FFBBP.FixedSignedCovarianceExamples.binaryCenteredNumerators \
+            FFBBP.FixedSignedCovarianceExamples.allocationCenteredNumerators \
+            FFBBP.FixedSignedCovarianceExamples.centeredMomentAgreement \
+            FFBBP.FixedSignedCovarianceExamples.binaryCovarianceValues \
+            FFBBP.FixedSignedCovarianceExamples.allocationCovarianceValues \
+            FFBBP.FixedSignedCovarianceExamples.binaryMomentCovarianceValues \
+            FFBBP.FixedSignedCovarianceExamples.allocationMomentCovarianceValues \
+            FFBBP.FixedSignedCovarianceExamples.covarianceSigns \
+            FFBBP.FixedSignedCovarianceExamples.binaryHistoricalCentered \
+            FFBBP.FixedSignedCovarianceExamples.allocationHistoricalCentered \
+            FFBBP.FixedSignedCovarianceExamples.binaryHistoricalNormalization \
+            FFBBP.FixedSignedCovarianceExamples.allocationHistoricalNormalization
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

@@ -36,3 +36,7 @@ If 11D.4a passes, M16.01 and M16.03 may be upgraded within the fixed mathematica
 ## 5. Stage 11D.4a acceptance — 2026-12-02
 
 [Stage 11D.4a R1](ABSTRACT_BATCH11D4A.md) passed, merged and replayed: 755 exact named reports, 108 tests, 195 build jobs. Stage 11D.4b must preserve this updated baseline, the exact 755-name prefix and all 108 prior methods. Nine of twelve fixed-example groups are accepted; the remaining three have partial evidence only. Signed review is the next stage; no signed representation has yet been selected or accepted.
+
+## 6. 11D.4b representation review and candidate
+
+[Signed fixed-example candidate register](ABSTRACT_BATCH11D4B.md) records the fixed-fixture integer-numerator/positive-denominator representation, independent centered and moment calculations, exact signed correspondence and native acceptance gates. No general signed library or covariance theorem introduced. Acceptance pending.
