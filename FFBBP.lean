@@ -794,7 +794,7 @@ theorem beforeTV (d e : Nat) (he : 0 < e) (hed : e < d) :
   change FiniteProbability.pairRowL1 (originalPairs d e)*d = e*(2*d)
   exact (congrArg (fun n : Nat => n*d) (beforeL1 d e he hed)).trans
     ((congrArg (fun n : Nat => n*d) (Nat.mul_comm 2 e)).trans
-      (Nat.mul_assoc e 2 d))
+      (FiniteLaw.Arithmetic.repairMulAssoc e 2 d))
 
 theorem eventCounts (d e : Nat) (he : 0 < e) (hed : e < d) :
     eventCount (beforeP d e he hed).atoms FixedMetricConditioningExamples.exampleEvent = e ∧
