@@ -70,3 +70,5 @@ Batch 11D.4a R1: [accepted fixed bivariate law register](verification/ABSTRACT_B
 Batch 11D.4b: [signed fixed-example candidate register](verification/ABSTRACT_BATCH11D4B.md). 22 new named candidates and two exact regression methods. The 755-report/108-test baseline remains controlling pending native acceptance and replay. No classification change yet.
 
 Batch 11D.4b: [accepted signed fixed-example register](verification/ABSTRACT_BATCH11D4B.md). All 22 new declarations accepted, 777 exact empty-axiom reports, 110 tests, 196 build jobs. [PR #23](https://github.com/HMarcusWH/FFBBP/pull/23) merged; three archives directly checked, PR/main report byte-identical, tested and merged trees identical. Main replay reconciled. Eleven of twelve groups accepted. Earlier candidate-only statements are historical.
+
+Batch 11D.5: [original three-element rational example candidate](verification/ABSTRACT_BATCH11D5.md). 17 named theorem candidates and one exact regression method; accepted 777-report/110-test baseline unchanged until native acceptance and replay. No classification change yet.

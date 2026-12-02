@@ -2226,5 +2226,25 @@ class AbstractCounterexamples(unittest.TestCase):
                                   for (x, y), w in rows), F(0)) / mass, expected)
 
 
+    def test_b11d5_three_element_rational_example(self):
+        for d, e in ((2, 1), (4, 1), (4, 3), (10, 1), (10, 9),
+                     (101, 1), (101, 100), (12, 4)):
+            with self.subTest(d=d, e=e):
+                self.assertTrue(0 < e < d)
+                p = (d - e, e, 0)
+                q = (d - e, 0, e)
+                self.assertEqual((sum(p), sum(q)), (d, d))
+                self.assertEqual(sum(abs(a-b) for a,b in zip(p,q)), 2*e)
+                pp = tuple(F(x, d) for x in p)
+                qq = tuple(F(x, d) for x in q)
+                self.assertEqual(sum(abs(a-b) for a,b in zip(pp,qq))/2, F(e,d))
+                self.assertEqual((sum(pp[1:]), sum(qq[1:])), (F(e,d), F(e,d)))
+                cp = tuple(F(x,e) for x in (0,p[1],p[2]))
+                cq = tuple(F(x,e) for x in (0,q[1],q[2]))
+                self.assertEqual((cp,cq), ((F(0),F(1),F(0)),(F(0),F(0),F(1))))
+                self.assertEqual(sum(abs(a-b) for a,b in zip(cp,cq))/2, F(1))
+        self.assertEqual(sum((0,0,0)), 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

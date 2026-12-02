@@ -96,3 +96,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 11D.4b acceptance — 2026-12-02
 
 [Signed fixed-example covariance accepted, merged and replayed](ABSTRACT_BATCH11D4B.md): 777 exact named empty-axiom reports, 110 tests, 196 native build jobs. All 22 additions passed on the first attempt. Previous 755 reports and dependency manifest preserved byte-for-byte; tested and merged trees identical. M04.02 and M16.02 receive their signed fixed-example interpretation upgrade. Eleven of twelve reviewed groups now have accepted normalized cores or interpretations; M05.03 remains partial at the arbitrary-parameter level. Next is the narrow three-element textbook statement review, designated 11D.5, not a general conditioning method. Other statement reviews, general analytical results, structural closure, independent review and release authorization remain separate.
+
+## 11D.5 candidate submission
+
+[Original three-element rational example](ABSTRACT_BATCH11D5.md) submitted against accepted 11D.4b. Narrow M05.03 actual normalized finite-law statement only, with historical counts preserved. Eleven accepted, one partial until verification and replay.

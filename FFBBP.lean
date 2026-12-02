@@ -739,6 +739,168 @@ theorem allocationHistoricalNormalization :
 
 end FixedSignedCovarianceExamples
 
+namespace ThreeElementConditioningExample
+
+open FiniteLaw
+open FiniteSupport
+open FiniteVariation
+open IndexedCountLaws
+open VariationProperties
+
+/-- Only the original three-element textbook family from M05.03,
+    with rational epsilon = e/d and 0 < e < d. -/
+def originalPairs (d e : Nat) : List (Nat × Nat) :=
+  [(d-e,d-e),(e,0),(0,e)]
+
+def restrictedPairs (e : Nat) : List (Nat × Nat) :=
+  [(0,0),(e,0),(0,e)]
+
+theorem originalMasses (d e : Nat) (he : 0 < e) (hed : e < d) :
+    totalMass (pairAtoms 0 true (originalPairs d e)) = d ∧
+    totalMass (pairAtoms 0 false (originalPairs d e)) = d := by
+  obtain ⟨_,_,hp,_,_,_,_,_,_,_⟩ :=
+    AbstractExamples.m05_conditioningAmplification d e he hed
+  constructor
+  · change (d-e)+(e+0) = d
+    exact hp
+  · change (d-e)+(0+(e+0)) = d
+    exact (congrArg (fun n : Nat => (d-e)+n) (Nat.zero_add e)).trans hp
+
+def beforeP (d e : Nat) (he : 0 < e) (hed : e < d) : Law Nat :=
+  pairLaw 0 true (originalPairs d e) d (Nat.lt_trans he hed)
+    (originalMasses d e he hed).1
+
+def beforeQ (d e : Nat) (he : 0 < e) (hed : e < d) : Law Nat :=
+  pairLaw 0 false (originalPairs d e) d (Nat.lt_trans he hed)
+    (originalMasses d e he hed).2
+
+theorem originalRows (d e : Nat) (he : 0 < e) (hed : e < d) :
+    (beforeP d e he hed).atoms = [(0,d-e),(1,e),(2,0)] ∧
+    (beforeQ d e he hed).atoms = [(0,d-e),(1,0),(2,e)] :=
+  ⟨rfl,rfl⟩
+
+theorem beforeL1 (d e : Nat) (he : 0 < e) (hed : e < d) :
+    FiniteProbability.pairRowL1 (originalPairs d e) = 2*e := by
+  obtain ⟨_,_,_,_,h,_,_,_,_,_⟩ :=
+    AbstractExamples.m05_conditioningAmplification d e he hed
+  exact h
+
+theorem beforeTV (d e : Nat) (he : 0 < e) (hed : e < d) :
+    RatioEq (totalVariation (beforeP d e he hed) (beforeQ d e he hed))
+      ⟨e,d,Nat.lt_trans he hed⟩ := by
+  refine ratioEqTrans
+    (indexedPairVariation 0 (originalPairs d e) d (Nat.lt_trans he hed)
+      (originalMasses d e he hed).1 (originalMasses d e he hed).2) ?_
+  change FiniteProbability.pairRowL1 (originalPairs d e)*d = e*(2*d)
+  exact (congrArg (fun n : Nat => n*d) (beforeL1 d e he hed)).trans
+    ((congrArg (fun n : Nat => n*d) (Nat.mul_comm 2 e)).trans
+      (FiniteLaw.Arithmetic.repairMulAssoc e 2 d))
+
+theorem eventCounts (d e : Nat) (he : 0 < e) (hed : e < d) :
+    eventCount (beforeP d e he hed).atoms FixedMetricConditioningExamples.exampleEvent = e ∧
+    eventCount (beforeQ d e he hed).atoms FixedMetricConditioningExamples.exampleEvent = e := by
+  change 0+(e+0)=e ∧ 0+(0+e)=e
+  exact ⟨Nat.zero_add e,(Nat.zero_add (0+e)).trans (Nat.zero_add e)⟩
+
+theorem eventPositiveP (d e : Nat) (he : 0 < e) (hed : e < d) :
+    0 < eventCount (beforeP d e he hed).atoms FixedMetricConditioningExamples.exampleEvent :=
+  Eq.mp (congrArg (fun n : Nat => 0 < n) (eventCounts d e he hed).1.symm) he
+
+theorem eventPositiveQ (d e : Nat) (he : 0 < e) (hed : e < d) :
+    0 < eventCount (beforeQ d e he hed).atoms FixedMetricConditioningExamples.exampleEvent :=
+  Eq.mp (congrArg (fun n : Nat => 0 < n) (eventCounts d e he hed).2.symm) he
+
+theorem eventProbabilities (d e : Nat) (he : 0 < e) (hed : e < d) :
+    RatioEq (probability (beforeP d e he hed) FixedMetricConditioningExamples.exampleEvent)
+      ⟨e,d,Nat.lt_trans he hed⟩ ∧
+    RatioEq (probability (beforeQ d e he hed) FixedMetricConditioningExamples.exampleEvent)
+      ⟨e,d,Nat.lt_trans he hed⟩ := by
+  constructor
+  · change eventCount (beforeP d e he hed).atoms FixedMetricConditioningExamples.exampleEvent*d =
+      e*totalMass (beforeP d e he hed).atoms
+    exact (congrArg (fun n : Nat => n*d) (eventCounts d e he hed).1).trans
+      (congrArg (fun n : Nat => e*n) (originalMasses d e he hed).1.symm)
+  · change eventCount (beforeQ d e he hed).atoms FixedMetricConditioningExamples.exampleEvent*d =
+      e*totalMass (beforeQ d e he hed).atoms
+    exact (congrArg (fun n : Nat => n*d) (eventCounts d e he hed).2).trans
+      (congrArg (fun n : Nat => e*n) (originalMasses d e he hed).2.symm)
+
+def afterP (d e : Nat) (he : 0 < e) (hed : e < d) : Law Nat :=
+  condition (beforeP d e he hed) FixedMetricConditioningExamples.exampleEvent
+    (eventPositiveP d e he hed)
+
+def afterQ (d e : Nat) (he : 0 < e) (hed : e < d) : Law Nat :=
+  condition (beforeQ d e he hed) FixedMetricConditioningExamples.exampleEvent
+    (eventPositiveQ d e he hed)
+
+theorem restrictedRows (d e : Nat) (he : 0 < e) (hed : e < d) :
+    (afterP d e he hed).atoms = [(0,0),(1,e),(2,0)] ∧
+    (afterQ d e he hed).atoms = [(0,0),(1,0),(2,e)] :=
+  ⟨rfl,rfl⟩
+
+theorem restrictedMasses (d e : Nat) (he : 0 < e) (hed : e < d) :
+    totalMass (afterP d e he hed).atoms = e ∧
+    totalMass (afterQ d e he hed).atoms = e :=
+  ⟨(restrictMass _ _).trans (eventCounts d e he hed).1,
+    (restrictMass _ _).trans (eventCounts d e he hed).2⟩
+
+theorem restrictedPairMasses (e : Nat) :
+    totalMass (pairAtoms 0 true (restrictedPairs e)) = e ∧
+    totalMass (pairAtoms 0 false (restrictedPairs e)) = e := by
+  change 0+(e+0)=e ∧ 0+(0+e)=e
+  exact ⟨Nat.zero_add e,(Nat.zero_add (0+e)).trans (Nat.zero_add e)⟩
+
+theorem restrictedL1 (d e : Nat) (he : 0 < e) (hed : e < d) :
+    FiniteProbability.pairRowL1 (restrictedPairs e) = 2*e := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,h⟩ :=
+    AbstractExamples.m05_conditioningAmplification d e he hed
+  change 0+AbstractExamples.batch4PairL1 (e,0) (0,e) = 2*e
+  exact (Nat.zero_add _).trans h
+
+theorem conditionedPointAgreement (d e : Nat) (he : 0 < e) (hed : e < d) :
+    LawAgree (afterP d e he hed) (BernoulliVariation.pointLaw 1) ∧
+    LawAgree (afterQ d e he hed) (BernoulliVariation.pointLaw 2) :=
+  ⟨lawAgreeSymm (BernoulliVariation.pointAgreementOfFullMass 1 (afterP d e he hed) rfl),
+    lawAgreeSymm (BernoulliVariation.pointAgreementOfFullMass 2 (afterQ d e he hed) rfl)⟩
+
+theorem afterTV (d e : Nat) (he : 0 < e) (hed : e < d) :
+    RatioEq (totalVariation (afterP d e he hed) (afterQ d e he hed)) oneRatio := by
+  have h : RatioEq (totalVariation (afterP d e he hed) (afterQ d e he hed))
+      ⟨FiniteProbability.pairRowL1 (restrictedPairs e),2*e,
+        Nat.mul_pos (Nat.zero_lt_succ 1) he⟩ :=
+    indexedPairVariation 0 (restrictedPairs e) e he
+      (restrictedPairMasses e).1 (restrictedPairMasses e).2
+  refine ratioEqTrans h ?_
+  change FiniteProbability.pairRowL1 (restrictedPairs e)*1 = 1*(2*e)
+  exact (congrArg (fun n : Nat => n*1) (restrictedL1 d e he hed)).trans
+    ((Nat.mul_one _).trans (Nat.one_mul _).symm)
+
+theorem conditionedEventProbabilities (d e : Nat) (he : 0 < e) (hed : e < d) :
+    RatioEq (probability (afterP d e he hed) FixedMetricConditioningExamples.exampleEvent) oneRatio ∧
+    RatioEq (probability (afterQ d e he hed) FixedMetricConditioningExamples.exampleEvent) oneRatio := by
+  constructor
+  · change (0+(e+0))*1=1*(0+(e+0))
+    exact (Nat.mul_one _).trans (Nat.one_mul _).symm
+  · change (0+(0+e))*1=1*(0+(0+e))
+    exact (Nat.mul_one _).trans (Nat.one_mul _).symm
+
+/-- The prior concrete d=4, e=1 witness is the same normalized law. -/
+theorem fixedWitnessAgreement :
+    LawAgree (beforeP 4 1 (by decide) (by decide)) FixedMetricConditioningExamples.exampleP ∧
+    LawAgree (beforeQ 4 1 (by decide) (by decide)) FixedMetricConditioningExamples.exampleQ ∧
+    LawAgree (afterP 4 1 (by decide) (by decide)) FixedMetricConditioningExamples.exampleRestrictedP ∧
+    LawAgree (afterQ 4 1 (by decide) (by decide)) FixedMetricConditioningExamples.exampleRestrictedQ :=
+  ⟨lawAgreeRefl _,lawAgreeRefl _,lawAgreeRefl _,lawAgreeRefl _⟩
+
+/-- If e=0, the restricted rows have zero total mass, not a law. -/
+theorem nullBoundary (d : Nat) :
+    ¬ ∃ K : Law Nat, K.atoms =
+      restrictAtoms FixedMetricConditioningExamples.exampleEvent [(0,d),(1,0),(2,0)] := by
+  intro h
+  exact Nat.not_lt_zero 0 ((normalizationExists _).mp h)
+
+end ThreeElementConditioningExample
+
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
 #print axioms AbstractExamples.m08_overlapCounts
@@ -1540,5 +1702,23 @@ end FixedSignedCovarianceExamples
 #print axioms FixedSignedCovarianceExamples.allocationHistoricalCentered
 #print axioms FixedSignedCovarianceExamples.binaryHistoricalNormalization
 #print axioms FixedSignedCovarianceExamples.allocationHistoricalNormalization
+
+#print axioms ThreeElementConditioningExample.originalMasses
+#print axioms ThreeElementConditioningExample.originalRows
+#print axioms ThreeElementConditioningExample.beforeL1
+#print axioms ThreeElementConditioningExample.beforeTV
+#print axioms ThreeElementConditioningExample.eventCounts
+#print axioms ThreeElementConditioningExample.eventPositiveP
+#print axioms ThreeElementConditioningExample.eventPositiveQ
+#print axioms ThreeElementConditioningExample.eventProbabilities
+#print axioms ThreeElementConditioningExample.restrictedRows
+#print axioms ThreeElementConditioningExample.restrictedMasses
+#print axioms ThreeElementConditioningExample.restrictedPairMasses
+#print axioms ThreeElementConditioningExample.restrictedL1
+#print axioms ThreeElementConditioningExample.conditionedPointAgreement
+#print axioms ThreeElementConditioningExample.afterTV
+#print axioms ThreeElementConditioningExample.conditionedEventProbabilities
+#print axioms ThreeElementConditioningExample.fixedWitnessAgreement
+#print axioms ThreeElementConditioningExample.nullBoundary
 
 end FFBBP
