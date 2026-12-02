@@ -84,3 +84,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## 11D.4a candidate submission
 
 [Normalized fixed bivariate law candidates](ABSTRACT_BATCH11D4A.md) for M04.02 and M16.01–03 submitted against the replayed 728-report baseline. No classification change until native acceptance and replay. M04.02 and M16.02 signed covariance is deferred to 11D.4b; the M05.03 parameterized interpretation remains partial.
+
+## Batch 11D.4a R1 acceptance — 2026-12-02
+
+[Normalized fixed bivariate examples accepted, merged and replayed](ABSTRACT_BATCH11D4A.md): 755 exact named empty-axiom reports, 108 tests, 195 native build jobs. All 27 new named declarations passed after the namespace-only audit repair. Previous 728 reports and dependency manifest preserved byte-for-byte; tested and merged trees identical; failed attempt retained. M16.01 and M16.03 are accepted within the fixed-example finite-law scope. Nine of twelve reviewed groups now have accepted normalized cores or interpretations; M04.02 and M16.02 have partial normalized evidence but retain the signed covariance interpretation gap, and M05.03 remains partial at the arbitrary-parameter level. Next [11D.4b signed fixed-example review](BATCH11D4_PLAN.md). Other statement reviews, general analytical results, structural closure, independent review and release authorization remain separate.
