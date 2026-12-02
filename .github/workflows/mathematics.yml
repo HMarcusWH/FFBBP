@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 728 named declarations and their axiom reports
+      - name: Check 755 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -795,7 +795,34 @@ jobs:
             FFBBP.FixedMetricConditioningExamples.exampleAfterTV \
             FFBBP.FixedMetricConditioningExamples.exampleNullBoundary \
             FFBBP.FixedMetricConditioningExamples.metricHistoricalCounts \
-            FFBBP.FixedMetricConditioningExamples.exampleHistoricalCounts
+            FFBBP.FixedMetricConditioningExamples.exampleHistoricalCounts \
+            FFBBP.FixedBivariateExamples.binaryRows \
+            FFBBP.FixedBivariateExamples.binaryMasses \
+            FFBBP.FixedBivariateExamples.binaryFirstMarginals \
+            FFBBP.FixedBivariateExamples.binarySecondMarginals \
+            FFBBP.FixedBivariateExamples.binaryFirstAgreement \
+            FFBBP.FixedBivariateExamples.binarySecondAgreement \
+            FFBBP.FixedBivariateExamples.binaryEqualityProbabilities \
+            FFBBP.FixedBivariateExamples.binaryJointTVOne \
+            FFBBP.FixedBivariateExamples.binaryJointDistinct \
+            FFBBP.FixedBivariateExamples.allocationRows \
+            FFBBP.FixedBivariateExamples.allocationMasses \
+            FFBBP.FixedBivariateExamples.allocationAggregateRows \
+            FFBBP.FixedBivariateExamples.allocationAggregateAgreement \
+            FFBBP.FixedBivariateExamples.allocationAggregateValue \
+            FFBBP.FixedBivariateExamples.allocationComponentMeans \
+            FFBBP.FixedBivariateExamples.allocationComponentVariances \
+            FFBBP.FixedBivariateExamples.allocationEqualityProbabilities \
+            FFBBP.FixedBivariateExamples.allocationJointTVOne \
+            FFBBP.FixedBivariateExamples.allocationJointDistinct \
+            FFBBP.FixedBivariateExamples.allocationSwapRows \
+            FFBBP.FixedBivariateExamples.allocationSwapAgreement \
+            FFBBP.FixedBivariateExamples.binaryHistoricalRows \
+            FFBBP.FixedBivariateExamples.binaryHistoricalCounts \
+            FFBBP.FixedBivariateExamples.allocationHistoricalRows \
+            FFBBP.FixedBivariateExamples.allocationHistoricalAggregate \
+            FFBBP.FixedBivariateExamples.allocationHistoricalVariances \
+            FFBBP.FixedBivariateExamples.allocationHistoricalSwap
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

@@ -19,6 +19,7 @@ import FFBBP.Foundations.FiniteDecisionExamples
 import FFBBP.Foundations.FixedProbabilityExamples
 import FFBBP.Foundations.FixedParityExamples
 import FFBBP.Foundations.FixedMetricConditioningExamples
+import FFBBP.Foundations.FixedBivariateExamples
 
 namespace FFBBP
 
@@ -636,6 +637,72 @@ theorem exampleHistoricalCounts :
   exact ⟨rfl,rfl,hfull,hrestricted⟩
 
 end FixedMetricConditioningExamples
+
+namespace FixedBivariateExamples
+
+open FiniteLaw
+
+/-- The actual weighted rows preserve the historical fixtures and unit weights. -/
+theorem binaryHistoricalRows :
+    equalLaw.atoms = AbstractExamples.equalBits.map (fun x => (x,1)) ∧
+    oppositeLaw.atoms = AbstractExamples.oppositeBits.map (fun x => (x,1)) :=
+  ⟨rfl,rfl⟩
+
+theorem binaryHistoricalCounts :
+    totalMass equalLaw.atoms = 2 ∧ totalMass oppositeLaw.atoms = 2 ∧
+    (pushforward equalLaw Prod.fst).atoms.map Prod.fst = [0,1] ∧
+    (pushforward oppositeLaw Prod.fst).atoms.map Prod.fst = [0,1] ∧
+    (pushforward equalLaw Prod.snd).atoms.map Prod.fst = [0,1] ∧
+    (pushforward oppositeLaw Prod.snd).atoms.map Prod.fst = [1,0] ∧
+    eventCount equalLaw.atoms equalityEvent = 2 ∧
+    eventCount oppositeLaw.atoms equalityEvent = 0 := by
+  obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,_,_⟩ := AbstractExamples.m04_binaryMarginalCounts
+  exact ⟨h0,h1,h2,h3,h4,h5,h6,h7⟩
+
+theorem allocationHistoricalRows :
+    allocationLawA.atoms = AbstractExamples.allocationA.map (fun x => (x,1)) ∧
+    allocationLawB.atoms = AbstractExamples.allocationB.map (fun x => (x,1)) :=
+  ⟨rfl,rfl⟩
+
+theorem allocationHistoricalAggregate :
+    (pushforward allocationLawA aggregateLabel).atoms.map Prod.fst =
+      (pushforward allocationLawB aggregateLabel).atoms.map Prod.fst ∧
+    weightedSum allocationLawA.atoms Prod.fst = weightedSum allocationLawB.atoms Prod.fst ∧
+    weightedSum allocationLawA.atoms Prod.snd = weightedSum allocationLawB.atoms Prod.snd ∧
+    eventCount allocationLawA.atoms equalityEvent = 2 ∧
+    eventCount allocationLawB.atoms equalityEvent = 0 := by
+  obtain ⟨h0,h1,h2,h3,h4⟩ := AbstractExamples.m16_aggregateAmbiguity
+  exact ⟨h0,h1,h2,h3,h4⟩
+
+/-- Nonnegative centered-square sums have historical denominator 2 * 2^2.
+    No signed cross-product normalization is claimed here. -/
+theorem allocationHistoricalVariances :
+    RatioEq (coordinateVariance (pushforward allocationLawA Prod.fst) 2 (by decide))
+      ⟨Int.toNat ((AbstractExamples.allocationA.map
+        (fun x => AbstractExamples.centeredX x * AbstractExamples.centeredX x)).sum),8,by decide⟩ ∧
+    RatioEq (coordinateVariance (pushforward allocationLawA Prod.snd) 2 (by decide))
+      ⟨Int.toNat ((AbstractExamples.allocationA.map
+        (fun x => AbstractExamples.centeredY x * AbstractExamples.centeredY x)).sum),8,by decide⟩ ∧
+    RatioEq (coordinateVariance (pushforward allocationLawB Prod.fst) 2 (by decide))
+      ⟨Int.toNat ((AbstractExamples.allocationB.map
+        (fun x => AbstractExamples.centeredX x * AbstractExamples.centeredX x)).sum),8,by decide⟩ ∧
+    RatioEq (coordinateVariance (pushforward allocationLawB Prod.snd) 2 (by decide))
+      ⟨Int.toNat ((AbstractExamples.allocationB.map
+        (fun x => AbstractExamples.centeredY x * AbstractExamples.centeredY x)).sum),8,by decide⟩ := by
+  obtain ⟨_,_,hax,hay,_,hbx,hby,_⟩ := AbstractExamples.m16_centeredSums
+  rw [hax,hay,hbx,hby]
+  exact ⟨rfl,rfl,rfl,rfl⟩
+
+theorem allocationHistoricalSwap :
+    (pushforward allocationLawA swapCoordinates).atoms.map Prod.fst = AbstractExamples.allocationA ∧
+    (pushforward allocationLawB swapCoordinates).atoms.map Prod.fst = AbstractExamples.allocationB.reverse ∧
+    eventCount allocationLawA.atoms equalityEvent = 2 ∧
+    eventCount allocationLawB.atoms equalityEvent = 0 ∧
+    eventCount (pushforward allocationLawB swapCoordinates).atoms equalityEvent = 0 := by
+  obtain ⟨h0,h1,h2,h3,h4⟩ := AbstractExamples.m16_swapCounts
+  exact ⟨h0,h1,h2,h3,h4⟩
+
+end FixedBivariateExamples
 
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
@@ -1387,5 +1454,33 @@ end FixedMetricConditioningExamples
 #print axioms FixedMetricConditioningExamples.exampleNullBoundary
 #print axioms FixedMetricConditioningExamples.metricHistoricalCounts
 #print axioms FixedMetricConditioningExamples.exampleHistoricalCounts
+
+#print axioms FixedBivariateExamples.binaryRows
+#print axioms FixedBivariateExamples.binaryMasses
+#print axioms FixedBivariateExamples.binaryFirstMarginals
+#print axioms FixedBivariateExamples.binarySecondMarginals
+#print axioms FixedBivariateExamples.binaryFirstAgreement
+#print axioms FixedBivariateExamples.binarySecondAgreement
+#print axioms FixedBivariateExamples.binaryEqualityProbabilities
+#print axioms FixedBivariateExamples.binaryJointTVOne
+#print axioms FixedBivariateExamples.binaryJointDistinct
+#print axioms FixedBivariateExamples.allocationRows
+#print axioms FixedBivariateExamples.allocationMasses
+#print axioms FixedBivariateExamples.allocationAggregateRows
+#print axioms FixedBivariateExamples.allocationAggregateAgreement
+#print axioms FixedBivariateExamples.allocationAggregateValue
+#print axioms FixedBivariateExamples.allocationComponentMeans
+#print axioms FixedBivariateExamples.allocationComponentVariances
+#print axioms FixedBivariateExamples.allocationEqualityProbabilities
+#print axioms FixedBivariateExamples.allocationJointTVOne
+#print axioms FixedBivariateExamples.allocationJointDistinct
+#print axioms FixedBivariateExamples.allocationSwapRows
+#print axioms FixedBivariateExamples.allocationSwapAgreement
+#print axioms FixedBivariateExamples.binaryHistoricalRows
+#print axioms FixedBivariateExamples.binaryHistoricalCounts
+#print axioms FixedBivariateExamples.allocationHistoricalRows
+#print axioms FixedBivariateExamples.allocationHistoricalAggregate
+#print axioms FixedBivariateExamples.allocationHistoricalVariances
+#print axioms FixedBivariateExamples.allocationHistoricalSwap
 
 end FFBBP
