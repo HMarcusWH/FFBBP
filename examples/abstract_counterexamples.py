@@ -2189,5 +2189,42 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertNotEqual(normalized(a), normalized(b))
 
 
+    def test_b11d4b_binary_signed_covariance(self):
+        for rows, expected_n, expected in (
+                ([((0, 0), 1), ((1, 1), 1)], 2, F(1, 4)),
+                ([((0, 1), 1), ((1, 0), 1)], -2, F(-1, 4))):
+            mass = sum(w for _, w in rows)
+            self.assertEqual(mass, 2)
+            mx = sum((F(x * w) for (x, y), w in rows), F(0)) / mass
+            my = sum((F(y * w) for (x, y), w in rows), F(0)) / mass
+            self.assertEqual((mx, my), (F(1, 2), F(1, 2)))
+            product = sum((F(x * y * w) for (x, y), w in rows), F(0)) / mass
+            centered = sum(w * (2 * x - 1) * (2 * y - 1) for (x, y), w in rows)
+            self.assertEqual(centered, expected_n)
+            self.assertEqual(mass * 4, 8)
+            self.assertEqual(F(centered, mass * 4), expected)
+            self.assertEqual(product - mx * my, expected)
+            self.assertEqual(sum((w * (F(x) - mx) * (F(y) - my)
+                                  for (x, y), w in rows), F(0)) / mass, expected)
+
+    def test_b11d4b_allocation_signed_covariance(self):
+        for rows, expected_n, expected in (
+                ([((1, 1), 1), ((1, 1), 1)], 0, F(0)),
+                ([((2, 0), 1), ((0, 2), 1)], -2, F(-1, 4))):
+            mass = sum(w for _, w in rows)
+            self.assertEqual(mass, 2)
+            mx = sum((F(x, 2) * w for (x, y), w in rows), F(0)) / mass
+            my = sum((F(y, 2) * w for (x, y), w in rows), F(0)) / mass
+            self.assertEqual((mx, my), (F(1, 2), F(1, 2)))
+            product = sum((F(x * y, 4) * w for (x, y), w in rows), F(0)) / mass
+            centered = sum(w * (x - 1) * (y - 1) for (x, y), w in rows)
+            self.assertEqual(centered, expected_n)
+            self.assertEqual(mass * 4, 8)
+            self.assertEqual(F(centered, mass * 4), expected)
+            self.assertEqual(product - mx * my, expected)
+            self.assertEqual(sum((w * (F(x, 2) - mx) * (F(y, 2) - my)
+                                  for (x, y), w in rows), F(0)) / mass, expected)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

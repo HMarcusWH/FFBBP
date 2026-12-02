@@ -20,6 +20,7 @@ import FFBBP.Foundations.FixedProbabilityExamples
 import FFBBP.Foundations.FixedParityExamples
 import FFBBP.Foundations.FixedMetricConditioningExamples
 import FFBBP.Foundations.FixedBivariateExamples
+import FFBBP.Foundations.FixedSignedCovarianceExamples
 
 namespace FFBBP
 
@@ -703,6 +704,40 @@ theorem allocationHistoricalSwap :
   exact ⟨h0,h1,h2,h3,h4⟩
 
 end FixedBivariateExamples
+
+namespace FixedSignedCovarianceExamples
+
+/-- Signed correspondence uses the actual accepted weighted rows. -/
+theorem binaryHistoricalCentered :
+    centeredNumerator .equalBits = (AbstractExamples.equalBits.map (fun x =>
+      (2 * Int.ofNat x.1 - 1) * (2 * Int.ofNat x.2 - 1))).sum ∧
+    centeredNumerator .oppositeBits = (AbstractExamples.oppositeBits.map (fun x =>
+      (2 * Int.ofNat x.1 - 1) * (2 * Int.ofNat x.2 - 1))).sum :=
+  ⟨rfl,rfl⟩
+
+theorem allocationHistoricalCentered :
+    centeredNumerator .allocationA = (AbstractExamples.allocationA.map (fun x =>
+      AbstractExamples.centeredX x * AbstractExamples.centeredY x)).sum ∧
+    centeredNumerator .allocationB = (AbstractExamples.allocationB.map (fun x =>
+      AbstractExamples.centeredX x * AbstractExamples.centeredY x)).sum :=
+  ⟨rfl,rfl⟩
+
+/-- Invoke the original signed count theorem rather than changing it. -/
+theorem binaryHistoricalNormalization :
+    centeredNumerator .equalBits = 2 ∧ centeredNumerator .oppositeBits = -2 ∧
+    centeredDenominator .equalBits = 8 ∧ centeredDenominator .oppositeBits = 8 := by
+  obtain ⟨_,_,_,_,_,_,_,_,h1,h2⟩ := AbstractExamples.m04_binaryMarginalCounts
+  exact ⟨binaryHistoricalCentered.1.trans h1,binaryHistoricalCentered.2.trans h2,
+    centeredDenominatorEight _,centeredDenominatorEight _⟩
+
+theorem allocationHistoricalNormalization :
+    centeredNumerator .allocationA = 0 ∧ centeredNumerator .allocationB = -2 ∧
+    centeredDenominator .allocationA = 8 ∧ centeredDenominator .allocationB = 8 := by
+  obtain ⟨_,_,_,_,h1,_,_,h2⟩ := AbstractExamples.m16_centeredSums
+  exact ⟨allocationHistoricalCentered.1.trans h1,allocationHistoricalCentered.2.trans h2,
+    centeredDenominatorEight _,centeredDenominatorEight _⟩
+
+end FixedSignedCovarianceExamples
 
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
@@ -1482,5 +1517,28 @@ end FixedBivariateExamples
 #print axioms FixedBivariateExamples.allocationHistoricalAggregate
 #print axioms FixedBivariateExamples.allocationHistoricalVariances
 #print axioms FixedBivariateExamples.allocationHistoricalSwap
+
+#print axioms FixedSignedCovarianceExamples.coordinateScalePositive
+#print axioms FixedSignedCovarianceExamples.doubledScaleIdentity
+#print axioms FixedSignedCovarianceExamples.fixtureMass
+#print axioms FixedSignedCovarianceExamples.commonMeans
+#print axioms FixedSignedCovarianceExamples.binaryProductMoments
+#print axioms FixedSignedCovarianceExamples.allocationProductMoments
+#print axioms FixedSignedCovarianceExamples.meanProductQuarter
+#print axioms FixedSignedCovarianceExamples.momentDenominatorPositive
+#print axioms FixedSignedCovarianceExamples.centeredDenominatorPositive
+#print axioms FixedSignedCovarianceExamples.centeredDenominatorEight
+#print axioms FixedSignedCovarianceExamples.binaryCenteredNumerators
+#print axioms FixedSignedCovarianceExamples.allocationCenteredNumerators
+#print axioms FixedSignedCovarianceExamples.centeredMomentAgreement
+#print axioms FixedSignedCovarianceExamples.binaryCovarianceValues
+#print axioms FixedSignedCovarianceExamples.allocationCovarianceValues
+#print axioms FixedSignedCovarianceExamples.binaryMomentCovarianceValues
+#print axioms FixedSignedCovarianceExamples.allocationMomentCovarianceValues
+#print axioms FixedSignedCovarianceExamples.covarianceSigns
+#print axioms FixedSignedCovarianceExamples.binaryHistoricalCentered
+#print axioms FixedSignedCovarianceExamples.allocationHistoricalCentered
+#print axioms FixedSignedCovarianceExamples.binaryHistoricalNormalization
+#print axioms FixedSignedCovarianceExamples.allocationHistoricalNormalization
 
 end FFBBP
