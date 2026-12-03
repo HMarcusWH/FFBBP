@@ -194,3 +194,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.3 foundational classification decision — 2026-12-03
 
 [Decision record](BATCH12_3_FOUNDATIONAL_DECISION.md): retain the strict empty-axiom policy as controlling; recognize a separately labeled conventional Lean foundations category for documentary assessment only. The existing 794 named reports, 111 test methods, workflow and pinned dependencies are unchanged. No alternate executable track is enabled and no additional mathematical claim is accepted. Structural/analytical closure, residual statement gaps and independent assurance remain outstanding.
+
+## Batch 12.7 separate M02.03 review — 2026-12-03
+
+[Fixed periodic-word correspondence review](BATCH12_7_M02_03_REVIEW.md) resolves the separately flagged documentary review task: the original textbook probability interpretation agrees with the existing count statement and a fresh exact local arithmetic calculation under its declared equal-weight/independence assumptions. No new normalized Law-level theorem or native Lean replay is established. The prior twelve-group closure and nine-group review classifications remain unchanged; the formal correspondence boundary and the independent native reproduction blocker remain explicit. No executable source or policy changes.

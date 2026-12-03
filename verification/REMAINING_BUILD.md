@@ -162,3 +162,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.6 bounded local arithmetic reproduction — 2026-12-03
 
 [Local execution record](BATCH12_6_LOCAL_REGRESSION_REPRODUCTION.md): 15 selected existing textbook regression methods passed locally under Python 3.13.5, with six matching source-range transcription checksums, zero failures/errors/skips, and 0.013 seconds reported by unittest. The retained archive bundle was also rechecked. This is new partial local execution, not a full source checkout, full 111-method run, Lean replay, or independent third-party review. Native reproduction remains blocked in the current environment. No executable source or policy changes; the historical 794-report, 111-method, 196-job accepted baseline remains controlling.
+
+## Batch 12.7 separate M02.03 review — 2026-12-03
+
+[Fixed periodic-word correspondence review](BATCH12_7_M02_03_REVIEW.md) resolves the separately flagged documentary review task: the original textbook probability interpretation agrees with the existing count statement and a fresh exact local arithmetic calculation under its declared equal-weight/independence assumptions. No new normalized Law-level theorem or native Lean replay is established. The prior twelve-group closure and nine-group review classifications remain unchanged; the formal correspondence boundary and the independent native reproduction blocker remain explicit. No executable source or policy changes.
