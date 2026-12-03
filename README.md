@@ -74,6 +74,7 @@ This repository documents abstract mathematical foundations and limitations of s
 - [Batch 12.5 reproduction attempt and blocker](verification/BATCH12_5_REPRODUCTION_ATTEMPT.md)
 - [Batch 12.6 bounded local regression reproduction](verification/BATCH12_6_LOCAL_REGRESSION_REPRODUCTION.md)
 - [Batch 12.7 separate M02.03 correspondence review](verification/BATCH12_7_M02_03_REVIEW.md)
+- [Batch 12.8 publication-assurance prerequisites](verification/BATCH12_8_PUBLICATION_ASSURANCE.md)
 - [Finite-law Lean module](FFBBP/Foundations/FiniteLaw.lean)
 - [Finite products](FFBBP/Foundations/FiniteProducts.lean), [conditioning](FFBBP/Foundations/FiniteConditioning.lean) and [weighted moments](FFBBP/Foundations/FiniteMoments.lean)
 - [Shared constructive arithmetic](FFBBP/Foundations/FiniteArithmetic.lean)

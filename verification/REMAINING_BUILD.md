@@ -166,3 +166,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.7 separate M02.03 review — 2026-12-03
 
 [Fixed periodic-word correspondence review](BATCH12_7_M02_03_REVIEW.md) resolves the separately flagged documentary review task: the original textbook probability interpretation agrees with the existing count statement and a fresh exact local arithmetic calculation under its declared equal-weight/independence assumptions. No new normalized Law-level theorem or native Lean replay is established. The prior twelve-group closure and nine-group review classifications remain unchanged; the formal correspondence boundary and the independent native reproduction blocker remain explicit. No executable source or policy changes.
+
+## Batch 12.8 publication and release-assurance prerequisites — 2026-12-03
+
+[Publication prerequisite review](BATCH12_8_PUBLICATION_ASSURANCE.md): all 19 frozen RC1 tree inventory rows match, and all 20 changed paths from the accepted replay to the reviewed parent are documentation/evidence only. Local evidence bundle and receipt hashes rechecked. The repository has no detected project-wide license, and no GitHub releases were listed. Tag inventory could not be verified. No license, new edition, release or alternative proof track is authorized. Independent native reproduction, independent mathematical review, rights clearance, dependency-specific redistribution review and library-wide assurance remain outstanding. No mathematical source or policy change.
