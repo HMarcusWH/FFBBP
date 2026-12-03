@@ -49,3 +49,7 @@ Preserve the accepted strict empty-axiom baseline, all historical reports (inclu
 The current review recommends retaining the strict policy as controlling. A separate conventional classification remains a proposal requiring an explicit decision and version-specific verification. Incomplete proofs and unknown additional trust assumptions are not to be silently accepted. No new theorem inventory, implementation instructions, or CI threshold are frozen.
 
 **Disposition: Batch 12.2 documentary comparison complete; strict policy unchanged; any alternate classification remains unapproved.** Structural and analytical closure, residual statement gaps, independent review, reproducibility, licensing and release assurance remain outstanding.
+
+## Batch 12.3 foundational classification decision — 2026-12-03
+
+[Decision record](BATCH12_3_FOUNDATIONAL_DECISION.md): retain the strict empty-axiom policy as controlling; recognize a separately labeled conventional Lean foundations category for documentary assessment only. The existing 794 named reports, 111 test methods, workflow and pinned dependencies are unchanged. No alternate executable track is enabled and no additional mathematical claim is accepted. Structural/analytical closure, residual statement gaps and independent assurance remain outstanding.

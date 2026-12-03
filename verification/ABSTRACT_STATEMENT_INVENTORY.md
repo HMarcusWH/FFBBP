@@ -190,3 +190,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.2 foundational-policy review — 2026-12-03
 
 [Documentary foundational-policy comparison](BATCH12_2_FOUNDATIONAL_POLICY.md) distinguishes the existing strict empty-axiom policy from conventional Lean standard-axiom proof classification, incomplete proofs, and additional trust dependencies. Recommendation: preserve the 794-report strict baseline and keep any alternate classification separately labeled and subject to an explicit decision. The workflow, toolchain, mathematical source, tests and accepted reports are unchanged. No alternate policy is activated, no new proof is accepted, and no structural or analytical closure is asserted.
+
+## Batch 12.3 foundational classification decision — 2026-12-03
+
+[Decision record](BATCH12_3_FOUNDATIONAL_DECISION.md): retain the strict empty-axiom policy as controlling; recognize a separately labeled conventional Lean foundations category for documentary assessment only. The existing 794 named reports, 111 test methods, workflow and pinned dependencies are unchanged. No alternate executable track is enabled and no additional mathematical claim is accepted. Structural/analytical closure, residual statement gaps and independent assurance remain outstanding.
