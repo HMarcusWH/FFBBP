@@ -71,6 +71,7 @@ This repository documents abstract mathematical foundations and limitations of s
 - [Batch 12.2 foundational-policy comparison](verification/BATCH12_2_FOUNDATIONAL_POLICY.md)
 - [Batch 12.3 foundational classification decision](verification/BATCH12_3_FOUNDATIONAL_DECISION.md)
 - [Batch 12.4 retained-evidence assurance](verification/BATCH12_4_EVIDENCE_ASSURANCE.md)
+- [Batch 12.5 reproduction attempt and blocker](verification/BATCH12_5_REPRODUCTION_ATTEMPT.md)
 - [Finite-law Lean module](FFBBP/Foundations/FiniteLaw.lean)
 - [Finite products](FFBBP/Foundations/FiniteProducts.lean), [conditioning](FFBBP/Foundations/FiniteConditioning.lean) and [weighted moments](FFBBP/Foundations/FiniteMoments.lean)
 - [Shared constructive arithmetic](FFBBP/Foundations/FiniteArithmetic.lean)
