@@ -158,3 +158,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.5 independent reproduction attempt — 2026-12-03
 
 [Reproduction blocker record](BATCH12_5_REPRODUCTION_ATTEMPT.md): fresh local verification passed for all five nested archives, fifteen member records and six CRC checks including the outer bundle. The local environment lacks Lean/Lake/Elan and cannot resolve github.com, so native reproduction remains blocked; no new native run, regression execution, theorem or proof acceptance is claimed. The 794-report strict baseline, 111-method source and outstanding mathematical limitations remain unchanged. Independent reproduction requires a suitable independently controlled environment.
+
+## Batch 12.6 bounded local arithmetic reproduction — 2026-12-03
+
+[Local execution record](BATCH12_6_LOCAL_REGRESSION_REPRODUCTION.md): 15 selected existing textbook regression methods passed locally under Python 3.13.5, with six matching source-range transcription checksums, zero failures/errors/skips, and 0.013 seconds reported by unittest. The retained archive bundle was also rechecked. This is new partial local execution, not a full source checkout, full 111-method run, Lean replay, or independent third-party review. Native reproduction remains blocked in the current environment. No executable source or policy changes; the historical 794-report, 111-method, 196-job accepted baseline remains controlling.
