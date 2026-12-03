@@ -150,3 +150,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.3 foundational classification decision — 2026-12-03
 
 [Decision record](BATCH12_3_FOUNDATIONAL_DECISION.md): retain the strict empty-axiom policy as controlling; recognize a separately labeled conventional Lean foundations category for documentary assessment only. The existing 794 named reports, 111 test methods, workflow and pinned dependencies are unchanged. No alternate executable track is enabled and no additional mathematical claim is accepted. Structural/analytical closure, residual statement gaps and independent assurance remain outstanding.
+
+## Batch 12.4 retained-evidence assurance — 2026-12-03
+
+[Direct archive-byte and source-identity audit](BATCH12_4_EVIDENCE_ASSURANCE.md) completed: all five downloaded ZIP archives match provider sizes and recomputed SHA-256; all CRC checks pass. The three successful reports are byte-identical, the previous 777-line report is their exact byte prefix, and the five manifests agree. Computed member Git blobs match committed evidence. Source comparison against the native replay confirms only documentation/evidence changes. A separate verified preservation bundle was prepared. This is not a new native replay or independent third-party review; Lean and Lake were unavailable in the working container. The strict 794-report, 111-method baseline and outstanding mathematical limitations remain unchanged. Next assurance gate: independent reproduction and review of the existing scoped mathematical baseline.
