@@ -67,6 +67,7 @@ This repository documents abstract mathematical foundations and limitations of s
 - [Batch 11D.4b acceptance and replay](verification/ABSTRACT_BATCH11D4B.md)
 - [Batch 11D.5 R1 acceptance and replay](verification/ABSTRACT_BATCH11D5.md)
 - [Batch 11D.7 scoped documentary reconciliation](verification/BATCH11D7_RECONCILIATION.md)
+- [Batch 12.1 structural statement audit](verification/BATCH12_1_STRUCTURAL_AUDIT.md)
 - [Finite-law Lean module](FFBBP/Foundations/FiniteLaw.lean)
 - [Finite products](FFBBP/Foundations/FiniteProducts.lean), [conditioning](FFBBP/Foundations/FiniteConditioning.lean) and [weighted moments](FFBBP/Foundations/FiniteMoments.lean)
 - [Shared constructive arithmetic](FFBBP/Foundations/FiniteArithmetic.lean)
@@ -96,3 +97,5 @@ No project-wide redistribution license has been selected. Third-party materials 
 ### Current statement-assurance status
 
 [Batch 11D.7](verification/BATCH11D7_RECONCILIATION.md) completes the scheduled documentary reconciliation, preserving 794 named axiom-free reports and 111 regression methods. The twelve selected finite examples are accepted within their stated scopes; the nine additional statement reviews are complete, with residual limitations retained. This is not full mathematical coverage of all forty editorial groups. Next: documentary structural review.
+
+[Batch 12.1](verification/BATCH12_1_STRUCTURAL_AUDIT.md) documents the four existing structural statements and their retained assumptions; no executable proof changes or claim of larger structural closure.
