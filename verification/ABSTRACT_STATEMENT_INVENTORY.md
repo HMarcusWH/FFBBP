@@ -186,3 +186,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.1 structural statement audit — 2026-12-03
 
 [Documentary structural audit](BATCH12_1_STRUCTURAL_AUDIT.md) records four of four scheduled historical endpoints (M01.01, M03.01, M02.01, M02.02), their exact existing named reports and explicit assumptions. Three conditional structural dispositions and one accepted finite-count disposition with a separate interpretation boundary are retained. The permanent 794-report inventory and 111-test source are unchanged; no new proof, promotion, executable source or native replay. Batch 12.1 review complete; larger structural closure and foundational-policy decisions remain open, alongside the 11D residuals and independent assurance.
+
+## Batch 12.2 foundational-policy review — 2026-12-03
+
+[Documentary foundational-policy comparison](BATCH12_2_FOUNDATIONAL_POLICY.md) distinguishes the existing strict empty-axiom policy from conventional Lean standard-axiom proof classification, incomplete proofs, and additional trust dependencies. Recommendation: preserve the 794-report strict baseline and keep any alternate classification separately labeled and subject to an explicit decision. The workflow, toolchain, mathematical source, tests and accepted reports are unchanged. No alternate policy is activated, no new proof is accepted, and no structural or analytical closure is asserted.

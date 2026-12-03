@@ -53,3 +53,7 @@ The residual scope from [11D.6](BATCH11D6_STATEMENT_REVIEW.md), [11D.7](BATCH11D
 A separate mathematical-scope and foundational-policy decision remains outstanding for the larger roadmap. The existing strict empty-axiom gate is unchanged; explicit theorem premises and standard foundational axioms must be distinguished. The unresolved assumptions above are carried forward as limitations, not as instructions to expand applied functionality. No executable Batch 12 candidate, theorem count or CI target is authorized or frozen by this audit. Independent review, independent reproduction, library-wide assurance, maintenance, licensing and release authorization remain separate.
 
 **Disposition: Batch 12.1 documentary audit complete; structural mathematical closure not asserted.**
+
+## Batch 12.2 foundational-policy review — 2026-12-03
+
+[Documentary foundational-policy comparison](BATCH12_2_FOUNDATIONAL_POLICY.md) distinguishes the existing strict empty-axiom policy from conventional Lean standard-axiom proof classification, incomplete proofs, and additional trust dependencies. Recommendation: preserve the 794-report strict baseline and keep any alternate classification separately labeled and subject to an explicit decision. The workflow, toolchain, mathematical source, tests and accepted reports are unchanged. No alternate policy is activated, no new proof is accepted, and no structural or analytical closure is asserted.
