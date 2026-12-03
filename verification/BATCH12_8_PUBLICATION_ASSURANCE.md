@@ -33,3 +33,7 @@ The pinned Lake manifest retains nine package entries. A dependency-specific lic
 The accepted scoped mathematical baseline remains 794 named empty-axiom reports, 111 historical regression methods and 196 native build jobs. No new compilation, test execution, theorem acceptance or policy change is claimed. Larger structural/analytical obligations and the residual formal correspondence gaps remain open. The next actionable prerequisite is an independently provisioned reproduction environment and review, alongside an explicit owner licensing decision. Additional repetitions of existing documentary checks do not discharge these gates.
 
 **Disposition: frozen-edition and publication-prerequisite review complete; release qualification remains outstanding.**
+
+## Batch 12.9 pinned dependency license inventory — 2026-12-03
+
+[Dependency license inventory](BATCH12_9_DEPENDENCY_LICENSE_INVENTORY.md): all nine root LICENSE files inspected at their exact pinned revisions (8 Apache-2.0, 1 MIT). Recursive path listings identified ImportGraph's separately licensed template and ProofWidgets' nested npm lockfile (387 non-root entries, one missing license metadata). Root identification is complete; distribution-specific nested asset review, toolchain/CI rights review and project-wide licensing remain outstanding. No license grant or release created; no mathematical source or policy change.

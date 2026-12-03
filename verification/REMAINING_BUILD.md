@@ -170,3 +170,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.8 publication and release-assurance prerequisites — 2026-12-03
 
 [Publication prerequisite review](BATCH12_8_PUBLICATION_ASSURANCE.md): all 19 frozen RC1 tree inventory rows match, and all 20 changed paths from the accepted replay to the reviewed parent are documentation/evidence only. Local evidence bundle and receipt hashes rechecked. The repository has no detected project-wide license, and no GitHub releases were listed. Tag inventory could not be verified. No license, new edition, release or alternative proof track is authorized. Independent native reproduction, independent mathematical review, rights clearance, dependency-specific redistribution review and library-wide assurance remain outstanding. No mathematical source or policy change.
+
+## Batch 12.9 pinned dependency license inventory — 2026-12-03
+
+[Dependency license inventory](BATCH12_9_DEPENDENCY_LICENSE_INVENTORY.md): all nine root LICENSE files inspected at their exact pinned revisions (8 Apache-2.0, 1 MIT). Recursive path listings identified ImportGraph's separately licensed template and ProofWidgets' nested npm lockfile (387 non-root entries, one missing license metadata). Root identification is complete; distribution-specific nested asset review, toolchain/CI rights review and project-wide licensing remain outstanding. No license grant or release created; no mathematical source or policy change.
