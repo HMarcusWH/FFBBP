@@ -2268,5 +2268,20 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(F(fair_triple.count((0, 0, 0)), 8), F(1, 8))
 
 
+    def test_b12_13_fixed_die_endpoints(self):
+        low = (1, 0, 0, 1, 0, 0)
+        high = (1, 1, 0, 0, 0, 0)
+        self.assertEqual((sum(low), sum(high)), (2, 2))
+        lp = tuple(F(x, sum(low)) for x in low)
+        hp = tuple(F(x, sum(high)) for x in high)
+        self.assertEqual(lp, (F(1, 2), F(0), F(0), F(1, 2), F(0), F(0)))
+        self.assertEqual(hp, (F(1, 2), F(1, 2), F(0), F(0), F(0), F(0)))
+        self.assertEqual(sum(lp), 1)
+        self.assertEqual(sum(hp), 1)
+        self.assertEqual((sum(lp[1::2]), sum(hp[1::2])), (F(1, 2), F(1, 2)))
+        self.assertEqual({lp[1], hp[1]}, {F(0), F(1, 2)})
+        self.assertNotIn(F(1, 4), {lp[1], hp[1]})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
