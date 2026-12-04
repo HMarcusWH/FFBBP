@@ -178,3 +178,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.10 nested license evidence and distribution boundaries — 2026-12-04
 
 [Targeted source-license follow-up](BATCH12_10_DISTRIBUTION_BOUNDARIES.md) identifies four build-tool root source licenses and clarifies the webgl-constants 1.1.1 MIT evidence and Codicons v0.0.40 CC-BY-4.0 source-tag evidence. Both exact npm tarball requests failed due to local DNS restrictions; package-byte verification and distribution-specific clearance remain open. No project license, package, release, executable change or new mathematical acceptance. Strict baseline retained.
+
+## Batch 12.11 independent-review handoff — 2026-12-04
+
+[Independent reviewer worksheet](BATCH12_11_REVIEWER_HANDOFF.md) prepared for the existing twelve fixed-example groups plus the separately tracked M02.03 example. Pinned source and evidence references, per-group reviewer dispositions and independent sign-off fields are supplied; all external fields remain pending. Local compiler availability is still blocked, and no new native run, theorem or independent attestation is claimed. No further documentary check substitutes for the independent review and reproduction gates.
