@@ -901,6 +901,73 @@ theorem nullBoundary (d : Nat) :
 
 end ThreeElementConditioningExample
 
+namespace FixedPeriodicWordExample
+
+open FiniteLaw
+
+/-- Only the original finite textbook enumerations from M02.03.
+    Each listed occurrence receives unit weight. -/
+def periodicSingle : Law Nat :=
+  ⟨(AbstractExamples.toyPhases.map AbstractExamples.phaseBit).map
+    (fun x => (x,1)), by decide⟩
+
+def fairSingle : Law Nat :=
+  ⟨AbstractExamples.fairBits.map (fun x => (x,1)), by decide⟩
+
+def periodicPair : Law (Nat × Nat) :=
+  ⟨AbstractExamples.phasePairs.map (fun x => (x,1)), by decide⟩
+
+def fairPair : Law (Nat × Nat) :=
+  ⟨(AbstractExamples.fairBits.flatMap (fun x =>
+    AbstractExamples.fairBits.map (fun y => (x,y)))).map
+    (fun x => (x,1)), by decide⟩
+
+def periodicTriple : Law (Nat × Nat × Nat) :=
+  ⟨AbstractExamples.phaseTriples.map (fun x => (x,1)), by decide⟩
+
+def fairTriple : Law (Nat × Nat × Nat) :=
+  ⟨AbstractExamples.fairTriples.map (fun x => (x,1)), by decide⟩
+
+theorem rowMasses :
+    totalMass periodicSingle.atoms = 4 ∧
+    totalMass fairSingle.atoms = 2 ∧
+    totalMass periodicPair.atoms = 4 ∧
+    totalMass fairPair.atoms = 4 ∧
+    totalMass periodicTriple.atoms = 4 ∧
+    totalMass fairTriple.atoms = 8 :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem singleProbabilities :
+    RatioEq (atomProbability periodicSingle 0) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (atomProbability periodicSingle 1) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (atomProbability fairSingle 0) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (atomProbability fairSingle 1) ⟨1,2,Nat.zero_lt_succ 1⟩ :=
+  ⟨rfl,rfl,rfl,rfl⟩
+
+theorem pairProbabilities :
+    RatioEq (atomProbability periodicPair (0,0)) ⟨1,4,Nat.zero_lt_succ 3⟩ ∧
+    RatioEq (atomProbability periodicPair (0,1)) ⟨1,4,Nat.zero_lt_succ 3⟩ ∧
+    RatioEq (atomProbability periodicPair (1,0)) ⟨1,4,Nat.zero_lt_succ 3⟩ ∧
+    RatioEq (atomProbability periodicPair (1,1)) ⟨1,4,Nat.zero_lt_succ 3⟩ ∧
+    RatioEq (atomProbability fairPair (0,0)) ⟨1,4,Nat.zero_lt_succ 3⟩ ∧
+    RatioEq (atomProbability fairPair (0,1)) ⟨1,4,Nat.zero_lt_succ 3⟩ ∧
+    RatioEq (atomProbability fairPair (1,0)) ⟨1,4,Nat.zero_lt_succ 3⟩ ∧
+    RatioEq (atomProbability fairPair (1,1)) ⟨1,4,Nat.zero_lt_succ 3⟩ :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem triple000Probabilities :
+    RatioEq (atomProbability periodicTriple (0,0,0)) zeroRatio ∧
+    RatioEq (atomProbability fairTriple (0,0,0)) ⟨1,8,Nat.zero_lt_succ 7⟩ :=
+  ⟨rfl,rfl⟩
+
+theorem triple000Different :
+    ¬ RatioEq (atomProbability periodicTriple (0,0,0))
+      (atomProbability fairTriple (0,0,0)) := by
+  change ¬ ((0 : Nat) = 4)
+  decide
+
+end FixedPeriodicWordExample
+
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
 #print axioms AbstractExamples.m08_overlapCounts
@@ -1720,5 +1787,11 @@ end ThreeElementConditioningExample
 #print axioms ThreeElementConditioningExample.conditionedEventProbabilities
 #print axioms ThreeElementConditioningExample.fixedWitnessAgreement
 #print axioms ThreeElementConditioningExample.nullBoundary
+
+#print axioms FixedPeriodicWordExample.rowMasses
+#print axioms FixedPeriodicWordExample.singleProbabilities
+#print axioms FixedPeriodicWordExample.pairProbabilities
+#print axioms FixedPeriodicWordExample.triple000Probabilities
+#print axioms FixedPeriodicWordExample.triple000Different
 
 end FFBBP

@@ -2246,5 +2246,27 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(sum((0,0,0)), 0)
 
 
+    def test_b12_12_fixed_periodic_probabilities(self):
+        periodic_single = (0, 0, 1, 1)
+        fair_single = (0, 1)
+        periodic_pair = ((0, 0), (0, 1), (1, 1), (1, 0))
+        fair_pair = ((0, 0), (0, 1), (1, 0), (1, 1))
+        periodic_triple = ((0, 0, 1), (0, 1, 1), (1, 1, 0), (1, 0, 0))
+        fair_triple = ((0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1),
+                       (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1))
+        self.assertEqual(tuple(map(len, (periodic_single, fair_single,
+                                         periodic_pair, fair_pair,
+                                         periodic_triple, fair_triple))),
+                         (4, 2, 4, 4, 4, 8))
+        for rows in (periodic_single, fair_single):
+            self.assertEqual(tuple(F(rows.count(x), len(rows)) for x in (0, 1)),
+                             (F(1, 2), F(1, 2)))
+        for rows in (periodic_pair, fair_pair):
+            self.assertEqual(tuple(F(rows.count(x), len(rows)) for x in fair_pair),
+                             (F(1, 4),) * 4)
+        self.assertEqual(F(periodic_triple.count((0, 0, 0)), 4), F(0))
+        self.assertEqual(F(fair_triple.count((0, 0, 0)), 8), F(1, 8))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
