@@ -33,3 +33,7 @@ Reconcile review coverage versus proof coverage in the existing roadmap and stat
 ## Batch 12.7 separate M02.03 review — 2026-12-03
 
 [Fixed periodic-word correspondence review](BATCH12_7_M02_03_REVIEW.md) resolves the separately flagged documentary review task: the original textbook probability interpretation agrees with the existing count statement and a fresh exact local arithmetic calculation under its declared equal-weight/independence assumptions. No new normalized Law-level theorem or native Lean replay is established. The prior twelve-group closure and nine-group review classifications remain unchanged; the formal correspondence boundary and the independent native reproduction blocker remain explicit. No executable source or policy changes.
+
+## Batch 12.12 final acceptance — 2026-12-04
+
+[Fixed periodic-word example acceptance](BATCH12_12_FIXED_PERIODIC_EXAMPLE.md): PR26 merged and main replay passed; 799 exact named empty-axiom reports, 112 tests, 196 jobs. All three archives rehashed and CRC checked, prior 794-report prefix and dependency manifest byte-identical; tested and merged trees identical. Five fixed M02.03 normalized arithmetic statements accepted; no general sequence-law result. Prior review sets remain unchanged. Independent review/reproduction and broader mathematical and release obligations remain open.

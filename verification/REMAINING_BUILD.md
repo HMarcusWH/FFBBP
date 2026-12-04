@@ -182,3 +182,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.11 independent-review handoff — 2026-12-04
 
 [Independent reviewer worksheet](BATCH12_11_REVIEWER_HANDOFF.md) prepared for the existing twelve fixed-example groups plus the separately tracked M02.03 example. Pinned source and evidence references, per-group reviewer dispositions and independent sign-off fields are supplied; all external fields remain pending. Local compiler availability is still blocked, and no new native run, theorem or independent attestation is claimed. No further documentary check substitutes for the independent review and reproduction gates.
+
+## Batch 12.12 final acceptance — 2026-12-04
+
+[Fixed periodic-word example acceptance](BATCH12_12_FIXED_PERIODIC_EXAMPLE.md): PR26 merged and main replay passed; 799 exact named empty-axiom reports, 112 tests, 196 jobs. All three archives rehashed and CRC checked, prior 794-report prefix and dependency manifest byte-identical; tested and merged trees identical. Five fixed M02.03 normalized arithmetic statements accepted; no general sequence-law result. Prior review sets remain unchanged. Independent review/reproduction and broader mathematical and release obligations remain open.
