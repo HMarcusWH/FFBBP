@@ -76,6 +76,7 @@ This repository documents abstract mathematical foundations and limitations of s
 - [Batch 12.7 separate M02.03 correspondence review](verification/BATCH12_7_M02_03_REVIEW.md)
 - [Batch 12.8 publication-assurance prerequisites](verification/BATCH12_8_PUBLICATION_ASSURANCE.md)
 - [Batch 12.9 pinned dependency license inventory](verification/BATCH12_9_DEPENDENCY_LICENSE_INVENTORY.md)
+- [Batch 12.10 nested license evidence and distribution boundaries](verification/BATCH12_10_DISTRIBUTION_BOUNDARIES.md)
 - [Finite-law Lean module](FFBBP/Foundations/FiniteLaw.lean)
 - [Finite products](FFBBP/Foundations/FiniteProducts.lean), [conditioning](FFBBP/Foundations/FiniteConditioning.lean) and [weighted moments](FFBBP/Foundations/FiniteMoments.lean)
 - [Shared constructive arithmetic](FFBBP/Foundations/FiniteArithmetic.lean)

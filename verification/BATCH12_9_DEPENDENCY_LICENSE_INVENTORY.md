@@ -62,3 +62,7 @@ Root license identification for the nine pinned Lake packages is complete. A dis
 - New release or license: not created.
 
 The accepted 794 named empty-axiom reports, 111 historical regression methods, frozen RC1, pinned dependencies and strict proof policy remain unchanged. No source, configuration, executable artifact, mathematical proof or verification threshold was modified. This record supplies documentary evidence only, not a publication or implementation authorization.
+
+## Batch 12.10 nested license evidence and distribution boundaries — 2026-12-04
+
+[Targeted source-license follow-up](BATCH12_10_DISTRIBUTION_BOUNDARIES.md) identifies four build-tool root source licenses and clarifies the webgl-constants 1.1.1 MIT evidence and Codicons v0.0.40 CC-BY-4.0 source-tag evidence. Both exact npm tarball requests failed due to local DNS restrictions; package-byte verification and distribution-specific clearance remain open. No project license, package, release, executable change or new mathematical acceptance. Strict baseline retained.

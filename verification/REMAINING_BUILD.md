@@ -174,3 +174,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.9 pinned dependency license inventory — 2026-12-03
 
 [Dependency license inventory](BATCH12_9_DEPENDENCY_LICENSE_INVENTORY.md): all nine root LICENSE files inspected at their exact pinned revisions (8 Apache-2.0, 1 MIT). Recursive path listings identified ImportGraph's separately licensed template and ProofWidgets' nested npm lockfile (387 non-root entries, one missing license metadata). Root identification is complete; distribution-specific nested asset review, toolchain/CI rights review and project-wide licensing remain outstanding. No license grant or release created; no mathematical source or policy change.
+
+## Batch 12.10 nested license evidence and distribution boundaries — 2026-12-04
+
+[Targeted source-license follow-up](BATCH12_10_DISTRIBUTION_BOUNDARIES.md) identifies four build-tool root source licenses and clarifies the webgl-constants 1.1.1 MIT evidence and Codicons v0.0.40 CC-BY-4.0 source-tag evidence. Both exact npm tarball requests failed due to local DNS restrictions; package-byte verification and distribution-specific clearance remain open. No project license, package, release, executable change or new mathematical acceptance. Strict baseline retained.
