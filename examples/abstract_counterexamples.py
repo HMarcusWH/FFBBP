@@ -2356,5 +2356,27 @@ class AbstractCounterexamples(unittest.TestCase):
                     self.assertEqual(F(n, 2*m) in values, n in (0, m))
 
 
+    def test_b12_17_normalized_die_grid(self):
+        for m in range(1, 9):
+            with self.subTest(m=m):
+                triples = [(a, b, m-a-b) for a in range(m+1)
+                           for b in range(m-a+1)]
+                values = set()
+                for one, three, five in triples:
+                    for two, four, six in triples:
+                        rows = ((1, one), (3, three), (5, five),
+                                (2, two), (4, four), (6, six))
+                        d = sum(w for _, w in rows)
+                        self.assertEqual(d, 2*m)
+                        self.assertEqual(F(sum(w for x, w in rows if x % 2 == 0), d),
+                                         F(1, 2))
+                        p = F(sum(w for x, w in rows if x == 2), d)
+                        self.assertEqual(p, F(two, 2*m))
+                        values.add(p)
+                self.assertEqual(values, {F(u, 2*m) for u in range(m+1)})
+                for u in range(2*m+1):
+                    self.assertEqual(F(u, 2*m) in values, u <= m)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
