@@ -2312,5 +2312,29 @@ class AbstractCounterexamples(unittest.TestCase):
                             self.assertEqual(joint, min(p, q))
 
 
+    def test_b12_15_two_weight_normalization(self):
+        for p in range(1, 9):
+            for q in range(1, 9):
+                for k in range(1, 9):
+                    rows = ((True, p), (False, q))
+                    scaled = tuple((b, w * k) for b, w in rows)
+                    d, e = sum(w for _, w in rows), sum(w for _, w in scaled)
+                    self.assertEqual(e, d * k)
+                    def probability(table, event):
+                        return F(sum(w for b, w in table if b in event),
+                                 sum(w for _, w in table))
+                    for event in (set(), {True}, {False}, {True, False}):
+                        self.assertEqual(probability(rows, event),
+                                         probability(scaled, event))
+                    a, b = probability(rows, {True}), probability(rows, {False})
+                    c = probability(scaled, {True})
+                    f = probability(scaled, {False})
+                    self.assertGreater(b, 0)
+                    self.assertGreater(f, 0)
+                    self.assertEqual(c * b, a * f)
+                    self.assertEqual(c / f, F(p, q))
+                    self.assertEqual((p * k) * q, (q * k) * p)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
