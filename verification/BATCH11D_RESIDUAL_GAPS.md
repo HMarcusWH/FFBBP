@@ -8,7 +8,7 @@ Pinned baseline: `eb6795502f79242e72bfe35acd594110c55f00ed`, 794 named empty-axi
 | --- | --- |
 | M01.02 | Normalized correspondence not established as a named theorem in the reviewed sources; general almost-sure/continuous likelihood claim deferred. |
 | M01.03 | Normalized expectation correspondence not established as a named theorem in the reviewed sources; explicit shared-law assumption retained and general real claim deferred. |
-| M08.02 | Direct actual-law two-event correspondence not established in reviewed evidence; general probability-measure claim deferred. |
+| M08.02 | Batch 12.14 resolves the finite rational actual-Law two-event correspondence gap, including cell accounting and normalized bounds; general probability-measure claim deferred. |
 | M09.02 | Finite scalar core accepted. General real-valued probabilities and any claim beyond the declared example remain separate. |
 | M10.01 | Normalized midpoint-risk correspondence not established as a named theorem in the reviewed sources; unrestricted real statement deferred. |
 | M13.02 | Exact rational count-grid characterization accepted; actual normalized-family correspondence not established in reviewed evidence; real interval statement deferred. |
@@ -41,3 +41,7 @@ Reconcile review coverage versus proof coverage in the existing roadmap and stat
 ## Batch 12.13 final acceptance — 2026-12-05
 
 [Fixed M13.03 dice endpoint acceptance](BATCH12_13_FIXED_DIE_ENDPOINTS.md): PR27 merged and final main replay passed; 805 unique exact named empty-axiom reports, 113 tests, 196 jobs. Three evidence archives rehashed and CRC checked, prior 799-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Six closed statements verify only the two original normalized six-face endpoint distributions at m = 1. Arbitrary-parameter normalized-family correspondence and general identified-set or analytical claims remain open. Historical review sets, frozen RC1, strict policy, independent review/reproduction and release restrictions remain unchanged.
+
+## Batch 12.14 final acceptance — 2026-12-05
+
+[Finite two-event bound acceptance](BATCH12_14_FINITE_EVENT_BOUNDS.md): PR28 merged and main replay passed; 811 unique exact named empty-axiom reports, 114 Python methods, 197 build jobs. All three evidence archives rehashed and CRC checked, prior 805-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Six declarations establish actual finite rational two-event mass accounting and the normalized Fréchet bounds under the existing positive-mass law definition. This resolves the specific M08.02 finite-law correspondence gap; general probability measures and independent review remain outside scope. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
