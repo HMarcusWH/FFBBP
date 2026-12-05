@@ -21,6 +21,7 @@ import FFBBP.Foundations.FixedParityExamples
 import FFBBP.Foundations.FixedMetricConditioningExamples
 import FFBBP.Foundations.FixedBivariateExamples
 import FFBBP.Foundations.FixedSignedCovarianceExamples
+import FFBBP.Foundations.FiniteEventBounds
 
 namespace FFBBP
 
@@ -1865,5 +1866,12 @@ end FixedDieEndpointExample
 #print axioms FixedDieEndpointExample.highFaceProbabilities
 #print axioms FixedDieEndpointExample.evenProbabilities
 #print axioms FixedDieEndpointExample.quarterExcluded
+
+#print axioms FiniteEventBounds.selectedCellAccounting
+#print axioms FiniteEventBounds.addThreeRows
+#print axioms FiniteEventBounds.eventCellAccounting
+#print axioms FiniteEventBounds.eventCellTotal
+#print axioms FiniteEventBounds.eventIntersectionCountBounds
+#print axioms FiniteEventBounds.probabilityIntersectionBounds
 
 end FFBBP

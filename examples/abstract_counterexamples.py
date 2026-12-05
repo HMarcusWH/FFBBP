@@ -2283,5 +2283,34 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertNotIn(F(1, 4), {lp[1], hp[1]})
 
 
+    def test_b12_14_weighted_two_event_bounds(self):
+        for both in range(4):
+            for only_a in range(4):
+                for only_b in range(4):
+                    for neither in range(4):
+                        d = both + only_a + only_b + neither
+                        if d == 0:
+                            continue
+                        rows = ((0, both // 2), (1, only_a),
+                                (2, only_b), (0, both - both // 2),
+                                (3, neither), (1, 0))
+                        a, b = {0, 1}, {0, 2}
+                        def prob(event):
+                            return F(sum(w for x, w in rows if x in event), d)
+                        p, q = prob(a), prob(b)
+                        joint = prob(a & b)
+                        self.assertEqual(p, F(both + only_a, d))
+                        self.assertEqual(q, F(both + only_b, d))
+                        self.assertEqual(joint, F(both, d))
+                        self.assertEqual(prob(a | b), F(both + only_a + only_b, d))
+                        self.assertEqual(prob({3}), F(neither, d))
+                        self.assertLessEqual(max(F(0), p + q - 1), joint)
+                        self.assertLessEqual(joint, min(p, q))
+                        if neither == 0:
+                            self.assertEqual(joint, p + q - 1)
+                        if only_a == 0 or only_b == 0:
+                            self.assertEqual(joint, min(p, q))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
