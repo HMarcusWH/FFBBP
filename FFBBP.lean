@@ -1150,6 +1150,109 @@ theorem scaledQuarterExcluded (m : Nat) (hm : 0 < m) :
 
 end ScaledDieEndpointExample
 
+namespace NormalizedDieGridExample
+
+open FiniteLaw FixedDieEndpointExample
+
+/-- The historical six-face count record, in odd-then-even row order.
+    Every face occurs once, including faces of zero weight. -/
+def gridRows (p : AbstractExamples.Batch5DieCounts) : List (Nat × Nat) :=
+  [(1,p.one),(3,p.three),(5,p.five),(2,p.two),(4,p.four),(6,p.six)]
+
+theorem gridMassAccounting (p : AbstractExamples.Batch5DieCounts) :
+    totalMass (gridRows p) =
+      (p.one + p.three + p.five) + (p.two + p.four + p.six) := by
+  change p.one + (p.three + (p.five + (p.two + (p.four + p.six)))) =
+    (p.one + p.three + p.five) + (p.two + p.four + p.six)
+  symm
+  rw [Nat.add_assoc p.one p.three p.five,
+    Nat.add_assoc p.one (p.three + p.five) (p.two + p.four + p.six),
+    Nat.add_assoc p.three p.five (p.two + p.four + p.six),
+    Nat.add_assoc p.two p.four p.six]
+
+theorem gridEvenCount (p : AbstractExamples.Batch5DieCounts) :
+    eventCount (gridRows p) evenFaces = p.two + p.four + p.six := by
+  change 0 + (0 + (0 + (p.two + (p.four + p.six)))) =
+    p.two + p.four + p.six
+  calc
+    _ = 0 + (0 + (p.two + (p.four + p.six))) := Nat.zero_add _
+    _ = 0 + (p.two + (p.four + p.six)) := Nat.zero_add _
+    _ = p.two + (p.four + p.six) := Nat.zero_add _
+    _ = _ := (Nat.add_assoc _ _ _).symm
+
+theorem gridFaceTwoCount (p : AbstractExamples.Batch5DieCounts) :
+    eventCount (gridRows p) (fun y => decide (y = 2)) = p.two := by
+  change 0 + (0 + (0 + p.two)) = p.two
+  calc
+    _ = 0 + (0 + p.two) := Nat.zero_add _
+    _ = 0 + p.two := Nat.zero_add _
+    _ = _ := Nat.zero_add _
+
+theorem gridTotal (m : Nat) (p : AbstractExamples.Batch5DieCounts)
+    (h : AbstractExamples.batch5FairParity m p) :
+    totalMass (gridRows p) = 2*m := by
+  calc
+    _ = (p.one + p.three + p.five) + (p.two + p.four + p.six) :=
+      gridMassAccounting p
+    _ = m + m := Arithmetic.repairAddCongr h.2.1 h.2.2
+    _ = 2*m := (Nat.two_mul m).symm
+
+/-- The existing finite Law representation of a fair-parity count record.
+    No extra probability axiom or unrestricted law-family premise. -/
+def gridLaw (m : Nat) (p : AbstractExamples.Batch5DieCounts)
+    (h : AbstractExamples.batch5FairParity m p) : Law Nat :=
+  ⟨gridRows p, Eq.mp
+    (congrArg (fun n : Nat => 0 < n) (gridTotal m p h).symm)
+    (Nat.mul_pos (Nat.zero_lt_succ 1) h.1)⟩
+
+theorem gridParity (m : Nat) (p : AbstractExamples.Batch5DieCounts)
+    (h : AbstractExamples.batch5FairParity m p) :
+    RatioEq (probability (gridLaw m p h) evenFaces)
+      ⟨1,2,Nat.zero_lt_succ 1⟩ := by
+  change eventCount (gridRows p) evenFaces * 2 = 1 * totalMass (gridRows p)
+  rw [gridEvenCount p, h.2.2, gridTotal m p h, Nat.one_mul, Nat.mul_comm m 2]
+
+theorem gridFaceTwoRatio (m : Nat) (p : AbstractExamples.Batch5DieCounts)
+    (h : AbstractExamples.batch5FairParity m p) :
+    RatioEq (atomProbability (gridLaw m p h) 2)
+      ⟨p.two,2*m,Nat.mul_pos (Nat.zero_lt_succ 1) h.1⟩ := by
+  change eventCount (gridRows p) (fun y => decide (y = 2)) * (2*m) =
+    p.two * totalMass (gridRows p)
+  rw [gridFaceTwoCount p, gridTotal m p h]
+
+/-- M13.02 on the declared denominator-2m rational grid: a normalized
+    face-two value u/(2m) is attained by these fair-parity six-face laws
+    exactly when u ≤ m. This is not a real-valued interval theorem. -/
+theorem normalizedGridValues (m u : Nat) (hm : 0 < m) :
+    (∃ (p : AbstractExamples.Batch5DieCounts)
+      (hp : AbstractExamples.batch5FairParity m p),
+      RatioEq (probability (gridLaw m p hp) evenFaces)
+        ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+      RatioEq (atomProbability (gridLaw m p hp) 2)
+        ⟨u,2*m,Nat.mul_pos (Nat.zero_lt_succ 1) hm⟩) ↔ u ≤ m := by
+  constructor
+  · intro h
+    obtain ⟨p,hp,_,hv⟩ := h
+    have hc : RatioEq
+        ⟨p.two,2*m,Nat.mul_pos (Nat.zero_lt_succ 1) hp.1⟩
+        ⟨u,2*m,Nat.mul_pos (Nat.zero_lt_succ 1) hm⟩ :=
+      ratioEqTrans (ratioEqSymm (gridFaceTwoRatio m p hp)) hv
+    change p.two * (2*m) = u * (2*m) at hc
+    have hu : p.two = u :=
+      Arithmetic.cancelMulEqRight (Nat.mul_pos (Nat.zero_lt_succ 1) hm) hc
+    exact (AbstractExamples.m13_parityIdentifiedGrid m u hm).mp ⟨p,hp,hu⟩
+  · intro hu
+    obtain ⟨p,hp,he⟩ :=
+      (AbstractExamples.m13_parityIdentifiedGrid m u hm).mpr hu
+    have hc : RatioEq
+        ⟨p.two,2*m,Nat.mul_pos (Nat.zero_lt_succ 1) hp.1⟩
+        ⟨u,2*m,Nat.mul_pos (Nat.zero_lt_succ 1) hm⟩ := by
+      change p.two * (2*m) = u * (2*m)
+      exact congrArg (fun n : Nat => n * (2*m)) he
+    exact ⟨p,hp,gridParity m p hp,ratioEqTrans (gridFaceTwoRatio m p hp) hc⟩
+
+end NormalizedDieGridExample
+
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
 #print axioms AbstractExamples.m08_overlapCounts
@@ -2004,5 +2107,13 @@ end ScaledDieEndpointExample
 #print axioms ScaledDieEndpointExample.scaledEvenProbabilities
 #print axioms ScaledDieEndpointExample.normalizedEndpointValues
 #print axioms ScaledDieEndpointExample.scaledQuarterExcluded
+
+#print axioms NormalizedDieGridExample.gridMassAccounting
+#print axioms NormalizedDieGridExample.gridEvenCount
+#print axioms NormalizedDieGridExample.gridFaceTwoCount
+#print axioms NormalizedDieGridExample.gridTotal
+#print axioms NormalizedDieGridExample.gridParity
+#print axioms NormalizedDieGridExample.gridFaceTwoRatio
+#print axioms NormalizedDieGridExample.normalizedGridValues
 
 end FFBBP
