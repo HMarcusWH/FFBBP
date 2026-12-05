@@ -186,3 +186,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.12 final acceptance — 2026-12-04
 
 [Fixed periodic-word example acceptance](BATCH12_12_FIXED_PERIODIC_EXAMPLE.md): PR26 merged and main replay passed; 799 exact named empty-axiom reports, 112 tests, 196 jobs. All three archives rehashed and CRC checked, prior 794-report prefix and dependency manifest byte-identical; tested and merged trees identical. Five fixed M02.03 normalized arithmetic statements accepted; no general sequence-law result. Prior review sets remain unchanged. Independent review/reproduction and broader mathematical and release obligations remain open.
+
+## Batch 12.13 final acceptance — 2026-12-05
+
+[Fixed M13.03 dice endpoint acceptance](BATCH12_13_FIXED_DIE_ENDPOINTS.md): PR27 merged and final main replay passed; 805 unique exact named empty-axiom reports, 113 tests, 196 jobs. Three evidence archives rehashed and CRC checked, prior 799-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Six closed statements verify only the two original normalized six-face endpoint distributions at m = 1. Arbitrary-parameter normalized-family correspondence and general identified-set or analytical claims remain open. Historical review sets, frozen RC1, strict policy, independent review/reproduction and release restrictions remain unchanged.

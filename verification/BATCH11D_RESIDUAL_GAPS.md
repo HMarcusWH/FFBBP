@@ -12,7 +12,7 @@ Pinned baseline: `eb6795502f79242e72bfe35acd594110c55f00ed`, 794 named empty-axi
 | M09.02 | Finite scalar core accepted. General real-valued probabilities and any claim beyond the declared example remain separate. |
 | M10.01 | Normalized midpoint-risk correspondence not established as a named theorem in the reviewed sources; unrestricted real statement deferred. |
 | M13.02 | Exact rational count-grid characterization accepted; actual normalized-family correspondence not established in reviewed evidence; real interval statement deferred. |
-| M13.03 | Exact restricted endpoint count-grid characterization accepted; normalized-family correspondence not established in reviewed evidence. |
+| M13.03 | Exact restricted endpoint count-grid characterization accepted. Batch 12.13 accepts the two fixed normalized endpoint laws at m = 1 only; arbitrary-parameter normalized-family correspondence remains open. |
 | M14.03 | Direct common-function structural statement accepted; no residual gap within that exact implication. |
 | M15.02 | Conditional count statement only: supplied premises remain, normalized tail and broader measurable confidence-set statements are not established. |
 
@@ -37,3 +37,7 @@ Reconcile review coverage versus proof coverage in the existing roadmap and stat
 ## Batch 12.12 final acceptance — 2026-12-04
 
 [Fixed periodic-word example acceptance](BATCH12_12_FIXED_PERIODIC_EXAMPLE.md): PR26 merged and main replay passed; 799 exact named empty-axiom reports, 112 tests, 196 jobs. All three archives rehashed and CRC checked, prior 794-report prefix and dependency manifest byte-identical; tested and merged trees identical. Five fixed M02.03 normalized arithmetic statements accepted; no general sequence-law result. Prior review sets remain unchanged. Independent review/reproduction and broader mathematical and release obligations remain open.
+
+## Batch 12.13 final acceptance — 2026-12-05
+
+[Fixed M13.03 dice endpoint acceptance](BATCH12_13_FIXED_DIE_ENDPOINTS.md): PR27 merged and final main replay passed; 805 unique exact named empty-axiom reports, 113 tests, 196 jobs. Three evidence archives rehashed and CRC checked, prior 799-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Six closed statements verify only the two original normalized six-face endpoint distributions at m = 1. Arbitrary-parameter normalized-family correspondence and general identified-set or analytical claims remain open. Historical review sets, frozen RC1, strict policy, independent review/reproduction and release restrictions remain unchanged.
