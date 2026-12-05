@@ -968,6 +968,71 @@ theorem triple000Different :
 
 end FixedPeriodicWordExample
 
+namespace FixedDieEndpointExample
+
+open FiniteLaw
+
+/-- Only the two original six-face endpoint distributions, at m = 1. -/
+def lowDie : Law Nat :=
+  ⟨[(1,1),(2,0),(3,0),(4,1),(5,0),(6,0)], by decide⟩
+
+def highDie : Law Nat :=
+  ⟨[(1,1),(2,1),(3,0),(4,0),(5,0),(6,0)], by decide⟩
+
+theorem historicalRows :
+    lowDie.atoms =
+      [(1,(AbstractExamples.batch5DieLow 1).one),
+       (2,(AbstractExamples.batch5DieLow 1).two),
+       (3,(AbstractExamples.batch5DieLow 1).three),
+       (4,(AbstractExamples.batch5DieLow 1).four),
+       (5,(AbstractExamples.batch5DieLow 1).five),
+       (6,(AbstractExamples.batch5DieLow 1).six)] ∧
+    highDie.atoms =
+      [(1,(AbstractExamples.batch5DieHigh 1).one),
+       (2,(AbstractExamples.batch5DieHigh 1).two),
+       (3,(AbstractExamples.batch5DieHigh 1).three),
+       (4,(AbstractExamples.batch5DieHigh 1).four),
+       (5,(AbstractExamples.batch5DieHigh 1).five),
+       (6,(AbstractExamples.batch5DieHigh 1).six)] :=
+  ⟨rfl,rfl⟩
+
+theorem rowMasses :
+    totalMass lowDie.atoms = 2 ∧ totalMass highDie.atoms = 2 :=
+  ⟨rfl,rfl⟩
+
+theorem lowFaceProbabilities :
+    RatioEq (atomProbability lowDie 1) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (atomProbability lowDie 2) zeroRatio ∧
+    RatioEq (atomProbability lowDie 3) zeroRatio ∧
+    RatioEq (atomProbability lowDie 4) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (atomProbability lowDie 5) zeroRatio ∧
+    RatioEq (atomProbability lowDie 6) zeroRatio :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem highFaceProbabilities :
+    RatioEq (atomProbability highDie 1) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (atomProbability highDie 2) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (atomProbability highDie 3) zeroRatio ∧
+    RatioEq (atomProbability highDie 4) zeroRatio ∧
+    RatioEq (atomProbability highDie 5) zeroRatio ∧
+    RatioEq (atomProbability highDie 6) zeroRatio :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+def evenFaces (x : Nat) : Bool := (x == 2) || (x == 4) || (x == 6)
+
+theorem evenProbabilities :
+    RatioEq (probability lowDie evenFaces) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (probability highDie evenFaces) ⟨1,2,Nat.zero_lt_succ 1⟩ :=
+  ⟨rfl,rfl⟩
+
+theorem quarterExcluded :
+    (¬ RatioEq (atomProbability lowDie 2) ⟨1,4,Nat.zero_lt_succ 3⟩) ∧
+    (¬ RatioEq (atomProbability highDie 2) ⟨1,4,Nat.zero_lt_succ 3⟩) := by
+  change (¬ ((0 : Nat) = 2)) ∧ (¬ ((4 : Nat) = 2))
+  decide
+
+end FixedDieEndpointExample
+
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
 #print axioms AbstractExamples.m08_overlapCounts
@@ -1793,5 +1858,12 @@ end FixedPeriodicWordExample
 #print axioms FixedPeriodicWordExample.pairProbabilities
 #print axioms FixedPeriodicWordExample.triple000Probabilities
 #print axioms FixedPeriodicWordExample.triple000Different
+
+#print axioms FixedDieEndpointExample.historicalRows
+#print axioms FixedDieEndpointExample.rowMasses
+#print axioms FixedDieEndpointExample.lowFaceProbabilities
+#print axioms FixedDieEndpointExample.highFaceProbabilities
+#print axioms FixedDieEndpointExample.evenProbabilities
+#print axioms FixedDieEndpointExample.quarterExcluded
 
 end FFBBP
