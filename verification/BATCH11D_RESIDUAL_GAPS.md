@@ -12,7 +12,7 @@ Pinned baseline: `eb6795502f79242e72bfe35acd594110c55f00ed`, 794 named empty-axi
 | M09.02 | Finite scalar core accepted. General real-valued probabilities and any claim beyond the declared example remain separate. |
 | M10.01 | Normalized midpoint-risk correspondence not established as a named theorem in the reviewed sources; unrestricted real statement deferred. |
 | M13.02 | Exact rational count-grid characterization accepted; actual normalized-family correspondence not established in reviewed evidence; real interval statement deferred. |
-| M13.03 | Exact restricted endpoint count-grid characterization accepted. Batch 12.13 accepts the two fixed normalized endpoint laws at m = 1 only; arbitrary-parameter normalized-family correspondence remains open. |
+| M13.03 | Exact restricted endpoint count-grid characterization accepted. Batch 12.16 closes the normalized correspondence for the two historical six-face endpoint laws at every positive integer scale, including the two-value characterization; unrestricted-family and general analytical claims remain separate. |
 | M14.03 | Direct common-function structural statement accepted; no residual gap within that exact implication. |
 | M15.02 | Conditional count statement only: supplied premises remain, normalized tail and broader measurable confidence-set statements are not established. |
 
@@ -49,3 +49,7 @@ Reconcile review coverage versus proof coverage in the existing roadmap and stat
 ## Batch 12.15 final acceptance — 2026-12-05
 
 [Elementary two-weight normalization acceptance](BATCH12_15_TWO_WEIGHT_NORMALIZATION.md): PR29 merged and main replay passed; 817 unique exact named empty-axiom reports, 115 Python methods, 198 build jobs. Three evidence archives rehashed and CRC checked, prior 811-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Six declarations establish actual two-atom Boolean law correspondence, positive common-weight scaling and normalized odds cross-product equality for the M01.02 elementary finite rational example. This addresses the common positive weight correspondence, not derivation of likelihoods from equal observation laws or an almost-sure likelihood theorem. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.16 final acceptance — 2026-12-05
+
+[Normalized scaled dice endpoints acceptance](BATCH12_16_SCALED_DIE_ENDPOINTS.md): PR30 merged and main replay passed; 824 unique exact named empty-axiom reports, 116 Python methods, 198 build jobs. Three evidence archives rehashed and CRC checked, prior 817-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Seven declarations establish the normalized M13.03 two-endpoint correspondence for every positive integer scale, including every Boolean-event probability and both directions of the restricted probability-value characterization. The unrestricted rational-grid family of M13.02, broader identified-set theory and real-valued claims remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
