@@ -2336,5 +2336,25 @@ class AbstractCounterexamples(unittest.TestCase):
                     self.assertEqual((p * k) * q, (q * k) * p)
 
 
+    def test_b12_16_scaled_die_endpoints(self):
+        low = (1, 0, 0, 1, 0, 0)
+        high = (1, 1, 0, 0, 0, 0)
+        for m in range(1, 65):
+            with self.subTest(m=m):
+                scaled = [tuple(m * w for w in rows) for rows in (low, high)]
+                self.assertEqual(scaled, [(m, 0, 0, m, 0, 0),
+                                          (m, m, 0, 0, 0, 0)])
+                laws = [tuple(F(w, sum(rows)) for w in rows) for rows in scaled]
+                self.assertEqual([sum(rows) for rows in scaled], [2*m, 2*m])
+                self.assertEqual(laws, [tuple(F(w, 2) for w in rows)
+                                        for rows in (low, high)])
+                self.assertEqual([sum(p[1::2]) for p in laws], [F(1, 2)] * 2)
+                values = {p[1] for p in laws}
+                self.assertEqual(values, {F(0), F(1, 2)})
+                self.assertNotIn(F(1, 4), values)
+                for n in range(2*m + 1):
+                    self.assertEqual(F(n, 2*m) in values, n in (0, m))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

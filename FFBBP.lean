@@ -1035,6 +1035,121 @@ theorem quarterExcluded :
 
 end FixedDieEndpointExample
 
+namespace ScaledDieEndpointExample
+
+open FiniteLaw FixedDieEndpointExample
+
+/-- Only the historical two six-face endpoint distributions, rescaled
+    by an arbitrary positive integer. No other law family is introduced. -/
+def scaledLow (m : Nat) (hm : 0 < m) : Law Nat :=
+  rescale lowDie m hm
+
+def scaledHigh (m : Nat) (hm : 0 < m) : Law Nat :=
+  rescale highDie m hm
+
+theorem scaledHistoricalRows (m : Nat) (hm : 0 < m) :
+    (scaledLow m hm).atoms =
+      [(1,(AbstractExamples.batch5DieLow m).one),
+       (2,(AbstractExamples.batch5DieLow m).two),
+       (3,(AbstractExamples.batch5DieLow m).three),
+       (4,(AbstractExamples.batch5DieLow m).four),
+       (5,(AbstractExamples.batch5DieLow m).five),
+       (6,(AbstractExamples.batch5DieLow m).six)] ∧
+    (scaledHigh m hm).atoms =
+      [(1,(AbstractExamples.batch5DieHigh m).one),
+       (2,(AbstractExamples.batch5DieHigh m).two),
+       (3,(AbstractExamples.batch5DieHigh m).three),
+       (4,(AbstractExamples.batch5DieHigh m).four),
+       (5,(AbstractExamples.batch5DieHigh m).five),
+       (6,(AbstractExamples.batch5DieHigh m).six)] := by
+  constructor
+  · change [(1,1*m),(2,0*m),(3,0*m),(4,1*m),(5,0*m),(6,0*m)] =
+      [(1,m),(2,0),(3,0),(4,m),(5,0),(6,0)]
+    rw [Nat.one_mul, Nat.zero_mul]
+  · change [(1,1*m),(2,1*m),(3,0*m),(4,0*m),(5,0*m),(6,0*m)] =
+      [(1,m),(2,m),(3,0),(4,0),(5,0),(6,0)]
+    rw [Nat.one_mul, Nat.zero_mul]
+
+theorem scaledMasses (m : Nat) (hm : 0 < m) :
+    totalMass (scaledLow m hm).atoms = 2*m ∧
+    totalMass (scaledHigh m hm).atoms = 2*m :=
+  ⟨(scaleMass m lowDie.atoms).trans
+      (congrArg (fun n : Nat => n*m) rowMasses.1),
+    (scaleMass m highDie.atoms).trans
+      (congrArg (fun n : Nat => n*m) rowMasses.2)⟩
+
+/-- All Boolean-event probabilities are preserved by positive scaling,
+    in particular every individual face probability. -/
+theorem scaledLawAgreement (m : Nat) (hm : 0 < m) :
+    LawAgree (scaledLow m hm) lowDie ∧
+    LawAgree (scaledHigh m hm) highDie :=
+  ⟨rescaleAgreement lowDie m hm, rescaleAgreement highDie m hm⟩
+
+theorem scaledFaceTwo (m : Nat) (hm : 0 < m) :
+    RatioEq (atomProbability (scaledLow m hm) 2) zeroRatio ∧
+    RatioEq (atomProbability (scaledHigh m hm) 2)
+      ⟨1,2,Nat.zero_lt_succ 1⟩ :=
+  ⟨ratioEqTrans ((scaledLawAgreement m hm).1 (fun y => decide (y = 2)))
+      lowFaceProbabilities.2.1,
+    ratioEqTrans ((scaledLawAgreement m hm).2 (fun y => decide (y = 2)))
+      highFaceProbabilities.2.1⟩
+
+theorem scaledEvenProbabilities (m : Nat) (hm : 0 < m) :
+    RatioEq (probability (scaledLow m hm) evenFaces)
+      ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+    RatioEq (probability (scaledHigh m hm) evenFaces)
+      ⟨1,2,Nat.zero_lt_succ 1⟩ :=
+  ⟨ratioEqTrans ((scaledLawAgreement m hm).1 evenFaces) evenProbabilities.1,
+    ratioEqTrans ((scaledLawAgreement m hm).2 evenFaces) evenProbabilities.2⟩
+
+/-- The probability values for face two, in this explicitly restricted
+    two-law family with fair parity, are precisely zero and one half.
+    Rational equality is RatioEq, not equality of Ratio records. -/
+theorem normalizedEndpointValues (m : Nat) (hm : 0 < m) (r : Ratio) :
+    (∃ L : Law Nat, (L = scaledLow m hm ∨ L = scaledHigh m hm) ∧
+      RatioEq (probability L evenFaces) ⟨1,2,Nat.zero_lt_succ 1⟩ ∧
+      RatioEq (atomProbability L 2) r) ↔
+    RatioEq r zeroRatio ∨ RatioEq r ⟨1,2,Nat.zero_lt_succ 1⟩ := by
+  constructor
+  · intro h
+    obtain ⟨L,hL,_,hval⟩ := h
+    cases hL with
+    | inl h =>
+      have hv : RatioEq (atomProbability (scaledLow m hm) 2) r := by
+        rw [← h]
+        exact hval
+      exact Or.inl (ratioEqTrans (ratioEqSymm hv) (scaledFaceTwo m hm).1)
+    | inr h =>
+      have hv : RatioEq (atomProbability (scaledHigh m hm) 2) r := by
+        rw [← h]
+        exact hval
+      exact Or.inr (ratioEqTrans (ratioEqSymm hv) (scaledFaceTwo m hm).2)
+  · intro h
+    cases h with
+    | inl hr =>
+      exact ⟨scaledLow m hm, Or.inl rfl, (scaledEvenProbabilities m hm).1,
+        ratioEqTrans (scaledFaceTwo m hm).1 (ratioEqSymm hr)⟩
+    | inr hr =>
+      exact ⟨scaledHigh m hm, Or.inr rfl, (scaledEvenProbabilities m hm).2,
+        ratioEqTrans (scaledFaceTwo m hm).2 (ratioEqSymm hr)⟩
+
+theorem scaledQuarterExcluded (m : Nat) (hm : 0 < m) :
+    (¬ RatioEq (atomProbability (scaledLow m hm) 2)
+      ⟨1,4,Nat.zero_lt_succ 3⟩) ∧
+    (¬ RatioEq (atomProbability (scaledHigh m hm) 2)
+      ⟨1,4,Nat.zero_lt_succ 3⟩) := by
+  constructor
+  · intro h
+    exact quarterExcluded.1
+      (ratioEqTrans
+        (ratioEqSymm ((scaledLawAgreement m hm).1 (fun y => decide (y = 2)))) h)
+  · intro h
+    exact quarterExcluded.2
+      (ratioEqTrans
+        (ratioEqSymm ((scaledLawAgreement m hm).2 (fun y => decide (y = 2)))) h)
+
+end ScaledDieEndpointExample
+
 #print axioms bootstrapSmoke
 #print axioms AbstractExamples.m04_noReducedMap
 #print axioms AbstractExamples.m08_overlapCounts
@@ -1881,5 +1996,13 @@ end FixedDieEndpointExample
 #print axioms FiniteTwoWeightNormalization.commonWeightAgreement
 #print axioms FiniteTwoWeightNormalization.commonWeightOddsCounts
 #print axioms FiniteTwoWeightNormalization.normalizedOddsEquality
+
+#print axioms ScaledDieEndpointExample.scaledHistoricalRows
+#print axioms ScaledDieEndpointExample.scaledMasses
+#print axioms ScaledDieEndpointExample.scaledLawAgreement
+#print axioms ScaledDieEndpointExample.scaledFaceTwo
+#print axioms ScaledDieEndpointExample.scaledEvenProbabilities
+#print axioms ScaledDieEndpointExample.normalizedEndpointValues
+#print axioms ScaledDieEndpointExample.scaledQuarterExcluded
 
 end FFBBP
