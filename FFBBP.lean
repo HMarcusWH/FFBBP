@@ -22,6 +22,7 @@ import FFBBP.Foundations.FixedMetricConditioningExamples
 import FFBBP.Foundations.FixedBivariateExamples
 import FFBBP.Foundations.FixedSignedCovarianceExamples
 import FFBBP.Foundations.FiniteEventBounds
+import FFBBP.Foundations.FiniteTwoWeightNormalization
 
 namespace FFBBP
 
@@ -1873,5 +1874,12 @@ end FixedDieEndpointExample
 #print axioms FiniteEventBounds.eventCellTotal
 #print axioms FiniteEventBounds.eventIntersectionCountBounds
 #print axioms FiniteEventBounds.probabilityIntersectionBounds
+
+#print axioms FiniteTwoWeightNormalization.twoWeightEventCounts
+#print axioms FiniteTwoWeightNormalization.commonWeightRows
+#print axioms FiniteTwoWeightNormalization.commonWeightMass
+#print axioms FiniteTwoWeightNormalization.commonWeightAgreement
+#print axioms FiniteTwoWeightNormalization.commonWeightOddsCounts
+#print axioms FiniteTwoWeightNormalization.normalizedOddsEquality
 
 end FFBBP
