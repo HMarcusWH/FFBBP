@@ -27,6 +27,7 @@ import FFBBP.Foundations.FiniteMidpointSharpness
 import FFBBP.Foundations.FiniteSquaredDistance
 import FFBBP.Foundations.DoubledGridSquaredDistance
 import FFBBP.Foundations.SharedAbsoluteDistance
+import FFBBP.Foundations.TwoLawAbsoluteDistance
 
 namespace FFBBP
 
@@ -2149,5 +2150,20 @@ end NormalizedDieGridExample
 #print axioms SharedAbsoluteDistance.weightedAbsoluteSumBound
 #print axioms SharedAbsoluteDistance.halfBoundFromSum
 #print axioms SharedAbsoluteDistance.sharedAbsoluteDistanceLowerBound
+
+#print axioms TwoLawAbsoluteDistance.overlapPointOfLe
+#print axioms TwoLawAbsoluteDistance.overlapPointOfGe
+#print axioms TwoLawAbsoluteDistance.overlapPointSplit
+#print axioms TwoLawAbsoluteDistance.overlapPointBounds
+#print axioms TwoLawAbsoluteDistance.overlapPlusVariationCount
+#print axioms TwoLawAbsoluteDistance.overlapPlusVariation
+#print axioms TwoLawAbsoluteDistance.overlapWeightedTriangle
+#print axioms TwoLawAbsoluteDistance.overlapSumBound
+#print axioms TwoLawAbsoluteDistance.numeratorHalfTransport
+#print axioms TwoLawAbsoluteDistance.twoLawAbsoluteDistanceLowerBound
+#print axioms TwoLawAbsoluteDistance.expectationLawAgree
+#print axioms TwoLawAbsoluteDistance.overlapRatioCongr
+#print axioms TwoLawAbsoluteDistance.distanceBoundCongr
+#print axioms TwoLawAbsoluteDistance.equalLawDistanceBound
 
 end FFBBP
