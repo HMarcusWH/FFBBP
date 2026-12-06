@@ -2466,5 +2466,61 @@ class AbstractCounterexamples(unittest.TestCase):
                 self.assertEqual(F(abs(a-b)+abs(b-b),2), bound)
 
 
+    def test_b12_22_two_law_absolute_distance(self):
+        from itertools import product
+        vectors = tuple(product(range(3), repeat=3))
+        weights = tuple(w for w in vectors if sum(w) > 0)
+        checked = 0
+        for p in weights:
+            for q in weights:
+                mp, mq = sum(p), sum(q)
+                d = mp * mq
+                left = tuple(w * mq for w in p)
+                right = tuple(w * mp for w in q)
+                overlap = sum(min(x, y) for x, y in zip(left, right))
+                excess = sum(max(x-y, 0) for x, y in zip(left, right))
+                self.assertEqual(overlap + excess, d)
+                self.assertEqual(2*excess, sum(abs(x-y) for x,y in zip(left,right)))
+                for f in vectors:
+                    for a,b in product(range(3), repeat=2):
+                        r = sum(w*abs(x-a) for w,x in zip(left,f))
+                        s = sum(w*abs(x-b) for w,x in zip(right,f))
+                        self.assertLessEqual(abs(a-b)*overlap, 2*max(r,s))
+                        checked += 1
+        self.assertEqual(checked, 164268)
+
+        def quantities(p, q, f, a, b):
+            def masses(rows):
+                c = Counter()
+                for x,w in rows:
+                    c[x] += w
+                total = sum(c.values())
+                return {x:F(w,total) for x,w in c.items()}
+            p, q = masses(p), masses(q)
+            keys = p.keys() | q.keys()
+            tv = sum(abs(p.get(x,0)-q.get(x,0)) for x in keys)/2
+            overlap = sum(min(p.get(x,0),q.get(x,0)) for x in keys)
+            r = sum(w*abs(f[x]-a) for x,w in p.items())
+            s = sum(w*abs(f[x]-b) for x,w in q.items())
+            self.assertEqual(overlap, 1-tv)
+            bound = F(abs(a-b),2)*overlap
+            self.assertLessEqual(bound, max(r,s))
+            return tv,r,s,bound
+
+        p = ((0,1),(1,1))
+        q = ((0,1),(2,1))
+        f = (2,0,4,0)
+        self.assertEqual(quantities(p,q,f,0,4), (F(1,2),1,1,1))
+        self.assertEqual(quantities(p,p,(2,2,4,0),0,4), (0,2,2,2))
+        self.assertEqual(quantities(((1,3),(0,0)),((2,1),(0,0)),f,0,4), (1,0,0,0))
+        self.assertEqual(quantities(p,q,f,2,2), (F(1,2),1,1,0))
+        self.assertEqual(quantities(((0,1),(0,1),(1,2),(3,0)),((0,1),(2,2)),f,0,4),
+                         (F(2,3),1,F(2,3),F(2,3)))
+        base = quantities(p,q,f,0,4)
+        for pp in (p, tuple(reversed(p)), ((0,3),(0,4),(1,7),(3,0))):
+            for qq in (q, tuple(reversed(q)), ((2,5),(0,2),(0,3),(3,0))):
+                self.assertEqual(quantities(pp,qq,f,0,4), base)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
