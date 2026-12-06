@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 845 named declarations and their axiom reports
+      - name: Check 857 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -912,7 +912,19 @@ jobs:
             FFBBP.DoubledGridSquaredDistance.doubledThreshold \
             FFBBP.DoubledGridSquaredDistance.quarterLowerTransport \
             FFBBP.DoubledGridSquaredDistance.doubledGridLowerBound \
-            FFBBP.DoubledGridSquaredDistance.doubledGridSharpness
+            FFBBP.DoubledGridSquaredDistance.doubledGridSharpness \
+            FFBBP.SharedAbsoluteDistance.gapSymmetry \
+            FFBBP.SharedAbsoluteDistance.gapOfOrdered \
+            FFBBP.SharedAbsoluteDistance.gapLeftBound \
+            FFBBP.SharedAbsoluteDistance.cancelAddRight \
+            FFBBP.SharedAbsoluteDistance.subBoundFromAdd \
+            FFBBP.SharedAbsoluteDistance.gapFromTwoBounds \
+            FFBBP.SharedAbsoluteDistance.gapPathBound \
+            FFBBP.SharedAbsoluteDistance.absoluteTriangle \
+            FFBBP.SharedAbsoluteDistance.weightedSumMonotone \
+            FFBBP.SharedAbsoluteDistance.weightedAbsoluteSumBound \
+            FFBBP.SharedAbsoluteDistance.halfBoundFromSum \
+            FFBBP.SharedAbsoluteDistance.sharedAbsoluteDistanceLowerBound
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

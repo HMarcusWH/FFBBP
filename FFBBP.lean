@@ -26,6 +26,7 @@ import FFBBP.Foundations.FiniteTwoWeightNormalization
 import FFBBP.Foundations.FiniteMidpointSharpness
 import FFBBP.Foundations.FiniteSquaredDistance
 import FFBBP.Foundations.DoubledGridSquaredDistance
+import FFBBP.Foundations.SharedAbsoluteDistance
 
 namespace FFBBP
 
@@ -2135,5 +2136,18 @@ end NormalizedDieGridExample
 #print axioms DoubledGridSquaredDistance.quarterLowerTransport
 #print axioms DoubledGridSquaredDistance.doubledGridLowerBound
 #print axioms DoubledGridSquaredDistance.doubledGridSharpness
+
+#print axioms SharedAbsoluteDistance.gapSymmetry
+#print axioms SharedAbsoluteDistance.gapOfOrdered
+#print axioms SharedAbsoluteDistance.gapLeftBound
+#print axioms SharedAbsoluteDistance.cancelAddRight
+#print axioms SharedAbsoluteDistance.subBoundFromAdd
+#print axioms SharedAbsoluteDistance.gapFromTwoBounds
+#print axioms SharedAbsoluteDistance.gapPathBound
+#print axioms SharedAbsoluteDistance.absoluteTriangle
+#print axioms SharedAbsoluteDistance.weightedSumMonotone
+#print axioms SharedAbsoluteDistance.weightedAbsoluteSumBound
+#print axioms SharedAbsoluteDistance.halfBoundFromSum
+#print axioms SharedAbsoluteDistance.sharedAbsoluteDistanceLowerBound
 
 end FFBBP

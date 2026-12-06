@@ -2443,5 +2443,28 @@ class AbstractCounterexamples(unittest.TestCase):
                             self.assertEqual(F(sum(w*(x-2*b)**2 for x, w in middle), 4*mass), target)
 
 
+    def test_b12_21_shared_absolute_distance(self):
+        for a in range(7):
+            for b in range(7):
+                gap = abs(a-b)
+                bound = F(gap, 2)
+                for x in range(7):
+                    self.assertLessEqual(gap, abs(x-a) + abs(x-b))
+                for values in ((0,3,6), (6,0,3), (2,2,2)):
+                    for w0 in range(4):
+                        for w1 in range(4):
+                            for w2 in range(4):
+                                rows = ((0,w0), (1,w1), (2,w2), (1,0))
+                                mass = sum(w for _, w in rows)
+                                if mass == 0:
+                                    continue
+                                left = sum(w*abs(values[x]-a) for x,w in rows)
+                                right = sum(w*abs(values[x]-b) for x,w in rows)
+                                self.assertLessEqual(mass*gap, left+right)
+                                self.assertTrue(bound <= F(left,mass) or bound <= F(right,mass))
+                self.assertEqual(F(abs(a-a)+abs(b-a),2), bound)
+                self.assertEqual(F(abs(a-b)+abs(b-b),2), bound)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
