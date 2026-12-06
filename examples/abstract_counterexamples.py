@@ -2399,5 +2399,29 @@ class AbstractCounterexamples(unittest.TestCase):
                         self.assertEqual(ea / 4, eb / 4)
 
 
+    def test_b12_19_finite_squared_distance_bound(self):
+        for a in range(7):
+            for b in range(7):
+                bound = F((a - b)**2, 4)
+                for w0 in range(4):
+                    for w1 in range(4):
+                        for w2 in range(4):
+                            rows = ((0, w0), (3, w1), (6, w2), (3, 0))
+                            mass = sum(w for _, w in rows)
+                            if mass == 0:
+                                continue
+                            def numerator(t):
+                                return sum(w * (x - t)**2 for x, w in rows)
+                            left = F(numerator(a), mass)
+                            right = F(numerator(b), mass)
+                            self.assertEqual(left * mass, numerator(a))
+                            self.assertEqual(right * mass, numerator(b))
+                            self.assertTrue(bound <= left or bound <= right)
+                if (a + b) % 2 == 0:
+                    midpoint = (a + b) // 2
+                    self.assertEqual(F((midpoint-a)**2), bound)
+                    self.assertEqual(F((midpoint-b)**2), bound)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
