@@ -2,7 +2,7 @@
 
 ## G63–G149 planning update · 6 December 2026
 
-The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Next proposed standalone mathematical batch is 12.20, the common doubled-grid M01.03/M10.01 correspondence; the supplementary G-series remains subject to individual statement and publication review.
+The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Batch 12.20, the common doubled-grid M01.03/M10.01 correspondence, is now accepted and reconciled. Next: individual statement and publication review of G68–G69 in the standalone mathematical scope.
 
 ## Historical roadmap after Batch 9 R1
 
@@ -220,3 +220,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.19 final acceptance — 2026-12-06
 
 [Normalized squared-distance acceptance](BATCH12_19_FINITE_SQUARED_DISTANCE.md): PR33 merged and main replay passed; 840 unique exact named empty-axiom reports, 119 Python methods, 200 native build jobs. Three evidence archives rehashed and CRC checked, prior 836-report prefix and dependency manifest byte-identical. The tested PR tree and merged tree differ only by the four intervening planning documents. Four declarations establish the M01.03 finite natural-coordinate squared-distance expectation inequality under one explicitly shared positive finite law. The common doubled-grid correspondence with M10.01 and unrestricted real-valued claims remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.20 final acceptance — 2026-12-06
+
+[Common doubled-grid squared-distance acceptance](BATCH12_20_DOUBLED_GRID_SHARPNESS.md): PR34 merged and main replay passed; 845 unique exact named empty-axiom reports, 120 Python methods, 201 native build jobs. Three evidence archives rehashed and CRC checked, prior 840-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Five declarations establish the common finite doubled nonnegative integer coordinate correspondence of M01.03 and M10.01, including the lower bound for every declared positive finite law and equality at the constant midpoint. Derivation of the shared-law premise, unrestricted real-valued claims, independent review and broader analytical obligations remain open. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.

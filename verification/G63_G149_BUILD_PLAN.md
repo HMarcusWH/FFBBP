@@ -37,3 +37,7 @@ The [remaining build roadmap](REMAINING_BUILD.md) carries real-valued laws in Ba
 ## Status overlay — 6 December 2026
 
 [Batch 12.19](BATCH12_19_FINITE_SQUARED_DISTANCE.md) has been merged, replayed and reconciled (840 named empty-axiom reports, 119 regression methods, 200 native build jobs). The original planning snapshot above remains historical. The next scoped candidate is Batch 12.20: the standalone finite doubled-grid correspondence between M01.03 and M10.01. No supplementary statement is thereby admitted or accepted; the strict foundational and publication policy remains controlling.
+
+## Status overlay — Batch 12.20
+
+[Batch 12.20](BATCH12_20_DOUBLED_GRID_SHARPNESS.md) has been merged, replayed and reconciled (845 named empty-axiom reports, 120 regression methods, 201 native build jobs). Queue item 1 closes within its declared finite doubled-grid correspondence scope only. Next: G68–G69 standalone mathematical statement review, checking assumptions, exact correspondence and publication eligibility. The original snapshots remain historical. No supplementary statement is thereby admitted or accepted.
