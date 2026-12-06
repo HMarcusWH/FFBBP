@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 831 named declarations and their axiom reports
+      - name: Check 836 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -898,7 +898,12 @@ jobs:
             FFBBP.NormalizedDieGridExample.gridTotal \
             FFBBP.NormalizedDieGridExample.gridParity \
             FFBBP.NormalizedDieGridExample.gridFaceTwoRatio \
-            FFBBP.NormalizedDieGridExample.normalizedGridValues
+            FFBBP.NormalizedDieGridExample.normalizedGridValues \
+            FFBBP.FiniteMidpointSharpness.constantMidpointNumerators \
+            FFBBP.FiniteMidpointSharpness.midpointExpectedNumerators \
+            FFBBP.FiniteMidpointSharpness.quarterInteger \
+            FFBBP.FiniteMidpointSharpness.normalizedMidpointSharpness \
+            FFBBP.FiniteMidpointSharpness.midpointEqualSquaredExpectations
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
