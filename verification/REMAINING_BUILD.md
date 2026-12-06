@@ -2,7 +2,7 @@
 
 ## G63–G149 planning update · 6 December 2026
 
-The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. Begin with review of [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03. The first new candidates are G68–G69 (absolute loss) and G95 (the rare-outlier witness).
+The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Next proposed standalone mathematical batch is 12.20, the common doubled-grid M01.03/M10.01 correspondence; the supplementary G-series remains subject to individual statement and publication review.
 
 ## Historical roadmap after Batch 9 R1
 
@@ -216,3 +216,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.18 final acceptance — 2026-12-06
 
 [Normalized midpoint acceptance](BATCH12_18_NORMALIZED_MIDPOINT.md): PR32 merged and main replay passed; 836 unique exact named empty-axiom reports, 118 Python methods, 199 build jobs. Three evidence archives rehashed and CRC checked, prior 831-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Five declarations establish exact M10.01 normalized midpoint expectation equality on the declared doubled nonnegative integer grid under a positive finite law. The normalized lower bound for nonconstant laws and the unrestricted real-valued theorem remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.19 final acceptance — 2026-12-06
+
+[Normalized squared-distance acceptance](BATCH12_19_FINITE_SQUARED_DISTANCE.md): PR33 merged and main replay passed; 840 unique exact named empty-axiom reports, 119 Python methods, 200 native build jobs. Three evidence archives rehashed and CRC checked, prior 836-report prefix and dependency manifest byte-identical. The tested PR tree and merged tree differ only by the four intervening planning documents. Four declarations establish the M01.03 finite natural-coordinate squared-distance expectation inequality under one explicitly shared positive finite law. The common doubled-grid correspondence with M10.01 and unrestricted real-valued claims remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.

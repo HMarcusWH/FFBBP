@@ -7,10 +7,10 @@ Pinned baseline: `eb6795502f79242e72bfe35acd594110c55f00ed`, 794 named empty-axi
 | Group | Remaining scope limitation |
 | --- | --- |
 | M01.02 | Batch 12.15 establishes the elementary two-atom normalized finite Law correspondence for a common positive integer weight factor. Deriving that factor from equal observation laws and the general almost-sure/continuous likelihood claim remain deferred. |
-| M01.03 | Normalized expectation correspondence not established as a named theorem in the reviewed sources; explicit shared-law assumption retained and general real claim deferred. |
+| M01.03 | Batch 12.19 establishes actual normalized finite natural-coordinate squared-distance inequality under one explicitly shared positive finite law. Derivation of the shared-law premise and the unrestricted real claim remain deferred; common doubled-grid sharpness is separate. |
 | M08.02 | Batch 12.14 resolves the finite rational actual-Law two-event correspondence gap, including cell accounting and normalized bounds; general probability-measure claim deferred. |
 | M09.02 | Finite scalar core accepted. General real-valued probabilities and any claim beyond the declared example remain separate. |
-| M10.01 | Batch 12.18 establishes the normalized constant midpoint expectation equality on the declared doubled nonnegative integer grid. The normalized lower bound for nonconstant laws and unrestricted real statement remain separate. |
+| M10.01 | Batch 12.18 establishes the normalized constant midpoint expectation equality on the declared doubled nonnegative integer grid. Batch 12.19 establishes a normalized lower bound on natural coordinates under the shared-law premise; common doubled-grid correspondence and the unrestricted real statement remain separate. |
 | M13.02 | Batch 12.17 closes the normalized correspondence for the declared fair-parity six-face denominator-2m rational grid, for every positive integer m, including both directions of membership. The unrestricted real interval theorem remains deferred. |
 | M13.03 | Exact restricted endpoint count-grid characterization accepted. Batch 12.16 closes the normalized correspondence for the two historical six-face endpoint laws at every positive integer scale, including the two-value characterization; unrestricted-family and general analytical claims remain separate. |
 | M14.03 | Direct common-function structural statement accepted; no residual gap within that exact implication. |
@@ -61,3 +61,7 @@ Reconcile review coverage versus proof coverage in the existing roadmap and stat
 ## Batch 12.18 final acceptance — 2026-12-06
 
 [Normalized midpoint acceptance](BATCH12_18_NORMALIZED_MIDPOINT.md): PR32 merged and main replay passed; 836 unique exact named empty-axiom reports, 118 Python methods, 199 build jobs. Three evidence archives rehashed and CRC checked, prior 831-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Five declarations establish exact M10.01 normalized midpoint expectation equality on the declared doubled nonnegative integer grid under a positive finite law. The normalized lower bound for nonconstant laws and the unrestricted real-valued theorem remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.19 final acceptance — 2026-12-06
+
+[Normalized squared-distance acceptance](BATCH12_19_FINITE_SQUARED_DISTANCE.md): PR33 merged and main replay passed; 840 unique exact named empty-axiom reports, 119 Python methods, 200 native build jobs. Three evidence archives rehashed and CRC checked, prior 836-report prefix and dependency manifest byte-identical. The tested PR tree and merged tree differ only by the four intervening planning documents. Four declarations establish the M01.03 finite natural-coordinate squared-distance expectation inequality under one explicitly shared positive finite law. The common doubled-grid correspondence with M10.01 and unrestricted real-valued claims remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
