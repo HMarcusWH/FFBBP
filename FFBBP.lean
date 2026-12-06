@@ -23,6 +23,7 @@ import FFBBP.Foundations.FixedBivariateExamples
 import FFBBP.Foundations.FixedSignedCovarianceExamples
 import FFBBP.Foundations.FiniteEventBounds
 import FFBBP.Foundations.FiniteTwoWeightNormalization
+import FFBBP.Foundations.FiniteMidpointSharpness
 
 namespace FFBBP
 
@@ -2115,5 +2116,11 @@ end NormalizedDieGridExample
 #print axioms NormalizedDieGridExample.gridParity
 #print axioms NormalizedDieGridExample.gridFaceTwoRatio
 #print axioms NormalizedDieGridExample.normalizedGridValues
+
+#print axioms FiniteMidpointSharpness.constantMidpointNumerators
+#print axioms FiniteMidpointSharpness.midpointExpectedNumerators
+#print axioms FiniteMidpointSharpness.quarterInteger
+#print axioms FiniteMidpointSharpness.normalizedMidpointSharpness
+#print axioms FiniteMidpointSharpness.midpointEqualSquaredExpectations
 
 end FFBBP

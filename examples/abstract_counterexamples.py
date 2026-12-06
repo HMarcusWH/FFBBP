@@ -2378,5 +2378,26 @@ class AbstractCounterexamples(unittest.TestCase):
                     self.assertEqual(F(u, 2*m) in values, u <= m)
 
 
+    def test_b12_18_normalized_midpoint(self):
+        source_rows = (((0, 1),), ((0, 0), (1, 3), (2, 5)),
+                       ((2, 2), (2, 7), (3, 0)))
+        for a in range(17):
+            for b in range(17):
+                target = F((a - b) ** 2, 4)
+                for rows in source_rows:
+                    with self.subTest(a=a, b=b, rows=rows):
+                        midpoint_rows = tuple((a + b, w) for _, w in rows)
+                        d = sum(w for _, w in midpoint_rows)
+                        ea = F(sum(w * (x - 2*a)**2 for x, w in midpoint_rows), d)
+                        eb = F(sum(w * (x - 2*b)**2 for x, w in midpoint_rows), d)
+                        self.assertEqual(ea, (a-b)**2)
+                        self.assertEqual(eb, (a-b)**2)
+                        self.assertEqual(ea / 4, target)
+                        self.assertEqual(eb / 4, target)
+                        self.assertEqual((F(a+b, 2)-a)**2, target)
+                        self.assertEqual((F(a+b, 2)-b)**2, target)
+                        self.assertEqual(ea / 4, eb / 4)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
