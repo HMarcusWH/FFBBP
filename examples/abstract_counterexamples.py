@@ -2423,5 +2423,25 @@ class AbstractCounterexamples(unittest.TestCase):
                     self.assertEqual(F((midpoint-b)**2), bound)
 
 
+    def test_b12_20_doubled_grid_squared_distance(self):
+        for a in range(9):
+            for b in range(9):
+                target = F((a - b)**2, 4)
+                self.assertEqual((2*a - 2*b)**2, 4*(a-b)**2)
+                for w0 in range(4):
+                    for w1 in range(4):
+                        for w2 in range(4):
+                            rows = ((0, w0), (1, w1), (9, w2), (1, 0))
+                            mass = sum(w for _, w in rows)
+                            if mass == 0:
+                                continue
+                            left = F(sum(w*(x-2*a)**2 for x, w in rows), 4*mass)
+                            right = F(sum(w*(x-2*b)**2 for x, w in rows), 4*mass)
+                            self.assertTrue(target <= left or target <= right)
+                            middle = tuple((a+b, w) for _, w in rows)
+                            self.assertEqual(F(sum(w*(x-2*a)**2 for x, w in middle), 4*mass), target)
+                            self.assertEqual(F(sum(w*(x-2*b)**2 for x, w in middle), 4*mass), target)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
