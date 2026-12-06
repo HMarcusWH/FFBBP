@@ -32,3 +32,15 @@ The inspected finite probability source contains a private natural-coordinate ga
 Review each future textbook proposition for its exact coordinate domain, positive-mass assumption and full-law hypothesis. Keep the two absolute-distance statements distinct from the existing squared-distance statements. A new named result requires a direct proof, the unchanged strict axiom gate, exact regression checks and final main replay. Edge-case review must distinguish equal laws, distinct representations of equal laws, disjoint supports, repeated atoms, zero-weight rows and coincident endpoints. The general real-valued and measure-theoretic statements remain separate, as do independent mathematical review and release decisions.
 
 **Disposition:** documentary statement review complete within the above scope. No new theorem, test, native execution, applied method, publication of the original archive or release approval. The existing 845-name accepted report and executable source are unchanged.
+
+## Batch 12.21 evidence overlay and G69 review
+
+Date: 2026-12-06. Reviewed source commit `a2dc1848c3d3147b640ddfd635c166cf0dfd8023`. See [Batch 12.21 final acceptance](BATCH12_21_SHARED_ABSOLUTE_DISTANCE.md) and the [857-name permanent report](evidence/BATCH12_21_AXIOM_REPORT.txt).
+
+G68's finite shared-law statement is now supported by the audited declaration `FFBBP.SharedAbsoluteDistance.sharedAbsoluteDistanceLowerBound`. The theorem has one positive finite law, one arbitrary natural-valued function on its abstract domain, and two natural-number endpoints. Its conclusion is a disjunction of exact rational comparisons. It does not derive the common-law assumption, establish the general two-law statement, or change the M-series squared-distance propositions.
+
+For G69, the reviewed statements `FiniteSupport.commonCountWeighted`, `FiniteSupport.commonSupportMasses`, `FiniteVariation.variationHalfL1`, `VariationProperties.variationUnitBound` and `VariationProperties.variationZeroIff` remain in the accepted inventory. They concern weighted-sum accounting, mass, half-L1 variation and equality of laws. None of those inspected statements is the claimed two-law absolute-distance bound. The G68 theorem likewise uses a single law, not two potentially distinct laws. This comparison does not amount to a full-library theorem search.
+
+The two-law conclusion remains proposed, not accepted. Any standalone mathematical assessment must keep finite normalization, coordinate domain, positive-mass assumptions, law agreement, and the difference between lower bounds and attained equalities explicit. General real-valued and measure-theoretic extensions remain separate.
+
+**Disposition:** G68 finite correspondence accepted; G69 statement/evidence review updated; no new proof, executable source, regression method, native run, applied construction or operational qualification added. Strict foundation and publication policies are unchanged.

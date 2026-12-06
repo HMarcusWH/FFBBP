@@ -2,7 +2,7 @@
 
 ## G63–G149 planning update · 6 December 2026
 
-The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Batch 12.20, the common doubled-grid M01.03/M10.01 correspondence, is now accepted and reconciled. Next: individual statement and publication review of G68–G69 in the standalone mathematical scope.
+The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Batch 12.20, the common doubled-grid M01.03/M10.01 correspondence, is now accepted and reconciled. G68 is accepted within the finite shared-law scope of Batch 12.21. G69 remains a separate proposed statement under documentary review.
 
 ## Historical roadmap after Batch 9 R1
 
@@ -228,3 +228,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## G68–G69 statement review — 2026-12-06
 
 [Standalone review](G68_G69_STATEMENT_REVIEW.md) distinguishes the two absolute-loss bounds from the accepted squared-distance and finite variation propositions. The reviewed endpoints do not establish the proposed exact finite absolute-distance correspondence as a named result. The 845-report baseline is unchanged. No new executable theorem or proof acceptance; further standalone mathematical work remains subject to the existing scope and strict gate.
+
+## Batch 12.21 final acceptance — 2026-12-06
+
+[G68 finite shared-law absolute-distance acceptance](BATCH12_21_SHARED_ABSOLUTE_DISTANCE.md): PR35 merged and main replay passed; 857 unique exact named empty-axiom reports, 121 Python methods and 202 native build jobs. Three evidence archives rehashed and CRC checked, prior 845-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Twelve declarations establish the stated standalone natural-coordinate arithmetic and normalized shared-law absolute-distance bound. G69's distinct two-law statement remains unproved as a named result in this review. The common-law assumption is explicit; unrestricted real-valued claims, independent review and broader analytical obligations remain open. Historical M-series review sets, frozen RC1, strict policy and publication boundaries are unchanged.

@@ -45,3 +45,7 @@ The [remaining build roadmap](REMAINING_BUILD.md) carries real-valued laws in Ba
 ## Status overlay — G68–G69 review
 
 [Statement review](G68_G69_STATEMENT_REVIEW.md) completed. The two absolute-distance lower bounds are distinct from the accepted squared-distance results; finite normalized TV and common-support accounting are existing mathematical prerequisites. Exact finite absolute-distance correspondence remains proposed, not accepted. The strict 845-report baseline and publication policy are unchanged.
+
+## Status overlay — Batch 12.21
+
+[Batch 12.21](BATCH12_21_SHARED_ABSOLUTE_DISTANCE.md) has been merged, replayed and reconciled (857 named empty-axiom reports, 121 regression methods, 202 native build jobs). G68 is accepted within its declared finite shared-law scope. G69 remains a separate open statement; its current evidence boundary is recorded in the [statement review](G68_G69_STATEMENT_REVIEW.md#batch-1221-evidence-overlay-and-g69-review). The earlier planning snapshots and crosswalk remain historical. No new proof or application is admitted by this overlay.
