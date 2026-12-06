@@ -224,3 +224,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.20 final acceptance — 2026-12-06
 
 [Common doubled-grid squared-distance acceptance](BATCH12_20_DOUBLED_GRID_SHARPNESS.md): PR34 merged and main replay passed; 845 unique exact named empty-axiom reports, 120 Python methods, 201 native build jobs. Three evidence archives rehashed and CRC checked, prior 840-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Five declarations establish the common finite doubled nonnegative integer coordinate correspondence of M01.03 and M10.01, including the lower bound for every declared positive finite law and equality at the constant midpoint. Derivation of the shared-law premise, unrestricted real-valued claims, independent review and broader analytical obligations remain open. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## G68–G69 statement review — 2026-12-06
+
+[Standalone review](G68_G69_STATEMENT_REVIEW.md) distinguishes the two absolute-loss bounds from the accepted squared-distance and finite variation propositions. The reviewed endpoints do not establish the proposed exact finite absolute-distance correspondence as a named result. The 845-report baseline is unchanged. No new executable theorem or proof acceptance; further standalone mathematical work remains subject to the existing scope and strict gate.

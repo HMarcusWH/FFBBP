@@ -31,6 +31,7 @@ This repository documents abstract mathematical foundations and limitations of s
 - [Statistical limitation Lean module](FFBBP/Foundations/StatisticalLimits.lean)
 - [Remaining mathematical and engineering build roadmap](verification/REMAINING_BUILD.md)
 - [G63–G149 mathematical build plan](verification/G63_G149_BUILD_PLAN.md) and [round-by-round crosswalk](archive-index/G63_G149_CROSSWALK.csv)
+- [G68–G69 standalone mathematical statement review](verification/G68_G69_STATEMENT_REVIEW.md)
 - [Batch 10 finite probability implementation plan](verification/BATCH10_PLAN.md)
 - [Batch 10A normalized finite-law acceptance](verification/ABSTRACT_BATCH10A.md)
 - [Batch 10B products, conditioning and moments](verification/ABSTRACT_BATCH10B.md)

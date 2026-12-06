@@ -41,3 +41,7 @@ The [remaining build roadmap](REMAINING_BUILD.md) carries real-valued laws in Ba
 ## Status overlay — Batch 12.20
 
 [Batch 12.20](BATCH12_20_DOUBLED_GRID_SHARPNESS.md) has been merged, replayed and reconciled (845 named empty-axiom reports, 120 regression methods, 201 native build jobs). Queue item 1 closes within its declared finite doubled-grid correspondence scope only. Next: G68–G69 standalone mathematical statement review, checking assumptions, exact correspondence and publication eligibility. The original snapshots remain historical. No supplementary statement is thereby admitted or accepted.
+
+## Status overlay — G68–G69 review
+
+[Statement review](G68_G69_STATEMENT_REVIEW.md) completed. The two absolute-distance lower bounds are distinct from the accepted squared-distance results; finite normalized TV and common-support accounting are existing mathematical prerequisites. Exact finite absolute-distance correspondence remains proposed, not accepted. The strict 845-report baseline and publication policy are unchanged.
