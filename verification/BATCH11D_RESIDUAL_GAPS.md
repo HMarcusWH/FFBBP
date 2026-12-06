@@ -10,7 +10,7 @@ Pinned baseline: `eb6795502f79242e72bfe35acd594110c55f00ed`, 794 named empty-axi
 | M01.03 | Normalized expectation correspondence not established as a named theorem in the reviewed sources; explicit shared-law assumption retained and general real claim deferred. |
 | M08.02 | Batch 12.14 resolves the finite rational actual-Law two-event correspondence gap, including cell accounting and normalized bounds; general probability-measure claim deferred. |
 | M09.02 | Finite scalar core accepted. General real-valued probabilities and any claim beyond the declared example remain separate. |
-| M10.01 | Normalized midpoint-risk correspondence not established as a named theorem in the reviewed sources; unrestricted real statement deferred. |
+| M10.01 | Batch 12.18 establishes the normalized constant midpoint expectation equality on the declared doubled nonnegative integer grid. The normalized lower bound for nonconstant laws and unrestricted real statement remain separate. |
 | M13.02 | Batch 12.17 closes the normalized correspondence for the declared fair-parity six-face denominator-2m rational grid, for every positive integer m, including both directions of membership. The unrestricted real interval theorem remains deferred. |
 | M13.03 | Exact restricted endpoint count-grid characterization accepted. Batch 12.16 closes the normalized correspondence for the two historical six-face endpoint laws at every positive integer scale, including the two-value characterization; unrestricted-family and general analytical claims remain separate. |
 | M14.03 | Direct common-function structural statement accepted; no residual gap within that exact implication. |
@@ -57,3 +57,7 @@ Reconcile review coverage versus proof coverage in the existing roadmap and stat
 ## Batch 12.17 final acceptance — 2026-12-06
 
 [Normalized six-face dice grid acceptance](BATCH12_17_NORMALIZED_DIE_GRID.md): PR31 merged and main replay passed; 831 unique exact named empty-axiom reports, 117 Python methods, 198 build jobs. Three evidence archives rehashed and CRC checked, prior 824-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Seven declarations establish normalized M13.02 finite rational correspondence for every positive integer m in the declared denominator-2m grid, including both directions of membership for u/(2m) exactly when u ≤ m. The theorem does not establish a general identified-set or unrestricted real interval result. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.18 final acceptance — 2026-12-06
+
+[Normalized midpoint acceptance](BATCH12_18_NORMALIZED_MIDPOINT.md): PR32 merged and main replay passed; 836 unique exact named empty-axiom reports, 118 Python methods, 199 build jobs. Three evidence archives rehashed and CRC checked, prior 831-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Five declarations establish exact M10.01 normalized midpoint expectation equality on the declared doubled nonnegative integer grid under a positive finite law. The normalized lower bound for nonconstant laws and the unrestricted real-valued theorem remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
