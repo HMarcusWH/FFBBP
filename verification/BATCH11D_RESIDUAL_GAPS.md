@@ -11,7 +11,7 @@ Pinned baseline: `eb6795502f79242e72bfe35acd594110c55f00ed`, 794 named empty-axi
 | M08.02 | Batch 12.14 resolves the finite rational actual-Law two-event correspondence gap, including cell accounting and normalized bounds; general probability-measure claim deferred. |
 | M09.02 | Finite scalar core accepted. General real-valued probabilities and any claim beyond the declared example remain separate. |
 | M10.01 | Normalized midpoint-risk correspondence not established as a named theorem in the reviewed sources; unrestricted real statement deferred. |
-| M13.02 | Exact rational count-grid characterization accepted; actual normalized-family correspondence not established in reviewed evidence; real interval statement deferred. |
+| M13.02 | Batch 12.17 closes the normalized correspondence for the declared fair-parity six-face denominator-2m rational grid, for every positive integer m, including both directions of membership. The unrestricted real interval theorem remains deferred. |
 | M13.03 | Exact restricted endpoint count-grid characterization accepted. Batch 12.16 closes the normalized correspondence for the two historical six-face endpoint laws at every positive integer scale, including the two-value characterization; unrestricted-family and general analytical claims remain separate. |
 | M14.03 | Direct common-function structural statement accepted; no residual gap within that exact implication. |
 | M15.02 | Conditional count statement only: supplied premises remain, normalized tail and broader measurable confidence-set statements are not established. |
@@ -53,3 +53,7 @@ Reconcile review coverage versus proof coverage in the existing roadmap and stat
 ## Batch 12.16 final acceptance — 2026-12-05
 
 [Normalized scaled dice endpoints acceptance](BATCH12_16_SCALED_DIE_ENDPOINTS.md): PR30 merged and main replay passed; 824 unique exact named empty-axiom reports, 116 Python methods, 198 build jobs. Three evidence archives rehashed and CRC checked, prior 817-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Seven declarations establish the normalized M13.03 two-endpoint correspondence for every positive integer scale, including every Boolean-event probability and both directions of the restricted probability-value characterization. The unrestricted rational-grid family of M13.02, broader identified-set theory and real-valued claims remain separate. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.17 final acceptance — 2026-12-06
+
+[Normalized six-face dice grid acceptance](BATCH12_17_NORMALIZED_DIE_GRID.md): PR31 merged and main replay passed; 831 unique exact named empty-axiom reports, 117 Python methods, 198 build jobs. Three evidence archives rehashed and CRC checked, prior 824-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Seven declarations establish normalized M13.02 finite rational correspondence for every positive integer m in the declared denominator-2m grid, including both directions of membership for u/(2m) exactly when u ≤ m. The theorem does not establish a general identified-set or unrestricted real interval result. Historical review sets, frozen RC1, strict policy and publication boundaries are unchanged.
