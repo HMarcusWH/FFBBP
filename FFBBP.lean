@@ -25,6 +25,7 @@ import FFBBP.Foundations.FiniteEventBounds
 import FFBBP.Foundations.FiniteTwoWeightNormalization
 import FFBBP.Foundations.FiniteMidpointSharpness
 import FFBBP.Foundations.FiniteSquaredDistance
+import FFBBP.Foundations.DoubledGridSquaredDistance
 
 namespace FFBBP
 
@@ -2128,5 +2129,11 @@ end NormalizedDieGridExample
 #print axioms FiniteSquaredDistance.squaredDistanceNumeratorCorrespondence
 #print axioms FiniteSquaredDistance.squaredDistanceBoundOfCounts
 #print axioms FiniteSquaredDistance.normalizedSquaredDistanceLowerBound
+
+#print axioms DoubledGridSquaredDistance.doubledGapSquare
+#print axioms DoubledGridSquaredDistance.doubledThreshold
+#print axioms DoubledGridSquaredDistance.quarterLowerTransport
+#print axioms DoubledGridSquaredDistance.doubledGridLowerBound
+#print axioms DoubledGridSquaredDistance.doubledGridSharpness
 
 end FFBBP
