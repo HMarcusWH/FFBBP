@@ -1,4 +1,10 @@
-# Remaining build roadmap — after Batch 9 R1
+# Remaining build roadmap
+
+## G63–G149 planning update · 6 December 2026
+
+The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. Begin with review of [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03. The first new candidates are G68–G69 (absolute loss) and G95 (the rare-outlier witness).
+
+## Historical roadmap after Batch 9 R1
 
 Date: 2026-11-30. Scope: this public abstract mathematical repository only. Sources: the [40-group inventory](ABSTRACT_STATEMENT_INVENTORY.md), [foundations exposition](../mathematics/FOUNDATIONS.md), [Batch 6–9 acceptance records](ABSTRACT_BATCH9.md), [G09](G09_PROOF_ASSURANCE.md), [G10](G10_REPRODUCIBILITY.md), [G12 frozen candidate](../editions/ABSTRACT_MATH_0.1.0_RC1.md) and [publication scope](../governance/PUBLICATION_SCOPE.md). This is a proposed roadmap, not an accepted theorem or release authorization.
 
