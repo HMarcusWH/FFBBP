@@ -110,17 +110,17 @@ theorem maxEqRight {x y : Int} (h : x≤y) : maxI x y=y := if_pos h
 
 theorem maxEqLeft {x y : Int} (h : y≤x) : maxI x y=x := by
   unfold maxI
-  cases (inferInstance : Decidable (x≤y)) with
-  | isTrue hx => exact (if_pos hx).trans (Int.le_antisymm h hx)
-  | isFalse hx => exact if_neg hx
+  by_cases hx : x≤y
+  · exact (if_pos hx).trans (Int.le_antisymm h hx)
+  · exact if_neg hx
 
 theorem minEqLeft {x y : Int} (h : x≤y) : minI x y=x := if_pos h
 
 theorem minEqRight {x y : Int} (h : y≤x) : minI x y=y := by
   unfold minI
-  cases (inferInstance : Decidable (x≤y)) with
-  | isTrue hx => exact (if_pos hx).trans (Int.le_antisymm hx h)
-  | isFalse hx => exact if_neg hx
+  by_cases hx : x≤y
+  · exact (if_pos hx).trans (Int.le_antisymm hx h)
+  · exact if_neg hx
 
 theorem maxLeIff (x y z : Int) : maxI x y≤z ↔ x≤z ∧ y≤z := by
   cases Int.le_total x y with
@@ -223,7 +223,7 @@ theorem intervalSingleton (l u : Int) : Singleton (InInterval l u) ↔ l=u := by
   · intro h
     refine ⟨l,fun t => ⟨?_,?_⟩⟩
     · intro ht
-      exact Int.le_antisymm (ht.2.trans (Int.le_of_eq h.symm)) ht.1
+      exact Int.le_antisymm (Int.le_trans ht.2 (Int.le_of_eq h.symm)) ht.1
     · intro ht
       rw [ht]
       exact ⟨Int.le_refl l,Int.le_of_eq h⟩
