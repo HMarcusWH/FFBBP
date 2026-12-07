@@ -2522,5 +2522,45 @@ class AbstractCounterexamples(unittest.TestCase):
                 self.assertEqual(quantities(pp,qq,f,0,4), base)
 
 
+    def test_b12_24_rare_outlier(self):
+        from itertools import product
+        counts = [0, 0, 0, 0]
+        for q in range(1, 9):
+            d = q + 1
+            for mu in range(1, 7):
+                k = mu*d
+                rows = ((0,q),(k,1))
+                mean = sum(F(x*w,d) for x,w in rows)
+                variance = sum(F(w,d)*(x-mean)**2 for x,w in rows)
+                self.assertEqual(mean,mu)
+                self.assertEqual(variance,mu*mu*q)
+                counts[0] += 1
+                for n in range(7):
+                    words = tuple(product((0,k), repeat=n))
+                    masses = {w:F(q**w.count(0),d**n) for w in words}
+                    z = (0,)*n
+                    self.assertEqual(sum(masses.values()),1)
+                    self.assertEqual(masses[z],F(q**n,d**n))
+                    tv = sum(abs(p-int(w==z)) for w,p in masses.items())/2
+                    self.assertEqual(tv,1-masses[z])
+                    self.assertLessEqual(tv,F(n,d))
+                    counts[1] += 1
+                    if n <= 3:
+                        other = tuple(w for w in words if w != z)
+                        for mask in range(1 << len(other)):
+                            p = sum(masses[w] for j,w in enumerate(other) if (mask >> j)&1)
+                            self.assertLessEqual(p,tv)
+                            counts[2] += 1
+        for n in range(21):
+            for b in range(1,13):
+                for a in range(1,b+1):
+                    q = n*b+1
+                    d = q+1
+                    self.assertLessEqual(1-F(q,d)**n,F(n,d))
+                    self.assertLess(F(n,d),F(a,b))
+                    counts[3] += 1
+        self.assertEqual(counts,[48,336,6672,1638])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
