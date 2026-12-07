@@ -66,7 +66,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 1015 named declarations and their axiom reports
+      - name: Check 1040 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -1086,7 +1086,32 @@ jobs:
             FFBBP.StrictIntArithmetic.lt_iff_le_and_ne \
             FFBBP.StrictIntArithmetic.le_of_lt \
             FFBBP.StrictIntArithmetic.lt_of_not_ge \
-            FFBBP.StrictIntArithmetic.not_le_of_gt
+            FFBBP.StrictIntArithmetic.not_le_of_gt \
+            FFBBP.SignedMidpoint.maxLeftBound \
+            FFBBP.SignedMidpoint.maxRightBound \
+            FFBBP.SignedMidpoint.maxComm \
+            FFBBP.SignedMidpoint.maxAddRight \
+            FFBBP.SignedMidpoint.absOfNonnegative \
+            FFBBP.SignedMidpoint.absOfNonpositive \
+            FFBBP.SignedMidpoint.absNonnegative \
+            FFBBP.SignedMidpoint.absNeg \
+            FFBBP.SignedMidpoint.absZeroIff \
+            FFBBP.SignedMidpoint.doubleLe \
+            FFBBP.SignedMidpoint.lossInterior \
+            FFBBP.SignedMidpoint.attainedWorst \
+            FFBBP.SignedMidpoint.midpointLeftDifference \
+            FFBBP.SignedMidpoint.midpointRightDifference \
+            FFBBP.SignedMidpoint.midpointEndpointLosses \
+            FFBBP.SignedMidpoint.subSplit \
+            FFBBP.SignedMidpoint.deltaLeft \
+            FFBBP.SignedMidpoint.deltaRight \
+            FFBBP.SignedMidpoint.maxAbsPair \
+            FFBBP.SignedMidpoint.worstIdentity \
+            FFBBP.SignedMidpoint.midpointWorst \
+            FFBBP.SignedMidpoint.worstLower \
+            FFBBP.SignedMidpoint.uniqueWorst \
+            FFBBP.SignedMidpoint.g76Minimax \
+            FFBBP.SignedMidpoint.g76UniqueCenter
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"

@@ -30,6 +30,7 @@ import FFBBP.Foundations.SharedAbsoluteDistance
 import FFBBP.Foundations.TwoLawAbsoluteDistance
 import FFBBP.Foundations.FiniteRareOutlier
 import FFBBP.Foundations.SignedScalarIntervals
+import FFBBP.Foundations.SignedMidpoint
 
 namespace FFBBP
 
@@ -2314,5 +2315,31 @@ end NormalizedDieGridExample
 #print axioms StrictIntArithmetic.le_of_lt
 #print axioms StrictIntArithmetic.lt_of_not_ge
 #print axioms StrictIntArithmetic.not_le_of_gt
+
+#print axioms SignedMidpoint.maxLeftBound
+#print axioms SignedMidpoint.maxRightBound
+#print axioms SignedMidpoint.maxComm
+#print axioms SignedMidpoint.maxAddRight
+#print axioms SignedMidpoint.absOfNonnegative
+#print axioms SignedMidpoint.absOfNonpositive
+#print axioms SignedMidpoint.absNonnegative
+#print axioms SignedMidpoint.absNeg
+#print axioms SignedMidpoint.absZeroIff
+#print axioms SignedMidpoint.doubleLe
+#print axioms SignedMidpoint.lossInterior
+#print axioms SignedMidpoint.attainedWorst
+#print axioms SignedMidpoint.midpointLeftDifference
+#print axioms SignedMidpoint.midpointRightDifference
+#print axioms SignedMidpoint.midpointEndpointLosses
+#print axioms SignedMidpoint.subSplit
+#print axioms SignedMidpoint.deltaLeft
+#print axioms SignedMidpoint.deltaRight
+#print axioms SignedMidpoint.maxAbsPair
+#print axioms SignedMidpoint.worstIdentity
+#print axioms SignedMidpoint.midpointWorst
+#print axioms SignedMidpoint.worstLower
+#print axioms SignedMidpoint.uniqueWorst
+#print axioms SignedMidpoint.g76Minimax
+#print axioms SignedMidpoint.g76UniqueCenter
 
 end FFBBP

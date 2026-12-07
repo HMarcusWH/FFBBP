@@ -2611,5 +2611,35 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(classes,[3808,1955,4641])
 
 
+    def test_b12_26_signed_midpoint(self):
+        grid = tuple(range(-4,5))
+        counts = [0]*10
+        for mask in range(1,1<<len(grid)):
+            vals = [x for i,x in enumerate(grid) if (mask>>i)&1]
+            l,u = min(vals),max(vals)
+            m,w = l+u,u-l
+            counts[0] += 1
+            counts[1] += int(len(vals)<u-l+1)
+            counts[2] += int(l==u)
+            counts[3] += int(m%2!=0)
+            counts[4] += int(m not in [2*x for x in vals])
+            self.assertEqual((abs(m-2*l),abs(m-2*u)),(w,w))
+            counts[5] += 1
+            for x in vals:
+                self.assertLessEqual(abs(m-2*x),w)
+                counts[6] += 1
+            for c in range(-12,13):
+                losses = [abs(c-2*x) for x in vals]
+                worst = max(losses)
+                self.assertEqual(worst,max(abs(c-2*l),abs(c-2*u)))
+                self.assertLessEqual(w,worst)
+                self.assertEqual(worst,w+abs(c-m))
+                self.assertEqual(worst==w,c==m)
+                counts[7] += 1
+                counts[8] += len(vals)
+                counts[9] += int(worst==w)
+        self.assertEqual(counts,[511,466,9,224,363,511,2304,12775,57600,511])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
