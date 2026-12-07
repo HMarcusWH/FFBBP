@@ -28,6 +28,7 @@ import FFBBP.Foundations.FiniteSquaredDistance
 import FFBBP.Foundations.DoubledGridSquaredDistance
 import FFBBP.Foundations.SharedAbsoluteDistance
 import FFBBP.Foundations.TwoLawAbsoluteDistance
+import FFBBP.Foundations.FiniteRareOutlier
 
 namespace FFBBP
 
@@ -2165,5 +2166,33 @@ end NormalizedDieGridExample
 #print axioms TwoLawAbsoluteDistance.overlapRatioCongr
 #print axioms TwoLawAbsoluteDistance.distanceBoundCongr
 #print axioms TwoLawAbsoluteDistance.equalLawDistanceBound
+
+#print axioms FiniteRareOutlier.rareMass
+#print axioms FiniteRareOutlier.rareFirstMoment
+#print axioms FiniteRareOutlier.rareSecondMoment
+#print axioms FiniteRareOutlier.rareMean
+#print axioms FiniteRareOutlier.rareVarianceNumerator
+#print axioms FiniteRareOutlier.rareVariance
+#print axioms FiniteRareOutlier.mapAtomsAppend
+#print axioms FiniteRareOutlier.scaleWordRow
+#print axioms FiniteRareOutlier.scaleWordProduct
+#print axioms FiniteRareOutlier.rareWordAtoms
+#print axioms FiniteRareOutlier.rareWordMass
+#print axioms FiniteRareOutlier.scaleReflectZero
+#print axioms FiniteRareOutlier.scaleZeroWord
+#print axioms FiniteRareOutlier.scaleWordReflectZero
+#print axioms FiniteRareOutlier.scaleWordZeroDecision
+#print axioms FiniteRareOutlier.rareZeroWordCount
+#print axioms FiniteRareOutlier.rareZeroWordProbability
+#print axioms FiniteRareOutlier.rareWordVariation
+#print axioms FiniteRareOutlier.binaryOneCountVariation
+#print axioms FiniteRareOutlier.rareWordVariationBound
+#print axioms FiniteRareOutlier.pointEventZero
+#print axioms FiniteRareOutlier.rareExcludedEventBound
+#print axioms FiniteRareOutlier.boundedZeroExclusion
+#print axioms FiniteRareOutlier.rareCoverageBound
+#print axioms FiniteRareOutlier.ratioStrictOfLeStrict
+#print axioms FiniteRareOutlier.positiveTargetStrict
+#print axioms FiniteRareOutlier.rareOutlierObstruction
 
 end FFBBP
