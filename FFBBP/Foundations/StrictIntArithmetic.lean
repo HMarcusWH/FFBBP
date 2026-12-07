@@ -245,7 +245,7 @@ theorem sub_eq_iff_eq_add {a b c : Int} : a-b=c ↔ a=c+b := by
   · intro h
     exact (congrArg (fun z : Int => z-b) h).trans (add_neg_cancel_right c b)
 
-theorem sub_eq_iff_eq_add' {a b c : Int} : a-b=c ↔ a=b+c := by
+theorem sub_eq_iff_eq_add_rev {a b c : Int} : a-b=c ↔ a=b+c := by
   constructor
   · intro h
     exact (sub_eq_iff_eq_add.mp h).trans (add_comm c b)
@@ -268,7 +268,7 @@ theorem sub_sub (a b c : Int) : a-b-c=a-(b+c) := by
     _ = _ := congrArg (fun z : Int => a+z) (neg_add (a:=b) (b:=c)).symm
 
 theorem sub_sub_self (a b : Int) : a-(a-b)=b :=
-  sub_eq_iff_eq_add'.mpr (sub_add_cancel a b).symm
+  sub_eq_iff_eq_add_rev.mpr (sub_add_cancel a b).symm
 
 theorem sub_neg (a b : Int) : a-(-b)=a+b :=
   congrArg (fun z : Int => a+z) (neg_neg b)
@@ -305,13 +305,13 @@ theorem nonnegWitness {x : Int} (h : Int.NonNeg x) : ∃ n : Nat, x=Int.ofNat n 
 
 theorem leIntro {a b : Int} (n : Nat) (h : a+Int.ofNat n=b) : a≤b := by
   change Int.NonNeg (b-a)
-  have he : b-a=Int.ofNat n := sub_eq_iff_eq_add'.mpr h.symm
+  have he : b-a=Int.ofNat n := sub_eq_iff_eq_add_rev.mpr h.symm
   exact Eq.mp (congrArg Int.NonNeg he.symm) (Int.NonNeg.mk n)
 
 theorem leDest {a b : Int} (h : a≤b) : ∃ n : Nat, a+Int.ofNat n=b := by
   change Int.NonNeg (b-a) at h
   obtain ⟨n,hn⟩ := nonnegWitness h
-  exact ⟨n,(sub_eq_iff_eq_add'.mp hn).symm⟩
+  exact ⟨n,(sub_eq_iff_eq_add_rev.mp hn).symm⟩
 
 theorem le_refl (a : Int) : a≤a := leIntro 0 (add_zero a)
 

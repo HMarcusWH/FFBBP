@@ -31,7 +31,7 @@ theorem capNeg {B x : Int} (h : InCap B x) : InCap B (-x) := by
   exact hh
 
 theorem centerSubAdd (a B : Int) : a-(a+B) = -B :=
-  StrictIntArithmetic.sub_eq_iff_eq_add'.mpr (StrictIntArithmetic.add_neg_cancel_right a B).symm
+  StrictIntArithmetic.sub_eq_iff_eq_add_rev.mpr (StrictIntArithmetic.add_neg_cancel_right a B).symm
 
 theorem capInterval (a B t : Int) :
     InCap B (a-t) ↔ InInterval (a-B) (a+B) t := by
@@ -55,7 +55,7 @@ theorem oneCompatibleIff (a B t : Int) :
   constructor
   · intro h
     obtain ⟨b,he,hb⟩ := h
-    have hs : a-t=b := StrictIntArithmetic.sub_eq_iff_eq_add'.mpr he.symm
+    have hs : a-t=b := StrictIntArithmetic.sub_eq_iff_eq_add_rev.mpr he.symm
     apply (capInterval a B t).mp
     rw [hs]
     exact hb
@@ -77,8 +77,8 @@ theorem twoCompatibleIff (a d B C t : Int) :
   · intro h
     obtain ⟨b,c,h1,h2,hb,hc⟩ := h
     refine ⟨(oneCompatibleIff a B t).mp ⟨b,h1,hb⟩, ?_⟩
-    have hb' : a-t=b := StrictIntArithmetic.sub_eq_iff_eq_add'.mpr h1.symm
-    have hc' : d-b=c := StrictIntArithmetic.sub_eq_iff_eq_add'.mpr h2.symm
+    have hb' : a-t=b := StrictIntArithmetic.sub_eq_iff_eq_add_rev.mpr h1.symm
+    have hc' : d-b=c := StrictIntArithmetic.sub_eq_iff_eq_add_rev.mpr h2.symm
     have he : d-(a-t)=c := (congrArg (fun z : Int => d-z) hb').trans hc'
     have hh : InCap C (-(a-d-t)) := by
       rw [← crossOffset a d t, he]

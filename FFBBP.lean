@@ -2279,7 +2279,7 @@ end NormalizedDieGridExample
 #print axioms StrictIntArithmetic.sub_add_cancel
 #print axioms StrictIntArithmetic.sub_zero
 #print axioms StrictIntArithmetic.sub_eq_iff_eq_add
-#print axioms StrictIntArithmetic.sub_eq_iff_eq_add'
+#print axioms StrictIntArithmetic.sub_eq_iff_eq_add_rev
 #print axioms StrictIntArithmetic.sub_eq_zero_of_eq
 #print axioms StrictIntArithmetic.sub_eq_zero
 #print axioms StrictIntArithmetic.sub_sub

@@ -48,7 +48,7 @@ This is a submitted proof-body repair candidate, not an accepted mathematical re
 - `FFBBP.StrictIntArithmetic.sub_add_cancel`
 - `FFBBP.StrictIntArithmetic.sub_zero`
 - `FFBBP.StrictIntArithmetic.sub_eq_iff_eq_add`
-- `FFBBP.StrictIntArithmetic.sub_eq_iff_eq_add'`
+- `FFBBP.StrictIntArithmetic.sub_eq_iff_eq_add_rev`
 - `FFBBP.StrictIntArithmetic.sub_eq_zero_of_eq`
 - `FFBBP.StrictIntArithmetic.sub_eq_zero`
 - `FFBBP.StrictIntArithmetic.sub_sub`
