@@ -1,0 +1,74 @@
+import Init.Data.Int.Order
+import Mathlib.Data.Nat.Basic
+
+/- Diagnostic only: upstream dependencies of the failed signed-integer candidate.
+   These reports do not replace or relax the project's strict named gate. -/
+
+#print axioms Int.neg_le_neg
+#print axioms Int.neg_neg
+#print axioms Int.sub_eq_iff_eq_add'
+#print axioms Int.add_neg_cancel_right
+#print axioms Int.sub_le_of_sub_le
+#print axioms Int.sub_le_sub_left
+#print axioms Int.sub_sub_self
+#print axioms Int.sub_neg
+#print axioms Int.add_comm
+#print axioms Int.sub_add_cancel
+#print axioms Int.neg_sub
+#print axioms Int.add_sub_assoc
+#print axioms Int.sub_sub
+#print axioms Int.le_antisymm
+#print axioms Int.le_total
+#print axioms Int.le_trans
+#print axioms Int.le_refl
+#print axioms Int.le_of_eq
+#print axioms Int.lt_iff_le_and_ne
+#print axioms Int.le_of_lt
+#print axioms Int.sub_le_sub
+#print axioms Int.add_sub_add_left
+#print axioms Int.add_le_add_left
+#print axioms Int.neg_le_zero_iff
+#print axioms Int.two_mul
+#print axioms Int.add_le_add_right
+#print axioms Int.zero_add
+#print axioms Int.sub_eq_zero_of_eq
+#print axioms Int.sub_eq_zero
+#print axioms Int.neg_le_of_neg_le
+#print axioms Int.sub_le_sub_right
+#print axioms Int.add_assoc
+#print axioms Int.add_right_comm
+#print axioms Int.sub_nonneg
+#print axioms Int.add_nonneg
+#print axioms Int.sub_nonneg_of_le
+#print axioms Int.lt_of_not_ge
+#print axioms Int.not_le_of_gt
+#print axioms Int.add_zero
+#print axioms Int.sub_eq_iff_eq_add
+#print axioms Int.neg_add
+#print axioms Int.add_left_cancel
+#print axioms Int.add_right_neg
+#print axioms Int.add_left_neg
+#print axioms Int.neg_add_cancel_right
+#print axioms Int.subNatNat_of_le
+#print axioms Int.subNatNat_of_lt
+#print axioms Int.NonNeg.elim
+#print axioms Int.le.intro
+#print axioms Int.le.dest
+#print axioms Int.le.dest_sub
+#print axioms Int.nonneg_or_nonneg_neg
+#print axioms Int.add_le_add
+#print axioms Int.sub_eq_add_neg
+#print axioms Nat.add_comm
+#print axioms Nat.add_assoc
+#print axioms Nat.add_zero
+#print axioms Nat.zero_add
+#print axioms Nat.succ_add
+#print axioms Nat.succ.inj
+#print axioms Nat.succ_ne_zero
+#print axioms Nat.le_total
+#print axioms Nat.le_of_eq
+#print axioms Nat.le_trans
+#print axioms Nat.le_antisymm
+#print axioms Nat.le_add_right
+#print axioms Nat.zero_le
+#print axioms Nat.two_mul

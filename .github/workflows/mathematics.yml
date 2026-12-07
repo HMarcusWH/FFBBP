@@ -58,6 +58,10 @@ jobs:
           test -s lake-manifest.json
       - name: Obtain Mathlib cache for smoke-test imports
         run: lake exe cache get Mathlib.Data.Nat.Basic
+      - name: Report signed integer primitive dependencies (diagnostic)
+        run: |
+          set -o pipefail
+          lake env lean verification/diagnostics/BATCH12_25_INT_PRIMITIVE_AUDIT.lean 2>&1 | tee int-primitive-audit.log
       - name: Build mathematical library
         run: |
           set -o pipefail
@@ -1033,5 +1037,6 @@ jobs:
             lake-manifest.json
             lean-smoke.log
             lean-build.log
+            int-primitive-audit.log
           if-no-files-found: error
           retention-days: 30
