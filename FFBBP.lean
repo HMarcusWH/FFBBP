@@ -29,6 +29,7 @@ import FFBBP.Foundations.DoubledGridSquaredDistance
 import FFBBP.Foundations.SharedAbsoluteDistance
 import FFBBP.Foundations.TwoLawAbsoluteDistance
 import FFBBP.Foundations.FiniteRareOutlier
+import FFBBP.Foundations.SignedScalarIntervals
 
 namespace FFBBP
 
@@ -2194,5 +2195,57 @@ end NormalizedDieGridExample
 #print axioms FiniteRareOutlier.ratioStrictOfLeStrict
 #print axioms FiniteRareOutlier.positiveTargetStrict
 #print axioms FiniteRareOutlier.rareOutlierObstruction
+
+#print axioms SignedScalarIntervals.capNeg
+#print axioms SignedScalarIntervals.centerSubAdd
+#print axioms SignedScalarIntervals.capInterval
+#print axioms SignedScalarIntervals.sumWitness
+#print axioms SignedScalarIntervals.oneCompatibleIff
+#print axioms SignedScalarIntervals.crossOffset
+#print axioms SignedScalarIntervals.twoCompatibleIff
+#print axioms SignedScalarIntervals.biasCompatibleIff
+#print axioms SignedScalarIntervals.maxEqRight
+#print axioms SignedScalarIntervals.maxEqLeft
+#print axioms SignedScalarIntervals.minEqLeft
+#print axioms SignedScalarIntervals.minEqRight
+#print axioms SignedScalarIntervals.maxLeIff
+#print axioms SignedScalarIntervals.leMinIff
+#print axioms SignedScalarIntervals.intervalIntersection
+#print axioms SignedScalarIntervals.twoIntervalIff
+#print axioms SignedScalarIntervals.biasIntervalIff
+#print axioms SignedScalarIntervals.oneModelCorrespondence
+#print axioms SignedScalarIntervals.twoModelCorrespondence
+#print axioms SignedScalarIntervals.intervalNonempty
+#print axioms SignedScalarIntervals.intervalSingleton
+#print axioms SignedScalarIntervals.singletonCongr
+#print axioms SignedScalarIntervals.intervalAmbiguous
+#print axioms SignedScalarIntervals.intervalDifferenceBound
+#print axioms SignedScalarIntervals.centerWidth
+#print axioms SignedScalarIntervals.oneEndpoints
+#print axioms SignedScalarIntervals.oneDiameter
+#print axioms SignedScalarIntervals.doubleZeroIff
+#print axioms SignedScalarIntervals.oneSingleton
+#print axioms SignedScalarIntervals.absCapIff
+#print axioms SignedScalarIntervals.minSubtract
+#print axioms SignedScalarIntervals.subMax
+#print axioms SignedScalarIntervals.minFourSwap
+#print axioms SignedScalarIntervals.crossPlus
+#print axioms SignedScalarIntervals.crossMinus
+#print axioms SignedScalarIntervals.crossMin
+#print axioms SignedScalarIntervals.twoWidthFormula
+#print axioms SignedScalarIntervals.twoWidthDoubled
+#print axioms SignedScalarIntervals.widthNonnegative
+#print axioms SignedScalarIntervals.endpointsOrdered
+#print axioms SignedScalarIntervals.twoNonempty
+#print axioms SignedScalarIntervals.twoEmpty
+#print axioms SignedScalarIntervals.twoEndpointAttainment
+#print axioms SignedScalarIntervals.twoDiameter
+#print axioms SignedScalarIntervals.minZeroIff
+#print axioms SignedScalarIntervals.widthZeroIff
+#print axioms SignedScalarIntervals.twoSingleton
+#print axioms SignedScalarIntervals.twoAmbiguous
+#print axioms SignedScalarIntervals.zeroCapIff
+#print axioms SignedScalarIntervals.twoZeroAuxiliary
+#print axioms SignedScalarIntervals.twoZeroPrimary
 
 end FFBBP
