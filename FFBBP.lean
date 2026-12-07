@@ -29,6 +29,7 @@ import FFBBP.Foundations.DoubledGridSquaredDistance
 import FFBBP.Foundations.SharedAbsoluteDistance
 import FFBBP.Foundations.TwoLawAbsoluteDistance
 import FFBBP.Foundations.FiniteRareOutlier
+import FFBBP.Foundations.SignedScalarIntervals
 
 namespace FFBBP
 
@@ -2194,5 +2195,124 @@ end NormalizedDieGridExample
 #print axioms FiniteRareOutlier.ratioStrictOfLeStrict
 #print axioms FiniteRareOutlier.positiveTargetStrict
 #print axioms FiniteRareOutlier.rareOutlierObstruction
+
+#print axioms SignedScalarIntervals.capNeg
+#print axioms SignedScalarIntervals.centerSubAdd
+#print axioms SignedScalarIntervals.capInterval
+#print axioms SignedScalarIntervals.sumWitness
+#print axioms SignedScalarIntervals.oneCompatibleIff
+#print axioms SignedScalarIntervals.crossOffset
+#print axioms SignedScalarIntervals.twoCompatibleIff
+#print axioms SignedScalarIntervals.biasCompatibleIff
+#print axioms SignedScalarIntervals.maxEqRight
+#print axioms SignedScalarIntervals.maxEqLeft
+#print axioms SignedScalarIntervals.minEqLeft
+#print axioms SignedScalarIntervals.minEqRight
+#print axioms SignedScalarIntervals.maxLeIff
+#print axioms SignedScalarIntervals.leMinIff
+#print axioms SignedScalarIntervals.intervalIntersection
+#print axioms SignedScalarIntervals.twoIntervalIff
+#print axioms SignedScalarIntervals.biasIntervalIff
+#print axioms SignedScalarIntervals.oneModelCorrespondence
+#print axioms SignedScalarIntervals.twoModelCorrespondence
+#print axioms SignedScalarIntervals.intervalNonempty
+#print axioms SignedScalarIntervals.intervalSingleton
+#print axioms SignedScalarIntervals.singletonCongr
+#print axioms SignedScalarIntervals.intervalAmbiguous
+#print axioms SignedScalarIntervals.intervalDifferenceBound
+#print axioms SignedScalarIntervals.centerWidth
+#print axioms SignedScalarIntervals.oneEndpoints
+#print axioms SignedScalarIntervals.oneDiameter
+#print axioms SignedScalarIntervals.doubleZeroIff
+#print axioms SignedScalarIntervals.oneSingleton
+#print axioms SignedScalarIntervals.absCapIff
+#print axioms SignedScalarIntervals.minSubtract
+#print axioms SignedScalarIntervals.subMax
+#print axioms SignedScalarIntervals.minFourSwap
+#print axioms SignedScalarIntervals.crossPlus
+#print axioms SignedScalarIntervals.crossMinus
+#print axioms SignedScalarIntervals.crossMin
+#print axioms SignedScalarIntervals.twoWidthFormula
+#print axioms SignedScalarIntervals.twoWidthDoubled
+#print axioms SignedScalarIntervals.widthNonnegative
+#print axioms SignedScalarIntervals.endpointsOrdered
+#print axioms SignedScalarIntervals.twoNonempty
+#print axioms SignedScalarIntervals.twoEmpty
+#print axioms SignedScalarIntervals.twoEndpointAttainment
+#print axioms SignedScalarIntervals.twoDiameter
+#print axioms SignedScalarIntervals.minZeroIff
+#print axioms SignedScalarIntervals.widthZeroIff
+#print axioms SignedScalarIntervals.twoSingleton
+#print axioms SignedScalarIntervals.twoAmbiguous
+#print axioms SignedScalarIntervals.zeroCapIff
+#print axioms SignedScalarIntervals.twoZeroAuxiliary
+#print axioms SignedScalarIntervals.twoZeroPrimary
+
+#print axioms StrictIntArithmetic.natRightComm
+#print axioms StrictIntArithmetic.natCancelSuffix
+#print axioms StrictIntArithmetic.eqOfCross
+#print axioms StrictIntArithmetic.balanceSelf
+#print axioms StrictIntArithmetic.balanceUnique
+#print axioms StrictIntArithmetic.balanceChange
+#print axioms StrictIntArithmetic.balanceSubOrdered
+#print axioms StrictIntArithmetic.balanceSubNatNat
+#print axioms StrictIntArithmetic.balanceAddCore
+#print axioms StrictIntArithmetic.balanceAdd
+#print axioms StrictIntArithmetic.posNeg
+#print axioms StrictIntArithmetic.negNegPart
+#print axioms StrictIntArithmetic.balanceNeg
+#print axioms StrictIntArithmetic.add_comm
+#print axioms StrictIntArithmetic.add_assoc
+#print axioms StrictIntArithmetic.add_right_comm
+#print axioms StrictIntArithmetic.add_left_comm
+#print axioms StrictIntArithmetic.add_zero
+#print axioms StrictIntArithmetic.zero_add
+#print axioms StrictIntArithmetic.neg_neg
+#print axioms StrictIntArithmetic.subNatNatSelf
+#print axioms StrictIntArithmetic.add_right_neg
+#print axioms StrictIntArithmetic.add_left_neg
+#print axioms StrictIntArithmetic.add_neg_cancel_right
+#print axioms StrictIntArithmetic.neg_add_cancel_right
+#print axioms StrictIntArithmetic.neg_add_cancel_left
+#print axioms StrictIntArithmetic.add_left_cancel
+#print axioms StrictIntArithmetic.neg_add
+#print axioms StrictIntArithmetic.sub_add_cancel
+#print axioms StrictIntArithmetic.sub_zero
+#print axioms StrictIntArithmetic.sub_eq_iff_eq_add
+#print axioms StrictIntArithmetic.sub_eq_iff_eq_add_rev
+#print axioms StrictIntArithmetic.sub_eq_zero_of_eq
+#print axioms StrictIntArithmetic.sub_eq_zero
+#print axioms StrictIntArithmetic.sub_sub
+#print axioms StrictIntArithmetic.sub_sub_self
+#print axioms StrictIntArithmetic.sub_neg
+#print axioms StrictIntArithmetic.neg_sub
+#print axioms StrictIntArithmetic.add_sub_assoc
+#print axioms StrictIntArithmetic.add_sub_add_left
+#print axioms StrictIntArithmetic.two_mul
+#print axioms StrictIntArithmetic.nonnegWitness
+#print axioms StrictIntArithmetic.leIntro
+#print axioms StrictIntArithmetic.leDest
+#print axioms StrictIntArithmetic.le_refl
+#print axioms StrictIntArithmetic.le_of_eq
+#print axioms StrictIntArithmetic.le_trans
+#print axioms StrictIntArithmetic.le_total
+#print axioms StrictIntArithmetic.le_antisymm
+#print axioms StrictIntArithmetic.add_le_add_left
+#print axioms StrictIntArithmetic.add_le_add_right
+#print axioms StrictIntArithmetic.add_le_add
+#print axioms StrictIntArithmetic.neg_le_neg
+#print axioms StrictIntArithmetic.neg_le_of_neg_le
+#print axioms StrictIntArithmetic.neg_le_zero_iff
+#print axioms StrictIntArithmetic.sub_le_sub_left
+#print axioms StrictIntArithmetic.sub_le_sub_right
+#print axioms StrictIntArithmetic.sub_le_sub
+#print axioms StrictIntArithmetic.sub_le_of_sub_le
+#print axioms StrictIntArithmetic.add_nonneg
+#print axioms StrictIntArithmetic.sub_nonneg
+#print axioms StrictIntArithmetic.sub_nonneg_of_le
+#print axioms StrictIntArithmetic.lt_iff_le_and_ne
+#print axioms StrictIntArithmetic.le_of_lt
+#print axioms StrictIntArithmetic.lt_of_not_ge
+#print axioms StrictIntArithmetic.not_le_of_gt
 
 end FFBBP
