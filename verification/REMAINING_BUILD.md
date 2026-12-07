@@ -2,7 +2,7 @@
 
 ## G63–G149 planning update · 6 December 2026
 
-The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Batch 12.20, the common doubled-grid M01.03/M10.01 correspondence, is now accepted and reconciled. G68 is accepted within the finite shared-law scope of Batch 12.21. G69 remains a separate proposed statement under documentary review.
+The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Batch 12.20, the common doubled-grid M01.03/M10.01 correspondence, is now accepted and reconciled. G68 is accepted within the finite shared-law scope of Batch 12.21 and G69 within the finite two-law scope of Batch 12.22. Both native replays are reconciled. Batch 12.23 consolidated correspondence review is complete; next proposed standalone statement assessment is G95.
 
 ## Historical roadmap after Batch 9 R1
 
@@ -232,3 +232,11 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.21 final acceptance — 2026-12-06
 
 [G68 finite shared-law absolute-distance acceptance](BATCH12_21_SHARED_ABSOLUTE_DISTANCE.md): PR35 merged and main replay passed; 857 unique exact named empty-axiom reports, 121 Python methods and 202 native build jobs. Three evidence archives rehashed and CRC checked, prior 845-report prefix and dependency manifest byte-identical; candidate, tested PR and actual merge trees identical. Twelve declarations establish the stated standalone natural-coordinate arithmetic and normalized shared-law absolute-distance bound. G69's distinct two-law statement remains unproved as a named result in this review. The common-law assumption is explicit; unrestricted real-valued claims, independent review and broader analytical obligations remain open. Historical M-series review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.22 final acceptance — 2026-12-07
+
+[G69 finite two-law absolute-distance acceptance](BATCH12_22_TWO_LAW_ABSOLUTE_DISTANCE.md): PR #36 merged and main replay passed; 871 unique exact named empty-axiom reports, 122 Python methods and 203 native build jobs. Three evidence archives freshly rehashed and CRC checked, prior 857-report prefix and dependency manifest byte-identical; candidate, tested PR preview and actual merge contents identical. Fourteen declarations establish the finite natural-coordinate two-law absolute-distance bound, overlap complement identity, unscaled expectation and threshold invariance under full finite-law agreement, and equal-law threshold correspondence. G68 and G69 are accepted within their stated finite scopes. General real-valued and measure-theoretic extensions, independent review/reproduction, licensing and release authorization remain outstanding. Historical M-series review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.23 consolidated review — 2026-12-07
+
+[Consolidated G68–G69 statement review](BATCH12_23_G68_G69_CONSOLIDATED_REVIEW.md) is complete within the declared finite natural-coordinate scopes. No additional theorem or native run is claimed. Next standalone mathematical statement review: G95. Broader analytical and independent assurance obligations remain open.

@@ -44,3 +44,7 @@ For G69, the reviewed statements `FiniteSupport.commonCountWeighted`, `FiniteSup
 The two-law conclusion remains proposed, not accepted. Any standalone mathematical assessment must keep finite normalization, coordinate domain, positive-mass assumptions, law agreement, and the difference between lower bounds and attained equalities explicit. General real-valued and measure-theoretic extensions remain separate.
 
 **Disposition:** G68 finite correspondence accepted; G69 statement/evidence review updated; no new proof, executable source, regression method, native run, applied construction or operational qualification added. Strict foundation and publication policies are unchanged.
+
+## Batch 12.22 acceptance and Batch 12.23 consolidated review
+
+Date: 2026-12-07. The earlier candidate dispositions above are historical. The [G69 acceptance record](BATCH12_22_TWO_LAW_ABSOLUTE_DISTANCE.md) establishes the finite two-law correspondence, normalized overlap complement, unscaled expectation agreement, threshold invariance and equal-law threshold correspondence. Both native runs passed all 871 exact named reports, 122 regression methods and 203 build jobs; the permanent evidence is reconciled. The [consolidated review](BATCH12_23_G68_G69_CONSOLIDATED_REVIEW.md) records the correspondence of the two accepted finite statements and their limits. The review does not add a separately named specialization theorem, unrestricted real-valued or measure-theoretic statements, or independent qualification. Next proposed mathematical statement review: G95.

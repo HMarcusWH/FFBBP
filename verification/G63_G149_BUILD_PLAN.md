@@ -49,3 +49,11 @@ The [remaining build roadmap](REMAINING_BUILD.md) carries real-valued laws in Ba
 ## Status overlay — Batch 12.21
 
 [Batch 12.21](BATCH12_21_SHARED_ABSOLUTE_DISTANCE.md) has been merged, replayed and reconciled (857 named empty-axiom reports, 121 regression methods, 202 native build jobs). G68 is accepted within its declared finite shared-law scope. G69 remains a separate open statement; its current evidence boundary is recorded in the [statement review](G68_G69_STATEMENT_REVIEW.md#batch-1221-evidence-overlay-and-g69-review). The earlier planning snapshots and crosswalk remain historical. No new proof or application is admitted by this overlay.
+
+## Batch 12.22 final acceptance — 2026-12-07
+
+[G69 finite two-law absolute-distance acceptance](BATCH12_22_TWO_LAW_ABSOLUTE_DISTANCE.md): PR #36 merged and main replay passed; 871 unique exact named empty-axiom reports, 122 Python methods and 203 native build jobs. Three evidence archives freshly rehashed and CRC checked, prior 857-report prefix and dependency manifest byte-identical; candidate, tested PR preview and actual merge contents identical. Fourteen declarations establish the finite natural-coordinate two-law absolute-distance bound, overlap complement identity, unscaled expectation and threshold invariance under full finite-law agreement, and equal-law threshold correspondence. G68 and G69 are accepted within their stated finite scopes. General real-valued and measure-theoretic extensions, independent review/reproduction, licensing and release authorization remain outstanding. Historical M-series review sets, frozen RC1, strict policy and publication boundaries are unchanged.
+
+## Batch 12.23 consolidated review — 2026-12-07
+
+[Consolidated G68–G69 statement review](BATCH12_23_G68_G69_CONSOLIDATED_REVIEW.md) is complete within the declared finite natural-coordinate scopes. No additional theorem or native run is claimed. Next standalone mathematical statement review: G95. Broader analytical and independent assurance obligations remain open.

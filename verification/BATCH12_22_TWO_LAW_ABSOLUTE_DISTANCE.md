@@ -28,3 +28,21 @@ The appended isolated Python method passed under Python 3.13.5 in 0.157 seconds.
 Static checks recover the predecessor root, workflow and Python text exactly after removal of the additions and restoration of the inventory label. All 871 ordered root and workflow names agree, with the original 857-name prefix intact; 122 Python test methods are present. No existing source statement or proof body, frozen RC1, dependency manifest or evidence report has been edited. The workflow retains its existing exact empty-axiom checks.
 
 **Native candidate status: pending.** Lean and Lake are unavailable in the local container. Hosted CI must check all 871 named declarations and 122 regression methods; the actual native build job count is to be recorded from the run, not assumed. Inspect source identity, original logs, archive bytes and the predecessor report prefix before merge; main replay and permanent evidence reconciliation are required before acceptance. Independent review/reproduction, broader analytical obligations, licensing and release authorization remain separate.
+
+## Final acceptance — 2026-12-07
+
+**Accepted, merged and main replay reconciled within the standalone finite natural-coordinate two-law scope only.** [PR #36](https://github.com/HMarcusWH/FFBBP/pull/36) passed [PR run 47707795859](https://github.com/HMarcusWH/FFBBP/actions/runs/47707795859) and merged at `013ec162891e63354e23749f3377262f32175706`. [Main run 47712014100](https://github.com/HMarcusWH/FFBBP/actions/runs/47712014100) passed both jobs: 871 unique exact named empty-axiom reports, 122 regression methods and 203 native build jobs. Main Python job 146279655633 ran 122 tests in 1.424 s (OK); Lean job 146279655385 completed 203 jobs. The ordered root/workflow inventories and first report blocks in both native logs agree exactly; no missing or unexpected names. Both Lean build logs retain 54 nonblocking warnings.
+
+Candidate `c95139c51eab8ff04c4b0bef96d04835feba7c53`, tested PR merge preview `475692f859304ff95180c14485ef6da5e5597eb1`, and actual main merge were compared directly. Both candidate-to-preview and candidate-to-main comparisons report zero changed files. The original source candidate passed without proof repairs.
+
+The three original archives were freshly downloaded, locally rehashed, CRC checked and compared; each contains exactly the expected three members.
+
+| Archive | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Batch 12.21 main 16006658494 | 18306 | c49f58e4bbaae064579c688e49424de856ed4b05267c09d75f21660f27c571d5 |
+| Batch 12.22 PR 16013385969 | 18553 | c857e55ca9e13b76cefa9f034052ff6cc05bd4df850b9d8e78423b5777c37a54 |
+| Batch 12.22 main 16016194404 | 18547 | f7665064cd632947b60763af393f04c9d265f26763efce60ff5f36c5b54e2e39 |
+
+All manifests are identical (3,123 bytes; SHA-256 `4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a`; Git blob `d0d5afd6f802f8159255011089485e0806a64fc1`). The PR and main reports are identical (66,926 bytes; SHA-256 `1c72b131ea501e3df2b341451a030b7b5e551de6ccca1c0612e6b4a42aa985db`; Git blob `5879cb9274734f8ad584615617c1cf0f9221f699`). The previous 65,779-byte, 857-line report is the exact byte prefix. The [permanent report](evidence/BATCH12_22_AXIOM_REPORT.txt) matches the archived bytes by Git blob identity.
+
+The fourteen named propositions are accepted in their declared finite scopes; the earlier candidate-only status is superseded. No broader statistical, real-valued or measure-theoretic result, operational capability, policy change, redistribution license or release authorization is established. The prior isolated-run paragraph is historical candidate evidence; final acceptance relies on the native runs and directly inspected archives. Independent native reproduction and mathematical review remain outstanding. See the [consolidated statement review](BATCH12_23_G68_G69_CONSOLIDATED_REVIEW.md).
