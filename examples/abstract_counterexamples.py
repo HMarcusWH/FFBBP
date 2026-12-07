@@ -2562,5 +2562,54 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(counts,[48,336,6672,1638])
 
 
+    def test_b12_25_signed_scalar_intervals(self):
+        from itertools import product
+        counts = [0, 0, 0, 0, 0, 0, 0]
+        classes = [0, 0, 0]
+        for a, B in product(range(-8,9), range(6)):
+            vals = {a-b for b in range(-B,B+1)}
+            self.assertEqual(vals, set(range(a-B,a+B+1)))
+            self.assertEqual(max(vals)-min(vals), 2*B)
+            self.assertEqual(len(vals)==1, B==0)
+            counts[0] += 1
+            for t in range(-15,16):
+                self.assertEqual(t in vals, a-B <= t <= a+B)
+                counts[1] += 1
+        for a,d,B,C in product(range(-8,9),range(-8,9),range(6),range(6)):
+            bs = {b for b,c in product(range(-B,B+1),range(-C,C+1)) if b+c==d}
+            vals = {a-b for b in bs}
+            L,U = max(a-B,a-d-C),min(a+B,a-d+C)
+            self.assertEqual(bs,set(range(max(-B,d-C),min(B,d+C)+1)))
+            self.assertEqual(vals,set(range(L,U+1)))
+            self.assertEqual(bool(vals), abs(d)<=B+C)
+            self.assertEqual(not vals, L>U)
+            counts[2] += 1
+            if vals:
+                self.assertEqual((min(vals),max(vals)),(L,U))
+                self.assertEqual(U-L,min(2*B,2*C,B+C-abs(d)))
+                self.assertEqual(len(vals)==1, B==0 or C==0 or abs(d)==B+C)
+                classes[1 if L==U else 2] += 1
+            else:
+                classes[0] += 1
+            for t in range(-15,16):
+                self.assertEqual(t in vals,L<=t<=U)
+                counts[3] += 1
+            for t in vals:
+                b,c = a-t,d-(a-t)
+                self.assertEqual(t+b,a)
+                self.assertEqual(b+c,d)
+                self.assertLessEqual(abs(b),B)
+                self.assertLessEqual(abs(c),C)
+                counts[4] += 1
+            if C==0:
+                self.assertEqual(vals,{a-d} if abs(d)<=B else set())
+                counts[5] += 1
+            if B==0:
+                self.assertEqual(vals,{a} if abs(d)<=C else set())
+                counts[6] += 1
+        self.assertEqual(counts,[102,3162,10404,322524,21862,1734,1734])
+        self.assertEqual(classes,[3808,1955,4641])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
