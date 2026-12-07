@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 871 named declarations and their axiom reports
+      - name: Check 898 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -938,7 +938,34 @@ jobs:
             FFBBP.TwoLawAbsoluteDistance.expectationLawAgree \
             FFBBP.TwoLawAbsoluteDistance.overlapRatioCongr \
             FFBBP.TwoLawAbsoluteDistance.distanceBoundCongr \
-            FFBBP.TwoLawAbsoluteDistance.equalLawDistanceBound
+            FFBBP.TwoLawAbsoluteDistance.equalLawDistanceBound \
+            FFBBP.FiniteRareOutlier.rareMass \
+            FFBBP.FiniteRareOutlier.rareFirstMoment \
+            FFBBP.FiniteRareOutlier.rareSecondMoment \
+            FFBBP.FiniteRareOutlier.rareMean \
+            FFBBP.FiniteRareOutlier.rareVarianceNumerator \
+            FFBBP.FiniteRareOutlier.rareVariance \
+            FFBBP.FiniteRareOutlier.mapAtomsAppend \
+            FFBBP.FiniteRareOutlier.scaleWordRow \
+            FFBBP.FiniteRareOutlier.scaleWordProduct \
+            FFBBP.FiniteRareOutlier.rareWordAtoms \
+            FFBBP.FiniteRareOutlier.rareWordMass \
+            FFBBP.FiniteRareOutlier.scaleReflectZero \
+            FFBBP.FiniteRareOutlier.scaleZeroWord \
+            FFBBP.FiniteRareOutlier.scaleWordReflectZero \
+            FFBBP.FiniteRareOutlier.scaleWordZeroDecision \
+            FFBBP.FiniteRareOutlier.rareZeroWordCount \
+            FFBBP.FiniteRareOutlier.rareZeroWordProbability \
+            FFBBP.FiniteRareOutlier.rareWordVariation \
+            FFBBP.FiniteRareOutlier.binaryOneCountVariation \
+            FFBBP.FiniteRareOutlier.rareWordVariationBound \
+            FFBBP.FiniteRareOutlier.pointEventZero \
+            FFBBP.FiniteRareOutlier.rareExcludedEventBound \
+            FFBBP.FiniteRareOutlier.boundedZeroExclusion \
+            FFBBP.FiniteRareOutlier.rareCoverageBound \
+            FFBBP.FiniteRareOutlier.ratioStrictOfLeStrict \
+            FFBBP.FiniteRareOutlier.positiveTargetStrict \
+            FFBBP.FiniteRareOutlier.rareOutlierObstruction
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
