@@ -2,7 +2,7 @@
 
 ## G63–G149 planning update · 6 December 2026
 
-The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Batch 12.20, the common doubled-grid M01.03/M10.01 correspondence, is now accepted and reconciled. G68 is accepted within the finite shared-law scope of Batch 12.21 and G69 within the finite two-law scope of Batch 12.22. Both native replays are reconciled. Batch 12.23 consolidated correspondence review is complete; next proposed standalone statement assessment is G95.
+The [mathematical build plan](G63_G149_BUILD_PLAN.md) and [87-round crosswalk](../archive-index/G63_G149_CROSSWALK.csv) record the proposed proof order and acceptance criteria. [PR #33](https://github.com/HMarcusWH/FFBBP/pull/33) for M01.03 is merged, replayed and reconciled. Batch 12.20, the common doubled-grid M01.03/M10.01 correspondence, is now accepted and reconciled. G68 is accepted within the finite shared-law scope of Batch 12.21 and G69 within the finite two-law scope of Batch 12.22. Both native replays are reconciled. Batch 12.23 consolidated correspondence review is complete and Batch 12.24 G95 has passed native replay and reconciliation. Next proposed standalone statement assessment is G84–G86 scalar identified sets.
 
 ## Historical roadmap after Batch 9 R1
 
@@ -240,3 +240,7 @@ The 11D.3 main replay passed and is reconciled. [11D.4 fixed bivariate examples 
 ## Batch 12.23 consolidated review — 2026-12-07
 
 [Consolidated G68–G69 statement review](BATCH12_23_G68_G69_CONSOLIDATED_REVIEW.md) is complete within the declared finite natural-coordinate scopes. No additional theorem or native run is claimed. Next standalone mathematical statement review: G95. Broader analytical and independent assurance obligations remain open.
+
+## Batch 12.24 final acceptance — 2026-12-07
+
+[G95 finite rare-outlier acceptance](BATCH12_24_FINITE_RARE_OUTLIER.md): PR #37 merged and main replay passed; 898 unique exact named empty-axiom reports, 123 Python methods and 204 native build jobs. Three evidence archives freshly rehashed and CRC checked, prior 871-report prefix and dependency manifest byte-identical; candidate, tested PR preview and actual merge contents identical. Twenty-seven named declarations establish the scoped finite natural-coordinate rare-outlier correspondence, including actual independent word-law atoms, exact finite moments, zero-word probability, point-law total variation, and the strict positive-target statement under its explicit bounded-membership hypothesis. The general real-valued, randomized, sequential and asymptotic statements remain outside the checked scope. Independent review/reproduction, licensing and release authorization remain outstanding. Historical M-series review sets, frozen RC1, strict policy and publication boundaries are unchanged. Next proposed standalone mathematical statement review: G84–G86 scalar identified sets.
