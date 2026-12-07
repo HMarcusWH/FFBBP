@@ -39,11 +39,13 @@ theorem eqOfCross {x y : Int}
     | ofNat b =>
       exact congrArg Int.ofNat h
     | negSucc b =>
-      exact False.elim (Nat.succ_ne_zero (a+b) h)
+      exact False.elim (Eq.mp (congrArg (fun z : Nat =>
+        match z with | 0 => False | Nat.succ _ => True) h) True.intro)
   | negSucc a =>
     cases y with
     | ofNat b =>
-      exact False.elim (Nat.succ_ne_zero (b+a) h.symm)
+      exact False.elim (Eq.mp (congrArg (fun z : Nat =>
+        match z with | 0 => False | Nat.succ _ => True) h.symm) True.intro)
     | negSucc b =>
       change 0+Nat.succ b=0+Nat.succ a at h
       have hh := (Nat.zero_add (Nat.succ b)).symm.trans
@@ -423,7 +425,8 @@ theorem lt_iff_le_and_ne {a b : Int} : a<b ↔ a≤b ∧ a≠b := by
     intro hab
     have hz : Int.ofNat (Nat.succ n)=(0:Int) :=
       add_left_cancel (he.trans (hab.symm.trans (add_zero a).symm))
-    exact Nat.succ_ne_zero n (Int.ofNat.inj hz)
+    exact Eq.mp (congrArg (fun z : Nat =>
+      match z with | 0 => False | Nat.succ _ => True) (Int.ofNat.inj hz)) True.intro
   · intro h
     obtain ⟨n,hn⟩ := leDest h.1
     cases n with

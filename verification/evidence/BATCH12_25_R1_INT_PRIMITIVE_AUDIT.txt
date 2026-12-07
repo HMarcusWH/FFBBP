@@ -1,0 +1,68 @@
+'Int.neg_le_neg' depends on axioms: [propext]
+'Int.neg_neg' does not depend on any axioms
+'Int.sub_eq_iff_eq_add'' depends on axioms: [propext]
+'Int.add_neg_cancel_right' depends on axioms: [propext]
+'Int.sub_le_of_sub_le' depends on axioms: [propext]
+'Int.sub_le_sub_left' depends on axioms: [propext]
+'Int.sub_sub_self' depends on axioms: [propext]
+'Int.sub_neg' depends on axioms: [propext]
+'Int.add_comm' depends on axioms: [propext]
+'Int.sub_add_cancel' depends on axioms: [propext]
+'Int.neg_sub' depends on axioms: [propext]
+'Int.add_sub_assoc' depends on axioms: [propext]
+'Int.sub_sub' depends on axioms: [propext]
+'Int.le_antisymm' depends on axioms: [propext]
+'Int.le_total' depends on axioms: [propext]
+'Int.le_trans' depends on axioms: [propext]
+'Int.le_refl' depends on axioms: [propext]
+'Int.le_of_eq' depends on axioms: [propext]
+'Int.lt_iff_le_and_ne' depends on axioms: [propext]
+'Int.le_of_lt' depends on axioms: [propext]
+'Int.sub_le_sub' depends on axioms: [propext]
+'Int.add_sub_add_left' depends on axioms: [propext]
+'Int.add_le_add_left' depends on axioms: [propext]
+'Int.neg_le_zero_iff' depends on axioms: [propext]
+'Int.two_mul' depends on axioms: [propext]
+'Int.add_le_add_right' depends on axioms: [propext]
+'Int.zero_add' depends on axioms: [propext]
+'Int.sub_eq_zero_of_eq' depends on axioms: [propext]
+'Int.sub_eq_zero' depends on axioms: [propext]
+'Int.neg_le_of_neg_le' depends on axioms: [propext]
+'Int.sub_le_sub_right' depends on axioms: [propext]
+'Int.add_assoc' depends on axioms: [propext]
+'Int.add_right_comm' depends on axioms: [propext]
+'Int.sub_nonneg' depends on axioms: [propext]
+'Int.add_nonneg' depends on axioms: [propext]
+'Int.sub_nonneg_of_le' depends on axioms: [propext]
+'Int.lt_of_not_ge' depends on axioms: [propext]
+'Int.not_le_of_gt' depends on axioms: [propext]
+'Int.add_zero' does not depend on any axioms
+'Int.sub_eq_iff_eq_add' depends on axioms: [propext]
+'Int.neg_add' depends on axioms: [propext]
+'Int.add_left_cancel' depends on axioms: [propext]
+'Int.add_right_neg' depends on axioms: [propext]
+'Int.add_left_neg' depends on axioms: [propext]
+'Int.neg_add_cancel_right' depends on axioms: [propext]
+'Int.subNatNat_of_le' depends on axioms: [propext]
+'Int.subNatNat_of_lt' depends on axioms: [propext]
+'Int.NonNeg.elim' does not depend on any axioms
+'Int.le.intro' depends on axioms: [propext]
+'Int.le.dest' depends on axioms: [propext]
+'Int.le.dest_sub' does not depend on any axioms
+'Int.nonneg_or_nonneg_neg' does not depend on any axioms
+'Int.add_le_add' depends on axioms: [propext]
+'Int.sub_eq_add_neg' does not depend on any axioms
+'Nat.add_comm' does not depend on any axioms
+'Nat.add_assoc' does not depend on any axioms
+'Nat.add_zero' does not depend on any axioms
+'Nat.zero_add' does not depend on any axioms
+'Nat.succ_add' does not depend on any axioms
+'Nat.succ.inj' does not depend on any axioms
+'Nat.succ_ne_zero' depends on axioms: [propext]
+'Nat.le_total' does not depend on any axioms
+'Nat.le_of_eq' does not depend on any axioms
+'Nat.le_trans' does not depend on any axioms
+'Nat.le_antisymm' does not depend on any axioms
+'Nat.le_add_right' does not depend on any axioms
+'Nat.zero_le' does not depend on any axioms
+'Nat.two_mul' does not depend on any axioms
