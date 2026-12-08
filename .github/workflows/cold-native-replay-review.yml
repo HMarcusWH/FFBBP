@@ -1,0 +1,183 @@
+name: Review only - cache-disabled native replay
+
+on:
+  push:
+    branches: ['review/batch12-37-cold-native-replay']
+
+permissions:
+  contents: read
+
+jobs:
+  cold-replay:
+    name: Fresh mathematical source rebuild
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LAKE_NO_CACHE: 'true'
+      LAKE_ARTIFACT_CACHE: 'false'
+      LAKE_RESTORE_ARTIFACTS: 'false'
+      LAKE_CACHE_DIR: ''
+      LEAN_PATH: ''
+      LEAN_SRC_PATH: ''
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify clean checkout and exact accepted inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse 47d7075eb5704debb8f5a458abae20e431763ee4^{tree})" = "5c0028f97585351d8604110c0b97fda9c2197f6d"
+          git diff --exit-code 47d7075eb5704debb8f5a458abae20e431763ee4 HEAD -- FFBBP.lean FFBBP examples/abstract_counterexamples.py lakefile.toml lake-manifest.json lean-toolchain .github/workflows/mathematics.yml verification/diagnostics/BATCH12_25_INT_PRIMITIVE_AUDIT.lean verification/diagnostics/BATCH12_27_FIXED_EVENT_AXIOM_AUDIT.lean
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test ! -e .lake
+          test -z "$(git ls-files '*.olean' '*.ilean' '*.olean.private' '*.olean.server')"
+          test "$(git rev-parse HEAD:verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt)" = "99cf16fb5421dbd67970988e8804d811b96617b4"
+          test "$(git rev-parse HEAD:verification/evidence/BATCH12_25_R1_INT_PRIMITIVE_AUDIT.txt)" = "c7b23a11d46b37389d503144da50a1644d18bba3"
+          test "$(git rev-parse HEAD:verification/evidence/BATCH12_27_R3_FIXED_EVENT_DIAGNOSTIC.txt)" = "ad6b757ee2d722fc4fa9d32b996722335133a19c"
+          test "$(git rev-parse HEAD:verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log)" = "b5af8ae27aec696e6d4b6eac240c6ce0362477e9"
+          test "$(git rev-parse HEAD:verification/evidence/BATCH12_36_ENVIRONMENT_SUMMARY.json)" = "4e3bdd801c76c880b845911b0444853b18f9edfb"
+          test "$(git rev-parse HEAD:verification/evidence/BATCH12_36_DEPENDENCY_REVISIONS.json)" = "1c93f9d09390f90a8c98e9f47e801a25e634043f"
+          test "$(git rev-parse HEAD:verification/diagnostics/BATCH12_36_ENVIRONMENT_AUDIT.lean)" = "688d912791a91bf0e45e59aad71c5f6cd176e276"
+          test "$(git rev-parse HEAD:verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py)" = "f937a71ed3dfd37572a2755741d6751a727ab1f1"
+          export ELAN_HOME="$RUNNER_TEMP/ffbbp-12-37-elan"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/ffbbp-12-37-xdg-cache"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/ffbbp-12-37-mathlib-cache"
+          test ! -e "$ELAN_HOME"
+          test ! -e "$XDG_CACHE_HOME"
+          test ! -e "$MATHLIB_CACHE_DIR"
+          mkdir -p "$XDG_CACHE_HOME" "$MATHLIB_CACHE_DIR"
+          printf 'ELAN_HOME=%s\nXDG_CACHE_HOME=%s\nMATHLIB_CACHE_DIR=%s\n' "$ELAN_HOME" "$XDG_CACHE_HOME" "$MATHLIB_CACHE_DIR" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import json, os, pathlib, platform, subprocess
+          keys = ["LAKE_NO_CACHE", "LAKE_ARTIFACT_CACHE", "LAKE_RESTORE_ARTIFACTS", "LAKE_CACHE_DIR", "LEAN_PATH", "LEAN_SRC_PATH"]
+          values = {k: os.environ.get(k) for k in keys}
+          assert list(values.values()) == ["true", "false", "false", "", "", ""]
+          receipt = {"source_head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                     "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+                     "accepted_source": "47d7075eb5704debb8f5a458abae20e431763ee4", "clean_checkout": True,
+                     "initial_lake_directory_absent": True, "tracked_lean_binary_artifacts_absent": True,
+                     "fresh_toolchain_and_cache_paths": True, "cache_environment": values,
+                     "runner": platform.platform(), "toolchain_distribution": "official prebuilt release",
+                     "scope": "project-controlled hosted source rebuild; not independent reproduction"}
+          pathlib.Path("cold-preflight.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Install pinned release toolchain
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh -o "$RUNNER_TEMP/ffbbp-12-37-elan-init.sh"
+          sh "$RUNNER_TEMP/ffbbp-12-37-elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          { "$ELAN_HOME/bin/lean" --version; "$ELAN_HOME/bin/lake" --version; } | tee cold-toolchain.log
+          grep -F 'Lean (version 4.35.0,' cold-toolchain.log
+          grep -F 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc' cold-toolchain.log
+      - name: Build mathematical library from sources with caches disabled
+        run: |
+          set -euo pipefail
+          test ! -e .lake
+          test -s lake-manifest.json
+          test -z "$(find "$MATHLIB_CACHE_DIR" -mindepth 1 -print -quit)"
+          test "$LAKE_NO_CACHE" = true
+          test "$LAKE_ARTIFACT_CACHE" = false
+          test "$LAKE_RESTORE_ARTIFACTS" = false
+          test -z "$LAKE_CACHE_DIR"
+          lake --no-cache build FFBBP 2>&1 | tee cold-lean-build.log
+          git diff --exit-code -- lake-manifest.json
+      - name: Verify pinned dependency source revisions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          packages = json.loads(pathlib.Path("lake-manifest.json").read_text())["packages"]
+          assert len(packages) == 9
+          results = []
+          for p in packages:
+              got = subprocess.check_output(["git", "-C", ".lake/packages/" + p["name"], "rev-parse", "HEAD"], text=True).strip()
+              results.append({"name": p["name"], "expected": p["rev"], "observed": got})
+          pathlib.Path("cold-dependencies.json").write_text(json.dumps(results, indent=2) + "\n")
+          assert all(r["expected"] == r["observed"] for r in results)
+          PY
+          cmp cold-dependencies.json verification/evidence/BATCH12_36_DEPENDENCY_REVISIONS.json
+      - name: Replay both accepted primitive diagnostics
+        run: |
+          set -euo pipefail
+          lake --no-cache env lean verification/diagnostics/BATCH12_25_INT_PRIMITIVE_AUDIT.lean 2>&1 | tee cold-int-primitive-audit.log
+          cmp cold-int-primitive-audit.log verification/evidence/BATCH12_25_R1_INT_PRIMITIVE_AUDIT.txt
+          lake --no-cache env lean verification/diagnostics/BATCH12_27_FIXED_EVENT_AXIOM_AUDIT.lean 2>&1 | tee cold-fixed-event-audit.log
+          cmp cold-fixed-event-audit.log verification/evidence/BATCH12_27_R3_FIXED_EVENT_DIAGNOSTIC.txt
+      - name: Reproduce all 1075 strict named reports
+        run: |
+          set -euo pipefail
+          lake --no-cache env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee cold-lean-smoke.log
+          cmp cold-lean-smoke.log verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt
+      - name: Reproduce full visible native environment inventory
+        run: |
+          set -euo pipefail
+          lake --no-cache env lean verification/diagnostics/BATCH12_36_ENVIRONMENT_AUDIT.lean 2>&1 | tee cold-environment-audit.log
+          python3 verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py . cold-environment-audit.log cold-environment-summary.json
+          cmp cold-environment-summary.json verification/evidence/BATCH12_36_ENVIRONMENT_SUMMARY.json
+          python3 - <<'PY'
+          import json, pathlib
+          def read(path):
+              rows, modules, complete = [], [], []
+              for line in pathlib.Path(path).read_text().splitlines():
+                  if line.startswith("FFBBP_ENV_ROW "):
+                      rows.append(json.loads(line.removeprefix("FFBBP_ENV_ROW ")))
+                  elif line.startswith("FFBBP_ENV_MODULE "):
+                      modules.append(json.loads(line.removeprefix("FFBBP_ENV_MODULE ")))
+                  elif line.startswith("FFBBP_ENV_COMPLETE "):
+                      complete.append(int(line.removeprefix("FFBBP_ENV_COMPLETE ")))
+              assert len(rows) == len({r["name"] for r in rows}) == 2365
+              assert len(modules) == len(set(modules)) == 49
+              assert complete == [2365]
+              return sorted(modules), sorted(rows, key=lambda r: r["name"])
+          assert read("cold-environment-audit.log") == read("verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log")
+          print("PASS: all 2365 visible constant records and 49 owning modules match")
+          PY
+      - name: Reproduce the full original Python regression suite
+        run: |
+          set -euo pipefail
+          python3 --version | tee cold-python-version.log
+          python3 -I -B examples/abstract_counterexamples.py 2>&1 | tee cold-python.log
+          python3 - <<'PY'
+          import pathlib, re
+          source = pathlib.Path("examples/abstract_counterexamples.py").read_text()
+          log = pathlib.Path("cold-python.log").read_text()
+          names = re.findall(r"^\s*def (test_\w+)\(", source, re.M)
+          passed = re.findall(r"^(test_\w+) \(__main__\.AbstractCounterexamples\.\1\) \.\.\. ok$", log, re.M)
+          assert len(names) == len(set(names)) == len(passed) == 126
+          assert sorted(names) == sorted(passed)
+          assert re.search(r"^Ran 126 tests in [\d.]+s$", log, re.M)
+          assert log.rstrip().endswith("\nOK")
+          print("PASS: 126 unique original regression methods")
+          PY
+      - name: Recheck accepted inputs and record completed replay
+        run: |
+          set -euo pipefail
+          git diff --exit-code 47d7075eb5704debb8f5a458abae20e431763ee4 HEAD -- FFBBP.lean FFBBP examples/abstract_counterexamples.py lakefile.toml lake-manifest.json lean-toolchain .github/workflows/mathematics.yml
+          git diff --exit-code HEAD -- FFBBP.lean FFBBP examples/abstract_counterexamples.py lakefile.toml lake-manifest.json lean-toolchain .github/workflows/mathematics.yml verification/diagnostics
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          files = sorted([*pathlib.Path(".").glob("cold-*.log"), *pathlib.Path(".").glob("cold-*.json"), pathlib.Path("lake-manifest.json")])
+          records = []
+          for f in files:
+              data = f.read_bytes()
+              records.append({"path": f.name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                              "git_blob": hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()})
+          receipt = {"status": "PASS_CACHE_DISABLED_HOSTED_REPLAY", "files": records,
+                     "independent_third_party_attestation": False, "compiler_bootstrapped_from_source": False,
+                     "strict_named_reports": 1075, "visible_constants": 2365, "regression_methods": 126}
+          pathlib.Path("cold-replay-receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          print(receipt["status"])
+          PY
+      - name: Retain observed evidence including failures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cold-native-replay-evidence
+          path: |
+            cold-*.log
+            cold-*.json
+            lake-manifest.json
+          if-no-files-found: error
+          retention-days: 30
