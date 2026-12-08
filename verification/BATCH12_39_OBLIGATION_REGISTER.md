@@ -15,3 +15,5 @@ The register is pinned to documentary revision `8cb73aa9517a5c128c3742679d520130
 One example of the distinction is source M02.4, which bounds scalar error at a given history, while public M02.04 concerns almost-sure equality of conditional laws. Source M04 also contains a hidden-mixture example distinct from the deterministic reduced-state counterexample. Use the statement text and hypotheses to locate a match. Historical evidence classifications retain their meanings in the original records.
 
 The public records cover standalone mathematics and its verification. The private source index preserves exact document links, text identities and unresolved entries for the owner. The [six-family completeness review](BATCH12_40_COMPLETENESS.md) explains the mathematical steps between the baseline and the larger claims.
+
+The [current reviewer handoff](CURRENT_REVIEW_HANDOFF.md) gives the exact finite candidate, replay commands and mathematical review questions.
