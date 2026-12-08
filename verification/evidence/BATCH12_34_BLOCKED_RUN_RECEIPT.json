@@ -1,0 +1,21 @@
+{
+  "source_commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+  "source_tree": "5c0028f97585351d8604110c0b97fda9c2197f6d",
+  "status": "NOT_ACCEPTED",
+  "cache_requested": false,
+  "reviewer_independence": "not established by this driver",
+  "preflight": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "commands": {
+      "git": "/usr/bin/git",
+      "lean": null,
+      "lake": null,
+      "elan": null
+    },
+    "github_dns_error": "[Errno -3] Temporary failure in name resolution",
+    "required_commands_present": false
+  },
+  "stages": [],
+  "failure": "Missing git/lean/lake; provision separately"
+}

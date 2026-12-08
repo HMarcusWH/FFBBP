@@ -1,0 +1,156 @@
+{
+  "scope": "Verifier tests using retained evidence and deliberately altered in-memory fixtures; not mathematical regression methods or native replay.",
+  "cases": 18,
+  "passed": 18,
+  "results": [
+    {
+      "case": "BATCH12_27_MAIN_PASS_EVIDENCE.zip",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true,
+      "detail": {
+        "scope": "retained native log content comparison only; not a new execution",
+        "archive_sha256": "ad0b27e886b10b4f42683cae99617d5567cd6d8283a5c0133938f351f4d2e7ad",
+        "strict_reports": 1075,
+        "build_jobs_reported": 208,
+        "historical_build_jobs": 208,
+        "fixed_event_diagnostic": "exact historical match",
+        "integer_diagnostic": "exact historical match",
+        "manifest": "exact historical match"
+      }
+    },
+    {
+      "case": "BATCH12_27_R3_PASS_EVIDENCE.zip",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true,
+      "detail": {
+        "scope": "retained native log content comparison only; not a new execution",
+        "archive_sha256": "7f81f623183f18656ed9a8cb14de6749bcd7f354da16c1f307ff78f9ef41d55a",
+        "strict_reports": 1075,
+        "build_jobs_reported": 208,
+        "historical_build_jobs": 208,
+        "fixed_event_diagnostic": "exact historical match",
+        "integer_diagnostic": "exact historical match",
+        "manifest": "exact historical match"
+      }
+    },
+    {
+      "case": "BATCH12_27_R1_FAILED_EVIDENCE.zip",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Missing native evidence member(s)"
+    },
+    {
+      "case": "BATCH12_27_R2_FAILED_EVIDENCE.zip",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Missing native evidence member(s)"
+    },
+    {
+      "case": "BATCH12_26_MAIN_EVIDENCE.zip",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Missing native evidence member(s)"
+    },
+    {
+      "case": "reject missing strict report line",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Exact reference mismatch: lean-smoke.log"
+    },
+    {
+      "case": "reject duplicate strict report line",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Exact reference mismatch: lean-smoke.log"
+    },
+    {
+      "case": "reject reordered strict reports",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Exact reference mismatch: lean-smoke.log"
+    },
+    {
+      "case": "reject strict axiom violation",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Exact reference mismatch: lean-smoke.log"
+    },
+    {
+      "case": "reject missing diagnostic",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Missing native evidence member(s)"
+    },
+    {
+      "case": "reject changed manifest",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Exact reference mismatch: lake-manifest.json"
+    },
+    {
+      "case": "reject false build success despite error",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Compiler error or failed target in build log"
+    },
+    {
+      "case": "reject missing successful build summary",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "No unique successful build summary"
+    },
+    {
+      "case": "full local Python reference log",
+      "expected": "ACCEPT",
+      "observed": "ACCEPT",
+      "pass": true,
+      "detail": {
+        "python_methods": 126,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      }
+    },
+    {
+      "case": "reject missing Python method",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Python passing-method inventory mismatch"
+    },
+    {
+      "case": "reject duplicate Python method",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Python passing-method inventory mismatch"
+    },
+    {
+      "case": "reject Python failure",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Python passing-method inventory mismatch"
+    },
+    {
+      "case": "reject incomplete Python summary",
+      "expected": "REJECT",
+      "observed": "REJECT",
+      "pass": true,
+      "detail": "Missing successful Python summary"
+    }
+  ]
+}
