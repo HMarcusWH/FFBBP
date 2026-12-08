@@ -27,7 +27,7 @@ theorem heads_le {Ω : Type*} (X : ℕ → Ω → Bool) (n : ℕ) (ω : Ω) :
     heads X n ω ≤ ∑ _i ∈ Finset.range n, (1 : ℕ) := by
       apply Finset.sum_le_sum
       intro i hi
-      simp [hit]
+      cases h : X i ω <;> simp [hit, h]
     _ = n := by simp
 
 theorem countLogOdds (k n : ℕ) (hk : k ≤ n) (hn : n ≠ 0) :

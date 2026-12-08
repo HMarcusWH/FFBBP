@@ -40,7 +40,7 @@ jobs:
           status=0
           for f in verification/analytical/*.lean; do
             name=$(basename "$f" .lean)
-            lake env lean -Dpp.width=240 "$f" 2>&1 | tee "analytical-logs/$name.log" || status=1
+            lake env lean "$f" 2>&1 | tee "analytical-logs/$name.log" || status=1
           done
           exit "$status"
       - name: Check emitted dependencies

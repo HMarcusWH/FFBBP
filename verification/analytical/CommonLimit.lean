@@ -122,3 +122,138 @@ theorem finiteTVMinimax (k : ℕ) (p : Fin (k + 1) → ℕ → ProbabilityVector
 #print axioms finiteTVMinimax
 
 end FFBBPAnalyticalReview.CommonLimit
+
+namespace FFBBPAnalyticalReview.CommonLimit
+
+/-- Probability of the indicated symbol of a Bernoulli(p) draw. -/
+private def symbolProbability (p : ℝ) (b : Bool) : ℝ := if b then p else 1-p
+
+/-- The joint mass is the product of the coordinate probabilities on an actual
+length-n word. For n=0 the unique word has mass one. -/
+def wordProbability (n : ℕ) (p : ℝ) (w : Fin n → Bool) : ℝ :=
+  ∏ j, symbolProbability p (w j)
+
+theorem wordTotal (n : ℕ) (p : ℝ) : (∑ w, wordProbability n p w) = 1 := by
+  classical
+  have hsum : (∑ b : Bool, symbolProbability p b) = 1 := by
+    simp [symbolProbability]
+  have hexpand := Finset.prod_univ_sum (ι := Fin n)
+    (fun _ ↦ (Finset.univ : Finset Bool)) (fun _ b ↦ symbolProbability p b)
+  simpa only [wordProbability, Fintype.piFinset_univ, hsum, Finset.prod_const_one] using hexpand.symm
+
+def wordLaw (n : ℕ) (p : ℝ) (hp : p ∈ Set.Icc (0 : ℝ) 1) :
+    ProbabilityVector (Fin n → Bool) where
+  mass := wordProbability n p
+  nonnegative := by
+    intro w
+    apply Finset.prod_nonneg
+    intro j _
+    cases hb : w j
+    · simpa [symbolProbability, hb] using sub_nonneg.mpr hp.2
+    · simpa [symbolProbability, hb] using hp.1
+  total := wordTotal n p
+
+/-- At each fixed sample size, any Bernoulli parameter limit gives convergence
+of the independent joint word laws in total variation. -/
+theorem wordTVTendsto {A : Type*} {l : Filter A} (n : ℕ) (p : A → ℝ) (q : ℝ)
+    (hp : ∀ a, p a ∈ Set.Icc (0 : ℝ) 1) (hq : q ∈ Set.Icc (0 : ℝ) 1)
+    (hlim : Tendsto p l (𝓝 q)) :
+    Tendsto (fun a ↦ totalVariation (wordLaw n (p a) (hp a)) (wordLaw n q hq)) l (𝓝 0) := by
+  classical
+  have atom (w : Fin n → Bool) : Tendsto (fun a ↦ wordProbability n (p a) w) l
+      (𝓝 (wordProbability n q w)) := by
+    apply tendsto_finsetProd Finset.univ
+    intro j _
+    cases hb : w j
+    · simpa [symbolProbability, hb] using
+        ((tendsto_const_nhds : Tendsto (fun _ : A ↦ (1:ℝ)) l (𝓝 1)).sub hlim)
+    · simpa [symbolProbability, hb] using hlim
+  have diff (w : Fin n → Bool) : Tendsto
+      (fun a ↦ |wordProbability n (p a) w - wordProbability n q w|) l (𝓝 0) := by
+    simpa using ((atom w).sub (tendsto_const_nhds :
+      Tendsto (fun _ : A ↦ wordProbability n q w) l (𝓝 (wordProbability n q w)))).abs
+  have summed := tendsto_finsetSum Finset.univ (fun w _ ↦ diff w)
+  simpa only [totalVariation, wordLaw, Finset.sum_const_zero, zero_div] using summed.div_const 2
+
+/-- Bias magnitude ranges over the full punctured interval in the M11 example. -/
+abbrev Bias := Set.Ioc (0 : ℝ) (1/4)
+
+private noncomputable def biasPoint (m : ℕ) : Bias :=
+  ⟨(1 / ((m:ℝ)+1)) / 4, by
+    constructor
+    · positivity
+    · apply div_le_div_of_nonneg_right _ (by norm_num)
+      apply (div_le_iff₀ (by positivity : (0:ℝ) < (m:ℝ)+1)).2
+      simp⟩
+
+private theorem biasPointTendsToZero :
+    Tendsto (fun m ↦ (biasPoint m : ℝ)) atTop (𝓝 0) := by
+  simpa only [biasPoint, zero_div] using
+    (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).div_const 4
+
+private theorem validBias (s : ℝ) (hs : s ∈ Set.Icc (-1:ℝ) 1) (t : Bias) :
+    1/2 + s * (t:ℝ) ∈ Set.Icc (0:ℝ) 1 := by
+  have lo := mul_le_mul_of_nonneg_right hs.1 t.property.1.le
+  have hi := mul_le_mul_of_nonneg_right hs.2 t.property.1.le
+  constructor <;> linarith only [lo, hi, t.property.2]
+
+/-- A single fair reference, real Bernoulli probabilities and a complete
+finite sample. Signs -1, +1 give the two M11 labels. A zero direction adds
+the neutral label to form the three-label example in M12. -/
+noncomputable def biasedWordLaw (n : ℕ) (s : ℝ) (hs : s ∈ Set.Icc (-1 : ℝ) 1) (t : Bias) :
+    ProbabilityVector (Fin n → Bool) := wordLaw n _ (validBias s hs t)
+
+def biasRiskBounds (n k : ℕ) (s : Fin (k + 1) → ℝ)
+    (hs : ∀ i, s i ∈ Set.Icc (-1 : ℝ) 1) : Set ℝ :=
+  {r | ∃ f : Rule (Fin n → Bool) k, ∀ i t,
+      1 - score (biasedWordLaw n (s i) (hs i) t) f i ≤ r}
+
+theorem bernoulliFamilyMinimax (n k : ℕ) (s : Fin (k + 1) → ℝ)
+    (hs : ∀ i, s i ∈ Set.Icc (-1 : ℝ) 1) :
+    IsLeast (biasRiskBounds n k s hs) (1 - chance k) := by
+  let q := wordLaw n (1/2) (by constructor <;> norm_num)
+  have tv (i : Fin (k + 1)) :
+      Tendsto (fun m ↦ totalVariation (biasedWordLaw n (s i) (hs i) (biasPoint m)) q) atTop (𝓝 0) := by
+    apply wordTVTendsto
+    have sc : Tendsto (fun _ : ℕ ↦ s i) atTop (𝓝 (s i)) := tendsto_const_nhds
+    have hc : Tendsto (fun _ : ℕ ↦ (1/2 : ℝ)) atTop (𝓝 (1/2)) := tendsto_const_nhds
+    simpa using hc.add (sc.mul biasPointTendsToZero)
+  constructor
+  · refine ⟨uniformRule _ k, ?_⟩
+    intro i t
+    rw [uniformScore]
+  · rintro r ⟨f, hf⟩
+    exact (finiteTVMinimax k (fun i m ↦ biasedWordLaw n (s i) (hs i) (biasPoint m)) q tv).2
+      ⟨f, fun i m ↦ hf i (biasPoint m)⟩
+
+def binaryDirection (i : Fin 2) : ℝ := if i = 0 then -1 else 1
+
+private theorem binaryDirectionBounds (i : Fin 2) : binaryDirection i ∈ Set.Icc (-1 : ℝ) 1 := by
+  unfold binaryDirection
+  split <;> constructor <;> norm_num
+
+theorem bernoulliTwoLabelMinimax (n : ℕ) :
+    IsLeast (biasRiskBounds n 1 binaryDirection binaryDirectionBounds) (1/2) := by
+  convert bernoulliFamilyMinimax n 1 binaryDirection binaryDirectionBounds using 1
+  norm_num [chance]
+
+def ternaryDirection (i : Fin 3) : ℝ := if i = 0 then -1 else if i = 1 then 1 else 0
+
+private theorem ternaryDirectionBounds (i : Fin 3) : ternaryDirection i ∈ Set.Icc (-1 : ℝ) 1 := by
+  unfold ternaryDirection
+  split
+  · constructor <;> norm_num
+  · split <;> constructor <;> norm_num
+
+theorem bernoulliThreeLabelMinimax (n : ℕ) :
+    IsLeast (biasRiskBounds n 2 ternaryDirection ternaryDirectionBounds) (2/3) := by
+  convert bernoulliFamilyMinimax n 2 ternaryDirection ternaryDirectionBounds using 1
+  norm_num [chance]
+
+#print axioms wordTotal
+#print axioms wordTVTendsto
+#print axioms bernoulliFamilyMinimax
+#print axioms bernoulliTwoLabelMinimax
+#print axioms bernoulliThreeLabelMinimax
+
+end FFBBPAnalyticalReview.CommonLimit
