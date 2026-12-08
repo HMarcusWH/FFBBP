@@ -1,0 +1,79 @@
+name: Review only - elaborated environment audit
+
+on:
+  push:
+    branches: ['review/batch12-36-environment-audit']
+
+permissions:
+  contents: read
+
+jobs:
+  environment:
+    name: Review imported mathematical constants
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify unchanged accepted mathematical inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse 47d7075eb5704debb8f5a458abae20e431763ee4^{tree})" = "5c0028f97585351d8604110c0b97fda9c2197f6d"
+          git diff --exit-code 47d7075eb5704debb8f5a458abae20e431763ee4 HEAD -- FFBBP.lean FFBBP examples/abstract_counterexamples.py lakefile.toml lake-manifest.json lean-toolchain .github/workflows/mathematics.yml verification/diagnostics/BATCH12_25_INT_PRIMITIVE_AUDIT.lean verification/diagnostics/BATCH12_27_FIXED_EVENT_AXIOM_AUDIT.lean
+          test "$(git rev-parse HEAD:verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt)" = "99cf16fb5421dbd67970988e8804d811b96617b4"
+      - name: Install pinned toolchain
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
+      - name: Build unchanged library using historical cache route
+        run: |
+          set -euo pipefail
+          test -s lake-manifest.json
+          lake exe cache get Mathlib.Data.Nat.Basic
+          lake build FFBBP 2>&1 | tee review-lean-build.log
+          git diff --exit-code -- lake-manifest.json
+      - name: Verify pinned dependency checkouts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          packages = json.loads(pathlib.Path("lake-manifest.json").read_text())["packages"]
+          assert len(packages) == 9
+          results = []
+          for p in packages:
+              got = subprocess.check_output(["git", "-C", ".lake/packages/" + p["name"], "rev-parse", "HEAD"], text=True).strip()
+              results.append({"name": p["name"], "expected": p["rev"], "observed": got})
+          pathlib.Path("review-dependencies.json").write_text(json.dumps(results, indent=2) + "\n")
+          assert all(r["expected"] == r["observed"] for r in results)
+          PY
+      - name: Replay the existing strict named gate
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee review-lean-smoke.log
+          cmp review-lean-smoke.log verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt
+      - name: Enumerate visible project-owned kernel declarations
+        run: |
+          set -euo pipefail
+          lake env lean verification/diagnostics/BATCH12_36_ENVIRONMENT_AUDIT.lean 2>&1 | tee environment-audit.log
+      - name: Reconcile explicit source and imported native names
+        run: python3 verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py . environment-audit.log environment-summary.json
+      - name: Retain diagnostic evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: environment-review-evidence
+          path: |
+            review-lean-build.log
+            review-lean-smoke.log
+            review-dependencies.json
+            lake-manifest.json
+            environment-audit.log
+            environment-summary.json
+          if-no-files-found: error
+          retention-days: 30
