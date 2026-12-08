@@ -1,0 +1,47 @@
+{
+  "batch": "12.33",
+  "date": "2026-12-08",
+  "scope": "Full existing public standalone mathematical Python regression file; no new tests or proofs.",
+  "accepted_source_commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+  "source_path": "examples/abstract_counterexamples.py",
+  "source": {
+    "bytes": 127721,
+    "sha256": "6ac5bebf5200f871cfb3387b3825e8185eb5251c7a961e0463b30eba0f76f70e",
+    "git_blob": "cff729d4d47d0546638c2c2a3391788f5a18e655"
+  },
+  "source_transfer": {
+    "method": "Lossless transfer of pinned connector text; five chunks checked; final full-file Git blob verified.",
+    "full_file_git_blob_verified": true
+  },
+  "execution": {
+    "command": "python3 -I -B abstract_counterexamples.py",
+    "python": "3.13.5",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "tests": 126,
+    "unique_test_names": 126,
+    "passed": 126,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 1.809,
+    "exit_code": 0,
+    "logged_methods_match_source": true,
+    "log": {
+      "bytes": 14964,
+      "sha256": "875639bb8da0469e5119c7b2425bee776272f4a23df6baff6b735714d3727ff8",
+      "git_blob": "2411308bcd82fb7d530a13dfc853831e73164e75"
+    }
+  },
+  "preflight": {
+    "lean": null,
+    "lake": null,
+    "elan": null,
+    "github_dns": "[Errno -3] Temporary failure in name resolution"
+  },
+  "limitations": [
+    "Local Python execution only, not a full native Lean build.",
+    "Not independent third-party reproduction or mathematical sign-off.",
+    "No executable repository inputs changed by this local run."
+  ]
+}
