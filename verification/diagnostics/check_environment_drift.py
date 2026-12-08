@@ -1,6 +1,6 @@
 """Compare full kernel inventories independently of the order of emitted rows."""
 
-import sys
+import argparse
 from pathlib import Path
 
 from BATCH12_36_CHECK_ENVIRONMENT import read_environment
@@ -11,8 +11,14 @@ def inventory(path):
     return set(modules), {row["name"]: row for row in rows}
 
 
-def main(reference, observed):
-    old_modules, old = inventory(reference)
+def main(references, observed):
+    old_modules, old = set(), {}
+    for reference in references:
+        modules, rows = inventory(reference)
+        if old_modules & modules or old.keys() & rows.keys():
+            raise ValueError(f"Overlapping reference inventories in {reference}")
+        old_modules.update(modules)
+        old.update(rows)
     new_modules, new = inventory(observed)
     differences = []
     if old_modules != new_modules:
@@ -26,4 +32,9 @@ def main(reference, observed):
 
 
 if __name__ == "__main__":
-    main(*(Path(arg) for arg in sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('reference', type=Path)
+    parser.add_argument('observed', type=Path)
+    parser.add_argument('--extension', type=Path)
+    args = parser.parse_args()
+    main([r for r in (args.reference, args.extension) if r], args.observed)

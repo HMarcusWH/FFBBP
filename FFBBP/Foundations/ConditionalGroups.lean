@@ -68,10 +68,10 @@ theorem insertAbsent {G : Type u} [DecidableEq G] (k g : G)
   | cons a as ih =>
     cases (inferInstance : Decidable (g = a.key)) with
     | isTrue h =>
-      rw [insertGroup, if_pos h]
+      rw [insertGroup, ite_eq_left h]
       exact ha
     | isFalse h =>
-      rw [insertGroup, if_neg h]
+      rw [insertGroup, ite_eq_right h]
       exact ⟨ha.1, ih ha.2⟩
 
 theorem insertUnique {G : Type u} [DecidableEq G] (k : G)
@@ -82,10 +82,10 @@ theorem insertUnique {G : Type u} [DecidableEq G] (k : G)
   | cons a as ih =>
     cases (inferInstance : Decidable (k = a.key)) with
     | isTrue h =>
-      rw [insertGroup, if_pos h]
+      rw [insertGroup, ite_eq_left h]
       exact hu
     | isFalse h =>
-      rw [insertGroup, if_neg h]
+      rw [insertGroup, ite_eq_right h]
       exact ⟨insertAbsent a.key k r as (fun he => h he.symm) hu.1, ih hu.2⟩
 
 theorem groupedUnique {G : Type u} [DecidableEq G]
@@ -102,10 +102,10 @@ theorem insertNonempty {G : Type u} [DecidableEq G] (k : G)
   | cons a as ih =>
     cases (inferInstance : Decidable (k = a.key)) with
     | isTrue he =>
-      rw [insertGroup, if_pos he]
+      rw [insertGroup, ite_eq_left he]
       exact ⟨⟨r, a.rows, rfl⟩, h.2⟩
     | isFalse he =>
-      rw [insertGroup, if_neg he]
+      rw [insertGroup, ite_eq_right he]
       exact ⟨h.1, ih h.2⟩
 
 theorem groupedNonempty {G : Type u} [DecidableEq G]
@@ -129,55 +129,55 @@ theorem lookupInsert {G : Type u} [DecidableEq G] (k g : G)
         have hka : k = a.key := hk.trans h
         have hi : insertGroup g r (a :: as) =
             (⟨a.key, r :: a.rows⟩ : Group G) :: as :=
-          if_pos h
+          ite_eq_left h
         have hl : lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) =
             r :: a.rows :=
-          if_pos hka
-        have ho : lookupRows k (a :: as) = a.rows := if_pos hka
+          ite_eq_left hka
+        have ho : lookupRows k (a :: as) = a.rows := ite_eq_left hka
         calc
           _ = lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) :=
             congrArg (lookupRows k) hi
           _ = r :: a.rows := hl
           _ = r :: lookupRows k (a :: as) :=
             congrArg (fun rs : List (Nat × Nat) => r :: rs) ho.symm
-          _ = _ := (if_pos hk).symm
+          _ = _ := (ite_eq_left hk).symm
       | isFalse hk =>
         have hka : k ≠ a.key := fun he => hk (he.trans h.symm)
         have hi : insertGroup g r (a :: as) =
             (⟨a.key, r :: a.rows⟩ : Group G) :: as :=
-          if_pos h
+          ite_eq_left h
         have hl : lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) =
             lookupRows k as :=
-          if_neg hka
-        have ho : lookupRows k (a :: as) = lookupRows k as := if_neg hka
+          ite_eq_right hka
+        have ho : lookupRows k (a :: as) = lookupRows k as := ite_eq_right hka
         calc
           _ = lookupRows k ((⟨a.key, r :: a.rows⟩ : Group G) :: as) :=
             congrArg (lookupRows k) hi
           _ = lookupRows k as := hl
           _ = lookupRows k (a :: as) := ho.symm
-          _ = _ := (if_neg hk).symm
+          _ = _ := (ite_eq_right hk).symm
     | isFalse h =>
       cases (inferInstance : Decidable (k = a.key)) with
       | isTrue hka =>
         have hk : k ≠ g := fun he => h (he.symm.trans hka)
         have hi : insertGroup g r (a :: as) = a :: insertGroup g r as :=
-          if_neg h
+          ite_eq_right h
         have hl : lookupRows k (a :: insertGroup g r as) = a.rows :=
-          if_pos hka
-        have ho : lookupRows k (a :: as) = a.rows := if_pos hka
+          ite_eq_left hka
+        have ho : lookupRows k (a :: as) = a.rows := ite_eq_left hka
         calc
           _ = lookupRows k (a :: insertGroup g r as) :=
             congrArg (lookupRows k) hi
           _ = a.rows := hl
           _ = lookupRows k (a :: as) := ho.symm
-          _ = _ := (if_neg hk).symm
+          _ = _ := (ite_eq_right hk).symm
       | isFalse hka =>
         have hi : insertGroup g r (a :: as) = a :: insertGroup g r as :=
-          if_neg h
+          ite_eq_right h
         have hl : lookupRows k (a :: insertGroup g r as) =
             lookupRows k (insertGroup g r as) :=
-          if_neg hka
-        have ho : lookupRows k (a :: as) = lookupRows k as := if_neg hka
+          ite_eq_right hka
+        have ho : lookupRows k (a :: as) = lookupRows k as := ite_eq_right hka
         calc
           _ = lookupRows k (a :: insertGroup g r as) :=
             congrArg (lookupRows k) hi
@@ -204,7 +204,7 @@ theorem lookupAbsent {G : Type u} [DecidableEq G] (k : G)
   induction gs with
   | nil => rfl
   | cons a as ih =>
-    rw [lookupRows, if_neg h.1]
+    rw [lookupRows, ite_eq_right h.1]
     exact ih h.2
 
 private theorem absentOccurrence {G : Type u} (k : G) (a : Group G)
@@ -229,11 +229,11 @@ theorem lookupOccurrence {G : Type u} [DecidableEq G] (a : Group G)
     cases hm with
     | inl he =>
       subst a
-      exact if_pos rfl
+      exact ite_eq_left rfl
     | inr ht =>
       have hn : a.key ≠ b.key := fun he =>
         (absentOccurrence b.key a bs hu.1 ht) he.symm
-      rw [lookupRows, if_neg hn]
+      rw [lookupRows, ite_eq_right hn]
       exact ih hu.2 ht
 
 theorem groupedOccurrenceRows {G : Type u} [DecidableEq G]
@@ -263,10 +263,10 @@ theorem groupWeightedInsert {G : Type u} [DecidableEq G] (k : G)
   | cons a as ih =>
     cases (inferInstance : Decidable (k = a.key)) with
     | isTrue h =>
-      rw [insertGroup, if_pos h]
+      rw [insertGroup, ite_eq_left h]
       exact Nat.add_assoc (r.2 * f r.1) (weightedSum a.rows f) (groupWeightedSum as f)
     | isFalse h =>
-      rw [insertGroup, if_neg h]
+      rw [insertGroup, ite_eq_right h]
       change weightedSum a.rows f + groupWeightedSum (insertGroup k r as) f =
         r.2 * f r.1 + (weightedSum a.rows f + groupWeightedSum as f)
       exact (congrArg (fun n : Nat => weightedSum a.rows f + n) ih).trans
@@ -300,14 +300,14 @@ theorem selectedRowsWeighted {G : Type u} [DecidableEq G] (k : G)
   | cons r rs ih =>
     cases (inferInstance : Decidable (k = r.1.1)) with
     | isTrue h =>
-      rw [selectRows, if_pos h]
+      rw [selectRows, ite_eq_left h]
       change r.2 * f r.1.2 + weightedSum (selectRows k rs) f =
         selected (decide (k = r.1.1)) r.2 * f r.1.2 +
           weightedSum (restrictAtoms (keyEvent k) rs) (fun z => f z.2)
       exact repairAddCongr
         (congrArg (fun n : Nat => n * f r.1.2) (selectedTrue (k = r.1.1) h r.2).symm) ih
     | isFalse h =>
-      rw [selectRows, if_neg h]
+      rw [selectRows, ite_eq_right h]
       let tail := weightedSum (restrictAtoms (keyEvent k) rs) (fun z => f z.2)
       change weightedSum (selectRows k rs) f =
         selected (decide (k = r.1.1)) r.2 * f r.1.2 + tail

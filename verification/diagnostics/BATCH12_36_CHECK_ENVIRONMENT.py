@@ -103,7 +103,7 @@ def classify(axioms):
     return 'empty' if not axioms else 'standard_only' if set(axioms) <= STANDARD else 'additional_trust'
 
 
-def reconcile(root, text):
+def reconcile(root, text, extension_report=None):
     rows, modules = read_environment(text)
     paths = [root / 'FFBBP.lean', *sorted((root / 'FFBBP').rglob('*.lean'))]
     expected_modules = {p.relative_to(root).as_posix().removesuffix('.lean').replace('/', '.') for p in paths}
@@ -112,7 +112,9 @@ def reconcile(root, text):
               sum(e[2] == 'theorem' and e[3] for e in source),
               sum(e[2] != 'theorem' for e in source)]
     problems = []
-    if len(paths) != 49 or counts != [1075, 151, 401] or len(set(source)) != len(source):
+    if len(set(source)) != len(source):
+        problems.append('Duplicate explicit source declarations')
+    if extension_report is None and (len(paths) != 49 or counts != [1075, 151, 401]):
         problems.append('Static inventory differs from Batch 12.35')
     if set(modules) != expected_modules:
         problems.append('Imported project module set differs from production paths')
@@ -124,11 +126,17 @@ def reconcile(root, text):
     if unmatched:
         problems.append('Explicit declaration mapping missing or ambiguous')
     explicit = {found[0]['name'] for found in matches.values() if len(found) == 1}
-    named = set(re.findall(r"^'([^']+)' does not depend on any axioms$", (root/'verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt').read_text(), re.M))
+    report = (root/'verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt').read_text()
+    if extension_report is not None:
+        report += extension_report.read_text()
+    report_names = re.findall(r"^'([^']+)' does not depend on any axioms$", report, re.M)
+    named = set(report_names)
+    if len(report_names) != len(named) or len(named) != len(report.splitlines()):
+        problems.append('Malformed or duplicate strict report entries')
     by_name = {r['name']: r for r in rows}
     public_source = {e[1] for e in source if e[2] == 'theorem' and not e[3]}
     named_bad = sorted(n for n in named if n not in by_name or by_name[n]['axioms'] or by_name[n]['kind'] != 'theorem' or by_name[n]['private'] or by_name[n]['unsafe'])
-    if len(named) != 1075 or named != public_source or named_bad:
+    if named != public_source or named_bad:
         problems.append('Existing strict named theorem correspondence failed')
     # Nonempty dependencies outside the original strict gate are findings, not accepted proofs.
     return {'status': 'PASS_RECONCILIATION' if not problems else 'INCOMPLETE',
@@ -143,8 +151,16 @@ def reconcile(root, text):
 
 
 if __name__ == '__main__':
-    root, log, dest = map(Path, sys.argv[1:])
-    result = reconcile(root, log.read_text())
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root', type=Path)
+    parser.add_argument('log', type=Path)
+    parser.add_argument('dest', type=Path)
+    parser.add_argument('--extension-report', type=Path)
+    args = parser.parse_args()
+    dest = args.dest
+    result = reconcile(args.root, args.log.read_text(), args.extension_report)
     dest.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k not in ('nonempty_dependencies', 'unsafe_constants', 'unmatched_source')}, sort_keys=True))
     sys.exit(0 if result['status'] == 'PASS_RECONCILIATION' else 1)

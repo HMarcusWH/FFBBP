@@ -14,6 +14,8 @@ on:
       - 'verification/diagnostics/**'
       - 'verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt'
       - 'verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log'
+      - 'verification/evidence/FINITE_EVIDENCE_*'
+      - 'examples/finite_evidence_checks.py'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -34,6 +36,7 @@ jobs:
         run: |
           python3 --version
           python3 examples/abstract_counterexamples.py
+          python3 examples/finite_evidence_checks.py
 
   lean:
     name: Lean bootstrap
@@ -70,17 +73,19 @@ jobs:
         run: |
           set -o pipefail
           lake env lean verification/diagnostics/BATCH12_27_FIXED_EVENT_AXIOM_AUDIT.lean 2>&1 | tee fixed-event-primitive-audit.log
-      - name: Check 1075 named declarations and their axiom reports
+      - name: Check finite likelihood and diameter examples
+        run: lake env lean -DwarningAsError=true verification/diagnostics/FiniteEvidenceExamples.lean
+      - name: Check the named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
-          cmp lean-smoke.log verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt
+          cat verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt verification/evidence/FINITE_EVIDENCE_STRICT.txt | cmp - lean-smoke.log
       - name: Compare all source declarations and native kernel records
         run: |
           set -euo pipefail
           lake env lean verification/diagnostics/BATCH12_36_ENVIRONMENT_AUDIT.lean > environment-audit.log
-          python3 verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py . environment-audit.log environment-summary.json
-          python3 verification/diagnostics/check_environment_drift.py verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log environment-audit.log
+          python3 verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py . environment-audit.log environment-summary.json --extension-report verification/evidence/FINITE_EVIDENCE_STRICT.txt
+          python3 verification/diagnostics/check_environment_drift.py verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log environment-audit.log --extension verification/evidence/FINITE_EVIDENCE_ENVIRONMENT.log
       - name: Retain generated manifest and compiler output
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

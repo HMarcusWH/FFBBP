@@ -225,7 +225,7 @@ theorem binaryOneCountVariation (q : Nat) :
   apply ratioEqTrans (bernoulliDistance 0 1 1 q (Nat.zero_lt_succ 0) (rareDenPositive q))
   apply ratioByComponents
   · change FiniteProbability.gap (0*(1+q)) (1*(0+1)) = 1
-    rw [Nat.zero_mul] <;> rfl
+    rw [Nat.zero_mul]; rfl
   · exact Nat.one_mul _
 
 theorem rareWordVariationBound (q mu n : Nat) (hm : 0 < mu) :
@@ -244,7 +244,7 @@ theorem rareWordVariationBound (q mu n : Nat) (hm : 0 < mu) :
 theorem pointEventZero {X : Type u} (x : X) (E : X → Bool) (h : E x = false) :
     RatioEq (probability (pointLaw x) E) zeroRatio := by
   change (selected (E x) 1 + 0)*1 = 0*(1+0)
-  rw [h] <;> rfl
+  rw [h]; rfl
 
 theorem rareExcludedEventBound (q mu n : Nat) (hm : 0 < mu)
     (E : List Nat → Bool) (h : E (zeroWord n) = false) :

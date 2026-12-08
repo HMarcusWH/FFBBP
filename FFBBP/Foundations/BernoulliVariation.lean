@@ -286,7 +286,7 @@ private theorem consEvent (b : Nat) (bs zs : List Nat) :
       exact (decide_eq_true he).trans hab.symm
     | isFalse hh =>
       have hn : b::bs≠0::zs := fun he => hh (List.cons.inj he).1
-      rw [decide_eq_false hn, decide_eq_true ht, decide_eq_false hh] <;> rfl
+      rw [decide_eq_false hn, decide_eq_true ht, decide_eq_false hh]; rfl
   | isFalse ht =>
     have hn : b::bs≠0::zs := fun he => ht (List.cons.inj he).2
     exact (decide_eq_false hn).trans

@@ -227,12 +227,12 @@ theorem withinTermCommon {G : Type u} (M D c : Nat)
   | inl hm =>
     have hn : ¬ 0 < mass a.group := fun hp => Nat.not_lt_zero 0
       (Eq.mp (congrArg (fun n : Nat => 0 < n) hm) hp)
-    rw [withinTerm, dif_neg hn]
+    rw [withinTerm, dite_eq_right hn]
     change 0 * (M * ((D * D) * (c * c))) = withinRow a * 1
     exact (Nat.zero_mul _).trans
       ((congrArg (fun n : Nat => n * 1) (nullWithinRow a hm)).trans (Nat.zero_mul 1)).symm
   | inr hm =>
-    rw [withinTerm, dif_pos hm]
+    rw [withinTerm, dite_eq_left hm]
     let r : Ratio := ratioMul ⟨mass a.group, M, hM⟩
       (coordinateVariance ⟨a.group.rows, hm⟩ c hc)
     let R : Ratio := ⟨withinRow a, M * ((D * D) * (c * c)),

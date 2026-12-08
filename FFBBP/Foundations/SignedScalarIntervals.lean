@@ -107,21 +107,21 @@ def maxI (x y : Int) : Int := if x≤y then y else x
 
 def minI (x y : Int) : Int := if x≤y then x else y
 
-theorem maxEqRight {x y : Int} (h : x≤y) : maxI x y=y := if_pos h
+theorem maxEqRight {x y : Int} (h : x≤y) : maxI x y=y := ite_eq_left h
 
 theorem maxEqLeft {x y : Int} (h : y≤x) : maxI x y=x := by
   unfold maxI
   by_cases hx : x≤y
-  · exact (if_pos hx).trans (StrictIntArithmetic.le_antisymm h hx)
-  · exact if_neg hx
+  · exact (ite_eq_left hx).trans (StrictIntArithmetic.le_antisymm h hx)
+  · exact ite_eq_right hx
 
-theorem minEqLeft {x y : Int} (h : x≤y) : minI x y=x := if_pos h
+theorem minEqLeft {x y : Int} (h : x≤y) : minI x y=x := ite_eq_left h
 
 theorem minEqRight {x y : Int} (h : y≤x) : minI x y=y := by
   unfold minI
   by_cases hx : x≤y
-  · exact (if_pos hx).trans (StrictIntArithmetic.le_antisymm hx h)
-  · exact if_neg hx
+  · exact (ite_eq_left hx).trans (StrictIntArithmetic.le_antisymm hx h)
+  · exact ite_eq_right hx
 
 theorem maxLeIff (x y z : Int) : maxI x y≤z ↔ x≤z ∧ y≤z := by
   cases StrictIntArithmetic.le_total x y with

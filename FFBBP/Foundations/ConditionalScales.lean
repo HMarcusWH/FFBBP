@@ -18,11 +18,11 @@ def factor {G : Type u} (a : Group G) : Nat :=
   if 0 < mass a then mass a else 1
 
 theorem factorPositiveCase {G : Type u} (a : Group G) (h : 0 < mass a) :
-    factor a = mass a := if_pos h
+    factor a = mass a := ite_eq_left h
 
 theorem factorZeroCase {G : Type u} (a : Group G) (h : mass a = 0) :
     factor a = 1 :=
-  if_neg (fun hp => Nat.not_lt_zero 0
+  ite_eq_right (fun hp => Nat.not_lt_zero 0
     (Eq.mp (congrArg (fun n : Nat => 0 < n) h) hp))
 
 theorem factorPositive {G : Type u} (a : Group G) : 0 < factor a := by
@@ -31,7 +31,7 @@ theorem factorPositive {G : Type u} (a : Group G) : 0 < factor a := by
     exact Eq.mp (congrArg (fun n : Nat => 0 < n) (factorPositiveCase a h).symm) h
   | isFalse h =>
     exact Eq.mp (congrArg (fun n : Nat => 0 < n)
-      (show factor a = 1 from if_neg h).symm) (Nat.zero_lt_succ 0)
+      (show factor a = 1 from ite_eq_right h).symm) (Nat.zero_lt_succ 0)
 
 def commonScale {G : Type u} : List (Group G) → Nat
   | [] => 1
@@ -324,13 +324,13 @@ theorem meanTermCommon {G : Type u} (M : Nat) (hM : 0 < M)
   | inl hm =>
     have hn : ¬ 0 < mass a := fun hp => Nat.not_lt_zero 0
       (Eq.mp (congrArg (fun n : Nat => 0 < n) hm) hp)
-    rw [meanTerm, dif_neg hn]
+    rw [meanTerm, dite_eq_right hn]
     change 0 * (M * c) = first a * 1
     exact (Nat.zero_mul _).trans
       ((congrArg (fun n : Nat => n * 1) (zeroMassMoments a.rows hm).1).trans
         (Nat.zero_mul 1)).symm
   | inr hm =>
-    rw [meanTerm, dif_pos hm]
+    rw [meanTerm, dite_eq_left hm]
     change (mass a * first a) * (M * c) = first a * (M * (mass a * c))
     exact scaledMeanCross (first a) (mass a) M c
 
