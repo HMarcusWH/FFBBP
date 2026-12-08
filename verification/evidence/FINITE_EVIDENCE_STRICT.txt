@@ -1,0 +1,12 @@
+'FFBBP.ObservationEvidence.likelihoodRatioOneOfEqual' does not depend on any axioms
+'FFBBP.ObservationEvidence.priorOddsOfCommonLaw' does not depend on any axioms
+'FFBBP.ObservationEvidence.normalizedPosteriorOfCommonLaw' does not depend on any axioms
+'FFBBP.ObservationEvidence.duplicateConditionalLikelihoodRatio' does not depend on any axioms
+'FFBBP.ObservationEvidence.reversibleIdentifiedSet' does not depend on any axioms
+'FFBBP.ObservationEvidence.duplicateIdentifiedSet' does not depend on any axioms
+'FFBBP.ObservationEvidence.identifiableIffUniqueValue' does not depend on any axioms
+'FFBBP.ObservationEvidence.identifiableIffAttainedFactor' does not depend on any axioms
+'FFBBP.ObservationEvidence.finiteAttainedFactor' does not depend on any axioms
+'FFBBP.FiniteConfidenceDiameter.includesIffMember' does not depend on any axioms
+'FFBBP.FiniteConfidenceDiameter.separationLeDiameter' does not depend on any axioms
+'FFBBP.FiniteConfidenceDiameter.coverageDiameterBounds' does not depend on any axioms

@@ -41,7 +41,7 @@ theorem insertOccurs {X : Type u} [DecidableEq X] (x k : X) (ks : List X) :
   | cons y ys ih =>
     cases (inferInstance : Decidable (k = y)) with
     | isTrue h =>
-      rw [insertKey, if_pos h]
+      rw [insertKey, ite_eq_left h]
       constructor
       · intro he
         exact Or.inr he
@@ -50,7 +50,7 @@ theorem insertOccurs {X : Type u} [DecidableEq X] (x k : X) (ks : List X) :
         | inl hx => exact Or.inl (hx.trans h)
         | inr hx => exact hx
     | isFalse h =>
-      rw [insertKey, if_neg h]
+      rw [insertKey, ite_eq_right h]
       constructor
       · intro he
         change x = y ∨ occurs x (insertKey k ys) at he
@@ -76,10 +76,10 @@ theorem insertDistinct {X : Type u} [DecidableEq X] (k : X) (ks : List X)
   | cons y ys ih =>
     cases (inferInstance : Decidable (k = y)) with
     | isTrue he =>
-      rw [insertKey, if_pos he]
+      rw [insertKey, ite_eq_left he]
       exact h
     | isFalse he =>
-      rw [insertKey, if_neg he]
+      rw [insertKey, ite_eq_right he]
       refine ⟨?_, ih h.2⟩
       intro hy
       cases (insertOccurs y k ys).mp hy with

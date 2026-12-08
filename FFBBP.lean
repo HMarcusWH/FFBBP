@@ -1,4 +1,3 @@
-import Mathlib.Data.Nat.Basic
 import FFBBP.Foundations.Structural
 import FFBBP.Foundations.FiniteProbability
 import FFBBP.Foundations.PrefixLaws
@@ -32,6 +31,8 @@ import FFBBP.Foundations.FiniteRareOutlier
 import FFBBP.Foundations.SignedScalarIntervals
 import FFBBP.Foundations.SignedMidpoint
 import FFBBP.Foundations.FixedEventCounterexamples
+import FFBBP.Foundations.ObservationEvidence
+import FFBBP.Foundations.FiniteConfidenceDiameter
 
 namespace FFBBP
 
@@ -228,34 +229,22 @@ theorem m09_observationalAgreement :
     extrapolationWorldA true ≠ extrapolationWorldB true := by
   decide
 
-/-- Constructive arithmetic proof support for the strict axiom audit.
-    Use induction and equality transport rather than arithmetic automation. -/
+/-- Reuse the checked constructive arithmetic lemmas through the original private names. -/
 private theorem repairAddCongr {a b c d : Nat} (h : a = b) (g : c = d) :
     a + c = b + d :=
-  (congrArg (fun x : Nat => x + c) h).trans (congrArg (fun x : Nat => b + x) g)
+  FiniteLaw.Arithmetic.repairAddCongr h g
 
-private theorem repairSubCancel (a b : Nat) : (a + b) - b = a := by
-  induction b with
-  | zero => rfl
-  | succ b ih =>
-    exact (Nat.succ_sub_succ (a + b) b).trans ih
+private theorem repairSubCancel (a b : Nat) : (a + b) - b = a :=
+  FiniteLaw.Arithmetic.repairSubCancel a b
 
-private theorem repairSubSelfAdd (a b : Nat) : a - (a + b) = 0 := by
-  induction b with
-  | zero => exact Nat.sub_self a
-  | succ b ih => exact congrArg Nat.pred ih
+private theorem repairSubSelfAdd (a b : Nat) : a - (a + b) = 0 :=
+  FiniteLaw.Arithmetic.repairSubSelfAdd a b
 
-private theorem repairSubZeroOfLe {a b : Nat} (h : a ≤ b) : a - b = 0 := by
-  obtain ⟨k, hk⟩ := Nat.le.dest h
-  exact Eq.mp (congrArg (fun x : Nat => a - x = 0) hk) (repairSubSelfAdd a k)
+private theorem repairSubZeroOfLe {a b : Nat} (h : a ≤ b) : a - b = 0 :=
+  FiniteLaw.Arithmetic.repairSubZeroOfLe h
 
-private theorem repairAddSubOfLe {a b : Nat} (h : a ≤ b) : a + (b - a) = b := by
-  obtain ⟨k, hk⟩ := Nat.le.dest h
-  calc
-    a + (b - a) = a + ((k + a) - a) :=
-      congrArg (fun x : Nat => a + (x - a)) (hk.symm.trans (Nat.add_comm a k))
-    _ = a + k := congrArg (fun x : Nat => a + x) (repairSubCancel k a)
-    _ = b := hk
+private theorem repairAddSubOfLe {a b : Nat} (h : a ≤ b) : a + (b - a) = b :=
+  FiniteLaw.Arithmetic.repairAddSubOfLe h
 
 private theorem repairFourMul (n : Nat) : 4 * n = (n + n) + (n + n) := by
   calc
@@ -388,15 +377,12 @@ theorem m11_bernoulliSeparation (m t : Nat) (ht : 0 < t) (hb : 2 * t ≤ m) :
       _ = 4 * t := (repairFourMul t).symm
 
 private theorem repairMulLeRight {a b : Nat} (h : a ≤ b) (k : Nat) :
-    a * k ≤ b * k := by
-  induction k with
-  | zero => exact Nat.le_refl 0
-  | succ k ih => exact Nat.add_le_add ih h
+    a * k ≤ b * k :=
+  FiniteLaw.Arithmetic.repairMulLeRight h k
 
 private theorem repairMulLeLeft {a b : Nat} (h : a ≤ b) (k : Nat) :
-    k * a ≤ k * b := by
-  rw [Nat.mul_comm k a, Nat.mul_comm k b]
-  exact repairMulLeRight h k
+    k * a ≤ k * b :=
+  FiniteLaw.Arithmetic.repairMulLeLeft h k
 
 private theorem repairPowLe {a b : Nat} (h : a ≤ b) (n : Nat) :
     a ^ n ≤ b ^ n := by
@@ -405,21 +391,11 @@ private theorem repairPowLe {a b : Nat} (h : a ≤ b) (n : Nat) :
   | succ n ih =>
     exact Nat.le_trans (repairMulLeRight ih a) (repairMulLeLeft h (b ^ n))
 
-private theorem repairMulAdd (a b c : Nat) : a * (b + c) = a * b + a * c := by
-  induction c with
-  | zero => rfl
-  | succ c ih =>
-    change a * (b + c) + a = a * b + (a * c + a)
-    exact (congrArg (fun x : Nat => x + a) ih).trans
-      (Nat.add_assoc (a * b) (a * c) a)
+private theorem repairMulAdd (a b c : Nat) : a * (b + c) = a * b + a * c :=
+  FiniteLaw.Arithmetic.repairMulAdd a b c
 
-private theorem repairMulAssoc (a b c : Nat) : (a * b) * c = a * (b * c) := by
-  induction c with
-  | zero => rfl
-  | succ c ih =>
-    change (a * b) * c + a * b = a * (b * c + b)
-    exact (congrArg (fun x : Nat => x + a * b) ih).trans
-      (repairMulAdd a (b * c) b).symm
+private theorem repairMulAssoc (a b c : Nat) : (a * b) * c = a * (b * c) :=
+  FiniteLaw.Arithmetic.repairMulAssoc a b c
 
 private theorem repairMulPow (a b k : Nat) : (a * b) ^ k = a ^ k * b ^ k := by
   induction k with
@@ -2378,5 +2354,18 @@ end NormalizedDieGridExample
 #print axioms FixedEventCounterexamples.g99AverageBelowThreshold
 #print axioms FixedEventCounterexamples.g99AverageNoCrossing
 #print axioms FixedEventCounterexamples.g99AverageCrossingProbability
+
+#print axioms ObservationEvidence.likelihoodRatioOneOfEqual
+#print axioms ObservationEvidence.priorOddsOfCommonLaw
+#print axioms ObservationEvidence.normalizedPosteriorOfCommonLaw
+#print axioms ObservationEvidence.duplicateConditionalLikelihoodRatio
+#print axioms ObservationEvidence.reversibleIdentifiedSet
+#print axioms ObservationEvidence.duplicateIdentifiedSet
+#print axioms ObservationEvidence.identifiableIffUniqueValue
+#print axioms ObservationEvidence.identifiableIffAttainedFactor
+#print axioms ObservationEvidence.finiteAttainedFactor
+#print axioms FiniteConfidenceDiameter.includesIffMember
+#print axioms FiniteConfidenceDiameter.separationLeDiameter
+#print axioms FiniteConfidenceDiameter.coverageDiameterBounds
 
 end FFBBP

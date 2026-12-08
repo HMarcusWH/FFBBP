@@ -160,12 +160,12 @@ theorem rowCoeffPositive {X : Type u} {Y : Type v} [DecidableEq X]
   | cons k ks ih =>
     cases (inferInstance : Decidable (x = k)) with
     | isTrue h =>
-      have he : rowCoeff K x (k :: ks) = channelScale K ks := if_pos h
+      have he : rowCoeff K x (k :: ks) = channelScale K ks := ite_eq_left h
       exact Eq.mp (congrArg (fun z : Nat => 0 < z) he.symm)
         (channelScalePositive K ks)
     | isFalse h =>
       have he : rowCoeff K x (k :: ks) = kernelMass K k * rowCoeff K x ks :=
-        if_neg h
+        ite_eq_right h
       exact Eq.mp (congrArg (fun z : Nat => 0 < z) he.symm)
         (Nat.mul_pos (K k).positive ih)
 
@@ -179,7 +179,7 @@ theorem rowCoeffMass {X : Type u} {Y : Type v} [DecidableEq X]
   | cons k ks ih =>
     cases (inferInstance : Decidable (x = k)) with
     | isTrue h =>
-      have he : rowCoeff K x (k :: ks) = channelScale K ks := if_pos h
+      have he : rowCoeff K x (k :: ks) = channelScale K ks := ite_eq_left h
       exact mulCongr (congrArg (kernelMass K) h) he
     | isFalse h =>
       have ht : occurs x ks := by
@@ -187,7 +187,7 @@ theorem rowCoeffMass {X : Type u} {Y : Type v} [DecidableEq X]
         | inl he => exact False.elim (h he)
         | inr ht => exact ht
       have he : rowCoeff K x (k :: ks) = kernelMass K k * rowCoeff K x ks :=
-        if_neg h
+        ite_eq_right h
       calc
         _ = kernelMass K x * (kernelMass K k * rowCoeff K x ks) :=
           congrArg (fun z : Nat => kernelMass K x * z) he

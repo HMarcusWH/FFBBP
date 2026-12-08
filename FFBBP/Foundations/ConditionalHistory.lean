@@ -348,14 +348,14 @@ theorem withinTermZero {G : Type u} (M : Nat) (hM : 0 < M) (c : Nat) (hc : 0 < c
     RatioEq (withinTerm M hM c hc a) zeroRatio := by
   cases (inferInstance : Decidable (0 < mass a)) with
   | isTrue hm =>
-    rw [withinTerm, dif_pos hm]
+    rw [withinTerm, dite_eq_left hm]
     change (mass a * varNum a) * 1 = 0 * (M * ((mass a * mass a) * (c * c)))
     calc
       _ = (mass a * 0) * 1 := congrArg (fun n : Nat => (mass a * n) * 1) hv
       _ = 0 := (congrArg (fun n : Nat => n * 1) (Nat.mul_zero _)).trans (Nat.zero_mul 1)
       _ = _ := (Nat.zero_mul _).symm
   | isFalse hm =>
-    rw [withinTerm, dif_neg hm]
+    rw [withinTerm, dite_eq_right hm]
     exact ratioEqRefl zeroRatio
 
 theorem deterministicWithinFoldZero {G : Type u} (M : Nat) (hM : 0 < M)

@@ -119,24 +119,24 @@ theorem indexedAtomCount (i x : Nat) (ws : List Nat) :
         congrArg (fun b : Bool => selected b w) (decide_eq_true rfl)
       change selected (decide (i=i)) w + atomCount (indexedAtoms (i+1) ws) i =
         if i=i then w else indexedValue (i+1) i ws
-      exact (repairAddCongr hh ht).trans ((Nat.add_zero w).trans (if_pos rfl).symm)
+      exact (repairAddCongr hh ht).trans ((Nat.add_zero w).trans (ite_eq_left rfl).symm)
     | isFalse h =>
       have hh : selected (decide (i=x)) w = 0 :=
         congrArg (fun b : Bool => selected b w) (decide_eq_false h)
       change selected (decide (i=x)) w + atomCount (indexedAtoms (i+1) ws) x =
         if i=x then w else indexedValue (i+1) x ws
       exact (repairAddCongr hh (ih (i+1))).trans
-        ((Nat.zero_add _).trans (if_neg h).symm)
+        ((Nat.zero_add _).trans (ite_eq_right h).symm)
 
 theorem indexedAtomHead (i w : Nat) (ws : List Nat) :
     atomCount (indexedAtoms i (w::ws)) i = w :=
-  (indexedAtomCount i i (w::ws)).trans (if_pos rfl)
+  (indexedAtomCount i i (w::ws)).trans (ite_eq_left rfl)
 
 theorem indexedAtomTail (i x w : Nat) (ws : List Nat) (h : i ≠ x) :
     atomCount (indexedAtoms i (w::ws)) x =
       atomCount (indexedAtoms (i+1) ws) x :=
   (indexedAtomCount i x (w::ws)).trans
-    ((if_neg h).trans (indexedAtomCount (i+1) x ws).symm)
+    ((ite_eq_right h).trans (indexedAtomCount (i+1) x ws).symm)
 
 /-- Incrementing the first input label shifts the score argument.
     This is used by the recursive legacy row-index kernel. -/
