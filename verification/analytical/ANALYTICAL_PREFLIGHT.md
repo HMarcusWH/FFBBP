@@ -37,12 +37,11 @@ For the M05.04 probability expression 1−(1−ε)ⁿ, a fixed integer n gives l
 
 The seven standalone real-risk, projective-limit and horizon declarations, the two prefix-projection declarations, and the six fair-coin/log-likelihood declarations also compiled with Lean 4.34.0 and public Mathlib revision `5ed2965256430c3649e86755f9576b54eca72435`. All 15 reported exactly `propext`, `Classical.choice` and `Quot.sound`. The controlling project pin is Lean 4.35.0. The M07 run reported an unused trailing ring tactic after denominator simplification.
 
-## Local terminal status
+## Pinned native verification
 
-The lightweight probe compiled with exit 0 under Lean 4.35.0. Direct imports of the heavy real, projective-measure, conditional-distribution, conditional-expectation, specific-limits and strong-law modules each exited 1 at import because the respective compiled module file was absent locally. Their names, hypotheses, and conclusions above were inspected in the pinned source. Their individual kernel axiom reports require a replay with those pinned dependencies built. [Dependency probe](AnalyticalDependencies.lean)
+On 8 December 2026, the full local replay at Lean 4.35.0 completed all eleven modules, using the official compiled Mathlib cache at the manifest revision. The compiler emitted 55 named dependency reports and no warnings. All 44 candidate theorems use exactly `propext`, `Quot.sound` and `Classical.choice`. The eleven upstream checks comprise two empty reports, one with `propext` alone and eight with all three conventional axioms. The [per-declaration record](PINNED_ANALYTICAL_REPORTS.json) includes a SHA-256 digest for every input module. The first hosted attempt stopped on an unsupported formatting option, which was removed for the subsequent replay.
 
-From an initialized checkout with the pinned dependency modules installed, the separate commands are `lake env lean verification/analytical/AnalyticalPreflight.lean`, `lake env lean verification/analytical/HostedAnalyticalPreflight.lean` `lake env lean verification/analytical/PrefixMarginals.lean`, `lake env lean verification/analytical/MisspecifiedLimit.lean` and `lake env lean verification/analytical/AnalyticalDependencies.lean`. A successful standalone run supplies a conventional statement check for the retained source. The historical strict-root inventory continues to describe the project’s existing accepted mathematical declarations.
-
+The [review workflow](../../.github/workflows/analytical-review.yml) provisions the pinned compiler, checks dependency revisions, compiles each file, and runs [the report checker](check_reports.py). These results belong to the separate analytical review. The strict public theorem inventory has its own acceptance workflow.
 
 ## Additional candidate statements
 

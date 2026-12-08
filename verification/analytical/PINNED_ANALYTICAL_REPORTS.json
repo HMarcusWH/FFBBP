@@ -1,0 +1,507 @@
+{
+  "lean": "4.35.0",
+  "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Project-controlled local analytical check with official compiled Mathlib cache",
+  "module_count": 11,
+  "new_project_theorems": 44,
+  "upstream_checks": 11,
+  "records": [
+    {
+      "source": "AnalyticalDependencies.lean",
+      "source_sha256": "ea2266dd4055633856d41c0caa78ceb18c7dcfde10f8002b38cfe1d3efabeb00",
+      "reports": [
+        {
+          "declaration": "sq_nonneg",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "declaration": "MeasureTheory.ext_of_generate_finite",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "MeasureTheory.generateFrom_measurableCylinders",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "MeasureTheory.isPiSystem_measurableCylinders",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "MeasureTheory.IsProjectiveLimit.unique",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd_of_measurable",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "tendsto_pow_atTop_nhds_zero_of_lt_one",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "ProbabilityTheory.strong_law_ae_real",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "AnalyticalPreflight.lean",
+      "source_sha256": "c3fc0bb121a2ad828495eac5abf0c51950654ea90aeadc1ff5e853f83085e3f9",
+      "reports": [
+        {
+          "declaration": "le_total",
+          "axioms": []
+        },
+        {
+          "declaration": "le_antisymm",
+          "axioms": []
+        },
+        {
+          "declaration": "FFBBPAnalyticPreflight.algebraicIdentity",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticPreflight.squaredEndpointAlternative",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticPreflight.pointwiseSquaredLoss",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticPreflight.rationalSquareNonneg",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "d76a5dd8e98492cd028145ac5c73f948b53e4af61fb050278edda1258492fe73",
+      "reports": [
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.finiteTVMinimax",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.bernoulliFamilyMinimax",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Conditionals.lean",
+      "source_sha256": "3c3886dee07cef8990d4e338ee58ba9c32144a6db9f363fd5092b28523add4b9",
+      "reports": [
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.commonJointConditionalKernels",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.frechetEventBounds",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.halfMarginalOverlapAttained",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "DiracLimits.lean",
+      "source_sha256": "117c46b0f54e1b4e39886668e661a31765fc9f6eaed4c48e67eebc9e0d8d2cac",
+      "reports": [
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.diracEventTV",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.diracNotAbsolutelyContinuous",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.diracWassersteinOne",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.sequenceLimits",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "reports": [
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.realPairLowerBound",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.realMidpointLosses",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.finiteRealRiskLowerBound",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.finiteRealMidpointSharpness",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.commonFiniteMarginals",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.bernoulliGrowingHorizon",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.bernoulliFixedHorizon",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "MeasureDiameter.lean",
+      "source_sha256": "d87c47db79b493242f088a3f478ef4988a382965e8d3b97c145f8f84ddfbcbf5",
+      "reports": [
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.measurableConfidenceDiameter",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "b61d6ea9770a70e32ac04ac7ab6631d9d39250e51fa5a2475cf4dc33a07b882d",
+      "reports": [
+        {
+          "declaration": "FFBBPMisspecifiedLimit.heads_le",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPMisspecifiedLimit.countLogOdds",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPMisspecifiedLimit.logOddsTransfer",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPMisspecifiedLimit.logOddsLimitPositive",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPMisspecifiedLimit.fairHeadFrequency",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPMisspecifiedLimit.normalizedLogOddsLimit",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "PrefixMarginals.lean",
+      "source_sha256": "9dbe607c2ba58ffd0f0d858b5c76f67dc4d0ced65413bb9f902dacf32a8e14c1",
+      "reports": [
+        {
+          "declaration": "FFBBPPrefixReview.finiteMarginalsOfPrefixes",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPPrefixReview.sequenceLawEquality",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RealFiniteLaws.lean",
+      "source_sha256": "3e3adc6b015cb95f0fa259ff25abc29dd3a273141309e56051e77434045a1236",
+      "reports": [
+        {
+          "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.intervalWitnessValues",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.sixFaceIdentifiedInterval",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.restrictedSixFaceIdentifiedEndpoints",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.stochasticVariationContraction",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "VarianceAndOdds.lean",
+      "source_sha256": "2e59cf9102a66525ce70385eab4fed03c2438304d684f0a5fd2e2e5ae58d4127",
+      "reports": [
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.equalMeasuresOdds",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "FFBBPAnalyticalHostedReview.nestedConditionalVariance",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -36,7 +36,6 @@ theorem countLogOdds (k n : ℕ) (hk : k ≤ n) (hn : n ≠ 0) :
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn
   rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow, Nat.cast_sub hk]
   field_simp
-  <;> ring
 
 theorem logOddsTransfer {u : ℕ → ℝ} (hu : Tendsto u atTop (𝓝 (1 / 2 : ℝ))) :
     Tendsto (fun n ↦ u n * Real.log (3 / 4) + (1 - u n) * Real.log 2)
