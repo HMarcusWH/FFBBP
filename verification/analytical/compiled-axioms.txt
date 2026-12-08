@@ -1,0 +1,12 @@
+le_total.{u_1} {α : Type u_1} [LinearOrder α] (a b : α) : a ≤ b ∨ b ≤ a
+'le_total' does not depend on any axioms
+le_antisymm.{u_1} {α : Type u_1} [PartialOrder α] {a b : α} : a ≤ b → b ≤ a → a = b
+'le_antisymm' does not depend on any axioms
+FFBBPAnalyticPreflight.algebraicIdentity {R : Type} [Lean.Grind.CommRing R] (a b x : R) :
+  2 * ((x - a) * (x - a) + (x - b) * (x - b)) = (a - b) * (a - b) + (2 * x - a - b) * (2 * x - a - b)
+FFBBPAnalyticPreflight.squaredEndpointAlternative (a b x : Rat) :
+  (a - b) * (a - b) ≤ 4 * ((x - a) * (x - a)) ∨ (a - b) * (a - b) ≤ 4 * ((x - b) * (x - b))
+'FFBBPAnalyticPreflight.algebraicIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBBPAnalyticPreflight.squaredEndpointAlternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBBPAnalyticPreflight.pointwiseSquaredLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFBBPAnalyticPreflight.rationalSquareNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
