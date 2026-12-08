@@ -1,5 +1,7 @@
 # Research status
 
+The [current source and replay reconciliation](verification/BATCH12_38_REPLAY_AND_PROVENANCE.md) records the hosted cold rebuild and a second local kernel replay.
+
 **Batch 12.26 G76 signed doubled-coordinate midpoint accepted and merged; 1,040 named axiom-free reports, 125 tests, 207 build jobs; main replay passed and reconciled. Next proposed statement review G98–G99 finite counterexamples. The earlier twelve reviewed finite-rational example groups remain accepted within their declared scopes.**
 
 | Area | Status |

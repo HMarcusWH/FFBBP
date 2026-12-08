@@ -1,0 +1,82 @@
+{
+  "compiler_bootstrapped_from_source": false,
+  "files": [
+    {
+      "bytes": 1373,
+      "git_blob": "1c93f9d09390f90a8c98e9f47e801a25e634043f",
+      "path": "cold-dependencies.json",
+      "sha256": "27c9e167129baf5a9875ffcfca84cfc62b7eb97e362efbf5d590669527195632"
+    },
+    {
+      "bytes": 555159,
+      "git_blob": "b5af8ae27aec696e6d4b6eac240c6ce0362477e9",
+      "path": "cold-environment-audit.log",
+      "sha256": "68a8b0e9229e97f8c169ee338e64f262f5abeef6d1d3a4e4cff6261e65fc5c27"
+    },
+    {
+      "bytes": 5207,
+      "git_blob": "4e3bdd801c76c880b845911b0444853b18f9edfb",
+      "path": "cold-environment-summary.json",
+      "sha256": "7c7eb19992d3c5581395a41f92e5fb456223b8b271a499c14d97b12a69d3fae6"
+    },
+    {
+      "bytes": 2273,
+      "git_blob": "ad6b757ee2d722fc4fa9d32b996722335133a19c",
+      "path": "cold-fixed-event-audit.log",
+      "sha256": "cab5f377b083c7a0daa058da60a3ee418e3e138f40bcb50d7520fb9484fc7abd"
+    },
+    {
+      "bytes": 3242,
+      "git_blob": "c7b23a11d46b37389d503144da50a1644d18bba3",
+      "path": "cold-int-primitive-audit.log",
+      "sha256": "bb022bb198fffb626bb4914c0c38eed062a51e377bb1d80e3754a2266bb3d0ba"
+    },
+    {
+      "bytes": 136282,
+      "git_blob": "8990d782b9342b1daa10d562d30b21963eeeed03",
+      "path": "cold-lean-build.log",
+      "sha256": "f7a372543cf7beadb612fef995ec8b979df28ef7b25c9d041d78e24cbff5322f"
+    },
+    {
+      "bytes": 81932,
+      "git_blob": "99cf16fb5421dbd67970988e8804d811b96617b4",
+      "path": "cold-lean-smoke.log",
+      "sha256": "02edcef23584825184e795cdb25171ac01999415612f10bdf55d1a34885b8dc9"
+    },
+    {
+      "bytes": 755,
+      "git_blob": "fc96b41ff3cc8ac59c8a19787a959df96f8810f0",
+      "path": "cold-preflight.json",
+      "sha256": "a4d4bf5c49d7df38079f06613ad8ed73e77240f7c8f0639d0ce05baf62052a93"
+    },
+    {
+      "bytes": 14,
+      "git_blob": "cefa5b99f6f8219c460e42854f07b1a17b7fc13c",
+      "path": "cold-python-version.log",
+      "sha256": "63990b3ee50c49ab28d70e29c0f967f0c71330e39243ffeb4d3a8d5878c8a978"
+    },
+    {
+      "bytes": 14964,
+      "git_blob": "6205206f7a5570fae29983a9dd54e063fb97eebe",
+      "path": "cold-python.log",
+      "sha256": "5a9e6e3eaf78c9c3e8f72e1d8a1f6b41c90f5784dc04c4cd0b24c70b6ca66278"
+    },
+    {
+      "bytes": 159,
+      "git_blob": "fa8c98aa5ab6cc95c146eeedfaa79c7e3f6206db",
+      "path": "cold-toolchain.log",
+      "sha256": "d1c112961f34f45444173a423f9bbe72c98cd3d632f7f10d0554ce192e966c3c"
+    },
+    {
+      "bytes": 3123,
+      "git_blob": "d0d5afd6f802f8159255011089485e0806a64fc1",
+      "path": "lake-manifest.json",
+      "sha256": "4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a"
+    }
+  ],
+  "independent_third_party_attestation": false,
+  "regression_methods": 126,
+  "status": "PASS_CACHE_DISABLED_HOSTED_REPLAY",
+  "strict_named_reports": 1075,
+  "visible_constants": 2365
+}

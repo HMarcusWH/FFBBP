@@ -1,0 +1,20 @@
+{
+  "accepted_source": "47d7075eb5704debb8f5a458abae20e431763ee4",
+  "cache_environment": {
+    "LAKE_ARTIFACT_CACHE": "false",
+    "LAKE_CACHE_DIR": "",
+    "LAKE_NO_CACHE": "true",
+    "LAKE_RESTORE_ARTIFACTS": "false",
+    "LEAN_PATH": "",
+    "LEAN_SRC_PATH": ""
+  },
+  "clean_checkout": true,
+  "fresh_toolchain_and_cache_paths": true,
+  "initial_lake_directory_absent": true,
+  "runner": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "scope": "project-controlled hosted source rebuild; not independent reproduction",
+  "source_head": "d1b02bed2e58b42cafb8d2868d3f75e6c5eaed53",
+  "source_tree": "f91700580b5ce811c283bec0d60879e51d4f4eb5",
+  "toolchain_distribution": "official prebuilt release",
+  "tracked_lean_binary_artifacts_absent": true
+}

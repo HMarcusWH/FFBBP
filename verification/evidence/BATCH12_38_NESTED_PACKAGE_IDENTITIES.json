@@ -1,0 +1,34 @@
+[
+  {
+    "package": "webgl-constants",
+    "version": "1.1.1",
+    "url": "https://registry.npmjs.org/webgl-constants/-/webgl-constants-1.1.1.tgz",
+    "archive_bytes": 92901,
+    "sha512_sri_verified": "sha512-LkBXKjU5r9vAW7Gcu3T5u+5cvSvh5WwINdr0C+9jpzVB41cjQAP5ePArDtk/WHYdVj0GefCgM73BA7FlIiNtdg==",
+    "package_json_license": null,
+    "license_notice_files": [
+      {
+        "path": "package/LICENSE",
+        "sha256": "0969fa65680b694452c2c65981df14af5c192da24f2b1f87bdd51d8ed24efcfa"
+      }
+    ]
+  },
+  {
+    "package": "@vscode/codicons",
+    "version": "0.0.40",
+    "url": "https://registry.npmjs.org/@vscode/codicons/-/codicons-0.0.40.tgz",
+    "archive_bytes": 507506,
+    "sha512_sri_verified": "sha512-R8sEDXthD86JHsk3xERrMcTN6sMovbk1AXYB5/tGoEYCE8DWwya6al5VLrAmQYXC1bQhUHIfHALj8ijQUs11cQ==",
+    "package_json_license": "CC-BY-4.0",
+    "license_notice_files": [
+      {
+        "path": "package/LICENSE",
+        "sha256": "d6239afa918961b465b07bf7411cbe34ff6685854f58553db7966f4881a0211f"
+      },
+      {
+        "path": "package/LICENSE-CODE",
+        "sha256": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b"
+      }
+    ]
+  }
+]

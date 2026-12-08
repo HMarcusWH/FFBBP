@@ -1,0 +1,22 @@
+{
+  "accepted_math": "47d7075eb5704debb8f5a458abae20e431763ee4",
+  "documentation_head": "8cb73aa9517a5c128c3742679d5201306a115650",
+  "candidate": "d1b02bed2e58b42cafb8d2868d3f75e6c5eaed53",
+  "archive_bytes": 59064,
+  "archive_sha256": "44d30dc6e3ec6ed09f030144c4a45855ef6396b83696a63eb46e4be65d2015f8",
+  "receipt_verified_members": 12,
+  "manifest_packages": 9,
+  "build_jobs": 208,
+  "production_modules": 49,
+  "source_declarations": 1627,
+  "visible_constants": 2365,
+  "named_strict_endpoints": 1075,
+  "empty_dependencies": 2350,
+  "generated_propext": 13,
+  "generated_quot_sound": 2,
+  "regression_methods": 126,
+  "python_version": "3.12.16",
+  "run": "https://github.com/HMarcusWH/FFBBP/actions/runs/48121925802",
+  "job": "https://github.com/HMarcusWH/FFBBP/actions/runs/48121925802/job/147674547064",
+  "artifact_id": 16194939856
+}
