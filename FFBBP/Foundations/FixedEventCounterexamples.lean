@@ -22,7 +22,7 @@ def eventB : Atom → Bool
   | .b => true
   | _ => false
 
-theorem labelsDisjoint (x : Atom) : eventA x && eventB x = false := by
+theorem labelsDisjoint (x : Atom) : (eventA x && eventB x) = false := by
   cases x <;> rfl
 
 theorem labelsDisjointWitness (x : Atom) (ha : eventA x = true)
@@ -171,7 +171,7 @@ theorem g99IndividualBelowTarget (e : Expert) :
   cases e <;> decide
 
 theorem g99FrozenDisjoint (x : Atom) :
-    crosses .a .frozen x && crosses .b .frozen x = false := by
+    (crosses .a .frozen x && crosses .b .frozen x) = false := by
   cases x <;> rfl
 
 /-- The fixed comparison of the two first-snapshot values in this
