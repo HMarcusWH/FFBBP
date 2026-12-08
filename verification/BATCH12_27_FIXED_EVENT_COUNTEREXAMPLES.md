@@ -49,3 +49,42 @@ A fresh isolated execution of the appended Python unittest method under Python 3
 The root/workflow named lists agree in order at 1075 names, preserving the 1,040-name prefix from the permanent predecessor report. Removal of the additions and restoration of the count label recover predecessor root, workflow and Python texts exactly. The Python inventory contains 126 methods. The inherited 68-name upstream diagnostic remains unchanged and is not part of the strict gate. No existing proof body, toolchain, dependency lock, historical evidence, publication policy or frozen RC1 was changed. No local Lean or Lake executable is available.
 
 **Native candidate status: pending.** Hosted compilation, all 1075 exact empty-axiom reports, full-suite regression, archive verification, candidate/preview source identity, merge and main replay are required before acceptance. Preserve any failed attempts. Independent reproduction/review, release authorization and broader mathematical obligations remain separate.
+
+## R3 native PR acceptance and merge — 2026-12-08
+
+**Native PR verification passed; merged; main replay pending.** [PR #40](https://github.com/HMarcusWH/FFBBP/pull/40) at `1650fd35fb3564b4c3668b2efc913ca179be05d0`, tested preview `fc69dc6d03ff93785a6f2efe3ca450a3997fcf0e`, passed [run 48058935443](https://github.com/HMarcusWH/FFBBP/actions/runs/48058935443). Actual merge `47d7075eb5704debb8f5a458abae20e431763ee4`. Both candidate-to-preview and candidate-to-actual-merge comparisons are empty. The hosted Lean job 147451635043 completed 208 native build jobs and 1,075 unique exact named empty-axiom reports; the Python job 147451634601 passed all 126 methods in 2.269 seconds. The root and workflow audit lists agree exactly in order. The 1,040 accepted predecessor names and report bytes are the exact prefix. All 35 appended declarations pass; the 65 inherited lint warnings remain without additional entries.
+
+### Repair history and diagnostic
+
+- [Initial/R1 repair](BATCH12_27_R1_REPAIR.md): original recursion-depth failure corrected.
+- [R2 repair](BATCH12_27_R2_REPAIR.md): R1 compiled but 33 of the 35 appended named reports contained propext; the two mass declarations and the entire predecessor inventory passed.
+- [R3 repair](BATCH12_27_R3_REPAIR.md): R2 explicit executable recursors caused two primary code-generation errors and 15 inherited errors. Exhaustive constructor matching resolved the compilation failure and all 33 strict dependency violations.
+
+The separate 32-entry fixed-event diagnostic now records exactly two intentionally reconstructed R1 wildcard definitions depending on propext; both repaired event definitions, the recursors, Bool.noConfusion and the other inspected definitions/lemmas report no axioms. The inherited 68-entry integer diagnostic is byte-identical to the predecessor. These diagnostic reports are not part of the 1,075-name acceptance count.
+
+### Permanent PR evidence
+
+Four original archives were freshly read and checked locally; their SHA-256 values match the recorded/provider digests and ZIP CRC checks pass:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Batch 12.26 main 16115559069 | 22227 | e81eb165a86b2ebd27f6a80e8526e4a921c62447f1521a0459c3c2b2b938d4aa |
+| Batch 12.27 R1 failed 16127927324 | 22865 | 96ac7afbddae8f12bc255b89a8c49d11ef9cfd0fb8c4484125d30cfb7f803156 |
+| Batch 12.27 R2 failed 16165928732 | 3873 | 29a2742e6355dd133f962d5e600d64a4e216ce72463a4c72c15c453ded1c2ed9 |
+| Batch 12.27 R3 PR 16168130462 | 23335 | 7f81f623183f18656ed9a8cb14de6749bcd7f354da16c1f307ff78f9ef41d55a |
+
+R3 archived member identities:
+
+| Member | Bytes | SHA-256 | Git blob |
+| --- | ---: | --- | --- |
+| lean-smoke.log | 81932 | 02edcef23584825184e795cdb25171ac01999415612f10bdf55d1a34885b8dc9 | 99cf16fb5421dbd67970988e8804d811b96617b4 |
+| lean-build.log | 125391 | d3045743695c99123f1dd147f51032a018d235faf9a1057ad9c7b96ec87a27f1 | 7a1cbdf0d58ba5a10218a45a32a31ca6bca0080f |
+| lake-manifest.json | 3123 | 4cf42be720e442c8476af0d94dccd7c9228e4abb569b64cd51d5edbd2dc2c79a | d0d5afd6f802f8159255011089485e0806a64fc1 |
+| int-primitive-audit.log | 3242 | bb022bb198fffb626bb4914c0c38eed062a51e377bb1d80e3754a2266bb3d0ba | c7b23a11d46b37389d503144da50a1644d18bba3 |
+| fixed-event-primitive-audit.log | 2273 | cab5f377b083c7a0daa058da60a3ee418e3e138f40bcb50d7520fb9484fc7abd | ad6b757ee2d722fc4fa9d32b996722335133a19c |
+
+The [passing PR report](evidence/BATCH12_27_R3_AXIOM_REPORT.txt) and [fixed-event diagnostic](evidence/BATCH12_27_R3_FIXED_EVENT_DIAGNOSTIC.txt) reconstructed from hosted logs have the exact archived Git blob identities. All four manifests and inherited integer diagnostic members match byte-for-byte; the 79,034-byte accepted predecessor report is the exact prefix of the 81,932-byte R3 passing report. The initial/R1/R2 failure records remain unchanged.
+
+### Remaining acceptance
+
+[Main replay 48060533302](https://github.com/HMarcusWH/FFBBP/actions/runs/48060533302) was queued at the time of this record. The previous fully reconciled baseline is 1,040 reports. The merged R3 source has 1,075 passing named reports from its PR run; do not describe the main replay as passed until its own logs and archive are checked. After main verification, reconcile status and the roadmap; the next proposed work is separate standalone mathematical statement review of G70–G71, G75 and M15.02. No broader statistical-process theorem, independent third-party reproduction or review, operational capability, licensing decision or release authority is established. Frozen RC1 and the strict acceptance policy remain unchanged.

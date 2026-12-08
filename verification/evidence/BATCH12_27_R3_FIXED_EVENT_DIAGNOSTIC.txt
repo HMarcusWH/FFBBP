@@ -1,0 +1,32 @@
+'FFBBP.Batch1227Diagnostic.r1EventA' depends on axioms: [propext]
+'FFBBP.Batch1227Diagnostic.r1EventB' depends on axioms: [propext]
+'FFBBP.FixedEventCounterexamples.Atom.rec' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.Atom.casesOn' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.Expert.rec' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.Snapshot.rec' does not depend on any axioms
+'Bool.rec' does not depend on any axioms
+'Bool.noConfusion' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.eventA' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.eventB' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.jointFailure' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.jointSuccess' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.g98Law' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.g99Law' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.ownEvent' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.levelDen' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.frozenNumerator' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.levelNumerator' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.levelValue' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.levelMean' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.crosses' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.everCrosses' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.fixtureWinner' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.reportedNumerator' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.reportedCrossing' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.averageNumerator' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.averageMean' does not depend on any axioms
+'FFBBP.FixedEventCounterexamples.averageCrossing' does not depend on any axioms
+'Nat.mul_one' does not depend on any axioms
+'Nat.one_mul' does not depend on any axioms
+'FFBBP.FiniteLaw.probabilityDisjointUnion' does not depend on any axioms
+'FFBBP.FiniteLaw.probabilityComplement' does not depend on any axioms
