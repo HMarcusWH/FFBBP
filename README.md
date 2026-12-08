@@ -8,6 +8,7 @@ This repository documents abstract mathematical foundations and limitations of s
 
 ## Start here
 
+- [Current evidence, obligation register and open mathematics](verification/BATCH12_39_OBLIGATION_REGISTER.md)
 - [Versioned abstract mathematics candidate edition 0.1.0-rc.1](editions/ABSTRACT_MATH_0.1.0_RC1.md)
 - [Abstract mathematical foundations (M01–M17)](mathematics/FOUNDATIONS.md)
 - [Executable abstract examples](examples/abstract_counterexamples.py)

@@ -1,0 +1,12 @@
+archive_id,source_section,additional_component,relationship_to_public_register
+A01,M02.4,A point prediction at a specified history incurs maximum endpoint error at least half the gap.,The public M02.04 row concerns almost-sure conditional-law equality. G68 is a related integrated absolute-risk inequality.
+A01,M03.4,Identifiability implies invariance under a law-preserving group. The converse can fail.,The inclusion and fixed parity witness are in M03.01–02. Any separate general implication must be traced to its own statement.
+A02,M04 Example 2,Varying a hidden initial mixture preserves the initial reduced law but changes the next-step law.,M04.01 is a fixed deterministic nonclosure proof.
+A02,M05 §3,Both directed KL divergences are infinite for the two distinct Dirac distributions.,The public M05.02 group has finite rational separation evidence. It does not by itself prove an extended-real KL identity.
+A03,M06 §4,"In a misspecified one-point parameter model, zero variance and exact computation coexist with nonzero parameter error.",A separate illustration from the conditional variance decomposition and fixed mixture in M06.01–02.
+A04,M07 §4,A likelihood preference between two candidates is distinguished from an absolute goodness-of-fit check.,The finite likelihood calculations in M07.01–02 address relative comparisons.
+A05,M08 §4,Every intersection mass from zero to one half is attainable with both marginals equal to one half.,The two upper and lower inequalities in M08.02 give necessity. A four-cell constructor supplies sufficiency.
+A05,M08 §5,"For a fair die, removing one face leaves conditional masses one fifth and four fifths on the two alternative subsets.",M08.03 states a logical limitation. Fixed conditional probabilities are separate from that implication.
+A08,M11 §4,The sample proportion recovers the sign almost surely for each fixed nonzero separation.,M11.02 addresses worst-case risk and uniform recoverability. The pointwise statement uses a separate strong-law argument.
+A09,M12 §§1–2,"Retaining two boundary labels creates exact nonidentification, while merging the boundary into one neutral label creates instability.",The full conceptual comparison includes a boundary construction as well as the ternary example in M12.02.
+A12,M15 §2,The parity empirical proportion converges almost surely to the population parity probability.,M15.01 provides finite moments. Almost-sure convergence is a distinct assertion.
