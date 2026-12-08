@@ -85,4 +85,99 @@ theorem normalizedLogOddsLimit {Ω : Type*} [MeasurableSpace Ω] (μ : Measure �
 #print axioms fairHeadFrequency
 #print axioms normalizedLogOddsLimit
 
+/-- Normalizing the two unnormalized weights `r` and `1`. -/
+noncomputable def posteriorFromOdds (r : ℝ) : ℝ := r / (r + 1)
+
+theorem posteriorFromDivergingOdds {r : ℕ → ℝ} (h : Tendsto r atTop atTop) :
+    Tendsto (fun n ↦ posteriorFromOdds (r n)) atTop (𝓝 1) := by
+  have invlim := tendsto_inv_atTop_zero.comp h
+  have denlim : Tendsto (fun n ↦ 1 + (r n)⁻¹) atTop (𝓝 (1 + (0 : ℝ))) :=
+    tendsto_const_nhds.add invlim
+  have result := denlim.inv₀ (by norm_num)
+  apply (show Tendsto (fun n ↦ (1 + (r n)⁻¹)⁻¹) atTop (𝓝 1) from by simpa using result).congr'
+  filter_upwards [h.eventually_gt_atTop 0] with n hn
+  unfold posteriorFromOdds
+  field_simp
+
+theorem balancedOdds (m : ℕ) :
+    ((3 : ℝ) / 4) ^ m * 2 ^ m = ((3 : ℝ) / 2) ^ m := by
+  rw [← mul_pow]
+  norm_num
+
+theorem balancedPosteriorLimit :
+    Tendsto (fun m : ℕ ↦ posteriorFromOdds (((3 : ℝ) / 4) ^ m * 2 ^ m)) atTop (𝓝 1) := by
+  simp only [balancedOdds]
+  exact posteriorFromDivergingOdds (tendsto_pow_atTop_atTop_of_one_lt (by norm_num))
+
+theorem misspecifiedParameterError : |(3 : ℝ) / 5 - 1 / 2| = 1 / 10 := by norm_num
+
+/-- Only the eventual positive growth of the normalized log odds is needed. -/
+theorem posteriorFromPositiveRate {r : ℕ → ℝ} (hr : ∀ n, 0 < r n) {c : ℝ} (hc : 0 < c)
+    (hl : Tendsto (fun n : ℕ ↦ Real.log (r n) / n) atTop (𝓝 c)) :
+    Tendsto (fun n ↦ posteriorFromOdds (r n)) atTop (𝓝 1) := by
+  have logs : Tendsto (fun n ↦ Real.log (r n)) atTop atTop := by
+    apply (hl.pos_mul_atTop hc (tendsto_natCast_atTop_atTop (R := ℝ))).congr'
+    filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
+    exact div_mul_cancel₀ _ hn'
+  apply posteriorFromDivergingOdds
+  simpa only [Function.comp_def, Real.exp_log (hr _)] using Real.tendsto_exp_atTop.comp logs
+
+theorem almostSurePosteriorConcentration {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] (X : ℕ → Ω → Bool)
+    (hint : Integrable (fun ω ↦ (hit X 0 ω : ℝ)) μ)
+    (hind : Pairwise fun i j ↦ IndepFun (fun ω ↦ (hit X i ω : ℝ)) (fun ω ↦ (hit X j ω : ℝ)) μ)
+    (hsame : ∀ i, IdentDistrib (fun ω ↦ (hit X i ω : ℝ)) (fun ω ↦ (hit X 0 ω : ℝ)) μ μ)
+    (hfair : (∫ ω, (hit X 0 ω : ℝ) ∂μ) = 1 / 2) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n ↦ posteriorFromOdds (((3 : ℝ) / 4) ^ (heads X n ω) *
+      (2 : ℝ) ^ (n - heads X n ω))) atTop (𝓝 1) := by
+  filter_upwards [normalizedLogOddsLimit μ X hint hind hsame hfair] with ω hω
+  exact posteriorFromPositiveRate (fun n ↦ by positivity) logOddsLimitPositive hω
+
+#print axioms posteriorFromDivergingOdds
+#print axioms balancedOdds
+#print axioms balancedPosteriorLimit
+#print axioms misspecifiedParameterError
+#print axioms posteriorFromPositiveRate
+#print axioms almostSurePosteriorConcentration
+
+/-- Probability of the particular observed word with the given symbol counts. -/
+noncomputable def wordLikelihood (p : ℝ) (heads tails : ℕ) : ℝ :=
+  p ^ heads * (1 - p) ^ tails
+
+theorem candidateLikelihoodRatio (k t : ℕ) :
+    wordLikelihood (3 / 5) k t / wordLikelihood (4 / 5) k t =
+      ((3 : ℝ) / 4) ^ k * 2 ^ t := by
+  unfold wordLikelihood
+  rw [mul_div_mul_comm, ← div_pow, ← div_pow]
+  norm_num
+
+/-- Two equal positive prior weights cancel from this two-candidate posterior. -/
+theorem normalizedCandidateLikelihood (k t : ℕ) :
+    wordLikelihood (3 / 5) k t / (wordLikelihood (3 / 5) k t + wordLikelihood (4 / 5) k t) =
+      posteriorFromOdds (((3 : ℝ) / 4) ^ k * 2 ^ t) := by
+  rw [← candidateLikelihoodRatio]
+  have pos : 0 < wordLikelihood (4 / 5) k t := by
+    unfold wordLikelihood
+    positivity
+  unfold posteriorFromOdds
+  field_simp
+
+theorem almostSureNormalizedCandidatePosterior {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    [IsProbabilityMeasure μ] (X : ℕ → Ω → Bool)
+    (hint : Integrable (fun ω ↦ (hit X 0 ω : ℝ)) μ)
+    (hind : Pairwise fun i j ↦ IndepFun (fun ω ↦ (hit X i ω : ℝ)) (fun ω ↦ (hit X j ω : ℝ)) μ)
+    (hsame : ∀ i, IdentDistrib (fun ω ↦ (hit X i ω : ℝ)) (fun ω ↦ (hit X 0 ω : ℝ)) μ μ)
+    (hfair : (∫ ω, (hit X 0 ω : ℝ) ∂μ) = 1 / 2) :
+    ∀ᵐ ω ∂μ, Tendsto (fun n ↦
+      let k := heads X n ω
+      let t := n - k
+      wordLikelihood (3 / 5) k t / (wordLikelihood (3 / 5) k t + wordLikelihood (4 / 5) k t))
+        atTop (𝓝 1) := by
+  simpa only [normalizedCandidateLikelihood] using almostSurePosteriorConcentration μ X hint hind hsame hfair
+
+#print axioms candidateLikelihoodRatio
+#print axioms normalizedCandidateLikelihood
+#print axioms almostSureNormalizedCandidatePosterior
+
 end FFBBPMisspecifiedLimit

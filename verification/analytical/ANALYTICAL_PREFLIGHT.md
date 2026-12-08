@@ -4,6 +4,8 @@ The pinned Lean 4.35.0 compiler checked a general commutative-ring identity and 
 
 The toolchain identifies Lean commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The project manifest requests Mathlib tag `v4.35.0` at `56a005855ea17e0b0958f73ec801ae140b0a1679`. The dependency checkout resolved to that commit. The locally available compiled modules included Mathlib's linear-order definitions and Lean's rational arithmetic.
 
+On 8 December 2026 the project owner chose to retain Batches 13–15 as analytical review candidates. The strict public inventory and the analytical inventory are counted separately.
+
 ## Batch 13 · real-valued squared risk
 
 For endpoints a,b and an estimate x the algebraic proof gives
@@ -39,7 +41,7 @@ The seven standalone real-risk, projective-limit and horizon declarations, the t
 
 ## Pinned native verification
 
-On 8 December 2026, the full local replay at Lean 4.35.0 completed all eleven modules, using the official compiled Mathlib cache at the manifest revision. The compiler emitted 55 named dependency reports and no warnings. All 44 candidate theorems use exactly `propext`, `Quot.sound` and `Classical.choice`. The eleven upstream checks comprise two empty reports, one with `propext` alone and eight with all three conventional axioms. The [per-declaration record](PINNED_ANALYTICAL_REPORTS.json) includes a SHA-256 digest for every input module. The first hosted attempt stopped on an unsupported formatting option, which was removed for the subsequent replay.
+On 8 December 2026 the full local replay at Lean 4.35.0 used Mathlib's official compiled cache at the manifest revision. Sixteen input modules emitted 107 named reports without warnings. Of the 96 project theorems, 91 use all three conventional Lean axioms, three have empty reports, one uses only `Quot.sound`, and one uses `Classical.choice` and `Quot.sound`. The eleven upstream checks comprise two empty reports, one with `propext` alone, and eight with all three. The [per-declaration record](PINNED_ANALYTICAL_REPORTS.json) includes a SHA-256 digest for every input module. The first hosted attempt stopped on an unsupported formatting option, which was removed for subsequent replays.
 
 The [review workflow](../../.github/workflows/analytical-review.yml) provisions the pinned compiler, checks dependency revisions, compiles each file, and runs [the report checker](check_reports.py). These results belong to the separate analytical review. The strict public theorem inventory has its own acceptance workflow.
 
@@ -53,7 +55,12 @@ The [review workflow](../../.github/workflows/analytical-review.yml) provisions 
 | [Conditionals](Conditionals.lean) | Do regular conditional kernels agree almost surely under equal joint laws? What range of overlap can two events realize? |
 | [DiracLimits](DiracLimits.lean) | Does the real sequence of point masses converge weakly and in coupling-defined Wasserstein-1 while retaining total variation one and mutual non-domination? |
 | [VarianceAndOdds](VarianceAndOdds.lean) | Under square integrability, how do two nested information sets decompose conditional variance? Under equal observation measures, when is the Radon–Nikodym Bayes factor one? |
-| [CommonLimit](CommonLimit.lean) | How do real Bernoulli word laws converge in TV at fixed sample size, and why do the two- and three-label minimax risks equal 1/2 and 2/3? |
-| [MisspecifiedLimit](MisspecifiedLimit.lean) | Under the stipulated fair indicator law, what almost-sure limit follows for the normalized log likelihood ratio? |
+| [CommonLimit](CommonLimit.lean) | Real Bernoulli word-law TV convergence yields binary and ternary minimax risks of 1/2 and 2/3. Further results give the explicit finite-horizon TV, signed one-observation TV, binary error sum, two-world extrapolation risk and rare-event conditioning calculation for arbitrary real parameters in their stated domains. |
+| [MisspecifiedLimit](MisspecifiedLimit.lean) | With equal positive priors and observations from a fair coin, the fitted Bernoulli(3/5) posterior tends to one along balanced words and almost surely. Its parameter differs from the true probability by 1/10. The proof uses the actual Bernoulli word likelihoods and normalizes over the two candidates. |
+| [SamplingDeviation](SamplingDeviation.lean) | The actual standard deviation of the proportion of independent Bernoulli successes is √(p(1−p))/√n. The formula covers positive sample sizes, both deterministic endpoints and the exact fair-coin constant, and tends to zero as sample size grows. |
+| [FiniteInformation](FiniteInformation.lean) | For finite joint laws, mutual information equals expected posterior KL divergence and the reduction in entropy. It is nonnegative, vanishes exactly under independence, satisfies the chain rule, and is unchanged when a deterministic copy is appended. Zero-mass cells are included. |
+| [GeneralMinimax](GeneralMinimax.lean) | On an arbitrary measurable space, event total variation bounds the discrepancy in the expectation of any measurable score in [0,1]. For finitely many labels approaching a common law, uniform guessing attains the exact minimax error 1−1/k. |
+| [GeneralRisk](GeneralRisk.lean) | For arbitrary observation laws and measurable estimators the worst of the two squared losses is at least (a−b)²/4, using nonnegative integrals even when expectations are infinite. A constant midpoint attains the infimum. |
+| [OrbitFactor](OrbitFactor.lean) | Identifiability is equivalent to unique factorization through the observation quotient or attained image. For a law-preserving group action the canonical orbit map is surjective, and it is injective exactly when each law fiber is an orbit. An explicit example separates orbit invariance from identifiability. |
 
 The review workflow loads the exact nine dependency revisions, compiles each module, and retains per-name axiom output for both the proof candidates and the upstream dependencies examined. The ordinary mathematical root and its strict gate remain the basis for strict acceptance.

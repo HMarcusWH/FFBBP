@@ -257,3 +257,115 @@ theorem bernoulliThreeLabelMinimax (n : ℕ) :
 #print axioms bernoulliThreeLabelMinimax
 
 end FFBBPAnalyticalReview.CommonLimit
+namespace FFBBPAnalyticalReview.CommonLimit
+
+/-- Two extrapolation worlds have identical observed data and opposite binary
+outcomes at the unobserved point. The rule predicts one there with probability r. -/
+theorem extrapolationBinaryRisk (r : ℝ) (hr : r ∈ Set.Icc (0 : ℝ) 1) :
+    r ∈ Set.Icc (0 : ℝ) 1 ∧ 1-r ∈ Set.Icc (0 : ℝ) 1 ∧
+    1/2 ≤ max r (1-r) ∧ (max r (1-r) = 1/2 ↔ r = 1/2) := by
+  refine ⟨hr, ⟨by linarith [hr.2], by linarith [hr.1]⟩, ?_, ?_⟩
+  · rcases le_total r (1-r) with h | h
+    · rw [max_eq_right h]; linarith
+    · rw [max_eq_left h]; linarith
+  · constructor
+    · intro h
+      have l := le_max_left r (1-r)
+      have u := le_max_right r (1-r)
+      linarith
+    · rintro rfl
+      norm_num
+
+/-- Formula for half-L1 distance from the deterministic observation x. -/
+theorem pointTV {Ω : Type*} [Fintype Ω] [DecidableEq Ω] (q : ProbabilityVector Ω) (a : Ω) :
+    (∑ x, |(if x = a then 1 else 0) - q.mass x|) / 2 = 1 - q.mass a := by
+  have ha : q.mass a ≤ 1 := q.total ▸ Finset.single_le_sum (fun x _ => q.nonnegative x) (Finset.mem_univ a)
+  have terms (x : Ω) :
+      |(if x = a then 1 else 0) - q.mass x| =
+        q.mass x + (if x = a then 1 - 2 * q.mass a else 0) := by
+    by_cases h : x = a
+    · subst x
+      simp only [ite_true, abs_of_nonneg (sub_nonneg.mpr ha)]
+      ring
+    · simp [h, abs_of_nonneg (q.nonnegative x)]
+  simp_rw [terms]
+  rw [Finset.sum_add_distrib, q.total]
+  simp
+  ring
+
+/-- The probability of the all-zero word is the product of its n equal
+coordinate probabilities. The opposite distribution is the point mass there. -/
+theorem bernoulliHorizonTV (n : ℕ) (p : ℝ) (hp : p ∈ Set.Icc (0 : ℝ) 1) :
+    (∑ w : Fin n → Bool, |(if w = (fun _ => false) then 1 else 0) -
+        (wordLaw n p hp).mass w|) / 2 = 1 - (1 - p)^n := by
+  rw [pointTV]
+  simp [wordLaw, wordProbability, symbolProbability]
+
+/-- Every positive and negative bias in the declared family gives a different
+population success probability, even when the bias magnitudes differ. -/
+theorem positiveNegativeIdentified (s t : Bias) :
+    1/2 - (t : ℝ) < 1/2 + (s : ℝ) := by linarith [s.property.1, t.property.1]
+
+theorem oneDrawSignedTV (t : Bias) :
+    (∑ b : Bool, |symbolProbability (1/2 + (t : ℝ)) b -
+      symbolProbability (1/2 - (t : ℝ)) b|) / 2 = 2 * (t : ℝ) := by
+  have ht := t.property.1
+  simp [symbolProbability]
+  rw [abs_of_nonneg (by linarith), abs_of_nonpos (by linarith)]
+  ring
+
+/-- If s(x) is the probability of predicting the first class, the two
+misclassification probabilities have sum at least one minus finite TV. -/
+theorem binaryErrorSumTV {Ω : Type*} [Fintype Ω] (p q : ProbabilityVector Ω)
+    (s : Ω → ℝ) (hs : ∀ x, s x ∈ Set.Icc (0 : ℝ) 1) :
+    1 - totalVariation p q ≤ (∑ x, p.mass x * (1-s x)) + ∑ x, q.mass x * s x := by
+  have cell (x : Ω) :
+      p.mass x - q.mass x - |p.mass x-q.mass x| ≤
+        2 * (q.mass x * s x - p.mass x * s x) + 2 * (p.mass x-q.mass x) := by
+    by_cases h : 0 ≤ p.mass x - q.mass x
+    · rw [abs_of_nonneg h]
+      nlinarith only [mul_nonneg h (sub_nonneg.mpr (hs x).2)]
+    · rw [abs_of_nonpos (le_of_not_ge h)]
+      nlinarith only [mul_nonneg (sub_nonneg.mpr (sub_nonpos.mp (le_of_not_ge h))) (hs x).1]
+  have z := Finset.sum_le_sum (s := Finset.univ) (fun x _ => cell x)
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+    p.total, q.total] at z
+  simp only [totalVariation, mul_sub, mul_one, Finset.sum_sub_distrib, p.total]
+  linarith
+
+#print axioms extrapolationBinaryRisk
+#print axioms pointTV
+#print axioms bernoulliHorizonTV
+#print axioms positiveNegativeIdentified
+#print axioms oneDrawSignedTV
+#print axioms binaryErrorSumTV
+
+/-- A common typical symbol, plus a rare symbol unique to the Boolean model. -/
+def rareLaw (e : ℝ) (he : e ∈ Set.Icc (0 : ℝ) 1) (side : Bool) :
+    ProbabilityVector (Option Bool) where
+  mass := fun x => match x with
+    | none => 1-e
+    | some b => if b = side then e else 0
+  nonnegative := by
+    intro x
+    cases x with
+    | none => exact sub_nonneg.mpr he.2
+    | some b =>
+      change 0 ≤ (if b = side then e else 0)
+      split <;> first | exact he.1 | exact le_rfl
+  total := by cases side <;> simp [Fintype.sum_option]
+
+/-- Restrict either model to the two rare outcomes and normalize the actual
+restricted masses. Positive event probability supplies the denominator. -/
+theorem rareEventAmplification (e : ℝ) (he : e ∈ Set.Ioc (0 : ℝ) 1) :
+    let p := rareLaw e ⟨he.1.le, he.2⟩ false
+    let q := rareLaw e ⟨he.1.le, he.2⟩ true
+    let rareMass := fun (l : ProbabilityVector (Option Bool)) => ∑ b : Bool, l.mass (some b)
+    totalVariation p q = e ∧ rareMass p = e ∧ rareMass q = e ∧
+      (∑ b : Bool, |p.mass (some b) / rareMass p - q.mass (some b) / rareMass q|) / 2 = 1 := by
+  dsimp only
+  simp [totalVariation, rareLaw, Fintype.sum_option, abs_of_nonneg he.1.le, he.1.ne']
+
+#print axioms rareEventAmplification
+
+end FFBBPAnalyticalReview.CommonLimit
