@@ -66,6 +66,10 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
+      - name: Report fixed-event definition dependencies (diagnostic)
+        run: |
+          set -o pipefail
+          lake env lean verification/diagnostics/BATCH12_27_FIXED_EVENT_AXIOM_AUDIT.lean 2>&1 | tee fixed-event-primitive-audit.log
       - name: Check 1075 named declarations and their axiom reports
         run: |
           set -euo pipefail
@@ -1164,5 +1168,6 @@ jobs:
             lean-smoke.log
             lean-build.log
             int-primitive-audit.log
+            fixed-event-primitive-audit.log
           if-no-files-found: error
           retention-days: 30

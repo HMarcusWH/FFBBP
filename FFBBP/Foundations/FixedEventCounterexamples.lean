@@ -14,23 +14,26 @@ inductive Atom where
   | b
   | neither
 
-def eventA : Atom → Bool
-  | .a => true
-  | _ => false
+/-! Use the primitive recursor instead of wildcard equation-compiler
+    matchers. Constructor order is a, b, neither. -/
+def eventA (x : Atom) : Bool :=
+  Atom.rec (motive := fun _ => Bool) true false false x
 
-def eventB : Atom → Bool
-  | .b => true
-  | _ => false
+def eventB (x : Atom) : Bool :=
+  Atom.rec (motive := fun _ => Bool) false true false x
 
-theorem labelsDisjoint (x : Atom) : (eventA x && eventB x) = false := by
-  cases x <;> rfl
+theorem labelsDisjoint (x : Atom) : (eventA x && eventB x) = false :=
+  Atom.rec (motive := fun z => (eventA z && eventB z) = false)
+    rfl rfl rfl x
 
 theorem labelsDisjointWitness (x : Atom) (ha : eventA x = true)
     (hb : eventB x = true) : False := by
-  cases x with
-  | a => exact Bool.noConfusion hb
-  | b => exact Bool.noConfusion ha
-  | neither => exact Bool.noConfusion ha
+  have impossible : false = true → False := fun h =>
+    Eq.mpr (congrArg (fun b : Bool =>
+      Bool.rec (motive := fun _ => Prop) False True b) h) True.intro
+  exact Atom.rec (motive := fun z => eventA z = true → eventB z = true → False)
+    (fun _ h => impossible h) (fun h _ => impossible h)
+    (fun h _ => impossible h) x ha hb
 
 /-- G98: two disjoint failure events of mass one out of twenty. -/
 def g98Law : Law Atom :=
@@ -92,21 +95,18 @@ inductive Snapshot where
   | first
   | frozen
 
-def ownEvent : Expert → Atom → Bool
-  | .a => eventA
-  | .b => eventB
+def ownEvent (e : Expert) : Atom → Bool :=
+  Expert.rec (motive := fun _ => Atom → Bool) eventA eventB e
 
 /-- All recorded levels have common denominator 191. -/
 def levelDen : Nat := 191
 
 def frozenNumerator (e : Expert) (x : Atom) : Nat :=
-  if ownEvent e x then 21*levelDen else 11
+  Bool.rec (motive := fun _ => Nat) 11 (21*levelDen) (ownEvent e x)
 
 def levelNumerator (e : Expert) (t : Snapshot) (x : Atom) : Nat :=
-  match t with
-  | .initial => levelDen
-  | .first => frozenNumerator e x
-  | .frozen => frozenNumerator e x
+  Snapshot.rec (motive := fun _ => Nat) levelDen
+    (frozenNumerator e x) (frozenNumerator e x) t
 
 def levelValue (e : Expert) (t : Snapshot) (x : Atom) : Ratio :=
   ⟨levelNumerator e t x,levelDen,by decide⟩
