@@ -31,6 +31,7 @@ import FFBBP.Foundations.TwoLawAbsoluteDistance
 import FFBBP.Foundations.FiniteRareOutlier
 import FFBBP.Foundations.SignedScalarIntervals
 import FFBBP.Foundations.SignedMidpoint
+import FFBBP.Foundations.FixedEventCounterexamples
 
 namespace FFBBP
 
@@ -2341,5 +2342,41 @@ end NormalizedDieGridExample
 #print axioms SignedMidpoint.uniqueWorst
 #print axioms SignedMidpoint.g76Minimax
 #print axioms SignedMidpoint.g76UniqueCenter
+
+#print axioms FixedEventCounterexamples.labelsDisjoint
+#print axioms FixedEventCounterexamples.labelsDisjointWitness
+#print axioms FixedEventCounterexamples.g98Mass
+#print axioms FixedEventCounterexamples.g98MarginalFailures
+#print axioms FixedEventCounterexamples.g98MarginalSuccesses
+#print axioms FixedEventCounterexamples.g98Intersection
+#print axioms FixedEventCounterexamples.g98UnionAdditive
+#print axioms FixedEventCounterexamples.g98Union
+#print axioms FixedEventCounterexamples.g98Complement
+#print axioms FixedEventCounterexamples.g98JointSuccess
+#print axioms FixedEventCounterexamples.g98BelowTarget
+#print axioms FixedEventCounterexamples.g99Mass
+#print axioms FixedEventCounterexamples.g99LevelPositive
+#print axioms FixedEventCounterexamples.g99InitialLevel
+#print axioms FixedEventCounterexamples.g99FrozenLevels
+#print axioms FixedEventCounterexamples.g99WeightedNumerators
+#print axioms FixedEventCounterexamples.g99UnitMeans
+#print axioms FixedEventCounterexamples.g99InitialNoCrossing
+#print axioms FixedEventCounterexamples.g99CrossingLabels
+#print axioms FixedEventCounterexamples.g99EverCrossingLabel
+#print axioms FixedEventCounterexamples.g99InitialCrossingProbability
+#print axioms FixedEventCounterexamples.g99IndividualCrossings
+#print axioms FixedEventCounterexamples.g99EverCrossingProbability
+#print axioms FixedEventCounterexamples.g99IndividualBelowTarget
+#print axioms FixedEventCounterexamples.g99FrozenDisjoint
+#print axioms FixedEventCounterexamples.g99WinnerCases
+#print axioms FixedEventCounterexamples.g99TieEqual
+#print axioms FixedEventCounterexamples.g99ReportedUnion
+#print axioms FixedEventCounterexamples.g99ReportedUnionAdditive
+#print axioms FixedEventCounterexamples.g99ReportedProbability
+#print axioms FixedEventCounterexamples.g99ReportedAboveTarget
+#print axioms FixedEventCounterexamples.g99AverageUnitMean
+#print axioms FixedEventCounterexamples.g99AverageBelowThreshold
+#print axioms FixedEventCounterexamples.g99AverageNoCrossing
+#print axioms FixedEventCounterexamples.g99AverageCrossingProbability
 
 end FFBBP
