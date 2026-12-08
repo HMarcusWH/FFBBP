@@ -1,5 +1,11 @@
 # Independent reviewer handoff
 
+## Current reconciled baseline — 2026-12-09
+
+[Integrated closeout](BATCH12_42_INTEGRATED_CLOSEOUT.md): PRs #41, #43 and #42 are merged. The tested finite merge passed 210 native build jobs, 1,087 ordered strict empty-axiom reports, all 2,407 visible native constant records and 131 Python regression methods; the integrated documentary revision changes no tested mathematical inputs. All three final archives were rehashed and all 107 analytical reports matched the pinned references. The 96 analytical candidates remain review-only. The existing public mathematical scope, historical records, frozen RC1 and strict policy are unchanged. Independent external reproduction, statement review, remaining provenance and rights decisions are outstanding. No release is authorized. All dated counts below are historical snapshots.
+
+The original candidate-pinned replay instructions below remain historical and applicable to that exact source revision. The successful finite merge and subsequent documentation-only integration are reconciled in the current record. Independent reviewer identity, observations and sign-off fields remain pending; the prior integration table is historical, not a current merge queue.
+
 The original 12.37 run and the signed-off status of any future review are separate records. A reviewer can reproduce the historical inventory with the [12.34 replay kit](BATCH12_34_INDEPENDENT_NATIVE_REPLAY_HANDOFF.md) and inspect the [12.38 reconciliation](BATCH12_38_REPLAY_AND_PROVENANCE.md). The instructions below address the expanded finite candidate at its own exact revision.
 
 ## Finite proof candidate

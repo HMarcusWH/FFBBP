@@ -1,0 +1,59 @@
+{
+  "scope": "Existing public mathematics evidence verification only; analytical results review-only; no independent sign-off or release.",
+  "integrated_revision": "8724555635d6520221b5941ba180454557113a2d",
+  "integrated_tree": "bcbee4545f54dd3b8ba34081786d3dfe1d50b426",
+  "tested_finite_merge": "6b59cc1c033cb66388a91de6aa989b9f9cd67f7e",
+  "analytical_revision": "4bdf8649314605277ae4537bba89d7a2bfe88cb1",
+  "archives": [
+    {
+      "label": "CI_MAINTENANCE",
+      "filename": "FFBBP_CI_MAINTENANCE_MAIN_EVIDENCE.zip",
+      "run_id": 48164723714,
+      "artifact_id": 16218337796,
+      "bytes": 51038,
+      "sha256": "b5a23e19eb6dca13a156601915bb948b0707ae1b1bb60dc95a8c0f830eeba907",
+      "members": 7,
+      "crc": "PASS"
+    },
+    {
+      "label": "FINITE_MAIN",
+      "filename": "FFBBP_FINAL_FINITE_MAIN_EVIDENCE.zip",
+      "run_id": 48164839792,
+      "artifact_id": 16219714311,
+      "bytes": 51254,
+      "sha256": "de3056fd9423093af0a75115825baace8b08e407af3ad297932e6cef0f939e02",
+      "members": 7,
+      "crc": "PASS"
+    },
+    {
+      "label": "ANALYTICAL_REVIEW",
+      "filename": "FFBBP_ANALYTICAL_HOSTED_REVIEW_EVIDENCE.zip",
+      "run_id": 48143678562,
+      "artifact_id": 16214580609,
+      "bytes": 8012,
+      "sha256": "2be3269ee1534efc0f82adeea5f2babf72be81540b18566e0e8e7ac810f15122",
+      "members": 18,
+      "crc": "PASS"
+    }
+  ],
+  "member_manifest_sha256": "ad51c728f085e3f3f286288fc78facfe9eb2ac98bf413d5ad3d233bec133f74f",
+  "member_manifest_git_blob": "409f7d20475c3473e6969761ee5a1ccc9dfe4aa9",
+  "checks": {
+    "strict_reports": 1087,
+    "python_methods_passed": 131,
+    "native_build_jobs": 210,
+    "native_constants": 2407,
+    "original_native_records_unchanged": 2365,
+    "additional_empty_records": 42,
+    "empty_dependencies": 2392,
+    "conventional_only_dependencies": 15,
+    "unsafe_constants": 0,
+    "explicit_source_declarations_matched": 1653,
+    "project_modules": 51,
+    "analytical_modules": 16,
+    "analytical_project_reports": 96,
+    "upstream_reports": 11,
+    "all_analytical_report_digests_match": true,
+    "all_archives_crc_and_sha256_match": true
+  }
+}

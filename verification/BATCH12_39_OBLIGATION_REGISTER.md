@@ -1,5 +1,11 @@
 # Batch 12.39 · public mathematical obligation register
 
+## Current reconciled baseline — 2026-12-09
+
+[Integrated closeout](BATCH12_42_INTEGRATED_CLOSEOUT.md): PRs #41, #43 and #42 are merged. The tested finite merge passed 210 native build jobs, 1,087 ordered strict empty-axiom reports, all 2,407 visible native constant records and 131 Python regression methods; the integrated documentary revision changes no tested mathematical inputs. All three final archives were rehashed and all 107 analytical reports matched the pinned references. The 96 analytical candidates remain review-only. The existing public mathematical scope, historical records, frozen RC1 and strict policy are unchanged. Independent external reproduction, statement review, remaining provenance and rights decisions are outstanding. No release is authorized. All dated counts below are historical snapshots.
+
+Use the [current evidence-status supplement](register/BATCH12_42_SCOPE_DISPOSITIONS.md) for the updated scoped dispositions. The original 40-group/87-round tables remain pinned and are not overwritten.
+
 The register is pinned to documentary revision `8cb73aa9517a5c128c3742679d5201306a115650` and mathematical source `47d7075eb5704debb8f5a458abae20e431763ee4`. A report line identifies a formal statement. A source heading identifies an editorial or archival unit, which can contain several distinct claims. The remaining hypothesis or interpretation is recorded explicitly wherever correspondence is partial.
 
 | File | Coverage and interpretation |

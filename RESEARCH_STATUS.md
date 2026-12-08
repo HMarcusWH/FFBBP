@@ -1,5 +1,9 @@
 # Research status
 
+## Current reconciled baseline — 2026-12-09
+
+[Integrated closeout](verification/BATCH12_42_INTEGRATED_CLOSEOUT.md): PRs #41, #43 and #42 are merged. The tested finite merge passed 210 native build jobs, 1,087 ordered strict empty-axiom reports, all 2,407 visible native constant records and 131 Python regression methods; the integrated documentary revision changes no tested mathematical inputs. All three final archives were rehashed and all 107 analytical reports matched the pinned references. The 96 analytical candidates remain review-only. The existing public mathematical scope, historical records, frozen RC1 and strict policy are unchanged. Independent external reproduction, statement review, remaining provenance and rights decisions are outstanding. No release is authorized. All dated counts below are historical snapshots.
+
 The [current source and replay reconciliation](verification/BATCH12_38_REPLAY_AND_PROVENANCE.md) records the hosted cold rebuild and a second local kernel replay.
 
 **Batch 12.26 G76 signed doubled-coordinate midpoint accepted and merged; 1,040 named axiom-free reports, 125 tests, 207 build jobs; main replay passed and reconciled. Next proposed statement review G98–G99 finite counterexamples. The earlier twelve reviewed finite-rational example groups remain accepted within their declared scopes.**
