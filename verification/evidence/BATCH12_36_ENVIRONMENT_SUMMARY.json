@@ -1,0 +1,195 @@
+{
+  "by_axiom_class": {
+    "empty": 2350,
+    "standard_only": 15
+  },
+  "by_kind": {
+    "constructor": 36,
+    "definition": 898,
+    "inductive": 20,
+    "recursor": 20,
+    "theorem": 1391
+  },
+  "explicit_source_matched": 1627,
+  "modules": 49,
+  "named_bad": [],
+  "named_count": 1075,
+  "non_source_matched_constants": 738,
+  "nonempty_dependencies": [
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.ConditionalGroups",
+      "name": "FFBBP.ConditionalGroups.lookupRows.congr_simp",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ConditionalGroups.lookupRows.congr_simp"
+    },
+    {
+      "axioms": [
+        "Quot.sound"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.ConditionalGroups",
+      "name": "FFBBP.ConditionalGroups.selectRows.congr_simp",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ConditionalGroups.selectRows.congr_simp"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.AbstractExamples.Batch5DieCounts.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.AbstractExamples.Batch5DieCounts.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.ConditionalGroups",
+      "name": "FFBBP.ConditionalGroups.Group.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ConditionalGroups.Group.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.ConditionalScales",
+      "name": "FFBBP.ConditionalScales.ScaledGroup.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ConditionalScales.ScaledGroup.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.FiniteDecisionExamples",
+      "name": "FFBBP.FiniteDecisionExamples.CoinGrid.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.FiniteDecisionExamples.CoinGrid.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.FiniteDecisionLaws",
+      "name": "FFBBP.FiniteDecisionLaws.FiniteRule.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.FiniteDecisionLaws.FiniteRule.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.FiniteDecisionLaws",
+      "name": "FFBBP.FiniteDecisionLaws.LabelSpace.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.FiniteDecisionLaws.LabelSpace.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.FiniteLaw",
+      "name": "FFBBP.FiniteLaw.Law.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.FiniteLaw.Law.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.FiniteLaw",
+      "name": "FFBBP.FiniteLaw.Ratio.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.FiniteLaw.Ratio.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.FiniteProbability",
+      "name": "FFBBP.FiniteProbability.CountChannelRow.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.FiniteProbability.CountChannelRow.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.FiniteProbability",
+      "name": "FFBBP.FiniteProbability.MomentSummary.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.FiniteProbability.MomentSummary.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.ScoreCountCorrespondence",
+      "name": "FFBBP.ScoreCountCorrespondence.ScoreTable.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ScoreCountCorrespondence.ScoreTable.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.SignedScalarIntervals",
+      "name": "FFBBP.SignedScalarIntervals.OneModel.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.SignedScalarIntervals.OneModel.mk.injEq"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "kind": "theorem",
+      "module": "FFBBP.Foundations.SignedScalarIntervals",
+      "name": "FFBBP.SignedScalarIntervals.TwoModel.mk.injEq",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.SignedScalarIntervals.TwoModel.mk.injEq"
+    }
+  ],
+  "problems": [],
+  "source_counts": [
+    1075,
+    151,
+    401
+  ],
+  "status": "PASS_RECONCILIATION",
+  "unmatched_source": [],
+  "unsafe_constants": [],
+  "visible_native_constants": 2365
+}
