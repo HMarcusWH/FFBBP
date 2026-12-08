@@ -127,7 +127,10 @@ theorem g99LevelPositive (e : Expert) (t : Snapshot) (x : Atom) :
   cases e <;> cases t <;> cases x <;> decide
 
 theorem g99InitialLevel (e : Expert) (x : Atom) :
-    RatioEq (levelValue e .initial x) oneRatio := rfl
+    RatioEq (levelValue e .initial x) oneRatio := by
+  change levelDen * 1 = 1 * levelDen
+  exact (Nat.mul_one levelDen).trans
+    (Nat.one_mul levelDen).symm
 
 theorem g99FrozenLevels (e : Expert) (x : Atom) :
     levelNumerator e .frozen x = levelNumerator e .first x := rfl
