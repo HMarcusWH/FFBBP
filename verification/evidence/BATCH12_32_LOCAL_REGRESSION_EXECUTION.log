@@ -1,0 +1,17 @@
+test_b10a_pushforward_and_composition (regression_subset.AbstractCounterexamples.test_b10a_pushforward_and_composition) ... ok
+test_b10b_conditional_multiplication_and_null_rejection (regression_subset.AbstractCounterexamples.test_b10b_conditional_multiplication_and_null_rejection) ... ok
+test_b12_15_two_weight_normalization (regression_subset.AbstractCounterexamples.test_b12_15_two_weight_normalization) ... ok
+test_b12_24_rare_outlier (regression_subset.AbstractCounterexamples.test_b12_24_rare_outlier) ... ok
+test_b12_25_signed_scalar_intervals (regression_subset.AbstractCounterexamples.test_b12_25_signed_scalar_intervals) ... ok
+test_b12_26_signed_midpoint (regression_subset.AbstractCounterexamples.test_b12_26_signed_midpoint) ... ok
+test_b12_27_fixed_event_counterexamples (regression_subset.AbstractCounterexamples.test_b12_27_fixed_event_counterexamples) ... ok
+test_m01_prior_odds (regression_subset.AbstractCounterexamples.test_m01_prior_odds) ... ok
+test_m02_conditional_law_agreement (regression_subset.AbstractCounterexamples.test_m02_conditional_law_agreement) ... ok
+test_m08_intersection_bounds (regression_subset.AbstractCounterexamples.test_m08_intersection_bounds) ... ok
+test_m09_observational_agreement (regression_subset.AbstractCounterexamples.test_m09_observational_agreement) ... ok
+test_m15_coverage_diameter_counts (regression_subset.AbstractCounterexamples.test_m15_coverage_diameter_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.261s
+
+OK

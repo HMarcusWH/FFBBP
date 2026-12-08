@@ -1,0 +1,319 @@
+"""Fixed textbook-style counterexamples accompanying mathematics/FOUNDATIONS.md.
+
+Run: python examples/abstract_counterexamples.py
+These exact arithmetic checks concern only the stated toy experiments.
+They are not a general proof, inference implementation, or empirical evaluation.
+"""
+
+from collections import Counter
+from fractions import Fraction as F
+import unittest
+
+
+class AbstractCounterexamples(unittest.TestCase):
+
+    def test_m09_observational_agreement(self):
+        world_a = {False: False, True: False}
+        world_b = {False: False, True: True}
+        self.assertEqual(world_a[False], world_b[False])
+        self.assertNotEqual(world_a[True], world_b[True])
+
+    def test_m01_prior_odds(self):
+        for p in range(1, 8):
+            for q in range(1, 8):
+                for l in range(1, 5):
+                    prior = (F(p, p + q), F(q, p + q))
+                    likelihood = F(l, 5)
+                    updated = tuple(x * likelihood for x in prior)
+                    post = tuple(x / sum(updated) for x in updated)
+                    self.assertEqual(post, prior)
+                    self.assertEqual(post[0] / post[1], F(p, q))
+
+    def test_m08_intersection_bounds(self):
+        from itertools import product
+        for both, a, b, neither in product(range(4), repeat=4):
+            total = both + a + b + neither
+            if not total:
+                continue
+            p, q, intersection = F(both + a, total), F(both + b, total), F(both, total)
+            self.assertLessEqual(max(F(0), p + q - 1), intersection)
+            self.assertLessEqual(intersection, min(p, q))
+
+    def test_m02_conditional_law_agreement(self):
+        counts = ((2, 3, 0), (0, 1, 4), (0, 0, 0))
+        total = sum(sum(row) for row in counts)
+        p = [[F(c, total) for c in row] for row in counts]
+        q = [[F(3 * c, 3 * total) for c in row] for row in counts]
+        self.assertEqual(p, q)
+        positive, null = [], []
+        for h, (pr, qr) in enumerate(zip(p, q)):
+            pm, qm = sum(pr), sum(qr)
+            self.assertEqual(pm, qm)
+            if pm == 0:
+                null.append(h)
+                continue
+            positive.append(h)
+            self.assertGreater(qm, 0)
+            pc, qc = [v / pm for v in pr], [v / qm for v in qr]
+            self.assertEqual(pc, qc)
+            self.assertEqual(sum(pc), 1)
+        self.assertEqual(positive, [0, 1])
+        self.assertEqual(null, [2])
+
+    def test_m15_coverage_diameter_counts(self):
+        from itertools import product
+        for both, a, b, neither in product(range(4), repeat=4):
+            d = both + a + b + neither
+            if not d:
+                continue
+            alpha = max(a + neither, b + neither)
+            if 2 * alpha >= d:
+                continue
+            for gap in range(5):
+                # Joint-inclusion outcomes have diameter at least gap.
+                moment = both * gap + a * 2 + b
+                self.assertGreaterEqual(F(both, d), 1 - F(2 * alpha, d))
+                self.assertGreaterEqual(F(moment, d),
+                                        (1 - F(2 * alpha, d)) * gap)
+
+    def test_b10a_pushforward_and_composition(self):
+        from itertools import product
+        def p(rows, event):
+            return F(sum(w for x, w in rows if event(x)), sum(w for _, w in rows))
+        f = lambda x: x % 3
+        g = lambda y: y == 0
+        for weights in product(range(3), repeat=4):
+            if sum(weights) == 0:
+                continue
+            rows = list(zip((0, 1, 3, 4), weights))
+            pushed = [(f(x), w) for x, w in rows]
+            twice = [(g(y), w) for y, w in pushed]
+            direct = [(g(f(x)), w) for x, w in rows]
+            self.assertEqual(sum(w for _, w in pushed), sum(weights))
+            for label in range(4):
+                self.assertEqual(p(pushed, lambda y: y == label),
+                                 p(rows, lambda x: f(x) == label))
+            for label in (False, True):
+                self.assertEqual(p(twice, lambda y: y == label),
+                                 p(direct, lambda y: y == label))
+                scaled = [(f(x), w * 5) for x, w in rows]
+                self.assertEqual(p(scaled, lambda y: g(y) == label),
+                                 p(twice, lambda y: y == label))
+
+    def test_b10b_conditional_multiplication_and_null_rejection(self):
+        from itertools import product
+        for weights in product(range(3), repeat=4):
+            m = sum(weights)
+            if not m:
+                continue
+            rows = list(zip((0, 1, 0, 2), weights))
+            for b in (set(), {0}, {1, 2}, {0, 1, 2}, {9}):
+                bm = sum(w for x, w in rows if x in b)
+                restricted = [(x, w if x in b else 0) for x, w in rows]
+                self.assertEqual(sum(w for _, w in restricted), bm)
+                if bm == 0:
+                    with self.assertRaises(ZeroDivisionError):
+                        F(0, bm)
+                    continue
+                for a in (set(), {0, 1}, {2}, {0, 1, 2}):
+                    joint = F(sum(w for x, w in rows if x in a and x in b), m)
+                    conditional = F(sum(w for x, w in restricted if x in a), bm)
+                    self.assertEqual(F(bm, m) * conditional, joint)
+                    scaled = [(x, 7 * w) for x, w in restricted]
+                    self.assertEqual(F(sum(w for x, w in scaled if x in a), 7 * bm), conditional)
+                self.assertEqual(F(sum(w for x, w in restricted if x in b), bm), 1)
+
+    def test_b12_15_two_weight_normalization(self):
+        for p in range(1, 9):
+            for q in range(1, 9):
+                for k in range(1, 9):
+                    rows = ((True, p), (False, q))
+                    scaled = tuple((b, w * k) for b, w in rows)
+                    d, e = sum(w for _, w in rows), sum(w for _, w in scaled)
+                    self.assertEqual(e, d * k)
+                    def probability(table, event):
+                        return F(sum(w for b, w in table if b in event),
+                                 sum(w for _, w in table))
+                    for event in (set(), {True}, {False}, {True, False}):
+                        self.assertEqual(probability(rows, event),
+                                         probability(scaled, event))
+                    a, b = probability(rows, {True}), probability(rows, {False})
+                    c = probability(scaled, {True})
+                    f = probability(scaled, {False})
+                    self.assertGreater(b, 0)
+                    self.assertGreater(f, 0)
+                    self.assertEqual(c * b, a * f)
+                    self.assertEqual(c / f, F(p, q))
+                    self.assertEqual((p * k) * q, (q * k) * p)
+
+    def test_b12_24_rare_outlier(self):
+        from itertools import product
+        counts = [0, 0, 0, 0]
+        for q in range(1, 9):
+            d = q + 1
+            for mu in range(1, 7):
+                k = mu*d
+                rows = ((0,q),(k,1))
+                mean = sum(F(x*w,d) for x,w in rows)
+                variance = sum(F(w,d)*(x-mean)**2 for x,w in rows)
+                self.assertEqual(mean,mu)
+                self.assertEqual(variance,mu*mu*q)
+                counts[0] += 1
+                for n in range(7):
+                    words = tuple(product((0,k), repeat=n))
+                    masses = {w:F(q**w.count(0),d**n) for w in words}
+                    z = (0,)*n
+                    self.assertEqual(sum(masses.values()),1)
+                    self.assertEqual(masses[z],F(q**n,d**n))
+                    tv = sum(abs(p-int(w==z)) for w,p in masses.items())/2
+                    self.assertEqual(tv,1-masses[z])
+                    self.assertLessEqual(tv,F(n,d))
+                    counts[1] += 1
+                    if n <= 3:
+                        other = tuple(w for w in words if w != z)
+                        for mask in range(1 << len(other)):
+                            p = sum(masses[w] for j,w in enumerate(other) if (mask >> j)&1)
+                            self.assertLessEqual(p,tv)
+                            counts[2] += 1
+        for n in range(21):
+            for b in range(1,13):
+                for a in range(1,b+1):
+                    q = n*b+1
+                    d = q+1
+                    self.assertLessEqual(1-F(q,d)**n,F(n,d))
+                    self.assertLess(F(n,d),F(a,b))
+                    counts[3] += 1
+        self.assertEqual(counts,[48,336,6672,1638])
+
+    def test_b12_25_signed_scalar_intervals(self):
+        from itertools import product
+        counts = [0, 0, 0, 0, 0, 0, 0]
+        classes = [0, 0, 0]
+        for a, B in product(range(-8,9), range(6)):
+            vals = {a-b for b in range(-B,B+1)}
+            self.assertEqual(vals, set(range(a-B,a+B+1)))
+            self.assertEqual(max(vals)-min(vals), 2*B)
+            self.assertEqual(len(vals)==1, B==0)
+            counts[0] += 1
+            for t in range(-15,16):
+                self.assertEqual(t in vals, a-B <= t <= a+B)
+                counts[1] += 1
+        for a,d,B,C in product(range(-8,9),range(-8,9),range(6),range(6)):
+            bs = {b for b,c in product(range(-B,B+1),range(-C,C+1)) if b+c==d}
+            vals = {a-b for b in bs}
+            L,U = max(a-B,a-d-C),min(a+B,a-d+C)
+            self.assertEqual(bs,set(range(max(-B,d-C),min(B,d+C)+1)))
+            self.assertEqual(vals,set(range(L,U+1)))
+            self.assertEqual(bool(vals), abs(d)<=B+C)
+            self.assertEqual(not vals, L>U)
+            counts[2] += 1
+            if vals:
+                self.assertEqual((min(vals),max(vals)),(L,U))
+                self.assertEqual(U-L,min(2*B,2*C,B+C-abs(d)))
+                self.assertEqual(len(vals)==1, B==0 or C==0 or abs(d)==B+C)
+                classes[1 if L==U else 2] += 1
+            else:
+                classes[0] += 1
+            for t in range(-15,16):
+                self.assertEqual(t in vals,L<=t<=U)
+                counts[3] += 1
+            for t in vals:
+                b,c = a-t,d-(a-t)
+                self.assertEqual(t+b,a)
+                self.assertEqual(b+c,d)
+                self.assertLessEqual(abs(b),B)
+                self.assertLessEqual(abs(c),C)
+                counts[4] += 1
+            if C==0:
+                self.assertEqual(vals,{a-d} if abs(d)<=B else set())
+                counts[5] += 1
+            if B==0:
+                self.assertEqual(vals,{a} if abs(d)<=C else set())
+                counts[6] += 1
+        self.assertEqual(counts,[102,3162,10404,322524,21862,1734,1734])
+        self.assertEqual(classes,[3808,1955,4641])
+
+    def test_b12_26_signed_midpoint(self):
+        grid = tuple(range(-4,5))
+        counts = [0]*10
+        for mask in range(1,1<<len(grid)):
+            vals = [x for i,x in enumerate(grid) if (mask>>i)&1]
+            l,u = min(vals),max(vals)
+            m,w = l+u,u-l
+            counts[0] += 1
+            counts[1] += int(len(vals)<u-l+1)
+            counts[2] += int(l==u)
+            counts[3] += int(m%2!=0)
+            counts[4] += int(m not in [2*x for x in vals])
+            self.assertEqual((abs(m-2*l),abs(m-2*u)),(w,w))
+            counts[5] += 1
+            for x in vals:
+                self.assertLessEqual(abs(m-2*x),w)
+                counts[6] += 1
+            for c in range(-12,13):
+                losses = [abs(c-2*x) for x in vals]
+                worst = max(losses)
+                self.assertEqual(worst,max(abs(c-2*l),abs(c-2*u)))
+                self.assertLessEqual(w,worst)
+                self.assertEqual(worst,w+abs(c-m))
+                self.assertEqual(worst==w,c==m)
+                counts[7] += 1
+                counts[8] += len(vals)
+                counts[9] += int(worst==w)
+        self.assertEqual(counts,[511,466,9,224,363,511,2304,12775,57600,511])
+
+    def test_b12_27_fixed_event_counterexamples(self):
+        from fractions import Fraction as Q
+        labels = ("a", "b", "neither")
+        p98 = dict(zip(labels, (Q(1,20), Q(1,20), Q(18,20))))
+        p99 = dict(zip(labels, (Q(9,200), Q(9,200), Q(182,200))))
+
+        def probability(law, event):
+            return sum((law[x] for x in event), Q(0))
+
+        self.assertEqual(sum(p98.values()), 1)
+        failures = ({"a"}, {"b"})
+        for event in failures:
+            self.assertEqual(probability(p98, event), Q(1,20))
+            self.assertEqual(probability(p98, set(labels)-event), Q(19,20))
+        intersection = failures[0] & failures[1]
+        union = failures[0] | failures[1]
+        self.assertEqual(probability(p98, intersection), 0)
+        self.assertEqual(probability(p98, union), Q(1,10))
+        self.assertEqual(probability(p98, set(labels)-union), Q(9,10))
+        self.assertLess(probability(p98, set(labels)-union), Q(19,20))
+        self.assertEqual(probability(p98, union),
+                         sum(probability(p98, event) for event in failures))
+
+        self.assertEqual(sum(p99.values()), 1)
+        experts = ("a", "b")
+        levels = {}
+        crossings = {}
+        for e in experts:
+            for t in range(3):
+                values = {x: Q(1) if t==0 else Q(21) if x==e else Q(11,191)
+                          for x in labels}
+                levels[e,t] = values
+                self.assertTrue(all(v>0 for v in values.values()))
+                self.assertEqual(sum(p99[x]*values[x] for x in labels), 1)
+                self.assertEqual(sum(p99[x]*191*values[x] for x in labels),191)
+                crossings[e,t] = {x for x in labels if values[x]>20}
+                rate = probability(p99, crossings[e,t])
+                self.assertEqual(rate, Q(0) if t==0 else Q(9,200))
+                self.assertLess(rate, Q(1,20))
+            self.assertEqual(levels[e,1], levels[e,2])
+        for t in range(3):
+            self.assertFalse(crossings["a",t] & crossings["b",t])
+            avg = {x:(levels["a",t][x]+levels["b",t][x])/2 for x in labels}
+            self.assertEqual(sum(p99[x]*avg[x] for x in labels), 1)
+            self.assertTrue(all(v<20 for v in avg.values()))
+            self.assertEqual(probability(p99,{x for x in labels if avg[x]>20}),0)
+        # The comparison is confined to this fixed three-state fixture.
+        winner = {x:"a" if levels["a",1][x]>=levels["b",1][x] else "b"
+                  for x in labels}
+        self.assertEqual(winner, {"a":"a", "b":"b", "neither":"a"})
+        reported = {x:levels[winner[x],2][x] for x in labels}
+        selected = {x for x in labels if reported[x]>20}
+        self.assertEqual(selected,crossings["a",2] | crossings["b",2])
+        self.assertEqual(probability(p99, selected), Q(9,100))
+        self.assertGreater(probability(p99, selected), Q(1,20))

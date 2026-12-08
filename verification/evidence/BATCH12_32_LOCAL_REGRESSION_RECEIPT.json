@@ -1,0 +1,188 @@
+{
+  "batch": "12.32",
+  "date": "2026-12-08",
+  "scope": "Selected existing standalone mathematical Python regressions; no new theorem or external review.",
+  "source_commit": "47d7075eb5704debb8f5a458abae20e431763ee4",
+  "source_path": "examples/abstract_counterexamples.py",
+  "source_blob": "cff729d4d47d0546638c2c2a3391788f5a18e655",
+  "full_source_methods": 126,
+  "selection": "Exact inclusive source ranges joined with a single newline separator; original header plus twelve whole methods.",
+  "ranges": [
+    {
+      "start_line": 1,
+      "end_line": 13,
+      "bytes": 424,
+      "fnv1a64": "f48bbb45aa718cc1",
+      "sha256": "5b5881f4a6a8a0e5ab844f7fcef47526ddcc91364f26eeaae058184ba267fcd8",
+      "name": "header"
+    },
+    {
+      "start_line": 73,
+      "end_line": 77,
+      "bytes": 254,
+      "fnv1a64": "4daea18132b5a128",
+      "sha256": "2d165708170fe8c01d25bc49b39da5ee698701154761f75b4916f12799c435cf",
+      "name": "test_m09_observational_agreement"
+    },
+    {
+      "start_line": 181,
+      "end_line": 190,
+      "bytes": 483,
+      "fnv1a64": "7460ff0395c4a319",
+      "sha256": "7bbc6720fd8c1759300dfb91d46aee99115134acb10b6baefe9596ef3dca8a5f",
+      "name": "test_m01_prior_odds"
+    },
+    {
+      "start_line": 223,
+      "end_line": 231,
+      "bytes": 455,
+      "fnv1a64": "d2da5c71ad57b483",
+      "sha256": "e2c8bfd122c581d7f7f2d4979460d4bb8527e22cc7c8d0cc50c83e5f922386b1",
+      "name": "test_m08_intersection_bounds"
+    },
+    {
+      "start_line": 289,
+      "end_line": 308,
+      "bytes": 832,
+      "fnv1a64": "58715fba69442e5d",
+      "sha256": "cf412e184f7c47982b9e4ac982e89d86aae21e1d371fed1161020f57b297b4b1",
+      "name": "test_m02_conditional_law_agreement"
+    },
+    {
+      "start_line": 387,
+      "end_line": 401,
+      "bytes": 691,
+      "fnv1a64": "37dab9586857b97b",
+      "sha256": "c0a44766c1fd0a440b5d57b3ef3cc5faf0cde9a24b51c09a8ac1017cd8f5688f",
+      "name": "test_m15_coverage_diameter_counts"
+    },
+    {
+      "start_line": 493,
+      "end_line": 515,
+      "bytes": 1177,
+      "fnv1a64": "edb83596b2975fe3",
+      "sha256": "aa3b0caffef1d050bcd5cf489233e9673be6deb192a096ebbb811dd0946d1fbb",
+      "name": "test_b10a_pushforward_and_composition"
+    },
+    {
+      "start_line": 539,
+      "end_line": 560,
+      "bytes": 1229,
+      "fnv1a64": "a86bf35d94fe8c73",
+      "sha256": "1b94e5fe6432f95b4b4da68ba314d298d5da67cda0957d4a2fefe5fddf402bfd",
+      "name": "test_b10b_conditional_multiplication_and_null_rejection"
+    },
+    {
+      "start_line": 2315,
+      "end_line": 2336,
+      "bytes": 1230,
+      "fnv1a64": "41c7ffe222f2bdc7",
+      "sha256": "5f0cb7147baebaad60b45448132b39c5cd22a8ef334d1df6ed87c5bbc4a38b5a",
+      "name": "test_b12_15_two_weight_normalization"
+    },
+    {
+      "start_line": 2525,
+      "end_line": 2562,
+      "bytes": 1739,
+      "fnv1a64": "6cee9188c1983e45",
+      "sha256": "c51c7383637e97ec9069ed2d15e911b94ddfe98d9fc0e3a4619a5d797c842c4a",
+      "name": "test_b12_24_rare_outlier"
+    },
+    {
+      "start_line": 2565,
+      "end_line": 2611,
+      "bytes": 2127,
+      "fnv1a64": "a0ba318e6f67da6c",
+      "sha256": "242b2adcc0ed78545b241b2f54f99e6276cd3dc68db4e6f40709cba580defe25",
+      "name": "test_b12_25_signed_scalar_intervals"
+    },
+    {
+      "start_line": 2614,
+      "end_line": 2641,
+      "bytes": 1200,
+      "fnv1a64": "2492a7fc7771bac6",
+      "sha256": "37ddb00f115aa1bad7846bf0eb66fda51e152d89ddac831d86aaab3c21db4956",
+      "name": "test_b12_26_signed_midpoint"
+    },
+    {
+      "start_line": 2644,
+      "end_line": 2698,
+      "bytes": 2881,
+      "fnv1a64": "92cacf85084a4b5f",
+      "sha256": "2b1d4069bd7c0dc97195ffe158d7800f48b816c9803c4e1310cce9966f4f70ef",
+      "name": "test_b12_27_fixed_event_counterexamples"
+    }
+  ],
+  "subset": {
+    "bytes": 14734,
+    "sha256": "0097cd28b75302f427953cc70e6bde7031e790014df8d5ab0c9c718bd83a5b8e",
+    "git_blob": "64633474ac05915d7528a087cbf01ecf91225a16",
+    "fnv1a64": "53dd8cfa6b06f0e6",
+    "matches_connector_generated_blob": true
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "lean": null,
+    "lake": null,
+    "elan": null,
+    "github_dns": "[Errno -3] Temporary failure in name resolution"
+  },
+  "run": {
+    "command": "python -m unittest -v regression_subset",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 0.261,
+    "log_sha256": "f654ddb90b554a352af22baf9c7a123abb83f6ee68971fb39c6aa11bb66985ea",
+    "log_git_blob": "f1aec9bb2b12fb4f0f4d235d6354629be224050f",
+    "log_bytes": 1533
+  },
+  "archive_recheck": [
+    {
+      "artifact_id": 16115559069,
+      "bytes": 22227,
+      "sha256": "e81eb165a86b2ebd27f6a80e8526e4a921c62447f1521a0459c3c2b2b938d4aa",
+      "crc_pass": true
+    },
+    {
+      "artifact_id": 16127927324,
+      "bytes": 22865,
+      "sha256": "96ac7afbddae8f12bc255b89a8c49d11ef9cfd0fb8c4484125d30cfb7f803156",
+      "crc_pass": true
+    },
+    {
+      "artifact_id": 16165928732,
+      "bytes": 3873,
+      "sha256": "29a2742e6355dd133f962d5e600d64a4e216ce72463a4c72c15c453ded1c2ed9",
+      "crc_pass": true
+    },
+    {
+      "artifact_id": 16168130462,
+      "bytes": 23335,
+      "sha256": "7f81f623183f18656ed9a8cb14de6749bcd7f354da16c1f307ff78f9ef41d55a",
+      "crc_pass": true
+    },
+    {
+      "artifact_id": 16168145690,
+      "bytes": 23308,
+      "sha256": "ad0b27e886b10b4f42683cae99617d5567cd6d8283a5c0133938f351f4d2e7ad",
+      "crc_pass": true
+    }
+  ],
+  "archive_comparisons": {
+    "manifests_identical": true,
+    "integer_diagnostics_identical": true,
+    "prior_report_prefix": true,
+    "passing_reports_identical": true,
+    "fixed_event_diagnostics_identical": true
+  },
+  "limitations": [
+    "Not a full 126-method local suite.",
+    "Not a fresh Lean compilation.",
+    "Not independent third-party reproduction or sign-off.",
+    "No executable repository inputs changed."
+  ]
+}
