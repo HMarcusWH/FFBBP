@@ -14,13 +14,17 @@ inductive Atom where
   | b
   | neither
 
-/-! Use the primitive recursor instead of wildcard equation-compiler
-    matchers. Constructor order is a, b, neither. -/
-def eventA (x : Atom) : Bool :=
-  Atom.rec (motive := fun _ => Bool) true false false x
+/-! Exhaustive constructor matches avoid wildcard alternatives while
+    retaining executable definitions for the native code generator. -/
+def eventA : Atom → Bool
+  | .a => true
+  | .b => false
+  | .neither => false
 
-def eventB (x : Atom) : Bool :=
-  Atom.rec (motive := fun _ => Bool) false true false x
+def eventB : Atom → Bool
+  | .a => false
+  | .b => true
+  | .neither => false
 
 theorem labelsDisjoint (x : Atom) : (eventA x && eventB x) = false :=
   Atom.rec (motive := fun z => (eventA z && eventB z) = false)
@@ -95,18 +99,23 @@ inductive Snapshot where
   | first
   | frozen
 
-def ownEvent (e : Expert) : Atom → Bool :=
-  Expert.rec (motive := fun _ => Atom → Bool) eventA eventB e
+def ownEvent : Expert → Atom → Bool
+  | .a => eventA
+  | .b => eventB
 
 /-- All recorded levels have common denominator 191. -/
 def levelDen : Nat := 191
 
 def frozenNumerator (e : Expert) (x : Atom) : Nat :=
-  Bool.rec (motive := fun _ => Nat) 11 (21*levelDen) (ownEvent e x)
+  match ownEvent e x with
+  | false => 11
+  | true => 21*levelDen
 
 def levelNumerator (e : Expert) (t : Snapshot) (x : Atom) : Nat :=
-  Snapshot.rec (motive := fun _ => Nat) levelDen
-    (frozenNumerator e x) (frozenNumerator e x) t
+  match t with
+  | .initial => levelDen
+  | .first => frozenNumerator e x
+  | .frozen => frozenNumerator e x
 
 def levelValue (e : Expert) (t : Snapshot) (x : Atom) : Ratio :=
   ⟨levelNumerator e t x,levelDen,by decide⟩
