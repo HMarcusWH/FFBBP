@@ -66,7 +66,11 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
-      - name: Check 1040 named declarations and their axiom reports
+      - name: Report fixed-event definition dependencies (diagnostic)
+        run: |
+          set -o pipefail
+          lake env lean verification/diagnostics/BATCH12_27_FIXED_EVENT_AXIOM_AUDIT.lean 2>&1 | tee fixed-event-primitive-audit.log
+      - name: Check 1075 named declarations and their axiom reports
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true FFBBP.lean 2>&1 | tee lean-smoke.log
@@ -1111,7 +1115,42 @@ jobs:
             FFBBP.SignedMidpoint.worstLower \
             FFBBP.SignedMidpoint.uniqueWorst \
             FFBBP.SignedMidpoint.g76Minimax \
-            FFBBP.SignedMidpoint.g76UniqueCenter
+            FFBBP.SignedMidpoint.g76UniqueCenter \
+            FFBBP.FixedEventCounterexamples.labelsDisjoint \
+            FFBBP.FixedEventCounterexamples.labelsDisjointWitness \
+            FFBBP.FixedEventCounterexamples.g98Mass \
+            FFBBP.FixedEventCounterexamples.g98MarginalFailures \
+            FFBBP.FixedEventCounterexamples.g98MarginalSuccesses \
+            FFBBP.FixedEventCounterexamples.g98Intersection \
+            FFBBP.FixedEventCounterexamples.g98UnionAdditive \
+            FFBBP.FixedEventCounterexamples.g98Union \
+            FFBBP.FixedEventCounterexamples.g98Complement \
+            FFBBP.FixedEventCounterexamples.g98JointSuccess \
+            FFBBP.FixedEventCounterexamples.g98BelowTarget \
+            FFBBP.FixedEventCounterexamples.g99Mass \
+            FFBBP.FixedEventCounterexamples.g99LevelPositive \
+            FFBBP.FixedEventCounterexamples.g99InitialLevel \
+            FFBBP.FixedEventCounterexamples.g99FrozenLevels \
+            FFBBP.FixedEventCounterexamples.g99WeightedNumerators \
+            FFBBP.FixedEventCounterexamples.g99UnitMeans \
+            FFBBP.FixedEventCounterexamples.g99InitialNoCrossing \
+            FFBBP.FixedEventCounterexamples.g99CrossingLabels \
+            FFBBP.FixedEventCounterexamples.g99EverCrossingLabel \
+            FFBBP.FixedEventCounterexamples.g99InitialCrossingProbability \
+            FFBBP.FixedEventCounterexamples.g99IndividualCrossings \
+            FFBBP.FixedEventCounterexamples.g99EverCrossingProbability \
+            FFBBP.FixedEventCounterexamples.g99IndividualBelowTarget \
+            FFBBP.FixedEventCounterexamples.g99FrozenDisjoint \
+            FFBBP.FixedEventCounterexamples.g99WinnerCases \
+            FFBBP.FixedEventCounterexamples.g99TieEqual \
+            FFBBP.FixedEventCounterexamples.g99ReportedUnion \
+            FFBBP.FixedEventCounterexamples.g99ReportedUnionAdditive \
+            FFBBP.FixedEventCounterexamples.g99ReportedProbability \
+            FFBBP.FixedEventCounterexamples.g99ReportedAboveTarget \
+            FFBBP.FixedEventCounterexamples.g99AverageUnitMean \
+            FFBBP.FixedEventCounterexamples.g99AverageBelowThreshold \
+            FFBBP.FixedEventCounterexamples.g99AverageNoCrossing \
+            FFBBP.FixedEventCounterexamples.g99AverageCrossingProbability
           do
             if ! grep -Fx "'$declaration' does not depend on any axioms" lean-smoke.log; then
               echo "::error::Missing exact axiom-free report for $declaration"
@@ -1129,5 +1168,6 @@ jobs:
             lean-smoke.log
             lean-build.log
             int-primitive-audit.log
+            fixed-event-primitive-audit.log
           if-no-files-found: error
           retention-days: 30

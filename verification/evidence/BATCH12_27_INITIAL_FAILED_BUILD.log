@@ -1,0 +1,303 @@
+✔ [159/208] Built FFBBP.Foundations.Structural (383ms)
+⚠ [160/208] Built FFBBP.Foundations.FiniteLaw (1.0s)
+warning: FFBBP/Foundations/FiniteLaw.lean: imports `Mathlib.Data.Nat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [161/208] Built FFBBP.Foundations.FiniteProbability (1.1s)
+warning: FFBBP/Foundations/FiniteProbability.lean: imports `Mathlib.Data.Nat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [162/208] Built FFBBP.Foundations.FiniteArithmetic (978ms)
+✔ [163/208] Built FFBBP.Foundations.PrefixLaws (1.2s)
+✔ [164/208] Built FFBBP.Foundations.StatisticalLimits (1.3s)
+✔ [165/208] Built FFBBP.Foundations.FiniteTwoWeightNormalization (1.3s)
+✔ [166/208] Built FFBBP.Foundations.FiniteEventBounds (984ms)
+✔ [167/208] Built FFBBP.Foundations.FiniteProducts (1.1s)
+✔ [168/208] Built FFBBP.Foundations.StrictIntArithmetic (1.5s)
+✔ [169/208] Built FFBBP.Foundations.FiniteConditioning (1.1s)
+⚠ [170/208] Built FFBBP.Foundations.SignedScalarIntervals (1.5s)
+warning: FFBBP/Foundations/SignedScalarIntervals.lean:110:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/SignedScalarIntervals.lean:115:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/SignedScalarIntervals.lean:116:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/SignedScalarIntervals.lean:118:56: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/SignedScalarIntervals.lean:123:11: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/SignedScalarIntervals.lean:124:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [171/208] Built FFBBP.Foundations.SamplingArithmetic (2.8s)
+✔ [172/208] Built FFBBP.Foundations.FiniteMoments (1.0s)
+✔ [173/208] Built FFBBP.Foundations.SignedMidpoint (1.0s)
+✔ [174/208] Built FFBBP.Foundations.FiniteSquaredDistance (941ms)
+✔ [175/208] Built FFBBP.Foundations.SharedAbsoluteDistance (963ms)
+✖ [176/208] Building FFBBP.Foundations.FixedEventCounterexamples (1.2s)
+trace: .> LEAN_PATH=/home/runner/work/FFBBP/FFBBP/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FFBBP/FFBBP/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /home/runner/work/FFBBP/FFBBP/FFBBP/Foundations/FixedEventCounterexamples.lean -o /home/runner/work/FFBBP/FFBBP/.lake/build/lib/lean/FFBBP/Foundations/FixedEventCounterexamples.olean -i /home/runner/work/FFBBP/FFBBP/.lake/build/lib/lean/FFBBP/Foundations/FixedEventCounterexamples.ilean -c /home/runner/work/FFBBP/FFBBP/.lake/build/ir/FFBBP/Foundations/FixedEventCounterexamples.c --setup /home/runner/work/FFBBP/FFBBP/.lake/build/ir/FFBBP/Foundations/FixedEventCounterexamples.setup.json --json
+error: FFBBP/Foundations/FixedEventCounterexamples.lean:129:0: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: FFBBP/Foundations/FixedEventCounterexamples.lean:129:0: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+✔ [177/208] Built FFBBP.Foundations.FiniteMidpointSharpness (930ms)
+✔ [178/208] Built FFBBP.Foundations.SamplingMoments (1.2s)
+⚠ [179/208] Built FFBBP.Foundations.ConditionalGroups (1.2s)
+warning: FFBBP/Foundations/ConditionalGroups.lean:71:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:74:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:85:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:88:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:105:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:108:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:132:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:135:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:136:53: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:143:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:148:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:151:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:152:62: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:158:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:164:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:166:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:167:53: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:173:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:176:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:179:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:180:62: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:207:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:232:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:236:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:266:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:269:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:303:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalGroups.lean:310:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [180/208] Built FFBBP.Foundations.ConditionalScales (761ms)
+warning: FFBBP/Foundations/ConditionalScales.lean:21:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalScales.lean:25:2: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalScales.lean:34:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalScales.lean:327:18: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalScales.lean:333:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [181/208] Built FFBBP.Foundations.ConditionalMoments (735ms)
+warning: FFBBP/Foundations/ConditionalMoments.lean:230:20: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/ConditionalMoments.lean:235:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [182/208] Built FFBBP.Foundations.ConditionalHistory (739ms)
+warning: FFBBP/Foundations/ConditionalHistory.lean:351:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/ConditionalHistory.lean:358:20: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [183/208] Built FFBBP.Foundations.FiniteSupport (708ms)
+warning: FFBBP/Foundations/FiniteSupport.lean:44:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/FiniteSupport.lean:53:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/FiniteSupport.lean:79:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/FiniteSupport.lean:82:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [184/208] Built FFBBP.Foundations.FiniteVariation (675ms)
+✔ [185/208] Built FFBBP.Foundations.VariationProperties (702ms)
+✔ [186/208] Built FFBBP.Foundations.ProductVariation (742ms)
+✔ [187/208] Built FFBBP.Foundations.TwoLawAbsoluteDistance (1000ms)
+⚠ [188/208] Built FFBBP.Foundations.FiniteChannels (1.0s)
+warning: FFBBP/Foundations/FiniteChannels.lean:163:62: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/FiniteChannels.lean:168:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/FiniteChannels.lean:182:62: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/FiniteChannels.lean:190:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [189/208] Built FFBBP.Foundations.WordVariation (737ms)
+⚠ [190/208] Built FFBBP.Foundations.BernoulliVariation (728ms)
+warning: FFBBP/Foundations/BernoulliVariation.lean:289:69: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FFBBP/Foundations/BernoulliVariation.lean:289:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [191/208] Built FFBBP.Foundations.ChannelVariation (981ms)
+✔ [192/208] Built FFBBP.Foundations.FixedProbabilityExamples (1.1s)
+✔ [193/208] Built FFBBP.Foundations.DoubledGridSquaredDistance (1.2s)
+⚠ [194/208] Built FFBBP.Foundations.FiniteRareOutlier (1.4s)
+warning: FFBBP/Foundations/FiniteRareOutlier.lean:18:0: Definition `rareDenPositive` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: FFBBP/Foundations/FiniteRareOutlier.lean:228:22: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FFBBP/Foundations/FiniteRareOutlier.lean:228:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: FFBBP/Foundations/FiniteRareOutlier.lean:247:9: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: FFBBP/Foundations/FiniteRareOutlier.lean:247:9: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [195/208] Built FFBBP.Foundations.IndexedCountLaws (1.0s)
+warning: FFBBP/Foundations/IndexedCountLaws.lean:122:66: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/IndexedCountLaws.lean:129:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: FFBBP/Foundations/IndexedCountLaws.lean:133:40: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: FFBBP/Foundations/IndexedCountLaws.lean:139:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+✔ [196/208] Built FFBBP.Foundations.FiniteDecisionLaws (1.2s)
+✔ [197/208] Built FFBBP.Foundations.FixedParityExamples (995ms)
+✔ [198/208] Built FFBBP.Foundations.FixedMetricConditioningExamples (723ms)
+✔ [199/208] Built FFBBP.Foundations.BinaryDecisionBounds (924ms)
+✔ [200/208] Built FFBBP.Foundations.CountChannelBridge (1.2s)
+✔ [201/208] Built FFBBP.Foundations.FixedBivariateExamples (782ms)
+✔ [202/208] Built FFBBP.Foundations.CommonReferenceBounds (834ms)
+✔ [203/208] Built FFBBP.Foundations.FixedSignedCovarianceExamples (746ms)
+✔ [204/208] Built FFBBP.Foundations.ScoreCountArithmetic (708ms)
+✔ [205/208] Built FFBBP.Foundations.ScoreCountCorrespondence (698ms)
+✔ [206/208] Built FFBBP.Foundations.FiniteDecisionExamples (699ms)
+⚠ [207/208] Ran FFBBP
+warning: FFBBP.lean: imports `Mathlib.Data.Nat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Some required targets logged failures:
+- FFBBP.Foundations.FixedEventCounterexamples
+error: build failed

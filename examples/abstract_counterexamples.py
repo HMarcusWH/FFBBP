@@ -2641,5 +2641,62 @@ class AbstractCounterexamples(unittest.TestCase):
         self.assertEqual(counts,[511,466,9,224,363,511,2304,12775,57600,511])
 
 
+    def test_b12_27_fixed_event_counterexamples(self):
+        from fractions import Fraction as Q
+        labels = ("a", "b", "neither")
+        p98 = dict(zip(labels, (Q(1,20), Q(1,20), Q(18,20))))
+        p99 = dict(zip(labels, (Q(9,200), Q(9,200), Q(182,200))))
+
+        def probability(law, event):
+            return sum((law[x] for x in event), Q(0))
+
+        self.assertEqual(sum(p98.values()), 1)
+        failures = ({"a"}, {"b"})
+        for event in failures:
+            self.assertEqual(probability(p98, event), Q(1,20))
+            self.assertEqual(probability(p98, set(labels)-event), Q(19,20))
+        intersection = failures[0] & failures[1]
+        union = failures[0] | failures[1]
+        self.assertEqual(probability(p98, intersection), 0)
+        self.assertEqual(probability(p98, union), Q(1,10))
+        self.assertEqual(probability(p98, set(labels)-union), Q(9,10))
+        self.assertLess(probability(p98, set(labels)-union), Q(19,20))
+        self.assertEqual(probability(p98, union),
+                         sum(probability(p98, event) for event in failures))
+
+        self.assertEqual(sum(p99.values()), 1)
+        experts = ("a", "b")
+        levels = {}
+        crossings = {}
+        for e in experts:
+            for t in range(3):
+                values = {x: Q(1) if t==0 else Q(21) if x==e else Q(11,191)
+                          for x in labels}
+                levels[e,t] = values
+                self.assertTrue(all(v>0 for v in values.values()))
+                self.assertEqual(sum(p99[x]*values[x] for x in labels), 1)
+                self.assertEqual(sum(p99[x]*191*values[x] for x in labels),191)
+                crossings[e,t] = {x for x in labels if values[x]>20}
+                rate = probability(p99, crossings[e,t])
+                self.assertEqual(rate, Q(0) if t==0 else Q(9,200))
+                self.assertLess(rate, Q(1,20))
+            self.assertEqual(levels[e,1], levels[e,2])
+        for t in range(3):
+            self.assertFalse(crossings["a",t] & crossings["b",t])
+            avg = {x:(levels["a",t][x]+levels["b",t][x])/2 for x in labels}
+            self.assertEqual(sum(p99[x]*avg[x] for x in labels), 1)
+            self.assertTrue(all(v<20 for v in avg.values()))
+            self.assertEqual(probability(p99,{x for x in labels if avg[x]>20}),0)
+        # The comparison is confined to this fixed three-state fixture.
+        winner = {x:"a" if levels["a",1][x]>=levels["b",1][x] else "b"
+                  for x in labels}
+        self.assertEqual(winner, {"a":"a", "b":"b", "neither":"a"})
+        reported = {x:levels[winner[x],2][x] for x in labels}
+        selected = {x for x in labels if reported[x]>20}
+        self.assertEqual(selected,crossings["a",2] | crossings["b",2])
+        self.assertEqual(probability(p99, selected), Q(9,100))
+        self.assertGreater(probability(p99, selected), Q(1,20))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
