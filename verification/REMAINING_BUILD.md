@@ -2,6 +2,12 @@
 
 ## Current reconciled baseline — 2026-12-09
 
+[Batch 12.46 current reconciliation](BATCH12_46_CONSOLIDATED_RECONCILIATION.md): PRs #48 and #49 merged into their respective strict and analytical branches. The accepted strict root has 1,102 named empty-axiom reports; the separate analytical inventory has 132 verified review-only declarations. The 2,435 native constants and 134 strict Python regression methods are reconciled at the passing integration revision. The statement crosswalk contains 51 rows: 18 strict-scoped, 30 analytical matches, and three partial rows pending PR #50's 12 new analytical candidates. Final post-merge replays and E verification remain pending at this snapshot. No new edition, independent attestation or analytical promotion is authorized.
+
+## Historical baselines — before final 12.45 integration
+
+The dated evidence and counts below are retained historical records, not the current merge queue or inventory.
+
 [Batches 12.45A–C merge reconciliation](BATCH12_45ABC_MERGE_RECONCILIATION.md): PRs #45, #46 and #47 merged. At the pinned merged baseline, 1,087 accepted strict root reports and 15 verified standalone empty-axiom declarations; 126 analytical review-only candidates. The strict-root integration is a draft proposal requiring native delta capture and exact replay before admission. Five mathematical correspondence IDs remain in 12.45D/E. No release or analytical promotion. The earlier baseline below remains historical.
 
 [Integrated closeout](BATCH12_42_INTEGRATED_CLOSEOUT.md): PRs #41, #43 and #42 are merged. The tested finite merge passed 210 native build jobs, 1,087 ordered strict empty-axiom reports, all 2,407 visible native constant records and 131 Python regression methods; the integrated documentary revision changes no tested mathematical inputs. All three final archives were rehashed and all 107 analytical reports matched the pinned references. The 96 analytical candidates remain review-only. The existing public mathematical scope, historical records, frozen RC1 and strict policy are unchanged. Independent external reproduction, statement review, remaining provenance and rights decisions are outstanding. No release is authorized. All dated counts below are historical snapshots.
