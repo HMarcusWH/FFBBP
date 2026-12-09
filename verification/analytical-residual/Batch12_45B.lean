@@ -102,8 +102,8 @@ theorem fairGuessAttains (μ ν : Measure Ω)
     predictionZero ν (fun _ => (1/2 : ℝ)) = 1/2 := by
   constructor
   · simp [predictionOne]
-  · have h : (1 : ℝ) - 1/2 = 1/2 := by norm_num
-    simp [predictionZero, h]
+  · simp [predictionZero]
+    norm_num
 
 /-- For the degenerate-data constant deterministic rule in M09,
 one of the two opposite-label errors is one. Not a claim about a
@@ -128,7 +128,7 @@ theorem coinNormalization (p : ℝ) (hp : p ∈ Set.Icc (0 : ℝ) 1) :
     cases b
     · exact sub_nonneg.mpr hp.2
     · exact hp.1
-  · simp [coinMass] <;> ring
+  · simp [coinMass]
 
 /-- Equality of every atom probability determines the coin parameter,
 not merely its label. -/
@@ -149,7 +149,8 @@ def coinTV (p q : ℝ) : ℝ :=
 theorem coinTVExact (p q : ℝ) : coinTV p q = |p - q| := by
   change (|((1 : ℝ) - p) - (1 - q)| + |p - q|) / 2 = |p - q|
   have h : ((1 : ℝ) - p) - (1 - q) = -(p - q) := by ring
-  rw [h, abs_neg] <;> ring
+  rw [h, abs_neg]
+  ring
 
 /-- False denotes the negative sign; true the positive sign. -/
 def signedProbability (s : Bool) (t : ℝ) : ℝ :=
@@ -214,12 +215,12 @@ theorem neutralLabelAtHalf : neutralLabel (1/2) = 0 := by
 theorem neutralLabelAbove (t : ℝ) (ht : 0 < t) :
     neutralLabel (1/2 + t) = 1 := by
   unfold neutralLabel
-  rw [if_neg (by linarith only [ht]), if_neg (by linarith only [ht])]
+  rw [ite_eq_right (by linarith only [ht]), ite_eq_right (by linarith only [ht])]
 
 theorem neutralLabelBelow (t : ℝ) (ht : 0 < t) :
     neutralLabel (1/2 - t) = -1 := by
   unfold neutralLabel
-  rw [if_pos (by linarith only [ht])]
+  rw [ite_eq_left (by linarith only [ht])]
 
 theorem arbitrarilySmallBias (ε : ℝ) (hε : 0 < ε) :
     ∃ t : ℝ, 0 < t ∧ t ≤ 1/4 ∧ t < ε := by
@@ -239,7 +240,8 @@ theorem neutralBoundaryUnstableAbove (ε : ℝ) (hε : 0 < ε) :
     have he : (1/2 + t : ℝ) - 1/2 = t := by ring
     rw [he, abs_of_pos ht]
     exact hs
-  · rw [neutralLabelAbove t ht, neutralLabelAtHalf] <;> decide
+  · rw [neutralLabelAbove t ht, neutralLabelAtHalf]
+    decide
 
 theorem neutralBoundaryUnstableBelow (ε : ℝ) (hε : 0 < ε) :
     ∃ p : ℝ, p ∈ Set.Icc (1/4 : ℝ) (3/4) ∧
@@ -251,7 +253,8 @@ theorem neutralBoundaryUnstableBelow (ε : ℝ) (hε : 0 < ε) :
     have he : (1/2 - t : ℝ) - 1/2 = -t := by ring
     rw [he, abs_neg, abs_of_pos ht]
     exact hs
-  · rw [neutralLabelBelow t ht, neutralLabelAtHalf] <;> decide
+  · rw [neutralLabelBelow t ht, neutralLabelAtHalf]
+    decide
 
 end Boundary
 end
