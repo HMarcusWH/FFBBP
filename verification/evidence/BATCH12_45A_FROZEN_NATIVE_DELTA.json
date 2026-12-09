@@ -1,0 +1,272 @@
+{
+  "schema": "FFBBP_BATCH12_45A_OBSERVED_NATIVE_DELTA_V1",
+  "source_head": "66e916d069a433721187a0f03bf6be6f1f4390aa",
+  "run_id": 48304458168,
+  "job_id": 148305061452,
+  "artifact_id": 16291264953,
+  "artifact_bytes": 53353,
+  "artifact_sha256": "3ccce87b144477223d27b00ef7624e5522420995bd016cae4eb78c729ff10f40",
+  "capture_member_sha256": "e2d891b50d00c1291b6615820beea454516aa79330a20e4b7ec1d4004c709934",
+  "environment_member_sha256": "b53504255500cb5010a050b1f46e8a42ce298f6a85344156a69bf8c6c159e281",
+  "named_report_member_sha256": "8fc3f7bf17722ee7963a7338e017b361a31a1f9a045bdae3890b2ad612b6e6d1",
+  "native_delta_canonical_sha256": "67ba8fc55e7cbf4368d3bafcdc36cff628032ae74f3ccd24ea8e707a969fa47d",
+  "old_count": 2407,
+  "new_count": 2435,
+  "modules": 51,
+  "named_count": 1102,
+  "explicit_source_matched": 1678,
+  "native_delta": [
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.assumedCoin",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.assumedCoin"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.assumedCoin._proof_1",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.assumedCoin._proof_1"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.assumedEventMatchesMean",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.assumedEventMatchesMean"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.conditionedDie",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.conditionedDie"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.dieAlternatives",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.dieAlternatives"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.dieExcludedAndExhaustive",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.dieExcludedAndExhaustive"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.dieFaceTwoNotCertain",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.dieFaceTwoNotCertain"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.dieKeptPositive",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.dieKeptPositive"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.dieKeptProbability",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.dieKeptProbability"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.faceTwo",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.faceTwo"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hiddenFixedWitness",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hiddenFixedWitness"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hiddenInitialAgreement",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hiddenInitialAgreement"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hiddenMix",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hiddenMix"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hiddenNextDistinguishable",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hiddenNextDistinguishable"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hiddenNextOne",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hiddenNextOne"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hiddenNextZero",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hiddenNextZero"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hypotheticalCoin",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hypotheticalCoin"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hypotheticalCoin._proof_1",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hypotheticalCoin._proof_1"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.hypotheticalEventProbability",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.hypotheticalEventProbability"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.keepFace",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.keepFace"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.otherKeptFaces",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.otherKeptFaces"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.parameterPoint",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.parameterPoint"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.parameterPoint._proof_1",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.parameterPoint._proof_1"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.pointMean",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.pointMean"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.pointParameterError",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.pointParameterError"
+    },
+    {
+      "axioms": [],
+      "kind": "theorem",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.pointVariance",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.pointVariance"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.reducedInitial",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.reducedInitial"
+    },
+    {
+      "axioms": [],
+      "kind": "definition",
+      "module": "FFBBP",
+      "name": "FFBBP.ResidualFiniteReview.reducedNext",
+      "private": false,
+      "unsafe": false,
+      "user_name": "FFBBP.ResidualFiniteReview.reducedNext"
+    }
+  ]
+}

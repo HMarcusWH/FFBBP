@@ -1,9 +1,4 @@
-"""Draft strict-root reconciliation: preserve every pre-integration record.
-
-This first replay captures a native delta; it is not acceptance of an
-unfrozen extension. The next revision must freeze the observed delta and
-replace capture mode with exact replay before promotion.
-"""
+"""Exact strict-root replay against the frozen, observed native delta."""
 import hashlib
 import json
 from pathlib import Path
@@ -163,12 +158,20 @@ for name, kind in declared.items():
         raise SystemExit(f"Missing explicit declaration: {name}")
 if not delta:
     raise SystemExit("Missing native delta")
+frozen = json.loads((ROOT / "verification/evidence/BATCH12_45A_FROZEN_NATIVE_DELTA.json").read_text())
+digest = hashlib.sha256(json.dumps(frozen["native_delta"], sort_keys=True,
+    separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+if digest != "67ba8fc55e7cbf4368d3bafcdc36cff628032ae74f3ccd24ea8e707a969fa47d":
+    raise SystemExit("Frozen capture digest mismatch")
+if (len(delta) != 28 or len(new) != 2435 or len(new_modules) != 51
+        or delta != frozen["native_delta"]):
+    raise SystemExit("Exact observed native delta mismatch")
 receipt = {
     "old_count": len(old), "old_modules": len(old_modules),
     "new_count": len(new), "new_modules": len(new_modules),
     "explicit_new_count": len(declared), "named_new_count": 15,
     "historical_records_unchanged": True, "native_delta": delta,
-    "status": "OBSERVED_DELTA_CAPTURE_ONLY",
+    "status": "PASS_EXACT_FROZEN_DELTA_REPLAY",
 }
 Path("batch12-45a-native-delta.json").write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n")
-print(f"Verified all {len(old)} historical native records; observed {len(delta)} strictly empty-axiom additions, {len(new)} total. Freeze and replay required.")
+print(f"Verified all {len(old)} historical native records and exact frozen {len(delta)}-record delta; {len(new)} total.")

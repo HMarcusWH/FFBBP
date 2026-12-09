@@ -20,6 +20,7 @@ on:
       - 'verification/candidates/Batch12_45A.lean'
       - 'verification/evidence/BATCH12_45A_EXPECTED_AXIOMS.txt'
       - 'verification/evidence/BATCH12_45A_OBSERVED_AXIOMS.txt'
+      - 'verification/evidence/BATCH12_45A_FROZEN_NATIVE_DELTA.json'
   pull_request:
     branches: [main]
   workflow_dispatch:

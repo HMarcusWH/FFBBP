@@ -5,7 +5,7 @@
   "analytical_merged": "3d9a9d3f0d7b6ace13efd7c1194a3ff2300c9c19",
   "old_strict_named": 1087,
   "standalone_verified_strict": 15,
-  "strict_root_integration": "PENDING_NATIVE_REPLAY_AND_EXACT_DELTA_FREEZE",
+  "strict_root_integration": "FIRST_INTEGRATED_REPLAY_PASSED_FROZEN_EXACT_REPLAY_PENDING",
   "analytical_previous": 96,
   "analytical_added": 30,
   "analytical_total": 126,
@@ -446,5 +446,21 @@
       "status": "PARTIAL",
       "boundary": "12.45E"
     }
-  ]
+  ],
+  "integrated_capture": {
+    "source_head": "66e916d069a433721187a0f03bf6be6f1f4390aa",
+    "run_id": 48304458168,
+    "artifact_id": 16291264953,
+    "strict_named": 1102,
+    "native_constants": 2435,
+    "native_delta_count": 28,
+    "explicit_source_matched": 1678,
+    "modules": 51,
+    "archive_sha256": "3ccce87b144477223d27b00ef7624e5522420995bd016cae4eb78c729ff10f40",
+    "archive_crc_verified": true
+  },
+  "post_merge_status": {
+    "strict": "success",
+    "analytical_combined": "all_three_workflows_success"
+  }
 }
