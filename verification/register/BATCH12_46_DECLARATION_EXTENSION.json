@@ -2,15 +2,15 @@
   "schema": "FFBBP_BATCH12_46_DECLARATION_EXTENSION_V1",
   "date": "2026-12-09",
   "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
-  "analytical_head": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+  "analytical_head": "266e63fba4c32ea33d66b65f38299153a802cd54",
   "original_analytical_index": {
     "revision": "3b52923af4164030ba4257a07b8255183ef4a452",
     "path": "verification/register/BATCH12_43_44_CORRESPONDENCE.json"
   },
   "original_analytical_count": 96,
   "new_strict_count": 15,
-  "new_analytical_verified_count": 36,
-  "pending_analytical_count": 12,
+  "new_analytical_verified_count": 48,
+  "pending_analytical_count": 0,
   "verified_new": [
     {
       "declaration": "FFBBP.ResidualFiniteReview.hiddenInitialAgreement",
@@ -873,178 +873,262 @@
       "related": [
         "A12"
       ]
-    }
-  ],
-  "pending_candidates": [
+    },
     {
       "declaration": "FFBBPAnalyticalResidualE.trialMeasurable",
       "line": 22,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L22",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L22",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.trialIntegrable",
       "line": 26,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L26",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L26",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.trialMean",
       "line": 34,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L34",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L34",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.empiricalProportionAsCount",
       "line": 48,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L48",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L48",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.commonTrialMass",
       "line": 62,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L62",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L62",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.empiricalProportionMean",
       "line": 74,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L74",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L74",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.empiricalProportionStrongLaw",
       "line": 91,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L91",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L91",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01",
         "A17"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.bernoulliMeanAndStrongLaw",
       "line": 106,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L106",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L106",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "M15.01"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.fixedPositiveBiasEventuallyAbove",
       "line": 126,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L126",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L126",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "A17"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.fixedNegativeBiasEventuallyBelow",
       "line": 140,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L140",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L140",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "A17"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.trialPreimage",
       "line": 155,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L155",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L155",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "A19"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     },
     {
       "declaration": "FFBBPAnalyticalResidualE.parityMeanAndStrongLaw",
       "line": 169,
       "batch": "12.45E",
       "source": "verification/analytical-residual/Batch12_45E.lean",
-      "source_revision": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+      "source_revision": "266e63fba4c32ea33d66b65f38299153a802cd54",
       "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
-      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/0dee4f5c5bbbf5514d6d3d0876a951eb53848c28/verification/analytical-residual/Batch12_45E.lean#L169",
-      "acceptance": "PENDING_NATIVE_VERIFICATION",
-      "axioms": null,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/266e63fba4c32ea33d66b65f38299153a802cd54/verification/analytical-residual/Batch12_45E.lean#L169",
+      "acceptance": "REVIEW_ONLY",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "related": [
         "A19"
-      ]
+      ],
+      "verified_run": 48386074772,
+      "verified_job": 148596807330,
+      "verified_source_head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28"
     }
   ],
-  "verification": "Exact source statement headers and print lists located at pinned revisions. Verified B/C/D report order matched retained actual reports; E names are candidate declarations only. The initial E native run failed on two proof-body issues. All statements and source-line anchors were preserved in the repaired revision; its reports remain pending."
+  "pending_candidates": [],
+  "verification": "Exact source statement headers and print lists located at pinned revisions. Verified B/C/D report order matched retained actual reports; E names are candidate declarations only. The initial E native run failed on two proof-body issues. All statements and source-line anchors were preserved in the repaired revision; its reports remain pending. The repaired E run passed; its exact ordered reports and source-line anchors were reconciled against the merged tree. All E declarations remain analytical review-only.",
+  "reconciled_main": "8db762cd3ba080c186ae05504e139579bc325be5"
 }
