@@ -16,6 +16,9 @@ on:
       - 'verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log'
       - 'verification/evidence/FINITE_EVIDENCE_*'
       - 'examples/finite_evidence_checks.py'
+      - 'examples/residual_finite_checks.py'
+      - 'verification/candidates/Batch12_45A.lean'
+      - 'verification/evidence/BATCH12_45A_EXPECTED_AXIOMS.txt'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -37,6 +40,7 @@ jobs:
           python3 --version
           python3 examples/abstract_counterexamples.py
           python3 examples/finite_evidence_checks.py
+          python3 -I -B examples/residual_finite_checks.py
 
   lean:
     name: Lean bootstrap
@@ -86,6 +90,11 @@ jobs:
           lake env lean verification/diagnostics/BATCH12_36_ENVIRONMENT_AUDIT.lean > environment-audit.log
           python3 verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py . environment-audit.log environment-summary.json --extension-report verification/evidence/FINITE_EVIDENCE_STRICT.txt
           python3 verification/diagnostics/check_environment_drift.py verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log environment-audit.log --extension verification/evidence/FINITE_EVIDENCE_ENVIRONMENT.log
+      - name: Check standalone residual finite candidate (review only)
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true verification/candidates/Batch12_45A.lean 2>&1 | tee residual-finite-review.log
+          cmp verification/evidence/BATCH12_45A_EXPECTED_AXIOMS.txt residual-finite-review.log
       - name: Retain generated manifest and compiler output
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -99,5 +108,6 @@ jobs:
             fixed-event-primitive-audit.log
             environment-audit.log
             environment-summary.json
+            residual-finite-review.log
           if-no-files-found: error
           retention-days: 30
