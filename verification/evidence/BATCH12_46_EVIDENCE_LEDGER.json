@@ -1,0 +1,426 @@
+{
+  "schema": "FFBBP_BATCH12_46_EVIDENCE_LEDGER_V1",
+  "date": "2026-12-09",
+  "status": "RECONCILED_VERIFIED_BASELINES_E_PENDING",
+  "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
+  "analytical_head": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+  "strict": {
+    "named": 1102,
+    "native_constants": 2435,
+    "native_axiom_distribution": {
+      "empty": 2420,
+      "standard_only": 15
+    },
+    "native_modules": 51,
+    "explicit_source_matched": 1678,
+    "build_jobs": 210,
+    "python_methods": 134,
+    "ordered_report_sources": [
+      {
+        "path": "verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt",
+        "blob": "99cf16fb5421dbd67970988e8804d811b96617b4",
+        "count": 1075
+      },
+      {
+        "path": "verification/evidence/FINITE_EVIDENCE_STRICT.txt",
+        "blob": "4464cc3bb6c0fe1bf95615d30dffb923c33d1117",
+        "count": 12
+      },
+      {
+        "path": "verification/evidence/BATCH12_45A_OBSERVED_AXIOMS.txt",
+        "blob": "cc3d8d8e9979186bdd63d36def43eed78d11fcc7",
+        "count": 15
+      }
+    ],
+    "full_native_frozen_delta": {
+      "path": "verification/evidence/BATCH12_45A_FROZEN_NATIVE_DELTA.json",
+      "blob": "64237aee494d574f22a69c3a9bcb9bd5c07a71f1",
+      "rows": 28,
+      "baseline_records_preserved": 2407
+    },
+    "verified_run": 48328400979,
+    "verified_head": "e829b6477cfb1c56479a20be0e3a3e2c1a2606eb",
+    "native_job": 148389746519,
+    "python_job": 148389747022,
+    "artifact_id": 16301219320,
+    "root_blob": "594f2cb2c6900508f1e130970e8889ca28d4e9d0",
+    "observed_ordered_reports_matched": true,
+    "admission": "ACCEPTED_STRICT_ROOT"
+  },
+  "analytical": {
+    "project_named": 132,
+    "original": 96,
+    "added_B_C_D": 36,
+    "upstream_checks": 11,
+    "axiom_distribution": {
+      "Classical.choice,Quot.sound,propext": 127,
+      "Quot.sound": 1,
+      "Classical.choice,Quot.sound": 1,
+      "EMPTY": 3
+    },
+    "scope": "REVIEW_ONLY",
+    "original_manifest": {
+      "revision": "4bdf8649314605277ae4537bba89d7a2bfe88cb1",
+      "path": "verification/analytical/PINNED_ANALYTICAL_REPORTS.json",
+      "blob": "498ffa7909e896aa40e2cd219093df9921d34696"
+    },
+    "batches": [
+      {
+        "pr": 46,
+        "head": "9717ebee1132c1522c1c1dcbe6d4a9fa362625d4",
+        "merge": "236dbccf90fb39cc74602688386d2bebaae2175e",
+        "run": 48286249449,
+        "job": 148241605437,
+        "source": "verification/analytical-residual/Batch12_45B.lean",
+        "source_blob": "75f00b51bdf5509a346b8e4a38487f80caff158a",
+        "count": 20,
+        "reports": [
+          {
+            "declaration": "FFBBPAnalyticalResidualB.projectionFromLarger",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.shorterPrefixMarginal",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.prefixFiberRefinement",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.commonRandomizedRisk",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.fairGuessAttains",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.constantBinaryGuessWorst",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.coinNormalization",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.coinMassEqualityIff",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.coinTVExact",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.signedProbabilityValid",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.signedInteriorIdentifiable",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.duplicatedBoundaryCollision",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.duplicatedBoundaryNotIdentifiable",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.neutralLabelIdentifiable",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.neutralLabelAtHalf",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.neutralLabelAbove",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.neutralLabelBelow",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.arbitrarilySmallBias",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.neutralBoundaryUnstableAbove",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualB.neutralBoundaryUnstableBelow",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          }
+        ]
+      },
+      {
+        "pr": 47,
+        "head": "66a56de237424bf5ed265c80bb0bd5b123bab9a2",
+        "merge": "3d9a9d3f0d7b6ace13efd7c1194a3ff2300c9c19",
+        "run": 48286715302,
+        "job": 148243298930,
+        "source": "verification/analytical-residual/Batch12_45C.lean",
+        "source_blob": "2951a8ed886de5ca500a61387bd33fd235665e25",
+        "count": 10,
+        "reports": [
+          {
+            "declaration": "FFBBPAnalyticalResidualC.pointwiseAbsoluteTriangle",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.pointwiseAbsoluteHalfGap",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.midpointAbsoluteAttains",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.fairKLThreeFifths",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.fairKLFourFifths",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.fairExpectedLogRatioExact",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.fairKLPreferenceIdentity",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.fairKLBothPositive",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.fairKLStrictPreference",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualC.fairCandidateDiscrepancies",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          }
+        ]
+      },
+      {
+        "pr": 49,
+        "head": "8e8f8049bbfb1ec7f06e4395271faedc009e803d",
+        "merge": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+        "run": 48328898149,
+        "job": 148391541665,
+        "source": "verification/analytical-residual/Batch12_45D.lean",
+        "source_blob": "fa42c39d9c5fda608d1bbc21f2b1872eec78640c",
+        "count": 6,
+        "reports": [
+          {
+            "declaration": "FFBBPAnalyticalResidualD.equalDensityVersions",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualD.commonDensityPositiveFinite",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualD.equalDensityVersionsPreserveOdds",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualD.distinctDiracNotAC",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualD.distinctDiracKLTop",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualD.distinctDiracKLBothDirections",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pending_E": {
+    "pr": 50,
+    "head": "8739b8507c6ba4efc2b9dc2f28e5bff5f3e3b547",
+    "base": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+    "proposed_named": 12,
+    "run": 48357163832,
+    "status": "QUEUED_NOT_VERIFIED_NOT_MERGED"
+  },
+  "post_merge": {
+    "strict_run": 48352075332,
+    "analytical_runs": [
+      48352097314,
+      48352097324,
+      48352097301
+    ],
+    "status_at_capture": "QUEUED"
+  },
+  "limitations": [
+    "The strict named reports were matched in the successful integrated job log. Earlier analytical 96 reports are joined to the retained pinned manifest; prior B and C reports are retained merge receipts; D reports were inspected in the successful job log.",
+    "This is a statement and evidence reconciliation, not a new proof-body audit or an independent replay. Archive hashes are retained references, not newly computed here.",
+    "No analytical promotion, release, rights clearance or closure of original private architecture obligations."
+  ],
+  "remaining": {
+    "historical_groups": 40,
+    "additional_components": 11,
+    "research_rounds": 87,
+    "primary_residuals": [
+      "M15.01",
+      "A17",
+      "A19"
+    ]
+  }
+}
