@@ -1,0 +1,1166 @@
+{
+  "schema": "FFBBP_BATCH12_46_STATEMENT_RECONCILIATION_V1",
+  "date": "2026-12-09",
+  "status": "RECONCILED_THROUGH_12_45D_E_PENDING",
+  "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
+  "analytical_head": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+  "historical_register": {
+    "revision": "3b52923af4164030ba4257a07b8255183ef4a452",
+    "path": "verification/register/BATCH12_43_44_CORRESPONDENCE.json"
+  },
+  "evidence_ledger": "verification/evidence/BATCH12_46_EVIDENCE_LEDGER.json",
+  "scope": "Supplementary abstract mathematical correspondence. Original strict scopes retained, analytical matches review-only, unverified candidates never counted as verified.",
+  "counts": {
+    "groups": {
+      "ANALYTICAL_MATCH": 24,
+      "STRICT_SCOPED": 15,
+      "PARTIAL": 1
+    },
+    "components": {
+      "ANALYTICAL_MATCH": 6,
+      "STRICT_SCOPED": 3,
+      "PARTIAL": 2
+    },
+    "combined": {
+      "ANALYTICAL_MATCH": 30,
+      "STRICT_SCOPED": 18,
+      "PARTIAL": 3
+    },
+    "strict_named": 1102,
+    "analytical_verified": 132,
+    "analytical_pending": 12,
+    "primary_residuals": 3
+  },
+  "historical_groups": [
+    {
+      "id": "M01.01",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m01_observationLawFactorization",
+      "strict_extensions": [
+        "FFBBP.ObservationEvidence.identifiableIffUniqueValue",
+        "FFBBP.ObservationEvidence.identifiableIffAttainedFactor",
+        "FFBBP.ObservationEvidence.finiteAttainedFactor"
+      ],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.identifiableIffQuotientFactor",
+        "FFBBPOrbitFactor.identifiableIffAttainedFactor"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual quotient and attained range equivalence; strict unique-value and finite selection results separately accepted.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Actual quotient and attained range equivalence; strict unique-value and finite selection results separately accepted.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Actual quotient and attained range equivalence; strict unique-value and finite selection results separately accepted.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M01.02",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m01_priorOddsCounts",
+      "strict_extensions": [
+        "FFBBP.ObservationEvidence.likelihoodRatioOneOfEqual",
+        "FFBBP.ObservationEvidence.priorOddsOfCommonLaw",
+        "FFBBP.ObservationEvidence.normalizedPosteriorOfCommonLaw"
+      ],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.FiniteInformation.posteriorNormalizes",
+        "FFBBPAnalyticalReview.FiniteInformation.posteriorSupportedByPrior",
+        "FFBBPAnalyticalHostedReview.equalMeasuresOdds"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Finite event equality and posterior accepted; RN ratio under common measure checked. Arbitrary common dominating-density versions not explicitly linked.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Finite event equality and posterior accepted; RN ratio under common measure checked. Arbitrary common dominating-density versions not explicitly linked.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Measurable density versions relative to a common sigma-finite reference represent equal laws; common-law-a.e. positive finite density and unit ratio preserve positive prior odds. No ratio assigned at zero-density observation histories.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualD.equalDensityVersions",
+        "FFBBPAnalyticalResidualD.commonDensityPositiveFinite",
+        "FFBBPAnalyticalResidualD.equalDensityVersionsPreserveOdds"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M01.03",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m01_squaredRiskLowerBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticPreflight.algebraicIdentity",
+        "FFBBPAnalyticPreflight.squaredEndpointAlternative",
+        "FFBBPAnalyticPreflight.pointwiseSquaredLoss",
+        "FFBBPAnalyticPreflight.rationalSquareNonneg",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.commonLawSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.equalObservationLawsSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.midpointAttainsBoth",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.minimaxSquaredRisk",
+        "FFBBPAnalyticalHostedReview.realPairLowerBound",
+        "FFBBPAnalyticalHostedReview.realMidpointLosses",
+        "FFBBPAnalyticalHostedReview.finiteRealRiskLowerBound",
+        "FFBBPAnalyticalHostedReview.finiteRealMidpointSharpness"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Equal measured observation pushforwards, measurable estimate and extended squared risk. Include common randomization in observation law if needed.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Equal measured observation pushforwards, measurable estimate and extended squared risk. Include common randomization in observation law if needed.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Equal measured observation pushforwards, measurable estimate and extended squared risk. Include common randomization in observation law if needed.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M02.01",
+      "original_strict_endpoint": "FFBBP.PrefixLaws.m02_prefixMarginalization",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPPrefixReview.finiteMarginalsOfPrefixes"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Strict long-to-short count theorem; analytical arbitrary projection assumes all prefixes. Single longer-prefix pushforward implication not separately located.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Strict long-to-short count theorem; analytical arbitrary projection assumes all prefixes. Single longer-prefix pushforward implication not separately located.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "A single larger marginal equality implies smaller-coordinate/prefix equality and nested law fibers. The existing all-prefix uniqueness theorem and strict finite counts remain separate.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualB.projectionFromLarger",
+        "FFBBPAnalyticalResidualB.shorterPrefixMarginal",
+        "FFBBPAnalyticalResidualB.prefixFiberRefinement"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M02.02",
+      "original_strict_endpoint": "FFBBP.PrefixLaws.m02_cylinderDynkinUniqueness",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.commonFiniteMarginals",
+        "FFBBPPrefixReview.finiteMarginalsOfPrefixes",
+        "FFBBPPrefixReview.sequenceLawEquality"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Given finite measure, natural-index product space and equal initial marginals; equality of complete measures.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Given finite measure, natural-index product space and equal initial marginals; equality of complete measures.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Given finite measure, natural-index product space and equal initial marginals; equality of complete measures.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M02.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m02_prefixCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed word tables accepted; full stationary process construction is distinct.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed word tables accepted; full stationary process construction is distinct.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed word tables accepted; full stationary process construction is distinct.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M02.04",
+      "original_strict_endpoint": "FFBBP.PrefixLaws.m02_conditionalLawAgreement",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.commonJointConditionalKernels"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Supplied disintegrations, common joint law, standard Borel nonempty future; a.e. agreement, not existence.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Supplied disintegrations, common joint law, standard Borel nonempty future; a.e. agreement, not existence.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Supplied disintegrations, common joint law, standard Borel nonempty future; a.e. agreement, not existence.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M03.01",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m03_orbitQuotientMap",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.orbitContainedInFiber",
+        "FFBBPOrbitFactor.identifiableIsInvariant",
+        "FFBBPOrbitFactor.orbitMapOnRepresentatives",
+        "FFBBPOrbitFactor.orbitMapSurjective",
+        "FFBBPOrbitFactor.orbitMapInjectiveIff",
+        "FFBBPOrbitFactor.orbitMapInjectiveIffFibersAreOrbits",
+        "FFBBPOrbitFactor.constantObservationOrbitMapNotInjective",
+        "FFBBPOrbitFactor.invariantTargetNeedNotBeIdentifiable"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual group action and quotients, explicit law preservation.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Actual group action and quotients, explicit law preservation.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Actual group action and quotients, explicit law preservation.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M03.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m03_coinParityCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.constantObservationOrbitMapNotInjective"
+      ],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed normalized parity and nonswap comparison accepted.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed normalized parity and nonswap comparison accepted.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed normalized parity and nonswap comparison accepted.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M04.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m04_noReducedMap",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed deterministic nonclosure; hidden mixture is separate A11.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed deterministic nonclosure; hidden mixture is separate A11.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed deterministic nonclosure; hidden mixture is separate A11.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M04.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m04_binaryMarginalCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed binary tables and covariance signs.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed binary tables and covariance signs.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed binary tables and covariance signs.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M05.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m05_equalMeanCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed equal means and disjoint laws; variance comparison a distinct bundled assertion if needed.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed equal means and disjoint laws; variance comparison a distinct bundled assertion if needed.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed equal means and disjoint laws; variance comparison a distinct bundled assertion if needed.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M05.02",
+      "original_strict_endpoint": "FFBBP.MetricExamples.m05_diracMetricSeparation",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracEventTV",
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracNotAbsolutelyContinuous",
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracWassersteinOne",
+        "FFBBPAnalyticalHostedReview.DiracLimits.sequenceLimits"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Weak topology, primal coupling W1, TV and both non-domination directions; KL separate A12.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Weak topology, primal coupling W1, TV and both non-domination directions; KL separate A12.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Weak topology, primal coupling W1, TV and both non-domination directions; KL separate A12.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M05.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m05_conditioningAmplification",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.rareEventAmplification"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Real three-cell rare-event example; no general conditional stability theorem.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Real three-cell rare-event example; no general conditional stability theorem.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Real three-cell rare-event example; no general conditional stability theorem.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M05.04",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m05_horizonGapCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.pointTV",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliHorizonTV",
+        "FFBBPAnalyticalHostedReview.bernoulliGrowingHorizon",
+        "FFBBPAnalyticalHostedReview.bernoulliFixedHorizon"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual finite word TV and distinct fixed-horizon/growing-horizon limits.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Actual finite word TV and distinct fixed-horizon/growing-horizon limits.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Actual finite word TV and distinct fixed-horizon/growing-horizon limits.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M06.01",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m06_totalVarianceNumerators",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.nestedConditionalVariance"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Nested sigma algebras, probability law, real L2 variable and a.e. total variance.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Nested sigma algebras, probability law, real L2 variable and a.e. total variance.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Nested sigma algebras, probability law, real L2 variable and a.e. total variance.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M06.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m06_mixtureCounts",
+      "strict_extensions": [
+        "FFBBP.ConditionalHistory.mixtureWithin",
+        "FFBBP.ConditionalHistory.mixtureBetween",
+        "FFBBP.ConditionalHistory.mixtureTotal"
+      ],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed mixture within/between variance accepted; equal-law posterior derivation separately available, not bundled.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed mixture within/between variance accepted; equal-law posterior derivation separately available, not bundled.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed mixture within/between variance accepted; equal-law posterior derivation separately available, not bundled.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M07.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m07_balancedLikelihoodCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.heads_le",
+        "FFBBPMisspecifiedLimit.countLogOdds",
+        "FFBBPMisspecifiedLimit.logOddsTransfer",
+        "FFBBPMisspecifiedLimit.logOddsLimitPositive",
+        "FFBBPMisspecifiedLimit.posteriorFromDivergingOdds",
+        "FFBBPMisspecifiedLimit.balancedOdds",
+        "FFBBPMisspecifiedLimit.balancedPosteriorLimit",
+        "FFBBPMisspecifiedLimit.misspecifiedParameterError",
+        "FFBBPMisspecifiedLimit.posteriorFromPositiveRate",
+        "FFBBPMisspecifiedLimit.candidateLikelihoodRatio",
+        "FFBBPMisspecifiedLimit.normalizedCandidateLikelihood"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual normalized equal-prior likelihood and balanced odds limit.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Actual normalized equal-prior likelihood and balanced odds limit.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Actual normalized equal-prior likelihood and balanced odds limit.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M07.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m07_misspecifiedGrowthCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.heads_le",
+        "FFBBPMisspecifiedLimit.countLogOdds",
+        "FFBBPMisspecifiedLimit.logOddsTransfer",
+        "FFBBPMisspecifiedLimit.logOddsLimitPositive",
+        "FFBBPMisspecifiedLimit.fairHeadFrequency",
+        "FFBBPMisspecifiedLimit.normalizedLogOddsLimit",
+        "FFBBPMisspecifiedLimit.posteriorFromDivergingOdds",
+        "FFBBPMisspecifiedLimit.posteriorFromPositiveRate",
+        "FFBBPMisspecifiedLimit.almostSurePosteriorConcentration",
+        "FFBBPMisspecifiedLimit.almostSureNormalizedCandidatePosterior"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "A.e. log-rate and posterior under fair independent identical sampling; absolute adequacy contrast separate A14.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "A.e. log-rate and posterior under fair independent identical sampling; absolute adequacy contrast separate A14.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "A.e. log-rate and posterior under fair independent identical sampling; absolute adequacy contrast separate A14.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M08.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m08_overlapCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed die overlap, marginals and union.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed die overlap, marginals and union.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed die overlap, marginals and union.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M08.02",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m08_intersectionBounds",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.frechetEventBounds",
+        "FFBBPAnalyticalHostedReview.halfMarginalOverlapAttained"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Measure-level intersection bounds and half-marginal attainment.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Measure-level intersection bounds and half-marginal attainment.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Measure-level intersection bounds and half-marginal attainment.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M08.03",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m08_logicalAlternatives",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Logical exclusion versus exhaustion; separate conditional die example A16.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Logical exclusion versus exhaustion; separate conditional die example A16.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Logical exclusion versus exhaustion; separate conditional die example A16.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M09.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m09_observationalAgreement",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Specified binary worlds; no general extrapolation claim.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Specified binary worlds; no general extrapolation claim.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Specified binary worlds; no general extrapolation claim.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M09.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m09_worstCaseError",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.extrapolationBinaryRisk"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Real r risk bound direct; named arbitrary randomized procedure to common r transport not identified.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Real r risk bound direct; named arbitrary randomized procedure to common r transport not identified.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Common measurable binary output probability under equal observation measures: errors sum to one, lower bound 1/2, attained by a fair constant rule. The deterministic unit-risk endpoint applies to a constant rule, not arbitrary observed-data rules.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualB.commonRandomizedRisk",
+        "FFBBPAnalyticalResidualB.fairGuessAttains",
+        "FFBBPAnalyticalResidualB.constantBinaryGuessWorst"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M10.01",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m10_midpointSharpness",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticPreflight.algebraicIdentity",
+        "FFBBPAnalyticPreflight.squaredEndpointAlternative",
+        "FFBBPAnalyticPreflight.pointwiseSquaredLoss",
+        "FFBBPAnalyticPreflight.rationalSquareNonneg",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.commonLawSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.equalObservationLawsSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.midpointAttainsBoth",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.minimaxSquaredRisk",
+        "FFBBPAnalyticalHostedReview.realPairLowerBound",
+        "FFBBPAnalyticalHostedReview.realMidpointLosses",
+        "FFBBPAnalyticalHostedReview.finiteRealRiskLowerBound",
+        "FFBBPAnalyticalHostedReview.finiteRealMidpointSharpness"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Unrestricted measurable real estimates and midpoint equality on common probability law.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Unrestricted measurable real estimates and midpoint equality on common probability law.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Unrestricted measurable real estimates and midpoint equality on common probability law.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M11.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m11_bernoulliSeparation",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.positiveNegativeIdentified",
+        "FFBBPAnalyticalReview.CommonLimit.oneDrawSignedTV"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Full punctured real interval, opposite-sign separation and equal-bias TV. Full within-sign parameter injectivity not named.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Full punctured real interval, opposite-sign separation and equal-bias TV. Full within-sign parameter injectivity not named.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Normalized two-cell laws and exact TV; full sign/bias injectivity on the punctured positive-bias family. Existing strict and analytical separation results retained.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualB.coinNormalization",
+        "FFBBPAnalyticalResidualB.coinMassEqualityIff",
+        "FFBBPAnalyticalResidualB.coinTVExact",
+        "FFBBPAnalyticalResidualB.signedProbabilityValid",
+        "FFBBPAnalyticalResidualB.signedInteriorIdentifiable"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M11.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m11_binaryCommonLimitBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+        "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+        "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+        "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+        "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+        "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+        "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliFamilyMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.binaryErrorSumTV",
+        "FFBBPGeneralMinimax.eventVariationSymmetric",
+        "FFBBPGeneralMinimax.boundedScoreTV",
+        "FFBBPGeneralMinimax.boundedScoreLimit",
+        "FFBBPGeneralMinimax.correctTotal",
+        "FFBBPGeneralMinimax.uniformCorrect"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Full positive-bias family, exact fixed-n minimax; pointwise a.e. recovery separate A17.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Full positive-bias family, exact fixed-n minimax; pointwise a.e. recovery separate A17.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Full positive-bias family, exact fixed-n minimax; pointwise a.e. recovery separate A17.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M12.01",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m12_commonLimitScoreBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+        "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+        "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+        "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+        "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+        "FFBBPAnalyticalReview.CommonLimit.finiteTVMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+        "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+        "FFBBPGeneralMinimax.eventVariationSymmetric",
+        "FFBBPGeneralMinimax.boundedScoreTV",
+        "FFBBPGeneralMinimax.boundedScoreLimit",
+        "FFBBPGeneralMinimax.correctTotal",
+        "FFBBPGeneralMinimax.uniformCorrect",
+        "FFBBPGeneralMinimax.arbitraryObservationMinimax"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Common-limit exact minimax, finite and general measurable observation spaces.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Common-limit exact minimax, finite and general measurable observation spaces.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Common-limit exact minimax, finite and general measurable observation spaces.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M12.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m12_threeLabelBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+        "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+        "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+        "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+        "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+        "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+        "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliFamilyMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+        "FFBBPGeneralMinimax.eventVariationSymmetric",
+        "FFBBPGeneralMinimax.boundedScoreTV",
+        "FFBBPGeneralMinimax.boundedScoreLimit",
+        "FFBBPGeneralMinimax.correctTotal",
+        "FFBBPGeneralMinimax.uniformCorrect"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Full ternary fixed-n minimax; boundary nonidentification/discontinuity separate A18.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Full ternary fixed-n minimax; boundary nonidentification/discontinuity separate A18.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Full ternary fixed-n minimax; boundary nonidentification/discontinuity separate A18.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M13.01",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m13_identifiedSetCharacterization",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Structural image/fiber singleton, multiple and empty characterizations.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Structural image/fiber singleton, multiple and empty characterizations.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Structural image/fiber singleton, multiple and empty characterizations.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M13.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m13_parityIdentifiedGrid",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.RealFiniteLaws.intervalWitnessValues",
+        "FFBBPAnalyticalReview.RealFiniteLaws.sixFaceIdentifiedInterval"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Real simplex and every value attainable.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Real simplex and every value attainable.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Real simplex and every value attainable.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M13.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m13_endpointIdentifiedSet",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.RealFiniteLaws.restrictedSixFaceIdentifiedEndpoints"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Exact real two-point set for declared family.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Exact real two-point set for declared family.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Exact real two-point set for declared family.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M14.01",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m14_finiteTVContraction",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.RealFiniteLaws.stochasticVariationContraction"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Common real finite stochastic matrix; no general kernel claim.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Common real finite stochastic matrix; no general kernel claim.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Common real finite stochastic matrix; no general kernel claim.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M14.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m14_parityLoss",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed parity coarsening of disjoint laws.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed parity coarsening of disjoint laws.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed parity coarsening of disjoint laws.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M14.03",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m14_coarseningInclusion",
+      "strict_extensions": [
+        "FFBBP.ObservationEvidence.reversibleIdentifiedSet",
+        "FFBBP.ObservationEvidence.duplicateIdentifiedSet"
+      ],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Structural inclusion; strict reversible/duplicate converse separately accepted.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Structural inclusion; strict reversible/duplicate converse separately accepted.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Structural inclusion; strict reversible/duplicate converse separately accepted.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M15.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m15_samplingVarianceCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.trialVariance",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionVariance",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviation",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.endpointAndFairDeviation",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviationTendsToZero"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Real variance and standard deviation (including convergence to zero); arbitrary-p strong-law convergence and mean bridge not separately located.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Real variance and standard deviation (including convergence to zero); arbitrary-p strong-law convergence and mean bridge not separately located.",
+      "current_disposition": "PARTIAL",
+      "current_boundary": "Existing finite variance and standard deviation are verified; proposed positive-n mean and arbitrary fixed-p almost-sure limit on one repeated sequence await native CI. Independence is a premise for the strong law, not for the finite mean.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": [
+        "FFBBPAnalyticalResidualE.trialMeasurable",
+        "FFBBPAnalyticalResidualE.trialIntegrable",
+        "FFBBPAnalyticalResidualE.trialMean",
+        "FFBBPAnalyticalResidualE.empiricalProportionAsCount",
+        "FFBBPAnalyticalResidualE.commonTrialMass",
+        "FFBBPAnalyticalResidualE.empiricalProportionMean",
+        "FFBBPAnalyticalResidualE.empiricalProportionStrongLaw",
+        "FFBBPAnalyticalResidualE.bernoulliMeanAndStrongLaw"
+      ]
+    },
+    {
+      "id": "M15.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m15_coverageDiameterCounts",
+      "strict_extensions": [
+        "FFBBP.FiniteConfidenceDiameter.coverageDiameterBounds"
+      ],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.measurableConfidenceDiameter"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Common probability law, measurable endpoint events and extended diameter; randomness included in common law. Strict finite actual-tail bound also accepted.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Common probability law, measurable endpoint events and extended diameter; randomness included in common law. Strict finite actual-tail bound also accepted.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Common probability law, measurable endpoint events and extended diameter; randomness included in common law. Strict finite actual-tail bound also accepted.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M16.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m16_aggregateAmbiguity",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed aggregate and component mean agreement.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed aggregate and component mean agreement.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed aggregate and component mean agreement.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M16.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m16_centeredSums",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed component variance and signed covariance.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed component variance and signed covariance.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed component variance and signed covariance.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "M16.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m16_swapCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed swap invariance.",
+      "original_strict_scope": "RETAINED",
+      "previous_disposition": "STRICT_SCOPED",
+      "previous_boundary": "Fixed swap invariance.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Fixed swap invariance.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    }
+  ],
+  "additional_components": [
+    {
+      "id": "A09",
+      "archive_id": "A01",
+      "source_section": "M02.4",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [
+        "FFBBP.SharedAbsoluteDistance.absoluteTriangle",
+        "FFBBP.SharedAbsoluteDistance.sharedAbsoluteDistanceLowerBound"
+      ],
+      "analytical_reports": [],
+      "boundary": "Natural-coordinate triangle and integrated finite risk; real pointwise half-gap at specified history not separately named.",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Natural-coordinate triangle and integrated finite risk; real pointwise half-gap at specified history not separately named.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Real scalar pointwise absolute-error inequality and midpoint sharpness. Conditional endpoint versions must already be defined at the specified history.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualC.pointwiseAbsoluteTriangle",
+        "FFBBPAnalyticalResidualC.pointwiseAbsoluteHalfGap",
+        "FFBBPAnalyticalResidualC.midpointAbsoluteAttains"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A10",
+      "archive_id": "A01",
+      "source_section": "M03.4",
+      "disposition": "ANALYTICAL_MATCH",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.identifiableIsInvariant",
+        "FFBBPOrbitFactor.invariantTargetNeedNotBeIdentifiable"
+      ],
+      "boundary": "Actual group action and converse counterexample; fixed parity witness separately strict.",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Actual group action and converse counterexample; fixed parity witness separately strict.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Actual group action and converse counterexample; fixed parity witness separately strict.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A11",
+      "archive_id": "A02",
+      "source_section": "M04 Example 2",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [
+        "FFBBP.AbstractExamples.m04_noReducedMap"
+      ],
+      "analytical_reports": [],
+      "boundary": "Deterministic nonclosure accepted; varying hidden initial mixture not itself a named stochastic result in inspected correspondence.",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Deterministic nonclosure accepted; varying hidden initial mixture not itself a named stochastic result in inspected correspondence.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Accepted normalized finite rational mixtures (positive total weight): identical initial reduced laws, distinct next laws when normalized proportions differ. No unrestricted real-mixture or general stochastic closure theorem.",
+      "added_strict_endpoints": [
+        "FFBBP.ResidualFiniteReview.hiddenInitialAgreement",
+        "FFBBP.ResidualFiniteReview.hiddenNextZero",
+        "FFBBP.ResidualFiniteReview.hiddenNextOne",
+        "FFBBP.ResidualFiniteReview.hiddenNextDistinguishable",
+        "FFBBP.ResidualFiniteReview.hiddenFixedWitness"
+      ],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A12",
+      "archive_id": "A02",
+      "source_section": "M05 §3",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracNotAbsolutelyContinuous",
+        "FFBBPAnalyticalHostedReview.DiracLimits.sequenceLimits"
+      ],
+      "boundary": "Both directed non-domination conclusions checked; extended KL infinity is not a reported conclusion.",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Both directed non-domination conclusions checked; extended KL infinity is not a reported conclusion.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Actual Mathlib extended-real KL is infinity in both directions for distinct real Dirac measures. Existing weak/Wasserstein/TV statements remain separate.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualD.distinctDiracNotAC",
+        "FFBBPAnalyticalResidualD.distinctDiracKLTop",
+        "FFBBPAnalyticalResidualD.distinctDiracKLBothDirections"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A13",
+      "archive_id": "A03",
+      "source_section": "M06 §4",
+      "disposition": "DOCUMENTARY",
+      "strict_endpoints": [],
+      "analytical_reports": [],
+      "boundary": "One-point misspecification/zero variance example differs from the accepted mixture and candidate concentration example; no exact named match located.",
+      "previous_disposition": "DOCUMENTARY",
+      "previous_boundary": "One-point misspecification/zero variance example differs from the accepted mixture and candidate concentration example; no exact named match located.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Accepted stipulated point model: mean 9/10, zero parameter variance, hypothetical event probability 1/2, exact discrepancy 2/5. Not an empirical claim.",
+      "added_strict_endpoints": [
+        "FFBBP.ResidualFiniteReview.pointMean",
+        "FFBBP.ResidualFiniteReview.pointVariance",
+        "FFBBP.ResidualFiniteReview.assumedEventMatchesMean",
+        "FFBBP.ResidualFiniteReview.hypotheticalEventProbability",
+        "FFBBP.ResidualFiniteReview.pointParameterError"
+      ],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A14",
+      "archive_id": "A04",
+      "source_section": "M07 §4",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.candidateLikelihoodRatio",
+        "FFBBPMisspecifiedLimit.normalizedLogOddsLimit",
+        "FFBBPMisspecifiedLimit.misspecifiedParameterError"
+      ],
+      "boundary": "Relative preference and parameter discrepancy checked; expected log-ratio as KL difference and both positive Bernoulli KLs are separate.",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Relative preference and parameter discrepancy checked; expected log-ratio as KL difference and both positive Bernoulli KLs are separate.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Stipulated fair truth and two interior candidates 3/5 and 4/5: both finite KL values positive and their difference equals the expected log ratio. Not a general extended-KL theorem.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualC.fairKLThreeFifths",
+        "FFBBPAnalyticalResidualC.fairKLFourFifths",
+        "FFBBPAnalyticalResidualC.fairExpectedLogRatioExact",
+        "FFBBPAnalyticalResidualC.fairKLPreferenceIdentity",
+        "FFBBPAnalyticalResidualC.fairKLBothPositive",
+        "FFBBPAnalyticalResidualC.fairKLStrictPreference",
+        "FFBBPAnalyticalResidualC.fairCandidateDiscrepancies"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A15",
+      "archive_id": "A05",
+      "source_section": "M08 §4",
+      "disposition": "ANALYTICAL_MATCH",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.halfMarginalOverlapAttained"
+      ],
+      "boundary": "Actual law and measurable events attain every t from zero to one half.",
+      "previous_disposition": "ANALYTICAL_MATCH",
+      "previous_boundary": "Actual law and measurable events attain every t from zero to one half.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Actual law and measurable events attain every t from zero to one half.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A16",
+      "archive_id": "A05",
+      "source_section": "M08 §5",
+      "disposition": "DOCUMENTARY",
+      "strict_endpoints": [],
+      "analytical_reports": [],
+      "boundary": "Fixed 1/5 and 4/5 conditional masses on complement of one die face not located as exact named endpoint.",
+      "previous_disposition": "DOCUMENTARY",
+      "previous_boundary": "Fixed 1/5 and 4/5 conditional masses on complement of one die face not located as exact named endpoint.",
+      "current_disposition": "STRICT_SCOPED",
+      "current_boundary": "Accepted fixed fair-die example: positive conditioning mass 5/6 and conditional alternatives 1/5 and 4/5, disjoint and exhaustive. Known finite law only.",
+      "added_strict_endpoints": [
+        "FFBBP.ResidualFiniteReview.dieKeptPositive",
+        "FFBBP.ResidualFiniteReview.dieKeptProbability",
+        "FFBBP.ResidualFiniteReview.dieAlternatives",
+        "FFBBP.ResidualFiniteReview.dieExcludedAndExhaustive",
+        "FFBBP.ResidualFiniteReview.dieFaceTwoNotCertain"
+      ],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A17",
+      "archive_id": "A08",
+      "source_section": "M11 §4",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.fairHeadFrequency",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax"
+      ],
+      "boundary": "Fair-head strong law is specialized to mean 1/2; fixed nonzero-bias sign recovery is a distinct conclusion.",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Fair-head strong law is specialized to mean 1/2; fixed nonzero-bias sign recovery is a distinct conclusion.",
+      "current_disposition": "PARTIAL",
+      "current_boundary": "Proposed fixed-coin eventual inequalities await native CI. Existing uniform finite-horizon impossibility theorem remains checked. No uniform rate or finite-horizon guarantee.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": [
+        "FFBBPAnalyticalResidualE.empiricalProportionStrongLaw",
+        "FFBBPAnalyticalResidualE.fixedPositiveBiasEventuallyAbove",
+        "FFBBPAnalyticalResidualE.fixedNegativeBiasEventuallyBelow"
+      ]
+    },
+    {
+      "id": "A18",
+      "archive_id": "A09",
+      "source_section": "M12 §§1–2",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.positiveNegativeIdentified"
+      ],
+      "boundary": "Ternary minimax and opposite-sign separation checked; boundary equal-law nonidentification versus neutral-label discontinuity not named.",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Ternary minimax and opposite-sign separation checked; boundary equal-law nonidentification versus neutral-label discontinuity not named.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Duplicate zero-bias labels are not identified. A uniquely labeled neutral law is identifiable but has different labels arbitrarily close in TV on either side. Scope: stipulated finite coin family; infinite product law construction not newly formalized.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [
+        "FFBBPAnalyticalResidualB.coinNormalization",
+        "FFBBPAnalyticalResidualB.coinMassEqualityIff",
+        "FFBBPAnalyticalResidualB.coinTVExact",
+        "FFBBPAnalyticalResidualB.signedProbabilityValid",
+        "FFBBPAnalyticalResidualB.duplicatedBoundaryCollision",
+        "FFBBPAnalyticalResidualB.duplicatedBoundaryNotIdentifiable",
+        "FFBBPAnalyticalResidualB.neutralLabelIdentifiable",
+        "FFBBPAnalyticalResidualB.neutralLabelAtHalf",
+        "FFBBPAnalyticalResidualB.neutralLabelAbove",
+        "FFBBPAnalyticalResidualB.neutralLabelBelow",
+        "FFBBPAnalyticalResidualB.arbitrarilySmallBias",
+        "FFBBPAnalyticalResidualB.neutralBoundaryUnstableAbove",
+        "FFBBPAnalyticalResidualB.neutralBoundaryUnstableBelow"
+      ],
+      "pending_analytical_candidates": []
+    },
+    {
+      "id": "A19",
+      "archive_id": "A12",
+      "source_section": "M15 §2",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.fairHeadFrequency",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviationTendsToZero"
+      ],
+      "boundary": "Fair-head SLLN and variance shrinkage do not establish almost-sure convergence for arbitrary p on one independent sequence.",
+      "previous_disposition": "PARTIAL",
+      "previous_boundary": "Fair-head SLLN and variance shrinkage do not establish almost-sure convergence for arbitrary p on one independent sequence.",
+      "current_disposition": "PARTIAL",
+      "current_boundary": "Proposed six-face parity mean and almost-sure limit on actual repeated measurable rolls await native CI. The earlier finite identified-set example remains separate.",
+      "added_strict_endpoints": [],
+      "added_analytical_reports": [],
+      "pending_analytical_candidates": [
+        "FFBBPAnalyticalResidualE.trialPreimage",
+        "FFBBPAnalyticalResidualE.parityMeanAndStrongLaw"
+      ]
+    }
+  ],
+  "remaining_primary_residuals": [
+    "M15.01",
+    "A17",
+    "A19"
+  ],
+  "retained_boundaries": [
+    {
+      "id": "M02.03",
+      "note": "Fixed word tables, not a separately formalized full stationary process construction."
+    },
+    {
+      "id": "M05.01",
+      "note": "Equal means and disjoint laws; separate variance comparison not bundled."
+    },
+    {
+      "id": "M06.02",
+      "note": "Fixed mixture variance and equal-law odds evidence separate, not bundled."
+    },
+    {
+      "id": "M11.01",
+      "note": "Additional within-sign parameter injectivity bridge now verified on stipulated coin family."
+    },
+    {
+      "id": "ALL",
+      "note": "Prior scope qualifications and negative evidence retained. No inference about original architecture requirements or new release."
+    }
+  ]
+}
