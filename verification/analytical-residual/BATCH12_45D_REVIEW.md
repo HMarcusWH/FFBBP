@@ -1,0 +1,10 @@
+# Batch 12.45D — common-reference density and extended KL correspondence
+
+Date: 2026-12-09. Analytical parent `3d9a9d3f0d7b6ace13efd7c1194a3ff2300c9c19`. Standalone abstract mathematical review. No change to strict root, release policy, private runtime, or prior analytical records.
+
+| Residual | Proposed correspondence | Boundary |
+| --- | --- | --- |
+| M01.02 | Equal measures represented by measurable densities relative to a common sigma-finite reference have equal density versions reference-a.e. A probability measure's own density is positive and finite almost everywhere under that probability law. Thus the real density ratio is one and positive prior odds are preserved under the common law. | Requires actual representation by the common reference. No equality claimed on reference-null histories and no division at zero-density observation histories. |
+| A12 | Distinct real Dirac measures fail absolute continuity in both directions. The pinned Mathlib extended-real KL divergence equals infinity in each direction by its actual non-domination theorem. | This is extended-real KL, not its real projection, not a finite-interior formula, and not a claim about arbitrary pairs of close measures. |
+
+The historical M01.02 statement and the previously checked RN-derivative and Dirac non-domination statements motivate this exact correspondence. The candidate uses the pinned Mathlib `Measure.rnDeriv_withDensity`, `Measure.rnDeriv_pos`, `Measure.rnDeriv_lt_top`, and `InformationTheory.klDiv_of_not_ac` results. Six named declarations are proposed for analytical review only. The finite Python fixtures illustrate density equality away from reference-null cells and both singleton non-domination witnesses. They are not an analytical proof. Local native verification has not been performed; hosted CI must establish compilation, ordered declaration reports, and dependency policy. Prior 126 analytical reports remain separate and unmodified. No promotion or merge until observed evidence passes.
