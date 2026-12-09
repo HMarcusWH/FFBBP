@@ -393,11 +393,26 @@
   },
   "pending_E": {
     "pr": 50,
-    "head": "8739b8507c6ba4efc2b9dc2f28e5bff5f3e3b547",
+    "head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
     "base": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
     "proposed_named": 12,
-    "run": 48357163832,
-    "status": "QUEUED_NOT_VERIFIED_NOT_MERGED"
+    "run": 48386074772,
+    "status": "REPAIRED_NATIVE_REPLAY_QUEUED_NOT_VERIFIED_NOT_MERGED",
+    "structural_regression_run": 48386074757,
+    "failed_first_attempt": {
+      "head": "8739b8507c6ba4efc2b9dc2f28e5bff5f3e3b547",
+      "run": 48357163832,
+      "job": 148493449653,
+      "structural_regression_run": 48357163591,
+      "structural_regression_status": "success",
+      "fixture_status": "success",
+      "native_status": "failure",
+      "diagnoses": [
+        "Cast inserted inside indicator instead of outside natural-valued result in count bridge",
+        "Unused simp argument in preimage proof under warning-as-error"
+      ],
+      "repair": "Explicit Nat.cast of the natural-valued indicator result; remove unused simp argument. Statements, fixtures and acceptance policy unchanged."
+    }
   },
   "post_merge": {
     "strict_run": 48352075332,
@@ -406,7 +421,44 @@
       48352097324,
       48352097301
     ],
-    "status_at_capture": "QUEUED"
+    "status_at_capture": "ALL_LISTED_POST_MERGE_RUNS_SUCCESS",
+    "strict_observed": {
+      "job": 148475074664,
+      "python_job": 148475075372,
+      "artifact_id": 16318081765,
+      "named": 1102,
+      "native_constants": 2435,
+      "frozen_delta": 28,
+      "baseline_records_preserved": 2407,
+      "explicit_source_matched": 1678,
+      "modules": 51,
+      "build_jobs": 210,
+      "python_methods": 134
+    },
+    "analytical_observed": [
+      {
+        "run": 48352097301,
+        "job": 148475164206,
+        "artifact_id": 16315984348,
+        "project_reports": 96,
+        "upstream_checks": 11,
+        "all_reports": 107
+      },
+      {
+        "run": 48352097324,
+        "job": 148475158870,
+        "artifact_id": 16316815030,
+        "project_reports": 20,
+        "python_methods": 3
+      },
+      {
+        "run": 48352097314,
+        "job": 148475158553,
+        "artifact_id": 16314133926,
+        "project_reports": 6,
+        "python_methods": 2
+      }
+    ]
   },
   "limitations": [
     "The strict named reports were matched in the successful integrated job log. Earlier analytical 96 reports are joined to the retained pinned manifest; prior B and C reports are retained merge receipts; D reports were inspected in the successful job log.",
@@ -422,5 +474,16 @@
       "A17",
       "A19"
     ]
+  },
+  "provisional_reconciliation_run": {
+    "head": "3698f22aec7790d79f314efccb81ab58a9fa5770",
+    "run": 48358554331,
+    "native_job": 148498409272,
+    "python_job": 148498408575,
+    "native_artifact": 16319405116,
+    "conclusion": "success",
+    "named": 1102,
+    "native_constants": 2435,
+    "python_methods": 134
   }
 }

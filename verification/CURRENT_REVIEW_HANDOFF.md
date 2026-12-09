@@ -2,7 +2,7 @@
 
 ## Current reconciled baseline — 2026-12-09
 
-[Batch 12.46 current reconciliation](BATCH12_46_CONSOLIDATED_RECONCILIATION.md): PRs #48 and #49 merged into their respective strict and analytical branches. The accepted strict root has 1,102 named empty-axiom reports; the separate analytical inventory has 132 verified review-only declarations. The 2,435 native constants and 134 strict Python regression methods are reconciled at the passing integration revision. The statement crosswalk contains 51 rows: 18 strict-scoped, 30 analytical matches, and three partial rows pending PR #50's 12 new analytical candidates. Final post-merge replays and E verification remain pending at this snapshot. No new edition, independent attestation or analytical promotion is authorized.
+[Batch 12.46 current reconciliation](BATCH12_46_CONSOLIDATED_RECONCILIATION.md): PRs #48 and #49 merged into their respective strict and analytical branches. The accepted strict root has 1,102 named empty-axiom reports; the separate analytical inventory has 132 verified review-only declarations. The 2,435 native constants and 134 strict Python regression methods are reconciled at the passing integration revision. The statement crosswalk contains 51 rows: 18 strict-scoped, 30 analytical matches, and three partial rows pending PR #50's 12 new analytical candidates. All previously pending strict and analytical post-merge replays passed. The first E native replay failed on two proof-body issues, repaired without changing the theorem statements; the new E replay remains pending. No new edition, independent attestation or analytical promotion is authorized.
 
 ## Historical baselines — before final 12.45 integration
 
