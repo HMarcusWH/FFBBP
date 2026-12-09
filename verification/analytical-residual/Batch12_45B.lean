@@ -231,27 +231,27 @@ theorem arbitrarilySmallBias (ε : ℝ) (hε : 0 < ε) :
 the declared parameter interval. The label is still identifiable. -/
 theorem neutralBoundaryUnstableAbove (ε : ℝ) (hε : 0 < ε) :
     ∃ p : ℝ, p ∈ Set.Icc (1/4 : ℝ) (3/4) ∧
-      coinTV p (1/2) < ε ∧ neutralLabel p ≠ neutralLabel (1/2) := by
+      1/2 < p ∧ coinTV p (1/2) < ε ∧ neutralLabel p ≠ neutralLabel (1/2) := by
   obtain ⟨t, ht, hcap, hs⟩ := arbitrarilySmallBias ε hε
-  refine ⟨1/2 + t, ⟨by linarith only [ht], by linarith only [hcap]⟩, ?_, ?_⟩
+  refine ⟨1/2 + t, ⟨by linarith only [ht], by linarith only [hcap]⟩,
+    by linarith only [ht], ?_, ?_⟩
   · rw [coinTVExact]
     have he : (1/2 + t : ℝ) - 1/2 = t := by ring
     rw [he, abs_of_pos ht]
     exact hs
-  · rw [neutralLabelAbove t ht, neutralLabelAtHalf]
-    decide
+  · rw [neutralLabelAbove t ht, neutralLabelAtHalf] <;> decide
 
 theorem neutralBoundaryUnstableBelow (ε : ℝ) (hε : 0 < ε) :
     ∃ p : ℝ, p ∈ Set.Icc (1/4 : ℝ) (3/4) ∧
-      coinTV p (1/2) < ε ∧ neutralLabel p ≠ neutralLabel (1/2) := by
+      p < 1/2 ∧ coinTV p (1/2) < ε ∧ neutralLabel p ≠ neutralLabel (1/2) := by
   obtain ⟨t, ht, hcap, hs⟩ := arbitrarilySmallBias ε hε
-  refine ⟨1/2 - t, ⟨by linarith only [hcap], by linarith only [ht]⟩, ?_, ?_⟩
+  refine ⟨1/2 - t, ⟨by linarith only [hcap], by linarith only [ht]⟩,
+    by linarith only [ht], ?_, ?_⟩
   · rw [coinTVExact]
     have he : (1/2 - t : ℝ) - 1/2 = -t := by ring
     rw [he, abs_neg, abs_of_pos ht]
     exact hs
-  · rw [neutralLabelBelow t ht, neutralLabelAtHalf]
-    decide
+  · rw [neutralLabelBelow t ht, neutralLabelAtHalf] <;> decide
 
 end Boundary
 end
