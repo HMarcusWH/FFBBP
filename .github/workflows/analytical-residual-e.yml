@@ -1,0 +1,71 @@
+name: Strong-law residual analytical review
+
+on:
+  pull_request:
+    branches: ['review/analytical-evidence']
+    paths:
+      - 'verification/analytical-residual/Batch12_45E.lean'
+      - 'verification/analytical-residual/check_batch12_45e.py'
+      - 'examples/strong_law_residual_checks.py'
+      - '.github/workflows/analytical-residual-e.yml'
+  push:
+    branches: ['review/analytical-evidence']
+    paths:
+      - 'verification/analytical-residual/Batch12_45E.lean'
+      - 'verification/analytical-residual/check_batch12_45e.py'
+      - 'examples/strong_law_residual_checks.py'
+      - '.github/workflows/analytical-residual-e.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  residual-strong-law-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Run exact finite strong-law correspondence fixtures
+        run: |
+          set -euo pipefail
+          python3 -I -B examples/strong_law_residual_checks.py 2>&1 | tee batch12-45e-python.log
+      - name: Provision pinned compiler
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version | tee batch12-45e-compiler.txt
+          grep -F 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc' batch12-45e-compiler.txt
+      - name: Fetch and verify pinned dependencies
+        run: |
+          set -euo pipefail
+          mapfile -t modules < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' verification/analytical-residual/Batch12_45E.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lake-manifest.json
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path("lake-manifest.json").read_text())["packages"]:
+              actual = subprocess.check_output(["git", "-C", ".lake/packages/" + p["name"], "rev-parse", "HEAD"], text=True).strip()
+              if actual != p["rev"]:
+                  raise SystemExit(f"Revision mismatch for {p['name']}")
+          PY
+      - name: Elaborate standalone review and inspect native reports
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true verification/analytical-residual/Batch12_45E.lean 2>&1 | tee batch12-45e-lean.log
+          python3 -I -B verification/analytical-residual/check_batch12_45e.py
+      - name: Retain observed evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: batch12-45e-review-evidence
+          path: |
+            batch12-45e-python.log
+            batch12-45e-compiler.txt
+            batch12-45e-lean.log
+            batch12-45e-observed-reports.json
+            lake-manifest.json
