@@ -1,0 +1,13 @@
+# Batch 12.45A — residual finite correspondence candidate
+
+Baseline: `18146e75d622a4a168682a155f38855cc33711b5`. Scope: standalone abstract mathematics for A11, A13 and A16 in [12.43–12.44](BATCH12_43_44_CORRESPONDENCE_REVIEW.md). No private implementation or qualification changes.
+
+| Residual | Proposed formal correspondence | Boundary |
+| --- | --- | --- |
+| A11 | Reuse the original three-state reduction and transition. For arbitrary nonnegative natural weights with positive totals, all reduced initial event probabilities agree; the successor probabilities at 0 and 1 are the actual normalized component weights. Distinct first-component fractions imply differing successor laws; explicit 1/4 versus 3/4 witness. | Exact normalized finite rational mixtures, including zero components; not an unrestricted real-valued closure theorem. |
+| A13 | Parameter point mass at 9/10, exact mean, zero parameter variance, model event mass 9/10, hypothetical event mass 1/2, common-denominator discrepancy 2/5. | The discrepancy is stipulated by the abstract example, not inferred from measurements. Parameter variance is not observation variance. |
+| A16 | Reuse the accepted fair-die law and positive conditional constructor. Complement of face one has mass 5/6; conditional probabilities of face two and faces 3–6 are 1/5 and 4/5. Excluded mass zero, disjoint exhaustive remaining events, face two not certain. | A known finite probability law, not a general rule of scientific elimination. |
+
+The candidate is intentionally outside the accepted root and native inventory until its own exact named axiom check and integration review pass. [Lean candidate](candidates/Batch12_45A.lean) contains 15 named theorem declarations. [Expected reports](evidence/BATCH12_45A_EXPECTED_AXIOMS.txt) specify the strict empty-axiom requirement; they are not observed compiler evidence. The existing CI gate is retained and a separate candidate check compares the actual emitted report to this expectation. The [exact-arithmetic fixture](../examples/residual_finite_checks.py) covers 48 nonzero weight pairs (including endpoints), the two explicit mixtures, null normalization, the two distinct coin laws, parameter versus observation variance, and positive/null conditioning. Three test methods passed in a local run of the authored fixture; hosted and exact-source readback evidence is pending.
+
+No additions to the accepted 1,087 strict named declarations are claimed. No other residual is closed by this candidate. A09/A12/A14/A17/A18/A19 and the four partially mapped historical statements retain their previous dispositions. No release, analytical promotion, or independent attestation is authorized.

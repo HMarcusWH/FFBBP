@@ -1,0 +1,15 @@
+'FFBBP.ResidualFiniteReview.hiddenInitialAgreement' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.hiddenNextZero' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.hiddenNextOne' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.hiddenNextDistinguishable' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.hiddenFixedWitness' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.pointMean' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.pointVariance' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.assumedEventMatchesMean' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.hypotheticalEventProbability' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.pointParameterError' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.dieKeptPositive' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.dieKeptProbability' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.dieAlternatives' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.dieExcludedAndExhaustive' does not depend on any axioms
+'FFBBP.ResidualFiniteReview.dieFaceTwoNotCertain' does not depend on any axioms
