@@ -23,3 +23,7 @@ The measure and singleton measurability assumptions for Fin 6 are explicit. The 
 - Existing verified inventory: 1,102 strict root reports and 132 analytical project reports; 12 additional analytical candidates, not counted as verified before native replay and reconciliation.
 
 After native verification, the three residual correspondence IDs require statement-level reconciliation in 12.46, not a blanket claim that all mathematics or original FFBBP obligations are complete. No private source text or locator, release authorization, strict promotion, independent attestation, or change to the original programme is included.
+
+## First native replay and repair
+
+The first hosted E replay, run 48357163832 at `8739b8507c6ba4efc2b9dc2f28e5bff5f3e3b547`, failed its native gate after the exact-rational fixture passed. The count-bridge proof elaborated a coercion inside the indicator rather than on its natural-number value. The preimage proof had an unused simplification argument under warning-as-error. The repair explicitly casts the natural-valued indicator result with `Nat.cast` and removes the unused argument. All twelve theorem statements, hypotheses, fixture bytes and dependency policy are unchanged. The original failed run is retained as negative evidence; the repaired revision requires a successful native replay before admission.

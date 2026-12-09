@@ -50,7 +50,7 @@ theorem empiricalProportionAsCount {Ω : Type*}
     empiricalProportion A n ω = (successCount A n ω : ℝ) / (n : ℝ) := by
   classical
   have each (i : ℕ) :
-      trial (A i) ω = ((A i).indicator (fun _ => (1 : ℕ)) ω : ℝ) := by
+      trial (A i) ω = (Nat.cast ((A i).indicator (fun _ => (1 : ℕ)) ω) : ℝ) := by
     by_cases h : ω ∈ A i <;> simp [trial, h]
   unfold empiricalProportion successCount
   rw [Nat.cast_sum]
@@ -156,7 +156,7 @@ theorem trialPreimage {Ω Γ : Type*} (A : Set Γ) (f : Ω → Γ) :
     trial (f ⁻¹' A) = trial A ∘ f := by
   classical
   funext ω
-  by_cases h : f ω ∈ A <;> simp [trial, Function.comp_def, h]
+  by_cases h : f ω ∈ A <;> simp [trial, h]
 
 /-- Index i represents face i+1. The success event is faces 2,4,6. -/
 def evenFaces : Set (Fin 6) := {i | (i.val + 1) % 2 = 0}
