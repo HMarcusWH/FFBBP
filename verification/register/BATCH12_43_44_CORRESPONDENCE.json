@@ -1,0 +1,2493 @@
+{
+  "schema": "FFBBP_STATEMENT_CORRESPONDENCE_REVIEW_V1",
+  "date": "2026-12-09",
+  "main_baseline": "33790fd6dcbc7f47201abe52c4bf5a876ae9ad25",
+  "analytical_revision": "4bdf8649314605277ae4537bba89d7a2bfe88cb1",
+  "scope": "Internal documentary correspondence candidate; no compiler execution or promotion. Historical private note texts and locators omitted.",
+  "counts": {
+    "strict": 1087,
+    "analytical": 96,
+    "upstream_checks": 11,
+    "groups": {
+      "ANALYTICAL_MATCH": 21,
+      "PARTIAL": 4,
+      "STRICT_SCOPED": 15
+    },
+    "additional": {
+      "PARTIAL": 7,
+      "ANALYTICAL_MATCH": 2,
+      "DOCUMENTARY": 2
+    },
+    "roles": {
+      "SUPPORT": 39,
+      "DIRECT": 55,
+      "SCOPED": 2
+    },
+    "axioms": {
+      "Classical.choice,Quot.sound,propext": 91,
+      "Quot.sound": 1,
+      "Classical.choice,Quot.sound": 1,
+      "EMPTY": 3
+    }
+  },
+  "analytical_declarations": [
+    {
+      "source": "AnalyticalPreflight.lean",
+      "source_sha256": "c3fc0bb121a2ad828495eac5abf0c51950654ea90aeadc1ff5e853f83085e3f9",
+      "declaration": "FFBBPAnalyticPreflight.algebraicIdentity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 8,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/AnalyticalPreflight.lean#L8",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Ring midpoint-square expansion; no measure premise.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "AnalyticalPreflight.lean",
+      "source_sha256": "c3fc0bb121a2ad828495eac5abf0c51950654ea90aeadc1ff5e853f83085e3f9",
+      "declaration": "FFBBPAnalyticPreflight.squaredEndpointAlternative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 26,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/AnalyticalPreflight.lean#L26",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Rational pointwise endpoint alternative, not by itself a risk inequality.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "AnalyticalPreflight.lean",
+      "source_sha256": "c3fc0bb121a2ad828495eac5abf0c51950654ea90aeadc1ff5e853f83085e3f9",
+      "declaration": "FFBBPAnalyticPreflight.pointwiseSquaredLoss",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 20,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/AnalyticalPreflight.lean#L20",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Pointwise rational lower inequality, no expectations.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "AnalyticalPreflight.lean",
+      "source_sha256": "c3fc0bb121a2ad828495eac5abf0c51950654ea90aeadc1ff5e853f83085e3f9",
+      "declaration": "FFBBPAnalyticPreflight.rationalSquareNonneg",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 13,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/AnalyticalPreflight.lean#L13",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Rational square nonnegativity.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 20,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L20",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Uniform scores sum to one on k+1 labels.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 29,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L29",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Reference correct scores sum to one; each converges and common error bound implies lower bound.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 62,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L62",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Normalized finite law and rule; total correct score one.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 71,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L71",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Finite-vector TV convergence transports score convergence.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 95,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L95",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Uniform rule attains chance score.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.finiteTVMinimax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 104,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L104",
+      "related": [
+        "M12.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Finite observation space, k+1 sequences of normalized laws with common TV limit; sharp randomized minimax.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 136,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L136",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Product polynomial sums to one for any real p; probability law additionally requires 0<=p<=1.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 158,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L158",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Fixed n, valid Bernoulli parameter limit gives word-law TV convergence.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.bernoulliFamilyMinimax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 211,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L211",
+      "related": [
+        "M11.02",
+        "M12.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Fixed n, directions in [-1,1], full positive bias interval.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 235,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L235",
+      "related": [
+        "M11.02",
+        "M12.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Opposite signs, all real positive biases through 1/4; exact minimax 1/2.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 248,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L248",
+      "related": [
+        "M11.02",
+        "M12.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Negative, positive and neutral directions; exact minimax 2/3.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.extrapolationBinaryRisk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 264,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L264",
+      "related": [
+        "M09.02"
+      ],
+      "role": "SCOPED",
+      "scope": "Real r in [0,1]; max(r,1-r) >= 1/2, equality iff r=1/2. Arbitrary-rule transport not named.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.pointTV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 280,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L280",
+      "related": [
+        "M05.04"
+      ],
+      "role": "SUPPORT",
+      "scope": "Half-L1 TV from a finite point law equals one minus point mass.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.bernoulliHorizonTV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 298,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L298",
+      "related": [
+        "M05.04"
+      ],
+      "role": "DIRECT",
+      "scope": "Actual fixed-length Bernoulli word-law TV to all-zero word equals 1-(1-p)^n.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.positiveNegativeIdentified",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 306,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L306",
+      "related": [
+        "M11.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Opposite-sign real bias probabilities strictly separated.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.oneDrawSignedTV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 309,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L309",
+      "related": [
+        "M11.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Equal bias magnitude, one-draw TV exactly 2t.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.binaryErrorSumTV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 319,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L319",
+      "related": [
+        "M11.02",
+        "G69"
+      ],
+      "role": "SUPPORT",
+      "scope": "Finite laws and bounded common score; binary error sum at least 1-TV, not general absolute-loss bound.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "CommonLimit.lean",
+      "source_sha256": "4003a9e0eaa13e06c2e8ef7e7e91493deedaa55bb735545d33c8086cedebd21a",
+      "declaration": "FFBBPAnalyticalReview.CommonLimit.rareEventAmplification",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 360,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/CommonLimit.lean#L360",
+      "related": [
+        "M05.03"
+      ],
+      "role": "DIRECT",
+      "scope": "Real e in (0,1], three-cell normalized laws, before TV e and after conditioning TV one.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "Conditionals.lean",
+      "source_sha256": "3c3886dee07cef8990d4e338ee58ba9c32144a6db9f363fd5092b28523add4b9",
+      "declaration": "FFBBPAnalyticalHostedReview.commonJointConditionalKernels",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 13,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/Conditionals.lean#L13",
+      "related": [
+        "M02.04"
+      ],
+      "role": "DIRECT",
+      "scope": "Common probability joint, standard Borel nonempty future, supplied Markov disintegrations; a.e. equality, not existence.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "Conditionals.lean",
+      "source_sha256": "3c3886dee07cef8990d4e338ee58ba9c32144a6db9f363fd5092b28523add4b9",
+      "declaration": "FFBBPAnalyticalHostedReview.frechetEventBounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 27,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/Conditionals.lean#L27",
+      "related": [
+        "M08.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Probability measure and measurable B; extended nonnegative intersection bounds.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "Conditionals.lean",
+      "source_sha256": "3c3886dee07cef8990d4e338ee58ba9c32144a6db9f363fd5092b28523add4b9",
+      "declaration": "FFBBPAnalyticalHostedReview.halfMarginalOverlapAttained",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 41,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/Conditionals.lean#L41",
+      "related": [
+        "M08.02",
+        "A15"
+      ],
+      "role": "DIRECT",
+      "scope": "For each t at most 1/2, construct probability law and measurable events with half marginals and intersection t.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "DiracLimits.lean",
+      "source_sha256": "117c46b0f54e1b4e39886668e661a31765fc9f6eaed4c48e67eebc9e0d8d2cac",
+      "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.diracEventTV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 16,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/DiracLimits.lean#L16",
+      "related": [
+        "M05.02",
+        "A12"
+      ],
+      "role": "SUPPORT",
+      "scope": "Distinct real Dirac points; event TV one.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "DiracLimits.lean",
+      "source_sha256": "117c46b0f54e1b4e39886668e661a31765fc9f6eaed4c48e67eebc9e0d8d2cac",
+      "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.diracNotAbsolutelyContinuous",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 26,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/DiracLimits.lean#L26",
+      "related": [
+        "M05.02",
+        "A12"
+      ],
+      "role": "SUPPORT",
+      "scope": "Distinct points; non-domination in indicated direction; swap for reverse; no KL identity.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "DiracLimits.lean",
+      "source_sha256": "117c46b0f54e1b4e39886668e661a31765fc9f6eaed4c48e67eebc9e0d8d2cac",
+      "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.diracWassersteinOne",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 44,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/DiracLimits.lean#L44",
+      "related": [
+        "M05.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Primal coupling-defined W1 equals extended point distance.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "DiracLimits.lean",
+      "source_sha256": "117c46b0f54e1b4e39886668e661a31765fc9f6eaed4c48e67eebc9e0d8d2cac",
+      "declaration": "FFBBPAnalyticalHostedReview.DiracLimits.sequenceLimits",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 79,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/DiracLimits.lean#L79",
+      "related": [
+        "M05.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Dirac at 1/(n+1): weak and W1 convergence; TV one and non-domination both ways. No extended KL identity.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.posteriorNormalizes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 54,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L54",
+      "related": [
+        "G70",
+        "G75",
+        "M01.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Normalized finite joint law, positive evidence cell; posterior sums to one.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.posteriorSupportedByPrior",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 59,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L59",
+      "related": [
+        "G70",
+        "G75",
+        "M01.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Zero prior implies zero posterior entry.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.mutualEqualsEntropyReduction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 101,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L101",
+      "related": [
+        "G70"
+      ],
+      "role": "DIRECT",
+      "scope": "Finite normalized joint law, information equals entropy reduction.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.mutualEqualsExpectedPosteriorKL",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 105,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L105",
+      "related": [
+        "G70"
+      ],
+      "role": "DIRECT",
+      "scope": "Finite expected posterior KL with zero-cell conventions.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.independentInformationZero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 119,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L119",
+      "related": [
+        "G70"
+      ],
+      "role": "SUPPORT",
+      "scope": "Product of real vectors each summing to one; probability meaning needs nonnegative vectors.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.equalObservationLawsZeroInformation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 138,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L138",
+      "related": [
+        "G70"
+      ],
+      "role": "DIRECT",
+      "scope": "Same conditional masses for every positive-prior hypothesis; information zero.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.mutualInformationNonnegative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 205,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L205",
+      "related": [
+        "G70"
+      ],
+      "role": "DIRECT",
+      "scope": "Normalized nonnegative finite joint law; nonnegative information.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.zeroMutualInformationIffIndependent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 209,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L209",
+      "related": [
+        "G70"
+      ],
+      "role": "DIRECT",
+      "scope": "Zero iff pointwise product of marginals.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.informationChainRule",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 275,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L275",
+      "related": [
+        "G75"
+      ],
+      "role": "DIRECT",
+      "scope": "Normalized finite joint law on paired observations; declared conditional-information chain rule.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.deterministicCopyConditionalInformationZero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 293,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L293",
+      "related": [
+        "G75"
+      ],
+      "role": "DIRECT",
+      "scope": "Deterministic copy gives zero conditional information.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "FiniteInformation.lean",
+      "source_sha256": "764e97b313d4eeefa558abe3202c5a0de87b91818a1b1cac6d3e0d4f0e24112b",
+      "declaration": "FFBBPAnalyticalReview.FiniteInformation.deterministicCopyPreservesInformation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 314,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/FiniteInformation.lean#L314",
+      "related": [
+        "G75"
+      ],
+      "role": "DIRECT",
+      "scope": "Appending deterministic copy preserves information.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralMinimax.lean",
+      "source_sha256": "c2a858d4b7045e5ea7d2060c97447208efc498682e0064f118510043cac4b163",
+      "declaration": "FFBBPGeneralMinimax.eventVariationSymmetric",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 33,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralMinimax.lean#L33",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Event variation symmetric.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralMinimax.lean",
+      "source_sha256": "c2a858d4b7045e5ea7d2060c97447208efc498682e0064f118510043cac4b163",
+      "declaration": "FFBBPGeneralMinimax.boundedScoreTV",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 66,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralMinimax.lean#L66",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Probability measures and measurable score in [0,1]; expectation gap bounded by TV.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralMinimax.lean",
+      "source_sha256": "c2a858d4b7045e5ea7d2060c97447208efc498682e0064f118510043cac4b163",
+      "declaration": "FFBBPGeneralMinimax.boundedScoreLimit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 73,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralMinimax.lean#L73",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "TV convergence transports bounded measurable score convergence.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralMinimax.lean",
+      "source_sha256": "c2a858d4b7045e5ea7d2060c97447208efc498682e0064f118510043cac4b163",
+      "declaration": "FFBBPGeneralMinimax.correctTotal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 93,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralMinimax.lean#L93",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Probability measure and measurable randomized rule; correct-score sum one.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralMinimax.lean",
+      "source_sha256": "c2a858d4b7045e5ea7d2060c97447208efc498682e0064f118510043cac4b163",
+      "declaration": "FFBBPGeneralMinimax.uniformCorrect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 117,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralMinimax.lean#L117",
+      "related": [
+        "M11.02",
+        "M12.01",
+        "M12.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Uniform randomized rule on arbitrary measurable space attains chance.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralMinimax.lean",
+      "source_sha256": "c2a858d4b7045e5ea7d2060c97447208efc498682e0064f118510043cac4b163",
+      "declaration": "FFBBPGeneralMinimax.arbitraryObservationMinimax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 124,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralMinimax.lean#L124",
+      "related": [
+        "M12.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Arbitrary measurable observation space, nonempty finite labels, each has sequence approaching common probability law in event TV; sharp minimax.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralRisk.lean",
+      "source_sha256": "8c934de2e3fefa6edd41e766bfa160930ce9c864f7877ffc537fde60762697cc",
+      "declaration": "FFBBPAnalyticalHostedReview.GeneralRisk.commonLawSquaredRisk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 26,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralRisk.lean#L26",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Common probability law, measurable real estimate, extended nonnegative integrated worst squared risk.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralRisk.lean",
+      "source_sha256": "8c934de2e3fefa6edd41e766bfa160930ce9c864f7877ffc537fde60762697cc",
+      "declaration": "FFBBPAnalyticalHostedReview.GeneralRisk.equalObservationLawsSquaredRisk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 47,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralRisk.lean#L47",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Two probability spaces, measurable observations, equal pushforwards, common measurable estimator.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralRisk.lean",
+      "source_sha256": "8c934de2e3fefa6edd41e766bfa160930ce9c864f7877ffc537fde60762697cc",
+      "declaration": "FFBBPAnalyticalHostedReview.GeneralRisk.midpointAttainsBoth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 62,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralRisk.lean#L62",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Unrestricted constant real midpoint attains each endpoint loss.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "GeneralRisk.lean",
+      "source_sha256": "8c934de2e3fefa6edd41e766bfa160930ce9c864f7877ffc537fde60762697cc",
+      "declaration": "FFBBPAnalyticalHostedReview.GeneralRisk.minimaxSquaredRisk",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 72,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/GeneralRisk.lean#L72",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Infimum over measurable real estimates equals midpoint risk.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "declaration": "FFBBPAnalyticalHostedReview.realPairLowerBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 14,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/HostedAnalyticalPreflight.lean#L14",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Real pointwise square inequality.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "declaration": "FFBBPAnalyticalHostedReview.realMidpointLosses",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 18,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/HostedAnalyticalPreflight.lean#L18",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Equal squared midpoint losses.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "declaration": "FFBBPAnalyticalHostedReview.finiteRealRiskLowerBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 23,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/HostedAnalyticalPreflight.lean#L23",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Finite nonnegative real weights summing to one and common estimate; lower bound.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "declaration": "FFBBPAnalyticalHostedReview.finiteRealMidpointSharpness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 49,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/HostedAnalyticalPreflight.lean#L49",
+      "related": [
+        "M01.03",
+        "M10.01"
+      ],
+      "role": "SUPPORT",
+      "scope": "Normalized real weights, midpoint equality; probability interpretation also needs nonnegative weights.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "declaration": "FFBBPAnalyticalHostedReview.commonFiniteMarginals",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 58,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/HostedAnalyticalPreflight.lean#L58",
+      "related": [
+        "M02.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Two projective limits of one finite measure family agree; not existence.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "declaration": "FFBBPAnalyticalHostedReview.bernoulliGrowingHorizon",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 64,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/HostedAnalyticalPreflight.lean#L64",
+      "related": [
+        "M05.04"
+      ],
+      "role": "DIRECT",
+      "scope": "Fixed positive epsilon at most one, growing n limit.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "HostedAnalyticalPreflight.lean",
+      "source_sha256": "962c501b36cfd476a1851d9f6961d337eb7fc7fbafadbd2a4dc11a4ffa35c513",
+      "declaration": "FFBBPAnalyticalHostedReview.bernoulliFixedHorizon",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 71,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/HostedAnalyticalPreflight.lean#L71",
+      "related": [
+        "M05.04"
+      ],
+      "role": "DIRECT",
+      "scope": "Fixed n, small epsilon limit; not uniform in n.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MeasureDiameter.lean",
+      "source_sha256": "d87c47db79b493242f088a3f478ef4988a382965e8d3b97c145f8f84ddfbcbf5",
+      "declaration": "FFBBPAnalyticalHostedReview.measurableConfidenceDiameter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 14,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MeasureDiameter.lean#L14",
+      "related": [
+        "M15.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Common probability law, measurable endpoint events and extended diameter, coverage premises; actual probability tail and nonnegative integral bound.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.heads_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 24,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L24",
+      "related": [
+        "M07.01",
+        "M07.02",
+        "G72"
+      ],
+      "role": "SUPPORT",
+      "scope": "Heads count bounded by n.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.countLogOdds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 33,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L33",
+      "related": [
+        "M07.01",
+        "M07.02",
+        "G72"
+      ],
+      "role": "SUPPORT",
+      "scope": "Positive n, k<=n; normalized log ratio formula.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.logOddsTransfer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 40,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L40",
+      "related": [
+        "M07.01",
+        "M07.02",
+        "G72"
+      ],
+      "role": "SUPPORT",
+      "scope": "Head-frequency limit one half implies log-rate limit.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.logOddsLimitPositive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 55,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L55",
+      "related": [
+        "M07.01",
+        "M07.02",
+        "G72"
+      ],
+      "role": "SUPPORT",
+      "scope": "Fair-coin limiting log-rate positive.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.fairHeadFrequency",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 58,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L58",
+      "related": [
+        "M07.02",
+        "A17",
+        "A19"
+      ],
+      "role": "SUPPORT",
+      "scope": "Integrability, pairwise independence, identical distributions, expectation exactly one half; a.e. convergence only at fair mean.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.normalizedLogOddsLimit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 68,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L68",
+      "related": [
+        "M07.02",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "Fair-head assumptions; a.e. positive log-rate.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.posteriorFromDivergingOdds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 91,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L91",
+      "related": [
+        "M07.01",
+        "M07.02",
+        "G72"
+      ],
+      "role": "SUPPORT",
+      "scope": "Diverging odds give posterior tending to one.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.balancedOdds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 102,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L102",
+      "related": [
+        "M07.01",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "Balanced odds exact (3/2)^m.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.balancedPosteriorLimit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 107,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L107",
+      "related": [
+        "M07.01",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "Balanced sample posterior tends to one.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.misspecifiedParameterError",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 112,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L112",
+      "related": [
+        "M07.01",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "3/5 differs from 1/2 by 1/10.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.posteriorFromPositiveRate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 115,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L115",
+      "related": [
+        "M07.01",
+        "M07.02",
+        "G72"
+      ],
+      "role": "SUPPORT",
+      "scope": "Positive odds and positive normalized log-rate imply concentration.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.almostSurePosteriorConcentration",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 126,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L126",
+      "related": [
+        "M07.02",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "Fair-head assumptions; a.e. posterior-from-odds concentration.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.candidateLikelihoodRatio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 148,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L148",
+      "related": [
+        "M07.01",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "Actual fixed candidate word-likelihood ratio.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.normalizedCandidateLikelihood",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 156,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L156",
+      "related": [
+        "M07.01",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "Normalized candidate likelihood equals posterior-from-odds expression.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "MisspecifiedLimit.lean",
+      "source_sha256": "2cac9f5ecd6fc9fa35cffde84b147810394f716cbaef0aff5c930c546e928ab7",
+      "declaration": "FFBBPMisspecifiedLimit.almostSureNormalizedCandidatePosterior",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 166,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/MisspecifiedLimit.lean#L166",
+      "related": [
+        "M07.02",
+        "G72"
+      ],
+      "role": "DIRECT",
+      "scope": "Actual normalized likelihoods of fixed 3/5 and 4/5 candidates, equal priors; fair-head a.e. limit.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.identifiableIffQuotientFactor",
+      "axioms": [
+        "Quot.sound"
+      ],
+      "line": 17,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L17",
+      "related": [
+        "M01.01",
+        "G71"
+      ],
+      "role": "DIRECT",
+      "scope": "Unique factor through actual kernel setoid quotient.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.identifiableIffAttainedFactor",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 35,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L35",
+      "related": [
+        "M01.01",
+        "G71"
+      ],
+      "role": "DIRECT",
+      "scope": "Unique factor on attained range; representative selection has conventional dependencies.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.orbitContainedInFiber",
+      "axioms": [],
+      "line": 58,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L58",
+      "related": [
+        "M03.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Group action preserving observation map; orbit inclusion.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.identifiableIsInvariant",
+      "axioms": [],
+      "line": 63,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L63",
+      "related": [
+        "M03.01",
+        "A10"
+      ],
+      "role": "DIRECT",
+      "scope": "Identifiability implies invariance for observation-preserving action.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.orbitMapOnRepresentatives",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 74,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L74",
+      "related": [
+        "M03.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Actual quotient map on representatives.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.orbitMapSurjective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 78,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L78",
+      "related": [
+        "M03.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Surjection from orbit classes onto observation classes.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.orbitMapInjectiveIff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 84,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L84",
+      "related": [
+        "M03.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Injectivity iff equal observation values imply orbit membership.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.orbitMapInjectiveIffFibersAreOrbits",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 100,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L100",
+      "related": [
+        "M03.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Injectivity iff observation fibers equal orbits.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.constantObservationOrbitMapNotInjective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 122,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L122",
+      "related": [
+        "M03.01",
+        "M03.02",
+        "A10"
+      ],
+      "role": "SUPPORT",
+      "scope": "Trivial Boolean action and constant observations; distinct from fixed parity witness.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "OrbitFactor.lean",
+      "source_sha256": "c0445961cd5509ec38675711439f1b43e3809c7b697bfd137c467613e4363df6",
+      "declaration": "FFBBPOrbitFactor.invariantTargetNeedNotBeIdentifiable",
+      "axioms": [],
+      "line": 131,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/OrbitFactor.lean#L131",
+      "related": [
+        "M03.01",
+        "A10"
+      ],
+      "role": "DIRECT",
+      "scope": "Trivial Boolean action; invariant identity target not identifiable.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "PrefixMarginals.lean",
+      "source_sha256": "9dbe607c2ba58ffd0f0d858b5c76f67dc4d0ced65413bb9f902dacf32a8e14c1",
+      "declaration": "FFBBPPrefixReview.finiteMarginalsOfPrefixes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 10,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/PrefixMarginals.lean#L10",
+      "related": [
+        "M02.01",
+        "M02.02"
+      ],
+      "role": "SUPPORT",
+      "scope": "Equality of all natural prefixes gives any finite coordinate projection; not named single-long-prefix implication.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "PrefixMarginals.lean",
+      "source_sha256": "9dbe607c2ba58ffd0f0d858b5c76f67dc4d0ced65413bb9f902dacf32a8e14c1",
+      "declaration": "FFBBPPrefixReview.sequenceLawEquality",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 20,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/PrefixMarginals.lean#L20",
+      "related": [
+        "M02.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Natural-index product space, finite measure and equal prefix pushforwards; equality of measures.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "RealFiniteLaws.lean",
+      "source_sha256": "3e3adc6b015cb95f0fa259ff25abc29dd3a273141309e56051e77434045a1236",
+      "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.intervalWitnessValues",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 38,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/RealFiniteLaws.lean#L38",
+      "related": [
+        "M13.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Every real u in [0,1/2] has compatible six-face law.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "RealFiniteLaws.lean",
+      "source_sha256": "3e3adc6b015cb95f0fa259ff25abc29dd3a273141309e56051e77434045a1236",
+      "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.sixFaceIdentifiedInterval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 45,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/RealFiniteLaws.lean#L45",
+      "related": [
+        "M13.02"
+      ],
+      "role": "DIRECT",
+      "scope": "Exact real identified interval under stipulated parity law.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "RealFiniteLaws.lean",
+      "source_sha256": "3e3adc6b015cb95f0fa259ff25abc29dd3a273141309e56051e77434045a1236",
+      "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.restrictedSixFaceIdentifiedEndpoints",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 58,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/RealFiniteLaws.lean#L58",
+      "related": [
+        "M13.03"
+      ],
+      "role": "DIRECT",
+      "scope": "Two specified real endpoint laws give exactly two-point set.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "RealFiniteLaws.lean",
+      "source_sha256": "3e3adc6b015cb95f0fa259ff25abc29dd3a273141309e56051e77434045a1236",
+      "declaration": "FFBBPAnalyticalReview.RealFiniteLaws.stochasticVariationContraction",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 97,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/RealFiniteLaws.lean#L97",
+      "related": [
+        "M14.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Common real finite stochastic matrix, normalized laws; half-L1 variation contracts.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "SamplingDeviation.lean",
+      "source_sha256": "07c24ce708ec32e60ff3c60c77d22d3d2e910cffd756981aa65317b6901a24dc",
+      "declaration": "FFBBPAnalyticalHostedReview.SamplingDeviation.trialVariance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 30,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/SamplingDeviation.lean#L30",
+      "related": [
+        "M15.01",
+        "A19"
+      ],
+      "role": "SUPPORT",
+      "scope": "Measurable Bernoulli event; single-trial variance.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "SamplingDeviation.lean",
+      "source_sha256": "07c24ce708ec32e60ff3c60c77d22d3d2e910cffd756981aa65317b6901a24dc",
+      "declaration": "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionVariance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 43,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/SamplingDeviation.lean#L43",
+      "related": [
+        "M15.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Positive n, measurable independent equal-p Bernoulli trials; real proportion variance.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "SamplingDeviation.lean",
+      "source_sha256": "07c24ce708ec32e60ff3c60c77d22d3d2e910cffd756981aa65317b6901a24dc",
+      "declaration": "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 61,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/SamplingDeviation.lean#L61",
+      "related": [
+        "M15.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Same assumptions; standard deviation.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "SamplingDeviation.lean",
+      "source_sha256": "07c24ce708ec32e60ff3c60c77d22d3d2e910cffd756981aa65317b6901a24dc",
+      "declaration": "FFBBPAnalyticalHostedReview.SamplingDeviation.endpointAndFairDeviation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 70,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/SamplingDeviation.lean#L70",
+      "related": [
+        "M15.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Same assumptions; deterministic endpoints and fair standard deviation.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "SamplingDeviation.lean",
+      "source_sha256": "07c24ce708ec32e60ff3c60c77d22d3d2e910cffd756981aa65317b6901a24dc",
+      "declaration": "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviationTendsToZero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 89,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/SamplingDeviation.lean#L89",
+      "related": [
+        "M15.01",
+        "A19"
+      ],
+      "role": "SUPPORT",
+      "scope": "Triangular array of independent common-p trials, deviation tends to zero; not almost-sure convergence of a single sequence.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "VarianceAndOdds.lean",
+      "source_sha256": "2e59cf9102a66525ce70385eab4fed03c2438304d684f0a5fd2e2e5ae58d4127",
+      "declaration": "FFBBPAnalyticalHostedReview.equalMeasuresOdds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 11,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/VarianceAndOdds.lean#L11",
+      "related": [
+        "M01.02",
+        "G70"
+      ],
+      "role": "SCOPED",
+      "scope": "Equal probability measures and positive prior odds; RN derivative with respect to the other common measure equals one a.e.; not arbitrary dominating density versions.",
+      "acceptance": "REVIEW_ONLY"
+    },
+    {
+      "source": "VarianceAndOdds.lean",
+      "source_sha256": "2e59cf9102a66525ce70385eab4fed03c2438304d684f0a5fd2e2e5ae58d4127",
+      "declaration": "FFBBPAnalyticalHostedReview.nestedConditionalVariance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "line": 23,
+      "source_link": "https://github.com/HMarcusWH/FFBBP/blob/4bdf8649314605277ae4537bba89d7a2bfe88cb1/verification/analytical/VarianceAndOdds.lean#L23",
+      "related": [
+        "M06.01"
+      ],
+      "role": "DIRECT",
+      "scope": "Nested sigma algebras, probability measure and real L2 variable; a.e. total variance.",
+      "acceptance": "REVIEW_ONLY"
+    }
+  ],
+  "historical_groups": [
+    {
+      "id": "M01.01",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m01_observationLawFactorization",
+      "strict_extensions": [
+        "FFBBP.ObservationEvidence.identifiableIffUniqueValue",
+        "FFBBP.ObservationEvidence.identifiableIffAttainedFactor",
+        "FFBBP.ObservationEvidence.finiteAttainedFactor"
+      ],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.identifiableIffQuotientFactor",
+        "FFBBPOrbitFactor.identifiableIffAttainedFactor"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual quotient and attained range equivalence; strict unique-value and finite selection results separately accepted.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M01.02",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m01_priorOddsCounts",
+      "strict_extensions": [
+        "FFBBP.ObservationEvidence.likelihoodRatioOneOfEqual",
+        "FFBBP.ObservationEvidence.priorOddsOfCommonLaw",
+        "FFBBP.ObservationEvidence.normalizedPosteriorOfCommonLaw"
+      ],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.FiniteInformation.posteriorNormalizes",
+        "FFBBPAnalyticalReview.FiniteInformation.posteriorSupportedByPrior",
+        "FFBBPAnalyticalHostedReview.equalMeasuresOdds"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Finite event equality and posterior accepted; RN ratio under common measure checked. Arbitrary common dominating-density versions not explicitly linked.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M01.03",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m01_squaredRiskLowerBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticPreflight.algebraicIdentity",
+        "FFBBPAnalyticPreflight.squaredEndpointAlternative",
+        "FFBBPAnalyticPreflight.pointwiseSquaredLoss",
+        "FFBBPAnalyticPreflight.rationalSquareNonneg",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.commonLawSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.equalObservationLawsSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.midpointAttainsBoth",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.minimaxSquaredRisk",
+        "FFBBPAnalyticalHostedReview.realPairLowerBound",
+        "FFBBPAnalyticalHostedReview.realMidpointLosses",
+        "FFBBPAnalyticalHostedReview.finiteRealRiskLowerBound",
+        "FFBBPAnalyticalHostedReview.finiteRealMidpointSharpness"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Equal measured observation pushforwards, measurable estimate and extended squared risk. Include common randomization in observation law if needed.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M02.01",
+      "original_strict_endpoint": "FFBBP.PrefixLaws.m02_prefixMarginalization",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPPrefixReview.finiteMarginalsOfPrefixes"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Strict long-to-short count theorem; analytical arbitrary projection assumes all prefixes. Single longer-prefix pushforward implication not separately located.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M02.02",
+      "original_strict_endpoint": "FFBBP.PrefixLaws.m02_cylinderDynkinUniqueness",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.commonFiniteMarginals",
+        "FFBBPPrefixReview.finiteMarginalsOfPrefixes",
+        "FFBBPPrefixReview.sequenceLawEquality"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Given finite measure, natural-index product space and equal initial marginals; equality of complete measures.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M02.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m02_prefixCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed word tables accepted; full stationary process construction is distinct.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M02.04",
+      "original_strict_endpoint": "FFBBP.PrefixLaws.m02_conditionalLawAgreement",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.commonJointConditionalKernels"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Supplied disintegrations, common joint law, standard Borel nonempty future; a.e. agreement, not existence.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M03.01",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m03_orbitQuotientMap",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.orbitContainedInFiber",
+        "FFBBPOrbitFactor.identifiableIsInvariant",
+        "FFBBPOrbitFactor.orbitMapOnRepresentatives",
+        "FFBBPOrbitFactor.orbitMapSurjective",
+        "FFBBPOrbitFactor.orbitMapInjectiveIff",
+        "FFBBPOrbitFactor.orbitMapInjectiveIffFibersAreOrbits",
+        "FFBBPOrbitFactor.constantObservationOrbitMapNotInjective",
+        "FFBBPOrbitFactor.invariantTargetNeedNotBeIdentifiable"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual group action and quotients, explicit law preservation.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M03.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m03_coinParityCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.constantObservationOrbitMapNotInjective"
+      ],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed normalized parity and nonswap comparison accepted.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M04.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m04_noReducedMap",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed deterministic nonclosure; hidden mixture is separate A11.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M04.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m04_binaryMarginalCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed binary tables and covariance signs.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M05.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m05_equalMeanCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed equal means and disjoint laws; variance comparison a distinct bundled assertion if needed.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M05.02",
+      "original_strict_endpoint": "FFBBP.MetricExamples.m05_diracMetricSeparation",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracEventTV",
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracNotAbsolutelyContinuous",
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracWassersteinOne",
+        "FFBBPAnalyticalHostedReview.DiracLimits.sequenceLimits"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Weak topology, primal coupling W1, TV and both non-domination directions; KL separate A12.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M05.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m05_conditioningAmplification",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.rareEventAmplification"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Real three-cell rare-event example; no general conditional stability theorem.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M05.04",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m05_horizonGapCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.pointTV",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliHorizonTV",
+        "FFBBPAnalyticalHostedReview.bernoulliGrowingHorizon",
+        "FFBBPAnalyticalHostedReview.bernoulliFixedHorizon"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual finite word TV and distinct fixed-horizon/growing-horizon limits.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M06.01",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m06_totalVarianceNumerators",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.nestedConditionalVariance"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Nested sigma algebras, probability law, real L2 variable and a.e. total variance.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M06.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m06_mixtureCounts",
+      "strict_extensions": [
+        "FFBBP.ConditionalHistory.mixtureWithin",
+        "FFBBP.ConditionalHistory.mixtureBetween",
+        "FFBBP.ConditionalHistory.mixtureTotal"
+      ],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed mixture within/between variance accepted; equal-law posterior derivation separately available, not bundled.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M07.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m07_balancedLikelihoodCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.heads_le",
+        "FFBBPMisspecifiedLimit.countLogOdds",
+        "FFBBPMisspecifiedLimit.logOddsTransfer",
+        "FFBBPMisspecifiedLimit.logOddsLimitPositive",
+        "FFBBPMisspecifiedLimit.posteriorFromDivergingOdds",
+        "FFBBPMisspecifiedLimit.balancedOdds",
+        "FFBBPMisspecifiedLimit.balancedPosteriorLimit",
+        "FFBBPMisspecifiedLimit.misspecifiedParameterError",
+        "FFBBPMisspecifiedLimit.posteriorFromPositiveRate",
+        "FFBBPMisspecifiedLimit.candidateLikelihoodRatio",
+        "FFBBPMisspecifiedLimit.normalizedCandidateLikelihood"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Actual normalized equal-prior likelihood and balanced odds limit.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M07.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m07_misspecifiedGrowthCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.heads_le",
+        "FFBBPMisspecifiedLimit.countLogOdds",
+        "FFBBPMisspecifiedLimit.logOddsTransfer",
+        "FFBBPMisspecifiedLimit.logOddsLimitPositive",
+        "FFBBPMisspecifiedLimit.fairHeadFrequency",
+        "FFBBPMisspecifiedLimit.normalizedLogOddsLimit",
+        "FFBBPMisspecifiedLimit.posteriorFromDivergingOdds",
+        "FFBBPMisspecifiedLimit.posteriorFromPositiveRate",
+        "FFBBPMisspecifiedLimit.almostSurePosteriorConcentration",
+        "FFBBPMisspecifiedLimit.almostSureNormalizedCandidatePosterior"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "A.e. log-rate and posterior under fair independent identical sampling; absolute adequacy contrast separate A14.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M08.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m08_overlapCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed die overlap, marginals and union.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M08.02",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m08_intersectionBounds",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.frechetEventBounds",
+        "FFBBPAnalyticalHostedReview.halfMarginalOverlapAttained"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Measure-level intersection bounds and half-marginal attainment.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M08.03",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m08_logicalAlternatives",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Logical exclusion versus exhaustion; separate conditional die example A16.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M09.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m09_observationalAgreement",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Specified binary worlds; no general extrapolation claim.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M09.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m09_worstCaseError",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.extrapolationBinaryRisk"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Real r risk bound direct; named arbitrary randomized procedure to common r transport not identified.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M10.01",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m10_midpointSharpness",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticPreflight.algebraicIdentity",
+        "FFBBPAnalyticPreflight.squaredEndpointAlternative",
+        "FFBBPAnalyticPreflight.pointwiseSquaredLoss",
+        "FFBBPAnalyticPreflight.rationalSquareNonneg",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.commonLawSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.equalObservationLawsSquaredRisk",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.midpointAttainsBoth",
+        "FFBBPAnalyticalHostedReview.GeneralRisk.minimaxSquaredRisk",
+        "FFBBPAnalyticalHostedReview.realPairLowerBound",
+        "FFBBPAnalyticalHostedReview.realMidpointLosses",
+        "FFBBPAnalyticalHostedReview.finiteRealRiskLowerBound",
+        "FFBBPAnalyticalHostedReview.finiteRealMidpointSharpness"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Unrestricted measurable real estimates and midpoint equality on common probability law.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M11.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m11_bernoulliSeparation",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.positiveNegativeIdentified",
+        "FFBBPAnalyticalReview.CommonLimit.oneDrawSignedTV"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Full punctured real interval, opposite-sign separation and equal-bias TV. Full within-sign parameter injectivity not named.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M11.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m11_binaryCommonLimitBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+        "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+        "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+        "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+        "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+        "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+        "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliFamilyMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.binaryErrorSumTV",
+        "FFBBPGeneralMinimax.eventVariationSymmetric",
+        "FFBBPGeneralMinimax.boundedScoreTV",
+        "FFBBPGeneralMinimax.boundedScoreLimit",
+        "FFBBPGeneralMinimax.correctTotal",
+        "FFBBPGeneralMinimax.uniformCorrect"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Full positive-bias family, exact fixed-n minimax; pointwise a.e. recovery separate A17.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M12.01",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m12_commonLimitScoreBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+        "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+        "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+        "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+        "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+        "FFBBPAnalyticalReview.CommonLimit.finiteTVMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+        "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+        "FFBBPGeneralMinimax.eventVariationSymmetric",
+        "FFBBPGeneralMinimax.boundedScoreTV",
+        "FFBBPGeneralMinimax.boundedScoreLimit",
+        "FFBBPGeneralMinimax.correctTotal",
+        "FFBBPGeneralMinimax.uniformCorrect",
+        "FFBBPGeneralMinimax.arbitraryObservationMinimax"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Common-limit exact minimax, finite and general measurable observation spaces.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M12.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m12_threeLabelBound",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.uniformAssignmentTotal",
+        "FFBBPAnalyticalReview.CommonLimit.commonLimitErrorLowerBound",
+        "FFBBPAnalyticalReview.CommonLimit.scoreTotal",
+        "FFBBPAnalyticalReview.CommonLimit.scoreLimitOfTV",
+        "FFBBPAnalyticalReview.CommonLimit.uniformScore",
+        "FFBBPAnalyticalReview.CommonLimit.wordTotal",
+        "FFBBPAnalyticalReview.CommonLimit.wordTVTendsto",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliFamilyMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+        "FFBBPGeneralMinimax.eventVariationSymmetric",
+        "FFBBPGeneralMinimax.boundedScoreTV",
+        "FFBBPGeneralMinimax.boundedScoreLimit",
+        "FFBBPGeneralMinimax.correctTotal",
+        "FFBBPGeneralMinimax.uniformCorrect"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Full ternary fixed-n minimax; boundary nonidentification/discontinuity separate A18.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M13.01",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m13_identifiedSetCharacterization",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Structural image/fiber singleton, multiple and empty characterizations.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M13.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m13_parityIdentifiedGrid",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.RealFiniteLaws.intervalWitnessValues",
+        "FFBBPAnalyticalReview.RealFiniteLaws.sixFaceIdentifiedInterval"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Real simplex and every value attainable.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M13.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m13_endpointIdentifiedSet",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.RealFiniteLaws.restrictedSixFaceIdentifiedEndpoints"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Exact real two-point set for declared family.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M14.01",
+      "original_strict_endpoint": "FFBBP.FiniteProbability.m14_finiteTVContraction",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.RealFiniteLaws.stochasticVariationContraction"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Common real finite stochastic matrix; no general kernel claim.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M14.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m14_parityLoss",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed parity coarsening of disjoint laws.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M14.03",
+      "original_strict_endpoint": "FFBBP.StructuralFoundations.m14_coarseningInclusion",
+      "strict_extensions": [
+        "FFBBP.ObservationEvidence.reversibleIdentifiedSet",
+        "FFBBP.ObservationEvidence.duplicateIdentifiedSet"
+      ],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Structural inclusion; strict reversible/duplicate converse separately accepted.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M15.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m15_samplingVarianceCounts",
+      "strict_extensions": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.trialVariance",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionVariance",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviation",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.endpointAndFairDeviation",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviationTendsToZero"
+      ],
+      "review_disposition": "PARTIAL",
+      "boundary": "Real variance and standard deviation (including convergence to zero); arbitrary-p strong-law convergence and mean bridge not separately located.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M15.02",
+      "original_strict_endpoint": "FFBBP.StatisticalLimits.m15_coverageDiameterCounts",
+      "strict_extensions": [
+        "FFBBP.FiniteConfidenceDiameter.coverageDiameterBounds"
+      ],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.measurableConfidenceDiameter"
+      ],
+      "review_disposition": "ANALYTICAL_MATCH",
+      "boundary": "Common probability law, measurable endpoint events and extended diameter; randomness included in common law. Strict finite actual-tail bound also accepted.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M16.01",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m16_aggregateAmbiguity",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed aggregate and component mean agreement.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M16.02",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m16_centeredSums",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed component variance and signed covariance.",
+      "original_strict_scope": "RETAINED"
+    },
+    {
+      "id": "M16.03",
+      "original_strict_endpoint": "FFBBP.AbstractExamples.m16_swapCounts",
+      "strict_extensions": [],
+      "analytical_reports": [],
+      "review_disposition": "STRICT_SCOPED",
+      "boundary": "Fixed swap invariance.",
+      "original_strict_scope": "RETAINED"
+    }
+  ],
+  "additional_components": [
+    {
+      "id": "A09",
+      "archive_id": "A01",
+      "source_section": "M02.4",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [
+        "FFBBP.SharedAbsoluteDistance.absoluteTriangle",
+        "FFBBP.SharedAbsoluteDistance.sharedAbsoluteDistanceLowerBound"
+      ],
+      "analytical_reports": [],
+      "boundary": "Natural-coordinate triangle and integrated finite risk; real pointwise half-gap at specified history not separately named."
+    },
+    {
+      "id": "A10",
+      "archive_id": "A01",
+      "source_section": "M03.4",
+      "disposition": "ANALYTICAL_MATCH",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPOrbitFactor.identifiableIsInvariant",
+        "FFBBPOrbitFactor.invariantTargetNeedNotBeIdentifiable"
+      ],
+      "boundary": "Actual group action and converse counterexample; fixed parity witness separately strict."
+    },
+    {
+      "id": "A11",
+      "archive_id": "A02",
+      "source_section": "M04 Example 2",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [
+        "FFBBP.AbstractExamples.m04_noReducedMap"
+      ],
+      "analytical_reports": [],
+      "boundary": "Deterministic nonclosure accepted; varying hidden initial mixture not itself a named stochastic result in inspected correspondence."
+    },
+    {
+      "id": "A12",
+      "archive_id": "A02",
+      "source_section": "M05 §3",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.DiracLimits.diracNotAbsolutelyContinuous",
+        "FFBBPAnalyticalHostedReview.DiracLimits.sequenceLimits"
+      ],
+      "boundary": "Both directed non-domination conclusions checked; extended KL infinity is not a reported conclusion."
+    },
+    {
+      "id": "A13",
+      "archive_id": "A03",
+      "source_section": "M06 §4",
+      "disposition": "DOCUMENTARY",
+      "strict_endpoints": [],
+      "analytical_reports": [],
+      "boundary": "One-point misspecification/zero variance example differs from the accepted mixture and candidate concentration example; no exact named match located."
+    },
+    {
+      "id": "A14",
+      "archive_id": "A04",
+      "source_section": "M07 §4",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.candidateLikelihoodRatio",
+        "FFBBPMisspecifiedLimit.normalizedLogOddsLimit",
+        "FFBBPMisspecifiedLimit.misspecifiedParameterError"
+      ],
+      "boundary": "Relative preference and parameter discrepancy checked; expected log-ratio as KL difference and both positive Bernoulli KLs are separate."
+    },
+    {
+      "id": "A15",
+      "archive_id": "A05",
+      "source_section": "M08 §4",
+      "disposition": "ANALYTICAL_MATCH",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalHostedReview.halfMarginalOverlapAttained"
+      ],
+      "boundary": "Actual law and measurable events attain every t from zero to one half."
+    },
+    {
+      "id": "A16",
+      "archive_id": "A05",
+      "source_section": "M08 §5",
+      "disposition": "DOCUMENTARY",
+      "strict_endpoints": [],
+      "analytical_reports": [],
+      "boundary": "Fixed 1/5 and 4/5 conditional masses on complement of one die face not located as exact named endpoint."
+    },
+    {
+      "id": "A17",
+      "archive_id": "A08",
+      "source_section": "M11 §4",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.fairHeadFrequency",
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliTwoLabelMinimax"
+      ],
+      "boundary": "Fair-head strong law is specialized to mean 1/2; fixed nonzero-bias sign recovery is a distinct conclusion."
+    },
+    {
+      "id": "A18",
+      "archive_id": "A09",
+      "source_section": "M12 §§1–2",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPAnalyticalReview.CommonLimit.bernoulliThreeLabelMinimax",
+        "FFBBPAnalyticalReview.CommonLimit.positiveNegativeIdentified"
+      ],
+      "boundary": "Ternary minimax and opposite-sign separation checked; boundary equal-law nonidentification versus neutral-label discontinuity not named."
+    },
+    {
+      "id": "A19",
+      "archive_id": "A12",
+      "source_section": "M15 §2",
+      "disposition": "PARTIAL",
+      "strict_endpoints": [],
+      "analytical_reports": [
+        "FFBBPMisspecifiedLimit.fairHeadFrequency",
+        "FFBBPAnalyticalHostedReview.SamplingDeviation.proportionDeviationTendsToZero"
+      ],
+      "boundary": "Fair-head SLLN and variance shrinkage do not establish almost-sure convergence for arbitrary p on one independent sequence."
+    }
+  ]
+}
