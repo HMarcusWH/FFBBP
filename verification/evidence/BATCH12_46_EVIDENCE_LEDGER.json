@@ -1,9 +1,9 @@
 {
   "schema": "FFBBP_BATCH12_46_EVIDENCE_LEDGER_V1",
   "date": "2026-12-09",
-  "status": "RECONCILED_VERIFIED_BASELINES_E_PENDING",
+  "status": "VERIFIED_SCOPED_CORRESPONDENCE_COMPLETE_FINAL_REPLAY_PENDING",
   "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
-  "analytical_head": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+  "analytical_head": "266e63fba4c32ea33d66b65f38299153a802cd54",
   "strict": {
     "named": 1102,
     "native_constants": 2435,
@@ -48,12 +48,12 @@
     "admission": "ACCEPTED_STRICT_ROOT"
   },
   "analytical": {
-    "project_named": 132,
+    "project_named": 144,
     "original": 96,
     "added_B_C_D": 36,
     "upstream_checks": 11,
     "axiom_distribution": {
-      "Classical.choice,Quot.sound,propext": 127,
+      "Classical.choice,Quot.sound,propext": 139,
       "Quot.sound": 1,
       "Classical.choice,Quot.sound": 1,
       "EMPTY": 3
@@ -388,32 +388,120 @@
             ]
           }
         ]
+      },
+      {
+        "pr": 50,
+        "head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+        "merge": "266e63fba4c32ea33d66b65f38299153a802cd54",
+        "run": 48386074772,
+        "job": 148596807330,
+        "artifact_id": 16334660646,
+        "source": "verification/analytical-residual/Batch12_45E.lean",
+        "source_blob": "fad3054ce282ac0de9126d3a23a95c949bc05d42",
+        "count": 12,
+        "reports": [
+          {
+            "declaration": "FFBBPAnalyticalResidualE.trialMeasurable",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.trialIntegrable",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.trialMean",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.empiricalProportionAsCount",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.commonTrialMass",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.empiricalProportionMean",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.empiricalProportionStrongLaw",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.bernoulliMeanAndStrongLaw",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.fixedPositiveBiasEventuallyAbove",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.fixedNegativeBiasEventuallyBelow",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.trialPreimage",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          {
+            "declaration": "FFBBPAnalyticalResidualE.parityMeanAndStrongLaw",
+            "axioms": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          }
+        ]
       }
-    ]
+    ],
+    "added_B_C_D_E": 48
   },
-  "pending_E": {
-    "pr": 50,
-    "head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
-    "base": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
-    "proposed_named": 12,
-    "run": 48386074772,
-    "status": "REPAIRED_NATIVE_REPLAY_QUEUED_NOT_VERIFIED_NOT_MERGED",
-    "structural_regression_run": 48386074757,
-    "failed_first_attempt": {
-      "head": "8739b8507c6ba4efc2b9dc2f28e5bff5f3e3b547",
-      "run": 48357163832,
-      "job": 148493449653,
-      "structural_regression_run": 48357163591,
-      "structural_regression_status": "success",
-      "fixture_status": "success",
-      "native_status": "failure",
-      "diagnoses": [
-        "Cast inserted inside indicator instead of outside natural-valued result in count bridge",
-        "Unused simp argument in preimage proof under warning-as-error"
-      ],
-      "repair": "Explicit Nat.cast of the natural-valued indicator result; remove unused simp argument. Statements, fixtures and acceptance policy unchanged."
-    }
-  },
+  "pending_E": null,
   "post_merge": {
     "strict_run": 48352075332,
     "analytical_runs": [
@@ -463,17 +551,14 @@
   "limitations": [
     "The strict named reports were matched in the successful integrated job log. Earlier analytical 96 reports are joined to the retained pinned manifest; prior B and C reports are retained merge receipts; D reports were inspected in the successful job log.",
     "This is a statement and evidence reconciliation, not a new proof-body audit or an independent replay. Archive hashes are retained references, not newly computed here.",
-    "No analytical promotion, release, rights clearance or closure of original private architecture obligations."
+    "No analytical promotion, release, rights clearance or closure of original private architecture obligations.",
+    "All twelve E reports were read from the successful repaired job log, matched to the exact merged source and re-reviewed against the historical M11 and M15 statement scope. PR 51 is a documentation-only merge; its verified tree is unchanged. The final E post-merge runs remain queued. Zero primary partial rows is not a claim that broader statements, original architecture obligations, independent assurance or redistribution rights are complete."
   ],
   "remaining": {
     "historical_groups": 40,
     "additional_components": 11,
     "research_rounds": 87,
-    "primary_residuals": [
-      "M15.01",
-      "A17",
-      "A19"
-    ]
+    "primary_residuals": []
   },
   "provisional_reconciliation_run": {
     "head": "3698f22aec7790d79f314efccb81ab58a9fa5770",
@@ -485,5 +570,67 @@
     "named": 1102,
     "native_constants": 2435,
     "python_methods": 134
+  },
+  "reconciled_main": "8db762cd3ba080c186ae05504e139579bc325be5",
+  "completed_E": {
+    "pr": 50,
+    "head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
+    "base": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+    "proposed_named": 12,
+    "run": 48386074772,
+    "status": "MERGED_VERIFIED_ANALYTICAL_REVIEW_ONLY",
+    "structural_regression_run": 48386074757,
+    "failed_first_attempt": {
+      "head": "8739b8507c6ba4efc2b9dc2f28e5bff5f3e3b547",
+      "run": 48357163832,
+      "job": 148493449653,
+      "structural_regression_run": 48357163591,
+      "structural_regression_status": "success",
+      "fixture_status": "success",
+      "native_status": "failure",
+      "diagnoses": [
+        "Cast inserted inside indicator instead of outside natural-valued result in count bridge",
+        "Unused simp argument in preimage proof under warning-as-error"
+      ],
+      "repair": "Explicit Nat.cast of the natural-valued indicator result; remove unused simp argument. Statements, fixtures and acceptance policy unchanged."
+    },
+    "merged": "266e63fba4c32ea33d66b65f38299153a802cd54",
+    "verified_run": 48386074772,
+    "verified_job": 148596807330,
+    "artifact_id": 16334660646,
+    "structural_regression_status": "success",
+    "native_status": "success",
+    "named_reports": 12,
+    "python_methods": 3
+  },
+  "reconciliation_merge": {
+    "pr": 51,
+    "head": "6864a554df7eec0254a09a38d9f46e1c5c29276f",
+    "merge": "8db762cd3ba080c186ae05504e139579bc325be5",
+    "run": 48386341661,
+    "native_job": 148597765373,
+    "python_job": 148597765864,
+    "native_artifact": 16333618779,
+    "conclusion": "success",
+    "strict_named": 1102,
+    "native_constants": 2435,
+    "python_methods": 134,
+    "tree_exact_match": true
+  },
+  "final_analytical_post_merge": {
+    "head": "266e63fba4c32ea33d66b65f38299153a802cd54",
+    "runs": [
+      {
+        "id": 48408543760,
+        "scope": "E native replay",
+        "status": "queued"
+      },
+      {
+        "id": 48408543870,
+        "scope": "B structural replay",
+        "status": "queued"
+      }
+    ],
+    "status_at_capture": "QUEUED"
   }
 }

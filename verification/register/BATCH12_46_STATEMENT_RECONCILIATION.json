@@ -1,9 +1,9 @@
 {
   "schema": "FFBBP_BATCH12_46_STATEMENT_RECONCILIATION_V1",
   "date": "2026-12-09",
-  "status": "RECONCILED_THROUGH_12_45D_E_PENDING",
+  "status": "SCOPED_CORRESPONDENCE_RECONCILED_THROUGH_12_45E",
   "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
-  "analytical_head": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+  "analytical_head": "266e63fba4c32ea33d66b65f38299153a802cd54",
   "historical_register": {
     "revision": "3b52923af4164030ba4257a07b8255183ef4a452",
     "path": "verification/register/BATCH12_43_44_CORRESPONDENCE.json"
@@ -12,24 +12,24 @@
   "scope": "Supplementary abstract mathematical correspondence. Original strict scopes retained, analytical matches review-only, unverified candidates never counted as verified.",
   "counts": {
     "groups": {
-      "ANALYTICAL_MATCH": 24,
+      "ANALYTICAL_MATCH": 25,
       "STRICT_SCOPED": 15,
-      "PARTIAL": 1
+      "PARTIAL": 0
     },
     "components": {
-      "ANALYTICAL_MATCH": 6,
+      "ANALYTICAL_MATCH": 8,
       "STRICT_SCOPED": 3,
-      "PARTIAL": 2
+      "PARTIAL": 0
     },
     "combined": {
-      "ANALYTICAL_MATCH": 30,
+      "ANALYTICAL_MATCH": 33,
       "STRICT_SCOPED": 18,
-      "PARTIAL": 3
+      "PARTIAL": 0
     },
     "strict_named": 1102,
-    "analytical_verified": 132,
-    "analytical_pending": 12,
-    "primary_residuals": 3
+    "analytical_verified": 144,
+    "analytical_pending": 0,
+    "primary_residuals": 0
   },
   "historical_groups": [
     {
@@ -793,11 +793,10 @@
       "original_strict_scope": "RETAINED",
       "previous_disposition": "PARTIAL",
       "previous_boundary": "Real variance and standard deviation (including convergence to zero); arbitrary-p strong-law convergence and mean bridge not separately located.",
-      "current_disposition": "PARTIAL",
-      "current_boundary": "Existing finite variance and standard deviation are verified; proposed positive-n mean and arbitrary fixed-p almost-sure limit on one repeated sequence await native CI. Independence is a premise for the strong law, not for the finite mean.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Verified positive-sample-size empirical mean for equal measurable indicator marginals and almost-sure convergence for one pairwise independent, identically distributed sequence; includes population probabilities 0 and 1. Earlier finite variance and standard deviation results remain distinct.",
       "added_strict_endpoints": [],
-      "added_analytical_reports": [],
-      "pending_analytical_candidates": [
+      "added_analytical_reports": [
         "FFBBPAnalyticalResidualE.trialMeasurable",
         "FFBBPAnalyticalResidualE.trialIntegrable",
         "FFBBPAnalyticalResidualE.trialMean",
@@ -806,7 +805,8 @@
         "FFBBPAnalyticalResidualE.empiricalProportionMean",
         "FFBBPAnalyticalResidualE.empiricalProportionStrongLaw",
         "FFBBPAnalyticalResidualE.bernoulliMeanAndStrongLaw"
-      ]
+      ],
+      "pending_analytical_candidates": []
     },
     {
       "id": "M15.02",
@@ -1070,15 +1070,15 @@
       "boundary": "Fair-head strong law is specialized to mean 1/2; fixed nonzero-bias sign recovery is a distinct conclusion.",
       "previous_disposition": "PARTIAL",
       "previous_boundary": "Fair-head strong law is specialized to mean 1/2; fixed nonzero-bias sign recovery is a distinct conclusion.",
-      "current_disposition": "PARTIAL",
-      "current_boundary": "Proposed fixed-coin eventual inequalities await native CI. Existing uniform finite-horizon impossibility theorem remains checked. No uniform rate or finite-horizon guarantee.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Verified both fixed nonzero-bias coin directions as almost-sure eventual strict inequalities under the stipulated repeated-measurement assumptions. Existing fixed-horizon uniform minimax impossibility remains separate. No uniform convergence rate or finite-horizon guarantee.",
       "added_strict_endpoints": [],
-      "added_analytical_reports": [],
-      "pending_analytical_candidates": [
+      "added_analytical_reports": [
         "FFBBPAnalyticalResidualE.empiricalProportionStrongLaw",
         "FFBBPAnalyticalResidualE.fixedPositiveBiasEventuallyAbove",
         "FFBBPAnalyticalResidualE.fixedNegativeBiasEventuallyBelow"
-      ]
+      ],
+      "pending_analytical_candidates": []
     },
     {
       "id": "A18",
@@ -1126,21 +1126,17 @@
       "boundary": "Fair-head SLLN and variance shrinkage do not establish almost-sure convergence for arbitrary p on one independent sequence.",
       "previous_disposition": "PARTIAL",
       "previous_boundary": "Fair-head SLLN and variance shrinkage do not establish almost-sure convergence for arbitrary p on one independent sequence.",
-      "current_disposition": "PARTIAL",
-      "current_boundary": "Proposed six-face parity mean and almost-sure limit on actual repeated measurable rolls await native CI. The earlier finite identified-set example remains separate.",
+      "current_disposition": "ANALYTICAL_MATCH",
+      "current_boundary": "Verified mean and almost-sure convergence for the parity proportion of measurable, pairwise independent, identically distributed six-face rolls. The observable even-face probability is not identification of face two or the full original law; prior finite identified-set correspondence remains separate.",
       "added_strict_endpoints": [],
-      "added_analytical_reports": [],
-      "pending_analytical_candidates": [
+      "added_analytical_reports": [
         "FFBBPAnalyticalResidualE.trialPreimage",
         "FFBBPAnalyticalResidualE.parityMeanAndStrongLaw"
-      ]
+      ],
+      "pending_analytical_candidates": []
     }
   ],
-  "remaining_primary_residuals": [
-    "M15.01",
-    "A17",
-    "A19"
-  ],
+  "remaining_primary_residuals": [],
   "retained_boundaries": [
     {
       "id": "M02.03",
@@ -1161,6 +1157,11 @@
     {
       "id": "ALL",
       "note": "Prior scope qualifications and negative evidence retained. No inference about original architecture requirements or new release."
+    },
+    {
+      "id": "M15.01/A17/A19",
+      "note": "Verified repeated-sequence expectation and strong law, including historical fixed coin and parity examples. No new uniform convergence rate, general hidden-law identification or change to the original programme."
     }
-  ]
+  ],
+  "reconciled_main": "8db762cd3ba080c186ae05504e139579bc325be5"
 }
