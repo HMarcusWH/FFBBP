@@ -1,0 +1,207 @@
+{
+  "schema": "FFBBP_REPRODUCTION_12_47_V1",
+  "as_of": "2026-12-12",
+  "strict": {
+    "commit": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+    "tree": "43ff5b145c367bf1daee31d22916c0d23fc905a2",
+    "paths": 281,
+    "ls_tree_sha256": "69d4cc3b2b4557158e83fee8b04ed692d741563fbfd98b51f026f6a4f940c395"
+  },
+  "analytical": {
+    "commit": "266e63fba4c32ea33d66b65f38299153a802cd54",
+    "tree": "0bbdf931e989eae8f1b33a5b6dc00a2d4cb75d48",
+    "paths": 275,
+    "ls_tree_sha256": "775fe7065e1d3ba28345bc8a545755e52d0cd6633552fc2fa0b2db7f154b4153"
+  },
+  "archive_naming": "ci{run}.zip",
+  "archives": [
+    {
+      "role": "strict",
+      "run": 48409212708,
+      "jobs": [
+        {
+          "id": 148679833002,
+          "name": "Exact arithmetic examples",
+          "conclusion": "success"
+        },
+        {
+          "id": 148679833600,
+          "name": "Lean bootstrap",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": 16373201197,
+      "digest": "sha256:617143b537b95904c5a582ac7b7baf5b9d77f97a7995efd8c7a720a00f3f56a6",
+      "name": "lean-bootstrap-evidence",
+      "head": "ef53f028307ee4c2b44ef9fe34e154de182d386d",
+      "bytes": 53359,
+      "expires_at": "2027-01-09T06:17:10Z"
+    },
+    {
+      "role": "original",
+      "run": 48408543848,
+      "jobs": [
+        {
+          "id": 148677444723,
+          "name": "analytical-review",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": 16372321739,
+      "digest": "sha256:311d165c5a241cdbc7814f263a5edb09738b93689034ff4826448656e898d56c",
+      "name": "analytical-review-evidence",
+      "head": "266e63fba4c32ea33d66b65f38299153a802cd54",
+      "bytes": 8012,
+      "expires_at": "2027-03-09T21:23:21Z"
+    },
+    {
+      "role": "B",
+      "run": 48408543870,
+      "jobs": [
+        {
+          "id": 148677444968,
+          "name": "residual-review",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": 16369324305,
+      "digest": "sha256:b2e955b48cbea4b66a0a0deee752f4e30ee36735927caaf8106094fa7f9de818",
+      "name": "batch12-45b-review-evidence",
+      "head": "266e63fba4c32ea33d66b65f38299153a802cd54",
+      "bytes": 2509,
+      "expires_at": "2027-03-09T21:23:21Z"
+    },
+    {
+      "role": "C",
+      "run": 48303592451,
+      "jobs": [
+        {
+          "id": 148302047425,
+          "name": "residual-real-review",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": 16290746890,
+      "digest": "sha256:637c4b3f346355c5e096f0f9f73fa79422d4812103d5136d74e3c08a4556db57",
+      "name": "batch12-45c-review-evidence",
+      "head": "3d9a9d3f0d7b6ace13efd7c1194a3ff2300c9c19",
+      "bytes": 2264,
+      "expires_at": "2027-03-09T12:37:57Z"
+    },
+    {
+      "role": "D",
+      "run": 48352097314,
+      "jobs": [
+        {
+          "id": 148475158553,
+          "name": "residual-measure-review",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": 16314133926,
+      "digest": "sha256:a2aab5a66d5c4d440700fafc1936f9bb44881a6bd427566aeaa3239921e77cd4",
+      "name": "batch12-45d-review-evidence",
+      "head": "bed878b3a7a464251409cf3ffb847e0ca66316a0",
+      "bytes": 2152,
+      "expires_at": "2027-03-09T16:40:51Z"
+    },
+    {
+      "role": "E",
+      "run": 48408543760,
+      "jobs": [
+        {
+          "id": 148677445992,
+          "name": "residual-strong-law-review",
+          "conclusion": "success"
+        }
+      ],
+      "artifact": 16370411281,
+      "digest": "sha256:aecdf8698d6fd4d2a405b456ba7ef8a06cf7b0b78a8d313802ed260ab541d9ed",
+      "name": "batch12-45e-review-evidence",
+      "head": "266e63fba4c32ea33d66b65f38299153a802cd54",
+      "bytes": 2292,
+      "expires_at": "2027-03-09T21:23:22Z"
+    }
+  ],
+  "source_license_observations": {
+    "Cli": {
+      "repo": "leanprover/lean4-cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "license_sha": "98b19b60b19889fb74443ff5fe2cf36babf017f9",
+      "root_license": "MIT"
+    },
+    "LeanSearchClient": {
+      "repo": "leanprover-community/LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "Qq": {
+      "repo": "leanprover-community/quote4",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "aesop": {
+      "repo": "leanprover-community/aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "batteries": {
+      "repo": "leanprover-community/batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "checkout": {
+      "repo": "actions/checkout",
+      "rev": "df4cb1c069e1874edd31b4311f1884172cec0e10",
+      "license_sha": "a67dca8b4f65d6bd351f6b1e333ce2cd84d843a5",
+      "root_license": "MIT"
+    },
+    "elan": {
+      "repo": "leanprover/elan",
+      "rev": "3cc76985a1becb3c03cd65c1c5007e6f186ae474",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "importGraph": {
+      "repo": "leanprover-community/import-graph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "lean": {
+      "repo": "leanprover/lean4",
+      "rev": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "license_sha": "813da297567374691eaae7a88739dbbefd2afdfd",
+      "root_license": "Apache-2.0"
+    },
+    "mathlib": {
+      "repo": "leanprover-community/mathlib4",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license_sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "root_license": "Apache-2.0"
+    },
+    "plausible": {
+      "repo": "leanprover-community/plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "proofwidgets": {
+      "repo": "leanprover-community/ProofWidgets4",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "root_license": "Apache-2.0"
+    },
+    "upload-artifact": {
+      "repo": "actions/upload-artifact",
+      "rev": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "license_sha": "a67dca8b4f65d6bd351f6b1e333ce2cd84d843a5",
+      "root_license": "MIT"
+    }
+  },
+  "scope": "Pinned GitHub LICENSE blob observations only. Owner license, redistribution, independent review and any new edition remain open."
+}

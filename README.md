@@ -1,8 +1,20 @@
 # FFBBP
 
-## Current reconciled baseline — 2026-12-09
+## Public mathematics · 12 December 2026
 
-[Batch 12.46 current reconciliation](verification/BATCH12_46_CONSOLIDATED_RECONCILIATION.md): PRs #48–#51 merged into their respective strict and analytical branches. The accepted strict root has 1,102 named empty-axiom reports, and the separate analytical inventory has 144 verified review-only declarations. The 2,435 native constants and 134 strict Python regression methods are reconciled at the passing integration revision. All 51 historical correspondence rows have scoped matches (18 strict-scoped, 33 analytical); no primary residual declarations remain pending. The repaired E run passed and its merged tree matches the tested source exactly. Its post-merge replay and this final documentation update still require recorded outcomes. The next distinct work is 12.47 provenance, dependency, reproducibility and distribution review. No new edition, independent attestation or analytical promotion is authorized.
+[Batch 12.46](verification/BATCH12_46_CONSOLIDATED_RECONCILIATION.md) records the [PR #52 merge](https://github.com/HMarcusWH/FFBBP/pull/52) and successful analytical replays. The strict root has 1,102 named empty-axiom reports, 2,435 inventoried native constants and 134 Python tests. The separate analytical branch contains 144 project reports under review. The 51 historical statements have 18 strict matches and 33 analytical matches within their recorded hypotheses.
+
+[Batch 12.47 reproduction and source review](verification/BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
+
+### Verify the mathematics
+
+Run this in a full Git clone with both main and `review/analytical-evidence` available, using Bash, Git and Python 3.10 or later.
+
+```bash
+bash verification/diagnostics/verify_mathematics.sh
+```
+
+The command checks the two pinned trees, 19 original edition files, the strict source archive, all seven example suites and the verifier itself. Set `FFBBP_ARCHIVES` to an absolute directory containing the [six retained archives](verification/BATCH12_47_REPRODUCTION.md#recheck-the-retained-evidence) to include the archived compiler checks. See [independent replay](verification/BATCH12_47_REPRODUCTION.md#independent-replay) to compile both snapshots from source.
 
 ## Historical baselines — before final 12.45 integration
 
