@@ -1,5 +1,6 @@
 """Review-only source-to-environment reconciliation; no new proof gate."""
 import collections
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -103,7 +104,24 @@ def classify(axioms):
     return 'empty' if not axioms else 'standard_only' if set(axioms) <= STANDARD else 'additional_trust'
 
 
+def check_proof_sources(root):
+    """Also bind all 51 integrated modules when checking a loose native log."""
+    # Sorted relative path -> SHA-256 of exact file bytes at strict 5bc31d4.
+    # This verifier also runs on isolated copies with no .git directory.
+    digests = {}
+    for p in [root / 'FFBBP.lean', *(root / 'FFBBP').rglob('*.lean')]:
+        name = p.relative_to(root).as_posix()
+        if not p.is_file() or p.resolve() != root.resolve() / name:
+            raise ValueError(f'Unexpected proof source {name}')
+        digests[name] = hashlib.sha256(p.read_bytes()).hexdigest()
+    data = json.dumps(digests, sort_keys=True, separators=(',', ':')).encode()
+    if hashlib.sha256(data).hexdigest() != 'c949916b7540ee9cc6c4fb11d32aac4ef855acda8b984f8ce9a88bb23cbc7fcd':
+        raise ValueError('Integrated proof sources differ from the strict baseline')
+
+
 def reconcile(root, text, extension_report=None):
+    if extension_report is not None:
+        check_proof_sources(root)
     rows, modules = read_environment(text)
     paths = [root / 'FFBBP.lean', *sorted((root / 'FFBBP').rglob('*.lean'))]
     expected_modules = {p.relative_to(root).as_posix().removesuffix('.lean').replace('/', '.') for p in paths}

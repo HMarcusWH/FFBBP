@@ -8,6 +8,8 @@
 
 The commands below target older revisions. Follow the [current review procedure](BATCH12_47_REPRODUCTION.md#independent-replay) for the two pinned trees.
 
+[Batch 12.48](BATCH12_48_LIVE_VERIFICATION.md) requires exact live source and record comparisons against the frozen strict inputs and the PR #53 merge. The mathematical scope remains unchanged.
+
 ## Historical baselines — before final 12.45 integration
 
 The dated evidence and counts below are retained historical records, not the current merge queue or inventory.

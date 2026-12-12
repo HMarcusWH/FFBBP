@@ -1,10 +1,14 @@
 # FFBBP
 
+FFBBP studies which quantities an observation law determines, how that information changes under transformations, and which ambiguities can persist with more samples. Start with the [mathematical foundations](mathematics/FOUNDATIONS.md) and [51 statement records](verification/register/BATCH12_46_STATEMENT_RECONCILIATION.json).
+
 ## Public mathematics · 12 December 2026
 
 [Batch 12.46](verification/BATCH12_46_CONSOLIDATED_RECONCILIATION.md) records the [PR #52 merge](https://github.com/HMarcusWH/FFBBP/pull/52) and successful analytical replays. The strict root has 1,102 named empty-axiom reports, 2,435 inventoried native constants and 134 Python tests. The separate analytical branch contains 144 project reports under review. The 51 historical statements have 18 strict matches and 33 analytical matches within their recorded hypotheses.
 
 [Batch 12.47 reproduction and source review](verification/BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
+
+[Batch 12.48](verification/BATCH12_48_LIVE_VERIFICATION.md) checks the current checkout against the accepted source files and the complete records from [PR #53](https://github.com/HMarcusWH/FFBBP/pull/53). A changed theorem or supporting definition fails even when the declaration name and reported axioms stay the same.
 
 ### Verify the mathematics
 
@@ -16,7 +20,16 @@ bash verification/diagnostics/verify_mathematics.sh
 
 The command checks the two pinned trees, 19 original edition files, the strict source archive, all seven example suites and the verifier itself. Set `FFBBP_ARCHIVES` to an absolute directory containing the [six retained archives](verification/BATCH12_47_REPRODUCTION.md#recheck-the-retained-evidence) to include the archived compiler checks. See [independent replay](verification/BATCH12_47_REPRODUCTION.md#independent-replay) to compile both snapshots from source.
 
-## Historical baselines — before final 12.45 integration
+### Scope and licensing
+
+The [publication scope](governance/PUBLICATION_SCOPE.md) limits this repository to public mathematical material. No project-wide redistribution license has been selected.
+
+## Historical records
+
+<details>
+<summary>Earlier inventories, evidence links and dated milestones</summary>
+
+### Historical baselines — before final 12.45 integration
 
 The dated evidence and counts below are retained historical records, not the current merge queue or inventory.
 
@@ -233,3 +246,5 @@ No project-wide redistribution license has been selected. Third-party materials 
 ## Batch 12.36 native environment audit — 2026-12-08
 
 [Hosted native environment reconciliation](verification/BATCH12_36_NATIVE_ENVIRONMENT_AUDIT.md): isolated review run 48090255653 passed on the unchanged accepted mathematical inputs. All 49 modules and 1,627 explicit source declarations reconciled against 2,365 visible project-owned kernel constants; 2,350 empty dependencies and 15 conventional-only generated theorem records (13 propext, 2 Quot.sound). All 160 private constants report empty dependencies; no additional-trust or unsafe constants detected. The 1,075 named theorem reports and all nine dependency revisions match the accepted baseline; 208 build jobs completed. The downloaded six-member archive was rehashed and CRC checked, and raw inventory, summary and revision records are retained with exact archived Git identities. The separate review branch remains unmerged; the strict policy, source, 126-method regression inventory and prior evidence are unchanged. No new proof acceptance, independent cold reproduction, external review or release approval. Remaining: independently controlled native reproduction, external statement review and broader provenance/rights prerequisites.
+
+</details>

@@ -6,6 +6,8 @@
 
 [Batch 12.47 reproduction and source review](BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
 
+[Batch 12.48](BATCH12_48_LIVE_VERIFICATION.md) requires exact live source and record comparisons against the frozen strict inputs and the PR #53 merge. The mathematical scope remains unchanged.
+
 ## Historical baselines — before final 12.45 integration
 
 The dated evidence and counts below are retained historical records, not the current merge queue or inventory.

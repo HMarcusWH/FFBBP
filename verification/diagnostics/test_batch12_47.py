@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -25,6 +26,150 @@ class Inputs(unittest.TestCase):
         self.assertEqual(len(self.trees["strict"]), 281)
         self.assertEqual(len(self.trees["analytical"]), 275)
         self.assertEqual(len(kit.reports(b"".join(self.ordered))), 1102)
+
+    def live_copy(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name) / "current"
+        kit.materialize(root, self.trees["strict"])
+        for name in kit.REVIEW_FILES:
+            (root / name).write_bytes(kit.reviewed_bytes(name))
+        names = set(kit.git("ls-files", "-z", "--", *kit.SOURCE_SPECS).decode().rstrip("\0").split("\0"))
+        self.assertEqual(kit.check_checkout(root, self.trees["strict"], names), 64)
+        return root, names
+
+    def test_altered_theorem_or_supporting_definition(self):
+        root, names = self.live_copy()
+        for name in ["FFBBP/Foundations/Structural.lean", "FFBBP.lean",
+                     "verification/diagnostics/FiniteEvidenceExamples.lean", "examples/finite_evidence_checks.py",
+                     "mathematics/FOUNDATIONS.md", "lakefile.toml", "lean-toolchain", "lake-manifest.json"]:
+            with self.subTest(path=name):
+                original = self.trees["strict"][name]
+                changed = original + b" "
+                if name.endswith("/Structural.lean"):
+                    start = original.index(b"theorem m01_observationLawFactorization")
+                    changed = original[:start] + b"theorem m01_observationLawFactorization : True := True.intro"
+                (root / name).write_bytes(changed)
+                with self.assertRaisesRegex(ValueError, "reviewed input"):
+                    kit.check_checkout(root, self.trees["strict"], names)
+                (root / name).write_bytes(original)
+
+    def test_extra_missing_or_redirected_sources(self):
+        root, names = self.live_copy()
+        for updated in [names | {"Unexpected.lean"}, names - {"FFBBP.lean"}]:
+            with self.assertRaisesRegex(ValueError, "input set"):
+                kit.check_checkout(root, self.trees["strict"], updated)
+        src = root / "FFBBP.lean"
+        src.rename(root / "copy")
+        src.symlink_to("copy")
+        with self.assertRaisesRegex(ValueError, "reviewed input"):
+            kit.check_checkout(root, self.trees["strict"], names)
+
+    def test_git_checkout_index_and_shadow_modules(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "copy"
+            # Shared object store only. This test never fetches a remote.
+            subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout",
+                            str(kit.ROOT), str(root)], check=True)
+            with patch.object(kit, "ROOT", root):
+                kit.git("checkout", "-q", "--detach", kit.REVIEW)
+                ignored = root / ".lake/packages/sample/File.lean"
+                ignored.parent.mkdir(parents=True)
+                ignored.write_bytes(b"")
+                self.assertEqual(kit.check_live(self.trees["strict"]), 64)
+                shadow = root / "FFBBP/Shadow.olean"
+                shadow.write_bytes(b"")
+                with self.assertRaisesRegex(ValueError, "input set"):
+                    kit.check_live(self.trees["strict"])
+                shadow.unlink()
+                source = root / "FFBBP.lean"
+                source.write_bytes(b"")
+                kit.git("add", "FFBBP.lean")
+                source.write_bytes(self.trees["strict"]["FFBBP.lean"])
+                with self.assertRaisesRegex(ValueError, "Git inputs changed"):
+                    kit.check_live(self.trees["strict"])
+                kit.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                        "-c", "commit.gpgsign=false", "commit", "-qm", "Fixture")
+                kit.git("add", "FFBBP.lean")
+                with self.assertRaisesRegex(ValueError, "Git inputs changed"):
+                    kit.check_live(self.trees["strict"])
+
+    def test_loose_native_validators_reject_changed_module(self):
+        root, _ = self.live_copy()
+        validators = kit.ROOT / "verification/diagnostics"
+        spec = importlib.util.spec_from_file_location("env", validators / "BATCH12_36_CHECK_ENVIRONMENT.py")
+        env = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(env)
+        env.check_proof_sources(root)
+        mod = root / "FFBBP/Foundations/Structural.lean"
+        mod.write_bytes(mod.read_bytes() + b" ")
+        with self.assertRaisesRegex(ValueError, "Integrated proof sources"):
+            env.reconcile(root, "", root / "unused.txt")
+        result = subprocess.run([sys.executable, "-E", "-s", "-B", str(validators / "check_batch12_45a_integration.py")],
+                                cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"Integrated proof sources differ", result.stdout)
+
+    def test_complete_metadata_bytes(self):
+        root, names = self.live_copy()
+        for name in kit.REVIEW_FILES:
+            with self.subTest(path=name):
+                baseline = kit.reviewed_bytes(name)
+                (root / name).write_bytes(baseline + b" ")
+                with self.assertRaisesRegex(ValueError, "reviewed input"):
+                    kit.check_checkout(root, self.trees["strict"], names)
+                (root / name).write_bytes(baseline)
+
+    def test_statement_scope_changes(self):
+        root, names = self.live_copy()
+        name = kit.REGISTER + "BATCH12_46_STATEMENT_RECONCILIATION.json"
+        for field, altered in (("analytical_head", "0" * 40), ("status", "UNVERIFIED"),
+                               ("remaining_primary_residuals", ["outstanding"]), ("retained_boundaries", [])):
+            with self.subTest(field=field):
+                reg = json.loads(kit.reviewed_bytes(name))
+                reg[field] = altered
+                (root / name).write_text(json.dumps(reg))
+                with self.assertRaisesRegex(ValueError, "reviewed input"):
+                    kit.check_checkout(root, self.trees["strict"], names)
+
+    def test_ledger_qualifications(self):
+        ledger = copy.deepcopy(self.ledger)
+        ledger["limitations"] = []
+        with self.assertRaisesRegex(ValueError, "reconciliation ledger"):
+            kit.check_metadata(self.meta, ledger, **self.trees)
+
+    def test_all_recorded_license_blobs(self):
+        for key in self.meta["source_license_observations"]:
+            with self.subTest(key=key):
+                meta = copy.deepcopy(self.meta)
+                meta["source_license_observations"][key]["license_sha"] = "0" * 40
+                with self.assertRaisesRegex(ValueError, "license"):
+                    kit.dependencies(meta, **self.trees)
+
+    def test_whole_capture_identity(self):
+        for index, role in enumerate(kit.ROLES):
+            with self.subTest(role=role):
+                meta = copy.deepcopy(self.meta)
+                meta["archives"][index]["digest"] = "sha256:" + "0" * 64
+                with self.assertRaisesRegex(ValueError, "archive identity"):
+                    kit.check_metadata(meta, self.ledger, **self.trees)
+                with self.assertRaisesRegex(ValueError, "archive identity"):
+                    kit.archives(Path("."), meta, b"")
+
+    def test_older_job_identity_even_with_equivalent_sources(self):
+        for index in (3, 4):
+            for field in ("job", "artifact", "head"):
+                with self.subTest(role=kit.ROLES[index], field=field):
+                    meta = copy.deepcopy(self.meta)
+                    entry = meta["archives"][index]
+                    if field == "job":
+                        entry["jobs"][0]["id"] = 1
+                    elif field == "head":
+                        entry["head"] = meta["archives"][7-index]["head"]
+                    else:
+                        entry[field] = 2
+                    with self.assertRaisesRegex(ValueError, "archive identity"):
+                        kit.check_metadata(meta, self.ledger, **self.trees)
 
     def test_changed_tree_digest(self):
         with self.assertRaisesRegex(ValueError, "listing digest"):

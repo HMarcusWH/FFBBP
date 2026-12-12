@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from BATCH12_36_CHECK_ENVIRONMENT import read_environment, source_entries
+from BATCH12_36_CHECK_ENVIRONMENT import check_proof_sources, read_environment, source_entries
 
 ROOT = Path(".")
 prefix = "FFBBP.ResidualFiniteReview."
@@ -118,6 +118,7 @@ def inventory(path):
     rows, modules = read_environment(Path(path).read_text())
     return set(modules), {r["name"]: r for r in rows}
 
+check_proof_sources(ROOT)
 old_root, sep, body = (ROOT / "FFBBP.lean").read_bytes().partition(marker)
 if sep != marker or git_blob(old_root) != expected_root_blob:
     raise SystemExit("Previous root bytes changed")
