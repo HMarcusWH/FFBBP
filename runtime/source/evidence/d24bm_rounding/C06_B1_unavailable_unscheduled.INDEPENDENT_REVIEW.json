@@ -1,0 +1,180 @@
+{
+  "actual_source_binary64_input_minus_1_3_exact": "-1/54043195528445952",
+  "case": "C06_B1_unavailable_unscheduled",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "global_IEEE_libm_SciPy_correct_rounding_or_full_source_DAG_proved": false,
+  "independent_192bit_exp_intervals_nested_inside_producer": true,
+  "independent_dyadic_exp_probes": 12,
+  "inherited_independent_source_real_enclosures_reused_not_full_DAG_proof": true,
+  "max_combined_relative_error_upper_exact": "190173810430569557190656180437/105531427583898055692494170332665939643023147",
+  "max_math_exp_error_upper_ulps_exact": "10708196697903497308469/23283064365386962890625",
+  "new_posterior_count_TV_error_transport_proved": false,
+  "original_observations_unchanged": true,
+  "reviewed_paths": 16,
+  "schema": "FFBBP_D24BM_READ_ONLY_INDEPENDENT_REVIEW_V1",
+  "selected_source_paths": [
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "relative_upper_exact": "102089183424128079283641739471/70069595007015953932797713310106003122067249"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "relative_upper_exact": "278061647748646055346045552613/198848337253862834828201228710599233752168475"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "relative_upper_exact": "246685513443655095773027073309/143261596528176129389481823307258043397341923"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "relative_upper_exact": "691964659553921404900563220451/443517442271385426925347872454840845380356125"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "relative_upper_exact": "41997788108254462944721452949/35844108418009615085119236289234345730818155"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "relative_upper_exact": "4313331034412206240864968589/2900318375891410076098526808120842036404339"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "relative_upper_exact": "5513324444987035298788408733/3551822455758946725918282546594165435794019"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "relative_upper_exact": "190173810430569557190656180437/105531427583898055692494170332665939643023147"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "relative_upper_exact": "15071741055027932974627555441/11301697128606585116399979307497591730730895"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "relative_upper_exact": "23865266622000752400264755971/18952071777733013391612717590227128863261949"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "relative_upper_exact": "5387632359857953428607963637/3765663513589336610547339845167392529477131"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "relative_upper_exact": "59260127678793865355353212249/46631825708387800175680134309224540563487399"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "relative_upper_exact": "24096127226875061531709370383/19521557410566274156721332689734733640404977"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "relative_upper_exact": "107131208417519515494259246687/75188134036521123441181786501595356770974113"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "relative_upper_exact": "133730820066551866311929800779/107551247316198743124870430285822003001907125"
+    },
+    {
+      "independent_reference_enclosed": true,
+      "key": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "relative_upper_exact": "196426103158705622581871468361/118353812351180955725053976310458876188598455"
+    }
+  ],
+  "source_native_recomputed_reverse_association": true,
+  "status": "PASS_SCOPED_APOSTERIORI_FIXED_POINTS_ONLY"
+}

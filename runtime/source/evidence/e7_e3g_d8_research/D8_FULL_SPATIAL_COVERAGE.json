@@ -1,0 +1,78 @@
+{
+  "T2_spatial_source_probabilities_certified": 306788,
+  "T2_transition_arcs_enumerated": 1153156,
+  "all_1153156_source_transition_arcs_arithmetic_certified": false,
+  "all_distinct_T2_spatial_rows_certified_for_these_parents": 86740,
+  "all_reachable_first_parents_spatial_conditionals_enclosed_at_emitted_W": true,
+  "claim": "SOFT_ONLY",
+  "continuous_W_quadrature_bias_certified": false,
+  "decision": "ABSTAIN_COMPONENT_SWAP_IS_NOT_POSTERIOR_CERTIFICATION",
+  "evidence_numerators_denominator_ratio_certified": false,
+  "ideal_exact_product_spatial_replacement_T2_row_L1_error_upper_display": 2.4623307146105816e-16,
+  "ideal_exact_product_spatial_replacement_T2_row_L1_error_upper_exact": "112446163121970882516331210635145045090415676297932908292956988003277928190375647371230209286927519739716054728718810925998331662065413342512471388721009689371758297707173518158125/456665558589493896110153499983019370954942056268270302274323960914877726509291518408215851665986798647212860080768573914128941251587044485409312239969073714404156270843828304637064349415865581568",
+  "max_selected_janossy_abs_error_at_emitted_W_exact": "1026395805420851411750682266453489/512000000000000000000000000000000000000000000000000",
+  "max_selected_transition_abs_error_at_emitted_W_exact": "23042466688792736899435869196439079035088438702870475240817220578754767895014597/485529272306485650078971942662315707344523587971302689464619663874467430385337870092310493003776",
+  "max_spatial_row_L1_error_upper_exact": "355628912876581485909197010711264738813193006120422350456528965725198587110517010517332644796038023/1444277613751914164999552615468369131726156015007985811722113762898328570007792830173698994294318329345666231304192",
+  "max_spatial_row_mass_deviation_exact": "11/72057594037927936",
+  "max_spatial_single_probability_error_upper_exact": "12627567731801048284182381109101646866187863635523/85014545356604098824138451714031311632338257748705256897303805952",
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "parent_release_D7_sha256": "65efb790c6578da330600096c1a31628c11e1e7dfdeac65f44ef8be356101e1c",
+  "parents_checked": 1058,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "quantile_source_error_included": false,
+  "real_world_group_or_field_classification_authorized": false,
+  "schema": "FFBBP_E7_E3G_D8_FULL_FIRST_PARENT_SPATIAL_COVERAGE_V1",
+  "selected_T2_Gaussian_Poisson_Janossy_checks": 3174,
+  "selected_full_transition_probability_checks": 3174,
+  "shards": [
+    [
+      0,
+      128
+    ],
+    [
+      128,
+      256
+    ],
+    [
+      256,
+      384
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      512,
+      640
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      768,
+      896
+    ],
+    [
+      896,
+      1024
+    ],
+    [
+      1024,
+      1058
+    ]
+  ],
+  "source_T2_grid_enumerated_unpruned": true,
+  "source_binary_rational_nonspatial_mass_caps": {
+    "conditional_extent_mass_upper_exact": "18014398509481985/18014398509481984",
+    "field_mass_upper_exact": "18014398509481985/18014398509481984",
+    "group_event_mass_upper_exact": "18014398509481985/18014398509481984",
+    "nonspatial_exact_product_mass_cap": "948568795032094588846768514862772356933916030676530308901106199660038528511770625/948568795032094272909893509191171341133987714380927500611236528192824358010355712",
+    "population_mass_upper_exact": "9007199254740993/9007199254740992",
+    "structural_shapes": 11
+  },
+  "source_float_products_and_collision_summations_error_included": false,
+  "source_full_Gaussian_Poisson_likelihood_error_included": false,
+  "two_live_entity_spatial_rows": 67712
+}

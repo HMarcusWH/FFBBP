@@ -1,0 +1,12 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_DIAGNOSTIC_ONLY",
+  "independent_of_D17_integral_implementation": true,
+  "not_a_proof_or_source_calibration": true,
+  "quadrature_order_results": {
+    "2": 0.00012092169873325129,
+    "3": 0.00012092178330998442,
+    "4": 0.00012092178313649438
+  },
+  "schema": "FFBBP_D17_INDEPENDENT_GAUSS_JACOBI_FULL_LATE_PAIR_NUMERIC_V1"
+}

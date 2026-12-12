@@ -1,0 +1,18 @@
+{
+  "alternate_48_shift_seven_stirling_term_enclosure_verified": true,
+  "bounded_witnesses_checked": 10,
+  "case": "C06_B1_unavailable_unscheduled",
+  "independent_uniform_width_formula_verified": true,
+  "native_samples_outside_tiny_real_math_interval": 10,
+  "original_B001_B068_new_full_acceptances": 0,
+  "original_native_history_gate": "NUMERIC_INCONCLUSIVE",
+  "schema": "FFBBP_D24BT_PHASE3_SEPARATE_COARSE_BINET_REVIEW_V1",
+  "source_owners_sha256": {
+    "evidence/e7_e3g_d24r_research/D24R_PREREGISTERED_PROTOCOL.json": "fe98a55b5e6b3603d033b03ff2fc39235ad05010c4e95b901a9567f626f782a0",
+    "ffbbp/continuous_influence.py": "ebfb7c2b1e5447b883cf9d3e5cb11f5969a2b212d5a6401f5dbbeac17c6b6adc",
+    "ffbbp/d24bo_uniform_beta_gamma.py": "ae3bee37af39881a868e9ad11bad70b512cc6a5613c4d56273d3195e244487dc",
+    "ffbbp/d24bt_phase2_beta_shape_transport.py": "4c056d3585c466aa1108662321d683eb6000508b6826e7627d8e939ae7d475c0"
+  },
+  "status": "PASS_SCOPED_ONLY",
+  "whole_source_native_lgamma_log1p_error_proved": false
+}

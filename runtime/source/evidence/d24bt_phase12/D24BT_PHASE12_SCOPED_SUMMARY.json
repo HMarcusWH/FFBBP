@@ -1,0 +1,44 @@
+{
+  "all_B001_B068_new_full_exits": 0,
+  "case_outcomes": {
+    "C06_B1_unavailable_unscheduled": {
+      "144bit_independent_case_review": "PASS_SCOPED_ONLY",
+      "active_relaxed_count_and_endpoint": [
+        2,
+        "UPPER"
+      ],
+      "refined_mass_interval": [
+        "107568126622139653769013399376082947/170141183460469231731687303715884105728",
+        "422140573617224775847657508424497189/340282366920938463463374607431768211456"
+      ],
+      "strict_outward_17dp_TV_upper": "0.07046260866196899"
+    },
+    "C08_B1_shift_minus025": {
+      "144bit_independent_case_review": "PASS_SCOPED_ONLY",
+      "active_relaxed_count_and_endpoint": [
+        2,
+        "UPPER"
+      ],
+      "refined_mass_interval": [
+        "347129123883708171819401109661051/10633823966279326983230456482242756608",
+        "14621799759971552807845168863197363/170141183460469231731687303715884105728"
+      ],
+      "strict_outward_17dp_TV_upper": "0.20153120640966581"
+    }
+  },
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "full_dev50_expensive_D24AX_BE_BF_regressions_freshly_completed": false,
+  "github_lean_or_publication": false,
+  "independent_cases_reviewed": 2,
+  "original_10_history_extremal_box_joint_realisability_proved": false,
+  "original_native_SciPy_libm_fsum_betaincinv_rounding_proved": false,
+  "original_native_history_numeric_gate": "NUMERIC_INCONCLUSIVE",
+  "parent_joint_weight_cells": 64,
+  "real_world_source_causal_actor_security_or_operational_authority": false,
+  "schema": "FFBBP_D24BT_PHASE12_SCOPED_SUMMARY_V1",
+  "shared_child_Beta_coordinate_count": 2,
+  "source_factor_lemmas_not_reproved": true,
+  "survivor_masks_retained_per_source_path": 2,
+  "target_history": "2_births_one_survive_no_late"
+}

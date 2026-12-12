@@ -1,0 +1,73 @@
+{
+  "branch_ledger": "release/R01_BRANCH_DISPOSITIONS.json",
+  "candidate": "FFBBP_R01_RECONCILED_NATIVE_BASELINE_2026-11-12_R1",
+  "current_status_policy": "Historical receipt scopes are not transferred. New receipts accompany this exact checkpoint and environment.",
+  "date": "2026-11-12",
+  "environment": {
+    "archived_evaluator_lock": "release/U08_TRACKEVAL_SOURCE_LOCK.json",
+    "compatibility_rule": "Retain existing dedicated native-process admission and D24AQ isolated test partition.",
+    "graph_lock": "release/U08B_NATIVE_GRAPH_LOCK.json",
+    "native_tracker_lock": "release/U08C_BYTETRACK_NATIVE_LOCK.json"
+  },
+  "full_programme_accepted": false,
+  "guard": {
+    "backlog": "release/FULL_BACKLOG_CANONICAL.json",
+    "entrypoint": "tools/p0_release_coverage_guard.py",
+    "expected_result": "DENY_FULL_RELEASE",
+    "register": "release/P0_ACCEPTANCE_REGISTER.json"
+  },
+  "historical_registers_preserved": true,
+  "next_capability_gap": "Admitted raw-image execution through a genuine selected trained detector checkpoint; not more ByteTrack dependency reconstruction.",
+  "operator": {
+    "class": "ProfileBroker",
+    "cli_or_service": "scripts/u08b_serve.py",
+    "module": "ffbbp.u08b_profile_broker",
+    "scope": "Trusted local two-profile routing, not posterior fusion or malicious-worker isolation"
+  },
+  "profiles": [
+    {
+      "capability_status": "BOUNDED_SYNTHETIC_SERVICE",
+      "contract": "docs/U04_PRODUCT_MIGRATION_AND_RECOVERY.md",
+      "name": "R8_FUNCTIONAL_MIXTURE",
+      "owner": "ffbbp.p1p2_r81_transaction",
+      "service": "ffbbp.u04_service"
+    },
+    {
+      "capability_status": "BOUNDED_CO_OWNER",
+      "contract": "docs/U08_A_NATIVE_COMPARATOR_AND_DURABLE_CO_CONTRACT.md",
+      "name": "U07_FINITE_CELL_CO",
+      "owner": "ffbbp.u08_co_journal"
+    },
+    {
+      "capability_status": "LOCAL_COMPARATOR_NOT_POSTERIOR",
+      "entrypoint": "scripts/r01_mot_campaign.py",
+      "intake": "ffbbp.r01_mot_intake_bridge",
+      "name": "PUBLIC_MOT_NATIVE_BYTETRACK",
+      "tracker": "ffbbp.u08c_bytetrack"
+    },
+    {
+      "capability_status": "ARCHIVED_OR_SYNTHETIC_EVALUATION_ONLY",
+      "contract": "docs/U08_NATIVE_MOT_EVALUATION_AND_TRUTH_BOUNDARY.md",
+      "entrypoint": "scripts/u08_evaluation_campaign.py",
+      "name": "ARCHIVED_MOT_OUTPUT_EVALUATION"
+    }
+  ],
+  "qualification_open": [
+    "Genuine time-dependent GPyTorch integration",
+    "Trained/useful temporal graph proposals and matched-resource qualification",
+    "Raw-image detector/ReID/pose and remaining comparator paths",
+    "Physical clock/geometry/noise calibration",
+    "Delegated host, concurrency and independent trust",
+    "Independent science and privacy/security",
+    "Final agreed-portfolio acceptance"
+  ],
+  "raw_image_detector_executed": false,
+  "schema": "FFBBP_R01_CURRENT_PRODUCT_INDEX_V1",
+  "selected_base": {
+    "archive_sha256": "5678d04ca5f2715696ed6ef576e8ae78b113b267d52d00f7d9f1bb58f05fb7ee",
+    "files": 2860,
+    "kind": "U08C_SEVEN_SEQUENCE"
+  },
+  "source_map": "External SOURCE_MAP.json in the complete checkpoint; covers this index too.",
+  "start_here": "START_HERE_R01.md"
+}

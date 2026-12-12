@@ -1,0 +1,34 @@
+{
+  "b15_original_gate": "NOT_MET",
+  "budget_qualification": "NOT_RUN",
+  "checkpoint_date": "2026-10-10",
+  "each_posterior_field_mean_interval_width_max": "1.0",
+  "evidence_interval_width_max": "0.001",
+  "formal_transcendental_lemmas": "NOT_MACHINE_PROVED",
+  "frozen_parent": "FROZEN_B15_ORIGINAL.zip",
+  "gaussian_ar1_prior": {
+    "ar": 0.35,
+    "drift": 0.05,
+    "mean": 0.1,
+    "process_variance": 0.7,
+    "variance": 0.8
+  },
+  "model_digest": "7004149342c03dd395ed30a35775576553ff9c091c1f0fedb90e610e9a9aa885",
+  "model_horizon_scans": 3,
+  "observations": [
+    [
+      -0.2
+    ],
+    [
+      0.4
+    ],
+    [
+      -0.1
+    ]
+  ],
+  "parent_sha256": "76989a94240df4d4a66cdab36397b014f111d4835533f6454918b5022f18e337",
+  "physical_states": 2,
+  "precommitted_budget_leaves": 12000,
+  "relative_physical_coupling": "1.0",
+  "scientific_identifiability": "NOT_ESTABLISHED"
+}

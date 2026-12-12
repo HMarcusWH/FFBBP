@@ -1,0 +1,148 @@
+{
+  "any_valid_contract_grants_source_or_inference_rights": false,
+  "current_implemented_entrypoint": "P1_C1_LOCAL_BUILTIN_SYNTHETIC_FIXTURE",
+  "default_result": "DENY_UNIMPLEMENTED_OR_UNQUALIFIED",
+  "job_request_required": [
+    "schema",
+    "request_id",
+    "profile_id",
+    "model_digest",
+    "source_revision_ids",
+    "partition",
+    "requested_quantities",
+    "budget_ref",
+    "claim_scope",
+    "idempotency_key"
+  ],
+  "portfolio_sha256": "4ea1686bc8c9eaafa1be85f505779c22177d8b2f5fec275b01f8a72bc0bcb87d",
+  "response_required": [
+    "schema",
+    "job_id",
+    "profile_id",
+    "model_digest",
+    "source_revision_ids",
+    "generation",
+    "posterior_scope",
+    "numerical_status",
+    "claim_ceiling",
+    "refusal_reason",
+    "superseded_by"
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/v1/jobs",
+      "required_controls": [
+        "AUTH",
+        "MODEL_PIN",
+        "PARTITION",
+        "BUDGET",
+        "IDEMPOTENCY"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}",
+      "required_controls": [
+        "AUTH",
+        "SCOPE",
+        "REVISION"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/jobs/{job_id}/cancel",
+      "required_controls": [
+        "AUTH",
+        "GRANT",
+        "CANCEL_FENCE"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/posterior",
+      "required_controls": [
+        "AUTH",
+        "MODEL_PIN",
+        "FULL_SOFT_POSTERIOR",
+        "NUMERICAL_STATUS"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/{source_id}/corrections",
+      "required_controls": [
+        "AUTH",
+        "SOURCE_REVISION",
+        "PROPAGATED_INVALIDATION"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/{source_id}/withdraw",
+      "required_controls": [
+        "AUTH",
+        "RIGHTS",
+        "CORRECTION_REPLAY"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/{source_id}/return",
+      "required_controls": [
+        "AUTH",
+        "NEW_REVISION",
+        "FACTOR_IDEMPOTENCE"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/replay",
+      "required_controls": [
+        "AUTH",
+        "MODEL_PIN",
+        "REPLAY_WINDOW"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/claims",
+      "required_controls": [
+        "AUTH",
+        "CLAIM_AUTHORITY",
+        "REFUSAL"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/evidence",
+      "required_controls": [
+        "AUTH",
+        "SOURCE_PROVENANCE",
+        "INDEPENDENT_CHECK"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profiles",
+      "required_controls": [
+        "AUTH",
+        "PROFILE_SCOPE",
+        "NONPROMOTION"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "schema": "FFBBP_P1_C2_API_TARGET_V1",
+  "status": "INTERFACE_SPEC_ONLY_NO_AUTHENTICATED_PRODUCTION_SERVICE"
+}

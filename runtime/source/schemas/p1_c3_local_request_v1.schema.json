@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ffbbp:p1:c3:synthetic-local-request:1",
+  "title": "FFBBP P1-C3 authenticated local synthetic job creation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "idempotency_key", "profile_id", "model_digest", "source_class", "partition", "fixture_id", "requested_quantities", "budget", "claim_scope"],
+  "properties": {
+    "schema": {"const": "FFBBP_P1_C3_SYNTHETIC_JOB_REQUEST_V1"},
+    "request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"},
+    "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"},
+    "profile_id": {"const": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1"},
+    "model_digest": {"const": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95"},
+    "source_class": {"const": "SYNTHETIC"},
+    "partition": {"const": "RESEARCH"},
+    "fixture_id": {"const": "C3_PUBLIC_SYNTHETIC_SEVEN_REVISION_V1"},
+    "requested_quantities": {"const": ["full_soft_posterior", "factor_provenance", "independent_verification"]},
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_native_events", "deadline_ns"],
+      "properties": {
+        "max_native_events": {"const": 7},
+        "deadline_ns": {"type": "integer", "minimum": 0}
+      }
+    },
+    "claim_scope": {"const": "PRIVATE_SOFT_ONLY_ABSTAIN"}
+  },
+  "$defs": {
+    "mutation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "request_id", "idempotency_key", "job_id", "step", "expected_generation"],
+      "properties": {
+        "schema": {"const": "FFBBP_P1_C3_MUTATION_REQUEST_V1"},
+        "request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"},
+        "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"},
+        "job_id": {"type": "string", "pattern": "^job-[0-9a-f]{32}$"},
+        "step": {"enum": ["HG_INIT", "C_INIT", "O_INIT", "CC_INIT", "CORRECT_CC", "WITHDRAW_C", "RETURN_C"]},
+        "expected_generation": {"type": "integer", "minimum": 0, "maximum": 6}
+      }
+    }
+  }
+}

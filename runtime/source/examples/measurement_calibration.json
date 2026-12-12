@@ -1,0 +1,24 @@
+{
+  "clock_offset": -10.0,
+  "clock_uncertainty": 0.01,
+  "covariance": [
+    [
+      0.02
+    ]
+  ],
+  "id": "synthetic-known-affine-v1",
+  "input_units": "synthetic-raw-unit",
+  "matrix": [
+    [
+      1.2
+    ]
+  ],
+  "max_clock_uncertainty": 0.05,
+  "offset": [
+    -0.1
+  ],
+  "output_units": "calibrated",
+  "partition": "TRAIN",
+  "source_id": "synthetic-csv",
+  "source_sha256": "59c5cdbf2df15823e45b5ad29c16f20027981a26f8841c7f39a1ce5a41e10081"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "FFBBP_P1_C4B_CGROUP_HOST_POLICY_V1",
+  "profile_id": "P1_C4B_LINUX_CGROUP_V2_TRUSTED_SYNTHETIC_ONLY",
+  "inherits": "P1_C4_LINUX_TRUSTED_SYNTHETIC_PROCESS_V1",
+  "admitted_profile": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+  "required_controllers": ["cpu", "memory", "pids"],
+  "cpu_quota_us": 100000,
+  "cpu_period_us": 100000,
+  "memory_max_bytes": 3221225472,
+  "pids_max": 32,
+  "cpu_time_us_sampled_ceiling": 250000000,
+  "settle_timeout_s": 5.0,
+  "source_class": "SYNTHETIC",
+  "real_source_permissions": 0,
+  "allow_c4_per_process_fallback": false,
+  "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+  "qualification": "NOT_QUALIFIED_HOST_REQUIRED",
+  "not_provided": ["malicious-code-confinement", "separate-user-namespace", "mount-pid-network-namespace", "egress-policy", "external-custody", "hardware-trusted-time", "physical-sensor-calibration", "multitenant-isolation"]
+}

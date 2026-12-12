@@ -1,0 +1,5 @@
+{
+  "inference_sha256": "dcd4dbb95516693522dfa261be2ada97ab1e3cc9a03791d70cba13edb804e300",
+  "oracle_never_read_during_inference": true,
+  "schema": "FFBBP_E7_S8_E_INFERENCE_HASH_SEAL_V1"
+}

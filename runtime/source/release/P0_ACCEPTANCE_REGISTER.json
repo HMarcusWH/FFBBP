@@ -1,0 +1,930 @@
+{
+  "architecture_gates": {
+    "E0": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E1": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E2": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E3": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E4": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E5": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E6": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E7": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E8": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "E9": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    }
+  },
+  "backlog_file_sha256": "6766bd1b3507e4e67e5ce59b28f0f0233e8a9ae134e64b50ef04a74e1f0a00a9",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "date": "2026-10-28",
+  "mathematical_obligations": {
+    "M01": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M02": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M03": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M04": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M05": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M06": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M07": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M08": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M09": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M10": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M11": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M12": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M13": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "M14": {
+      "evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    }
+  },
+  "note": "Intentional fail-closed initial state. Scoped P0 evidence does not establish complete task or full release acceptance.",
+  "original_68": 68,
+  "package_id": "FFBBP-FULL-PLAN-20261028-R1",
+  "profiles": {
+    "C_OVERDISPERSED_LGCP": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "C_POISSON_MARKED": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "EXTERNAL_SCIENTIFIC": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "G_CONTINUOUS_W": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "G_DYNAMIC_POPULATION": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "H_CONTINUOUS_TPMBM": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "H_EXTENDED_TARGET": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "H_FINITE_MULTI_SENSOR": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "O_LINEAR_GAUSSIAN": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "O_NONLINEAR_NON_GAUSSIAN": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "PERCEPTION_NATIVE": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "PRIVACY_CKKS_DP": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "REMOTE_HOST": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    }
+  },
+  "schema": "FFBBP_P0_FINAL_RELEASE_ACCEPTANCE_REGISTER_V1",
+  "supplements": 6,
+  "tasks": {
+    "B001": {
+      "accepted_in": null,
+      "implementation_evidence": [
+        "P0-N33 cold reconstruction: 19 SHA-pinned parents, 2,012 files; limited to selected N33 source"
+      ],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B002": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B003": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B004": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B005": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B006": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B007": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B008": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B009": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B010": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B011": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B012": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B013": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B014": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B015": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B016": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B017": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B018": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B019": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B020": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B021": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B022": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B023": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B024": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B025": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B026": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B027": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B028": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B029": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B030": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B031": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B032": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B033": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B034": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B035": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B036": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B037": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B038": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B039": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B040": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B041": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B042": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B043": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B044": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B045": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B046": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B047": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B048": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B049": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B050": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B051": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B052": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B053": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B054": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B055": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B056": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B057": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B058": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B059": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B060": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B061": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B062": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B063": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B064": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B065": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B066": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B067": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "B068": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "F001": {
+      "accepted_in": null,
+      "implementation_evidence": [
+        "Selected N33 source locked; branch-reconciliation candidates inventoried; dispositions not yet completed"
+      ],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "F002": {
+      "accepted_in": null,
+      "implementation_evidence": [
+        "Retrospective complete-coordinate verifier passes for two historical generations; NOT wired into future live commits"
+      ],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "F003": {
+      "accepted_in": null,
+      "implementation_evidence": [
+        "Fresh selected test groups: 220/220; full inherited dev50 2,423-test suite still pending"
+      ],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "F004": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "F005": {
+      "accepted_in": null,
+      "implementation_evidence": [
+        "P0 fail-closed all68/E/M/F guard exists; whole-programme evidence incomplete"
+      ],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    },
+    "F006": {
+      "accepted_in": null,
+      "implementation_evidence": [],
+      "independent_reviewer": null,
+      "limitations": [
+        "Full task is not accepted by prior scoped receipts or this P0 work."
+      ],
+      "qualification_evidence": [],
+      "status": "OPEN_UNQUALIFIED"
+    }
+  }
+}

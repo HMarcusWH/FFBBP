@@ -1,0 +1,46 @@
+[
+  {
+    "epoch": 0,
+    "epoch_id": "physical_epoch:0",
+    "event_time": 0.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b017-example-0",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "0c78235e1a380587e901db9f0b4e01a8616bea0a10a13ee08b6bfe0639fefd1a",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "epoch": 1,
+    "epoch_id": "physical_epoch:1",
+    "event_time": 1.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b017-example-1",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "1a3d8d9696cfc1d3b11727e59c29f4dd5c3d4d71946c8acbeabf366469e5b875",
+        "status": "ACTIVE"
+      }
+    ]
+  }
+]

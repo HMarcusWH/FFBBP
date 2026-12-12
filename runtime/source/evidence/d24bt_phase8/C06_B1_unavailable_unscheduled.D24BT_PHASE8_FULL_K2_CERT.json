@@ -1,0 +1,132 @@
+{
+  "Beta_child_cells_jointly_normalized_via_exact_simplex": true,
+  "Phase7_all_W_mass": {
+    "lower_exact": "2400019324355662325332059575963/5192296858534827628530496329220096",
+    "upper_exact": "31516075177722718265923501149221/2596148429267413814265248164610048"
+  },
+  "Phase8_full_path_cell_integrated_mass": {
+    "lower_exact": "5957466292320707417130414998595/5192296858534827628530496329220096",
+    "upper_exact": "14231626804010333390741558777387/2596148429267413814265248164610048"
+  },
+  "Phase8_intersection_with_inherited_Phase1": {
+    "lower_exact": "545718282850352761336358232198524677/340282366920938463463374607431768211456",
+    "upper_exact": "1319542918202031726185495930632287371/340282366920938463463374607431768211456"
+  },
+  "Phase8_strict_lower_improvement": true,
+  "Phase8_strict_upper_improvement": true,
+  "case": "C06_B1_unavailable_unscheduled",
+  "child_cell_count_per_parent": 16,
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "field_pair_contributions": {
+    "0,0": {
+      "mass": {
+        "lower_exact": "350894546466822804302643383221/649037107316853453566312041152512",
+        "upper_exact": "7335628013355333767823342045601/2596148429267413814265248164610048"
+      },
+      "path_count": 1024
+    },
+    "0,1": {
+      "mass": {
+        "lower_exact": "328023481854392396599839765773/2596148429267413814265248164610048",
+        "upper_exact": "1474347055560161379357910194481/2596148429267413814265248164610048"
+      },
+      "path_count": 1024
+    },
+    "1,0": {
+      "mass": {
+        "lower_exact": "522643942535405957966059121081/5192296858534827628530496329220096",
+        "upper_exact": "2559714673995000786517365252245/5192296858534827628530496329220096"
+      },
+      "path_count": 1024
+    },
+    "1,1": {
+      "mass": {
+        "lower_exact": "246452376792741778942941160025/649037107316853453566312041152512",
+        "upper_exact": "8283588796194675700603247822365/5192296858534827628530496329220096"
+      },
+      "path_count": 1024
+    }
+  },
+  "four_representative_path_crosscheck": {
+    "0,0": {
+      "intersection": {
+        "lower_exact": "12954955604967650574998587/2596148429267413814265248164610048",
+        "upper_exact": "151970288339759145792096489/5192296858534827628530496329220096"
+      },
+      "new_grid_mass": {
+        "lower_exact": "12954955604967650574998587/2596148429267413814265248164610048",
+        "upper_exact": "151970288339759145792096489/5192296858534827628530496329220096"
+      },
+      "old_path_mass": {
+        "lower_exact": "2352162646021260695552393/1298074214633706907132624082305024",
+        "upper_exact": "398614472278589625217042465/5192296858534827628530496329220096"
+      }
+    },
+    "0,1": {
+      "intersection": {
+        "lower_exact": "6053181368475020675421929/5192296858534827628530496329220096",
+        "upper_exact": "7559420159066148465787425/1298074214633706907132624082305024"
+      },
+      "new_grid_mass": {
+        "lower_exact": "6053181368475020675421929/5192296858534827628530496329220096",
+        "upper_exact": "7559420159066148465787425/1298074214633706907132624082305024"
+      },
+      "old_path_mass": {
+        "lower_exact": "2299350696037397164645139/5192296858534827628530496329220096",
+        "upper_exact": "37379127517462559483623349/2596148429267413814265248164610048"
+      }
+    },
+    "1,0": {
+      "intersection": {
+        "lower_exact": "4946966475483560387781901/5192296858534827628530496329220096",
+        "upper_exact": "27096503465268645931925519/5192296858534827628530496329220096"
+      },
+      "new_grid_mass": {
+        "lower_exact": "4946966475483560387781901/5192296858534827628530496329220096",
+        "upper_exact": "27096503465268645931925519/5192296858534827628530496329220096"
+      },
+      "old_path_mass": {
+        "lower_exact": "991641704743049035886161/2596148429267413814265248164610048",
+        "upper_exact": "15796135050850696341044427/1298074214633706907132624082305024"
+      }
+    },
+    "1,1": {
+      "intersection": {
+        "lower_exact": "290155892836785454622341/81129638414606681695789005144064",
+        "upper_exact": "86366833371111341046905083/5192296858534827628530496329220096"
+      },
+      "new_grid_mass": {
+        "lower_exact": "290155892836785454622341/81129638414606681695789005144064",
+        "upper_exact": "86366833371111341046905083/5192296858534827628530496329220096"
+      },
+      "old_path_mass": {
+        "lower_exact": "3877507446821398529421225/2596148429267413814265248164610048",
+        "upper_exact": "189599376812959813319708421/5192296858534827628530496329220096"
+      }
+    }
+  },
+  "full_original_ten_history_joint_posterior_certified": false,
+  "history": "2_births_two_survive_no_late",
+  "inherited_CDF_endpoint_monotonicity_and_density_lemmas_not_reproved": true,
+  "native_math_fsum_libm_lgamma_betaincinv_numeric_error_proved": false,
+  "new_full_parent_CDF_grid_integrated_paths": 4096,
+  "no_real_world_causal_actor_operational_public_authority": true,
+  "number_paths_strictly_tightened_lower": 4096,
+  "number_paths_strictly_tightened_upper": 4096,
+  "original_B001_B068_full_exits_newly_accepted": 0,
+  "original_full_k2_s2_source_discrete_path_count": 4096,
+  "parent_cell_count_per_path": 64,
+  "parent_child_cell_pair_count_per_path": 1024,
+  "parent_dependent_child_Beta_CDF_masses_retained": true,
+  "path_specific_structural_factors_retained": true,
+  "raw_group_row_sum_exact": "18014398509481985/18014398509481984",
+  "reused_new_factor_signatures": 256,
+  "reused_old_factor_signatures": 64,
+  "schema": "FFBBP_D24BT_PHASE8_FULL_4096_SOURCE_K2_BETA_CELL_TRANSPORT_V1",
+  "source_Beta_probability_simplex_solutions": 32768,
+  "source_Wfree_count_TV_ceilings_unchanged": "0.14050131440316804",
+  "source_factor_enclosure_evaluations": 8192,
+  "source_native_numeric_gate": "NUMERIC_INCONCLUSIVE",
+  "total_conceptual_parent_child_path_cells": 4194304
+}

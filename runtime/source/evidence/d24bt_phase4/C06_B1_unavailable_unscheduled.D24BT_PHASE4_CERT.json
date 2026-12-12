@@ -1,0 +1,342 @@
+{
+  "Janossy_witnesses": 10,
+  "case": "C06_B1_unavailable_unscheduled",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "complete_original_k2_beta_integral_newly_proved": false,
+  "joint_spatial_witnesses": 8,
+  "max_observed_pointwise_Janossy_interval_width_exact": "5/730750818665451459101842416358141509827966271488",
+  "max_observed_pointwise_spatial_interval_width_exact": "1/365375409332725729550921208179070754913983135744",
+  "native_libm_error_bound_proved": false,
+  "original_B001_B068_full_exits_newly_accepted": 0,
+  "original_Wfree_count_TV_upper_unchanged": "0.14050131440316804",
+  "original_native_history_numeric_gate": "NUMERIC_INCONCLUSIVE",
+  "original_ten_history_native_error_composed": false,
+  "real_source_calibration_actor_or_operational_authority": false,
+  "reference_precision_bits": 160,
+  "schema": "FFBBP_D24BT_PHASE4_POINTWISE_ORIGINAL_FACTORS_V1",
+  "scientific_scope": "CONTROLLED_POINTWISE_BINARY64_LITERAL_EXACT_REAL_SPATIAL_AND_JANOSSY_ONLY",
+  "source_factors_uniformly_enclosed_over_all_W": false,
+  "source_protocol_SHA256": "fe98a55b5e6b3603d033b03ff2fc39235ad05010c4e95b901a9567f626f782a0",
+  "witness_count": 10,
+  "witnesses": [
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "12786488081734470601223375142976804195745809603/91343852333181432387730302044767688728495783936",
+        "102291904653875764809787001143814433565966476829/730750818665451459101842416358141509827966271488"
+      ],
+      "epoch": 0,
+      "extents": [],
+      "field": 0,
+      "joint_spatial_exact_real_interval": null,
+      "key": "T0_NULL",
+      "original_native_Janossy_point_diagnostic": "0.13998192275814134",
+      "partition": [],
+      "selected_source_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "sites": [],
+      "spatial_row_sum_encloses_1": null,
+      "target_count": 0
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "1141341442208919802375182113535044266435937061841/1461501637330902918203684832716283019655932542976",
+        "1141341442208919802375182113535044266435937061847/1461501637330902918203684832716283019655932542976"
+      ],
+      "epoch": 1,
+      "extents": [],
+      "field": 1,
+      "joint_spatial_exact_real_interval": null,
+      "key": "T1_NULL",
+      "original_native_Janossy_point_diagnostic": "0.7809375049988434",
+      "partition": [],
+      "selected_source_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "sites": [],
+      "spatial_row_sum_encloses_1": null,
+      "target_count": 0
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "249487183916076056237611274405882273230106067033/1461501637330902918203684832716283019655932542976",
+        "249487183916076056237611274405882273230106067041/1461501637330902918203684832716283019655932542976"
+      ],
+      "epoch": 0,
+      "extents": [
+        0
+      ],
+      "field": 0,
+      "joint_spatial_exact_real_interval": [
+        "380590580664524647703598354161005221530390663115/730750818665451459101842416358141509827966271488",
+        "761181161329049295407196708322010443060781326233/1461501637330902918203684832716283019655932542976"
+      ],
+      "key": "T0_SINGLE_LEFT",
+      "original_native_Janossy_point_diagnostic": "0.17070605844253933",
+      "original_native_spatial_point_diagnostic": "0.52082128537274297",
+      "partition": [
+        [
+          0
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "sites": [
+        0
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 1
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "115700178739931824611459110179850104884993487223/730750818665451459101842416358141509827966271488",
+        "57850089369965912305729555089925052442496743613/365375409332725729550921208179070754913983135744"
+      ],
+      "epoch": 1,
+      "extents": [
+        1
+      ],
+      "field": 1,
+      "joint_spatial_exact_real_interval": [
+        "298190201308252540923740480547746179456953145881/1461501637330902918203684832716283019655932542976",
+        "298190201308252540923740480547746179456953145885/1461501637330902918203684832716283019655932542976"
+      ],
+      "key": "T1_SINGLE_RIGHT",
+      "original_native_Janossy_point_diagnostic": "0.15833054959997395",
+      "original_native_spatial_point_diagnostic": "0.20403001521970818",
+      "partition": [
+        [
+          0
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "sites": [
+        1
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 1
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "127631226557251730125017315531278385624134302787/1461501637330902918203684832716283019655932542976",
+        "127631226557251730125017315531278385624134302793/1461501637330902918203684832716283019655932542976"
+      ],
+      "epoch": 0,
+      "extents": [
+        0,
+        1
+      ],
+      "field": 0,
+      "joint_spatial_exact_real_interval": [
+        "112220537814930918569973335726903917108154009621/730750818665451459101842416358141509827966271488",
+        "224441075629861837139946671453807834216308019245/1461501637330902918203684832716283019655932542976"
+      ],
+      "key": "T0_TWO_JOINED",
+      "original_native_Janossy_point_diagnostic": "0.087328828991489083",
+      "original_native_spatial_point_diagnostic": "0.15356881572828884",
+      "partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "sites": [
+        0,
+        1
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 2
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "147989261180556244611701114581538577102561358559/1461501637330902918203684832716283019655932542976",
+        "147989261180556244611701114581538577102561358565/1461501637330902918203684832716283019655932542976"
+      ],
+      "epoch": 1,
+      "extents": [
+        1,
+        0
+      ],
+      "field": 1,
+      "joint_spatial_exact_real_interval": [
+        "50372405766497933453855324841687628048976215571/1461501637330902918203684832716283019655932542976",
+        "12593101441624483363463831210421907012244053893/365375409332725729550921208179070754913983135744"
+      ],
+      "key": "T1_TWO_JOINED",
+      "original_native_Janossy_point_diagnostic": "0.10125836153753795",
+      "original_native_spatial_point_diagnostic": "0.034466198654755913",
+      "partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "sites": [
+        1,
+        0
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 2
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "105732181459846073468837494853720051825216245333/1461501637330902918203684832716283019655932542976",
+        "52866090729923036734418747426860025912608122669/730750818665451459101842416358141509827966271488"
+      ],
+      "epoch": 0,
+      "extents": [
+        0,
+        1
+      ],
+      "field": 1,
+      "joint_spatial_exact_real_interval": [
+        "205685641371193979151904120411843698159882365857/730750818665451459101842416358141509827966271488",
+        "205685641371193979151904120411843698159882365859/730750818665451459101842416358141509827966271488"
+      ],
+      "key": "T0_TWO_SPLIT",
+      "original_native_Janossy_point_diagnostic": "0.072344894291696882",
+      "original_native_spatial_point_diagnostic": "0.28147165369835853",
+      "partition": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "sites": [
+        0,
+        1
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 2
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "167681318397219441320578635195928589319100645667/1461501637330902918203684832716283019655932542976",
+        "167681318397219441320578635195928589319100645673/1461501637330902918203684832716283019655932542976"
+      ],
+      "epoch": 1,
+      "extents": [
+        1,
+        0
+      ],
+      "field": 0,
+      "joint_spatial_exact_real_interval": [
+        "83298673328655550397337398602860545928954910491/1461501637330902918203684832716283019655932542976",
+        "83298673328655550397337398602860545928954910493/1461501637330902918203684832716283019655932542976"
+      ],
+      "key": "T1_TWO_SPLIT",
+      "original_native_Janossy_point_diagnostic": "0.11473221385057826",
+      "original_native_spatial_point_diagnostic": "0.056995265144404124",
+      "partition": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "sites": [
+        1,
+        0
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 2
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "137182546156068254192454271507091667794371903631/1461501637330902918203684832716283019655932542976",
+        "137182546156068254192454271507091667794371903637/1461501637330902918203684832716283019655932542976"
+      ],
+      "epoch": 0,
+      "extents": [
+        0,
+        1
+      ],
+      "field": 1,
+      "joint_spatial_exact_real_interval": [
+        "459524468521271915540724105211370592529643568229/1461501637330902918203684832716283019655932542976",
+        "57440558565158989442590513151421324066205446029/182687704666362864775460604089535377456991567872"
+      ],
+      "key": "T0_TWO_SHARED_SITE",
+      "original_native_Janossy_point_diagnostic": "0.093864107060872448",
+      "original_native_spatial_point_diagnostic": "0.31441940041920707",
+      "partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "sites": [
+        0,
+        0
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 2
+    },
+    {
+      "co_timed_Janossy_exact_real_interval": [
+        "69018749684117882218119546295730391708878349985/1461501637330902918203684832716283019655932542976",
+        "34509374842058941109059773147865195854439174995/730750818665451459101842416358141509827966271488"
+      ],
+      "epoch": 1,
+      "extents": [
+        1,
+        1
+      ],
+      "field": 0,
+      "joint_spatial_exact_real_interval": [
+        "59634292735829209381503502268721438531883292533/1461501637330902918203684832716283019655932542976",
+        "29817146367914604690751751134360719265941646267/730750818665451459101842416358141509827966271488"
+      ],
+      "key": "T1_TWO_SHARED_SITE",
+      "original_native_Janossy_point_diagnostic": "0.047224544893541665",
+      "original_native_spatial_point_diagnostic": "0.04080343888272172",
+      "partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "selected_source_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "sites": [
+        1,
+        1
+      ],
+      "spatial_row_sum_encloses_1": true,
+      "target_count": 2
+    }
+  ]
+}

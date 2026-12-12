@@ -1,0 +1,22 @@
+{
+  "continuous_time_model": false,
+  "fixture_sha256": "6d718479be001922d1c735861f060ce2903f24b500442dbeb6ad1fbf98610309",
+  "full_release_authorized": false,
+  "host_enforcement_admitted": false,
+  "key_management": "NO_KEYS_GENERATED_OR_STORED_IN_RELEASE",
+  "parent_r92_source_map_sha256": "34fc7cf99594ccca5a45d32f8ad51690d813d4db47f15f1292249bcaa2eb14b3",
+  "parent_source_members": 2915,
+  "previous_consumer_checkpoint": "OUT_OF_BAND_SHA256_REQUIRED",
+  "production_custody_qualified": false,
+  "profile_id": "R90_THREE_EPOCH_MARKED_OPPORTUNITY_SYNTHETIC_V1",
+  "programme": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+  "r90_model_contract_sha256": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a",
+  "r92_service_policy_sha256": "9e36f8b5ffb3beadd5d52cae7b7e2be821c5eb27b373aa1241c353e45cc4e175",
+  "real_source_admitted": false,
+  "roster_identity": "OUT_OF_BAND_SHA256_REQUIRED",
+  "schema": "FFBBP_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1",
+  "signer_algorithm": "Ed25519",
+  "signer_threshold": 2,
+  "source_protocol_sha256": "6211ffbabc14822d4d72392acbbf7a58f46cff4b280d376b7bffd4785cb43449",
+  "wall_clock": "UNTRUSTED_NOT_USED_FOR_ORDERING"
+}

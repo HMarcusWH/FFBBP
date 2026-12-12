@@ -1,0 +1,69 @@
+{
+  "claim": "SOFT_ONLY",
+  "maximum_source_to_ideal_discrepancy_display": "1.85656348518919945807295986278e-16",
+  "method": "108 digit mpmath Beta regularized CDF bisection, 355 splits per root; no ffbbp imports",
+  "no_continuous_W_quadrature_bias_certificate": true,
+  "rational_certificate_from_D3_is_mathematical_authority": true,
+  "records": [
+    {
+      "child_index": 0,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 0,
+      "parent_index": 0,
+      "source_to_ideal_discrepancy_100_digit_display": "4.551178247561277656175050495e-18"
+    },
+    {
+      "child_index": 1,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 0,
+      "parent_index": 0,
+      "source_to_ideal_discrepancy_100_digit_display": "1.856563485189199458072959863e-16"
+    },
+    {
+      "child_index": 0,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 0,
+      "parent_index": 1,
+      "source_to_ideal_discrepancy_100_digit_display": "1.301451972876621187861144029e-16"
+    },
+    {
+      "child_index": 1,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 0,
+      "parent_index": 1,
+      "source_to_ideal_discrepancy_100_digit_display": "4.551178247561277656175050495e-18"
+    },
+    {
+      "child_index": 0,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 1,
+      "parent_index": 0,
+      "source_to_ideal_discrepancy_100_digit_display": "2.439116033800334784171557363e-17"
+    },
+    {
+      "child_index": 1,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 1,
+      "parent_index": 0,
+      "source_to_ideal_discrepancy_100_digit_display": "5.130410002181718292491885403e-17"
+    },
+    {
+      "child_index": 0,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 1,
+      "parent_index": 1,
+      "source_to_ideal_discrepancy_100_digit_display": "1.175910854466006440013108733e-16"
+    },
+    {
+      "child_index": 1,
+      "contained_in_frozen_rational_Beta_bracket": true,
+      "coordinate": 1,
+      "parent_index": 1,
+      "source_to_ideal_discrepancy_100_digit_display": "4.734303278543947388863287251e-17"
+    }
+  ],
+  "schema": "FFBBP_D12_SOURCE_FREE_HIGH_PRECISION_SURVIVOR_GRID_WITNESS_V1",
+  "scope": "8 survivor q2 nodes with 4 parent nodes; numerical corroboration only",
+  "witnesses_passed": 8,
+  "witnesses_total": 8
+}

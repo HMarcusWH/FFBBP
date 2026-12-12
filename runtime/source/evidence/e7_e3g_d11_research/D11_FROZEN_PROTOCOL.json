@@ -1,0 +1,32 @@
+{
+  "D10_parent_zip_sha256": "074b8e43a818c683a3da8d301e7eba6b541b53327245d8576708d75c1504ab44",
+  "D9_parent_zip_sha256": "17910aff1231c568e82a9dd4e0859bdeb6c0e87aa3a066d7fcecce61d1187a74",
+  "all_categorical_events_beyond_four_reported": false,
+  "binary64_source_order_emissions_per_epoch": [
+    546,
+    10914
+  ],
+  "canonical_emissions_per_epoch": [
+    306,
+    6642
+  ],
+  "certified_source_reports_only": [
+    "posterior_live_binary64",
+    "posterior_two_binary64",
+    "posterior_grouped_binary64",
+    "posterior_field1_binary64"
+  ],
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN",
+  "evidence_partitions": "locally synthetic source-frozen only, not third-party pre-registered or blind",
+  "first_epoch_world_count": 1058,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "physically_authenticated_source_or_operational_status": false,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "quantile_ideal_W_or_continuous_W_bias_certified": false,
+  "schema": "FFBBP_D11_FROZEN_GAUSSIAN_POISSON_Q2_SOURCE_AUDIT_V1",
+  "source_emitted_W_nodes_fixed_exact_rational": true,
+  "source_fsum_accumulation_certified_only_for_four_reported_coordinates": true,
+  "two_epoch_transition_arc_count": 1153156
+}

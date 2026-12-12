@@ -1,0 +1,89 @@
+{
+  "actual_binary64_evidence_fsum_rounding_included": false,
+  "all_source_emission_signatures_covered": true,
+  "arcs": 1153156,
+  "binary64_order_signature_count_per_epoch": [
+    546,
+    10914
+  ],
+  "canonical_count_per_epoch": [
+    306,
+    6642
+  ],
+  "claim": "SOFT_ONLY",
+  "continuous_W_integration_bias_included": false,
+  "decision": "ABSTAIN",
+  "epochs": 2,
+  "first_epoch_mark_numeric_included": true,
+  "full_source_posterior_certified": false,
+  "index_content_sha256": "72c96df6c18273f17b6472ef4e60bc103b3b7b2fc0b3da4654fccd3692f04109",
+  "inverse_beta_node_perturbation_included": false,
+  "maximum_exact_real_likelihood_upper_exact_per_epoch": [
+    "171075110004165941906002100744175715877055038313/1000000000000000000000000000000000000000000000000",
+    "10594643982255421163812934133812109002217161461/250000000000000000000000000000000000000000000000"
+  ],
+  "maximum_source_likelihood_absolute_error_exact_per_epoch": [
+    "941122254894798952126363703589889/32000000000000000000000000000000000000000000000000",
+    "382284385344168428701087176773503/32000000000000000000000000000000000000000000000000"
+  ],
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "parents": 1058,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_D11_FIXED_W_COMPLETE_MARK_ARITHMETIC_COVERAGE_V1",
+  "second_epoch_mark_numeric_included": true,
+  "shard_count": 8,
+  "shard_intervals": [
+    [
+      0,
+      0,
+      306
+    ],
+    [
+      1,
+      0,
+      1024
+    ],
+    [
+      1,
+      1024,
+      2048
+    ],
+    [
+      1,
+      2048,
+      3072
+    ],
+    [
+      1,
+      3072,
+      4096
+    ],
+    [
+      1,
+      4096,
+      5120
+    ],
+    [
+      1,
+      5120,
+      6144
+    ],
+    [
+      1,
+      6144,
+      6642
+    ]
+  ],
+  "shard_sha256s": [
+    "eb196d919744f14759a958eba4688203c64f6d6ab0773943b88768b9465ae2b8",
+    "70964702c0e8fcff3b8d6c905d58aec72871e7d370f60c5ef17a0abb0c9579cb",
+    "0cdaee0bc30cddc236772942e283069384fb0cf27da32463e5dfcebe65b55a8b",
+    "5d15011db2779def99f2decca34098b808b6c39a10a41ab065d41bd51264f8cb",
+    "f80b0f8aa2a09f76f3bcb4a37eb9f89cb4d13f38b9a632e8827a6fc18e8137e7",
+    "8670dfa0b6ba9dafa8bd7817efdabe4830b9a3bb81c96104386c23234453a58b",
+    "518f288e22db9ead95ef334811469d8455da470e6352ca6cdc0c7a11785d7027",
+    "c0ee14ef60dd4f5591ad8c1e76287c6fcea4b11c77d3db07c7d41032188de158"
+  ],
+  "source_likelihood_float_emitted_as_exact_rational_for_composition": true
+}

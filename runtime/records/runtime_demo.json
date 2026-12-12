@@ -1,0 +1,319 @@
+{
+  "contract": {
+    "bounded_outputs": [
+      "posterior_mean_axis_0",
+      "posterior_variance_axis_0",
+      "log_evidence",
+      "evidence",
+      "split_positive_probability_interval"
+    ],
+    "initial_source_digest": "f9f18d7d3768f42bb7cf0d24cb93ec232474875afa832059c348fd19378fa72a",
+    "maximum_log_evidence_error": "0.00002",
+    "maximum_mean_error": "0.00002",
+    "maximum_revisions": 16,
+    "maximum_sign_error": "0.00002",
+    "maximum_variance_error": "0.00002",
+    "model_digest": "92e694ce9bb31be343b08b262214a7870e73137c0dd3a2fd16d40f4b082f5a4b",
+    "owner_digest": "de05233c0f82d18580e38b5a3f639b41c06a315e5deb8f1583824aecf525f13c",
+    "policy": {
+      "diagnostic_tolerance": 2e-05,
+      "high_order": 72,
+      "low_order": 48,
+      "max_nodes": 1000,
+      "max_scalar_terms": 2000000
+    },
+    "profile": "SHARED_NB_NONLINEAR_O",
+    "schema": "FFBBP_SHARED_NB_NONLINEAR_O_JOURNAL_V2",
+    "scope": {
+      "external_custody": false,
+      "physical_epochs_added": 0,
+      "production_authorized": false,
+      "programme_release": "DENY_FULL_RELEASE",
+      "synthetic_only": true
+    }
+  },
+  "journey": [
+    {
+      "change": null,
+      "evidence_interval": [
+        "0.040811923521471004928565629400893796769278044495",
+        "0.040811923521473796346456395717111268188980078717"
+      ],
+      "generation": 0,
+      "head": "6a5ab816c750f177415eb88869f5ad05b2a76ba605e6b722fda6c77a4ed004d1",
+      "log_evidence": -3.198780997093396,
+      "log_evidence_error_upper": "0.000000000000034279313987201721525301505103437491",
+      "mean": 0.2645790871236413,
+      "mean_error_upper": "0.000000000000316844020322790373926258817010982628",
+      "mean_interval": [
+        "0.264579087123324483511043636914800030251319414898",
+        "0.264579087123958154006833140801050908103281124229"
+      ],
+      "positive_axis": {
+        "axis": 0,
+        "midpoint": "0.691781549595421363894555526863184011369543032585",
+        "midpoint_error_upper": "0.000000000000057856489933932979567286245681325796",
+        "probability_interval": [
+          "0.691781549595363507404621593883616725123861706789",
+          "0.691781549595479220384489459842751297615224358381"
+        ],
+        "use": "SPLIT_INTERVAL_ONLY"
+      },
+      "source_digest": "f9f18d7d3768f42bb7cf0d24cb93ec232474875afa832059c348fd19378fa72a",
+      "variance": 0.294607390481495,
+      "variance_error_upper": "0.000000000002950276751441463531626705764292637049",
+      "variance_interval": [
+        "0.294607390478544839688817725816133408318854760761",
+        "0.294607390484445256290875561646351908086298862634"
+      ]
+    },
+    {
+      "change": {
+        "revision": 1,
+        "source": "C-A",
+        "status": "OBSERVED",
+        "value": 5
+      },
+      "evidence_interval": [
+        "0.009823853243582852556837659253893955155924081855",
+        "0.009823853243585643974728425570111426575626115956"
+      ],
+      "generation": 1,
+      "head": "b63171f6b7e4196a2bf905dcec2e787c46688adbe941ce6c44a6712657637953",
+      "log_evidence": -4.622941846249168,
+      "log_evidence_error_upper": "0.000000000000142549625670993349932960664465648977",
+      "mean": 0.6513527916634279,
+      "mean_error_upper": "0.000000000001371236060937358271633726787519874903",
+      "mean_interval": [
+        "0.651352791662056618668269597836466985511827048926",
+        "0.651352791664799021082322314852424295813868830381"
+      ],
+      "positive_axis": {
+        "axis": 0,
+        "midpoint": "0.911453669040114895537880376316352468443146181791",
+        "midpoint_error_upper": "0.000000000000271566860621320096906210741825966793",
+        "probability_interval": [
+          "0.911453669039843328677259056219446257701320214999",
+          "0.911453669040386462398501696413258679184972148584"
+        ],
+        "use": "SPLIT_INTERVAL_ONLY"
+      },
+      "source_digest": "bb7bd2722f01a8bbf4b5a20e934d48338b310d30db8e695bbef4d3509a7b25e2",
+      "variance": 0.23153057944185743,
+      "variance_error_upper": "0.000000000013387402770338605067599274738555010332",
+      "variance_interval": [
+        "0.231530579428470042135090147678697660446004033417",
+        "0.231530579455244828663386266770038929357056673540"
+      ]
+    },
+    {
+      "change": {
+        "revision": 2,
+        "source": "C-A",
+        "status": "WITHDRAWN",
+        "value": null
+      },
+      "evidence_interval": [
+        "0.261781305295300010620843441907290083383562282074",
+        "0.261781305295302802038734208223507554803264316513"
+      ],
+      "generation": 2,
+      "head": "ea5f21363dba454d6a97e06a1b4fa628aac9d4cbedc2d70fad83d8d39868c40c",
+      "log_evidence": -1.3402458364009502,
+      "log_evidence_error_upper": "0.000000000000006363480247360701599717388696689428",
+      "mean": 0.1907908826031051,
+      "mean_error_upper": "0.000000000000049092283516865045600009048896431419",
+      "mean_interval": [
+        "0.190790882603055996338314121949009693329614997415",
+        "0.190790882603153999280383679497408014483983743528"
+      ],
+      "positive_axis": {
+        "axis": 0,
+        "midpoint": "0.624066099519206185141968718475049185145308554232",
+        "midpoint_error_upper": "0.000000000000008658844375596345375966205928757585",
+        "probability_interval": [
+          "0.624066099519197526297593122129673218939379796647",
+          "0.624066099519214843986344314820425151351237311817"
+        ],
+        "use": "SPLIT_INTERVAL_ONLY"
+      },
+      "source_digest": "6c390a4ea3dc5fc95cd1becc22878d9ff7acda697054f6ba9007dde7dc7e0cd8",
+      "variance": 0.41043118175029486,
+      "variance_error_upper": "0.000000000000452983754645919992756181410054493010",
+      "variance_interval": [
+        "0.410431181749841966464016012356202553216227514397",
+        "0.410431181750747843810207150175985963097314167082"
+      ]
+    },
+    {
+      "change": {
+        "revision": 3,
+        "source": "C-A",
+        "status": "OBSERVED",
+        "value": 2
+      },
+      "evidence_interval": [
+        "0.040811923521471004928565629400893796769278044495",
+        "0.040811923521473796346456395717111268188980078717"
+      ],
+      "generation": 3,
+      "head": "be9ce242a9969680b3c64258938b4b3921fd87d590c6079e37ed375b281944e1",
+      "log_evidence": -3.198780997093396,
+      "log_evidence_error_upper": "0.000000000000034279313987201721525301505103437491",
+      "mean": 0.2645790871236413,
+      "mean_error_upper": "0.000000000000316844020322790373926258817010982628",
+      "mean_interval": [
+        "0.264579087123324483511043636914800030251319414898",
+        "0.264579087123958154006833140801050908103281124229"
+      ],
+      "positive_axis": {
+        "axis": 0,
+        "midpoint": "0.691781549595421363894555526863184011369543032585",
+        "midpoint_error_upper": "0.000000000000057856489933932979567286245681325796",
+        "probability_interval": [
+          "0.691781549595363507404621593883616725123861706789",
+          "0.691781549595479220384489459842751297615224358381"
+        ],
+        "use": "SPLIT_INTERVAL_ONLY"
+      },
+      "source_digest": "daf7f40eca3897858e39899b0889a40fc3d2080ce14bb66bc70da63e38a5d387",
+      "variance": 0.294607390481495,
+      "variance_error_upper": "0.000000000002950276751441463531626705764292637049",
+      "variance_interval": [
+        "0.294607390478544839688817725816133408318854760761",
+        "0.294607390484445256290875561646351908086298862634"
+      ]
+    },
+    {
+      "change": {
+        "revision": 1,
+        "source": "O-A",
+        "status": "OBSERVED",
+        "value": -0.4
+      },
+      "evidence_interval": [
+        "0.040598930186112631509964036548822205921777539610",
+        "0.040598930186115422927854802865039677341479573826"
+      ],
+      "generation": 4,
+      "head": "93e2027f53605c684a9d888449d55f4b40df3f585c7fbf3b20511c756925358c",
+      "log_evidence": -3.204013562817334,
+      "log_evidence_error_upper": "0.000000000000034646496053757910079842253565521233",
+      "mean": 0.10733125997145034,
+      "mean_error_upper": "0.000000000000313152121929459725168861235614573695",
+      "mean_interval": [
+        "0.107331259971137183022531093057961108376149380468",
+        "0.107331259971763366207591302815327542740210467601"
+      ],
+      "positive_axis": {
+        "axis": 0,
+        "midpoint": "0.584635668604480517463174933571163140638288844780",
+        "midpoint_error_upper": "0.000000000000054476562995764730817606055131926553",
+        "probability_interval": [
+          "0.584635668604426040900179168840345534583156918228",
+          "0.584635668604534994026170698301980746693420771333"
+        ],
+        "use": "SPLIT_INTERVAL_ONLY"
+      },
+      "source_digest": "ba809e860adb1bb910aa5a104cacda6dc9e2cc0e9c0d49eb6635e73c9842574c",
+      "variance": 0.2828456605209229,
+      "variance_error_upper": "0.000000000002862023777758551475819056975768149413",
+      "variance_interval": [
+        "0.282845660518061049284133616125764719595079268341",
+        "0.282845660523784938438005312307615621137545645750"
+      ]
+    },
+    {
+      "change": {
+        "revision": 2,
+        "source": "O-A",
+        "status": "UNAVAILABLE",
+        "value": null
+      },
+      "evidence_interval": [
+        "0.151077874893203779176084762685063145709247518854",
+        "0.151077874893206570593975529001280617128949553649"
+      ],
+      "generation": 5,
+      "head": "c91fae151d1bd84a254dd6db17d42c99bbef734422cb6dcc3be26147fc77a4bf",
+      "log_evidence": -1.8899598473395016,
+      "log_evidence_error_upper": "0.000000000000009891727483727645557665378299170105",
+      "mean": 0.19734914071669593,
+      "mean_error_upper": "0.000000000000085099559606737820466271067116115367",
+      "mean_interval": [
+        "0.197349140716610831493019895752333348220136310781",
+        "0.197349140716780767990703143293886655823865012731"
+      ],
+      "positive_axis": {
+        "axis": 0,
+        "midpoint": "0.638342560054850599183911016011080022955361181668",
+        "midpoint_error_upper": "0.000000000000015135567456762938903213055567855454",
+        "probability_interval": [
+          "0.638342560054835463616454253072176809899793326214",
+          "0.638342560054865734751367778949983236010929037122"
+        ],
+        "use": "SPLIT_INTERVAL_ONLY"
+      },
+      "source_digest": "f5692273578e90c2bb30ff60f10c819238a50dbe94e2efe685b796b19e02093c",
+      "variance": 0.3182918915442797,
+      "variance_error_upper": "0.000000000000785192827975838308915947960256001316",
+      "variance_interval": [
+        "0.318291891543494633194288292122972294750469996402",
+        "0.318291891545064918684345916272135903523801228366"
+      ]
+    }
+  ],
+  "replay": {
+    "adaptive_oracle": {
+      "absolute_differences": [
+        {
+          "covariance": 0.0,
+          "log_evidence": 0.0,
+          "mean": 5.551115123125783e-17
+        },
+        {
+          "covariance": 8.326672684688674e-17,
+          "log_evidence": 0.0,
+          "mean": 1.1102230246251565e-16
+        },
+        {
+          "covariance": 1.6653345369377348e-16,
+          "log_evidence": 8.881784197001252e-16,
+          "mean": 1.3877787807814457e-16
+        },
+        {
+          "covariance": 0.0,
+          "log_evidence": 0.0,
+          "mean": 5.551115123125783e-17
+        },
+        {
+          "covariance": 5.551115123125783e-17,
+          "log_evidence": 0.0,
+          "mean": 4.163336342344337e-17
+        },
+        {
+          "covariance": 1.1102230246251565e-16,
+          "log_evidence": 6.661338147750939e-16,
+          "mean": 1.3877787807814457e-16
+        }
+      ],
+      "cutoff_sd": 10,
+      "rigorous_bound": false,
+      "tolerance": 2e-05
+    },
+    "anchor": {
+      "certificate_digest": "a89c036d72b93b3efec684a6fdb0cd43d3e177e5fa0ff3d4e5f2978eeefbef91",
+      "contract_digest": "3bdcd6251c931b713551b66ca2aa3f3f0848569edc93f20f12663188761822a6",
+      "generation": 5,
+      "head": "c91fae151d1bd84a254dd6db17d42c99bbef734422cb6dcc3be26147fc77a4bf",
+      "request_digest": "b208f453f534dc1d1746110f794838eb36d3324044ecb70d4c6f3b9ce8baf34c",
+      "result_digest": "8ac13292e50922b6c5860ecf30da63accfb1a42f8feac34e29085fad9e939e12",
+      "source_digest": "f5692273578e90c2bb30ff60f10c819238a50dbe94e2efe685b796b19e02093c"
+    },
+    "certificates_recomputed": true,
+    "full_targets_recomputed": true,
+    "independent_administration": false,
+    "programme_release": "DENY_FULL_RELEASE",
+    "verified_generations": 6
+  }
+}

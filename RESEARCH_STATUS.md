@@ -1,5 +1,18 @@
 # Research status
 
+## Runtime evidence · 13 December 2026
+
+The [R8 snapshot](runtime/evidence/r8/README.md) accounts for 8,028 frozen identities. Of the 92 historical cases that required follow-up, 63 passed natively and 11 passed in a guest. The remaining 18 need complete receipts from the [three numerical jobs](ci18/README.md). Interrupted runs receive no credit.
+
+| Historical check | Candidate source | Preserved parent |
+| --- | --- | --- |
+| U01 source identity | 5 of 2,724 paths differ | Passed on R93 |
+| R92 source identity | 15 of 2,911 paths differ | Passed on R93 |
+
+The R6 total is **8,008 passed, two failed and 18 pending**. The two successful R93 comparisons establish historical identity only. The [published tree](runtime/README.md) has its own manifest because it excludes restricted inputs and contains public adaptations. A fresh [workflow run](https://github.com/HMarcusWH/FFBBP/actions/workflows/runtime.yml) reports results for that revision separately. The 192 focused tests overlap with the historical checks and must not be added to the 8,028.
+
+The 74 programme requirements still await independent acceptance. The reference runtime uses synthetic examples. These results confer no authority to deploy it on real observations or to make decisions about individuals.
+
 ## Public mathematics · 12 December 2026
 
 All five [post-merge jobs](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745) passed for [320f70b](https://github.com/HMarcusWH/FFBBP/commit/320f70bd8c16c68f68945c6bc6fe9dbf8ac32fa5) after [PR #55](https://github.com/HMarcusWH/FFBBP/pull/55). The workflow checked the pinned histories, current exact examples, strict Lean library, fresh analytical elaboration and offline recovery.

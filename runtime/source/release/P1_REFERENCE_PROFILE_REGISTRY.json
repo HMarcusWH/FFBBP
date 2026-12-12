@@ -1,0 +1,282 @@
+{
+  "schema": "FFBBP_F001_P1_REFERENCE_PROFILE_REGISTRY_V1",
+  "created": "2026-10-28",
+  "baseline": "selected N34 add-only source plus staged D24 research candidates",
+  "status": "PARTIAL_P1_REFERENCE_CONTRACTS_NOT_FULL_PRODUCT_FREEZE",
+  "profiles": [
+    {
+      "profile_key": "N29_TWO_EPOCH",
+      "implementation_file": "ffbbp/n29_variable_hgco.py",
+      "implementation_sha256": "538ed3f74f24c8a3bca1beb9afe75b4511ecdd50fca4363035422515cfb14daf",
+      "source_model_id": "FFBBP_N29_HGCO_VARIABLE_OBSERVATION_TINY2_TWO_EPOCH",
+      "family": "JOINT_HGCO",
+      "admission_status": "SCOPED_SYNTHETIC_REFERENCE",
+      "base_measure_id": "SOURCE_DECLARED_COUNTING_AND_CONDITIONAL_GAUSSIAN",
+      "prior_law_id": "N29_PRIOR_AND_W3_TRANSITION",
+      "transition_law_id": "N29_W3_PHYSICAL_T2",
+      "observation_law_ids": [
+        "N29_H_CENSOR_MARK",
+        "N29_C_EXPOSURE_COUNT",
+        "N29_O_GAUSSIAN"
+      ],
+      "clock_law_id": "TWO_PHYSICAL_EPOCHS_EXACT",
+      "reporting_law_id": "N29_REPORTING_STATUS",
+      "acquisition_law_id": "N29_FIXED_CASE",
+      "support_description": "N29_100_PHYSICAL_STATES_AT_TWO_EPOCHS",
+      "units": [
+        [
+          "physical_time",
+          "source_epoch"
+        ],
+        [
+          "response",
+          "source_defined_dimensionless"
+        ]
+      ],
+      "target_quantities": [
+        "joint_probability",
+        "origins",
+        "terminal_count",
+        "O_moments"
+      ],
+      "real_world_admitted": false,
+      "description": "Machine-read source-bound capability card, not a replacement for the complete law in the source module",
+      "source_scope_authority": "ffbbp/n29_variable_hgco.py",
+      "required_external_decisions": [
+        "actual deployment domain",
+        "rights and calibration",
+        "hardware and resource budget",
+        "numerical metric and tolerance",
+        "independent evaluation protocol"
+      ]
+    },
+    {
+      "profile_key": "D24AY_TINY",
+      "implementation_file": "ffbbp/d24ay_hgco_typed_pilot.py",
+      "implementation_sha256": "e3563c5edc42ca2a534c3918a841dd48f5a4fc59bac168526a3258b17c11804c",
+      "source_model_id": "FFBBP_D24AY_TINY_HGCO_CONTRACT_DEMONSTRATOR_V1",
+      "family": "JOINT_HGCO",
+      "admission_status": "RESEARCH_ONLY",
+      "base_measure_id": "SOURCE_DECLARED_COUNTING_AND_CONDITIONAL_GAUSSIAN",
+      "prior_law_id": "D24AY_FROZEN_EXACT_RATIONAL_PRIOR",
+      "transition_law_id": "D24AY_TINY_EXPLICIT_TRANSITION",
+      "observation_law_ids": [
+        "D24AY_JOINT_SENSOR",
+        "D24AY_EXPOSURE_COUNT",
+        "D24AY_INVERSE_OPERATOR"
+      ],
+      "clock_law_id": "D24AY_REGISTERED_SYNTHETIC_EPOCH",
+      "reporting_law_id": "D24AY_EXPLICIT_REPORT",
+      "acquisition_law_id": "D24AY_FIXED_SYNTHETIC",
+      "support_description": "FOUR_CORRELATED_BINARY_LATENTS_16_STATES",
+      "units": [
+        [
+          "physical_time",
+          "source_epoch"
+        ],
+        [
+          "response",
+          "source_defined_dimensionless"
+        ]
+      ],
+      "target_quantities": [
+        "full_joint",
+        "evidence"
+      ],
+      "real_world_admitted": false,
+      "description": "Machine-read source-bound capability card, not a replacement for the complete law in the source module",
+      "source_scope_authority": "ffbbp/d24ay_hgco_typed_pilot.py",
+      "required_external_decisions": [
+        "actual deployment domain",
+        "rights and calibration",
+        "hardware and resource budget",
+        "numerical metric and tolerance",
+        "independent evaluation protocol"
+      ]
+    },
+    {
+      "profile_key": "D24BA_NATIVE_W3_W4",
+      "implementation_file": "ffbbp/d24ba_native_joint.py",
+      "implementation_sha256": "4f9c3627cb764bb6d93a51518088a23c50afb0c24ee2a4e5c598f43a3250d690",
+      "source_model_id": "FFBBP_D24BA_W3_W4_CONDITIONAL_FINITE_GAUSSIAN_JOINT_V1",
+      "family": "JOINT_HGCO",
+      "admission_status": "RESEARCH_ONLY",
+      "base_measure_id": "SOURCE_DECLARED_COUNTING_AND_CONDITIONAL_GAUSSIAN",
+      "prior_law_id": "D24BA_W3_PLUS_CONDITIONAL_W4O_PRIOR",
+      "transition_law_id": "D24BA_W3_TRANSITION",
+      "observation_law_ids": [
+        "D24BA_W3_HG",
+        "D24BA_W4_C",
+        "D24BA_W4_O"
+      ],
+      "clock_law_id": "D24BA_SOURCE_REGISTERED_EPOCH",
+      "reporting_law_id": "D24BA_CONDITIONAL_REPORT",
+      "acquisition_law_id": "D24BA_FIXED_SYNTHETIC",
+      "support_description": "W3_COMPLETE_HG_STATE_AND_CONDITIONAL_W4_CO",
+      "units": [
+        [
+          "physical_time",
+          "source_epoch"
+        ],
+        [
+          "response",
+          "source_defined_dimensionless"
+        ]
+      ],
+      "target_quantities": [
+        "joint_posterior",
+        "conditional_evidence"
+      ],
+      "real_world_admitted": false,
+      "description": "Machine-read source-bound capability card, not a replacement for the complete law in the source module",
+      "source_scope_authority": "ffbbp/d24ba_native_joint.py",
+      "required_external_decisions": [
+        "actual deployment domain",
+        "rights and calibration",
+        "hardware and resource budget",
+        "numerical metric and tolerance",
+        "independent evaluation protocol"
+      ]
+    },
+    {
+      "profile_key": "D24BB_REGISTERED_CLOCK",
+      "implementation_file": "ffbbp/d24bb_registered_clock.py",
+      "implementation_sha256": "5cb607d63b0ba34660194a24d0cba87a255d94e3c5a807f636cda9c05f32d934",
+      "source_model_id": "FFBBP_D24BB_REGISTERED_COMMON_LAW_V1",
+      "family": "JOINT_HGCO",
+      "admission_status": "RESEARCH_ONLY",
+      "base_measure_id": "SOURCE_DECLARED_COUNTING_AND_CONDITIONAL_GAUSSIAN",
+      "prior_law_id": "D24BB_CLOCK_PRIOR_ON_EPOCH_ASSIGNMENTS",
+      "transition_law_id": "D24BA_W3_TRANSITION",
+      "observation_law_ids": [
+        "D24BB_MARKED_COUNT",
+        "D24BA_W3_HG",
+        "D24BA_W4_O"
+      ],
+      "clock_law_id": "D24BB_DISCRETE_SHARED_OR_INDEPENDENT",
+      "reporting_law_id": "D24BB_COUNT_REPORTING",
+      "acquisition_law_id": "D24BB_FIXED_SYNTHETIC",
+      "support_description": "D24BA_W3W4_JOINT_PLUS_CLOCK_LATENT",
+      "units": [
+        [
+          "physical_time",
+          "source_epoch"
+        ],
+        [
+          "response",
+          "source_defined_dimensionless"
+        ]
+      ],
+      "target_quantities": [
+        "joint_posterior",
+        "clock_marginal"
+      ],
+      "real_world_admitted": false,
+      "description": "Machine-read source-bound capability card, not a replacement for the complete law in the source module",
+      "source_scope_authority": "ffbbp/d24bb_registered_clock.py",
+      "required_external_decisions": [
+        "actual deployment domain",
+        "rights and calibration",
+        "hardware and resource budget",
+        "numerical metric and tolerance",
+        "independent evaluation protocol"
+      ]
+    },
+    {
+      "profile_key": "D24BC_CONTINUOUS_CLOCK",
+      "implementation_file": "ffbbp/d24bc_continuous_clock.py",
+      "implementation_sha256": "7a71d8d9134bc87a76b9b462edef982a16e1a48208b96f86d8bd6d34b8dd9444",
+      "source_model_id": "FFBBP_D24BC_CONTINUOUS_GAUSSIAN_CLOCK_TOY",
+      "family": "JOINT_HGCO",
+      "admission_status": "RESEARCH_ONLY",
+      "base_measure_id": "SOURCE_DECLARED_COUNTING_AND_CONDITIONAL_GAUSSIAN",
+      "prior_law_id": "D24BC_CONTINUOUS_T_PRIOR",
+      "transition_law_id": "D24BA_W3_TRANSITION",
+      "observation_law_ids": [
+        "D24BC_GAUSSIAN_TIMESTAMP",
+        "D24BA_W4_COUNT"
+      ],
+      "clock_law_id": "D24BC_LATENT_UNIFORM_T_GAUSSIAN_OBSERVATION",
+      "reporting_law_id": "D24BC_REPORTING",
+      "acquisition_law_id": "D24BC_FIXED_SYNTHETIC",
+      "support_description": "T_UNIFORM_0_TO_2_TWO_EPOCH_PIECEWISE",
+      "units": [
+        [
+          "physical_time",
+          "source_epoch"
+        ],
+        [
+          "response",
+          "source_defined_dimensionless"
+        ]
+      ],
+      "target_quantities": [
+        "clock_integrated_likelihood",
+        "joint_posterior"
+      ],
+      "real_world_admitted": false,
+      "description": "Machine-read source-bound capability card, not a replacement for the complete law in the source module",
+      "source_scope_authority": "ffbbp/d24bc_continuous_clock.py",
+      "required_external_decisions": [
+        "actual deployment domain",
+        "rights and calibration",
+        "hardware and resource budget",
+        "numerical metric and tolerance",
+        "independent evaluation protocol"
+      ]
+    },
+    {
+      "profile_key": "B017_D24BT14",
+      "implementation_file": "ffbbp/d24bt_phase14_octant.py",
+      "implementation_sha256": "ac56197a260ee0e40ddf77e12880beea75d1a2e09f2ffd776c1cf21f4c2571dd",
+      "source_model_id": "B017_ORIGINAL_C06_C08_D24BT14_CONDITIONAL_REFERENCE",
+      "family": "G",
+      "admission_status": "NOT_EVALUATED",
+      "base_measure_id": "B017_SOURCE_W_BETA_WITH_COUNT_PUSHFORWARD",
+      "prior_law_id": "B017_SOURCE_BETA_BIRTH_AND_SURVIVOR",
+      "transition_law_id": "B017_GIBBS_COUPLED_T2",
+      "observation_law_ids": [
+        "B017_C06_UNAVAILABLE",
+        "B017_C08_MARKED"
+      ],
+      "clock_law_id": "B017_TWO_EPOCH_CLOCK",
+      "reporting_law_id": "B017_SOURCE_REPORTING",
+      "acquisition_law_id": "B017_FROZEN_SOURCE",
+      "support_description": "TWO_EPOCH_TWO_SURVIVOR_PARENT_OCTANT",
+      "units": [
+        [
+          "physical_time",
+          "source_epoch"
+        ],
+        [
+          "response",
+          "source_defined_dimensionless"
+        ]
+      ],
+      "target_quantities": [
+        "conditional_bound",
+        "count_marginal"
+      ],
+      "real_world_admitted": false,
+      "description": "Machine-read source-bound capability card, not a replacement for the complete law in the source module",
+      "source_scope_authority": "ffbbp/d24bt_phase14_octant.py",
+      "required_external_decisions": [
+        "actual deployment domain",
+        "rights and calibration",
+        "hardware and resource budget",
+        "numerical metric and tolerance",
+        "independent evaluation protocol"
+      ]
+    }
+  ],
+  "capability_claims": {
+    "n34_local_synthetic": "PASS_SCOPED_ONLY",
+    "d24ay_bd_integrated_source_tests": "PASS_SCOPED_TEST_ONLY",
+    "b017_continuum": "NUMERIC_INCONCLUSIVE_FOR_FULL_TARGET",
+    "real_sources": "NOT_ADMITTED",
+    "physical_clock_calibration": "NOT_ADMITTED",
+    "real_worker_authority": "NOT_ADMITTED",
+    "operational_identification": "ABSTAIN"
+  },
+  "source_ownership_note": "Source-model strings identify the source fixture; all prior/measurement/clock kernels must be independently normalized/qualified on the final integrated target before promotion."
+}

@@ -1,0 +1,39 @@
+{
+  "E3G_qualified": false,
+  "S5_model_class_power_qualified": false,
+  "claim": "SOFT_ONLY",
+  "externally_administered_blind_study": "NOT_RUN",
+  "frozen_inference_sha256": "dcd4dbb95516693522dfa261be2ada97ab1e3cc9a03791d70cba13edb804e300",
+  "no_field_decisions_generated": true,
+  "real_physical_measurement_validation": "NOT_RUN",
+  "regimes": {
+    "CORRELATED_COMPLETE": {
+      "cases": 14,
+      "mean_assumed_model_field_posterior": 0.27129960572728196,
+      "mean_log_evidence_of_true_family": -32.789303214973096,
+      "reference_witness_missing_observations": 0
+    },
+    "CORRELATED_MNAR": {
+      "cases": 14,
+      "mean_assumed_model_field_posterior": 0.30459701077253803,
+      "mean_log_evidence_of_true_family": -35.168565453839385,
+      "reference_witness_missing_observations": 71
+    },
+    "INDEPENDENT_MNAR": {
+      "cases": 14,
+      "mean_assumed_model_field_posterior": 0.2821186689077978,
+      "mean_log_evidence_of_true_family": -33.94293910057836,
+      "reference_witness_missing_observations": 78
+    },
+    "NO_CORRELATION_COMPLETE": {
+      "cases": 14,
+      "mean_assumed_model_field_posterior": 0.3280743892140156,
+      "mean_log_evidence_of_true_family": -33.899040872762136,
+      "reference_witness_missing_observations": 0
+    }
+  },
+  "sampling_fixed_quotas_not_population_risk": true,
+  "schema": "FFBBP_E7_S8_E_DESCRIPTIVE_ONLY_V1",
+  "selection_and_rho_assumed_profile_not_estimated": true,
+  "worlds": 56
+}

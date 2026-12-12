@@ -1,0 +1,21 @@
+{
+  "W_nodes_held_fixed_binary_rational": true,
+  "canonical_emissions_certified": 498,
+  "claim": "SOFT_ONLY",
+  "continuous_W_bias_certified": false,
+  "decision": "ABSTAIN",
+  "epoch": 1,
+  "full_source_observation_likelihood_numerical_error_certified_on_frozen_grid": false,
+  "index_content_sha256": "72c96df6c18273f17b6472ef4e60bc103b3b7b2fc0b3da4654fccd3692f04109",
+  "max_exact_real_likelihood_upper_exact": "9069152052843871318310683250719329970123749519/1000000000000000000000000000000000000000000000000",
+  "max_source_likelihood_absolute_error_upper_exact": "2647077630216002659173948314558747/1024000000000000000000000000000000000000000000000000",
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "rational_interval_and_binary64_comparison_ledger_sha256": "77aafd1684d1d2661c1555cd2b7c28647239051a6d49b6842dee25d6886c6f16",
+  "schema": "FFBBP_D11_FIXED_W_MARK_ARITHMETIC_SHARD_V1",
+  "source_evidence_fsum_certified": false,
+  "source_order_variants_checked": 789,
+  "start": 6144,
+  "stop": 6642
+}

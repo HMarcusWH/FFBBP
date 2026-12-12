@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "any_valid_contract_grants_source_or_inference_rights": {
+      "const": false
+    },
+    "current_implemented_entrypoint": {
+      "const": "P1_C1_LOCAL_BUILTIN_SYNTHETIC_FIXTURE"
+    },
+    "default_result": {
+      "const": "DENY_UNIMPLEMENTED_OR_UNQUALIFIED"
+    },
+    "job_request_required": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "portfolio_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "response_required": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "routes": {
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "enum": [
+              "POST",
+              "GET"
+            ]
+          },
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "required_controls": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "status": {
+            "const": "NOT_IMPLEMENTED"
+          }
+        },
+        "required": [
+          "method",
+          "path",
+          "status",
+          "required_controls"
+        ],
+        "type": "object"
+      },
+      "maxItems": 11,
+      "minItems": 11,
+      "type": "array"
+    },
+    "schema": {
+      "const": "FFBBP_P1_C2_API_TARGET_V1"
+    },
+    "status": {
+      "const": "INTERFACE_SPEC_ONLY_NO_AUTHENTICATED_PRODUCTION_SERVICE"
+    }
+  },
+  "required": [
+    "schema",
+    "portfolio_sha256",
+    "status",
+    "current_implemented_entrypoint",
+    "routes",
+    "job_request_required",
+    "response_required",
+    "default_result",
+    "any_valid_contract_grants_source_or_inference_rights"
+  ],
+  "type": "object"
+}

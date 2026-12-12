@@ -1,0 +1,156 @@
+{
+  "birth": [
+    [
+      0.2
+    ]
+  ],
+  "birth_covariances": [
+    [
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.5
+      ]
+    ]
+  ],
+  "birth_mean_response": [
+    [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ]
+  ],
+  "birth_means": [
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "birth_response": [
+    [
+      0.1
+    ]
+  ],
+  "clip_scale": 2.0,
+  "clutter_covariances": [
+    [
+      [
+        9.0
+      ]
+    ]
+  ],
+  "clutter_means": [
+    [
+      0.0
+    ]
+  ],
+  "clutter_rate": 0.1,
+  "clutter_weights": [
+    1.0
+  ],
+  "detection": 0.85,
+  "detection_response": [
+    0.1
+  ],
+  "field_prior": {
+    "initial": [
+      0.5,
+      0.5
+    ],
+    "kind": "finite_markov",
+    "transition": [
+      [
+        0.85,
+        0.15
+      ],
+      [
+        0.15,
+        0.85
+      ]
+    ],
+    "values": [
+      [
+        -0.5
+      ],
+      [
+        0.5
+      ]
+    ]
+  },
+  "field_response": [
+    [
+      0.25
+    ]
+  ],
+  "id": "shared_field",
+  "model_family": "continuous_gaussian",
+  "motion_field_forcing": [
+    [
+      0.1
+    ],
+    [
+      0.1
+    ]
+  ],
+  "motion_response": [
+    [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ]
+  ],
+  "observation_covariance": [
+    [
+      0.1
+    ]
+  ],
+  "observation_matrix": [
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "observation_measure": "FINITE_SET_LEBESGUE_1_OVER_N_FACTORIAL_V1",
+  "process_covariance": [
+    [
+      0.08,
+      0.0
+    ],
+    [
+      0.0,
+      0.08
+    ]
+  ],
+  "survival": 0.95,
+  "survival_response": [
+    0.1
+  ],
+  "transition": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "version": "2.0-runtime.1"
+}

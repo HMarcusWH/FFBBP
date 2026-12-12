@@ -1,0 +1,33 @@
+{
+  "all_two_late_newborn_field_group_site_extent_configs_certified": true,
+  "beta_cell_count": 1,
+  "claim": "SOFT_ONLY",
+  "complete_continuous_W_model_q2_bias_certified": false,
+  "complete_continuous_W_posterior_certified": false,
+  "complete_late_pair_continuous_vs_ideal_q2_error_upper_exact": "4177434527057876295278928217721861307937580779/16000000000000000000000000000000000000000000000000",
+  "continuous_density_lower_display": 3.709276025878112e-05,
+  "continuous_density_lower_exact": "7418552051756223634196337/200000000000000000000000000000",
+  "continuous_density_upper_display": 0.00038200235078498514,
+  "continuous_density_upper_exact": "191001175392492562036276671/500000000000000000000000000000",
+  "decision": "ABSTAIN_INCOMPLETE_HISTORY_BUDGET",
+  "extent_pair_support": 4,
+  "f1_field_support": 2,
+  "four_beta_coordinates_initial_exact_cell_law": true,
+  "full_beta_mass_exact": "1",
+  "grid": 1,
+  "group_events": [
+    "STAY separate pair",
+    "MERGE pair"
+  ],
+  "ideal_q2_density_lower_exact": "1934603085501885689881925254278138692062419221/16000000000000000000000000000000000000000000000000",
+  "ideal_q2_density_upper_exact": "1934603085516727435707116957407950068360945687/16000000000000000000000000000000000000000000000000",
+  "mandatory_abstention": true,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "physical_history": "zero first-epoch births, exactly TWO second-epoch births, no survivors",
+  "physical_sensors_or_operational_qualified": false,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_D17_COMPLETE_LATE_TWO_NEWBORNS_EXACT_BETA_CELLS_V1",
+  "site_pair_support": 4,
+  "two_survivors_or_mixed_survivor_newborn_histories_certified": false
+}

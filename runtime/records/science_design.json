@@ -1,0 +1,152 @@
+{
+  "calibration": {
+    "credible_level": "9/10",
+    "dependence": "arbitrary dependence within cluster copies, independent clusters assumed",
+    "effective_n_per_signal": 4608,
+    "estimands": [
+      "conditional latent-set coverage",
+      "posterior calibration by signal",
+      "singleton frequency",
+      "Brier improvement against 1/2",
+      "power and false alarm for posterior >= 9/10",
+      "randomized posterior PIT bin frequencies"
+    ],
+    "evidence": "deterministic pseudorandom unit checks under declared conditional model",
+    "family_alpha": "1/20",
+    "filtration": "forecast fixed by signal before cluster label and tie draw",
+    "forecasts_in_tenths": {
+      "oracle": [
+        1,
+        9
+      ],
+      "reversed": [
+        9,
+        1
+      ],
+      "vacuous": [
+        5,
+        5
+      ]
+    },
+    "means_per_control_stratum": 14,
+    "model": "fair latent bit and 90 percent accurate binary signal",
+    "physical_or_protected_study": false,
+    "replicas": 3,
+    "requirements": {
+      "conditional_calibration_abs_max": "1/20",
+      "coverage_high": "19/20",
+      "coverage_low": "17/20",
+      "false_alarm_max": "1/5",
+      "gain_min": "1/10",
+      "pit_abs_max": "1/20",
+      "sensitivity_min": "4/5",
+      "singleton_min": "9/10"
+    },
+    "sample_unit": "one independent synthetic cluster per stratum and index",
+    "seed_label": "FFBBP_BINARY_POSTERIOR_CONTROL_20261212_v1",
+    "selection": "all planned clusters in order, same clusters and tie draws across controls",
+    "signal_strata": [
+      0,
+      1
+    ],
+    "simultaneous_half_width": "1/32",
+    "stopping": "fixed per stratum, no early stop, partial or extended panels refused",
+    "support": "binary latent and signal with equal stratum weights, finite PIT bins",
+    "tails": "each mean has range width one, two-sided Hoeffding with union bound",
+    "tasks": [
+      "G104",
+      "B034",
+      "B057"
+    ],
+    "tie_rule": "uniform in the posterior atom, ten equal PIT bins"
+  },
+  "finite": {
+    "base_measure": "finite counting in separate interfaces, unavailable is a random atom",
+    "channel_control": "hypothetical binary response gaps 0, 1/8, 1/4, 1/2 with no decision change",
+    "claim": "synthetic predictive law class only, abstain on causal attribution",
+    "class_posterior_threshold": "4/5",
+    "comparator": "independent slots",
+    "comparison": "terminal available with positive high count, binary Brier",
+    "cross_interface_pooling": false,
+    "dependence": "driver and informative availability linked across epochs",
+    "distribution_shift": "fixed forecasts under 0, 1/4, 1/2, 3/4, 1 weight on independent law",
+    "evidence": "exact rational finite sum",
+    "field_target": {
+      "common_nuisance": 0,
+      "field": 1,
+      "hybrid": 1,
+      "independent": 0,
+      "interaction": 0,
+      "sensor": 0
+    },
+    "filtration": "observed prefix of length two for terminal prediction",
+    "horizon_epochs": 3,
+    "id_prior": {
+      "common_nuisance": "1/5",
+      "field": "3/20",
+      "hybrid": "1/5",
+      "independent": "1/5",
+      "interaction": "1/5",
+      "sensor": "1/20"
+    },
+    "kernel_correspondence": {
+      "FFBBP_public_baseline": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+      "PermanssonLean": "KernelIntertwines hypotheses checked by finite arithmetic only",
+      "data_processing": "FFBBP.ChannelVariation.channelVariationBound",
+      "emissions": "O(x,y) equals Obar(q(x),y)",
+      "event_odds": "FFBBP.ObservationEvidence.priorOddsOfCommonLaw",
+      "factorization": "FFBBP.ObservationEvidence.identifiableIffAttainedFactor",
+      "initial": "sum pi over each quotient fiber",
+      "risk": "FFBBP.FiniteDecisionLaws.ruleEventPerturbation",
+      "transitions": "sum K(x,u) over q(u)=b equals Kbar(q(x),b)"
+    },
+    "lean_instance_checked": false,
+    "model": "R83/R90 ordered-slot expansion plus five countermodels",
+    "null_fpr_cap": "1/20",
+    "pair_direction": "left alternative, right null, randomized size 1/20",
+    "predictors": [
+      "independent",
+      "matched_rate",
+      "availability",
+      "high_only",
+      "complete"
+    ],
+    "sample_unit": "one complete three-epoch word in exactly one score mode",
+    "selection": "none, exact enumeration of both alphabets",
+    "stopping": "fixed, no interim looks",
+    "support": {
+      "all_scores": 1331,
+      "high_only": 125
+    },
+    "tails": "bounded three-slot support, enumerate every word, no clipping",
+    "tasks": [
+      "B030",
+      "B031",
+      "B032",
+      "B033",
+      "B034"
+    ],
+    "worlds": [
+      "field",
+      "sensor",
+      "common_nuisance",
+      "independent",
+      "interaction",
+      "hybrid"
+    ]
+  },
+  "implementation": {
+    "ffbbp/advance_science.py": "bf9cf8a0aeade157f9bcfb4ebba8d92747b8022aed0080f4d67edd019b179266",
+    "ffbbp/advance_science_design.py": "3af0791d52af881a6a564887a11576c2a34b7db8b51067b01cd31507b389b407",
+    "scripts/advance_science.py": "ccd059e56db1b496c3f93037a3085250dd062eb6a3e07a99e4fc3cd3167843b8"
+  },
+  "kind": "synthetic local regression protocol, not independent preregistration",
+  "parents": {
+    "finite_quotient.py": "7b2805ddf84e0738c9ea411265ba01627e3798f8c97c8739123536f0faa33eb4",
+    "r90_native_contract.json": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a",
+    "r90_native_owner.py": "172a6469cef1bc061da2db7167683bf1c0ae0c609eb9044c6f7555958538b8fb",
+    "science_r83_fixture.json": "6d718479be001922d1c735861f060ce2903f24b500442dbeb6ad1fbf98610309"
+  },
+  "programme": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+  "schema": "FFBBP_PRIVATE_SCIENCE_DESIGN_2"
+}

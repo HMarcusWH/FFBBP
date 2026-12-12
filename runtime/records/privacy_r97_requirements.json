@@ -1,0 +1,50 @@
+{
+  "custodians": {
+    "cannot_substitute": "Two JSON role labels, keys from one machine/vault or the same Drive",
+    "required_return": [
+      "Distinct independently established legal/administrator identities",
+      "Separate public keys plus out-of-band roster digest and revocation policy",
+      "Independent prior-envelope/head hash pinned before new claim",
+      "Create-only signed synthetic checkpoint receipts from both custodians",
+      "Independent off-host append-only head store and readback",
+      "Conflict/rollback/rekey/crash exercises and signed decisions"
+    ],
+    "role": "Two independently controlled signers and a separately administered read-only consumer"
+  },
+  "host": {
+    "cannot_substitute": "Read-only cgroup mount, mocked controllers, privilege remount in this session",
+    "required_return": [
+      "Host administrator identity and approved runtime limits",
+      "Real writable delegated cgroup-v2 subtree with cpu/memory/pids enabled",
+      "Unmodified C4B preflight result bound to host and frozen source",
+      "Kernel-recorded PIDs/memory/CPU enforcement, containment, cancellation, crash/cleanup receipts",
+      "Independent evaluation of exit codes, failures, and quota controls"
+    ],
+    "role": "Independently operated Linux delegated cgroup-v2 host"
+  },
+  "publisher": {
+    "cannot_substitute": "Job log hash, general COCO model card, same-developer letter",
+    "required_return": [
+      "Independently authenticated provider artifact identity or signed model digest",
+      "Exact checkpoint and pretrained-parent model/source hashes",
+      "Auditable training/pretraining/fine-tuning sources and dates, or documented UNKNOWN scope",
+      "Written assessment of potential exposure for each proposed recording population",
+      "License and intended use limits with explicit rights basis",
+      "Signed PASS/UNKNOWN/FAIL scoped decision and qualified reviewer identity"
+    ],
+    "role": "Independent model-provenance reviewer with access to Roboflow source documents"
+  },
+  "science": {
+    "cannot_substitute": "MOT public development split moved to a new folder, synthetic annotations, changed threshold after outcomes",
+    "required_return": [
+      "Signed prospective protocol with fixed estimand, family, thresholds, refusal policy",
+      "Lawful complete recordings, consent or other valid basis, privacy retention controls",
+      "Recording-level dependence unit roster, timestamps and calibrated opportunities",
+      "Checkpoint training-exposure exclusion review for the exact samples",
+      "Access controls excluding labels from inference and preventing refit",
+      "Entire-roster prediction/refusal seal before protected label unlock",
+      "Independent scorer/reviewer decision with retained exclusions"
+    ],
+    "role": "Independent scientific owner, lawful source custodian, inference operator and protected evaluator"
+  }
+}

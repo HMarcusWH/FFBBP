@@ -1,0 +1,27 @@
+{
+  "schema": "FFBBP_P1_C4_LOCAL_HOST_PROFILE_V1",
+  "profile_id": "P1_C4_LINUX_TRUSTED_SYNTHETIC_PROCESS_V1",
+  "platform": "linux",
+  "admitted_profile": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+  "max_concurrency": 1,
+  "max_wall_seconds_per_event": 300,
+  "rlimit_cpu_seconds_per_process": 280,
+  "rlimit_address_space_bytes_per_process": 3221225472,
+  "rlimit_open_files_per_process": 128,
+  "term_grace_seconds": 0.5,
+  "require_no_new_privs": true,
+  "clear_environment": true,
+  "process_group_kill": true,
+  "source_class": "SYNTHETIC",
+  "real_source_permissions": 0,
+  "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+  "explicitly_not_provided": [
+    "cgroup_aggregate_cpu_or_memory_enforcement",
+    "independent_untrusted_user_or_mount_namespace",
+    "egress_firewall_or_network_namespace",
+    "mutual_tls_or_internet_service",
+    "hardware_keys_or_independent_administrator",
+    "trusted_clock_or_physical_calibration",
+    "malicious_code_confinement_or_production_multitenancy"
+  ]
+}

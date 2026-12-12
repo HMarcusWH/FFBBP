@@ -1,0 +1,659 @@
+{
+  "candidates": [
+    {
+      "date_last_modified": "2026-10-27T02:54:53.490Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "50739",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE14_PARENT_OCTANT_COUNT2_ADD_ONLY_2026-10-27.zip"
+    },
+    {
+      "date_last_modified": "2026-10-27T02:02:26.925Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "61552",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE13_TWO_LATE_BIRTHS_COUNT2_ADD_ONLY_2026-10-27.zip"
+    },
+    {
+      "date_last_modified": "2026-10-27T01:56:45.346Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "60855",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE13_TWO_LATE_BIRTHS_COUNT2_ADD_ONLY_2026-10-27.zip"
+    },
+    {
+      "date_last_modified": "2026-10-27T01:09:34.977Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "61607",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE12_K2_ONE_SURVIVOR_SHARED_BETA_ADD_ONLY_2026-10-27.zip"
+    },
+    {
+      "date_last_modified": "2026-10-27T00:34:39.597Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "64087",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE11_SHARED_SURVIVOR_COUNT1_ADD_ONLY_2026-10-27.zip"
+    },
+    {
+      "date_last_modified": "2026-10-27T00:05:21.312Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "66216",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE10_K1_LATE_SHARED_BETA_ADD_ONLY_2026-10-27.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T23:34:33.451Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "79941",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE9_TEN_HISTORY_BOX_RECOMPOSITION_ADD_ONLY_2026-10-27.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T23:09:41.650Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "55528",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE8_FULL_DEPENDENT_BETA_CELLS_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T22:35:30.340Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "58882",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE7_ORIGINAL_K2_SURVIVOR_MEASURE_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T22:12:18.189Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "71116",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE6_EXHAUSTIVE_DISCRETE_FACTOR_CATALOG_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T21:42:34.338Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "46513",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE5_ALL_W_FACTOR_BOXES_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T21:07:59.316Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "41493",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE4_CONTROLLED_SPATIAL_JANOSSY_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T20:10:16.841Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "45567",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE3_CONTROLLED_LOGBETA_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T19:32:15.342Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "46007",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE2_BETA_SHAPE_OPERAND_TRANSPORT_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T18:57:33.356Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "58549",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BT_PHASE1_K2_SHARED_VERTEX_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T16:44:46.461Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "65649",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BS_FINITE_GLOBAL_HYBRID_TRANSPORT_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T16:08:58.373Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "65675",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BR_FINITE_K2_POPULATION_GATE_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T15:29:40.791Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "82685",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BQ_COMPLETE_SURVIVOR_SIXTEENTH_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T14:55:11.784Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "85729",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BP_CONTROLLED_SURVIVOR_REFERENCE_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T14:16:47.409Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "53214",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BO_UNIFORM_BETA_LOGGAMMA_CELL_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T13:37:28.320Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "78549",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BN_MULTI_ORIGIN_LOGGAMMA_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T12:52:55.136Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "57525",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BM_APOSTERIORI_BINARY64_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T02:13:35.127Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "73793",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BL_COMPLETE_SURVIVOR_HISTORY_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T01:31:12.604Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "61314",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BK_SURVIVOR_BETA_PARENT_GRID_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T01:02:01.313Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "63105",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BJ_SURVIVOR_BETA_NINE_ORIGIN_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-26T00:14:15.082Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "78328",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BI_POSITIVE_SOURCE_PATH_SUBDAG_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T23:44:59.427Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "65457",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BH_SOURCE_FACTOR_SUBDAG_ADD_ONLY_2026-10-26.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T23:01:39.734Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "67501",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BG_NORMALIZED_CHILD_SIMPLEX_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T23:00:30.678Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "78941",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BF_COUNT2_LATE_SIXTEENTH_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T23:00:13.541Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "68635",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BE_K1_EIGHTH_BETA_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T22:58:48.607Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "146952",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BD_DUAL_ATTESTED_GUARDED_WORKER_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T22:58:32.622Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "147048",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BC_SIGNED_SYNTHETIC_GAUSSIAN_CLOCK_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T22:57:51.403Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "78613",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BB_REGISTERED_CLOCK_COMMON_LAW_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T22:57:09.018Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "97532",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BA_NATIVE_W3_W4_JOINT_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T22:56:27.323Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "41888",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AZ_REVISIONED_OPPORTUNITY_LEDGER_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T12:22:20.026Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "101944",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AY_ERROR_BUDGET_HGCO_CONTRACT_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T04:25:23.714Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "60316",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AX_K2_TWO_SURVIVOR_TENSOR_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T03:52:10.163Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "61866",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AW_K2_ONE_SURVIVOR_BETA_CELLS_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T03:20:03.549Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "63479",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AV_K1_PARENT_QUARTER_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T02:44:49.917Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "77957",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AU_SURVIVOR_BETA_MARKOV_CELLS_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T02:04:42.178Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "55382",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AT_NO_SURVIVOR_BETA_CELLS_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-25T00:12:36.383Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "59125",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AS_FIELD_SITE_EXTENT_ENVELOPES_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-24T23:34:19.670Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "76710",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AR_GLOBAL_CONTINUOUS_ENVELOPES_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-24T22:55:53.097Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "92736",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AQ_ORIGINAL_CONTINUOUS_INTEGRAND_ADD_ONLY_2026-10-25.zip"
+    },
+    {
+      "date_last_modified": "2026-10-24T14:05:48.039Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "18873",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24BJ_PRIVATE_SCOPED_SUPPLEMENT_2026-10-24.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T17:19:52.587Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "39037",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AP_PRIVATE_FORMAL_CANDIDATE_AND_FULL_LATENT_W1_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T16:22:20.887Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "53300",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AO_PRIVATE_QUOTIENT_AND_INTERVAL_DAG_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T15:46:59.594Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "30496",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AN_PRIVATE_STRICT_GRID_AND_EPOCH_PROOF_REVIEW_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T15:23:26.217Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "51187",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AM_PRIVATE_SAFE_INTERVAL_V2_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T14:27:18.571Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "45627",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AL_v1_1_CLEAN_CONDITIONAL_BETA_SEMANTIC_REPAIR_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T13:23:54.247Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "55185",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AK_v1_1_CLEAN_REPACK_PRIVATE_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T13:14:13.898Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "56439",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AK_PRIVATE_FULL_HISTORY_INTERVAL_AUDIT_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-22T12:17:47.543Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "31882",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AJ_PRIVATE_PREREQUISITE_AUDIT_2026-10-22.zip"
+    },
+    {
+      "date_last_modified": "2026-10-20T22:40:42.497Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "94521",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AI_C08_TEN_HISTORY_AND_IDEAL_Q2_PRIVATE_2026-10-21.zip"
+    },
+    {
+      "date_last_modified": "2026-10-20T21:27:53.967Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "43127",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AH_WEAK_POSTERIOR_AND_C08_SHARP_CURVATURE_2026-10-20.zip"
+    },
+    {
+      "date_last_modified": "2026-10-20T20:43:53.682Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "40054",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AG_QUANTILE_COUPLING_AND_C08_EVIDENCE_2026-10-20.zip"
+    },
+    {
+      "date_last_modified": "2026-10-20T18:07:56.999Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "46408",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AF_CONDITIONAL_CURVATURE_AND_TV_NOGO_2026-10-20.zip"
+    },
+    {
+      "date_last_modified": "2026-10-20T13:31:03.475Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "184550",
+      "source_archive_sha256": null,
+      "title": "FFBBP_W0_W6_PRIVATE_RESEARCH_DELTA_2026-10-20.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T15:10:26.541Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "431282",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24I_COMPLETE_NEW_THREAD_HANDOVER_BUNDLE_2026-10-17.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T15:00:36.237Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "62785",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24G_EXACT_GIBBS_BETA_2026-10-17.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T15:00:28.274Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "48672",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24_PHASE_F_JOINT_BETA_JANOSSY_2026-10-16.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T15:00:18.735Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "185951",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24_PHASE_E_EXACT_BETA_OPERATOR_2026-10-16.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T15:00:09.202Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "20888",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24_PHASE_D_DERIVED_CARDINALITY_ORDER_2026-10-16.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T15:00:00.489Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "52856",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24_PHASE_C_EXACT_PAIR_TARGETING_2026-10-16.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T14:59:52.128Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "31269",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24_PHASE_B_DERIVED_MATH_CONTINUATION_2026-10-16.zip"
+    },
+    {
+      "date_last_modified": "2026-10-17T14:59:42.988Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "16887",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24_PHASE_A_PRELIMINARY_CONTINUATION_2026-10-16.zip"
+    },
+    {
+      "date_last_modified": "2026-10-20T17:26:24.607Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "60818",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AE2_C06_NUMERICAL_CONTINUATION_PRIVATE_2026-10-20.zip"
+    },
+    {
+      "date_last_modified": "2026-10-19T20:39:40.879Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "20019",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24H_HISTORICAL_SOURCE_CUSTODY_2026-10-17.zip"
+    },
+    {
+      "date_last_modified": "2026-10-19T22:26:32.054Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "88568",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AD1_W3_SELECTED_CASE_ADD_ONLY_2026-10-20.zip"
+    },
+    {
+      "date_last_modified": "2026-10-19T18:07:31.210Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "1070",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AA_DRIVE_READBACK_CUSTODY_2026-10-19.zip"
+    },
+    {
+      "date_last_modified": "2026-10-19T18:05:56.755Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "22325",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24AA_EXTERNAL_RELEASE_RECEIPTS_AND_EVIDENCE_2026-10-19.zip"
+    },
+    {
+      "date_last_modified": "2026-10-18T16:23:37.865Z",
+      "integration_disposition": "REVIEW_REQUIRED_NO_AUTOMATIC_MERGE",
+      "scope_status": "TARGET_LAW_AND_IMPORT_DECISION_PENDING",
+      "selection_status": "NOT_IN_SELECTED_N33_ANCESTRY_UNRECONCILED",
+      "size_declared": "89356",
+      "source_archive_sha256": null,
+      "title": "FFBBP_D24T_ADD_ONLY_STRUCTURAL_NORMALIZATION_ASSURANCE_2026-10-18.zip"
+    }
+  ],
+  "count": 72,
+  "date": "2026-10-28",
+  "inventory_method": "Title-based D24/W0 candidate discovery; DOES NOT establish byte identity or all capability classifications",
+  "schema": "FFBBP_P0_PARALLEL_BRANCH_CANDIDATE_INVENTORY_V1",
+  "selection_policy": "N33 selected chain defined by immutable PARENT_ARCHIVES_SHA256, not by folder adjacency",
+  "source": "FFBBP_FULL_BUILD_PACKAGE_2026-10-28_R1 evidence/fresh_drive_inventory.json",
+  "status": "INVENTORIED_NOT_INTEGRATION_DECIDED"
+}

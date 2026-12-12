@@ -1,0 +1,143 @@
+{
+  "candidate": "FFBBP_R01_RECONCILED_NATIVE_BASELINE_2026-11-12_R1",
+  "core_archive_sha256": "a75c790f70e0ca6964b680b494c46a59fed91b76e1669d7f345370f3a56f5633",
+  "date": "2026-11-12",
+  "decisions": [
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "docs/U08_NATIVE_MOT_EVALUATION_AND_TRUTH_BOUNDARY.md",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "9e8bf24d2919e8cf9d77e97afb86e23a527adfb22bfd32e5021eecc781e95410"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "ffbbp/u08_mot_data.py",
+      "role": "Public-observation parser/bridge",
+      "sha256": "3ff68182399af7d26e88dbc5930fe235b3103fcc3a4f104d8e86ad876fceac82"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "ffbbp/u08_native_eval.py",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "10b2305405ea9eae5e016a8fabdb2b91a1f7c40c42a83bc1ca39dc7036f23dfd"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "ffbbp_research_reference/u08_direct_native.py",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "8b8fae455aa8acc5c9cb882e40e77a15ce5fe5c6ba761761db98e486d1f3796b"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "ffbbp_research_reference/u08_metric_oracle.py",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "37b4f515c01794b18ebc0ef43bb7b1a2892f42d14f5106b6bc6435ccab402297"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "release/U08_TRACKEVAL_SOURCE_LOCK.json",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "1ca53fdd390ff1657a71183915aa2ccf6ac7e88b80dfd8acb4d62871d037883e"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "scripts/u08_evaluation_campaign.py",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "4131bc42950bb9dae073fa29998311ce4f01f9056a5723bca30b5b7b7642d977"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "scripts/u08_native_evaluator.py",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "9afa7caf74b60829fd50d638d88d441b05814468ca675825b5c67cdb3c4e975f"
+    },
+    {
+      "decision": "ADOPT_UNCHANGED",
+      "limit": "The archived evaluator retains its archived-third-party/synthetic data-kind contract; it is not mislabeled as new Bayesian inference.",
+      "origin": "U08A_INTAKE_EVALUATION",
+      "path": "tests/test_u08_native_evaluation.py",
+      "role": "Retained archived-output evaluator, independent reference, original tests, lock or documentation",
+      "sha256": "373a6ba0dde399aec517318c8731f23fe3674520f3df413ee81d765e8058eafb"
+    },
+    {
+      "claims_transferred": false,
+      "decision": "RETAIN_UNSELECTED_HISTORICAL_ALTERNATIVE",
+      "origin": "U08C_TRACKING_CORE",
+      "path": "docs/U08C_NATIVE_BYTETRACK_CORE_CONTRACT.md",
+      "rationale": "Select the existing seven-sequence full-initializer/THOP route. Do not add a second native loader or transfer sibling-only test acceptance. Original exact source checkpoint remains preserved.",
+      "sha256": "66432773f9500f3283a55c68bec6b3bdb1ccef2d3f33eb6e47016928d408e9c1"
+    },
+    {
+      "claims_transferred": false,
+      "decision": "RETAIN_UNSELECTED_HISTORICAL_ALTERNATIVE",
+      "origin": "U08C_TRACKING_CORE",
+      "path": "ffbbp/u08c_bytetrack_native.py",
+      "rationale": "Select the existing seven-sequence full-initializer/THOP route. Do not add a second native loader or transfer sibling-only test acceptance. Original exact source checkpoint remains preserved.",
+      "sha256": "99ef87219ac40e9700d9d709aa5f1d1aeac5340a8581856ca0fc686bbcc2c1ee"
+    },
+    {
+      "claims_transferred": false,
+      "decision": "RETAIN_UNSELECTED_HISTORICAL_ALTERNATIVE",
+      "origin": "U08C_TRACKING_CORE",
+      "path": "ffbbp_research_reference/u08c_native_oracles.py",
+      "rationale": "Select the existing seven-sequence full-initializer/THOP route. Do not add a second native loader or transfer sibling-only test acceptance. Original exact source checkpoint remains preserved.",
+      "sha256": "ad8e62e10f97c4d308cac74c93f63ee5022e48d1bf3a81a189c30be1ff497995"
+    },
+    {
+      "claims_transferred": false,
+      "decision": "RETAIN_UNSELECTED_HISTORICAL_ALTERNATIVE",
+      "origin": "U08C_TRACKING_CORE",
+      "path": "release/U08C_NATIVE_TRACKING_LOCK.json",
+      "rationale": "Select the existing seven-sequence full-initializer/THOP route. Do not add a second native loader or transfer sibling-only test acceptance. Original exact source checkpoint remains preserved.",
+      "sha256": "dbeb44b47ff04ff3461fccca70c8ef5bf854485afe05e564e6c8fd21cec43614"
+    },
+    {
+      "claims_transferred": false,
+      "decision": "RETAIN_UNSELECTED_HISTORICAL_ALTERNATIVE",
+      "origin": "U08C_TRACKING_CORE",
+      "path": "scripts/u08c_bytetrack_campaign.py",
+      "rationale": "Select the existing seven-sequence full-initializer/THOP route. Do not add a second native loader or transfer sibling-only test acceptance. Original exact source checkpoint remains preserved.",
+      "sha256": "fd1f441d7189a32232ec197e0b2aa6d55ef5c53c1f92abee439237e1bf377333"
+    },
+    {
+      "claims_transferred": false,
+      "decision": "RETAIN_UNSELECTED_HISTORICAL_ALTERNATIVE",
+      "origin": "U08C_TRACKING_CORE",
+      "path": "tests/test_u08c_bytetrack_native.py",
+      "rationale": "Select the existing seven-sequence full-initializer/THOP route. Do not add a second native loader or transfer sibling-only test acceptance. Original exact source checkpoint remains preserved.",
+      "sha256": "f3320f6263afec93c6d40b8b7d901ea7e6d275f41749b2040b6a57b89062b8e8"
+    }
+  ],
+  "historical_backlog_changed": false,
+  "intake_archive_sha256": "59ebb93d4e40d9a9d006f308fa956ef14e10acf37e41150be59e2570b72af84b",
+  "new_source_regression_required": true,
+  "original_model_laws_changed": false,
+  "parent_regression_automatically_transferred": false,
+  "programme_release": "DENY_FULL_RELEASE",
+  "schema": "FFBBP_R01_EXECUTED_BRANCH_DISPOSITIONS_V1",
+  "selected_base": {
+    "archive_sha256": "5678d04ca5f2715696ed6ef576e8ae78b113b267d52d00f7d9f1bb58f05fb7ee",
+    "files": 2860,
+    "kind": "U08C_SEVEN_SEQUENCE"
+  },
+  "unresolved_operational_adverse_evidence": [
+    "U08C initial concurrent N33 failure remains unresolved; serial retry is not concurrency qualification.",
+    "C4B_CGROUP_MOUNT_READ_ONLY remains a deployment-host gate."
+  ]
+}

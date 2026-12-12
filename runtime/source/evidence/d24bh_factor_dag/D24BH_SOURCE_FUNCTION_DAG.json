@@ -1,0 +1,159 @@
+{
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "node_count": 11,
+  "nodes": [
+    {
+      "audited_scope": "SOURCE_PARAMETER_BINARY64",
+      "depends_on": [],
+      "file": "ffbbp/variable_group.py",
+      "full_source_instruction_proved": false,
+      "function": "VariableCardinalityGroupModel.__post_init__",
+      "function_text_sha256": "cd4b1be27948abb5f6ac6b5f1a20f34a80c61b58ba124f7974919e7c5686ebb9",
+      "id": "raw_coefficient_field",
+      "line_end": 106,
+      "line_start": 76,
+      "source_file_sha256": "b003008853b53dd39849732debdd823a9558d09a53f855ed2a0e93d88d5ef46c"
+    },
+    {
+      "audited_scope": "EXACT_REAL_MODEL_SPECIALIZATION_ONLY",
+      "depends_on": [
+        "raw_coefficient_field"
+      ],
+      "file": "ffbbp/variable_group.py",
+      "full_source_instruction_proved": false,
+      "function": "VariableCardinalityGroupModel.population_kernel",
+      "function_text_sha256": "974dfbed62d58e1e7f451c98de60e8d4ee3b72b2fb7cb3743cc520e1624174fc",
+      "id": "population_k0",
+      "line_end": 176,
+      "line_start": 147,
+      "source_file_sha256": "b003008853b53dd39849732debdd823a9558d09a53f855ed2a0e93d88d5ef46c"
+    },
+    {
+      "audited_scope": "EXACT_REAL_MODEL_SPECIALIZATION_ONLY",
+      "depends_on": [
+        "raw_coefficient_field"
+      ],
+      "file": "ffbbp/variable_group.py",
+      "full_source_instruction_proved": false,
+      "function": "VariableCardinalityGroupModel.group_kernel",
+      "function_text_sha256": "314cbc5070b1ec5b87b6cae83daddf6925bdaeab359059ada266e425fbb565c5",
+      "id": "group_stay_empty",
+      "line_end": 191,
+      "line_start": 178,
+      "source_file_sha256": "b003008853b53dd39849732debdd823a9558d09a53f855ed2a0e93d88d5ef46c"
+    },
+    {
+      "audited_scope": "SCALAR_ZERO_TARGET_MARK_ONLY",
+      "depends_on": [],
+      "file": "ffbbp/finite_extent_reference.py",
+      "full_source_instruction_proved": false,
+      "function": "FiniteExtentModel.gaussian",
+      "function_text_sha256": "04e34a295841022d84e594613c4eaf6c3e687f214e22b48ff1dae8c7ea316843",
+      "id": "selected_clutter_gauss",
+      "line_end": 152,
+      "line_start": 144,
+      "source_file_sha256": "6f45516d00ced5ef90f7563eb9b61db83ef66d92578f4904d633bb61d7439fb2"
+    },
+    {
+      "audited_scope": "ZERO_TARGET_CLUTTER_ONLY",
+      "depends_on": [
+        "selected_clutter_gauss"
+      ],
+      "file": "ffbbp/e7_e3g_selected_gaussian.py",
+      "full_source_instruction_proved": false,
+      "function": "_sensor_density",
+      "function_text_sha256": "bb4cf172215b96814e9315ce67d08a2dbc31fa36814a07f935f74d1db09880ea",
+      "id": "selected_status_janossy",
+      "line_end": 184,
+      "line_start": 145,
+      "source_file_sha256": "e384bd8924e31b5ff20a7c875a6b573588359996d40706ce746b523467d5d601"
+    },
+    {
+      "audited_scope": "THREE_SIGN_SAME_EPOCH_ONLY",
+      "depends_on": [
+        "selected_status_janossy"
+      ],
+      "file": "ffbbp/e7_e3g_selected_gaussian.py",
+      "full_source_instruction_proved": false,
+      "function": "selected_epoch_likelihood",
+      "function_text_sha256": "8d02e577e69b16c8c01ad4f5593a12e5792970492d4164303073bf16ab34c0b9",
+      "id": "shared_nuisance",
+      "line_end": 213,
+      "line_start": 187,
+      "source_file_sha256": "e384bd8924e31b5ff20a7c875a6b573588359996d40706ce746b523467d5d601"
+    },
+    {
+      "audited_scope": "ZERO_BIRTH_NO_EXTENT_ONLY",
+      "depends_on": [
+        "population_k0",
+        "group_stay_empty"
+      ],
+      "file": "ffbbp/gaussian_group_bridge.py",
+      "full_source_instruction_proved": false,
+      "function": "GaussianGroupBridgeModel.transition_density",
+      "function_text_sha256": "e6f8d8dd44c50bde7f7018f992cb92899c15a59a92fe5a10e401e4e1f793a338",
+      "id": "bridge_transition",
+      "line_end": 120,
+      "line_start": 113,
+      "source_file_sha256": "da894dda0c2f1f2cf6b0ca53c52442730f4500aa17cf82b502a28899325166ed"
+    },
+    {
+      "audited_scope": "ZERO_BIRTH_NO_WEIGHT_ONLY",
+      "depends_on": [
+        "population_k0",
+        "group_stay_empty"
+      ],
+      "file": "ffbbp/continuous_influence.py",
+      "full_source_instruction_proved": false,
+      "function": "ContinuousInfluenceGroupModel.transition_density",
+      "function_text_sha256": "a6aa5b8a4b1757705f5d2e373e17b542dc80a7401142c923228acf2f398bc720",
+      "id": "continuous_transition",
+      "line_end": 179,
+      "line_start": 153,
+      "source_file_sha256": "ebfb7c2b1e5447b883cf9d3e5cb11f5969a2b212d5a6401f5dbbeac17c6b6adc"
+    },
+    {
+      "audited_scope": "ZERO_BIRTH_ONLY_PREVIOUS_D24BG_SUPERSET",
+      "depends_on": [
+        "shared_nuisance",
+        "bridge_transition"
+      ],
+      "file": "ffbbp/d24ar_global_envelope.py",
+      "full_source_instruction_proved": false,
+      "function": "_history_bounds_complete",
+      "function_text_sha256": "c45a7ba5ea5fdd1da1150c24f2f1f6ca5726072849f5860fab3867b4a964ec86",
+      "id": "zero_birth_history",
+      "line_end": 370,
+      "line_start": 324,
+      "source_file_sha256": "5c37784c120957093c87943da74359adb77857247b9410ba58d8c7d247061314"
+    },
+    {
+      "audited_scope": "SIX_RATIONAL_PARENT_ENDPOINTS_ONLY",
+      "depends_on": [],
+      "file": "ffbbp/d24au_survivor_beta_cells.py",
+      "full_source_instruction_proved": false,
+      "function": "survivor_beta_half_cdf",
+      "function_text_sha256": "e714c080bd66ae5e19ebcfc61b1f043cd2991e9e8886cbca0cf3747fbed1b125",
+      "id": "conditional_beta_half",
+      "line_end": 68,
+      "line_start": 38,
+      "source_file_sha256": "5c7576aa169f6ad958055d6a0289ed0604658873fc750ca4fd9bcb48c9997bce"
+    },
+    {
+      "audited_scope": "TWO_AXIS_HALF_ENDPOINTS_ONLY",
+      "depends_on": [],
+      "file": "ffbbp/d24at_birth_cell_envelopes.py",
+      "full_source_instruction_proved": false,
+      "function": "birth_cdf",
+      "function_text_sha256": "8224ba7d9807e30c2460d7e2f1154ad84ff67f63bf63226b92529b58198c71ad",
+      "id": "initial_beta_half",
+      "line_end": 49,
+      "line_start": 38,
+      "source_file_sha256": "0b239a79dd15ad5965ab2a2f5309d7098e3983db51a96dac0b60166804f89e2c"
+    }
+  ],
+  "schema": "FFBBP_D24BH_ORIGINAL_SOURCE_INSTRUCTION_SUBDAG_REGISTER_V1",
+  "untested_operational_source": true,
+  "whole_source_DAG_closure": false
+}

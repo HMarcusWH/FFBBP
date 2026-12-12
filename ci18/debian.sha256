@@ -1,0 +1,12 @@
+dc5235b0a37048c043e0c75735407f5f71a91727f4b5ba231f4532ab66d2dcf7  pkgs/bochs-term_3.0+dfsg-1_amd64.deb
+6433495e013686deb83866ce49a9aec27a3c801de532358a330cd683b27e3593  pkgs/bochs_3.0+dfsg-1_amd64.deb
+13f8f4bdd9bb5c07378b7e39042cb631ebdd41d00b0f1a3091caab17ca946a5b  pkgs/bochsbios_3.0+dfsg-1_all.deb
+e6dc605d0ef3fc375d6cc96c16af32b48a1053e2f08db769d3483d3c7fdb6884  pkgs/genisoimage_9%3a1.1.11-4_amd64.deb
+d96fefb9b4d563e791346b5d8dee93880891b138326807e3a98bf029f01ea25c  pkgs/isolinux_3%3a6.04~git20190206.bf6db5b4+dfsg1-3.1_all.deb
+8138b10dfbca473cc078e5184b9ec527e0e097802a0216e092f87bcbdf69e4ad  pkgs/syslinux-common_3%3a6.04~git20190206.bf6db5b4+dfsg1-3.1_all.deb
+921cca705c76139df423782979c3e4fe93a246ae3adc143ba17a321decf3544b  pkgs/vgabios_0.8a+ds-2_all.deb
+07fc8c4bee6efb24d690302db0f07159ad5a153c88bca64bb9345a4263ceb5aa  run/usr/bin/bochs-bin
+48dd2cf116561683a4a4a32c51570590fc79bcc6bcce6fc806a3c3ee4f3b8118  run/usr/bin/genisoimage
+ed8f0dbdbefe3994093937f5ee934818ae902b88cb0b6bc423811c10d55b87b0  run/boot/vmlinuz-6.12.117+deb13-cloud-amd64
+598a3fd92bdafc34cd81196b2952ad36e910e47a4ecf162f8ce5e8e262598e53  pkgs/busybox-static_1%3a1.37.0-6+b9_amd64.deb
+e9893e5295d0549b8852611f12a4b8b5f6cc4b8128dcc2086b9847793b904ab7  pkgs/linux-image-6.12.117+deb13-cloud-amd64_6.12.117-1_amd64.deb

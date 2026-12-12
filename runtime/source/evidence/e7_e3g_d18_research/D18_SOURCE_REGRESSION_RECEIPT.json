@@ -1,0 +1,53 @@
+{
+  "batches": [
+    {
+      "batch": "A",
+      "exit_code": 0,
+      "file_count": 15,
+      "passed": 300
+    },
+    {
+      "batch": "13",
+      "exit_code": 0,
+      "file_count": 1,
+      "passed": 19
+    },
+    {
+      "batch": "14",
+      "exit_code": 0,
+      "file_count": 1,
+      "passed": 7
+    },
+    {
+      "batch": "15",
+      "exit_code": 0,
+      "file_count": 1,
+      "passed": 14
+    },
+    {
+      "batch": "16",
+      "exit_code": 0,
+      "file_count": 1,
+      "passed": 22
+    },
+    {
+      "batch": "17",
+      "exit_code": 0,
+      "file_count": 1,
+      "passed": 19
+    },
+    {
+      "batch": "18",
+      "exit_code": 0,
+      "file_count": 1,
+      "passed": 22
+    }
+  ],
+  "claim": "SOFT_ONLY",
+  "dev39_original_1216_test_suite_reexecuted": false,
+  "full_continuous_W_posterior_certified": false,
+  "mandatory_abstention": true,
+  "schema": "FFBBP_D18_SOURCE_REGRESSION_RECEIPT_V1",
+  "source_batches_all_completed": true,
+  "source_scoped_test_pass_count": 403
+}

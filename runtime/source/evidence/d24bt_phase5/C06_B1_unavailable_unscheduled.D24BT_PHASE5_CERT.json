@@ -1,0 +1,323 @@
+{
+  "RN64_elementary_two_product_one_sum_SHADOW_caps": {
+    "arithmetic": "two_IEEE_RN64_products_plus_one_IEEE_RN64_addition_SHADOW",
+    "field_response_two_product_one_sum_shadow_absolute_error_upper_exact": "1/2251799813685248",
+    "native_inverse_beta_quantile_or_continuous_parent_certified": false,
+    "native_math_exp_log_gaussian_certified": false,
+    "native_math_fsum_certified": false,
+    "response_input": "already_binary64_W_values_only",
+    "source_mark_bias_one_addition_absolute_error_upper_exact": "1/9007199254740992",
+    "source_nuisance_gain_one_addition_absolute_error_upper_exact": "1/9007199254740992",
+    "spatial_field_exponent_shadow_absolute_error_upper_exact": "8106479329266893/40564819207303340847894502572032",
+    "target_return_exponent_shadow_absolute_error_upper_exact": "1/4503599627370496"
+  },
+  "TV_original_Wfree_upper_unchanged": "0.14050131440316804",
+  "W_boxes_all_fields_covered_for_these_ten_structural_worlds": true,
+  "W_domain": "CLOSED_[0,1]_BOX_CONTAINING_EVERY_ORIGINAL_CONTINUOUS_(0,1)_COORDINATE",
+  "all_possible_frozen_structural_worlds_covered": false,
+  "case": "C06_B1_unavailable_unscheduled",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "complete_ten_original_history_factors_integrated": false,
+  "max_all_W_Janossy_enclosure_width_exact": "56162557277440492665801303526262649902738874467/730750818665451459101842416358141509827966271488",
+  "max_all_W_spatial_enclosure_width_exact": "245803000049423468267269752351599619307548712323/730750818665451459101842416358141509827966271488",
+  "new_original_B001_B068_full_acceptances": 0,
+  "original_full_native_history_numeric_certified": false,
+  "original_protocol_sha256": "fe98a55b5e6b3603d033b03ff2fc39235ad05010c4e95b901a9567f626f782a0",
+  "original_source_native_gate": "NUMERIC_INCONCLUSIVE",
+  "real_world_sensor_or_rights_or_operational_admission": false,
+  "schema": "FFBBP_D24BT_PHASE5_FIXED_STRUCTURE_ALL_W_INTERVAL_V1",
+  "selected_structural_witnesses": [
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "12786488081734470601223375142976804195745809603/91343852333181432387730302044767688728495783936",
+      "controlled_all_W_Janossy_upper_exact": "102291904653875764809787001143814433565966476829/730750818665451459101842416358141509827966271488",
+      "controlled_all_W_spatial_lower_exact": null,
+      "controlled_all_W_spatial_upper_exact": null,
+      "epoch": 0,
+      "extents": [],
+      "field": 0,
+      "group_partition": [],
+      "joint_spatial_row_sum_encloses_one": null,
+      "key": "T0_NULL",
+      "original_case_sensor_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [],
+      "target_count": 0
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "1141341442208919802375182113535044266435937061841/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_Janossy_upper_exact": "1141341442208919802375182113535044266435937061847/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_lower_exact": null,
+      "controlled_all_W_spatial_upper_exact": null,
+      "epoch": 1,
+      "extents": [],
+      "field": 1,
+      "group_partition": [],
+      "joint_spatial_row_sum_encloses_one": null,
+      "key": "T1_NULL",
+      "original_case_sensor_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [],
+      "target_count": 0
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "208053250418164448693981349993565572235251586401/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_Janossy_upper_exact": "294311429502937090078714184249555734018307384801/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_lower_exact": "568398663444597159740704939242160481821844783733/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_upper_exact": "517844945389619028533911621892375727370828293065/730750818665451459101842416358141509827966271488",
+      "epoch": 0,
+      "extents": [
+        0
+      ],
+      "field": 0,
+      "group_partition": [
+        [
+          0
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T0_SINGLE_LEFT",
+      "original_case_sensor_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        0
+      ],
+      "target_count": 1
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "175637656393958478782201831059404662956447008049/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_Janossy_upper_exact": "281774834141208975657154560130832526142105256721/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_lower_exact": "236886184353697328573145029622626776568084837277/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_upper_exact": "97639822719733171216630714345838482637669107879/365375409332725729550921208179070754913983135744",
+      "epoch": 1,
+      "extents": [
+        1
+      ],
+      "field": 1,
+      "group_partition": [
+        [
+          0
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T1_SINGLE_RIGHT",
+      "original_case_sensor_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        1
+      ],
+      "target_count": 1
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "42423521507706783279233894398554288405766781727/730750818665451459101842416358141509827966271488",
+      "controlled_all_W_Janossy_upper_exact": "42407024916604171283928707116260357228613545497/365375409332725729550921208179070754913983135744",
+      "controlled_all_W_spatial_lower_exact": "128227823951902846254828889282304063051336676995/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_upper_exact": "425731368268395464129795011628616427207417262907/1461501637330902918203684832716283019655932542976",
+      "epoch": 0,
+      "extents": [
+        0,
+        1
+      ],
+      "field": 0,
+      "group_partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T0_TWO_JOINED",
+      "original_case_sensor_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        0,
+        1
+      ],
+      "target_count": 2
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "26719824735948603167897205855928632170609657489/365375409332725729550921208179070754913983135744",
+      "controlled_all_W_Janossy_upper_exact": "192592154680521679662969282825754719184718205379/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_lower_exact": "15982570023758787490725334420103036074430176681/730750818665451459101842416358141509827966271488",
+      "controlled_all_W_spatial_upper_exact": "86890259335315530642520372525834461123041879915/1461501637330902918203684832716283019655932542976",
+      "epoch": 1,
+      "extents": [
+        1,
+        0
+      ],
+      "field": 1,
+      "group_partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T1_TWO_JOINED",
+      "original_case_sensor_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        1,
+        0
+      ],
+      "target_count": 2
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "78916887696550998192346216836578946198981815949/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_Janossy_upper_exact": "144907298272214975936212227775908762420129189945/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_lower_exact": "60890467013469211613281250301409104878089835265/365375409332725729550921208179070754913983135744",
+      "controlled_all_W_spatial_upper_exact": "331034900018196554230657959629400491169260822529/730750818665451459101842416358141509827966271488",
+      "epoch": 0,
+      "extents": [
+        0,
+        1
+      ],
+      "field": 1,
+      "group_partition": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T0_TWO_SPLIT",
+      "original_case_sensor_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        0,
+        1
+      ],
+      "target_count": 2
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "121766589766642989898891633474030682517734395295/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_Janossy_upper_exact": "234091704321523975230494240526555982323212144229/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_lower_exact": "42569654716255474798698426677481154577378995341/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_upper_exact": "70668115509245746040318513536555626552653644409/730750818665451459101842416358141509827966271488",
+      "epoch": 1,
+      "extents": [
+        1,
+        0
+      ],
+      "field": 0,
+      "group_partition": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T1_TWO_SPLIT",
+      "original_case_sensor_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        1,
+        0
+      ],
+      "target_count": 2
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "13153039563825853243228766611370162725386437485/182687704666362864775460604089535377456991567872",
+      "controlled_all_W_Janossy_upper_exact": "45186943242575181765211884740282044338925884691/365375409332725729550921208179070754913983135744",
+      "controlled_all_W_spatial_lower_exact": "286103241014728675669877962921476848581204574945/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_upper_exact": "777709241113575612204417467624676087196301999591/1461501637330902918203684832716283019655932542976",
+      "epoch": 0,
+      "extents": [
+        0,
+        1
+      ],
+      "field": 1,
+      "group_partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T0_TWO_SHARED_SITE",
+      "original_case_sensor_statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        0,
+        0
+      ],
+      "target_count": 2
+    },
+    {
+      "all_W_response_domain": "[0,1]^(2*target_count) closed source envelope",
+      "controlled_all_W_Janossy_lower_exact": "21016415094343076589757612634516911975965808343/730750818665451459101842416358141509827966271488",
+      "controlled_all_W_Janossy_upper_exact": "104862581536199164675738044822489854779652913/1427247692705959881058285969449495136382746624",
+      "controlled_all_W_spatial_lower_exact": "32448531848995049126890549421572312264043924289/1461501637330902918203684832716283019655932542976",
+      "controlled_all_W_spatial_upper_exact": "107732919709804303149201171143204892627577038051/1461501637330902918203684832716283019655932542976",
+      "epoch": 1,
+      "extents": [
+        1,
+        1
+      ],
+      "field": 0,
+      "group_partition": [
+        [
+          0,
+          1
+        ]
+      ],
+      "joint_spatial_row_sum_encloses_one": true,
+      "key": "T1_TWO_SHARED_SITE",
+      "original_case_sensor_statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      },
+      "phase4_pointwise_witness_contained": true,
+      "sites": [
+        1,
+        1
+      ],
+      "target_count": 2
+    }
+  ],
+  "source_native_beta_ppf_or_child_W_formation_certified": false,
+  "source_native_math_fsum_or_exp_rounding_certified": false,
+  "witness_Janossy_W_box_enclosures": 10,
+  "witness_spatial_W_box_enclosures": 8,
+  "witness_structural_worlds": 10
+}

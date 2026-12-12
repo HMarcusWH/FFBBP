@@ -1,0 +1,566 @@
+{
+  "hidden_truth": [
+    {
+      "case_id": "W000",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W001",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W002",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W003",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W004",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W005",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W006",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W007",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W008",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W009",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W010",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W011",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W012",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W013",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "NO_CORRELATION_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W014",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W015",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W016",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W017",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W018",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W019",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W020",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W021",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W022",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W023",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W024",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W025",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W026",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W027",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_COMPLETE",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W028",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W029",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W030",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W031",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W032",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W033",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W034",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W035",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W036",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W037",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W038",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W039",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W040",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W041",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "INDEPENDENT_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W042",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W043",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "independent",
+      "mechanism_id": 0,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W044",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W045",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "physical_field",
+      "mechanism_id": 1,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W046",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W047",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "interaction_only",
+      "mechanism_id": 2,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W048",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W049",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "sensor_nuisance",
+      "mechanism_id": 3,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W050",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W051",
+      "field_positive": true,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "field_plus_interaction",
+      "mechanism_id": 4,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W052",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W053",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_field",
+      "mechanism_id": 5,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W054",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    },
+    {
+      "case_id": "W055",
+      "field_positive": false,
+      "generator_uses_model_bank_parameters": true,
+      "mechanism": "equiv_sensor",
+      "mechanism_id": 6,
+      "physical_source_authenticated": false,
+      "regime": "CORRELATED_MNAR",
+      "sensor_profile_hidden_from_inference": true
+    }
+  ],
+  "schema": "FFBBP_E7_S8_E_SYNTHETIC_ORACLE_SCORING_ONLY_V1",
+  "truth_opened_only_after_inference_seal": true
+}

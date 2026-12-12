@@ -1,0 +1,16 @@
+{
+  "independent_of_D19_interval_implementation": true,
+  "method": "scrambled Sobol mapped via scipy.special.betaincinv; source-free physical likelihood",
+  "not_a_quadrature_error_certificate": true,
+  "results": {
+    "5": {
+      "mean": 6.209624994666652e-05,
+      "sample_count": 32
+    },
+    "7": {
+      "mean": 6.210628827215748e-05,
+      "sample_count": 128
+    }
+  },
+  "schema": "FFBBP_D19_INDEPENDENT_SOBOL_BETA_MARKED_SINGLETON_DIAGNOSTIC_V1"
+}

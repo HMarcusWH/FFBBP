@@ -1,0 +1,115 @@
+{
+  "blocks": [
+    {
+      "correct": 4264,
+      "epoch": 0,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6869,
+      "epoch": 0,
+      "sensor": "environment_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 4229,
+      "epoch": 1,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6899,
+      "epoch": 1,
+      "sensor": "environment_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 4297,
+      "epoch": 2,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6853,
+      "epoch": 2,
+      "sensor": "environment_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 4268,
+      "epoch": 3,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6877,
+      "epoch": 3,
+      "sensor": "environment_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 4298,
+      "epoch": 4,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6885,
+      "epoch": 4,
+      "sensor": "environment_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 5957,
+      "epoch": 5,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6922,
+      "epoch": 5,
+      "sensor": "environment_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6037,
+      "epoch": 6,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6886,
+      "epoch": 6,
+      "sensor": "environment_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6006,
+      "epoch": 7,
+      "sensor": "physical_probe",
+      "trials": 8000
+    },
+    {
+      "correct": 6855,
+      "epoch": 7,
+      "sensor": "environment_probe",
+      "trials": 8000
+    }
+  ],
+  "calibration_source_id": "separate_calibration_case_0000",
+  "design": {
+    "calibration_selection_known": true,
+    "constant_gain_within_epoch_block_declared": true,
+    "fixed_trial_schedule": true,
+    "iid_within_epoch_blocks_declared": true,
+    "known_true_stimulus_independently_declared": true
+  },
+  "mode": "SIMULATED_SEPARATE_KNOWN_STIMULUS",
+  "observation_sensor_ids": {
+    "environment_probe": "measured_environment_probe",
+    "physical_probe": "measured_physical_probe"
+  },
+  "observations_sha256": "e6e4b66f78dcb4c7a1de028e2bb5c6c8b9072ce73a2cdb8eb354f578cd26d679",
+  "schema": "FFBBP_E7_S8_A_KNOWN_STIMULUS_CALIBRATION_V1"
+}

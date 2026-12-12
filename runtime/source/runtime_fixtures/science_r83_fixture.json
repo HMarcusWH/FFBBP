@@ -1,0 +1,15 @@
+{
+  "schema": "FFBBP_R83_JOINT_OPPORTUNITY_TOY_V1",
+  "synthetic_only": true,
+  "epochs": 3,
+  "types": ["abstract_small", "abstract_large"],
+  "clutter_slots": 1,
+  "initial_z": ["1/2", "1/2"],
+  "k_z": [["7/8", "1/8"], ["1/8", "7/8"]],
+  "initial_available": ["3/4", "1/4"],
+  "available_given_prev": [["2/3", "1/6"], ["7/8", "1/3"]],
+  "detection": {"abstract_small": ["1/8", "3/4"], "abstract_large": ["1/3", "7/8"]},
+  "score_high": {"abstract_small": ["1/2", "3/4"], "abstract_large": ["2/3", "4/5"]},
+  "clutter_detection": ["1/8", "1/4"],
+  "clutter_high": ["1/4", "1/2"]
+}

@@ -1,0 +1,105 @@
+{
+  "clock_model": "EXACT_TWO_PHYSICAL_EPOCHS_SIMULTANEOUS_SENSOR_OPPORTUNITIES",
+  "field": {
+    "initial_mean": -0.15,
+    "initial_sd": 0.8,
+    "transition_a": 0.65,
+    "transition_offset": 0.22,
+    "transition_sd": 0.45
+  },
+  "model_id": "FFBBP_P1P2_R74_POSITIVE_HISTORY_JANOSSY_CONTINUOUS_FIELD_V1",
+  "observations": {
+    "E0_H0": [
+      0.08
+    ],
+    "E0_H1": [
+      0.52
+    ],
+    "E1_H0": [
+      0.27
+    ],
+    "E1_H1": [
+      -0.44
+    ]
+  },
+  "opportunities": {
+    "E0_H0": {
+      "clutter_mean": -0.6,
+      "clutter_rate": 0.25,
+      "clutter_sd": 1.05,
+      "detection_prob": 0.7,
+      "field_gain": 0.4,
+      "mark_sd": 0.26,
+      "nuisance_gain": 0.85,
+      "residual_gain": 0.75,
+      "state_gain": 0.95,
+      "status": "ACTIVE"
+    },
+    "E0_H1": {
+      "clutter_mean": 0.25,
+      "clutter_rate": 0.31,
+      "clutter_sd": 1.2,
+      "detection_prob": 0.53,
+      "field_gain": -0.25,
+      "mark_sd": 0.32,
+      "nuisance_gain": 1.15,
+      "residual_gain": -1.0,
+      "state_gain": 1.08,
+      "status": "ACTIVE"
+    },
+    "E1_H0": {
+      "clutter_mean": -0.6,
+      "clutter_rate": 0.25,
+      "clutter_sd": 1.05,
+      "detection_prob": 0.64,
+      "field_gain": 0.4,
+      "mark_sd": 0.26,
+      "nuisance_gain": 1.01,
+      "residual_gain": 0.75,
+      "state_gain": 0.95,
+      "status": "ACTIVE"
+    },
+    "E1_H1": {
+      "clutter_mean": 0.25,
+      "clutter_rate": 0.31,
+      "clutter_sd": 1.2,
+      "detection_prob": 0.59,
+      "field_gain": -0.38,
+      "mark_sd": 0.32,
+      "nuisance_gain": 1.15,
+      "residual_gain": -1.0,
+      "state_gain": 1.08,
+      "status": "ACTIVE"
+    }
+  },
+  "parameters": {
+    "bernoulli_birth_mean0": 0.45,
+    "bernoulli_birth_sd0": 0.42,
+    "bernoulli_existence": 0.55,
+    "bernoulli_survival_prob": 0.72,
+    "field_birth_gain": 0.2,
+    "field_transition_gain": 0.33,
+    "ppp_birth_mean0": -0.3,
+    "ppp_birth_sd0": 0.55,
+    "ppp_initial_rate": 0.6,
+    "ppp_late_birth_rate": 0.45,
+    "ppp_late_mean1": 0.17,
+    "ppp_late_sd1": 0.43,
+    "ppp_survival_prob": 0.62,
+    "process_a": 0.8,
+    "process_sd": 0.25,
+    "shared_nuisance_sd": 0.68
+  },
+  "physical_epochs": [
+    0,
+    1
+  ],
+  "profile_id": "P1P2_R74_TRAJECTORY_PPP_BERNOULLI_CONTINUOUS_GAUSSIAN_FIELD_CORRELATED_RESIDUAL_SYNTHETIC",
+  "schema": "FFBBP_P1P2_R74_CONTINUOUS_FIELD_CORRELATED_RESIDUAL_H_V1",
+  "sensor_residual": {
+    "cross_epoch_rho": 0.4,
+    "sd_epoch0": 0.35,
+    "sd_epoch1": 0.3
+  },
+  "source_class": "SYNTHETIC_ONLY"
+}

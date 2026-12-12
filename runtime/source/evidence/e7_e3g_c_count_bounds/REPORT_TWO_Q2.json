@@ -1,0 +1,41 @@
+{
+  "G_initial_grouped_pair_probability_numeric": 0.06657077934400325,
+  "G_initial_population_count_pmf_numeric": [
+    0.3762650680123011,
+    0.357451814611686,
+    0.2662831173760132
+  ],
+  "G_row_probability_sum_numeric": 1.0000000000000002,
+  "G_worlds": 1058,
+  "claim": "SOFT_ONLY",
+  "continuous_Gaussian_marks_or_Janossy_density_bound": false,
+  "decision": "ABSTAIN_UNQUALIFIED_BETA_QUANTILE_NUMERICS_SOURCE_CUSTODY_AND_MECHANISM",
+  "epochs": 1,
+  "higher_order_T2_interacting_population_supported": false,
+  "ideal_quantile_quadrature_TV_upper_float_DISPLAY_ONLY": 0.675,
+  "ideal_quantile_quadrature_TV_upper_fraction": "24319437987800679/36028797018963968",
+  "ideal_quantile_theorem_scope": "ONE_EPOCH_DISCRETE_G_EXCLUDING_W_AND_COARSENED_E_P_M_U_CATEGORIES",
+  "mathematical_assumptions": "EXACT_IDEAL_BETA_QUANTILE_NODES_AND_EXACT_REAL_SOURCE_COEFFICIENTS",
+  "max_entities": 2,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "multi_epoch_G_continuous_W_posterior_bound": false,
+  "numeric_source_report_has_certified_IEEE754_or_betaincinv_error": false,
+  "physically_calibrated_source_or_reporting_profile": false,
+  "prior_E7_sensitivity_or_risk_transfer": false,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "quadrature_order": 2,
+  "schedule_sha256": "b8ff201f82bda90c9c307960556c4756f741868ffb778b1ed8441304046714f8",
+  "schema": "FFBBP_E7_E3G_C_T1_MODEL_IDEAL_TV_BUDGET_V1",
+  "source_category_probability_sum_numeric": 0.9999999999999983,
+  "source_joint_count_category_pmf_NUMERIC_NOT_CERTIFIED": {
+    "A:E|B:E": 0.3081046130860027,
+    "A:E|B:M": 0.08419171513773425,
+    "A:E|B:P": 0.04156552423075475,
+    "A:M|B:E": 0.12263029024899617,
+    "A:M|B:M": 0.12057134202390665,
+    "A:M|B:P": 0.0795884347932371,
+    "A:P|B:E": 0.0744147921490867,
+    "A:P|B:M": 0.10069906485787675,
+    "A:P|B:P": 0.0682342234724033
+  }
+}

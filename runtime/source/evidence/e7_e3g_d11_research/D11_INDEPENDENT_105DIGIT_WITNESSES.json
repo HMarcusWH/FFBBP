@@ -1,0 +1,95 @@
+{
+  "all_witnesses_inside_mathematical_intervals": true,
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN",
+  "ffbbp_runtime_imported": false,
+  "physical_source_authenticity_or_full_q2_reference_proved": false,
+  "schema": "FFBBP_D11_INDEPENDENT_SOURCE_FREE_105_DIGIT_MARK_REFERENCE_V1",
+  "witnesses": [
+    {
+      "epoch": 0,
+      "support_index": 0,
+      "true_mathematical_janossy_40digits": "0.1477207096659844088586032780108909965727",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 0,
+      "support_index": 48,
+      "true_mathematical_janossy_40digits": "0.06042394363447160682242049139190985824795",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 0,
+      "support_index": 105,
+      "true_mathematical_janossy_40digits": "0.07715210700791185043889026487427750464489",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 0,
+      "support_index": 211,
+      "true_mathematical_janossy_40digits": "0.04553800724534731760567013196599489446391",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 0,
+      "support_index": 305,
+      "true_mathematical_janossy_40digits": "0.1399819227581413259020128177728261940554",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 0,
+      "true_mathematical_janossy_40digits": "0.03593670368083891327768659976954824370915",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 60,
+      "true_mathematical_janossy_40digits": "0.01283135611879870973751315724782270229486",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 666,
+      "true_mathematical_janossy_40digits": "0.01213250305941323808806843300682984168229",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 1500,
+      "true_mathematical_janossy_40digits": "0.01492067189893720563304541414782529678037",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 2222,
+      "true_mathematical_janossy_40digits": "0.008021497230097575219487050431369924269802",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 3333,
+      "true_mathematical_janossy_40digits": "0.0347877991933567936261956585718239050443",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 4444,
+      "true_mathematical_janossy_40digits": "0.01205829724208487862959318241572143799098",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 5555,
+      "true_mathematical_janossy_40digits": "0.005831296770621386054906727763632486317776",
+      "within_exact_rational_bounds": true
+    },
+    {
+      "epoch": 1,
+      "support_index": 6641,
+      "true_mathematical_janossy_40digits": "0.006031527782120897884544664511184277717366",
+      "within_exact_rational_bounds": true
+    }
+  ],
+  "witnesses_checked": 14
+}

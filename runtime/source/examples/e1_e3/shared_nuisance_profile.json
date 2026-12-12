@@ -1,0 +1,81 @@
+{
+  "components": [
+    [
+      {
+        "clutter_mix": [
+          0.5,
+          0.5
+        ],
+        "clutter_rate": 0.08,
+        "detection_by_state": [
+          0.7,
+          0.8
+        ],
+        "field_gain": 0.0,
+        "mark_one_by_state": [
+          0.9,
+          0.9
+        ],
+        "source_id": "camera_a"
+      },
+      {
+        "clutter_mix": [
+          0.5,
+          0.5
+        ],
+        "clutter_rate": 0.08,
+        "detection_by_state": [
+          0.7,
+          0.8
+        ],
+        "field_gain": 0.0,
+        "mark_one_by_state": [
+          0.9,
+          0.9
+        ],
+        "source_id": "camera_b"
+      }
+    ],
+    [
+      {
+        "clutter_mix": [
+          0.5,
+          0.5
+        ],
+        "clutter_rate": 0.08,
+        "detection_by_state": [
+          0.7,
+          0.8
+        ],
+        "field_gain": 0.0,
+        "mark_one_by_state": [
+          0.1,
+          0.1
+        ],
+        "source_id": "camera_a"
+      },
+      {
+        "clutter_mix": [
+          0.5,
+          0.5
+        ],
+        "clutter_rate": 0.08,
+        "detection_by_state": [
+          0.7,
+          0.8
+        ],
+        "field_gain": 0.0,
+        "mark_one_by_state": [
+          0.1,
+          0.1
+        ],
+        "source_id": "camera_b"
+      }
+    ]
+  ],
+  "profile_id": "SENSOR_COMMON_NUISANCE_IID_FINITE_V1",
+  "weights": [
+    0.5,
+    0.5
+  ]
+}

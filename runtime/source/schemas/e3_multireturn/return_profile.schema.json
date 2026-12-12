@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hmwh.se/ffbbp/2.0/schemas/e3-multireturn-profile.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_kind", "mean_returns_by_event"],
+  "properties": {
+    "profile_kind": {"const": "POISSON_IID_GAUSSIAN_RETURNS_V1"},
+    "mean_returns_by_event": {
+      "type": "object", "maxProperties": 24,
+      "propertyNames": {"type": "string", "minLength": 1, "maxLength": 256},
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}
+    },
+    "field_log_slopes_by_event": {
+      "type": "object", "maxProperties": 24,
+      "propertyNames": {"type": "string", "minLength": 1, "maxLength": 256},
+      "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 1, "maxItems": 8}
+    }
+  },
+  "$comment": "Structural schema only. Model code verifies exact event-key coverage, field dimensions, finite values and rates."
+}

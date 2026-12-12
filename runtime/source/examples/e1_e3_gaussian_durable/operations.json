@@ -1,0 +1,120 @@
+[
+  {
+    "expected_generation": 0,
+    "expected_revision": null,
+    "opportunity": {
+      "calibration_id": "frozen-synthetic",
+      "clock_lower": 1.5,
+      "clock_upper": 1.5,
+      "clutter_scale": 1.0,
+      "detection_scale": 1.0,
+      "epoch": 1,
+      "event_id": "1/camera_A",
+      "event_time": 1.5,
+      "extra_covariance": null,
+      "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+      "marks": [
+        [
+          0.2
+        ]
+      ],
+      "measurement_bias": null,
+      "measurement_matrix": null,
+      "partition": "EXPERIMENT",
+      "raw_origin_sha256": null,
+      "revision": 0,
+      "sensor_id": "camera_A",
+      "source_sha256": "7ec03a4f8cb70e48216112421b2887b520f25a74024e76d06646f408cf050f7c",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "expected_generation": 1,
+    "expected_revision": null,
+    "opportunity": {
+      "calibration_id": "frozen-synthetic",
+      "clock_lower": 0.5,
+      "clock_upper": 0.5,
+      "clutter_scale": 1.0,
+      "detection_scale": 1.0,
+      "epoch": 0,
+      "event_id": "0/camera_A",
+      "event_time": 0.5,
+      "extra_covariance": null,
+      "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+      "marks": [
+        [
+          0.1
+        ],
+        [
+          0.3
+        ]
+      ],
+      "measurement_bias": null,
+      "measurement_matrix": null,
+      "partition": "EXPERIMENT",
+      "raw_origin_sha256": null,
+      "revision": 0,
+      "sensor_id": "camera_A",
+      "source_sha256": "373655385a8852ff9419144bfb5071d06578151d45a06c27b13c2d1405d9e74b",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "expected_generation": 2,
+    "expected_revision": null,
+    "opportunity": {
+      "calibration_id": "frozen-synthetic",
+      "clock_lower": 0.5,
+      "clock_upper": 0.5,
+      "clutter_scale": 1.0,
+      "detection_scale": 1.0,
+      "epoch": 0,
+      "event_id": "0/camera_B",
+      "event_time": 0.5,
+      "extra_covariance": null,
+      "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+      "marks": [],
+      "measurement_bias": null,
+      "measurement_matrix": null,
+      "partition": "EXPERIMENT",
+      "raw_origin_sha256": null,
+      "revision": 0,
+      "sensor_id": "camera_B",
+      "source_sha256": "264b3eb92196a1a94ff2383ec8e0c4a819a458e1c0b80e8694bb9bf4e5cec275",
+      "status": "ACTIVE"
+    }
+  },
+  {
+    "expected_generation": 3,
+    "expected_revision": 0,
+    "opportunity": {
+      "calibration_id": "frozen-synthetic",
+      "clock_lower": 0.5,
+      "clock_upper": 0.5,
+      "clutter_scale": 1.0,
+      "detection_scale": 1.0,
+      "epoch": 0,
+      "event_id": "0/camera_A",
+      "event_time": 0.5,
+      "extra_covariance": null,
+      "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+      "marks": [
+        [
+          -0.1
+        ],
+        [
+          0.3
+        ]
+      ],
+      "measurement_bias": null,
+      "measurement_matrix": null,
+      "partition": "EXPERIMENT",
+      "raw_origin_sha256": null,
+      "revision": 1,
+      "sensor_id": "camera_A",
+      "source_sha256": "f55c7025367708704e345b9656333f37c8f3212ad46c97c4dae782e31f6196a9",
+      "status": "ACTIVE"
+    }
+  }
+]

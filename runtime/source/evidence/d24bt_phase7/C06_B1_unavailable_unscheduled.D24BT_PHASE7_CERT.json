@@ -1,0 +1,110 @@
+{
+  "Beta_CDF_stratification_used_for_full_history": false,
+  "Beta_conditional_kernel_positivity_and_normalization_used": true,
+  "all_W_integrated_history_mass": {
+    "lower_exact": "2400019324355662325332059575963/5192296858534827628530496329220096",
+    "upper_exact": "31516075177722718265923501149221/2596148429267413814265248164610048"
+  },
+  "by_field_pairs": {
+    "0,0": {
+      "lower_exact": "1067719977281751203549372811129/5192296858534827628530496329220096",
+      "upper_exact": "16995892156472874794175233485547/2596148429267413814265248164610048"
+    },
+    "0,1": {
+      "lower_exact": "130381204695681497227013033579/2596148429267413814265248164610048",
+      "upper_exact": "6797030209456747703366000012209/5192296858534827628530496329220096"
+    },
+    "1,0": {
+      "lower_exact": "218490793304726311769831592551/5192296858534827628530496329220096",
+      "upper_exact": "5309849018025244119930130756443/5192296858534827628530496329220096"
+    },
+    "1,1": {
+      "lower_exact": "853046144377821815558829105125/5192296858534827628530496329220096",
+      "upper_exact": "2116685851877211890025050569837/649037107316853453566312041152512"
+    }
+  },
+  "case": "C06_B1_unavailable_unscheduled",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "date": "2026-10-26",
+  "full_native_execution_rounding_certified": false,
+  "full_posterior_TV_improved": false,
+  "full_ten_history_integration_proved": false,
+  "history": "2_births_two_survive_no_late",
+  "history_group_path_counts": {
+    "00": 1024,
+    "01": 1024,
+    "10": 1024,
+    "11": 1024
+  },
+  "history_k2_s2_discrete_paths": 4096,
+  "history_raw_group_coefficient_sum_exact": "18014398509481985/18014398509481984",
+  "intersection_with_inherited_history": {
+    "lower_exact": "545718282850352761336358232198524677/340282366920938463463374607431768211456",
+    "upper_exact": "1319542918202031726185495930632287371/340282366920938463463374607431768211456"
+  },
+  "measure_statement": "Beta birth prior and parent-conditioned child Beta kernel each integrate to 1; W-uniform bounds are integrated without breaking dependence",
+  "new_original_B001_B068_full_acceptances": 0,
+  "no_real_world_identification_causality_operational_or_publication": true,
+  "original_Wfree_count_TV_ceiling_unchanged": "0.14050131440316804",
+  "original_full_native_gate": "NUMERIC_INCONCLUSIVE",
+  "original_raw_group_row_normalized_in_this_proof": false,
+  "original_source_two_epoch_discrete_paths": 6052,
+  "prior_D24BT_PHASE1_history_interval": {
+    "lower_exact": "545718282850352761336358232198524677/340282366920938463463374607431768211456",
+    "upper_exact": "1319542918202031726185495930632287371/340282366920938463463374607431768211456"
+  },
+  "prior_source_factor_lemmas_inherited_not_reproved": true,
+  "schema": "FFBBP_D24BT_PHASE7_SOURCE_CONDITIONAL_TWO_SURVIVOR_MEASURE_V1",
+  "source_dependent_selected_Beta_sub_event": {
+    "child_conditional_W_half_bits": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "conditional_child_cell_prob_interval": {
+      "lower_exact": "62654476882638414937466418971/5192296858534827628530496329220096",
+      "upper_exact": "1058358709793865989532019757767877/5192296858534827628530496329220096"
+    },
+    "conditional_child_prob_depends_on_parent_box": true,
+    "integrated_over_full_Beta_transition": false,
+    "joint_positive_subevent_mass": {
+      "lower_exact": "2028074835714101207/5192296858534827628530496329220096",
+      "upper_exact": "70456991647607984792109/2596148429267413814265248164610048"
+    },
+    "new_signature": "(1, ((0, 1), (1, 0)), ((0,), (1,)), ((0, 1), (1, 0)))",
+    "old_signature": "(0, ((0, 0), (1, 1)), ((0, 1),), ((0, 0), (1, 1)))",
+    "parent_birth_W_cell_codes": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "parent_cell_prob_interval": {
+      "lower_exact": "73485393882940164445852895266703/2596148429267413814265248164610048",
+      "upper_exact": "146970787765880328891705791052637/5192296858534827628530496329220096"
+    },
+    "subevent_is_subset_of_original_k2_s2_history": true
+  },
+  "source_native_Beta_quantile_rounding_certified": false,
+  "source_original_Beta_initial_exact": [
+    [
+      "2",
+      "2"
+    ],
+    [
+      "5/2",
+      "2"
+    ]
+  ],
+  "source_original_Beta_persistence_exact": [
+    "9",
+    "8"
+  ],
+  "source_parent_phase6_cert_sha256": "bc10e9ec72cffa184004a6cd00d41b2b815a6c4b2711f45f0145c0faf875466c"
+}

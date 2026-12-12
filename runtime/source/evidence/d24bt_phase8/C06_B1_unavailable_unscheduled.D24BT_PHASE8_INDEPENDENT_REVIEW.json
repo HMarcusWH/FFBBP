@@ -1,0 +1,39 @@
+{
+  "CDF_endpoint_source_lemmas_inherited_not_reproved": true,
+  "case": "C06_B1_unavailable_unscheduled",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "field_pairs": {
+    "0,0": {
+      "lower_exact": "44914501947753318950738353060445/83076749736557242056487941267521536",
+      "upper_exact": "234740096427370680570346945450793/83076749736557242056487941267521536"
+    },
+    "0,1": {
+      "lower_exact": "10496751419340556691194872512833/83076749736557242056487941267521536",
+      "upper_exact": "23589552888962582069726563107745/41538374868278621028243970633760768"
+    },
+    "1,0": {
+      "lower_exact": "8362303080566495327456945945151/83076749736557242056487941267521536",
+      "upper_exact": "5119429347990001573034730503493/10384593717069655257060992658440192"
+    },
+    "1,1": {
+      "lower_exact": "3943238028683868463087058561431/10384593717069655257060992658440192",
+      "upper_exact": "132537420739114811209651965149495/83076749736557242056487941267521536"
+    }
+  },
+  "independent_new_factor_signatures": 256,
+  "independent_old_factor_signatures": 64,
+  "independent_rational_LP_dual_child_probability_optimization": true,
+  "native_libm_fsum_betaincinv_certified": false,
+  "original_numeric_gate": "NUMERIC_INCONCLUSIVE",
+  "producer_interval_contains_independent_directed_review": true,
+  "producer_interval_intersects_independent_directed_review": true,
+  "reviewed_original_discrete_paths": 4096,
+  "reviewer_integral": {
+    "lower_exact": "95319460677131318674086640009877/83076749736557242056487941267521536",
+    "upper_exact": "227706028864165334251864940421861/41538374868278621028243970633760768"
+  },
+  "schema": "FFBBP_D24BT_PHASE8_INDEPENDENT_DUAL_4096_REVIEW_V1",
+  "separate_outward_dyadic_precision_bits": 116,
+  "status": "PASS_SCOPED_ONLY"
+}

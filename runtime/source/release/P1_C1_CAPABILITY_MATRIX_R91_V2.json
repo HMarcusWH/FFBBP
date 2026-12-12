@@ -1,0 +1,370 @@
+{
+  "allowed_shape_only_synthetic_activities": [
+    "INSPECT_SYNTHETIC_SOFT_POSTERIOR",
+    "CHECK_FIXED_GRID_CERTIFICATE",
+    "READ_ONLY_SYNTHETIC_REPLAY"
+  ],
+  "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+  "five_existing_profiles_unchanged": true,
+  "full_74_task_acceptance": false,
+  "full_changed_source_regression_accepted": false,
+  "independently_administered_external_custody": false,
+  "mathematical_obligations_accepted": false,
+  "no_cross_profile_evidence_product": true,
+  "no_real_source_inference": true,
+  "original_C1_schema": "FFBBP_P1_C1_CAPABILITY_MATRIX_V1",
+  "original_task_exits_preserved": true,
+  "parent_C1_matrix_sha256": "4f6bb96beb2ea67c2efe0af05f17ecbd8ec7aefb5bd38bb9a9899c4776a7eec9",
+  "parent_C1_registered_cards_sha256": "0366bf255ef72d398d0e8d140960da16bb922cdbb8135139a5c8d78180ea3ce3",
+  "real_source_accepted": false,
+  "registered_profile_count": 6,
+  "registered_profiles": [
+    {
+      "administrative_independence": "NOT_ESTABLISHED",
+      "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+      "clock_and_missingness": "SHARED_TWO_CELL_DISCRETE_CLOCK",
+      "factor_families": [
+        "HG",
+        "C",
+        "O",
+        "CC"
+      ],
+      "implementation": "SCOPED_SYNTHETIC_OWNER_EXISTS",
+      "mathematical_law": "D24BB_W3_W4_SHARED_DISCRETE_CLOCK",
+      "numerical_qualification": "SEPARATE_PROFILE_SPECIFIC_RECEIPTS_ONLY",
+      "observation_measure": "FROZEN_D24BB_NATIVE_W3_W4",
+      "output": "SCOPED_D24BB_JOINT_POSTERIOR",
+      "partition": "RESEARCH_ONLY",
+      "physical_clock_calibration": "NOT_MEASURED",
+      "physical_epoch_ids": [
+        0,
+        1
+      ],
+      "product_api": "MODEL_SPECIFIC_GATEWAY_ONLY",
+      "profile_id": "D24BB_SHARED_DISCRETE_CLOCK_HGCO_V1",
+      "registered_card": {
+        "CC_record_time": 0.5,
+        "O_report_time": 2,
+        "admitted_competing_models": false,
+        "clock": "DISCRETE_LATENT_EPOCH_SHARED_2_5_3_5",
+        "model": "D24BB_W3_W4_SHARED_DISCRETE_CLOCK",
+        "physical_state_epochs": [
+          0,
+          1
+        ],
+        "source_authentication": "LOCAL_HASH_CHAIN_ONLY",
+        "status": "PRIVATE_SOFT_ONLY"
+      },
+      "registered_card_sha256": "a60e3c240302bba05abc111e8d72dad234d7fc9a752b30bd117078331fe32a7d",
+      "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+      "scientific_qualification": "NOT_QUALIFIED",
+      "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+      "source_class": "SELF_GENERATED_SYNTHETIC_ONLY",
+      "source_rights": "NOT_EXTERNALLY_VERIFIED",
+      "unimplemented": [
+        "REAL_SOURCE_INFERENCE",
+        "ACTOR_ATTRIBUTION",
+        "EXTERNAL_NO_REFIT_VALIDATION",
+        "PRODUCTION_AUTHENTICATION",
+        "GENERAL_SCHEDULER_BUDGETS",
+        "UNRESTRICTED_HGCO_LAWS",
+        "PRODUCTION_API"
+      ]
+    },
+    {
+      "administrative_independence": "NOT_ESTABLISHED",
+      "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+      "clock_and_missingness": "ONE_SHARED_CONTINUOUS_T_UNIFORM_0_2_GAUSSIAN_REPORT_TIME",
+      "factor_families": [
+        "HG",
+        "C",
+        "O",
+        "CC"
+      ],
+      "implementation": "SCOPED_SYNTHETIC_OWNER_EXISTS",
+      "mathematical_law": "D24BC_W3_W4_SHARED_CONTINUOUS_GAUSSIAN_TIMESTAMP",
+      "numerical_qualification": "SEPARATE_PROFILE_SPECIFIC_RECEIPTS_ONLY",
+      "observation_measure": "W3_W4_MARKED_AND_GAUSSIAN_TIMESTAMP_DENSITY",
+      "output": "SCOPED_10000_W3_STATE_PATH_POSTERIOR",
+      "partition": "RESEARCH_ONLY",
+      "physical_clock_calibration": "NOT_MEASURED",
+      "physical_epoch_ids": [
+        0,
+        1
+      ],
+      "product_api": "MODEL_SPECIFIC_GATEWAY_ONLY",
+      "profile_id": "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1",
+      "registered_card": {
+        "O_reported_time": 2,
+        "admitted_competing_models": false,
+        "clock": "CONTINUOUS_SHARED_T_UNIFORM_AND_GAUSSIAN_REPORTED_Y",
+        "continuous_true_event_time_support": [
+          0,
+          2
+        ],
+        "model": "D24BC_W3_W4_SHARED_CONTINUOUS_GAUSSIAN_TIMESTAMP",
+        "physical_state_epochs": [
+          0,
+          1
+        ],
+        "real_clock_calibration_admitted": false,
+        "source_authentication": "PUBLICLY_REPRODUCIBLE_ED25519_TEST_FIXTURE_ONLY",
+        "source_model_digest": "7183967fa3f8a511ab302330b4af686fe4a1a27df7444053969c403510bd0cba",
+        "source_model_id": "65e99cad05f40fd135242338e4ca453947587ca9614a83ee14f9195a193d2985",
+        "status": "PRIVATE_SOFT_ONLY"
+      },
+      "registered_card_sha256": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
+      "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+      "scientific_qualification": "NOT_QUALIFIED",
+      "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+      "source_class": "SELF_GENERATED_SYNTHETIC_ONLY",
+      "source_rights": "NOT_EXTERNALLY_VERIFIED",
+      "unimplemented": [
+        "REAL_SOURCE_INFERENCE",
+        "ACTOR_ATTRIBUTION",
+        "EXTERNAL_NO_REFIT_VALIDATION",
+        "PRODUCTION_AUTHENTICATION",
+        "GENERAL_SCHEDULER_BUDGETS",
+        "UNRESTRICTED_HGCO_LAWS",
+        "PRODUCTION_API"
+      ]
+    },
+    {
+      "administrative_independence": "NOT_ESTABLISHED",
+      "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+      "clock_and_missingness": "ONE_SHARED_CONTINUOUS_T_UNIFORM_0_2_GAUSSIAN_REPORT_TIME",
+      "factor_families": [
+        "HG",
+        "C",
+        "O",
+        "CC"
+      ],
+      "implementation": "SCOPED_SYNTHETIC_OWNER_EXISTS",
+      "mathematical_law": "D24BC_W3_W4_SHARED_CONTINUOUS_GAUSSIAN_TIMESTAMP",
+      "numerical_qualification": "SEPARATE_PROFILE_SPECIFIC_RECEIPTS_ONLY",
+      "observation_measure": "W3_W4_MARKED_AND_GAUSSIAN_TIMESTAMP_DENSITY",
+      "output": "SCOPED_10000_W3_STATE_PATH_POSTERIOR",
+      "partition": "RESEARCH_ONLY",
+      "physical_clock_calibration": "NOT_MEASURED",
+      "physical_epoch_ids": [
+        0,
+        1
+      ],
+      "product_api": "MODEL_SPECIFIC_GATEWAY_ONLY",
+      "profile_id": "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1",
+      "registered_card": {
+        "admission": "SYNTHETIC_TEST_FIXTURE_ONLY",
+        "claim": "PRIVATE_SOFT_ONLY_TEST_FIXTURE_KEYS_LIMITED_SYSCALL_GUARD",
+        "empirically_calibrated_clock": false,
+        "externally_independent_custody": false,
+        "inherited_source_pins": {
+          "ffbbp/d24bd_admission.py": "1e56ab9b04ecc6004622c5634e9198944158cfccdc72a40d5a7ed191f9381d42",
+          "ffbbp/d24bd_worker_guard.py": "a5884459f29c9fef720c06eb33e1ef07e26f693afd3ed1b3179bf155c4add0ad",
+          "ffbbp/p1_d24bc_continuous_owner.py": "363d9c9d1e2808d09e8748e94a455a182222e358ba99d661202ac7c309372cca",
+          "scripts/d24bd_guarded_worker.py": "75553cf3c29d77c6543ff7de76fbfa517c00aef8596b99508ad2d202301a7c0b"
+        },
+        "not_a_new_likelihood": true,
+        "not_full_host_or_worker_isolation": true,
+        "policy_digest": "88bc6260f56e939a96aa5d6d55a0a0db5a7d41e74fc3e8e8870078cebfa31c4e",
+        "profile_id": "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1",
+        "real_rights_admitted": false,
+        "schema": "FFBBP_P1_D24BD_ATOMIC_DUAL_REVIEW_GUARDED_PROFILE_V1",
+        "underlying_clock_model_digest": "65e99cad05f40fd135242338e4ca453947587ca9614a83ee14f9195a193d2985",
+        "underlying_math_profile_digest": "7183967fa3f8a511ab302330b4af686fe4a1a27df7444053969c403510bd0cba",
+        "underlying_math_profile_id": "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1",
+        "worker_guard": "FFBBP_D24BD_PINNED_SYNTHETIC_WORKER_GUARD_V1",
+        "worker_security": "PINNED_POSTIMPORT_SECCOMP_DENYLIST_C_O_ONLY"
+      },
+      "registered_card_sha256": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
+      "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+      "scientific_qualification": "NOT_QUALIFIED",
+      "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+      "source_class": "SELF_GENERATED_SYNTHETIC_ONLY",
+      "source_rights": "NOT_EXTERNALLY_VERIFIED",
+      "unimplemented": [
+        "REAL_SOURCE_INFERENCE",
+        "ACTOR_ATTRIBUTION",
+        "EXTERNAL_NO_REFIT_VALIDATION",
+        "PRODUCTION_AUTHENTICATION",
+        "GENERAL_SCHEDULER_BUDGETS",
+        "UNRESTRICTED_HGCO_LAWS",
+        "PRODUCTION_API"
+      ]
+    },
+    {
+      "administrative_independence": "NOT_ESTABLISHED",
+      "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+      "clock_and_missingness": "EXACT_TWO_PHYSICAL_EPOCHS",
+      "factor_families": [
+        "H",
+        "C",
+        "O"
+      ],
+      "implementation": "SCOPED_SYNTHETIC_OWNER_EXISTS",
+      "mathematical_law": "N29_TWO_EPOCH_SYNTHETIC",
+      "numerical_qualification": "SEPARATE_PROFILE_SPECIFIC_RECEIPTS_ONLY",
+      "observation_measure": "FROZEN_N29_NATIVE_LAW",
+      "output": "SCOPED_N29_FULL_JOINT_POSTERIOR",
+      "partition": "RESEARCH_ONLY",
+      "physical_clock_calibration": "NOT_MEASURED",
+      "physical_epoch_ids": [
+        0,
+        1
+      ],
+      "product_api": "MODEL_SPECIFIC_GATEWAY_ONLY",
+      "profile_id": "N29_TWO_EPOCH",
+      "registered_card": {
+        "admitted_competing_models": false,
+        "clock": "EXACT_TWO_PHYSICAL_EPOCHS",
+        "model": "N29_TWO_EPOCH_SYNTHETIC",
+        "physical_state_epochs": [
+          0,
+          1
+        ],
+        "source_authentication": "N31_LOCAL_SYNTHETIC_SIGNED",
+        "status": "PRIVATE_SOFT_ONLY"
+      },
+      "registered_card_sha256": "26965620352a7a74eea8f2761c7724f7483f62469e5591bb5cedb121f4c5c14e",
+      "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+      "scientific_qualification": "NOT_QUALIFIED",
+      "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+      "source_class": "SELF_GENERATED_SYNTHETIC_ONLY",
+      "source_rights": "NOT_EXTERNALLY_VERIFIED",
+      "unimplemented": [
+        "REAL_SOURCE_INFERENCE",
+        "ACTOR_ATTRIBUTION",
+        "EXTERNAL_NO_REFIT_VALIDATION",
+        "PRODUCTION_AUTHENTICATION",
+        "GENERAL_SCHEDULER_BUDGETS",
+        "UNRESTRICTED_HGCO_LAWS",
+        "PRODUCTION_API"
+      ]
+    },
+    {
+      "administrative_independence": "NOT_ESTABLISHED",
+      "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+      "clock_and_missingness": "ONE_SHARED_CONTINUOUS_T_UNIFORM_0_2_GAUSSIAN_REPORT_TIME",
+      "factor_families": [
+        "HG",
+        "C",
+        "O",
+        "CC"
+      ],
+      "implementation": "SCOPED_SYNTHETIC_OWNER_EXISTS",
+      "mathematical_law": "D24BC_W3_W4_SHARED_CONTINUOUS_GAUSSIAN_TIMESTAMP",
+      "numerical_qualification": "SEPARATE_PROFILE_SPECIFIC_RECEIPTS_ONLY",
+      "observation_measure": "W3_W4_MARKED_AND_GAUSSIAN_TIMESTAMP_DENSITY",
+      "output": "FULL_10000_PATH_W3_POSTERIOR_AFTER_MARGINALIZING_T",
+      "partition": "RESEARCH_ONLY",
+      "physical_clock_calibration": "NOT_MEASURED",
+      "physical_epoch_ids": [
+        0,
+        1
+      ],
+      "product_api": "LOCAL_BUILTIN_FIXTURE_ONLY",
+      "profile_id": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+      "registered_card": {
+        "admission_policy_sha256": "92ba996b866da90e75368f4e9f0459b9a32d0ff43d9b417e41730c81b55992cc",
+        "empirical_clock_calibration": false,
+        "factors_not_fused_across_models": true,
+        "independently_administered_custody": false,
+        "profile_id": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+        "real_rights_admitted": false,
+        "schema": "FFBBP_P1_PRODUCT_PROFILE_GATEWAY_V4",
+        "shared_continuous_clock": true,
+        "source_class": "SYNTHETIC_ONLY",
+        "status": "PRIVATE_SOFT_ONLY",
+        "underlying_profile_digest": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
+        "underlying_profile_id": "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1"
+      },
+      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
+      "resource_envelope": "EXACT_FIXED_10000_PATH_PUBLIC_FIXTURE_ONLY",
+      "scientific_qualification": "NOT_QUALIFIED",
+      "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+      "source_class": "SELF_GENERATED_SYNTHETIC_ONLY",
+      "source_rights": "NOT_EXTERNALLY_VERIFIED",
+      "unimplemented": [
+        "REAL_SOURCE_INFERENCE",
+        "ACTOR_ATTRIBUTION",
+        "EXTERNAL_NO_REFIT_VALIDATION",
+        "PRODUCTION_AUTHENTICATION",
+        "GENERAL_SCHEDULER_BUDGETS",
+        "UNRESTRICTED_HGCO_LAWS",
+        "PRODUCTION_API"
+      ]
+    },
+    {
+      "R85_reference_algorithm_sha256": "4c1944b3b50694c5a9d479e814a7cdf1ac8a6d7ef713a656320682b78e0bf5b0",
+      "administrative_independence": "NOT_ESTABLISHED",
+      "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+      "clock_and_missingness": "THREE_EXACT_DISCRETE_SYNTHETIC_EPOCHS; AVAILABILITY_INFORMATIVE; RETRACTION_ABSENT_FACTOR",
+      "exact_profile": "EXACT_NATIVE_R90_OWNER",
+      "external_custody_accepted": false,
+      "factor_families": [
+        "ABSTRACT_THREE_SLOT_MARKED_COUNTS"
+      ],
+      "full_changed_source_accepted": false,
+      "mathematical_law": "R83_EXACT_THREE_EPOCH_MARKED_BINARY_MARKOV_WITH_INFORMATIVE_OPPORTUNITY",
+      "model_contract_sha256": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a",
+      "numerical_method": "R91_PROSPECTIVE_RATIONAL_GRID_65536; STRESS_GRID_256",
+      "numerical_qualification": "SYNTHETIC_ONLY_FROZEN_GRID_REFUSAL; NO_GENERAL_NUMERIC_CERTIFICATE",
+      "observation_measure": "JOINT_AVAILABLE_STATE_AND_FULL_OR_HIGH_ONLY_MARKS",
+      "output": "EXACT_EIGHT_HIDDEN_PATH_POSTERIOR_WITH_OPTIONAL_R91_FIXED_GRID_CERT",
+      "partition": "RESEARCH_ONLY",
+      "physical_clock_calibration": "NOT_MEASURED",
+      "physical_epoch_ids": [
+        0,
+        1,
+        2
+      ],
+      "product_api": "R91_SHAPE_ONLY_NOT_AUTHENTICATED_REMOTE_EXECUTION",
+      "profile_id": "R90_THREE_EPOCH_MARKED_OPPORTUNITY_SYNTHETIC_V1",
+      "real_source_admitted": false,
+      "registered_card": {
+        "candidate_not_product": true,
+        "external_custody_accepted": false,
+        "full_changed_source_regression_accepted": false,
+        "model": "R83_EQUIVALENT_EXACT_THREE_EPOCH_BINARY_MARKOV_INFORMATIVE_AVAILABILITY",
+        "model_contract_sha256": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a",
+        "native_database": "SEPARATE_R90_SQLITE3_JOURNAL",
+        "numerical_scheme": "EXACT_RATIONAL_ONLY_NO_NATIVE_APPROXIMATION_CERTIFIER",
+        "observation_measure": "SYNTHETIC_JOINT_AVAILABLE_AND_HIGH_LOW_OR_CENSORED_MARKS",
+        "physical_state_epochs": [
+          0,
+          1,
+          2
+        ],
+        "profile_dependencies": "NO_POSTERIOR_FUSION_WITH_EXISTING_FIVE",
+        "profile_id": "R90_THREE_EPOCH_MARKED_OPPORTUNITY_SYNTHETIC_V1",
+        "real_source_accepted": false,
+        "release": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+        "schema": "FFBBP_R90_PROFILE_GATEWAY_V5_CANDIDATE",
+        "source_class": "SYNTHETIC_ONLY"
+      },
+      "registered_card_sha256": "7c2e7259dc6728a0393682182b424a1928bb36db50199ab480e72bdf312e002b",
+      "resource_envelope": "FINITE_THREE_EPOCH_EIGHT_PATH_REFERENCE_ONLY",
+      "scientific_qualification": "NOT_QUALIFIED",
+      "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+      "source_class": "SELF_GENERATED_SYNTHETIC_ONLY",
+      "source_rights": "NOT_EXTERNAL",
+      "unimplemented": [
+        "REAL_SOURCE_INFERENCE",
+        "PHYSICAL_OBJECT_TRACKING",
+        "ACTOR_IDENTIFICATION",
+        "PRODUCTION_AUTHENTICATION",
+        "INDEPENDENT_EXTERNAL_CUSTODY",
+        "HOST_RESOURCE_ENFORCEMENT",
+        "GENERAL_HGCO_NUMERICS",
+        "PUBLIC_RELEASE"
+      ]
+    }
+  ],
+  "schema": "FFBBP_P1_C1_SIX_PROFILE_MATRIX_R91_V2",
+  "source_pins": {
+    "R85_reference_numerical_algorithm_sha256": "4c1944b3b50694c5a9d479e814a7cdf1ac8a6d7ef713a656320682b78e0bf5b0",
+    "R90_fixture_sha256": "6d718479be001922d1c735861f060ce2903f24b500442dbeb6ad1fbf98610309",
+    "R90_model_contract_sha256": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a"
+  },
+  "source_roles": "SOURCE_EVENT_NOT_DERIVED_LIKELIHOOD",
+  "status": "SIX_PROFILE_CONTRACT_CANDIDATE_NOT_PRODUCT_RELEASE"
+}

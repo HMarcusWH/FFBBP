@@ -1,0 +1,97 @@
+{
+  "all_witnesses_contained": true,
+  "cases": [
+    {
+      "extents": [
+        0,
+        0
+      ],
+      "field": 0,
+      "marked_likelihood_contained": true,
+      "merged": false,
+      "mpmath_marked_display": "0.03707247393006954165018",
+      "mpmath_spatial_display": "0.2530727482086179547099",
+      "sites": [
+        0,
+        0
+      ],
+      "spatial_contained": true,
+      "weight_rationals": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "1/4"
+      ]
+    },
+    {
+      "extents": [
+        1,
+        1
+      ],
+      "field": 1,
+      "marked_likelihood_contained": true,
+      "merged": true,
+      "mpmath_marked_display": "0.001446036338317556674193",
+      "mpmath_spatial_display": "0.343420596218113309224",
+      "sites": [
+        1,
+        1
+      ],
+      "spatial_contained": true,
+      "weight_rationals": [
+        "1/2",
+        "1/4",
+        "1/4",
+        "3/4"
+      ]
+    },
+    {
+      "extents": [
+        1,
+        0
+      ],
+      "field": 0,
+      "marked_likelihood_contained": true,
+      "merged": true,
+      "mpmath_marked_display": "0.005435662532888929493838",
+      "mpmath_spatial_display": "0.1679967205893762796075",
+      "sites": [
+        0,
+        1
+      ],
+      "spatial_contained": true,
+      "weight_rationals": [
+        "3/4",
+        "3/4",
+        "1/4",
+        "1/4"
+      ]
+    },
+    {
+      "extents": [
+        0,
+        1
+      ],
+      "field": 1,
+      "marked_likelihood_contained": true,
+      "merged": false,
+      "mpmath_marked_display": "0.004843496859176565988734",
+      "mpmath_spatial_display": "0.2579744193402311448142",
+      "sites": [
+        1,
+        0
+      ],
+      "spatial_contained": true,
+      "weight_rationals": [
+        "1/4",
+        "3/4",
+        "1/2",
+        "1/2"
+      ]
+    }
+  ],
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN",
+  "not_a_global_model_bias_or_source_certification": true,
+  "schema": "FFBBP_D17_INDEPENDENT_95DIGIT_SPATIAL_MARKED_WITNESSES_V1"
+}

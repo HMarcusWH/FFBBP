@@ -1,0 +1,145 @@
+{
+  "birth": [
+    [
+      0.125,
+      0.125
+    ]
+  ],
+  "birth_response": [
+    [
+      0.15
+    ],
+    [
+      0.15
+    ]
+  ],
+  "clip_scale": 2.0,
+  "clutter_covariances": [
+    [
+      [
+        4.0
+      ]
+    ]
+  ],
+  "clutter_means": [
+    [
+      0.0
+    ]
+  ],
+  "clutter_rate": 0.15,
+  "clutter_weights": [
+    1.0
+  ],
+  "covariances": [
+    [
+      [
+        0.2
+      ]
+    ],
+    [
+      [
+        0.2
+      ]
+    ]
+  ],
+  "detection": [
+    0.75,
+    0.75
+  ],
+  "detection_response": [
+    [
+      0.2
+    ],
+    [
+      0.2
+    ]
+  ],
+  "field_prior": {
+    "initial": [
+      0.5,
+      0.5
+    ],
+    "kind": "finite_markov",
+    "transition": [
+      [
+        0.8,
+        0.2
+      ],
+      [
+        0.2,
+        0.8
+      ]
+    ],
+    "values": [
+      [
+        -0.7
+      ],
+      [
+        0.7
+      ]
+    ]
+  },
+  "field_response": [
+    [
+      [
+        0.5
+      ]
+    ],
+    [
+      [
+        0.5
+      ]
+    ]
+  ],
+  "id": "shared_field",
+  "means": [
+    [
+      0.0
+    ],
+    [
+      1.0
+    ]
+  ],
+  "motion_response": [
+    [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ],
+    [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ]
+  ],
+  "observation_measure": "FINITE_SET_LEBESGUE_1_OVER_N_FACTORIAL_V1",
+  "survival": [
+    0.82,
+    0.82
+  ],
+  "survival_response": [
+    [
+      0.12
+    ],
+    [
+      0.12
+    ]
+  ],
+  "transition": [
+    [
+      0.9,
+      0.1
+    ],
+    [
+      0.1,
+      0.9
+    ]
+  ],
+  "version": "2.0-runtime.1"
+}

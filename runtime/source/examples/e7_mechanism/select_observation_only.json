@@ -1,0 +1,58 @@
+[
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "epoch": 0
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "epoch": 1
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "epoch": 2
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "epoch": 3
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "epoch": 4
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "epoch": 5
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "epoch": 6
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "epoch": 7
+  }
+]

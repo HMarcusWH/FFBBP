@@ -1,0 +1,216 @@
+{
+  "extent_initial_by_site": [
+    [
+      1.0
+    ]
+  ],
+  "extent_transition_by_site": [
+    [
+      [
+        1.0
+      ]
+    ]
+  ],
+  "field_return_gain": 0.1,
+  "group": {
+    "base": {
+      "birth_rate": 1.25,
+      "birth_site": [
+        1.0
+      ],
+      "field_initial": [
+        1.0
+      ],
+      "field_motion_gain": 0.2,
+      "field_transition": [
+        [
+          1.0
+        ]
+      ],
+      "field_values": [
+        [
+          -1.0,
+          0.5
+        ]
+      ],
+      "group_event_weights": [
+        0.12,
+        0.43,
+        0.45
+      ],
+      "group_motion_coupling": 0.75,
+      "influence_initial": [
+        1.0,
+        0.0
+      ],
+      "influence_options": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "influence_transition": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "max_births_per_epoch": 2,
+      "max_ever_born": 3,
+      "max_live": 3,
+      "model_id": "E3G_THREE_STRUCT_20261013_0",
+      "motion_transition": [
+        [
+          1.0
+        ]
+      ],
+      "nongroup_motion_coupling": -0.2,
+      "population_coupling": 0.15,
+      "sensors": [
+        {
+          "clutter_mix": [
+            0.55,
+            0.45
+          ],
+          "clutter_rate": 0.08,
+          "detection_by_state": [
+            0.65
+          ],
+          "field_gain": 0.35,
+          "mark_one_by_state": [
+            0.15
+          ],
+          "source_id": "A"
+        },
+        {
+          "clutter_mix": [
+            0.55,
+            0.45
+          ],
+          "clutter_rate": 0.08,
+          "detection_by_state": [
+            0.65
+          ],
+          "field_gain": 0.35,
+          "mark_one_by_state": [
+            0.15
+          ],
+          "source_id": "B"
+        }
+      ],
+      "site_count": 1,
+      "survival_by_site": [
+        0.83
+      ]
+    },
+    "beta_initial": [
+      [
+        2.0,
+        2.0
+      ],
+      [
+        2.5,
+        2.0
+      ]
+    ],
+    "model_id": "E3G_THREE_BETA_20261013_0",
+    "persistence": [
+      2.0,
+      3.0
+    ]
+  },
+  "model_id": "E3G_THREE_TEMPORAL_20261013_0",
+  "observation": {
+    "birth_intensity": [
+      0.0
+    ],
+    "extent_covariances": [
+      [
+        [
+          0.03
+        ]
+      ]
+    ],
+    "id": "E3G_SYNTHETIC_OBSERVATION_CATALOG",
+    "model_kind": "FINITE_EXTENT_POISSON_GAUSSIAN_JANOSSY_V1",
+    "sensors": {
+      "A": {
+        "clutter_covariance": [
+          [
+            2.5
+          ]
+        ],
+        "clutter_mean": [
+          0.3
+        ],
+        "clutter_rate": 0.05,
+        "mark_offsets": [
+          [
+            [
+              0.0
+            ]
+          ]
+        ],
+        "measurement_covariance": [
+          [
+            0.07
+          ]
+        ],
+        "return_rates": [
+          [
+            0.34
+          ]
+        ]
+      },
+      "B": {
+        "clutter_covariance": [
+          [
+            2.5
+          ]
+        ],
+        "clutter_mean": [
+          0.3
+        ],
+        "clutter_rate": 0.05,
+        "mark_offsets": [
+          [
+            [
+              0.0
+            ]
+          ]
+        ],
+        "measurement_covariance": [
+          [
+            0.12
+          ]
+        ],
+        "return_rates": [
+          [
+            0.27
+          ]
+        ]
+      }
+    },
+    "site_centers": [
+      [
+        0.0
+      ]
+    ],
+    "survival": [
+      0.8
+    ],
+    "transition": [
+      [
+        1.0
+      ]
+    ]
+  }
+}

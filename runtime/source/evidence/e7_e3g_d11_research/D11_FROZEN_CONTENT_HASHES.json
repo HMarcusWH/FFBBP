@@ -1,0 +1,78 @@
+{
+  "claim": "SOFT_ONLY",
+  "files": {
+    "D11_105DIGIT_WITNESS_INPUT.json": {
+      "bytes": 25492,
+      "sha256": "026a5de3922c08bbdac2dce4ee8fba819828432517b1bce0f0645805e919ab69"
+    },
+    "D11_ACTUAL_BINARY64_FSUM_DYADIC_REPORT.json": {
+      "bytes": 3325,
+      "sha256": "550c197e4259f1618800737ff6ab9911908237e49c10ddb43dff06efc5b3e431"
+    },
+    "D11_ALL_EMISSIONS_INDEX.json": {
+      "bytes": 10791838,
+      "sha256": "f8d7965fb267814ae330ef2c0426a56b8baac311cb56104c929fbb25016dee26"
+    },
+    "D11_COMPOSED_MARK_AND_TRANSITION_ONLY_RATIO.json": {
+      "bytes": 8381,
+      "sha256": "0f4cc8057b757d9e2b506b58bdd53990c508b3284c62187d318c15ed261904d2"
+    },
+    "D11_FROZEN_PROTOCOL.json": {
+      "bytes": 1382,
+      "sha256": "1843f77c34eccfa7f611d91a7d8d433db27149fc0623207c36c0d8596d6d47a7"
+    },
+    "D11_INDEPENDENT_105DIGIT_WITNESSES.json": {
+      "bytes": 3038,
+      "sha256": "36f54b4049a5123f86adfbca3b9275305ea310891a7d18d3e19c79ba20dd713f"
+    },
+    "D11_INDEPENDENT_FRACTION_ALGEBRA.json": {
+      "bytes": 3504,
+      "sha256": "02ca2c10f0eb2ec8d8bc72142c297747ec43d559c058d7ef245291c5e6462a6e"
+    },
+    "D11_MARK_ALL_SUPPORT.json": {
+      "bytes": 2615,
+      "sha256": "f438d48b36497a1cb5f215a5cf452766d9303477f6bcfb2eabae75607760b823"
+    },
+    "D11_MARK_E0_0000_0306.json": {
+      "bytes": 1227,
+      "sha256": "fb765c2fb8e7407ac071f6b33577f7b49ceffcbb8573401612226f14fd029c7e"
+    },
+    "D11_MARK_E1_0000_1024.json": {
+      "bytes": 1227,
+      "sha256": "1dc229ad76c7d9d39f94e16076400b71a5afb06defb4884afe1a98ee8adab78f"
+    },
+    "D11_MARK_E1_1024_2048.json": {
+      "bytes": 1234,
+      "sha256": "c258d0fc5075e93767ae694a2a18db80a7c203ca4ece16d363764f34be267cc4"
+    },
+    "D11_MARK_E1_2048_3072.json": {
+      "bytes": 1232,
+      "sha256": "be07742a903acf14097a3a7ef44a47c45d14447e343e2c036bf1f8b2b989ed61"
+    },
+    "D11_MARK_E1_3072_4096.json": {
+      "bytes": 1232,
+      "sha256": "d967209b4e907a54bcb2b21704682cb2fc926c0a3240e76ebe4d7ce88ef705d1"
+    },
+    "D11_MARK_E1_4096_5120.json": {
+      "bytes": 1234,
+      "sha256": "5cd1bf76090840ef1e19606f9cb6808fc6110c1d5eac08097e3f549846a2c93d"
+    },
+    "D11_MARK_E1_5120_6144.json": {
+      "bytes": 1233,
+      "sha256": "574f71e163769985881fc4c41a841e564a452c3a885423bf644adc7f9dd634e9"
+    },
+    "D11_MARK_E1_6144_6642.json": {
+      "bytes": 1232,
+      "sha256": "e26215ef87c1b25e0ae36fc9b6cc532870f99c95e2b639708316347fdb893c8a"
+    },
+    "D11_REPORTED_CATEGORICAL_FIXED_W_CERTIFICATE.json": {
+      "bytes": 14213,
+      "sha256": "2cf4c3df5fd0877f465a96e550cea23b4ad74ab6b1240708ef1424f0a402c352"
+    },
+    "D11_UNMODIFIED_SOURCE_D4_SECOND_MARK.json": {
+      "bytes": 1307,
+      "sha256": "ce067fd94af35647b26a7eee81f89c67577e6b9ed759fa4694cd3a30dada09e9"
+    }
+  },
+  "schema": "FFBBP_D11_FROZEN_LOCAL_ARTIFACT_HASHES_V1"
+}

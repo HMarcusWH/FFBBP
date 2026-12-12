@@ -1,0 +1,818 @@
+{
+  "failure_policy": "ABSTAIN_OR_REJECT_NEVER_SELF_PROMOTE",
+  "full_programme_qualification": false,
+  "independent_calculation_and_administration_distinct": true,
+  "permission_to_change_thresholds_after_results": false,
+  "portfolio_sha256": "4ea1686bc8c9eaafa1be85f505779c22177d8b2f5fec275b01f8a72bc0bcb87d",
+  "profile_acceptance": [
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "NORMALIZED_JANOSSY_EMPTY_AND_NONEMPTY",
+        "ORIGIN_PARTITION_EXHAUSTIVENESS",
+        "FIRST_DETECTION_VS_FULL_HISTORY",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "H_FINITE_POINT_HISTORY",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "COUNT_DISTRIBUTION_TV_AND_CALIBRATION",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "object_cardinality_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "physical_history_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "data_origin_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "evidence",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "NORMALIZED_JANOSSY_EMPTY_AND_NONEMPTY",
+        "ORIGIN_PARTITION_EXHAUSTIVENESS",
+        "FIRST_DETECTION_VS_FULL_HISTORY"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "INDEPENDENT_GAUSSIAN_INTEGRATION",
+        "MIXTURE_COVARIANCE_AND_MISSED_DETECTIONS",
+        "NONDEGENERATE_NORMALIZATION",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "H_CONDITIONAL_GAUSSIAN",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "trajectory_mixture_posterior",
+          "reference_method": "INDEPENDENT_GAUSSIAN_MIXTURE_AND_NUMERIC_INTEGRATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "COVARIANCE_OPERATOR_NORM_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "mixture_covariance",
+          "reference_method": "INDEPENDENT_GAUSSIAN_MIXTURE_AND_NUMERIC_INTEGRATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "association_posterior",
+          "reference_method": "INDEPENDENT_GAUSSIAN_MIXTURE_AND_NUMERIC_INTEGRATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "log_evidence",
+          "reference_method": "INDEPENDENT_GAUSSIAN_MIXTURE_AND_NUMERIC_INTEGRATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "INDEPENDENT_GAUSSIAN_INTEGRATION",
+        "MIXTURE_COVARIANCE_AND_MISSED_DETECTIONS",
+        "NONDEGENERATE_NORMALIZATION"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "SAME_EPOCH_ONE_TRANSITION",
+        "NO_INDEPENDENCE_PRODUCT_WITH_COMMON_NUISANCE",
+        "EXTENDED_TARGET_NORMALIZATION",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "H_CORRELATED_MULTISENSOR_EXTENDED",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "joint_observation_likelihood",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "origin_and_track_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "evidence",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "SAME_EPOCH_ONE_TRANSITION",
+        "NO_INDEPENDENCE_PRODUCT_WITH_COMMON_NUISANCE",
+        "EXTENDED_TARGET_NORMALIZATION"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "PARTITION_NORMALIZATION",
+        "SPLIT_MERGE_BIRTH_DEATH",
+        "GROUP_LABEL_PERMUTATION_INVARIANCE",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "G_EXCLUSIVE_GROUP_PARTITIONS",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "LABEL_INVARIANT_GROUP_POSTERIOR_SCORE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "group_partition_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "LABEL_INVARIANT_GROUP_POSTERIOR_SCORE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "co_membership_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "INDEPENDENT_REFERENCE_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "split_merge_lineage",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "PARTITION_NORMALIZATION",
+        "SPLIT_MERGE_BIRTH_DEATH",
+        "GROUP_LABEL_PERMUTATION_INVARIANCE"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "NONEXCLUSIVE_WEIGHTS_NOT_PARTITION",
+        "FIELD_GAUGE_AND_BACKGROUND",
+        "RETRODICTION_AND_NO_REFIT_REPLAY",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "G_OVERLAPPING_DYNAMIC_INFLUENCES",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "HELD_OUT_PREDICTIVE_SCORE_AND_WEAK_MARGINAL_DISTANCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "nonexclusive_influence_posterior",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "HELD_OUT_PREDICTIVE_SCORE_AND_WEAK_MARGINAL_DISTANCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "field_path_posterior",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "HELD_OUT_PREDICTIVE_SCORE_AND_WEAK_MARGINAL_DISTANCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "field_uncertainty",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "joint_group_field_evidence",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "NONEXCLUSIVE_WEIGHTS_NOT_PARTITION",
+        "FIELD_GAUGE_AND_BACKGROUND",
+        "RETRODICTION_AND_NO_REFIT_REPLAY"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "ZERO_EXPOSURE_VS_MISSING_EXPOSURE",
+        "CENSORING_VS_OBSERVED_ZERO",
+        "MARKED_PROCESS_NORMALIZATION",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "C_POISSON_MARKED_EXPOSURE",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "COUNT_DISTRIBUTION_TV_AND_CALIBRATION",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "count_likelihood",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "INDEPENDENT_REFERENCE_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "marked_event_likelihood",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "HELD_OUT_PREDICTIVE_SCORE_AND_WEAK_MARGINAL_DISTANCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "posterior_intensity",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "evidence",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "ZERO_EXPOSURE_VS_MISSING_EXPOSURE",
+        "CENSORING_VS_OBSERVED_ZERO",
+        "MARKED_PROCESS_NORMALIZATION"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "OPTIONAL_RETAINED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "DISPERSION_BOUNDARY_CASE",
+        "ZERO_EXPOSURE_NO_FORCED_ZERO_IF_UNAVAILABLE",
+        "NO_POISSON_CONFLATION",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "C_OVERDISPERSED",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "COUNT_DISTRIBUTION_TV_AND_CALIBRATION",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "overdispersed_count_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "dispersion_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "evidence",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "DISPERSION_BOUNDARY_CASE",
+        "ZERO_EXPOSURE_NO_FORCED_ZERO_IF_UNAVAILABLE",
+        "NO_POISSON_CONFLATION"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "OPTIONAL_RETAINED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "POSITIVE_INTENSITY_SUPPORT",
+        "QUADRATURE_ERROR_DECLARATION",
+        "NO_CONDITIONAL_LIKELIHOOD_AS_MARGINAL",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "C_LOG_GAUSSIAN_COX",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "HELD_OUT_PREDICTIVE_SCORE_AND_WEAK_MARGINAL_DISTANCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "latent_intensity_field_posterior",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "COUNT_DISTRIBUTION_TV_AND_CALIBRATION",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "count_predictive_distribution",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "evidence",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "POSITIVE_INTENSITY_SUPPORT",
+        "QUADRATURE_ERROR_DECLARATION",
+        "NO_CONDITIONAL_LIKELIHOOD_AS_MARGINAL"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "CORRELATED_COVARIANCE",
+        "RANK_DEFICIENCY_AND_GAUGE",
+        "INDEPENDENT_MATRIX_REFERENCE",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "O_LINEAR_GAUSSIAN_FULL_COV",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_PARAMETER_POSTERIOR_DISTANCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "inverse_parameter_posterior",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "COVARIANCE_OPERATOR_NORM_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "full_posterior_covariance",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "model_evidence",
+          "reference_method": "INDEPENDENT_SMALL_WORLD_EXACT_OR_SEPARATE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "CORRELATED_COVARIANCE",
+        "RANK_DEFICIENCY_AND_GAUGE",
+        "INDEPENDENT_MATRIX_REFERENCE"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "OPTIONAL_RETAINED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "NON_GAUSSIAN_SUPPORT",
+        "OPERATOR_JACOBIAN_AND_UNITS",
+        "APPROXIMATION_BIAS_AND_REFUSAL",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "O_NONLINEAR_NON_GAUSSIAN",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_PARAMETER_POSTERIOR_DISTANCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "operator_parameter_posterior",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "posterior_predictive",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "approximate_evidence_or_refusal",
+          "reference_method": "MODEL_SPECIFIC_INDEPENDENT_QUADRATURE_OR_FINITE_REFERENCE",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "NON_GAUSSIAN_SUPPORT",
+        "OPERATOR_JACOBIAN_AND_UNITS",
+        "APPROXIMATION_BIAS_AND_REFUSAL"
+      ],
+      "release_accepted": false
+    },
+    {
+      "evidence_record_sha256": null,
+      "inclusion": "REQUIRED",
+      "independently_qualified": false,
+      "mandatory_acceptance_gates": [
+        "MODEL_LAW_AND_BASE_MEASURE",
+        "INDEPENDENT_REFERENCE_PARITY",
+        "SOURCE_AND_FACTOR_ANCESTRY",
+        "NUMERICAL_ERROR_AND_NORMALIZATION",
+        "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+        "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+        "HARDWARE_RESOURCE_ENVELOPE",
+        "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+        "INDEPENDENT_COLD_REPRODUCTION",
+        "RELEASE_CLAIM_AND_TASK_COVERAGE"
+      ],
+      "negative_tests": [
+        "ONE_POSTERIOR_OWNER",
+        "SHARED_NUISANCE_INTEGRATED_BEFORE_NORMALIZATION",
+        "EPOCH_AND_FACTOR_UNIQUENESS",
+        "INDEPENDENT_TINY_WORLD",
+        "WRONG_MODEL_SOURCE_AND_CLOCK_IDENTITY",
+        "EVALUATOR_TRUTH_LEAKAGE",
+        "STALE_CORRECTION_AND_DOUBLE_COUNTING",
+        "UNSUPPORTED_SCOPE_AND_NONFINITE_INPUT"
+      ],
+      "profile_id": "JOINT_HGCO_NORMALIZED",
+      "quantitative_acceptance": [
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "SUPPORT_AWARE_POSTERIOR_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "joint_posterior",
+          "reference_method": "INDEPENDENT_COMPLETE_TINY_WORLD_ENUMERATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "INDEPENDENT_REFERENCE_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "marginal_projections",
+          "reference_method": "INDEPENDENT_COMPLETE_TINY_WORLD_ENUMERATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "ABS_LOG_EVIDENCE_OR_LOG_LIKELIHOOD_DIFFERENCE",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "model_evidence",
+          "reference_method": "INDEPENDENT_COMPLETE_TINY_WORLD_ENUMERATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        },
+        {
+          "confidence_or_interval_rule": null,
+          "data_and_partition_identity": null,
+          "error_metric": "INDEPENDENT_REFERENCE_DISCREPANCY",
+          "error_tolerance": null,
+          "host_resource_envelope": null,
+          "independent_reviewer": null,
+          "quantity_id": "claim_specific_uncertainty",
+          "reference_method": "INDEPENDENT_COMPLETE_TINY_WORLD_ENUMERATION",
+          "status": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+        }
+      ],
+      "reference_obligations": [
+        "ONE_POSTERIOR_OWNER",
+        "SHARED_NUISANCE_INTEGRATED_BEFORE_NORMALIZATION",
+        "EPOCH_AND_FACTOR_UNIQUENESS",
+        "INDEPENDENT_TINY_WORLD"
+      ],
+      "release_accepted": false
+    }
+  ],
+  "real_source_admission_remains_denied": true,
+  "reserved_data_unopened_required": true,
+  "schema": "FFBBP_P1_C2_ACCEPTANCE_PROTOCOL_V1",
+  "study_status": "SPECIFIED_NO_FROZEN_EMPIRICAL_THRESHOLDS"
+}

@@ -1,0 +1,633 @@
+{
+  "calibrated": false,
+  "clips": [
+    {
+      "frames": [
+        {
+          "filename": "Palace_A_frame_000001.png",
+          "height": 720,
+          "ordinal": 1,
+          "pts_ms_nominal": 0,
+          "rgb_sha256": "a2c5af3751002c5e46b646c26fe7c3d2ad0b50612c9bc6a56d0d8c544189e93e",
+          "sha256": "d29faa9d8e5294c6b22791a36fba16dd0bdec4ba46a24d10426d4810cfa11ce0",
+          "source_frame": 1,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000002.png",
+          "height": 720,
+          "ordinal": 2,
+          "pts_ms_nominal": 33,
+          "rgb_sha256": "96b6cd455a8541b078e77f16f1a5e58385dbc7d06524f9f5349a5bc2d3d4664b",
+          "sha256": "a7193685cf7178085d0a2576b6c12bc1e3517a6b70ae7dbdad4a259d99266c83",
+          "source_frame": 2,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000003.png",
+          "height": 720,
+          "ordinal": 3,
+          "pts_ms_nominal": 66,
+          "rgb_sha256": "71e51075710b6b0be9dbeb4e599f4e8457965b2b851f6971833d6f78ce671973",
+          "sha256": "8374db9d4c327e41b37e61f0c2ddd6220c62d8e4b270180fe6686969807d061d",
+          "source_frame": 3,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000004.png",
+          "height": 720,
+          "ordinal": 4,
+          "pts_ms_nominal": 100,
+          "rgb_sha256": "75ac1e5a75b41f01984b5098f2f5e3d07b99826526bf9b8ac8b181facbdef9d2",
+          "sha256": "42e2004fad11a64adc013f69d2c75fb88c0714a514e22fad4adcc144ec8acb91",
+          "source_frame": 4,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000005.png",
+          "height": 720,
+          "ordinal": 5,
+          "pts_ms_nominal": 133,
+          "rgb_sha256": "48feeeea41144223ccefa5fd6137616c8874fcbf6dcf3098688a90687bb51e2f",
+          "sha256": "894d317f36683c2f83e1975902ed3630fe7dc5fae0c2750adf5701d5ef3768ae",
+          "source_frame": 5,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000006.png",
+          "height": 720,
+          "ordinal": 6,
+          "pts_ms_nominal": 166,
+          "rgb_sha256": "4c9281baaf609730b634c05f26c135216bb62024e2c79cbeaec26e67afe670ef",
+          "sha256": "826b293bcadea48d7ba03d2162d3e6c35e2dbfadc8376d797a0e935305d34416",
+          "source_frame": 6,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000007.png",
+          "height": 720,
+          "ordinal": 7,
+          "pts_ms_nominal": 200,
+          "rgb_sha256": "a998ee3932c5896ab61770d461e3de0cb28b94d78f3b7e6c38b9e28aecdc15df",
+          "sha256": "556c7514f2ba9af6fc16c59dbe1a79399ac9aae66feef5cc5e74dab49520d5f8",
+          "source_frame": 7,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000008.png",
+          "height": 720,
+          "ordinal": 8,
+          "pts_ms_nominal": 233,
+          "rgb_sha256": "bb92970d3dac2b06057e800c2a50c205b4dacef8bfdc05a85f761d16d95c257d",
+          "sha256": "9c91403c77ba1767d95ef6482914ed1a45895da3f3ab855baec459f2736c5ee2",
+          "source_frame": 8,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000009.png",
+          "height": 720,
+          "ordinal": 9,
+          "pts_ms_nominal": 266,
+          "rgb_sha256": "950947c9b00cbae43e2dce12d0657439a2de77c99bbbb50ad870fd8784d5fb35",
+          "sha256": "5d7c34140efe7eaa75d23fe045c7a2fd5099c42cb3e5028806af863cd1689b48",
+          "source_frame": 9,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000010.png",
+          "height": 720,
+          "ordinal": 10,
+          "pts_ms_nominal": 300,
+          "rgb_sha256": "8cc29313ae1556fc4ad97932d569b67c7faaf0276c08a0936ca83aa295c373df",
+          "sha256": "60ff3e4e83ee896d4338d2d1dbb55c2046597a17c1726446cc861327e59f006b",
+          "source_frame": 10,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000011.png",
+          "height": 720,
+          "ordinal": 11,
+          "pts_ms_nominal": 333,
+          "rgb_sha256": "d3eae6582394128ab549d8df3bcab6e61aa3b87007893ed529a8359b435696f7",
+          "sha256": "165f03852fe84fe649673e3c7dce848e92bb5b064cbc08cbdd230ee1a0987d74",
+          "source_frame": 11,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000012.png",
+          "height": 720,
+          "ordinal": 12,
+          "pts_ms_nominal": 366,
+          "rgb_sha256": "23a7e0a23c28bbaa077e80b9532898cf5d5fd0bd355fcfa92d52bb60be693433",
+          "sha256": "e0064af199e2ebf7ca4d53d7c014046f2ee6f627efe2d9ab12887f6da3433b73",
+          "source_frame": 12,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000013.png",
+          "height": 720,
+          "ordinal": 13,
+          "pts_ms_nominal": 400,
+          "rgb_sha256": "925e0d21d6a4072b098fe85f1a83f212a8bc18aed5c8dfeeac3ac633ddbb50ca",
+          "sha256": "f05e566630f76c01efd3b3f226a7e1642ea2f95c7c08c64ec820abd05bb7b53d",
+          "source_frame": 13,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000014.png",
+          "height": 720,
+          "ordinal": 14,
+          "pts_ms_nominal": 433,
+          "rgb_sha256": "24de853bef7aa998d5bf4ef119a01091894de379888a6a4900cacc185863e757",
+          "sha256": "0eb930738275a3a26920613894a4eb3a0e72d1fe33c3dd8da7b32282a7a7ad38",
+          "source_frame": 14,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000015.png",
+          "height": 720,
+          "ordinal": 15,
+          "pts_ms_nominal": 466,
+          "rgb_sha256": "1b2c8b139c52d42e768fa461c3f245e71fb73b7e9271e7fc69183bbede0dff7d",
+          "sha256": "a0715b2079a9d3d30feca6cba44ddad44a85962b82fe6ed453a462cef7024084",
+          "source_frame": 15,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000016.png",
+          "height": 720,
+          "ordinal": 16,
+          "pts_ms_nominal": 500,
+          "rgb_sha256": "8f00c677ec2b2b1ba449f9fcac4d000425e4c593f84eb05d0329178c2ff05950",
+          "sha256": "a15daaac3825e42810ffda63c2e9222789b5aea99f5f3f26c8a85356dcf1e05c",
+          "source_frame": 16,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000017.png",
+          "height": 720,
+          "ordinal": 17,
+          "pts_ms_nominal": 533,
+          "rgb_sha256": "d53eeaa00b0fc30833b281329e873094a7528e64595fdc198258585052c6c3f5",
+          "sha256": "73cf3b932fca55b209731fcdc0834822f237f03693f1395e172d4d7c93f3ac80",
+          "source_frame": 17,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000018.png",
+          "height": 720,
+          "ordinal": 18,
+          "pts_ms_nominal": 566,
+          "rgb_sha256": "1b9ca21ae4de6ff1ccfa68d5237b56059528e0e0c99eed4a99c99282ed8183e4",
+          "sha256": "7b397be3013e66e52db6460347bab4b92d2e20d75eb7f6efcb1ce168807721fc",
+          "source_frame": 18,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000019.png",
+          "height": 720,
+          "ordinal": 19,
+          "pts_ms_nominal": 600,
+          "rgb_sha256": "5e93bfacd171d5ec3171cea4e4a084d245d19b088f38da85f23cf04c807f3d2b",
+          "sha256": "812a4da0e0d160d4ca919db8033524ff835c20632934b210a1837e3f118f2b6f",
+          "source_frame": 19,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000020.png",
+          "height": 720,
+          "ordinal": 20,
+          "pts_ms_nominal": 633,
+          "rgb_sha256": "b1007aeb5914defb118028c2c0919d665b8eec76fd97e1f4f29d5fe0784555a0",
+          "sha256": "d8a020defb512b12413e760fe3804107cd38ddacb2e822c23bc0fe1d2d74b7a9",
+          "source_frame": 20,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000021.png",
+          "height": 720,
+          "ordinal": 21,
+          "pts_ms_nominal": 666,
+          "rgb_sha256": "47f19b95dfacc79247d15366031e695fb06c7aab089d4f925ef637623a20adff",
+          "sha256": "b59400260546b085efbd4e8d63443bfcd972edaaf79972bf30717dd3d2570caa",
+          "source_frame": 21,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000022.png",
+          "height": 720,
+          "ordinal": 22,
+          "pts_ms_nominal": 700,
+          "rgb_sha256": "8c6697fc62e09d438bb2527c4513e8cd048de63729615dfdf5b1fff7cc02c55a",
+          "sha256": "d21918d232c558a1eea42429562d69f5302d76a0e1c56daf99149026bbb26db2",
+          "source_frame": 22,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000023.png",
+          "height": 720,
+          "ordinal": 23,
+          "pts_ms_nominal": 733,
+          "rgb_sha256": "8746be9d7597f246da7ea5b9daaff2f6f664188af06fe92e66a3ea3c8dbb27b7",
+          "sha256": "cf753c52e26c4ff6771e812c93c71e9c3bca9dd1ba500bb1169f6de4fb3c52ff",
+          "source_frame": 23,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000024.png",
+          "height": 720,
+          "ordinal": 24,
+          "pts_ms_nominal": 766,
+          "rgb_sha256": "e23c342490545f1da39ee35c6880b38c5ab1f16c84116e50819ce35ad4c54c60",
+          "sha256": "d57f61472be2d1b2759d5f82b9524eb943b70c497a6618630c654ae9bead7a5d",
+          "source_frame": 24,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000025.png",
+          "height": 720,
+          "ordinal": 25,
+          "pts_ms_nominal": 800,
+          "rgb_sha256": "c1410312adc432a12869f1c61b96093de6ab6a3d6cc8b1a43489ea9d3ad2a2eb",
+          "sha256": "46694ebd8b54af4a96f462c18299a69bf20cde2c2ca6b664b7b3aa29ba84ed9b",
+          "source_frame": 25,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000026.png",
+          "height": 720,
+          "ordinal": 26,
+          "pts_ms_nominal": 833,
+          "rgb_sha256": "74e86154e68595ce8617fc474d60e1ac61e7369fa15e69718e1b54b4e846a3d5",
+          "sha256": "b50e5a3c75e5740aa01ca8ea9f0aab7eee05021c2574eea6c7e233b19ea75f9e",
+          "source_frame": 26,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000027.png",
+          "height": 720,
+          "ordinal": 27,
+          "pts_ms_nominal": 866,
+          "rgb_sha256": "b12c794b28808d7c3502f3f038475bab2cf7a17a7555f7e2900c10f06ce3af2b",
+          "sha256": "e22e51a800a49bddc0c79b839cb44daa7678f7af9d36f19faa01c847f94aa485",
+          "source_frame": 27,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000028.png",
+          "height": 720,
+          "ordinal": 28,
+          "pts_ms_nominal": 900,
+          "rgb_sha256": "3a832e45dee8b811351459cebdfdafc908cb1f4c8892e0f7f649a4032183f52b",
+          "sha256": "6f816aa6e2acce7eb8662f883d7f3eabf84a3c476b2a26dd18162b2bcbe625d6",
+          "source_frame": 28,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000029.png",
+          "height": 720,
+          "ordinal": 29,
+          "pts_ms_nominal": 933,
+          "rgb_sha256": "0e12647b6359c8290b4049c64c03de2510f5012620052c777a448bd94f3f72ac",
+          "sha256": "e1dfc7170d13af008d080b64403b4c87c56c83617a1b1b13a17fc53978f2522c",
+          "source_frame": 29,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_A_frame_000030.png",
+          "height": 720,
+          "ordinal": 30,
+          "pts_ms_nominal": 966,
+          "rgb_sha256": "4753e0a7260530d63c9c42c09a55aef07fb63068416c6410c75047bfff7d9450",
+          "sha256": "92dd41f7f682a04199bed92090b49ec5740f57c12e528022272090e623df02a7",
+          "source_frame": 30,
+          "width": 1280
+        }
+      ],
+      "name": "Palace_A",
+      "role": "PUBLIC_DEMO_VIDEO_DEVELOPMENT_NOT_BENCHMARK",
+      "start_frame": 1
+    },
+    {
+      "frames": [
+        {
+          "filename": "Palace_B_frame_000151.png",
+          "height": 720,
+          "ordinal": 1,
+          "pts_ms_nominal": 5000,
+          "rgb_sha256": "d050eb4abcea9a5ad431f3d2f9919eb9ca9530f1d2a9676e2249fb6267a5e5ee",
+          "sha256": "cd52fe6955c8111a8d1d1de1e12d6b5e3e3fa49c2b3e55d648a8f83c06ecf861",
+          "source_frame": 151,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000152.png",
+          "height": 720,
+          "ordinal": 2,
+          "pts_ms_nominal": 5033,
+          "rgb_sha256": "64750dd054a4409531c1b393670db9bd37999c9127acb9fbae4254d880d03fbb",
+          "sha256": "4cb348cbfce604d94ba207d3cf7103f229ecfa4651f0decebe6b05a7d29aed58",
+          "source_frame": 152,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000153.png",
+          "height": 720,
+          "ordinal": 3,
+          "pts_ms_nominal": 5066,
+          "rgb_sha256": "dfb2034a7ab1365c6dcd327dff85117f23c3a8b8d13348af8966b44a5765ceb2",
+          "sha256": "7ddcb32662c770a42dbb44c60df2a23589d809371c2b9147ae7f5282be4261c8",
+          "source_frame": 153,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000154.png",
+          "height": 720,
+          "ordinal": 4,
+          "pts_ms_nominal": 5100,
+          "rgb_sha256": "e9d842472b3e5304b7ed85b31fcbf4f762b7a5a1f5bc8e6d3baa713c1824ab53",
+          "sha256": "3c08b6cefe6338ceb1c7622e83841dd4bb0e79b6689fd2421713d6b99b49525b",
+          "source_frame": 154,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000155.png",
+          "height": 720,
+          "ordinal": 5,
+          "pts_ms_nominal": 5133,
+          "rgb_sha256": "a11d6f675ae659f61699587370cc6b157ceeb7a96e1bf8769e5767eee55525a6",
+          "sha256": "2f8dbd09646deef4da984ceb0c9a43ff5988aaba542fe36f357e06d2f4b84d94",
+          "source_frame": 155,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000156.png",
+          "height": 720,
+          "ordinal": 6,
+          "pts_ms_nominal": 5166,
+          "rgb_sha256": "2f02f7311f8890ef95b098e7d4504393ee2bbc3616da51bd95bb6e5b527f0939",
+          "sha256": "cd783235ca9c20935237ed7afb401fd6d5fede3b7ed86a722e0f8661db1f4549",
+          "source_frame": 156,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000157.png",
+          "height": 720,
+          "ordinal": 7,
+          "pts_ms_nominal": 5200,
+          "rgb_sha256": "ff26040d371b38b0658822de18441b8839e54836122a8af1201bb68138fddef7",
+          "sha256": "27149fb21f9d7ad61f8d4477714a82ab719fc4f4b63ba9a28b144922eb19b6c1",
+          "source_frame": 157,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000158.png",
+          "height": 720,
+          "ordinal": 8,
+          "pts_ms_nominal": 5233,
+          "rgb_sha256": "f6d5eca192c6a39443c9e93dbaaeb3d96b8ceb62006daf944b27193d9cc97d54",
+          "sha256": "c522b38921f3478e88b48fba667bf8b499ddca605a1872c18707a65bb14b104f",
+          "source_frame": 158,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000159.png",
+          "height": 720,
+          "ordinal": 9,
+          "pts_ms_nominal": 5266,
+          "rgb_sha256": "0ca96f5877579cd5b5158fbc674299c3f1e6c704b268dcb254788c9f560bc4f0",
+          "sha256": "c0b8bade71314396cbe759dfbf750084249ca706cc383d58938ed2087048de74",
+          "source_frame": 159,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000160.png",
+          "height": 720,
+          "ordinal": 10,
+          "pts_ms_nominal": 5300,
+          "rgb_sha256": "02b78b64e030d5b05883012e6d26ae6ec4a6c98260bf1a2489794709117b1ff3",
+          "sha256": "2f05281bb88072593c9fd7d721d23bcbf54f8349e9085ea7f2eb8acd17d93fd4",
+          "source_frame": 160,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000161.png",
+          "height": 720,
+          "ordinal": 11,
+          "pts_ms_nominal": 5333,
+          "rgb_sha256": "5aa28e68d0553200ca31c162415bc318a85b25dc7f3c19f73b64e1eb399ae5c8",
+          "sha256": "24c00554386f01f8793753d3a1c491447be22a025d460bfc1158cc27e894b4dc",
+          "source_frame": 161,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000162.png",
+          "height": 720,
+          "ordinal": 12,
+          "pts_ms_nominal": 5366,
+          "rgb_sha256": "8400ca46959325aac6a99d04db9be300dffcaad4c3f01554033cbafcbfb48493",
+          "sha256": "ab6d6fd4ca95fb0b35c2baaf2e01bf1f7e721c1275efe1eb4c3c53b009ee8ab2",
+          "source_frame": 162,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000163.png",
+          "height": 720,
+          "ordinal": 13,
+          "pts_ms_nominal": 5400,
+          "rgb_sha256": "cbd8e663289379320cc5e74e21b6bcd44ce65639c9389196e1b9ab94a68fbfd3",
+          "sha256": "970d8b06bb007352dd25267f7ac6848c97403bf6e1957ea750dd505c09695ec8",
+          "source_frame": 163,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000164.png",
+          "height": 720,
+          "ordinal": 14,
+          "pts_ms_nominal": 5433,
+          "rgb_sha256": "e366805e07e6b4f1348ed69fc20b0e2acc14a8e6e61e20cfbe0f452de788dda8",
+          "sha256": "f8029edd4ddd210d74d7d815063df9bacf86694c2afc973a55bed664676555d8",
+          "source_frame": 164,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000165.png",
+          "height": 720,
+          "ordinal": 15,
+          "pts_ms_nominal": 5466,
+          "rgb_sha256": "4faaac7c57b6bb63d440b268e2220017e60526bb489d381cd301f73a1ff75cf2",
+          "sha256": "45cc318c04f92f871cffdaacafbe265fdeaf2020e21195ff8a4516d44a523b74",
+          "source_frame": 165,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000166.png",
+          "height": 720,
+          "ordinal": 16,
+          "pts_ms_nominal": 5500,
+          "rgb_sha256": "adb128d6d580dd8432afd412e0b157af03c3b2ad08b3e3b88a5f82b6c62c6bcf",
+          "sha256": "0cac4c3766c3960a4ab7739206e002c7d117ab1a4fae910efb66d7b89d705ee5",
+          "source_frame": 166,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000167.png",
+          "height": 720,
+          "ordinal": 17,
+          "pts_ms_nominal": 5533,
+          "rgb_sha256": "26df83ff7256b9cd47e2a19d1a69232a2f004153823dae0eb1619aee830ac1f6",
+          "sha256": "1e6186ab494b0d319df316c572befae4d9f127ef65ada60f5d159b70ff474cb0",
+          "source_frame": 167,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000168.png",
+          "height": 720,
+          "ordinal": 18,
+          "pts_ms_nominal": 5566,
+          "rgb_sha256": "0229adf1cedd48283c360e53976f9f3d11b67a231e2f3aa83bc32a18df3d5350",
+          "sha256": "a050da3e644be5f20af1f21668b23fa340b4c302d64af49e34f5150783603f77",
+          "source_frame": 168,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000169.png",
+          "height": 720,
+          "ordinal": 19,
+          "pts_ms_nominal": 5600,
+          "rgb_sha256": "9c8816e77b58023011c648db9c0893772601c8a219b5bf6c5adb06c82f6013d3",
+          "sha256": "2b964b3a8f4bb5e8f14b7eeb44b5a40acb45a7985c8d58ce647a4cc1a5f4011d",
+          "source_frame": 169,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000170.png",
+          "height": 720,
+          "ordinal": 20,
+          "pts_ms_nominal": 5633,
+          "rgb_sha256": "e89bb3f4c322c24fc704b1b872a69b61f295f792206387132a533c343e0353c3",
+          "sha256": "3fea3a176b6f2014c9300d88b941bba7a1154035a41272b7bf70419dc992ee19",
+          "source_frame": 170,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000171.png",
+          "height": 720,
+          "ordinal": 21,
+          "pts_ms_nominal": 5666,
+          "rgb_sha256": "c87d99f0f1221ac6bc32377d887c317bdf5cbdc81e701e733c0c18cc6ff607a7",
+          "sha256": "a393c9957b7034e3faebc6468f940bc3ded0b203a06fd2025ca732ecc6bb934b",
+          "source_frame": 171,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000172.png",
+          "height": 720,
+          "ordinal": 22,
+          "pts_ms_nominal": 5700,
+          "rgb_sha256": "ff0f27c4d9f75595c83fd8a3970214699fbd45ff436e43612804e6a5ff0cf039",
+          "sha256": "a4a97743e1707259bd5d204d7cb17eff3dce325626c75c11f17fb2af7425cdc2",
+          "source_frame": 172,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000173.png",
+          "height": 720,
+          "ordinal": 23,
+          "pts_ms_nominal": 5733,
+          "rgb_sha256": "098331699e8f445cdd1c0f13036c6825da849cbbd2bed52f6848353d1e93cc2c",
+          "sha256": "e573096f55628e06d9a1194046af7ee635e086c80203c238f4b4b2cf8f102d72",
+          "source_frame": 173,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000174.png",
+          "height": 720,
+          "ordinal": 24,
+          "pts_ms_nominal": 5766,
+          "rgb_sha256": "35bf92244f4ff7c5429f1bd9a7e9f15c54d86931983addf6638270d7831e57bd",
+          "sha256": "111fa750c5a4a523691a1e53d431f73e4286fccdb78987a7fec82ffb3a16d1ea",
+          "source_frame": 174,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000175.png",
+          "height": 720,
+          "ordinal": 25,
+          "pts_ms_nominal": 5800,
+          "rgb_sha256": "fde845062581b4766f80b1d32f625fd4c733b3b477f989f25ad6ae54319f2349",
+          "sha256": "27ccb3e441f5487eccac9560d0e8a5826e3bc66d613dde112cae621690ccd3a9",
+          "source_frame": 175,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000176.png",
+          "height": 720,
+          "ordinal": 26,
+          "pts_ms_nominal": 5833,
+          "rgb_sha256": "3f0873df3d13ae6c48c66bac58d44ac9d13cff750d00a1163967a99d9e97f597",
+          "sha256": "b67d3b827257556e8f8c6753db035fc826dbc361aeea043ea9e0322c22b25b4e",
+          "source_frame": 176,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000177.png",
+          "height": 720,
+          "ordinal": 27,
+          "pts_ms_nominal": 5866,
+          "rgb_sha256": "77d7607c2e006139abeeb90a08859213a01672f3dd9b1031dfe602221bf1f79f",
+          "sha256": "d956e6714db5db19b07823a19538394a4a2145c4b7e9ff927190df1570e40ff1",
+          "source_frame": 177,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000178.png",
+          "height": 720,
+          "ordinal": 28,
+          "pts_ms_nominal": 5900,
+          "rgb_sha256": "e692fa878016e33e6e6d71466bc7e39373ec69ce5367a6738170067ff3f83016",
+          "sha256": "847a5cede1bafa83d986fe53d3ea6e87373986f78bb7a6f7d82a6f5cb06f8a53",
+          "source_frame": 178,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000179.png",
+          "height": 720,
+          "ordinal": 29,
+          "pts_ms_nominal": 5933,
+          "rgb_sha256": "d39cd80e2d4900ddfafc76c86b7cf4855abca5b0b746e0909cd8085b9a74d532",
+          "sha256": "d74ab87671250aa8feaff5aa274f297aa3ec66f1935449c37274d6fd950a924f",
+          "source_frame": 179,
+          "width": 1280
+        },
+        {
+          "filename": "Palace_B_frame_000180.png",
+          "height": 720,
+          "ordinal": 30,
+          "pts_ms_nominal": 5966,
+          "rgb_sha256": "c55261e6f8eebcf0bbbaf8814279d1005f4e805a97890e0ec9d51adf11304b6e",
+          "sha256": "3b678e4cc0e19ec40338bb8c6b36c5eae054fd8608b281d84abd6d29c17d49f5",
+          "source_frame": 180,
+          "width": 1280
+        }
+      ],
+      "name": "Palace_B",
+      "role": "PUBLIC_DEMO_VIDEO_DEVELOPMENT_NOT_BENCHMARK",
+      "start_frame": 151
+    }
+  ],
+  "posterior_authority": false,
+  "production_authorized": false,
+  "role": "PUBLIC_DEMO_VIDEO_DEVELOPMENT_NOT_BENCHMARK",
+  "schema": "FFBBP_R04_BOUNDED_DEVELOPMENT_VIDEO_V1",
+  "video": {
+    "filename": "palace.mp4",
+    "fps_denominator": 1,
+    "fps_numerator": 30,
+    "frames": 329,
+    "height": 720,
+    "sha256": "4bbe5bf11fe8967b28a900fd2add4949aba89b62076eaa03d0c55cdf7dd41397",
+    "source_archive_sha256": "052929d14fceb3f1fe0db52d635a01b4a0638b212c64fca527423d6b6fda31d1",
+    "width": 1280
+  }
+}

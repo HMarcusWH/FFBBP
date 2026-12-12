@@ -1,0 +1,95 @@
+{
+  "controls_included": {
+    "assets": 8,
+    "stack": 5
+  },
+  "coverage_complete": false,
+  "covered_identities": 8010,
+  "earlier_92": {
+    "host_passed": 11,
+    "native_passed": 63,
+    "strict_pending": 18
+  },
+  "excluded_legacy_host_skips": 2,
+  "frozen_identities": 8028,
+  "historical_records_changed": false,
+  "identities_csv_sha256": "6ee469ba5da1f1341cb07ead5b281525af3e2f29d6cabeaaa6a28b0e0f6fae53",
+  "parameterized_functions": 1035,
+  "parameterized_rows": 5310,
+  "parent_byte_checks": {
+    "R92": {
+      "original_paths": 2911,
+      "r6_mismatches": 15,
+      "r6_outcome": "failed",
+      "r93_outcome": "passed"
+    },
+    "U01": {
+      "original_paths": 2724,
+      "r6_mismatches": 5,
+      "r6_outcome": "failed",
+      "r93_outcome": "passed"
+    }
+  },
+  "pending_identities": 18,
+  "r6_outcomes": {
+    "failed": 2,
+    "passed": 8008,
+    "pending": 18
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_R8_NORMALIZED_PARTIAL_1",
+  "selected_across_source_versions": {
+    "passed": 8010,
+    "pending": 18
+  },
+  "selected_skips": 0,
+  "selected_source": {
+    "R6": 8008,
+    "R93": 2
+  },
+  "selection_sizes": {
+    "R93_parent_only": 2,
+    "assets": 8,
+    "cgroup": 1,
+    "high": 237,
+    "integration": 143,
+    "kernel": 10,
+    "legacy": 107,
+    "ordinary": 7434,
+    "r01": 3,
+    "r02": 7,
+    "r03": 2,
+    "stack": 5,
+    "strict": 18,
+    "u06": 2,
+    "u08b": 14,
+    "u08c": 35
+  },
+  "separate_checks": {
+    "b16_precision": {
+      "cells_per_route": 5832,
+      "compiled_binary_matches_archive": true,
+      "disposition": "CONDITIONAL_FINITE_WIDTHS_WITHIN_LIMITS",
+      "independent_peer_review": false,
+      "matches_archived_numerical_fields": true,
+      "routes": [
+        "MPFR_256",
+        "DECIMAL_48"
+      ],
+      "scientific_validation": false
+    },
+    "focused_passed": 227,
+    "independent_acceptances": 0,
+    "journal_generations_verified": 6,
+    "receipt_sha256": {
+      "demo": "15df039ec62fd26eafa8a64e7bc20ce5623e6b63619fcbca7a4d898a0247903c",
+      "precision": "f03881b7f3adba4c6f6479ab5506ab9e5c38e79a022fa8e7cbdea622f42599f1",
+      "replay": "f3c17fb9644bbc9734bd3c4bf976df7f9d7ade5544fac0cb528aca416944395b",
+      "require_release": "5764484de67dce6192821beb38bdcd192577e9f5e8be35a7f7e571154d28ff49",
+      "test": "dcf2f51932b2b2201d0d810b43310beb69fd29842a69f252ec8b7f8cce1ea69d"
+    },
+    "release_guard_exit": 2,
+    "replays_recomputed": 8,
+    "review_tasks": 74
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "detector_threshold": 0.5,
+  "posterior_authority": false,
+  "real_motion_qualified": false,
+  "role": "CONTROLLED_REPEATED_STILL_DEVELOPMENT",
+  "scenes": [
+    {
+      "fps": 30.0,
+      "frames": [
+        {
+          "filename": "chelsea.png",
+          "frame": 1,
+          "height": 300,
+          "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+          "width": 451
+        },
+        {
+          "filename": "chelsea.png",
+          "frame": 2,
+          "height": 300,
+          "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+          "width": 451
+        },
+        {
+          "filename": "chelsea.png",
+          "frame": 3,
+          "height": 300,
+          "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+          "width": 451
+        },
+        {
+          "filename": "chelsea.png",
+          "frame": 4,
+          "height": 300,
+          "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+          "width": 451
+        }
+      ],
+      "name": "ControlChelsea",
+      "role": "CONTROLLED_REPEATED_STILL_DEVELOPMENT"
+    },
+    {
+      "fps": 30.0,
+      "frames": [
+        {
+          "filename": "coffee.png",
+          "frame": 1,
+          "height": 400,
+          "source_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+          "width": 600
+        },
+        {
+          "filename": "coffee.png",
+          "frame": 2,
+          "height": 400,
+          "source_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+          "width": 600
+        },
+        {
+          "filename": "coffee.png",
+          "frame": 3,
+          "height": 400,
+          "source_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+          "width": 600
+        }
+      ],
+      "name": "ControlCoffee",
+      "role": "CONTROLLED_REPEATED_STILL_DEVELOPMENT"
+    }
+  ],
+  "schema": "FFBBP_R03_CONTROLLED_IMAGE_TO_TRACK_V1"
+}

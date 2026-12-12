@@ -1,0 +1,66 @@
+[
+  {
+    "calibration_checks": {
+      "environment_probe": [
+        null,
+        null
+      ],
+      "physical_probe": [
+        null,
+        null
+      ]
+    },
+    "channels": [
+      null,
+      null
+    ],
+    "environment_probe": null,
+    "epoch": 0,
+    "physical_probes": [
+      null,
+      null
+    ],
+    "reference_audits": {
+      "environment_probe": [
+        null,
+        null
+      ],
+      "physical_probe": [
+        null,
+        null
+      ]
+    }
+  },
+  {
+    "calibration_checks": {
+      "environment_probe": [
+        null,
+        null
+      ],
+      "physical_probe": [
+        null,
+        null
+      ]
+    },
+    "channels": [
+      null,
+      null
+    ],
+    "environment_probe": null,
+    "epoch": 1,
+    "physical_probes": [
+      null,
+      null
+    ],
+    "reference_audits": {
+      "environment_probe": [
+        null,
+        null
+      ],
+      "physical_probe": [
+        null,
+        null
+      ]
+    }
+  }
+]

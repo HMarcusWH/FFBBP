@@ -1,0 +1,80 @@
+{
+  "all_witnesses_contained": true,
+  "cases": [
+    {
+      "field": 0,
+      "interval_lower_exact": "15008043420764169479979/1000000000000000000000000",
+      "interval_upper_exact": "375201085521315531029/25000000000000000000000",
+      "old_extents": [
+        0,
+        1
+      ],
+      "old_pair_grouped": false,
+      "old_sites": [
+        0,
+        0
+      ],
+      "source_free_marked_mixture_contained": true,
+      "source_free_mixture_105digit": "0.01500804342080743730873832424",
+      "source_free_two_survivor_population_contained": true
+    },
+    {
+      "field": 1,
+      "interval_lower_exact": "736334580427590716799/100000000000000000000000",
+      "interval_upper_exact": "1840836451080244207917/250000000000000000000000",
+      "old_extents": [
+        1,
+        0
+      ],
+      "old_pair_grouped": true,
+      "old_sites": [
+        0,
+        1
+      ],
+      "source_free_marked_mixture_contained": true,
+      "source_free_mixture_105digit": "0.007363345804299326422283173034",
+      "source_free_two_survivor_population_contained": true
+    },
+    {
+      "field": 0,
+      "interval_lower_exact": "386521365083967445913/100000000000000000000000",
+      "interval_upper_exact": "3865213650871614296593/1000000000000000000000000",
+      "old_extents": [
+        1,
+        1
+      ],
+      "old_pair_grouped": true,
+      "old_sites": [
+        1,
+        1
+      ],
+      "source_free_marked_mixture_contained": true,
+      "source_free_mixture_105digit": "0.003865213650858341610090974565",
+      "source_free_two_survivor_population_contained": true
+    },
+    {
+      "field": 1,
+      "interval_lower_exact": "2820707629918090925041/250000000000000000000000",
+      "interval_upper_exact": "2820707629938797748587/250000000000000000000000",
+      "old_extents": [
+        0,
+        0
+      ],
+      "old_pair_grouped": false,
+      "old_sites": [
+        1,
+        0
+      ],
+      "source_free_marked_mixture_contained": true,
+      "source_free_mixture_105digit": "0.01128283051971328839173763298",
+      "source_free_two_survivor_population_contained": true
+    }
+  ],
+  "independent_of_D20_interval_computation_for_105digit_values": true,
+  "mandatory_abstention": true,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "not_a_full_posterior_or_quadrature_certificate": true,
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_D20_INDEPENDENT_105DIGIT_PAIR_SURVIVOR_WITNESSES_V1"
+}

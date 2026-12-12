@@ -1,0 +1,86 @@
+{
+  "adapter_state": "STRUCTURAL_OPPORTUNITY_EXAMPLE_ONLY",
+  "destination_portfolio_sha256": "4ea1686bc8c9eaafa1be85f505779c22177d8b2f5fec275b01f8a72bc0bcb87d",
+  "no_direct_cross_profile_posterior_conversion": true,
+  "real_source_migration_authorized": false,
+  "reference_only_migration_plans": [
+    {
+      "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+      "direct_run_authorized": false,
+      "from_profile_id": "D24BB_SHARED_DISCRETE_CLOCK_HGCO_V1",
+      "from_registered_card_sha256": "a60e3c240302bba05abc111e8d72dad234d7fc9a752b30bd117078331fe32a7d",
+      "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+      "required_validation": [
+        "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+        "INDEPENDENT_TINY_WORLD_PARITY",
+        "PHYSICAL_TIME_AND_MISSINGNESS_MAPPING",
+        "NUMERICAL_SCOPE_AND_REFUSAL"
+      ],
+      "status": "NOT_IMPLEMENTED_NOT_QUALIFIED",
+      "to_target_profile_id": "JOINT_HGCO_NORMALIZED"
+    },
+    {
+      "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+      "direct_run_authorized": false,
+      "from_profile_id": "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1",
+      "from_registered_card_sha256": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
+      "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+      "required_validation": [
+        "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+        "INDEPENDENT_TINY_WORLD_PARITY",
+        "PHYSICAL_TIME_AND_MISSINGNESS_MAPPING",
+        "NUMERICAL_SCOPE_AND_REFUSAL"
+      ],
+      "status": "NOT_IMPLEMENTED_NOT_QUALIFIED",
+      "to_target_profile_id": "JOINT_HGCO_NORMALIZED"
+    },
+    {
+      "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+      "direct_run_authorized": false,
+      "from_profile_id": "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1",
+      "from_registered_card_sha256": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
+      "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+      "required_validation": [
+        "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+        "INDEPENDENT_TINY_WORLD_PARITY",
+        "PHYSICAL_TIME_AND_MISSINGNESS_MAPPING",
+        "NUMERICAL_SCOPE_AND_REFUSAL"
+      ],
+      "status": "NOT_IMPLEMENTED_NOT_QUALIFIED",
+      "to_target_profile_id": "JOINT_HGCO_NORMALIZED"
+    },
+    {
+      "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+      "direct_run_authorized": false,
+      "from_profile_id": "N29_TWO_EPOCH",
+      "from_registered_card_sha256": "26965620352a7a74eea8f2761c7724f7483f62469e5591bb5cedb121f4c5c14e",
+      "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+      "required_validation": [
+        "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+        "INDEPENDENT_TINY_WORLD_PARITY",
+        "PHYSICAL_TIME_AND_MISSINGNESS_MAPPING",
+        "NUMERICAL_SCOPE_AND_REFUSAL"
+      ],
+      "status": "NOT_IMPLEMENTED_NOT_QUALIFIED",
+      "to_target_profile_id": "JOINT_HGCO_NORMALIZED"
+    },
+    {
+      "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+      "direct_run_authorized": false,
+      "from_profile_id": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+      "from_registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
+      "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+      "required_validation": [
+        "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+        "INDEPENDENT_TINY_WORLD_PARITY",
+        "PHYSICAL_TIME_AND_MISSINGNESS_MAPPING",
+        "NUMERICAL_SCOPE_AND_REFUSAL"
+      ],
+      "status": "NOT_IMPLEMENTED_NOT_QUALIFIED",
+      "to_target_profile_id": "JOINT_HGCO_NORMALIZED"
+    }
+  ],
+  "schema": "FFBBP_P1_C2_MIGRATION_PLANS_V1",
+  "source_matrix_sha256": "b52b4a89a0fcc08fd01e5860f1979fff43eb1b9bb9b84ae8ab1bdc36c82b0889",
+  "status": "PLANNED_PORTS_NOT_EXECUTABLE"
+}

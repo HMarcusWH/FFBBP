@@ -1,0 +1,1267 @@
+{
+  "beta_axes": [
+    [
+      "2",
+      "2"
+    ],
+    [
+      "5/2",
+      "2"
+    ]
+  ],
+  "case": "C08_B1_shift_minus025",
+  "cells": [
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-42147548222629114",
+        "24526061248665243"
+      ],
+      "parent": [
+        "0",
+        "1/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-100631841582374499",
+        "-9685057247961127"
+      ],
+      "parent": [
+        "0",
+        "1/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-36266991697240995",
+        "30182783399370376"
+      ],
+      "parent": [
+        "1/16",
+        "1/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-86953379275686995",
+        "533147368960855"
+      ],
+      "parent": [
+        "1/16",
+        "1/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-32228481204077129",
+        "34301899922917606"
+      ],
+      "parent": [
+        "1/8",
+        "3/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-75116963001223745",
+        "9213746358724935"
+      ],
+      "parent": [
+        "1/8",
+        "3/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-29727576338071166",
+        "37072372192741200"
+      ],
+      "parent": [
+        "3/16",
+        "1/4"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-64818152353918398",
+        "16545701094765378"
+      ],
+      "parent": [
+        "3/16",
+        "1/4"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-28575315725788840",
+        "38617540891817057"
+      ],
+      "parent": [
+        "1/4",
+        "5/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-55867985960336687",
+        "22652352260058085"
+      ],
+      "parent": [
+        "1/4",
+        "5/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-28648358684254251",
+        "39018828404836259"
+      ],
+      "parent": [
+        "5/16",
+        "3/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-48143123137502713",
+        "27615122239294136"
+      ],
+      "parent": [
+        "5/16",
+        "3/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-29865282828776316",
+        "38328089668090420"
+      ],
+      "parent": [
+        "3/8",
+        "7/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-41562141500725393",
+        "31485865968765146"
+      ],
+      "parent": [
+        "3/8",
+        "7/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-32174233223063423",
+        "36574247734480781"
+      ],
+      "parent": [
+        "7/16",
+        "1/2"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-36073186113713116",
+        "34293506501372356"
+      ],
+      "parent": [
+        "7/16",
+        "1/2"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-36073186113713116",
+        "34293506501372356"
+      ],
+      "parent": [
+        "1/2",
+        "9/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-32174233223063423",
+        "36574247734480781"
+      ],
+      "parent": [
+        "1/2",
+        "9/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-41562141500725393",
+        "31485865968765146"
+      ],
+      "parent": [
+        "9/16",
+        "5/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-29865282828776316",
+        "38328089668090420"
+      ],
+      "parent": [
+        "9/16",
+        "5/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-48143123137502713",
+        "27615122239294136"
+      ],
+      "parent": [
+        "5/8",
+        "11/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-28648358684254251",
+        "39018828404836259"
+      ],
+      "parent": [
+        "5/8",
+        "11/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-55867985960336687",
+        "22652352260058085"
+      ],
+      "parent": [
+        "11/16",
+        "3/4"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-28575315725788840",
+        "38617540891817057"
+      ],
+      "parent": [
+        "11/16",
+        "3/4"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-64818152353918398",
+        "16545701094765378"
+      ],
+      "parent": [
+        "3/4",
+        "13/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-29727576338071166",
+        "37072372192741200"
+      ],
+      "parent": [
+        "3/4",
+        "13/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-75116963001223745",
+        "9213746358724935"
+      ],
+      "parent": [
+        "13/16",
+        "7/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-32228481204077129",
+        "34301899922917606"
+      ],
+      "parent": [
+        "13/16",
+        "7/8"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-86953379275686995",
+        "533147368960855"
+      ],
+      "parent": [
+        "7/8",
+        "15/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-36266991697240995",
+        "30182783399370376"
+      ],
+      "parent": [
+        "7/8",
+        "15/16"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-100631841582374499",
+        "-9685057247961127"
+      ],
+      "parent": [
+        "15/16",
+        "1"
+      ]
+    },
+    {
+      "axis": 0,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-42147548222629114",
+        "24526061248665243"
+      ],
+      "parent": [
+        "15/16",
+        "1"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-33630761858972321",
+        "28668485238991761"
+      ],
+      "parent": [
+        "0",
+        "1/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-82151064498168493",
+        "285927671420254"
+      ],
+      "parent": [
+        "0",
+        "1/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-30056200269800298",
+        "32410200661099833"
+      ],
+      "parent": [
+        "1/16",
+        "1/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-71645031103397017",
+        "8082294174609970"
+      ],
+      "parent": [
+        "1/16",
+        "1/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-27752895209951131",
+        "35028372906191728"
+      ],
+      "parent": [
+        "1/8",
+        "3/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-62410254237948397",
+        "14755117500783509"
+      ],
+      "parent": [
+        "1/8",
+        "3/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-26573133327118140",
+        "36622335311862868"
+      ],
+      "parent": [
+        "3/16",
+        "1/4"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-54299020549515953",
+        "20403730987536293"
+      ],
+      "parent": [
+        "3/16",
+        "1/4"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-26417581283705905",
+        "37259808419333826"
+      ],
+      "parent": [
+        "1/4",
+        "5/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-47211996700504264",
+        "25095855176088894"
+      ],
+      "parent": [
+        "1/4",
+        "5/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-27218518538493852",
+        "36986011753571617"
+      ],
+      "parent": [
+        "5/16",
+        "3/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-41081462149692758",
+        "28876709591408329"
+      ],
+      "parent": [
+        "5/16",
+        "3/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-28930725566514966",
+        "35828799982927092"
+      ],
+      "parent": [
+        "3/8",
+        "7/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-35862197372114419",
+        "31774148901845449"
+      ],
+      "parent": [
+        "3/8",
+        "7/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-31526347699418395",
+        "33909932728973559"
+      ],
+      "parent": [
+        "7/16",
+        "1/2"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-31526347699418395",
+        "33909932728973559"
+      ],
+      "parent": [
+        "7/16",
+        "1/2"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-35862197372114419",
+        "31774148901845449"
+      ],
+      "parent": [
+        "1/2",
+        "9/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-28930725566514966",
+        "35828799982927092"
+      ],
+      "parent": [
+        "1/2",
+        "9/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-41081462149692758",
+        "28876709591408329"
+      ],
+      "parent": [
+        "9/16",
+        "5/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-27218518538493852",
+        "36986011753571617"
+      ],
+      "parent": [
+        "9/16",
+        "5/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-47211996700504264",
+        "25095855176088894"
+      ],
+      "parent": [
+        "5/8",
+        "11/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-26417581283705905",
+        "37259808419333826"
+      ],
+      "parent": [
+        "5/8",
+        "11/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-54299020549515953",
+        "20403730987536293"
+      ],
+      "parent": [
+        "11/16",
+        "3/4"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-26573133327118140",
+        "36622335311862868"
+      ],
+      "parent": [
+        "11/16",
+        "3/4"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-62410254237948397",
+        "14755117500783509"
+      ],
+      "parent": [
+        "3/4",
+        "13/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-27752895209951131",
+        "35028372906191728"
+      ],
+      "parent": [
+        "3/4",
+        "13/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-71645031103397017",
+        "8082294174609970"
+      ],
+      "parent": [
+        "13/16",
+        "7/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-30056200269800298",
+        "32410200661099833"
+      ],
+      "parent": [
+        "13/16",
+        "7/8"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-82151064498168493",
+        "285927671420254"
+      ],
+      "parent": [
+        "7/8",
+        "15/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-33630761858972321",
+        "28668485238991761"
+      ],
+      "parent": [
+        "7/8",
+        "15/16"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/4",
+        "1/2"
+      ],
+      "log_density_interval_1e16": [
+        "-94157949089461968",
+        "-8781695361092317"
+      ],
+      "parent": [
+        "15/16",
+        "1"
+      ]
+    },
+    {
+      "axis": 1,
+      "child": [
+        "1/2",
+        "3/4"
+      ],
+      "log_density_interval_1e16": [
+        "-38706174644666343",
+        "23655513287560833"
+      ],
+      "parent": [
+        "15/16",
+        "1"
+      ]
+    }
+  ],
+  "child_interior_bins": [
+    "1/4..1/2",
+    "1/2..3/4"
+  ],
+  "claim": "PRIVATE_SOFT_ONLY_UNIFORM_MATH_NATIVE_ENDPOINT_SAMPLES_ONLY",
+  "classification": "PRIVATE",
+  "interval_denominator": "10000000000000000",
+  "native_lgamma_anchor_samples": [
+    {
+      "input_hex": "0x1.0000000000000p+1",
+      "local_absolute_upper_1e30": "35404717614",
+      "native_hex": "0x0.0p+0",
+      "reason": "ULP_AT_ZERO_SUBNORMAL_NOT_MEANINGFUL_FOR_RELATIVE_ERROR",
+      "shape": "2",
+      "ulp_eligible": false
+    },
+    {
+      "input_hex": "0x1.4000000000000p+1",
+      "local_ulps_upper_1e9": "8377792752",
+      "native_hex": "0x1.2383e809a67f0p-2",
+      "shape": "5/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.4800000000000p+1",
+      "local_ulps_upper_1e9": "13399554775",
+      "native_hex": "0x1.517d015088e38p-2",
+      "shape": "41/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.8000000000000p+1",
+      "local_ulps_upper_1e9": "3208881309",
+      "native_hex": "0x1.62e42fefa39ecp-1",
+      "shape": "3",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.9000000000000p+1",
+      "local_ulps_upper_1e9": "1274292665",
+      "native_hex": "0x1.9f8113b265768p-1",
+      "shape": "25/8",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.c000000000000p+1",
+      "local_ulps_upper_1e9": "1719197998",
+      "native_hex": "0x1.3373018970a34p+0",
+      "shape": "7/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.d800000000000p+1",
+      "local_ulps_upper_1e9": "2013360611",
+      "native_hex": "0x1.69db9af1e8734p+0",
+      "shape": "59/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.0000000000000p+2",
+      "local_ulps_upper_1e9": "1804216210",
+      "native_hex": "0x1.cab0bfa2a2004p+0",
+      "shape": "4",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.1000000000000p+2",
+      "local_ulps_upper_1e9": "1435882289",
+      "native_hex": "0x1.0ea6864c19993p+1",
+      "shape": "17/4",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.2000000000000p+2",
+      "local_ulps_upper_1e9": "1277765880",
+      "native_hex": "0x1.3a140a3a623ccp+1",
+      "shape": "9/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.3400000000000p+2",
+      "local_ulps_upper_1e9": "362150864",
+      "native_hex": "0x1.7326280f6a900p+1",
+      "shape": "77/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.4000000000000p+2",
+      "local_ulps_upper_1e9": "1702393447",
+      "native_hex": "0x1.96ca77c922cf7p+1",
+      "shape": "5",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.5800000000000p+2",
+      "local_ulps_upper_1e9": "677980631",
+      "native_hex": "0x1.e10611ec2972ep+1",
+      "shape": "43/8",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.6000000000000p+2",
+      "local_ulps_upper_1e9": "488514104",
+      "native_hex": "0x1.fa99a5e94985ap+1",
+      "shape": "11/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.7c00000000000p+2",
+      "local_ulps_upper_1e9": "918186155",
+      "native_hex": "0x1.2b9906483c1d4p+2",
+      "shape": "95/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.8000000000000p+2",
+      "local_ulps_upper_1e9": "794342333",
+      "native_hex": "0x1.326643c4479cap+2",
+      "shape": "6",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.a000000000000p+2",
+      "local_ulps_upper_1e9": "2713516817",
+      "native_hex": "0x1.6a676ab2aa092p+2",
+      "shape": "13/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.c000000000000p+2",
+      "local_ulps_upper_1e9": "1245363101",
+      "native_hex": "0x1.a51273acf01cbp+2",
+      "shape": "7",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.c400000000000p+2",
+      "local_ulps_upper_1e9": "113420704",
+      "native_hex": "0x1.ac9514b2959b5p+2",
+      "shape": "113/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.e000000000000p+2",
+      "local_ulps_upper_1e9": "690492899",
+      "native_hex": "0x1.e233060e41f80p+2",
+      "shape": "15/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.e800000000000p+2",
+      "local_ulps_upper_1e9": "1843312524",
+      "native_hex": "0x1.f1d82166cc95ep+2",
+      "shape": "61/8",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.0000000000000p+3",
+      "local_ulps_upper_1e9": "206452204",
+      "native_hex": "0x1.10ce1f32dcc30p+3",
+      "shape": "8",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.0600000000000p+3",
+      "local_ulps_upper_1e9": "573375186",
+      "native_hex": "0x1.1cf9295c7af96p+3",
+      "shape": "131/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.1000000000000p+3",
+      "local_ulps_upper_1e9": "544625031",
+      "native_hex": "0x1.319398ed5be29p+3",
+      "shape": "17/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.1800000000000p+3",
+      "local_ulps_upper_1e9": "5639470",
+      "native_hex": "0x1.42574144c2f81p+3",
+      "shape": "35/4",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.2000000000000p+3",
+      "local_ulps_upper_1e9": "645222128",
+      "native_hex": "0x1.5358e82fcb70cp+3",
+      "shape": "9",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.2a00000000000p+3",
+      "local_ulps_upper_1e9": "72022976",
+      "native_hex": "0x1.68ef63b98cf94p+3",
+      "shape": "149/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.3000000000000p+3",
+      "local_ulps_upper_1e9": "43033779",
+      "native_hex": "0x1.760f04f64ba68p+3",
+      "shape": "19/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.3c00000000000p+3",
+      "local_ulps_upper_1e9": "78771681",
+      "native_hex": "0x1.90ad894fb0214p+3",
+      "shape": "79/8",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.4000000000000p+3",
+      "local_ulps_upper_1e9": "1293088401",
+      "native_hex": "0x1.99a8921a7f7cep+3",
+      "shape": "10",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.4e00000000000p+3",
+      "local_ulps_upper_1e9": "317260427",
+      "native_hex": "0x1.b9801138e78f2p+3",
+      "shape": "167/16",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.5000000000000p+3",
+      "local_ulps_upper_1e9": "117748670",
+      "native_hex": "0x1.be199a0f64394p+3",
+      "shape": "21/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.6000000000000p+3",
+      "local_ulps_upper_1e9": "670885689",
+      "native_hex": "0x1.e357590954d14p+3",
+      "shape": "11",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.9000000000000p+3",
+      "local_ulps_upper_1e9": "767167165",
+      "native_hex": "0x1.2bbfe32d3aa80p+4",
+      "shape": "25/2",
+      "ulp_eligible": true
+    },
+    {
+      "input_hex": "0x1.a000000000000p+3",
+      "local_ulps_upper_1e9": "412679227",
+      "native_hex": "0x1.3fcba16d50143p+4",
+      "shape": "13",
+      "ulp_eligible": true
+    }
+  ],
+  "native_lgamma_max_nonzero_sample_ulps_upper_1e9": "13399554775",
+  "native_lgamma_zero_outputs_absolute_only": 1,
+  "native_log1p_samples": [
+    {
+      "input_hex": "-0x1.0000000000000p-2",
+      "local_ulps_upper_decimal": "0.469664304",
+      "native_hex": "-0x1.269621134db92p-2",
+      "source_argument": "-1/4"
+    },
+    {
+      "input_hex": "-0x1.0000000000000p-1",
+      "local_ulps_upper_decimal": "0.208881168",
+      "native_hex": "-0x1.62e42fefa39efp-1",
+      "source_argument": "-1/2"
+    },
+    {
+      "input_hex": "-0x1.8000000000000p-1",
+      "local_ulps_upper_decimal": "0.208881168",
+      "native_hex": "-0x1.62e42fefa39efp+0",
+      "source_argument": "-3/4"
+    }
+  ],
+  "native_source_sha256": {
+    "ffbbp/continuous_influence.py": "ebfb7c2b1e5447b883cf9d3e5cb11f5969a2b212d5a6401f5dbbeac17c6b6adc"
+  },
+  "new_full_backlog_acceptances": 0,
+  "parent_grid": "SIXTEENTHS",
+  "persistence": [
+    "9",
+    "8"
+  ],
+  "real_source_or_operational_authority": false,
+  "schema": "FFBBP_D24BO_UNIFORM_EXACT_REAL_BETA_LOG_DENSITY_V1",
+  "source_conditional_Wfree_count_TV_unchanged": "0.3066314220511233",
+  "uniform_exact_real_cell_enclosures_proved": true,
+  "uniform_native_lgamma_or_log1p_error_proved": false,
+  "whole_original_history_integrated_rounding_proved": false
+}

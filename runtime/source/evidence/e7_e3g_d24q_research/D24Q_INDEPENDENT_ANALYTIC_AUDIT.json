@@ -1,0 +1,462 @@
+{
+  "all_probes_within_rational_cap": true,
+  "claim": "SOFT_ONLY",
+  "derivative_numeric_probes": 56,
+  "identities_symbolically_proved": 6,
+  "mandatory_abstention": true,
+  "minimum_nonnegative_cap_headroom_mp80": "0.0013113423923261972567241301202733242",
+  "mpmath_decimal_precision": 80,
+  "no_new_observation_or_real_world_claim": true,
+  "proof_limit": "Point probes do not replace global interval induction over all source paths; no formal end-to-end proof",
+  "samples": [
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.0018552874984287971272758573347937538",
+      "source_interval_curvature_upper": "22563488447678680376249311714394198235434209/5000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.0019203465219413188758615348454995659",
+      "source_interval_curvature_upper": "22563488447678680376249311714394198235434209/5000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "-0.0020033733116686027918146309519403438",
+      "source_interval_curvature_upper": "22563488447678680376249311714394198235434209/5000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "-0.0020425730847861036741993341027009539",
+      "source_interval_curvature_upper": "22563488447678680376249311714394198235434209/5000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "-0.0020535471604253879606712192202566527",
+      "source_interval_curvature_upper": "22563488447678680376249311714394198235434209/5000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "-0.0020225044396584591608201608403786263",
+      "source_interval_curvature_upper": "22563488447678680376249311714394198235434209/5000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1",
+      "second_derivative_mp80": "-0.0019779365935436256708300036170186044",
+      "source_interval_curvature_upper": "22563488447678680376249311714394198235434209/5000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.0014358463109271115773184081839424721",
+      "source_interval_curvature_upper": "907949236559256913752117788753304369548508767/250000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.0013660718452324554530356814639420766",
+      "source_interval_curvature_upper": "907949236559256913752117788753304369548508767/250000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "-0.0012199026994862809127304504121927352",
+      "source_interval_curvature_upper": "907949236559256913752117788753304369548508767/250000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "-0.0010779684427768141621273586791457223",
+      "source_interval_curvature_upper": "907949236559256913752117788753304369548508767/250000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "-0.00091654674685165054091166939527798781",
+      "source_interval_curvature_upper": "907949236559256913752117788753304369548508767/250000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "-0.0006925451906849352755608547905653574",
+      "source_interval_curvature_upper": "907949236559256913752117788753304369548508767/250000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1",
+      "second_derivative_mp80": "-0.00054933620340772470813405491091287194",
+      "source_interval_curvature_upper": "907949236559256913752117788753304369548508767/250000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.00094907712443078617750766791389543046",
+      "source_interval_curvature_upper": "258415133914323700884544111906078354412175199/100000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.00085194210813934487135579206891990316",
+      "source_interval_curvature_upper": "258415133914323700884544111906078354412175199/100000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "-0.00067369062364486475445434399368024528",
+      "source_interval_curvature_upper": "258415133914323700884544111906078354412175199/100000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "-0.00051975315982227992118247835907097892",
+      "source_interval_curvature_upper": "258415133914323700884544111906078354412175199/100000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "-0.0003593051536787298184116552140681666",
+      "source_interval_curvature_upper": "258415133914323700884544111906078354412175199/100000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "-0.00015489141237036452059547511516637312",
+      "source_interval_curvature_upper": "258415133914323700884544111906078354412175199/100000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1",
+      "second_derivative_mp80": "-0.000032835426158042562483767204147967874",
+      "source_interval_curvature_upper": "258415133914323700884544111906078354412175199/100000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.0006026590766513389190321136651362112",
+      "source_interval_curvature_upper": "2602176270931112913519962478305087432634716331/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.00044862196385859471308075582399226889",
+      "source_interval_curvature_upper": "2602176270931112913519962478305087432634716331/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "-0.00018513063595890394219020275359630265",
+      "source_interval_curvature_upper": "2602176270931112913519962478305087432634716331/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "0.00002520728470391846744745785058627568",
+      "source_interval_curvature_upper": "2602176270931112913519962478305087432634716331/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "0.00022886758248121302973002457383668327",
+      "source_interval_curvature_upper": "2602176270931112913519962478305087432634716331/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "0.00046577060007661673606035813711685716",
+      "source_interval_curvature_upper": "2602176270931112913519962478305087432634716331/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 0,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1",
+      "second_derivative_mp80": "0.000594851133621963031857838049795475",
+      "source_interval_curvature_upper": "2602176270931112913519962478305087432634716331/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.0020033733116686027918146309519403438",
+      "source_interval_curvature_upper": "4051965206754464283661541358970401749559524147/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.0020309873114443620242846164678944782",
+      "source_interval_curvature_upper": "4051965206754464283661541358970401749559524147/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "-0.002053242043114787231272277778334524",
+      "source_interval_curvature_upper": "4051965206754464283661541358970401749559524147/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "-0.0020473806349995893905574837781474941",
+      "source_interval_curvature_upper": "4051965206754464283661541358970401749559524147/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "-0.0020185422158694504908693222700441629",
+      "source_interval_curvature_upper": "4051965206754464283661541358970401749559524147/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "-0.0019480026872824171332243592723531536",
+      "source_interval_curvature_upper": "4051965206754464283661541358970401749559524147/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 0,
+      "relative_point": "1",
+      "second_derivative_mp80": "-0.0018865220615115748880435503736083873",
+      "source_interval_curvature_upper": "4051965206754464283661541358970401749559524147/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.0012199026994862809127304504121927352",
+      "source_interval_curvature_upper": "3127089353931388362762093388587887464087853689/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.0011336337372493200158427765050051775",
+      "source_interval_curvature_upper": "3127089353931388362762093388587887464087853689/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "-0.00097232707983891676952798873669397258",
+      "source_interval_curvature_upper": "3127089353931388362762093388587887464087853689/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "-0.00082954939454782881319979139477718387",
+      "source_interval_curvature_upper": "3127089353931388362762093388587887464087853689/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "-0.00067690516214493070786943718102248236",
+      "source_interval_curvature_upper": "3127089353931388362762093388587887464087853689/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "-0.0004760056419160776486140450375363667",
+      "source_interval_curvature_upper": "3127089353931388362762093388587887464087853689/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 0,
+      "relative_point": "1",
+      "second_derivative_mp80": "-0.00035210062218658823269722586495994274",
+      "source_interval_curvature_upper": "3127089353931388362762093388587887464087853689/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.00067369062364486475445434399368024528",
+      "source_interval_curvature_upper": "1985033015971062011178474113953569449948078621/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.00057842514578122092621541880634084822",
+      "source_interval_curvature_upper": "1985033015971062011178474113953569449948078621/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "-0.00041329889846970383812402608127001253",
+      "source_interval_curvature_upper": "1985033015971062011178474113953569449948078621/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "-0.00027772232572007900233475757231651251",
+      "source_interval_curvature_upper": "1985033015971062011178474113953569449948078621/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "-0.00014126429622408455271853601994260461",
+      "source_interval_curvature_upper": "1985033015971062011178474113953569449948078621/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "0.000027443174966546222791170163467850912",
+      "source_interval_curvature_upper": "1985033015971062011178474113953569449948078621/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 0,
+      "oldsite": 1,
+      "relative_point": "1",
+      "second_derivative_mp80": "0.0001261793577658118083373711757625396",
+      "source_interval_curvature_upper": "1985033015971062011178474113953569449948078621/1000000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "0",
+      "second_derivative_mp80": "-0.00018513063595890394219020275359630265",
+      "source_interval_curvature_upper": "4640526727183617413979922485727529563656021/2000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1/8",
+      "second_derivative_mp80": "-0.00005319360914078164162207878575859096",
+      "source_interval_curvature_upper": "4640526727183617413979922485727529563656021/2000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1/3",
+      "second_derivative_mp80": "0.00016206990507813861982008475690110866",
+      "source_interval_curvature_upper": "4640526727183617413979922485727529563656021/2000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1/2",
+      "second_derivative_mp80": "0.00032646454937418328804856236773710845",
+      "source_interval_curvature_upper": "4640526727183617413979922485727529563656021/2000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "2/3",
+      "second_derivative_mp80": "0.00048065111216938947554837612612581627",
+      "source_interval_curvature_upper": "4640526727183617413979922485727529563656021/2000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "7/8",
+      "second_derivative_mp80": "0.00065501939899992089047249056881061785",
+      "source_interval_curvature_upper": "4640526727183617413979922485727529563656021/2000000000000000000000000000000000000000000000"
+    },
+    {
+      "field": 1,
+      "oldextent": 1,
+      "oldsite": 1,
+      "relative_point": "1",
+      "second_derivative_mp80": "0.00074818847044133626841933699548166962",
+      "source_interval_curvature_upper": "4640526727183617413979922485727529563656021/2000000000000000000000000000000000000000000000"
+    }
+  ],
+  "schema": "FFBBP_D24Q_INDEPENDENT_SECOND_DERIVATIVE_AND_BETA_PROOF_AUDIT_V1"
+}

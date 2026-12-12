@@ -1,0 +1,11 @@
+{
+  "candidate_lower_exact": "36065810115715177559/1000000000000000000000000",
+  "candidate_tightens_both_bounds": false,
+  "candidate_upper_exact": "19110846049134653581/20000000000000000000000",
+  "claim": "SOFT_ONLY",
+  "decision": "REJECT_CANDIDATE_DO_NOT_USE_IN_PROOF",
+  "mandatory_abstention": true,
+  "original_lower_exact": "36264841720472397939/1000000000000000000000000",
+  "original_upper_exact": "952807497493625684921/1000000000000000000000000",
+  "schema": "FFBBP_D23_NEGATIVE_RADIUS_REFINEMENT_V1"
+}

@@ -1,0 +1,20 @@
+{
+  "expected_schedule_sha256": "fa2fea96299d47ab124c36decf22e6cb134380e8aacd7598b42aea597d61cac8",
+  "roles": {
+    "collector": {
+      "key_id": "SYNTHETIC_TEST_COLLECTOR",
+      "public_key_hex": "a85dfd31e8d00b44abb51b6220123f6a2bb2fb98d91a944293a4ecc4aa677cd1"
+    },
+    "scheduler": {
+      "key_id": "SYNTHETIC_TEST_SCHEDULER",
+      "public_key_hex": "ae3a292455351e5d901092c6db9bb1d118ba7f628fa7c3898fe723120d7e6568"
+    },
+    "stimulus": {
+      "key_id": "SYNTHETIC_TEST_STIMULUS",
+      "public_key_hex": "d848ae8f860eb1887793c5050619d5845de9e5cc17d1a4a1dfefbe58258172c2"
+    }
+  },
+  "schema": "FFBBP_E7_S8_B_PINNED_TRUST_REGISTRY_V1",
+  "synthetic_test_only": true,
+  "trust_id": "TEST_ONLY_PINNED_REGISTRY_S8B_STUDY_TEST_ONLY_IN_SUPPORT_COMPLETE_00"
+}

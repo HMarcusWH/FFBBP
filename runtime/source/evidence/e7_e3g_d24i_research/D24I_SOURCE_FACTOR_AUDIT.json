@@ -1,0 +1,563 @@
+{
+  "D24E_F_G_applicability": "D24G source-neutral polynomial/reciprocal operator cannot replace latent-dependent exponential spatial Gibbs or full Gaussian marked source without additional source-wise polynomial witnesses. D24I uses inherited rigorous source-aware interval enclosure and finer exact Beta cell masses instead. No surrogates or fitted midpoints.",
+  "claim": "SOFT_ONLY",
+  "identity": {
+    "model": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+    "observation": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+    "profile": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32"
+  },
+  "mandatory_ABSTAIN": true,
+  "opportunity_mask_exact": [
+    [
+      {
+        "marks": [],
+        "sensor_id": "A",
+        "status": "SCHEDULED_MISSING"
+      },
+      {
+        "marks": [],
+        "sensor_id": "B",
+        "status": "ACTIVE"
+      }
+    ],
+    [
+      {
+        "marks": [],
+        "sensor_id": "A",
+        "status": "ACTIVE"
+      },
+      {
+        "marks": [
+          [
+            0.25
+          ]
+        ],
+        "sensor_id": "B",
+        "status": "ACTIVE"
+      }
+    ]
+  ],
+  "schema": "FFBBP_D24I_SOURCE_FACTOR_AUDIT_V1",
+  "scientific_scope": "one frozen synthetic two-epoch capped two-ever-born E3G/B017 history law",
+  "shared_nuisance_rule": "one shared 3-point nuisance within EACH epoch, marginalized once across both sensor opportunities",
+  "source_coefficients_binary64_exact": {
+    "Gaussian_sensor_A": {
+      "clutter_covariance": [
+        [
+          {
+            "exact": "5/2",
+            "float_hex": "0x1.4000000000000p+1"
+          }
+        ]
+      ],
+      "clutter_mean": [
+        {
+          "exact": "5404319552844595/18014398509481984",
+          "float_hex": "0x1.3333333333333p-2"
+        }
+      ],
+      "clutter_rate": {
+        "exact": "1080863910568919/9007199254740992",
+        "float_hex": "0x1.eb851eb851eb8p-4"
+      },
+      "covariances": [
+        [
+          [
+            {
+              "exact": "3602879701896397/36028797018963968",
+              "float_hex": "0x1.999999999999ap-4"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "exact": "3692951694443807/9007199254740992",
+              "float_hex": "0x1.a3d70a3d70a3ep-2"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "exact": "3602879701896397/36028797018963968",
+              "float_hex": "0x1.999999999999ap-4"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "exact": "3692951694443807/9007199254740992",
+              "float_hex": "0x1.a3d70a3d70a3ep-2"
+            }
+          ]
+        ]
+      ],
+      "means": [
+        [
+          {
+            "exact": "0",
+            "float_hex": "0x0.0p+0"
+          }
+        ],
+        [
+          {
+            "exact": "1080863910568919/9007199254740992",
+            "float_hex": "0x1.eb851eb851eb8p-4"
+          }
+        ],
+        [
+          {
+            "exact": "1",
+            "float_hex": "0x1.0000000000000p+0"
+          }
+        ],
+        [
+          {
+            "exact": "7926335344172073/9007199254740992",
+            "float_hex": "0x1.c28f5c28f5c29p-1"
+          }
+        ]
+      ],
+      "rates": [
+        {
+          "exact": "1/2",
+          "float_hex": "0x1.0000000000000p-1"
+        },
+        {
+          "exact": "3152519739159347/2251799813685248",
+          "float_hex": "0x1.6666666666666p+0"
+        },
+        {
+          "exact": "8106479329266893/9007199254740992",
+          "float_hex": "0x1.ccccccccccccdp-1"
+        },
+        {
+          "exact": "7656119366529843/4503599627370496",
+          "float_hex": "0x1.b333333333333p+0"
+        }
+      ]
+    },
+    "Gaussian_sensor_B": {
+      "clutter_covariance": [
+        [
+          {
+            "exact": "5/2",
+            "float_hex": "0x1.4000000000000p+1"
+          }
+        ]
+      ],
+      "clutter_mean": [
+        {
+          "exact": "5404319552844595/18014398509481984",
+          "float_hex": "0x1.3333333333333p-2"
+        }
+      ],
+      "clutter_rate": {
+        "exact": "5764607523034235/72057594037927936",
+        "float_hex": "0x1.47ae147ae147bp-4"
+      },
+      "covariances": [
+        [
+          [
+            {
+              "exact": "5404319552844595/36028797018963968",
+              "float_hex": "0x1.3333333333333p-3"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "exact": "8286623314361713/18014398509481984",
+              "float_hex": "0x1.d70a3d70a3d71p-2"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "exact": "5404319552844595/36028797018963968",
+              "float_hex": "0x1.3333333333333p-3"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "exact": "8286623314361713/18014398509481984",
+              "float_hex": "0x1.d70a3d70a3d71p-2"
+            }
+          ]
+        ]
+      ],
+      "means": [
+        [
+          {
+            "exact": "0",
+            "float_hex": "0x0.0p+0"
+          }
+        ],
+        [
+          {
+            "exact": "1080863910568919/9007199254740992",
+            "float_hex": "0x1.eb851eb851eb8p-4"
+          }
+        ],
+        [
+          {
+            "exact": "1",
+            "float_hex": "0x1.0000000000000p+0"
+          }
+        ],
+        [
+          {
+            "exact": "7926335344172073/9007199254740992",
+            "float_hex": "0x1.c28f5c28f5c29p-1"
+          }
+        ]
+      ],
+      "rates": [
+        {
+          "exact": "3602879701896397/9007199254740992",
+          "float_hex": "0x1.999999999999ap-2"
+        },
+        {
+          "exact": "1",
+          "float_hex": "0x1.0000000000000p+0"
+        },
+        {
+          "exact": "7656119366529843/9007199254740992",
+          "float_hex": "0x1.b333333333333p-1"
+        },
+        {
+          "exact": "5854679515581645/4503599627370496",
+          "float_hex": "0x1.4cccccccccccdp+0"
+        }
+      ]
+    },
+    "beta_initial": [
+      [
+        {
+          "exact": "2",
+          "float_hex": "0x1.0000000000000p+1"
+        },
+        {
+          "exact": "2",
+          "float_hex": "0x1.0000000000000p+1"
+        }
+      ],
+      [
+        {
+          "exact": "5/2",
+          "float_hex": "0x1.4000000000000p+1"
+        },
+        {
+          "exact": "2",
+          "float_hex": "0x1.0000000000000p+1"
+        }
+      ]
+    ],
+    "beta_parent_persistence": [
+      {
+        "exact": "9",
+        "float_hex": "0x1.2000000000000p+3"
+      },
+      {
+        "exact": "8",
+        "float_hex": "0x1.0000000000000p+3"
+      }
+    ],
+    "birth_rate": {
+      "exact": "4278419646001971/4503599627370496",
+      "float_hex": "0x1.e666666666666p-1"
+    },
+    "birth_site": [
+      {
+        "exact": "1/2",
+        "float_hex": "0x1.0000000000000p-1"
+      },
+      {
+        "exact": "1/2",
+        "float_hex": "0x1.0000000000000p-1"
+      }
+    ],
+    "extent_initial_by_site": [
+      [
+        {
+          "exact": "2476979795053773/4503599627370496",
+          "float_hex": "0x1.199999999999ap-1"
+        },
+        {
+          "exact": "8106479329266893/18014398509481984",
+          "float_hex": "0x1.ccccccccccccdp-2"
+        }
+      ],
+      [
+        {
+          "exact": "3602879701896397/9007199254740992",
+          "float_hex": "0x1.999999999999ap-2"
+        },
+        {
+          "exact": "5404319552844595/9007199254740992",
+          "float_hex": "0x1.3333333333333p-1"
+        }
+      ]
+    ],
+    "extent_transition_by_site": [
+      [
+        [
+          {
+            "exact": "3602879701896397/4503599627370496",
+            "float_hex": "0x1.999999999999ap-1"
+          },
+          {
+            "exact": "3602879701896397/18014398509481984",
+            "float_hex": "0x1.999999999999ap-3"
+          }
+        ],
+        [
+          {
+            "exact": "5404319552844595/18014398509481984",
+            "float_hex": "0x1.3333333333333p-2"
+          },
+          {
+            "exact": "3152519739159347/4503599627370496",
+            "float_hex": "0x1.6666666666666p-1"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "exact": "3242591731706757/4503599627370496",
+            "float_hex": "0x1.70a3d70a3d70ap-1"
+          },
+          {
+            "exact": "1261007895663739/4503599627370496",
+            "float_hex": "0x1.1eb851eb851ecp-2"
+          }
+        ],
+        [
+          {
+            "exact": "5404319552844595/36028797018963968",
+            "float_hex": "0x1.3333333333333p-3"
+          },
+          {
+            "exact": "7656119366529843/9007199254740992",
+            "float_hex": "0x1.b333333333333p-1"
+          }
+        ]
+      ]
+    ],
+    "field_initial": [
+      {
+        "exact": "2476979795053773/4503599627370496",
+        "float_hex": "0x1.199999999999ap-1"
+      },
+      {
+        "exact": "8106479329266893/18014398509481984",
+        "float_hex": "0x1.ccccccccccccdp-2"
+      }
+    ],
+    "field_motion_gain": {
+      "exact": "3602879701896397/18014398509481984",
+      "float_hex": "0x1.999999999999ap-3"
+    },
+    "field_return_gain": {
+      "exact": "1/4",
+      "float_hex": "0x1.0000000000000p-2"
+    },
+    "field_transition": [
+      [
+        {
+          "exact": "3602879701896397/4503599627370496",
+          "float_hex": "0x1.999999999999ap-1"
+        },
+        {
+          "exact": "3602879701896397/18014398509481984",
+          "float_hex": "0x1.999999999999ap-3"
+        }
+      ],
+      [
+        {
+          "exact": "3602879701896397/18014398509481984",
+          "float_hex": "0x1.999999999999ap-3"
+        },
+        {
+          "exact": "3602879701896397/4503599627370496",
+          "float_hex": "0x1.999999999999ap-1"
+        }
+      ]
+    ],
+    "field_values": [
+      [
+        {
+          "exact": "-1",
+          "float_hex": "-0x1.0000000000000p+0"
+        },
+        {
+          "exact": "1/2",
+          "float_hex": "0x1.0000000000000p-1"
+        }
+      ],
+      [
+        {
+          "exact": "3/4",
+          "float_hex": "0x1.8000000000000p-1"
+        },
+        {
+          "exact": "-1/2",
+          "float_hex": "-0x1.0000000000000p-1"
+        }
+      ]
+    ],
+    "group_event_weights": [
+      {
+        "exact": "2476979795053773/4503599627370496",
+        "float_hex": "0x1.199999999999ap-1"
+      },
+      {
+        "exact": "3602879701896397/18014398509481984",
+        "float_hex": "0x1.999999999999ap-3"
+      },
+      {
+        "exact": "1/4",
+        "float_hex": "0x1.0000000000000p-2"
+      }
+    ],
+    "group_motion_coupling": {
+      "exact": "3/4",
+      "float_hex": "0x1.8000000000000p-1"
+    },
+    "mark_value": {
+      "exact": "1/4",
+      "float_hex": "0x1.0000000000000p-2"
+    },
+    "motion_transition": [
+      [
+        {
+          "exact": "3602879701896397/4503599627370496",
+          "float_hex": "0x1.999999999999ap-1"
+        },
+        {
+          "exact": "3602879701896397/18014398509481984",
+          "float_hex": "0x1.999999999999ap-3"
+        }
+      ],
+      [
+        {
+          "exact": "1/4",
+          "float_hex": "0x1.0000000000000p-2"
+        },
+        {
+          "exact": "3/4",
+          "float_hex": "0x1.8000000000000p-1"
+        }
+      ]
+    ],
+    "nongroup_motion_coupling": {
+      "exact": "-3602879701896397/18014398509481984",
+      "float_hex": "-0x1.999999999999ap-3"
+    },
+    "nuisance_shared_state_probability": {
+      "exact": "5854679515581645/9007199254740992",
+      "float_hex": "0x1.4cccccccccccdp-1"
+    },
+    "population_coupling": {
+      "exact": "8106479329266893/18014398509481984",
+      "float_hex": "0x1.ccccccccccccdp-2"
+    },
+    "sensor_A": {
+      "mark_bias": [
+        {
+          "exact": "1170935903116329/9007199254740992",
+          "float_hex": "0x1.0a3d70a3d70a4p-3"
+        }
+      ],
+      "relative_count_gain": {
+        "exact": "3152519739159347/9007199254740992",
+        "float_hex": "0x1.6666666666666p-2"
+      },
+      "report_empty": {
+        "exact": "7926335344172073/9007199254740992",
+        "float_hex": "0x1.c28f5c28f5c29p-1"
+      },
+      "report_nonempty": {
+        "exact": "1080863910568919/2251799813685248",
+        "float_hex": "0x1.eb851eb851eb8p-2"
+      }
+    },
+    "sensor_B": {
+      "mark_bias": [
+        {
+          "exact": "-5764607523034235/72057594037927936",
+          "float_hex": "-0x1.47ae147ae147bp-4"
+        }
+      ],
+      "relative_count_gain": {
+        "exact": "5404319552844595/18014398509481984",
+        "float_hex": "0x1.3333333333333p-2"
+      },
+      "report_empty": {
+        "exact": "8286623314361713/9007199254740992",
+        "float_hex": "0x1.d70a3d70a3d71p-1"
+      },
+      "report_nonempty": {
+        "exact": "7566047373982433/18014398509481984",
+        "float_hex": "0x1.ae147ae147ae1p-2"
+      }
+    },
+    "survival_by_site": [
+      {
+        "exact": "7656119366529843/9007199254740992",
+        "float_hex": "0x1.b333333333333p-1"
+      },
+      {
+        "exact": "8376695306909123/9007199254740992",
+        "float_hex": "0x1.dc28f5c28f5c3p-1"
+      }
+    ]
+  },
+  "source_paths": {
+    "both_survive_joint_population": "research_runtime/ffbbp/e7_e3g_d20_initial_pair_double_survivor.py:_both_survive",
+    "epoch0_selection_and_nuisance": "research_runtime/ffbbp/e7_e3g_d18_initial_pair_extinct.py:_t0_pair_selected_likelihood",
+    "epoch1_complete_marked_likelihood": "research_runtime/ffbbp/e7_e3g_d17_complete_late_pair.py:_double_mark,_mark_constants",
+    "initial_pair_full_mixture": "research_runtime/ffbbp/e7_e3g_d20_initial_pair_double_survivor.py:_second_pair_full_mixture,_second_pair_spatial,_group_row",
+    "mixed_full_mixture": "research_runtime/ffbbp/e7_e3g_d21_mixed_births.py:_mixed_pair_spatial,_mixed_group_row,_survive_newborn_second_mixture",
+    "mixed_gibbs_four_outcome_population": "research_runtime/ffbbp/e7_e3g_d21_mixed_births.py:_mixed_population",
+    "outward_bounds": "research_runtime/ffbbp/e7_e3g_d_gaussian_interval.py:val,mul,div,_rat",
+    "parent_beta_cells": "research_runtime/ffbbp/e7_e3g_d16_late_birth.py:_shapes,_joint_cell",
+    "source_load": "research_runtime/scripts/e7_e3g_d16_freeze.py:load",
+    "source_w_mapping": "research_runtime/ffbbp/e7_e3g_d14_adaptive_stratum.py:_w_response",
+    "survivor_parent_beta": "research_runtime/ffbbp/e7_e3g_d15_survivor_bernstein.py:_conditional_moment_box"
+  },
+  "survivor_newborn_history": {
+    "certifier": "e7_e3g_d24i_mixed_births.py:certify_mixed_births",
+    "conditional_survivor_beta_coordinates": 2,
+    "group_events": "STAY_SEPARATE_or_MERGE",
+    "initial_births": 1,
+    "initial_parent_beta_coordinates": 2,
+    "likelihood": "selection and shared nuisance retained at both epochs",
+    "name": "1_births_survive_1_late",
+    "one_newborn_beta_coordinates": 2,
+    "population": "Gibbs 4-outcome shared normalizer, survival + exactly one birth"
+  },
+  "two_survivors_history": {
+    "certifier": "e7_e3g_d24i_pair_grid_refinement.py:certify_pair_refined_grid",
+    "conditional_survivor_beta_coordinates": 4,
+    "field_paths": 4,
+    "initial_births": 2,
+    "initial_extents": 2,
+    "initial_group": "STAY_SEPARATE_or_MERGE",
+    "initial_parent_beta_coordinates": 4,
+    "initial_sites": 2,
+    "likelihood": "initial selection plus observed epoch0 B empty; epoch1 A empty B one marked Gaussian",
+    "name": "2_births_two_survive_no_late",
+    "next_extents": 2,
+    "next_group": "STAY_SPLIT_MERGE_source_supported",
+    "next_sites": 2,
+    "population": "Gibbs-normalized joint both-survive and no new birth"
+  }
+}

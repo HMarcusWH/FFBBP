@@ -1,0 +1,13 @@
+{
+  "NO_GLOBAL_BOUND_FROM_FINITE_GRID": true,
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_UNQUALIFIED_SOURCE_GRID_AND_PARAMETER_PROVENANCE",
+  "epochs": 2,
+  "max_alias_posterior_discrepancy": 0.0,
+  "not_tied_to_rational_toy_interval": true,
+  "sampled_field_class_probability_max": 0.2857142857142859,
+  "sampled_field_class_probability_min": 0.2857142857142857,
+  "samples": 33,
+  "schema": "FFBBP_E7_S8_F_ORIGINAL_SOURCE_READ_ONLY_NON_CERTIFYING_GRID_V1",
+  "source_or_witness_calibration_verified": false
+}

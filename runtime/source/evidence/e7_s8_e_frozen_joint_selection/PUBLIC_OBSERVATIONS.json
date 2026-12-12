@@ -1,0 +1,7453 @@
+{
+  "schema": "FFBBP_E7_S8_E_PUBLIC_SYNTHETIC_V1",
+  "worlds": [
+    {
+      "case_id": "W000",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W001",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W002",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W003",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W004",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W005",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W006",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W007",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W008",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W009",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W010",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W011",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W012",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W013",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W014",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W015",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W016",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W017",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W018",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W019",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W020",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W021",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W022",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W023",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W024",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W025",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W026",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W027",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W028",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W029",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              "M"
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W030",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W031",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W032",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W033",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W034",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W035",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              "M"
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W036",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W037",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W038",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W039",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W040",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W041",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W042",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W043",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              "M",
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W044",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W045",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              0
+            ],
+            "physical_probe": [
+              1,
+              "M"
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W046",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              0
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W047",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W048",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              1,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W049",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              1,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W050",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W051",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W052",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              0
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              "M"
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W053",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W054",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              0
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 0,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              "M"
+            ],
+            "physical_probe": [
+              "M",
+              "M"
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 1,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              0
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            1
+          ],
+          "environment_probe": 1,
+          "epoch": 2,
+          "physical_probes": [
+            1,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 3,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              "M"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "W055",
+      "records": [
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 1,
+          "epoch": 0,
+          "physical_probes": [
+            1,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            1,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 1,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              "M",
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 2,
+          "physical_probes": [
+            0,
+            0
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "calibration_checks": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              "M",
+              1
+            ]
+          },
+          "channels": [
+            0,
+            0
+          ],
+          "environment_probe": 0,
+          "epoch": 3,
+          "physical_probes": [
+            0,
+            1
+          ],
+          "reference_audits": {
+            "environment_probe": [
+              0,
+              1
+            ],
+            "physical_probe": [
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

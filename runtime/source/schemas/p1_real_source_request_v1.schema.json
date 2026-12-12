@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ffbbp:p1:real-source-request:v1",
+  "title": "FFBBP P1 prospective REAL-source intake — review only, NEVER admission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_class", "rights_grant_reference", "calibration_reference",
+    "clock_reference", "custodian_reference", "source_public_key_reference",
+    "consent_or_legal_basis_reference", "source_bytes_sha256", "requested_profile_id"
+  ],
+  "properties": {
+    "source_class": {"const": "REAL"},
+    "rights_grant_reference": {"$ref": "#/$defs/ref"},
+    "calibration_reference": {"$ref": "#/$defs/ref"},
+    "clock_reference": {"$ref": "#/$defs/ref"},
+    "custodian_reference": {"$ref": "#/$defs/ref"},
+    "source_public_key_reference": {"$ref": "#/$defs/ref"},
+    "consent_or_legal_basis_reference": {"$ref": "#/$defs/ref"},
+    "source_bytes_sha256": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]},
+    "requested_profile_id": {"type": "string", "minLength": 1, "maxLength": 256}
+  },
+  "$defs": {
+    "ref": {"anyOf": [{"type": "null"}, {"type": "string", "minLength": 1, "maxLength": 256}]}
+  },
+  "description": "A populated request is not authority. Current implementation always returns DENY_REAL_SOURCE_NOT_ENROLLED."
+}

@@ -1,0 +1,138 @@
+{
+  "all_model_initial_and_transition_support_enumerated": true,
+  "claim": "SOFT_ONLY",
+  "computational_numerical_error_to_exact_source_law_bounded": false,
+  "decision": "ABSTAIN_SHARED_CAUSE_POWER_AND_OPERATIONAL",
+  "general_calibration_power_false_alarm": false,
+  "independent_mechanism_generator_or_blinded_evaluation": false,
+  "mechanism_ID_not_causal_class": true,
+  "model_evidences": [
+    {
+      "A_B_source_likelihood_max_absolute_gap": 0.0,
+      "case_id": "C00_frozen_control",
+      "finite_q2_emitted_binary64_factor_model_evidence_density": 0.0015698908229420097,
+      "full_initial_worlds": 1058,
+      "full_transition_arcs": 1153156,
+      "illustrative_equal_prior_model_id_posterior": 0.19789142178073374,
+      "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+      "numerical_real_law_and_inverse_Beta_error_certified": false,
+      "observation_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+      "prior_equally_allocated_new_protocol": 0.2,
+      "runtime_seconds_diagnostic": 26.35659883199969,
+      "source_model_changed": false,
+      "terminal_cardinality_source_float": [
+        0.08586639689911164,
+        0.55417945387011,
+        0.3599541492307783
+      ],
+      "unique_epoch_emissions": [
+        546,
+        10914
+      ]
+    },
+    {
+      "A_B_source_likelihood_max_absolute_gap": 0.0,
+      "case_id": "C13_return_field_gain0",
+      "finite_q2_emitted_binary64_factor_model_evidence_density": 0.0015380106422525754,
+      "full_initial_worlds": 1058,
+      "full_transition_arcs": 1153156,
+      "illustrative_equal_prior_model_id_posterior": 0.19387278928026724,
+      "model_sha256": "c178d254e4bb02f9d08ffe2e3e53821561f33206985d0641f47e039b2e2e80f4",
+      "numerical_real_law_and_inverse_Beta_error_certified": false,
+      "observation_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+      "prior_equally_allocated_new_protocol": 0.2,
+      "runtime_seconds_diagnostic": 23.79990422300034,
+      "source_model_changed": true,
+      "terminal_cardinality_source_float": [
+        0.08756649961066569,
+        0.5592843433255573,
+        0.353149157063777
+      ],
+      "unique_epoch_emissions": [
+        546,
+        10914
+      ]
+    },
+    {
+      "A_B_source_likelihood_max_absolute_gap": 0.0,
+      "case_id": "C14_motion_field_gain0",
+      "finite_q2_emitted_binary64_factor_model_evidence_density": 0.0015491986634614241,
+      "full_initial_worlds": 1058,
+      "full_transition_arcs": 1153156,
+      "illustrative_equal_prior_model_id_posterior": 0.19528308698478086,
+      "model_sha256": "8bbb73bc3d3c4012b2e3fcd9f4ffef219e100ff3b335de51b156ba1a0cae29bf",
+      "numerical_real_law_and_inverse_Beta_error_certified": false,
+      "observation_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+      "prior_equally_allocated_new_protocol": 0.2,
+      "runtime_seconds_diagnostic": 50.04575303199999,
+      "source_model_changed": true,
+      "terminal_cardinality_source_float": [
+        0.0869322603409143,
+        0.555520694965608,
+        0.35754704469347776
+      ],
+      "unique_epoch_emissions": [
+        546,
+        10914
+      ]
+    },
+    {
+      "A_B_source_likelihood_max_absolute_gap": 0.0,
+      "case_id": "C15_population_coupling0",
+      "finite_q2_emitted_binary64_factor_model_evidence_density": 0.0017257856414898203,
+      "full_initial_worlds": 1058,
+      "full_transition_arcs": 1153156,
+      "illustrative_equal_prior_model_id_posterior": 0.21754262735492885,
+      "model_sha256": "067ab0f432809acb9c4e583a6a5cfb4a52e0df40f1755f8f8c1751116ea9f8eb",
+      "numerical_real_law_and_inverse_Beta_error_certified": false,
+      "observation_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+      "prior_equally_allocated_new_protocol": 0.2,
+      "runtime_seconds_diagnostic": 28.997224343999733,
+      "source_model_changed": true,
+      "terminal_cardinality_source_float": [
+        0.09682346717743934,
+        0.6505491429877267,
+        0.25262738983483407
+      ],
+      "unique_epoch_emissions": [
+        546,
+        10914
+      ]
+    },
+    {
+      "A_B_source_likelihood_max_absolute_gap": 0.0,
+      "case_id": "C16_group_spatial_coupling0",
+      "finite_q2_emitted_binary64_factor_model_evidence_density": 0.0015502060678696103,
+      "full_initial_worlds": 1058,
+      "full_transition_arcs": 1153156,
+      "illustrative_equal_prior_model_id_posterior": 0.1954100745992893,
+      "model_sha256": "b42c32bf63d72dbeb1568b8bef09177352084d9caceef5089f27c729178a986b",
+      "numerical_real_law_and_inverse_Beta_error_certified": false,
+      "observation_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+      "prior_equally_allocated_new_protocol": 0.2,
+      "runtime_seconds_diagnostic": 24.676384823999797,
+      "source_model_changed": true,
+      "terminal_cardinality_source_float": [
+        0.08694309911233183,
+        0.560553609064921,
+        0.35250329182274714
+      ],
+      "unique_epoch_emissions": [
+        546,
+        10914
+      ]
+    }
+  ],
+  "new_model_prior": "equal 1/5 per candidate, for mathematical comparison only, not prospective independent scientific protocol",
+  "number_of_models": 5,
+  "original_case_ids": [
+    "C00_frozen_control",
+    "C13_return_field_gain0",
+    "C14_motion_field_gain0",
+    "C15_population_coupling0",
+    "C16_group_spatial_coupling0"
+  ],
+  "preregistration_file_sha256": "fe98a55b5e6b3603d033b03ff2fc39235ad05010c4e95b901a9567f626f782a0",
+  "schema": "FFBBP_W5_D24R_FIVE_MODEL_FINITE_Q2_COMPLETE_HISTORY_RIVALS_V1",
+  "source_selection": "C00/C13/C14/C15/C16 share frozen observations; G model dynamics vary"
+}

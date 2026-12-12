@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "parameter_point": "lower",
+      "seven_families_within_certified_math_enclosures_to_float_tolerance": true,
+      "source_float_field_conditional": 0.2450336354670535
+    },
+    {
+      "parameter_point": "mid",
+      "seven_families_within_certified_math_enclosures_to_float_tolerance": true,
+      "source_float_field_conditional": 0.2474103113185449
+    },
+    {
+      "parameter_point": "upper",
+      "seven_families_within_certified_math_enclosures_to_float_tolerance": true,
+      "source_float_field_conditional": 0.24965736151153814
+    }
+  ],
+  "claim": "SOFT_ONLY",
+  "float_consistency_tolerance": 2e-13,
+  "independent_physical_source_truth": false,
+  "not_IEEE754_rounding_proof": true,
+  "schema": "FFBBP_E7_S8_G_READONLY_FLOAT_DIAGNOSTIC_V1"
+}

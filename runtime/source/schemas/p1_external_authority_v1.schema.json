@@ -1,0 +1,29 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:ffbbp:p1:external-enrollment-root:v1",
+  "title":"P1 externally pinned public root (dry-run contract)",
+  "type":"object","additionalProperties":false,
+  "required":["schema","authority_id","keys","credential_separation","policy","active_profiles"],
+  "properties":{
+    "schema":{"const":"FFBBP_P1_EXTERNAL_ENROLLMENT_V1_ROOT"},
+    "authority_id":{"type":"string","minLength":1,"maxLength":128},
+    "credential_separation":{"const":true},
+    "policy":{"const":"EXTERNAL_DRY_RUN_NEVER_AUTHORIZES_REAL"},
+    "active_profiles":{"const":["P1_REAL_SOURCE_DRY_RUN_ONLY"]},
+    "keys":{"type":"object","additionalProperties":false,
+      "required":["CUSTODY","RIGHTS","CALIBRATION","CLOCK","GOVERNANCE","OPERATOR"],
+      "properties":{
+        "CUSTODY":{"$ref":"#/$defs/key"},"RIGHTS":{"$ref":"#/$defs/key"},
+        "CALIBRATION":{"$ref":"#/$defs/key"},"CLOCK":{"$ref":"#/$defs/key"},
+        "GOVERNANCE":{"$ref":"#/$defs/key"},"OPERATOR":{"$ref":"#/$defs/key"}
+      }
+    }
+  },
+  "$defs":{"key":{"type":"object","additionalProperties":false,
+      "required":["key_id","public_key_hex","not_before_ns","not_after_ns"],
+      "properties":{"key_id":{"type":"string","minLength":1,"maxLength":128},
+                    "public_key_hex":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+                    "not_before_ns":{"type":"integer","minimum":0},
+                    "not_after_ns":{"type":"integer","minimum":1}}
+  }}
+}

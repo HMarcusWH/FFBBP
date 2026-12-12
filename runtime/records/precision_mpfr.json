@@ -1,0 +1,147 @@
+{
+  "archived_binary_executed": false,
+  "archived_decimal_comparison": "INDEPENDENT_MPFR_ACCEPTANCE_PASS\nFrozen profile: T=3, D=2, N=3, source digest 7004149342c03d...\nCells: 5832 / 12000\nEvidence width: 6.953955297844848989225146064427570644846155602631866382418394e-04 limit 0.001\nField mean widths: ['3.768879372648194111593633114471113134473204940336817059147563e-01', '4.032864512426970858466598875208856995970844653321691576590976e-01', '3.669229764020439072157503990759344603735466644829575428317504e-01'] limit 1.0 each\nInput fingerprint, exact Janossy symbolic proof, and independent oracle are separate gates.",
+  "bridge": "FROZEN_MODEL_BRIDGE_PASS 63 exact IEEE-754 parameter/edge checks\nFROZEN_DIGEST 7004149342c03dd395ed30a35775576553ff9c091c1f0fedb90e610e9a9aa885",
+  "compiled_sha256": "a1fa12ad3a09b969b7fc750dd813c2bc67bb77c4e5a544d3ac02004b4765da1e",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "fingerprint": {
+    "births": [
+      [
+        "0x1.eb851eb851eb8p-2",
+        "0x1.c28f5c28f5c29p-3"
+      ],
+      [
+        "0x1.70a3d70a3d70ap-3",
+        "0x1.eb851eb851eb8p-4"
+      ],
+      [
+        "0x1.70a3d70a3d70ap-3",
+        "0x1.eb851eb851eb8p-4"
+      ]
+    ],
+    "clip_scale": "0x1p+1",
+    "clutter_mean": "0x0p+0",
+    "clutter_rate": "0x1.c28f5c28f5c29p-3",
+    "clutter_variance": "0x1.4p+1",
+    "detection": [
+      "0x1.4cccccccccccdp-1",
+      "0x1.eb851eb851eb8p-2"
+    ],
+    "gamma_birth": [
+      [
+        "0x1.3333333333333p-1",
+        "-0x1.3333333333333p-2"
+      ],
+      [
+        "0x1.3333333333333p-1",
+        "-0x1.3333333333333p-2"
+      ],
+      [
+        "0x1.3333333333333p-1",
+        "-0x1.3333333333333p-2"
+      ]
+    ],
+    "gamma_detection": [
+      "0x1.4cccccccccccdp-1",
+      "-0x1p-1"
+    ],
+    "gamma_motion": [
+      [
+        "0x1.199999999999ap-1",
+        "-0x1p-2"
+      ],
+      [
+        "-0x1.6666666666666p-2",
+        "0x1.999999999999ap-3"
+      ]
+    ],
+    "gamma_survival": [
+      "0x1.6666666666666p-1",
+      "-0x1.999999999999ap-1"
+    ],
+    "observation_variance": [
+      "0x1.70a3d70a3d70ap-2",
+      "0x1p-1"
+    ],
+    "observations": [
+      [
+        "-0x1.999999999999ap-3"
+      ],
+      [
+        "0x1.999999999999ap-2"
+      ],
+      [
+        "-0x1.999999999999ap-4"
+      ]
+    ],
+    "offset": [
+      "0x1.999999999999ap-4",
+      "0x1.b333333333333p-1"
+    ],
+    "prior": [
+      "0x1.999999999999ap-4",
+      "0x1.999999999999ap-1",
+      "0x1.6666666666666p-2",
+      "0x1.999999999999ap-5",
+      "0x1.6666666666666p-1"
+    ],
+    "response": [
+      "0x1.999999999999ap-1",
+      "-0x1p-1"
+    ],
+    "survival": [
+      "0x1.8p-1",
+      "0x1.3d70a3d70a3d7p-1"
+    ],
+    "transition": [
+      [
+        "0x1.a3d70a3d70a3dp-1",
+        "0x1.70a3d70a3d70ap-3"
+      ],
+      [
+        "0x1.47ae147ae147bp-2",
+        "0x1.5c28f5c28f5c3p-1"
+      ]
+    ]
+  },
+  "fresh_compilation": true,
+  "high_precision": "MPFR_VERSUS_INDEPENDENT_HIGH_PRECISION_PASS 13 point and CDF checks",
+  "mpfr_runtime": "4.2.2",
+  "numerical": {
+    "axis_cells": 18,
+    "axis_mass_interval": [
+      "9.999999999999987558078851456431752968009654823623155022565442e-01",
+      "9.999999999999987558078851456431752968009654823623155022565443e-01"
+    ],
+    "backend": "MPFR_4.2.2_BINARY256_INDEPENDENT",
+    "evidence_interval": [
+      "1.848858804275815344395560347313937780748625624403011979493197e-03",
+      "2.544254334060300243318074953756694845233241184666198617735038e-03"
+    ],
+    "evidence_width": "6.953955297844848989225146064427570644846155602631866382418394e-04",
+    "field_mean_intervals": [
+      [
+        "-1.561621227849143158281875215730883786659655656171015211818600e-01",
+        "2.207258144799050953311757898740229347813549284165801847328964e-01"
+      ],
+      [
+        "4.787198012645735057631985771649146115569861792894259392929751e-02",
+        "4.511584313691544364229797452373771607527830832611117515883951e-01"
+      ],
+      [
+        "-1.288668818153755756610303717355388935846908443389518919336553e-01",
+        "2.380560945866683315547200273403955667888558201440056508980952e-01"
+      ]
+    ],
+    "field_mean_widths": [
+      "3.768879372648194111593633114471113134473204940336817059147563e-01",
+      "4.032864512426970858466598875208856995970844653321691576590976e-01",
+      "3.669229764020439072157503990759344603735466644829575428317504e-01"
+    ],
+    "global_likelihood_upper": "3.992592317160609005422735006299853801933953908717970674984062e+00",
+    "leaves": 5832,
+    "runtime_seconds": 45.2692,
+    "tail_upper": "3.732576344563070474109597103552913053493230367340165480914259e-15"
+  },
+  "symbolic": "PASS: complete physical histories normalize to the birth intensity\nPASS: every marked physical history integrates/sums to probability one\nPASS: first-detection recursion equals positive complete-history intensity\nPASS: independent legal partitions equal mask-based Janossy recurrence\nPASS: Poisson PGFL coefficient equals positive-history Janossy polynomial\nCOMPLETE_PATHS 22 TARGET_BLOCKS 7\nEXACT_SCOPE: generic algebraic 3-scan/2-state/3-distinct-scan-mark specialization; no empirical assertion"
+}

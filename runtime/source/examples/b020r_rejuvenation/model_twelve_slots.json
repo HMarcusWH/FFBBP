@@ -1,0 +1,165 @@
+{
+  "entity_ids": [
+    "slot00",
+    "slot01",
+    "slot02",
+    "slot03",
+    "slot04",
+    "slot05",
+    "slot06",
+    "slot07",
+    "slot08",
+    "slot09",
+    "slot10",
+    "slot11"
+  ],
+  "field_values": [
+    [
+      -1.0,
+      0.5
+    ],
+    [
+      0.75,
+      -0.5
+    ]
+  ],
+  "field_initial": [
+    0.55,
+    0.45
+  ],
+  "field_transition": [
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.2,
+      0.8
+    ]
+  ],
+  "site_count": 2,
+  "birth_probability": [
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55,
+    0.55
+  ],
+  "survival_probability": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+  ],
+  "birth_site": [
+    0.5,
+    0.5
+  ],
+  "motion_transition": [
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.25,
+      0.75
+    ]
+  ],
+  "influence_options": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.75,
+      0.75
+    ]
+  ],
+  "influence_initial": [
+    0.35,
+    0.3,
+    0.35
+  ],
+  "influence_transition": [
+    [
+      0.8,
+      0.1,
+      0.1
+    ],
+    [
+      0.1,
+      0.8,
+      0.1
+    ],
+    [
+      0.1,
+      0.1,
+      0.8
+    ]
+  ],
+  "sensors": [
+    {
+      "source_id": "A",
+      "detection_by_state": [
+        0.65,
+        0.9
+      ],
+      "mark_one_by_state": [
+        0.15,
+        0.85
+      ],
+      "clutter_rate": 0.08,
+      "clutter_mix": [
+        0.55,
+        0.45
+      ],
+      "field_gain": 0.35
+    },
+    {
+      "source_id": "B",
+      "detection_by_state": [
+        0.72,
+        0.8
+      ],
+      "mark_one_by_state": [
+        0.2,
+        0.8
+      ],
+      "clutter_rate": 0.05,
+      "clutter_mix": [
+        0.65,
+        0.35
+      ],
+      "field_gain": -0.25
+    }
+  ],
+  "group_event_weights": [
+    0.55,
+    0.2,
+    0.25
+  ],
+  "population_coupling": 0.02,
+  "group_motion_coupling": 0.04,
+  "nongroup_motion_coupling": -0.03,
+  "field_motion_gain": 0.2,
+  "model_id": "E4_INTERACTING_FINITE_DEMO"
+}

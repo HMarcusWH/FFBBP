@@ -2,6 +2,19 @@
 
 FFBBP studies which quantities an observation law determines, how that information changes under transformations, and which ambiguities can persist with more samples. Start with the [mathematical foundations](mathematics/FOUNDATIONS.md) and [51 statement records](verification/register/BATCH12_46_STATEMENT_RECONCILIATION.json).
 
+## Research runtime and validation
+
+The [Python runtime](runtime/README.md) runs synthetic inference, applies corrections to earlier observations and records how the posterior changes. Start with the six-generation journal in the runtime guide. To verify the file inventory and the historical results table, use Python 3.11 or later from the repository root.
+
+```bash
+python3 -I -B runtime/ffbbp_build.py check
+python3 -I -B runtime/evidence/r8/check.py
+```
+
+[Runtime checks on GitHub](https://github.com/HMarcusWH/FFBBP/actions/workflows/runtime.yml) exercise 192 focused tests, synthetic replay and [18 strict numerical cases](ci18/README.md). Consult the run for the commit being reviewed. The [historical snapshot](runtime/evidence/r8/README.md) preserves the two R6 source mismatches, the separate results on the original R93 source and the 18 cases pending at capture time.
+
+The [publication scope](governance/PUBLICATION_SCOPE.md) covers the selected source, tests and synthetic research records. Scientific review, deployment approval and a final release remain open.
+
 ## Public mathematics · 12 December 2026
 
 [PR #55](https://github.com/HMarcusWH/FFBBP/pull/55) merged as [320f70b](https://github.com/HMarcusWH/FFBBP/commit/320f70bd8c16c68f68945c6bc6fe9dbf8ac32fa5). All five [checks on main](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745) passed. The [research status](RESEARCH_STATUS.md) distinguishes the accepted mathematics, the analytical review and the new experiments.

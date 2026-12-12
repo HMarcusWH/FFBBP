@@ -1,0 +1,242 @@
+[
+  {
+    "channels": [
+      1,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 0,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 1,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 2,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 3,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 4,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      0,
+      1
+    ],
+    "environment_probe": null,
+    "epoch": 5,
+    "physical_probes": [
+      0,
+      null
+    ]
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 6,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      0,
+      1
+    ],
+    "environment_probe": 1,
+    "epoch": 7,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      null,
+      null
+    ],
+    "environment_probe": 0,
+    "epoch": 8,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "environment_probe": 0,
+    "epoch": 9,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "environment_probe": 1,
+    "epoch": 10,
+    "physical_probes": [
+      null,
+      1
+    ]
+  },
+  {
+    "channels": [
+      1,
+      1
+    ],
+    "environment_probe": 1,
+    "epoch": 11,
+    "physical_probes": [
+      1,
+      1
+    ]
+  },
+  {
+    "channels": [
+      null,
+      1
+    ],
+    "environment_probe": 1,
+    "epoch": 12,
+    "physical_probes": [
+      1,
+      null
+    ]
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 13,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      null,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 14,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      1,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 15,
+    "physical_probes": [
+      1,
+      0
+    ]
+  },
+  {
+    "channels": [
+      null,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 16,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "epoch": 17,
+    "physical_probes": [
+      0,
+      1
+    ]
+  },
+  {
+    "channels": [
+      0,
+      1
+    ],
+    "environment_probe": 1,
+    "epoch": 18,
+    "physical_probes": [
+      0,
+      0
+    ]
+  },
+  {
+    "channels": [
+      1,
+      0
+    ],
+    "environment_probe": 1,
+    "epoch": 19,
+    "physical_probes": [
+      1,
+      1
+    ]
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "all_witnesses_contained": true,
+  "cases": [
+    {
+      "extents": [
+        0,
+        1
+      ],
+      "extinction_probability_contained": true,
+      "field": 0,
+      "grouped": false,
+      "mpmath_extinction_display": "0.01595059649094113645051028",
+      "mpmath_spatial_display": "0.2530727482086179547098841",
+      "mpmath_t0_selected_likelihood_display": "0.1107758333805005179639905",
+      "sites": [
+        0,
+        0
+      ],
+      "spatial_contained": true,
+      "t0_selected_likelihood_contained": true,
+      "weights_rational": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "1/4"
+      ]
+    },
+    {
+      "extents": [
+        1,
+        0
+      ],
+      "extinction_probability_contained": true,
+      "field": 1,
+      "grouped": true,
+      "mpmath_extinction_display": "0.00216583131135585698220731",
+      "mpmath_spatial_display": "0.3434205962181133092239688",
+      "mpmath_t0_selected_likelihood_display": "0.05199006081206308198380491",
+      "sites": [
+        1,
+        1
+      ],
+      "spatial_contained": true,
+      "t0_selected_likelihood_contained": true,
+      "weights_rational": [
+        "1/2",
+        "1/4",
+        "1/4",
+        "3/4"
+      ]
+    },
+    {
+      "extents": [
+        1,
+        1
+      ],
+      "extinction_probability_contained": true,
+      "field": 0,
+      "grouped": true,
+      "mpmath_extinction_display": "0.004875067663883914158845592",
+      "mpmath_spatial_display": "0.1679967205893762796075315",
+      "mpmath_t0_selected_likelihood_display": "0.05397272986291650131909764",
+      "sites": [
+        0,
+        1
+      ],
+      "spatial_contained": true,
+      "t0_selected_likelihood_contained": true,
+      "weights_rational": [
+        "3/4",
+        "3/4",
+        "1/4",
+        "1/4"
+      ]
+    },
+    {
+      "extents": [
+        0,
+        0
+      ],
+      "extinction_probability_contained": true,
+      "field": 1,
+      "grouped": false,
+      "mpmath_extinction_display": "0.007245122877177597269330669",
+      "mpmath_spatial_display": "0.2579744193402311448142313",
+      "mpmath_t0_selected_likelihood_display": "0.1074908531694044952598993",
+      "sites": [
+        1,
+        0
+      ],
+      "spatial_contained": true,
+      "t0_selected_likelihood_contained": true,
+      "weights_rational": [
+        "1/4",
+        "3/4",
+        "1/2",
+        "1/2"
+      ]
+    }
+  ],
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN",
+  "not_an_end_to_end_posterior_or_quadrature_certificate": true,
+  "schema": "FFBBP_D18_INDEPENDENT_105DIGIT_THREE_FACTOR_WITNESSES_V1"
+}

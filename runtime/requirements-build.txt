@@ -1,0 +1,5 @@
+# Build frontend and backend used for the private wheel.
+packaging==26.4
+pip==26.2.2
+setuptools==84.2.1
+wheel==0.48.0

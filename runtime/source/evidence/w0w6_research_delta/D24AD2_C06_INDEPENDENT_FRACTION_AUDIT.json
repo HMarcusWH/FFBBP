@@ -1,0 +1,61 @@
+{
+  "C06_inverse_Beta_two_quantile_approximation_error_bounded": false,
+  "C06_true_ideal_finite_q2_factor_generation_operation_error_bounded": false,
+  "claim": "SOFT_ONLY",
+  "complete_continuous_vs_ideal_q2_TV": null,
+  "decision": "ABSTAIN_FULL_JOINT_AND_OPERATIONAL",
+  "grid2_history_mass_intervals_nested_in_grid1": true,
+  "identity": {
+    "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+    "nuisance_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+    "observation_sha256": "af5d71d6007346f9ab4f4fe1fc564e5098f7cfa7a99ce73a1a2ad695fba0221a",
+    "source_case_id": "C06_B1_unavailable_unscheduled"
+  },
+  "independent_1024_history_interval_hyperrectangle_corners": 1024,
+  "inputs_sha256": {
+    "grid1": "98eca68c2570837410bf9b18deb186a52872c244bad261b6102d45dff5965271",
+    "grid2": "f598f8018c02ce499457ec5e2ad1e75bc86d1ff3446ac438c8a5ec318aa06ae3",
+    "source_emitted_q2": "e65c361e6a5b8ca8e401a266749ad851e7f9e5c7b126470af1bdb4d188e559a4"
+  },
+  "max_TV_continuous_enclosure_vs_SOURCE_EMITTED_q2_factors_display": 0.23809117928929688,
+  "max_TV_continuous_enclosure_vs_SOURCE_EMITTED_q2_factors_exact": "23742568039104151975824450876677582540954028287408753999860282999369815505529751464727397725585703706840214962530374181/99720485697856640985460232931353006914617210465012897430468336866232991177153233165785201039967404866695932229950142021",
+  "maximizing_corner_integer": 145,
+  "method": "standalone stdlib.Fraction exact 1024 vertices no original FFBBP module imported",
+  "numeric_decision": "NUMERIC_INCONCLUSIVE_FOR_IDEAL_q2",
+  "positive_evidence_lower": "14505173093417005474910347229079767704720300833/500000000000000000000000000000000000000000000000",
+  "positive_evidence_upper": "14194060205256718671328536766822034055311651841/250000000000000000000000000000000000000000000000",
+  "posterior_marginals_exact": {
+    "0": {
+      "display": [
+        0.30503703507619995,
+        0.6001549984777749
+      ],
+      "lower": "2837223705434462447839588358728336203231322098/9301243387465093069674392763953790914253260365",
+      "upper": "2998687121473848492384220105989234659185829627/4996521113845054536181414156954154357527941140"
+    },
+    "1": {
+      "display": [
+        0.18981939853633895,
+        0.47811469007595736
+      ],
+      "lower": "9009151744555835939919116483052602441254044387/47461702091691790558966237534731459900142088011",
+      "upper": "18323690473890920066267026015609278762358563740/38324884916169095076168603990716211730545121019"
+    },
+    "2": {
+      "display": [
+        0.0757845362202138,
+        0.44007618614126415
+      ],
+      "lower": "2977852209671400322864047822736915748798624691/39293665412405411343436394474281602466272166193",
+      "upper": "20460427618292863664741800415743449503773065862/46492921595455474291698447051166069164415042837"
+    }
+  },
+  "proof_note": "A valid bound against source-emitted q2 factors cannot be promoted to ideal finite-q2 until a proven source-specific factor-generation error budget is supplied. Parent interval lemmas were not independently mechanized.",
+  "schema": "FFBBP_D24AD2_C06_INDEPENDENT_FRACTION_RECOMPOSITION_V1",
+  "source_emitted_binary64_factor_reference": {
+    "0": 0.46007965481868024,
+    "1": 0.3379353383293525,
+    "2": 0.20198500685196727
+  },
+  "source_model_positivity_conditional_on_inherited_interval_lemmas": true
+}
