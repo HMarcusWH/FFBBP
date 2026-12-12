@@ -1,0 +1,325 @@
+import FFBBP.Foundations.Structural
+import FFBBP.Foundations.FixedProbabilityExamples
+import FFBBP.Foundations.FiniteEventBounds
+import FFBBP.Foundations.SamplingMoments
+import FFBBP.Foundations.ConditionalHistory
+import FFBBP.Foundations.VariationProperties
+
+/- Review candidates. No change to the strict root or the analytical branch. -/
+namespace FFBBP.Extensions
+
+open FiniteLaw FiniteLaw.Arithmetic FiniteVariation VariationProperties
+open FixedProbabilityExamples ConditionalHistory ConditionalScales SamplingMoments
+open ConditionalMoments (withinScale betweenScale)
+open FiniteEventBounds StructuralFoundations
+
+universe u v w z
+
+/- A uniform phase and a process with infinitely many coordinates. -/
+abbrev Phase := Bool × Bool
+
+def phases : Law Phase :=
+  ⟨[((false,false),1), ((false,true),1), ((true,true),1), ((true,false),1)], by decide⟩
+
+def turn (x : Phase) : Phase := (x.2, !x.1)
+
+def advance (x : Phase) : Nat → Phase
+  | 0 => x
+  | n+1 => turn (advance x n)
+
+def path (x : Phase) (n : Nat) : Bool := (advance x n).1
+
+theorem pathShift (x : Phase) (k n : Nat) :
+    path (advance x k) n = path x (k+n) := by
+  have h : advance (advance x k) n = advance x (k+n) := by
+    induction n with
+    | zero => rfl
+    | succ n ih => exact congrArg turn ih
+  exact congrArg (fun y : Phase => y.1) h
+
+theorem turnCount (A : Phase → Bool) :
+    eventCount phases.atoms (fun x => A (turn x)) = eventCount phases.atoms A := by
+  let a := selected (A (false,false)) 1
+  let b := selected (A (false,true)) 1
+  let c := selected (A (true,true)) 1
+  let d := selected (A (true,false)) 1
+  change b + (c + (d + a)) = a + (b + (c + d))
+  calc
+    _ = b + ((c + d) + a) := congrArg (fun z : Nat => b + z) (Nat.add_assoc c d a).symm
+    _ = (b + (c + d)) + a := (Nat.add_assoc b (c + d) a).symm
+    _ = _ := Nat.add_comm _ _
+
+theorem advanceCount (k : Nat) (A : Phase → Bool) :
+    eventCount phases.atoms (fun x => A (advance x k)) = eventCount phases.atoms A := by
+  induction k generalizing A with
+  | zero => rfl
+  | succ k ih => exact (ih (fun x => A (turn x))).trans (turnCount A)
+
+/-- Shift by any number of steps. Equality holds for every Boolean test on paths. -/
+theorem stationaryPaths (k : Nat) :
+    LawAgree (pushforward phases (fun x => path (advance x k))) (pushforward phases path) := by
+  intro E
+  have h : RatioEq (probability phases (fun x => E (path (advance x k))))
+      (probability phases (fun x => E (path x))) :=
+    congrArg (fun z : Nat => z * totalMass phases.atoms) (advanceCount k (fun x => E (path x)))
+  exact ratioEqTrans (pushforwardProbability phases (fun x => path (advance x k)) E)
+    (ratioEqTrans h (ratioEqSymm (pushforwardProbability phases path E)))
+
+theorem pathWitness :
+    RatioEq (probability phases (fun x => !(path x 0) && !(path x 1)))
+      ⟨1,4,by decide⟩ ∧
+    RatioEq (probability phases (fun x => !(path x 0) && !(path x 1) && !(path x 2)))
+      zeroRatio := ⟨rfl, rfl⟩
+
+/- The actual laws used in the two finite examples. -/
+theorem equalMeanDifferentVariance :
+    RatioEq (expectation meanLawP (fun x => x)) (expectation meanLawQ (fun x => x)) ∧
+    RatioEq (totalVariation meanLawP meanLawQ) oneRatio ∧
+    RatioEq (variance meanLawP) zeroRatio ∧ RatioEq (variance meanLawQ) oneRatio :=
+  ⟨equalMeanValues, equalMeanTVOne, rfl, rfl⟩
+
+theorem varianceRescale (L : Law Nat) (k : Nat) (hk : 0 < k) :
+    RatioEq (variance (rescale L k hk)) (variance L) := by
+  let xs := L.atoms
+  let ys := scaleAtoms k xs
+  let m := totalMass xs
+  let s := firstMoment xs
+  let t := secondMoment xs
+  let v := varianceNumerator xs
+  have hs : firstMoment ys = s * k := weightedSumScale xs (fun x => x) k
+  have ht : secondMoment ys = t * k := weightedSumScale xs (fun x => x*x) k
+  have h : totalMass ys * secondMoment ys =
+      firstMoment ys * firstMoment ys + v * (k*k) := by
+    calc
+      _ = (m*k) * (t*k) := mulCongr (scaleMass k xs) ht
+      _ = (m*t) * (k*k) := mulFour m k t k
+      _ = (s*s + v) * (k*k) := congrArg (fun z : Nat => z * (k*k))
+        (repairAddSubOfLe (weightedMomentOrder xs)).symm
+      _ = (s*s) * (k*k) + v * (k*k) := addMul _ _ _
+      _ = _ := repairAddCongr ((mulFour s s k k).trans (mulCongr hs.symm hs.symm)) rfl
+  have hd : totalMass ys * totalMass ys = (m*m)*(k*k) :=
+    (mulCongr (scaleMass k xs) (scaleMass k xs)).trans (mulFour m k m k)
+  exact ratioEqTrans
+    (ConditionalMoments.ratioByComponents (variance (rescale L k hk))
+      (scaleRatio (variance L) (k*k) (Nat.mul_pos hk hk))
+      (SamplingArithmetic.exactDifference _ _ _ h) hd)
+    (ratioScaleEq (variance L) (k*k) (Nat.mul_pos hk hk))
+
+/-- The two equal likelihood weights are positive. Their common scale cancels.
+    The two components are deterministic and have outcomes 0 and 10. -/
+theorem mixtureOddsVariance (k : Nat) (hk : 0 < k) :
+    RatioEq (probability (rescale mixtureLaw k hk) (fun x => decide (x.1 = 0)))
+      ⟨1,2,by decide⟩ ∧
+    RatioEq (probability (rescale mixtureLaw k hk) (fun x => decide (x.1 = 1)))
+      ⟨1,2,by decide⟩ ∧
+    RatioEq (variance (outcomeLaw (rescale mixtureLaw k hk))) ⟨25,1,by decide⟩ ∧
+    RatioEq (withinScale mixtureLaw 1 (by decide)) zeroRatio ∧
+    RatioEq (betweenScale mixtureLaw 1 (by decide)) ⟨25,1,by decide⟩ := by
+  refine ⟨?_, ?_, ?_, mixtureWithin, mixtureBetween⟩
+  · exact ratioEqTrans (rescaleAgreement mixtureLaw k hk (fun x => decide (x.1 = 0))) rfl
+  · exact ratioEqTrans (rescaleAgreement mixtureLaw k hk (fun x => decide (x.1 = 1))) rfl
+  · exact ratioEqTrans (varianceRescale (outcomeLaw mixtureLaw) k hk) mixtureTotal
+
+/- A finite, normalized Chebyshev bound. The event premise is pointwise and
+   uses the actual mean of the input law. No probabilistic bound is assumed. -/
+theorem eventScoreBound {X : Type u} (xs : List (X × Nat)) (A : X → Bool)
+    (f : X → Nat) (t : Nat) (h : ∀ x, A x = true → t ≤ f x) :
+    eventCount xs A * t ≤ weightedSum xs f := by
+  induction xs with
+  | nil => exact Nat.le_of_eq (Nat.zero_mul _)
+  | cons r rs ih =>
+    have hrow : selected (A r.1) r.2 * t ≤ r.2 * f r.1 := by
+      cases he : A r.1 with
+      | false => exact Nat.le_trans (Nat.le_of_eq (Nat.zero_mul t)) (Nat.zero_le _)
+      | true => exact repairMulLeLeft (h r.1 he) r.2
+    exact Nat.le_trans (Nat.le_of_eq (addMul (selected (A r.1) r.2) (eventCount rs A) t))
+      (Nat.add_le_add hrow ih)
+
+theorem centeredEnergy (xs : List (Nat × Nat)) :
+    weightedSum xs (fun x => gapSquare (totalMass xs * x) (firstMoment xs)) =
+      totalMass xs * varianceNumerator xs := by
+  let m := totalMass xs
+  let s := firstMoment xs
+  let t := secondMoment xs
+  let v := varianceNumerator xs
+  let g := fun x : Nat => gapSquare (m*x) s
+  let f := fun x : Nat => (m*x)*s
+  let a := m * (s*s)
+  have hf : weightedSum xs f = a := by
+    calc
+      _ = weightedSum xs (fun x => (m*s)*x) :=
+        weightedSumCongr xs f _ (fun x => mulRightSwap m x s)
+      _ = (m*s)*s := weightedSumMulLeft xs (fun x => x) (m*s)
+      _ = _ := repairMulAssoc _ _ _
+  have hh : weightedSum xs (fun x => (m*x)*(m*x)) = m*(m*t) := by
+    calc
+      _ = weightedSum xs (fun x => (m*m)*(x*x)) :=
+        weightedSumCongr xs _ _ (fun x => mulFour m x m x)
+      _ = (m*m)*t := weightedSumMulLeft xs (fun x => x*x) (m*m)
+      _ = _ := repairMulAssoc _ _ _
+  have he : weightedSum xs g + (a+a) = m*v + (a+a) := by
+    calc
+      _ = weightedSum xs g + weightedSum xs (fun x => f x + f x) :=
+        repairAddCongr rfl ((weightedSumAdd xs f f).trans (repairAddCongr hf hf)).symm
+      _ = weightedSum xs (fun x => g x + (f x + f x)) :=
+        (weightedSumAdd xs g (fun x => f x + f x)).symm
+      _ = weightedSum xs (fun x => (m*x)*(m*x) + s*s) :=
+        weightedSumCongr xs _ _ (fun x => gapSquareIdentity (m*x) s)
+      _ = m*(m*t) + a := (weightedSumAdd xs (fun x => (m*x)*(m*x)) (fun _ => s*s)).trans
+        (repairAddCongr hh (weightedSumConst xs (s*s)))
+      _ = m*(s*s+v) + a := congrArg (fun z : Nat => m*z+a)
+        (repairAddSubOfLe (weightedMomentOrder xs)).symm
+      _ = (a + m*v) + a := repairAddCongr (repairMulAdd m (s*s) v) rfl
+      _ = (m*v + a) + a := repairAddCongr (Nat.add_comm _ _) rfl
+      _ = _ := Nat.add_assoc _ _ _
+  exact ((repairSubCancel (weightedSum xs g) (a+a)).symm.trans
+    (congrArg (fun z : Nat => z - (a+a)) he)).trans (repairSubCancel _ _)
+
+def outside (L : Law Nat) (c : Nat) (e : Ratio) (x : Nat) : Prop :=
+  (e.num*e.num) * ((totalMass L.atoms * totalMass L.atoms) * (c*c)) ≤
+    (e.den*e.den) * gapSquare (totalMass L.atoms * x) (firstMoment L.atoms)
+
+theorem finiteChebyshev (L : Law Nat) (c : Nat) (hc : 0 < c) (e : Ratio)
+    (A : Nat → Bool) (h : ∀ x, A x = true → outside L c e x) :
+    RatioLE (ratioMul (probability L A) (ratioMul e e)) (coordinateVariance L c hc) := by
+  let m := totalMass L.atoms
+  let s := firstMoment L.atoms
+  let v := varianceNumerator L.atoms
+  let d := e.den * e.den
+  let g := fun x : Nat => gapSquare (m*x) s
+  let t := (e.num*e.num) * ((m*m)*(c*c))
+  change (eventCount L.atoms A * (e.num*e.num)) * ((m*m)*(c*c)) ≤ v * (m*d)
+  calc
+    _ = eventCount L.atoms A * t := repairMulAssoc _ _ _
+    _ ≤ weightedSum L.atoms (fun x => d * g x) :=
+      eventScoreBound L.atoms A (fun x => d * g x) t h
+    _ = d * (m*v) := (weightedSumMulLeft L.atoms g d).trans
+      (congrArg (fun z : Nat => d*z) (centeredEnergy L.atoms))
+    _ = (m*v)*d := Nat.mul_comm _ _
+    _ = (v*m)*d := mulCongr (Nat.mul_comm m v) rfl
+    _ = _ := repairMulAssoc _ _ _
+
+theorem empiricalTail (p q : Nat) (hd : 0 < p+q) (n : Nat) (hn : 0 < n)
+    (e : Ratio) (A : Nat → Bool)
+    (h : ∀ x, A x = true → outside (sampleCountLaw p q hd n) n e x) :
+    RatioLE (ratioMul (probability (sampleCountLaw p q hd n) A) (ratioMul e e))
+      (empiricalVarianceTarget p q hd n hn) :=
+  ratioLeTrans (finiteChebyshev (sampleCountLaw p q hd n) n hn e A h)
+    (Nat.le_of_eq (empiricalVarianceFormula p q hd n hn))
+
+theorem cancelPositiveRatio {a b c : Ratio} (hc : 0 < c.num)
+    (h : RatioLE (ratioMul a c) (ratioMul b c)) : RatioLE a b := by
+  apply cancelMulRight (Nat.mul_pos hc c.positive)
+  calc
+    (a.num*b.den) * (c.num*c.den) = (a.num*c.num) * (b.den*c.den) := mulFour _ _ _ _
+    _ ≤ (b.num*c.num) * (a.den*c.den) := h
+    _ = _ := mulFour _ _ _ _
+
+theorem sampleSize (p q : Nat) (hd : 0 < p+q) (n : Nat) (hn : 0 < n)
+    (e d : Ratio) (he : 0 < e.num) (A : Nat → Bool)
+    (h : ∀ x, A x = true → outside (sampleCountLaw p q hd n) n e x)
+    (budget : RatioLE (empiricalVarianceTarget p q hd n hn) (ratioMul d (ratioMul e e))) :
+    RatioLE (probability (sampleCountLaw p q hd n) A) d :=
+  cancelPositiveRatio (c := ratioMul e e) (Nat.mul_pos he he)
+    (ratioLeTrans (empiricalTail p q hd n hn e A h) budget)
+
+/- A summary preserves all law-identifiable quantities exactly when it
+   distinguishes all attainable laws. No surjectivity or choice is needed. -/
+theorem preservesEveryTarget {Θ : Type u} {Y : Type v} {S : Type w}
+    (O : Θ → Y) (T : Y → S) :
+    (∀ q : Θ → Y, Identifiable O q → Identifiable (fun x => T (O x)) q) ↔
+      (∀ a b, T (O a) = T (O b) → O a = O b) := by
+  constructor
+  · intro h
+    exact h O (fun _ _ he => he)
+  · intro inj q h a b he
+    exact h a b (inj a b he)
+
+theorem retainsTarget {Θ : Type u} {Y : Type v} {S : Type w} {V : Type z}
+    (O : Θ → Y) (T : Y → S) (q : Θ → V)
+    (inj : ∀ a b, T (O a) = T (O b) → O a = O b) (h : Identifiable O q) :
+    Identifiable (fun x => T (O x)) q := fun a b he => h a b (inj a b he)
+
+/- Dropping a set of atoms, then normalizing the remainder. -/
+theorem discardedUpper {X : Type u} (L : Law X) (B : X → Bool)
+    (hb : 0 < eventCount L.atoms B) (A : X → Bool) :
+    RatioLE (probability L A)
+      (ratioAdd (probability (condition L B hb) A) (probability L (fun x => !(B x)))) := by
+  let C := fun x => B x && A x
+  let D := fun x => !(B x) && A x
+  let R := fun x => !(B x)
+  let m := totalMass L.atoms
+  have parts : RatioEq (probability L A) (ratioAdd (probability L C) (probability L D)) :=
+    ratioEqTrans (ConditionalMoments.ratioByComponents _
+      ⟨eventCount L.atoms C + eventCount L.atoms D, m, L.positive⟩
+      (eventCellAccounting L.atoms B A).2.1 rfl)
+      (ratioEqSymm (ratioAddCommon _ _ _ L.positive))
+  have left : RatioLE (probability L C) (probability (condition L B hb) A) :=
+    (ratioLeCongr (ratioEqRefl (probability L C)) (conditionProbability L A B hb)).mpr
+      (repairMulLeLeft (eventCountBounds L.atoms B) (eventCount L.atoms C))
+  have right : RatioLE (probability L D) (probability L R) :=
+    repairMulLeRight (eventIntersectionCountBounds L R A).2.1 m
+  exact (ratioLeCongr parts (ratioEqRefl _)).mpr (ratioAddLE left right)
+
+theorem emptyIntersection {X : Type u} (xs : List (X × Nat)) (B : X → Bool) :
+    eventCount xs (fun x => B x && !(B x)) = 0 := by
+  induction xs with
+  | nil => rfl
+  | cons r rs ih =>
+    change selected (B r.1 && !(B r.1)) r.2 +
+      eventCount rs (fun x => B x && !(B x)) = 0
+    cases B r.1 <;> exact (Nat.zero_add _).trans ih
+
+theorem discardCost {X : Type u} [DecidableEq X] (L : Law X) (B : X → Bool)
+    (hb : 0 < eventCount L.atoms B) :
+    RatioEq (totalVariation L (condition L B hb)) (probability L (fun x => !(B x))) := by
+  let K := condition L B hb
+  let R := fun x => !(B x)
+  have hz : RatioEq (probability K R) zeroRatio := by
+    apply ratioEqTrans (conditionProbability L R B hb)
+    change eventCount L.atoms (fun x => B x && !(B x)) * 1 = 0 * eventCount L.atoms B
+    exact (Nat.mul_one _).trans ((emptyIntersection _ _).trans (Nat.zero_mul _).symm)
+  apply ratioLeAntisymm
+  · exact variationLeast L K _ (discardedUpper L B hb)
+  · exact (ratioLeCongr (ratioEqRefl (probability L R))
+      (ratioEqTrans (ratioAddCongr hz (ratioEqRefl (totalVariation L K)))
+        (ratioAddZeroLeft _))).mp (eventUpper L K R)
+
+theorem discardExpectation {X : Type u} [DecidableEq X] (L : Law X) (B : X → Bool)
+    (hb : 0 < eventCount L.atoms B) (f : X → Nat) (c : Nat) (hc : 0 < c)
+    (hf : ∀ x, f x ≤ c) :
+    RatioLE (scaledExpectation L f c hc)
+      (ratioAdd (scaledExpectation (condition L B hb) f c hc)
+        (probability L (fun x => !(B x)))) ∧
+    RatioLE (scaledExpectation (condition L B hb) f c hc)
+      (ratioAdd (scaledExpectation L f c hc) (probability L (fun x => !(B x)))) := by
+  let K := condition L B hb
+  have h := discardCost L B hb
+  have hr := ratioEqTrans (variationSymmetry K L) h
+  exact ⟨(ratioLeCongr (ratioEqRefl _) (ratioAddCongr (ratioEqRefl _) h)).mp
+      (boundedExpectation L K f c hc hf),
+    (ratioLeCongr (ratioEqRefl _) (ratioAddCongr (ratioEqRefl _) hr)).mp
+      (boundedExpectation K L f c hc hf)⟩
+
+end FFBBP.Extensions
+
+#print axioms FFBBP.Extensions.pathShift
+#print axioms FFBBP.Extensions.turnCount
+#print axioms FFBBP.Extensions.advanceCount
+#print axioms FFBBP.Extensions.stationaryPaths
+#print axioms FFBBP.Extensions.pathWitness
+#print axioms FFBBP.Extensions.equalMeanDifferentVariance
+#print axioms FFBBP.Extensions.varianceRescale
+#print axioms FFBBP.Extensions.mixtureOddsVariance
+#print axioms FFBBP.Extensions.eventScoreBound
+#print axioms FFBBP.Extensions.centeredEnergy
+#print axioms FFBBP.Extensions.finiteChebyshev
+#print axioms FFBBP.Extensions.empiricalTail
+#print axioms FFBBP.Extensions.cancelPositiveRatio
+#print axioms FFBBP.Extensions.sampleSize
+#print axioms FFBBP.Extensions.preservesEveryTarget
+#print axioms FFBBP.Extensions.retainsTarget
+#print axioms FFBBP.Extensions.discardedUpper
+#print axioms FFBBP.Extensions.emptyIntersection
+#print axioms FFBBP.Extensions.discardCost
+#print axioms FFBBP.Extensions.discardExpectation

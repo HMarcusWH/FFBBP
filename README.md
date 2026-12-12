@@ -10,6 +10,17 @@ FFBBP studies which quantities an observation law determines, how that informati
 
 [Batch 12.48](verification/BATCH12_48_LIVE_VERIFICATION.md) checks the current checkout against the accepted source files and the complete records from [PR #53](https://github.com/HMarcusWH/FFBBP/pull/53). A changed theorem or supporting definition fails even when the declaration name and reported axioms stay the same.
 
+### Batches 12.49–12.52
+
+| Goal | Entry point |
+| --- | --- |
+| Recover both public proof histories and six original compiler archives | [Offline restoration and scheduled verification](verification/BATCH12_50_RECOVERY.md) |
+| Inspect the declaration index, compare a proposed revision or check a completed review | [Statement review](verification/BATCH12_50_REVIEW.md) |
+| Compare shorter proofs against the same 13 sampling statements | [Isolated Lean benchmark](verification/BATCH12_51_OPTIMIZATION.md) |
+| Explore stationary processes, variance, identifiability, sample complexity and approximation error | [Seven extensions and 20 standalone theorem candidates](verification/extensions/README.md) |
+
+The two accepted input histories stay pinned. Independent review, admission of any candidate and authorization for publication are separate decisions. The new results do not change the historical counts.
+
 ### Verify the mathematics
 
 Run this in a full Git clone with both main and `review/analytical-evidence` available, using Bash, Git and Python 3.10 or later.

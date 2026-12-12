@@ -8,6 +8,8 @@
 
 [Batch 12.48](verification/BATCH12_48_LIVE_VERIFICATION.md) requires exact live source and record comparisons against the frozen strict inputs and the PR #53 merge. The mathematical scope remains unchanged.
 
+[Batches 12.49–12.50](verification/BATCH12_50_RECOVERY.md) add a standalone restore exercise and hosted elaboration of both proof scopes. The [review tools](verification/BATCH12_50_REVIEW.md) compare changes to the chosen pin and require evidence for each reviewer form. [Shorter sampling proofs](verification/BATCH12_51_OPTIMIZATION.md) and [seven mathematical extensions](verification/extensions/README.md) remain separate candidates. These additions do not enlarge the accepted theorem inventory. The independent assessments and edition decisions remain open.
+
 ## Historical baselines — before final 12.45 integration
 
 The dated evidence and counts below are retained historical records, not the current merge queue or inventory.
