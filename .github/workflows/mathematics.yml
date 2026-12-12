@@ -3,33 +3,15 @@ name: Abstract mathematics checks
 on:
   push:
     branches: [main]
-    paths:
-      - 'lean-toolchain'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'FFBBP.lean'
-      - 'FFBBP/**'
-      - 'examples/abstract_counterexamples.py'
-      - '.github/workflows/mathematics.yml'
-      - 'verification/diagnostics/**'
-      - 'editions/ABSTRACT_MATH_0.1.0_RC1.md'
-      - 'verification/evidence/BATCH12_46_EVIDENCE_LEDGER.json'
-      - 'verification/evidence/BATCH12_47_REPRODUCTION.json'
-      - 'verification/register/BATCH12_46_*.json'
-      - 'verification/evidence/BATCH12_25_R1_INT_PRIMITIVE_AUDIT.txt'
-      - 'verification/evidence/BATCH12_27_R3_FIXED_EVENT_DIAGNOSTIC.txt'
-      - 'verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt'
-      - 'verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log'
-      - 'verification/evidence/FINITE_EVIDENCE_*'
-      - 'examples/finite_evidence_checks.py'
-      - 'examples/residual_finite_checks.py'
-      - 'verification/candidates/Batch12_45A.lean'
-      - 'verification/evidence/BATCH12_45A_EXPECTED_AXIOMS.txt'
-      - 'verification/evidence/BATCH12_45A_OBSERVED_AXIOMS.txt'
-      - 'verification/evidence/BATCH12_45A_FROZEN_NATIVE_DELTA.json'
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '37 4 * * 2'
+
+concurrency:
+  group: math-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -46,6 +28,77 @@ jobs:
           persist-credentials: false
       - name: Verify the two inventories, frozen edition, examples and replay kit
         run: bash verification/diagnostics/verify_mathematics.sh
+
+      - name: Exercise archive inputs without network access
+        run: python3 -I -B verification/diagnostics/test_archive49.py -v
+
+  archive:
+    name: Offline recovery from both histories and six captures
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify original captures and restore from a local bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -B verification/diagnostics/archive49.py preserve "$RUNNER_TEMP/recovery" --github
+      - name: Keep the six verified public originals outside the source tree
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: original-mathematics-captures
+          path: ${{ runner.temp }}/recovery/ci/*.zip
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve the tested public histories and inventory
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-mathematics-histories
+          path: |
+            ${{ runner.temp }}/recovery/mathematics.bundle
+            ${{ runner.temp }}/recovery/inventory.json
+          if-no-files-found: error
+          retention-days: 90
+
+  analytical:
+    name: Fresh analytical elaboration (review only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Elan and selected toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
+      - name: Reuse compressed upstream Mathlib downloads
+        if: github.event_name != 'schedule'
+        uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
+      - name: Check the analytical pin and all 20 sources
+        run: python3 -I -B verification/diagnostics/analytical50.py "$RUNNER_TEMP/analytical"
+      - name: Preserve analytical reports separately
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: analytical-recheck
+          path: ${{ runner.temp }}/analytical
+          if-no-files-found: warn
+          retention-days: 30
 
   examples:
     name: Exact arithmetic examples
@@ -81,6 +134,12 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
           "$HOME/.elan/bin/lake" --version
+      - name: Reuse compressed upstream Mathlib downloads
+        if: github.event_name != 'schedule'
+        uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-v1-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}
       - name: Require the pinned dependency manifest
         run: |
           test -s lake-manifest.json
