@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from functools import cache
 import hashlib
 import io
 import json
@@ -18,6 +19,17 @@ EVIDENCE = "verification/evidence/"
 REGISTER = "verification/register/"
 STRICT = "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f"
 ANALYTICAL = "266e63fba4c32ea33d66b65f38299153a802cd54"
+# The first merge containing the full, reconciled statement and capture records.
+# This pin stays separate from the strict proof and analytical source revisions.
+REVIEW = "50e147745d674a4ba5f95a2a1259ed15ccfc836d"
+CAPTURE = EVIDENCE + "BATCH12_47_REPRODUCTION.json"
+LEDGER = EVIDENCE + "BATCH12_46_EVIDENCE_LEDGER.json"
+REVIEW_FILES = (CAPTURE, LEDGER,
+                REGISTER + "BATCH12_43_44_CORRESPONDENCE.json",
+                REGISTER + "BATCH12_46_DECLARATION_EXTENSION.json",
+                REGISTER + "BATCH12_46_STATEMENT_RECONCILIATION.json")
+SOURCE_SPECS = ("*.lean", "*.olean", "examples/*.py", "lean-toolchain",
+                "lakefile.toml", "lake-manifest.json", "mathematics/*.md")
 COMPILER = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
 EDITION = "editions/ABSTRACT_MATH_0.1.0_RC1.md"
 RC1 = {"commit": "8bda6958f7176665b29a6768cadeaecba750d493",
@@ -57,6 +69,44 @@ def blob(data):
 
 def git(*args, data=None):
     return subprocess.check_output(["git", "--no-replace-objects", *args], input=data, cwd=ROOT)
+
+
+@cache
+def reviewed_bytes(name):
+    """The reviewed commit anchors each record independently of the live JSON."""
+    return git("show", REVIEW + ":" + name)
+
+
+def exact_file(root, name, data):
+    path = root / name
+    check(path.is_file() and path.resolve() == root.resolve() / name and
+          path.read_bytes() == data, "changed or missing reviewed input " + name)
+
+
+def check_checkout(root, strict, names):
+    # Compare actual file bytes as well as committed and indexed path sets.
+    # This catches a modified theorem with the same name and axiom report.
+    expected = {p for p in strict if p.endswith(".lean") or
+                (p.startswith("examples/") and p.endswith(".py")) or
+                (p.startswith("mathematics/") and p.endswith(".md")) or
+                p in ("lean-toolchain", "lakefile.toml", "lake-manifest.json")}
+    check(names == expected, "formal input set changed " + str(sorted(names ^ expected)))
+    for name in sorted(expected):
+        exact_file(root, name, strict[name])
+    for name in REVIEW_FILES:
+        exact_file(root, name, reviewed_bytes(name))
+    return len(expected)
+
+
+def check_live(strict):
+    specs = (*SOURCE_SPECS, *REVIEW_FILES)
+    for rev in ("HEAD", "--cached"):
+        changed = git("diff", "--no-ext-diff", "--name-only", REVIEW, rev, "--", *specs)
+        check(not changed, "reviewed Git inputs changed " + changed.decode(errors="replace"))
+    # Do not let a local ignore rule hide a shadow module in a source directory.
+    names = git("ls-files", "-z", "--cached", "--others", "--exclude=/.lake/",
+                "--exclude=/build/", "--", *SOURCE_SPECS)
+    return check_checkout(ROOT, strict, set(names.decode().rstrip("\0").split("\0")))
 
 
 def frozen(pin):
@@ -142,6 +192,8 @@ def dependencies(manifest, strict, analytical):
             actions = re.findall(r"uses:\s+(\S+)", workflow)
             expected = [licenses[x]["repo"] + "@" + licenses[x]["rev"] for x in ("checkout", "upload-artifact")]
             check(set(actions) == set(expected) and licenses["elan"]["rev"] in workflow, f"tool pin {path}")
+    check(licenses == json.loads(reviewed_bytes(CAPTURE))["source_license_observations"],
+          "source license observations changed")
 
 
 def reports(log):
@@ -242,8 +294,12 @@ def check_metadata(meta, ledger, strict, analytical):
               dict(id=a["run"], scope=a["role"], status="success", job=a["jobs"][0]["id"],
                    artifact_id=a["artifact"]) for a in meta["archives"] if a["head"] == ANALYTICAL
           ], "replay ledger")
-    for a in meta["archives"]:
+    captured = json.loads(reviewed_bytes(CAPTURE))
+    for a, expected in zip(meta["archives"], captured["archives"], strict=True):
         check(a["jobs"] and all(j["conclusion"] == "success" for j in a["jobs"]), "job result")
+        # Input equivalence cannot identify a run, job, or artifact. Bind the
+        # whole capture, including each C/D head, before using that head in Git.
+        check(a == expected, "archive identity changed " + a["role"])
         if a["role"] in ("C", "D"):
             # Cross-check every workflow input used by these older jobs.
             check(not git("diff", "--name-only", a["head"], ANALYTICAL,
@@ -259,13 +315,16 @@ def check_metadata(meta, ledger, strict, analytical):
     for name, fields in [("DECLARATION_EXTENSION", ["verified_new", "pending_candidates"]),
                          ("STATEMENT_RECONCILIATION", ["historical_groups", "additional_components", "counts"])]:
         path = REGISTER + "BATCH12_46_" + name + ".json"
-        before, now = json.loads(strict[path]), json.loads((ROOT / path).read_bytes())
+        exact_file(ROOT, path, reviewed_bytes(path))
+        before, now = json.loads(strict[path]), json.loads(reviewed_bytes(path))
         check(all(now[k] == before[k] for k in fields) and now["reconciled_main"] == STRICT, "register drift")
     check(strict[EDITION] == (ROOT / EDITION).read_bytes(), "changed RC1 document")
     verify_edition(strict[EDITION].decode(), frozen(RC1))
     prior_ledger = json.loads(strict[EVIDENCE + "BATCH12_46_EVIDENCE_LEDGER.json"])
     check(all(ledger[k] == prior_ledger[k] for k in ("strict", "analytical", "completed_E")), "baseline ledger")
     dependencies(meta, strict, analytical)
+    check(meta == captured, "reproduction metadata changed")
+    check(ledger == json.loads(reviewed_bytes(LEDGER)), "reconciliation ledger changed")
 
 
 def materialize(directory, files):
@@ -296,6 +355,7 @@ def python_suites(roots):
 
 def archives(directory, meta, lake):
     """Only parse complete, byte-identical hosted ZIPs. Never extract user-specified paths."""
+    check(meta["archives"] == json.loads(reviewed_bytes(CAPTURE))["archives"], "archive identity changed")
     out = {}
     for record in meta["archives"]:
         path = directory / f"ci{record['run']}.zip"
@@ -424,10 +484,11 @@ def compare_native(work, trees, ordered, original, ledger):
 
 
 def inputs():
-    meta = json.loads((ROOT / (EVIDENCE + "BATCH12_47_REPRODUCTION.json")).read_bytes())
-    ledger = json.loads((ROOT / (EVIDENCE + "BATCH12_46_EVIDENCE_LEDGER.json")).read_bytes())
+    meta = json.loads(reviewed_bytes(CAPTURE))
+    ledger = json.loads(reviewed_bytes(LEDGER))
     check(meta["strict"]["commit"] == STRICT and meta["analytical"]["commit"] == ANALYTICAL, "commit pair")
     trees = {key: frozen(meta[key]) for key in SUITES}
+    check_live(trees["strict"])
     check_metadata(meta, ledger, **trees)
     ordered, original = scope(ledger, **trees)
     return meta, ledger, trees, ordered, original
@@ -445,6 +506,7 @@ def main():
     args = parser.parse_args()
     meta, ledger, trees, ordered, original = inputs()
     result = {"scope": "PINNED_GIT_INPUTS", "strict": STRICT, "analytical": ANALYTICAL,
+              "review_baseline": REVIEW, "live_inputs_match": True,
               "rc1_files": RC1["paths"],
               "lake_packages": 9, "source_license_records": 13, "statement_rows": 51,
               "fresh_native_run": False, "independent_review": False, "release_authorized": False}
