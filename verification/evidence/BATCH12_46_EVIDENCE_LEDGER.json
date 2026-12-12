@@ -1,7 +1,7 @@
 {
   "schema": "FFBBP_BATCH12_46_EVIDENCE_LEDGER_V1",
-  "date": "2026-12-09",
-  "status": "VERIFIED_SCOPED_CORRESPONDENCE_COMPLETE_FINAL_REPLAY_PENDING",
+  "date": "2026-12-12",
+  "status": "SCOPED_CORRESPONDENCE_COMPLETE_FINAL_REPLAYS_VERIFIED",
   "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
   "analytical_head": "266e63fba4c32ea33d66b65f38299153a802cd54",
   "strict": {
@@ -549,10 +549,9 @@
     ]
   },
   "limitations": [
-    "The strict named reports were matched in the successful integrated job log. Earlier analytical 96 reports are joined to the retained pinned manifest; prior B and C reports are retained merge receipts; D reports were inspected in the successful job log.",
-    "This is a statement and evidence reconciliation, not a new proof-body audit or an independent replay. Archive hashes are retained references, not newly computed here.",
-    "No analytical promotion, release, rights clearance or closure of original private architecture obligations.",
-    "All twelve E reports were read from the successful repaired job log, matched to the exact merged source and re-reviewed against the historical M11 and M15 statement scope. PR 51 is a documentation-only merge; its verified tree is unchanged. The final E post-merge runs remain queued. Zero primary partial rows is not a claim that broader statements, original architecture obligations, independent assurance or redistribution rights are complete."
+    "The six final archives were rehashed and checked. Earlier references remain historical unless explicitly rechecked.",
+    "Hosted compiler evidence and a local comparison do not establish independently administered replay or theorem interpretation.",
+    "No analytical promotion, release, rights clearance or closure of original architecture obligations."
   ],
   "remaining": {
     "historical_groups": 40,
@@ -571,7 +570,7 @@
     "native_constants": 2435,
     "python_methods": 134
   },
-  "reconciled_main": "8db762cd3ba080c186ae05504e139579bc325be5",
+  "reconciled_main": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
   "completed_E": {
     "pr": 50,
     "head": "0dee4f5c5bbbf5514d6d3d0876a951eb53848c28",
@@ -621,16 +620,41 @@
     "head": "266e63fba4c32ea33d66b65f38299153a802cd54",
     "runs": [
       {
-        "id": 48408543760,
-        "scope": "E native replay",
-        "status": "queued"
+        "id": 48408543848,
+        "scope": "original",
+        "status": "success",
+        "job": 148677444723,
+        "artifact_id": 16372321739
       },
       {
         "id": 48408543870,
-        "scope": "B structural replay",
-        "status": "queued"
+        "scope": "B",
+        "status": "success",
+        "job": 148677444968,
+        "artifact_id": 16369324305
+      },
+      {
+        "id": 48408543760,
+        "scope": "E",
+        "status": "success",
+        "job": 148677445992,
+        "artifact_id": 16370411281
       }
     ],
-    "status_at_capture": "QUEUED"
+    "status_at_capture": "SUCCESS"
+  },
+  "reproduction_inventory": "verification/evidence/BATCH12_47_REPRODUCTION.json",
+  "final_reconciliation_merge": {
+    "pr": 52,
+    "head": "ef53f028307ee4c2b44ef9fe34e154de182d386d",
+    "merge": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+    "tree": "43ff5b145c367bf1daee31d22916c0d23fc905a2",
+    "run": 48409212708,
+    "native_job": 148679833600,
+    "python_job": 148679833002,
+    "native_artifact": 16373201197,
+    "conclusion": "success",
+    "tree_exact_match": true,
+    "separate_push_run_observed": false
   }
 }

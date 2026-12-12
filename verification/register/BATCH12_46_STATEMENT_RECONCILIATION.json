@@ -1,6 +1,6 @@
 {
   "schema": "FFBBP_BATCH12_46_STATEMENT_RECONCILIATION_V1",
-  "date": "2026-12-09",
+  "date": "2026-12-12",
   "status": "SCOPED_CORRESPONDENCE_RECONCILED_THROUGH_12_45E",
   "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
   "analytical_head": "266e63fba4c32ea33d66b65f38299153a802cd54",
@@ -1163,5 +1163,5 @@
       "note": "Verified repeated-sequence expectation and strong law, including historical fixed coin and parity examples. No new uniform convergence rate, general hidden-law identification or change to the original programme."
     }
   ],
-  "reconciled_main": "8db762cd3ba080c186ae05504e139579bc325be5"
+  "reconciled_main": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f"
 }

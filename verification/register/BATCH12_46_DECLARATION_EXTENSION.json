@@ -1,6 +1,6 @@
 {
   "schema": "FFBBP_BATCH12_46_DECLARATION_EXTENSION_V1",
-  "date": "2026-12-09",
+  "date": "2026-12-12",
   "strict_main": "3b52923af4164030ba4257a07b8255183ef4a452",
   "analytical_head": "266e63fba4c32ea33d66b65f38299153a802cd54",
   "original_analytical_index": {
@@ -1129,6 +1129,6 @@
     }
   ],
   "pending_candidates": [],
-  "verification": "Exact source statement headers and print lists located at pinned revisions. Verified B/C/D report order matched retained actual reports; E names are candidate declarations only. The initial E native run failed on two proof-body issues. All statements and source-line anchors were preserved in the repaired revision; its reports remain pending. The repaired E run passed; its exact ordered reports and source-line anchors were reconciled against the merged tree. All E declarations remain analytical review-only.",
-  "reconciled_main": "8db762cd3ba080c186ae05504e139579bc325be5"
+  "verification": "The initial E proof failed. The repaired E passed, with all 12 ordered reports and source-line references reconciled on the merged tree. The final original, B and E replays passed. C and D retain matched earlier source and report records. All analytical declarations remain review-only.",
+  "reconciled_main": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f"
 }
