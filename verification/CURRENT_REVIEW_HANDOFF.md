@@ -2,13 +2,35 @@
 
 ## Public mathematics · 12 December 2026
 
-[Batch 12.46](BATCH12_46_CONSOLIDATED_RECONCILIATION.md) records the [PR #52 merge](https://github.com/HMarcusWH/FFBBP/pull/52) and successful analytical replays. The strict root has 1,102 named empty-axiom reports, 2,435 inventoried native constants and 134 Python tests. The separate analytical branch contains 144 project reports under review. The 51 historical statements have 18 strict matches and 33 analytical matches within their recorded hypotheses.
+[PR #55](https://github.com/HMarcusWH/FFBBP/pull/55) added a [review form tied to the compiled evidence](BATCH12_50_REVIEW.md#complete-the-51-statement-review). The [hosted replay](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745) passed on main. Independent compilation and assessment of all 51 statements remain open.
 
-[Batch 12.47 reproduction and source review](BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
+### Rebuild and prepare the review
 
-The commands below target older revisions. Follow the [current review procedure](BATCH12_47_REPRODUCTION.md#independent-replay) for the two pinned trees.
+Use a fresh, independently administered Linux host with Bash 4+, Git, Python 3.10+, Lean 4.35.0 and the matching Lake. Read the [compiler pin and build requirements](BATCH12_47_REPRODUCTION.md#independent-replay). Start at the root of a full clone containing both main and `review/analytical-evidence`. Keep the output directory outside the clone.
 
-[Batch 12.48](BATCH12_48_LIVE_VERIFICATION.md) requires exact live source and record comparisons against the frozen strict inputs and the PR #53 merge. The mathematical scope remains unchanged.
+```bash
+set -euo pipefail
+out="$(mktemp -d)"
+git rev-parse HEAD | tee "$out/kit-commit.txt"
+bash verification/diagnostics/verify_mathematics.sh
+bash verification/diagnostics/replay_batch12_47.sh "$out/build" 2>&1 | tee "$out/session.log"
+review=verification/diagnostics/check_review50.py
+python3 -I -B "$review" --native "$out/build" --prepare "$out/reviewer.json"
+```
+
+Retain the complete build directory, the transcript and the kit revision. The form binds 34 file digests. Check the actual Lean types, hypotheses, quantifiers, conclusions and exclusions against each statement. Record counterexamples and give a reason for each disposition. Complete the [reviewer and environment fields](BATCH12_50_REVIEW.md#complete-the-51-statement-review) and preserve the original evidence.
+
+### Check the completed form
+
+In the same shell, after the review, run the following.
+
+```bash
+python3 -I -B "$review" --native "$out/build" --review "$out/reviewer.json"
+```
+
+Inspect the disposition counts even when the command succeeds. A complete submission can contain mismatches and unresolved rows. The reviewer must supply an independent assessment and sign-off. The strict sources account for 18 matches and the analytical sources for 33 within their hypotheses. Standalone experiments are outside this review.
+
+The commands below the historical heading apply only to their named revisions.
 
 ## Historical baselines — before final 12.45 integration
 
