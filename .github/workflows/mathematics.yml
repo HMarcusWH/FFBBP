@@ -32,6 +32,21 @@ jobs:
       - name: Exercise archive inputs without network access
         run: python3 -I -B verification/diagnostics/test_archive49.py -v
 
+      - name: Review the pin inventories and compare the proposed inputs
+        run: |
+          python3 -I -B verification/diagnostics/test_review50.py -v
+          python3 -I -B verification/diagnostics/check_review50.py --index "$RUNNER_TEMP/ffbbp-index.json"
+          python3 -I -B verification/diagnostics/check_review50.py --candidate "$(git rev-parse HEAD)" --diff "$RUNNER_TEMP/ffbbp-delta.json"
+      - name: Retain the index and declaration changes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mathematical-index-and-delta
+          path: |
+            ${{ runner.temp }}/ffbbp-index.json
+            ${{ runner.temp }}/ffbbp-delta.json
+          if-no-files-found: error
+          retention-days: 30
+
   archive:
     name: Offline recovery from both histories and six captures
     runs-on: ubuntu-latest
@@ -114,6 +129,7 @@ jobs:
           python3 examples/abstract_counterexamples.py
           python3 examples/finite_evidence_checks.py
           python3 -I -B examples/residual_finite_checks.py
+          python3 -I -B verification/extensions/check.py
 
   lean:
     name: Lean bootstrap
@@ -176,6 +192,10 @@ jobs:
           cat verification/evidence/FINITE_EVIDENCE_STRICT.txt verification/evidence/BATCH12_45A_OBSERVED_AXIOMS.txt > integrated-extension-report.txt
           python3 verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py . environment-audit.log environment-summary.json --extension-report integrated-extension-report.txt
           python3 verification/diagnostics/check_batch12_45a_integration.py
+      - name: Elaborate the standalone extensions and check every axiom report
+        run: |
+          set -o pipefail
+          python3 -I -B verification/extensions/check.py --lean 2>&1 | tee extensions.log
       - name: Retain generated manifest and compiler output
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -191,5 +211,6 @@ jobs:
             environment-summary.json
             batch12-45a-native-delta.json
             integrated-extension-report.txt
+            extensions.log
           if-no-files-found: error
           retention-days: 30
