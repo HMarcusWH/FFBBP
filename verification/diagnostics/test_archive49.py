@@ -48,6 +48,25 @@ class Archives(unittest.TestCase):
             with self.assertRaises(ValueError):
                 archive.unpack_rotated(zipped(changed), self.records)
 
+    def test_corrupt_rotated_copy_falls_back_to_intact_copy(self):
+        rows = [dict(id=k, name=archive.ROTATION, expired=False, size_in_bytes=9999,
+                     workflow_run={'head_branch': 'main'}) for k in (1, 2)]
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+            for name, data in self.files.items():
+                z.writestr(name, data)
+        bad = bytearray(buffer.getvalue())
+        # The reserved compression block type forces an invalid deflate stream.
+        bad[30 + len('ci0.zip')] |= 6
+        def request(path):
+            if '?' in path:
+                return json.dumps({'artifacts':rows}).encode()
+            if path == 'artifacts/1/zip':
+                return bytes(bad)
+            self.assertEqual(path, 'artifacts/2/zip')
+            return buffer.getvalue()
+        self.assertEqual(archive.retrieve(self.records, request), self.files)
+
     def test_retention_and_fallback(self):
         row = dict(id=29, name=archive.ROTATION, expired=False, size_in_bytes=9999,
                    workflow_run={'head_branch': 'main'})

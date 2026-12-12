@@ -169,6 +169,7 @@ jobs:
           lake env lean verification/diagnostics/BATCH12_25_INT_PRIMITIVE_AUDIT.lean 2>&1 | tee int-primitive-audit.log
           cmp verification/evidence/BATCH12_25_R1_INT_PRIMITIVE_AUDIT.txt int-primitive-audit.log
       - name: Build mathematical library
+        id: library
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
@@ -196,6 +197,11 @@ jobs:
         run: |
           set -o pipefail
           python3 -I -B verification/extensions/check.py --lean 2>&1 | tee extensions.log
+      - name: Compare original and shortened sampling proofs
+        if: ${{ !cancelled() && steps.library.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 -I -B verification/diagnostics/optimize51.py --lean | tee sampling51.json
       - name: Retain generated manifest and compiler output
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -212,5 +218,6 @@ jobs:
             batch12-45a-native-delta.json
             integrated-extension-report.txt
             extensions.log
+            sampling51.json
           if-no-files-found: error
           retention-days: 30

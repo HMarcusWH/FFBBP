@@ -168,11 +168,16 @@ class ExactChecks(unittest.TestCase):
 
     def test_two_point_obstruction(self):
         for n in range(1, 10):
-            a, b = F(1, 2), F(1, 2) + F(1, 8*n)
-            p, q = binomial(n, a), binomial(n, b)
-            overlap = sum(min(x, y) for x, y in zip(p, q, strict=True))
-            self.assertEqual(overlap, 1 - tv(p, q))
-            self.assertGreaterEqual(overlap, 1 - n*abs(a-b))
+            for e in (F(1, 8*n), F(1, 5), F(2, 5)):
+                a, b = F(1, 2) - e, F(1, 2) + e
+                p, q = binomial(n, a), binomial(n, b)
+                overlap = sum(min(x, y) for x, y in zip(p, q, strict=True))
+                self.assertEqual(overlap, 1 - tv(p, q))
+                self.assertLessEqual(tv(p, q)**2, 1 - (1-4*e*e)**n)
+                # The empirical proportion is one example of a common estimator.
+                risks = [sum(w for k, w in enumerate(law) if abs(F(k, n)-theta) >= e)
+                         for theta, law in ((a, p), (b, q))]
+                self.assertGreaterEqual(sum(risks), overlap)
 
     def test_discarded_mass_transport(self):
         for raw in product(range(3), repeat=3):

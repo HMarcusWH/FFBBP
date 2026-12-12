@@ -11,6 +11,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import zipfile
+import zlib
 
 spec = importlib.util.spec_from_file_location('kit', Path(__file__).with_name('check_batch12_47.py'))
 kit = importlib.util.module_from_spec(spec)
@@ -39,7 +40,10 @@ def unpack_rotated(payload, records):
         result = {}
         for record in records:
             name = filename(record)
-            if z.getinfo(name).file_size != record['bytes']:
+            info = z.getinfo(name)
+            if info.flag_bits & 1 or info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                raise ValueError('unsupported carrier compression or encryption')
+            if info.file_size != record['bytes']:
                 raise ValueError('carrier size')
             result[name] = exact(record, z.read(name))
         return result
@@ -59,7 +63,7 @@ def retrieve(records, request=api):
             continue
         try:
             return unpack_rotated(request(f"artifacts/{int(row['id'])}/zip"), records)
-        except (ValueError, zipfile.BadZipFile, subprocess.CalledProcessError) as err:
+        except (ValueError, zipfile.BadZipFile, zlib.error, subprocess.CalledProcessError) as err:
             print("Unusable retained copy", row['id'], str(err))
     return {filename(r): exact(r, request(f"artifacts/{r['artifact']}/zip")) for r in records}
 
