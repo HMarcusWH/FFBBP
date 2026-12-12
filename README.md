@@ -6,6 +6,16 @@
 
 [Batch 12.47 reproduction and source review](verification/BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
 
+### Verify the mathematics
+
+Run this in a full Git clone with both main and `review/analytical-evidence` available, using Bash, Git and Python 3.10 or later.
+
+```bash
+bash verification/diagnostics/verify_mathematics.sh
+```
+
+The command checks the two pinned trees, 19 original edition files, the strict source archive, all seven example suites and the verifier itself. Set `FFBBP_ARCHIVES` to an absolute directory containing the [six retained archives](verification/BATCH12_47_REPRODUCTION.md#recheck-the-retained-evidence) to include the archived compiler checks. See [independent replay](verification/BATCH12_47_REPRODUCTION.md#independent-replay) to compile both snapshots from source.
+
 ## Historical baselines — before final 12.45 integration
 
 The dated evidence and counts below are retained historical records, not the current merge queue or inventory.

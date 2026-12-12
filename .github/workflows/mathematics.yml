@@ -12,6 +12,12 @@ on:
       - 'examples/abstract_counterexamples.py'
       - '.github/workflows/mathematics.yml'
       - 'verification/diagnostics/**'
+      - 'editions/ABSTRACT_MATH_0.1.0_RC1.md'
+      - 'verification/evidence/BATCH12_46_EVIDENCE_LEDGER.json'
+      - 'verification/evidence/BATCH12_47_REPRODUCTION.json'
+      - 'verification/register/BATCH12_46_*.json'
+      - 'verification/evidence/BATCH12_25_R1_INT_PRIMITIVE_AUDIT.txt'
+      - 'verification/evidence/BATCH12_27_R3_FIXED_EVENT_DIAGNOSTIC.txt'
       - 'verification/evidence/BATCH12_27_R3_AXIOM_REPORT.txt'
       - 'verification/evidence/BATCH12_36_ENVIRONMENT_AUDIT.log'
       - 'verification/evidence/FINITE_EVIDENCE_*'
@@ -29,6 +35,18 @@ permissions:
   contents: read
 
 jobs:
+  reproduction:
+    name: Pinned mathematical histories
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the two inventories, frozen edition, examples and replay kit
+        run: bash verification/diagnostics/verify_mathematics.sh
+
   examples:
     name: Exact arithmetic examples
     runs-on: ubuntu-latest
@@ -54,6 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
+          fetch-depth: 0
           persist-credentials: false
       - name: Install Elan and selected toolchain
         run: |
@@ -67,10 +86,13 @@ jobs:
           test -s lake-manifest.json
       - name: Obtain Mathlib cache for smoke-test imports
         run: lake exe cache get Mathlib.Data.Nat.Basic
+      - name: Verify the installed compiler, Lake and nine dependency revisions
+        run: python3 -I -B verification/diagnostics/check_batch12_47.py --installed
       - name: Report signed integer primitive dependencies (diagnostic)
         run: |
           set -o pipefail
           lake env lean verification/diagnostics/BATCH12_25_INT_PRIMITIVE_AUDIT.lean 2>&1 | tee int-primitive-audit.log
+          cmp verification/evidence/BATCH12_25_R1_INT_PRIMITIVE_AUDIT.txt int-primitive-audit.log
       - name: Build mathematical library
         run: |
           set -o pipefail
@@ -79,6 +101,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean verification/diagnostics/BATCH12_27_FIXED_EVENT_AXIOM_AUDIT.lean 2>&1 | tee fixed-event-primitive-audit.log
+          cmp verification/evidence/BATCH12_27_R3_FIXED_EVENT_DIAGNOSTIC.txt fixed-event-primitive-audit.log
       - name: Check finite likelihood and diameter examples
         run: lake env lean -DwarningAsError=true verification/diagnostics/FiniteEvidenceExamples.lean
       - name: Check the named declarations and their axiom reports

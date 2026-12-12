@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import stat
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -29,6 +30,77 @@ class Inputs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "listing digest"):
             kit.frozen(dict(self.meta["strict"], ls_tree_sha256="0" * 64))
 
+    def test_edition_preserves_all_original_bytes(self):
+        edition = self.trees["strict"][kit.EDITION].decode()
+        baseline = kit.frozen(kit.RC1)
+        kit.verify_edition(edition, baseline)
+        original = baseline["README.md"]
+        baseline["README.md"] = bytes([original[0] ^ 1]) + original[1:]
+        with self.assertRaisesRegex(ValueError, "RC1 member README"):
+            kit.verify_edition(edition, baseline)
+
+    def test_toolchain_pair(self):
+        compiler = f"Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit {kit.COMPILER}, Release)\n".encode()
+        lake = b"Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)\n"
+        kit.check_toolchain(compiler, lake)
+        for bad in [b"", b"error: " + compiler, compiler.replace(b"4.35.0", b"4.35.01")]:
+            with self.assertRaisesRegex(ValueError, "compiler identity"):
+                kit.check_toolchain(bad, lake)
+        with self.assertRaisesRegex(ValueError, "Lake identity"):
+            kit.check_toolchain(compiler, lake.replace(b"eb6cafb", b"0000000"))
+
+    def test_build_must_finish_successfully(self):
+        ok = b"Build completed successfully (210 jobs).\n"
+        kit.check_build(ok, "strict")
+        for data in (b"", ok + ok, b"error: broken\n" + ok, ok + b"Build failed\n",
+                     b"Build completed successfully (0 jobs).\n"):
+            with self.assertRaisesRegex(ValueError, "build log"):
+                kit.check_build(data, "strict")
+
+    def test_unexpected_analytical_diagnostic(self):
+        record = {"source": "Example.lean", "reports": [{"declaration": "X", "axioms": []}]}
+        data = b"'X' does not depend on any axioms\n"
+        kit.original_output(record, data)
+        with self.assertRaisesRegex(ValueError, "unexpected analytical"):
+            kit.original_output(record, data + b"error: invalid input\n")
+
+    def test_substituted_primitive_log(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "strict"
+            kit.materialize(root, self.trees["strict"])
+            logs = {"lean-smoke.log": b"".join(self.ordered),
+                    "integrated-extension-report.txt": b"".join(self.ordered[1:]),
+                    "int-primitive-audit.log": b"altered"}
+            with self.assertRaisesRegex(ValueError, "primitive diagnostic"):
+                kit.strict_replay(root, logs, self.ordered, self.ledger)
+
+    def test_real_dependency_checkout(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            pkg = root / ".lake/packages/sample"
+            pkg.mkdir(parents=True)
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=pkg).decode().strip()
+            git("init", "-q")
+            source = pkg / "Example.lean"
+            source.write_text("def exampleValue := 1\n")
+            git("add", "Example.lean")
+            git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                "-c", "commit.gpgsign=false", "commit", "-qm", "Fixture")
+            lock = json.dumps({"packages": [{"name": "sample", "rev": git("rev-parse", "HEAD")}]}).encode()
+            (root / "lake-manifest.json").write_bytes(lock)
+            kit.check_dependencies(root, lock)
+            with self.assertRaisesRegex(ValueError, "changed Lake manifest"):
+                kit.check_dependencies(root, lock + b" ")
+            extra = pkg / "Untracked.lean"
+            extra.write_text("def other := 1\n")
+            with self.assertRaisesRegex(ValueError, "dirty or mismatched"):
+                kit.check_dependencies(root, lock)
+            extra.unlink()
+            source.write_text("def exampleValue := 2\n")
+            with self.assertRaisesRegex(ValueError, "dirty or mismatched"):
+                kit.check_dependencies(root, lock)
+
     def test_changed_manifest(self):
         trees = self.trees.copy()
         trees["analytical"] = dict(trees["analytical"], **{"lake-manifest.json": b"{}"})
@@ -52,6 +124,13 @@ class Inputs(unittest.TestCase):
         ledger["final_analytical_post_merge"]["runs"][0]["status"] = "queued"
         with self.assertRaisesRegex(ValueError, "replay ledger"):
             kit.check_metadata(self.meta, ledger, **self.trees)
+
+    def test_swapped_job_ids(self):
+        meta = copy.deepcopy(self.meta)
+        left, right = meta["archives"][0]["jobs"]
+        left["id"], right["id"] = right["id"], left["id"]
+        with self.assertRaisesRegex(ValueError, "PR archive join"):
+            kit.check_metadata(meta, self.ledger, **self.trees)
 
     def test_failure_retained(self):
         meta = copy.deepcopy(self.meta)
@@ -135,6 +214,7 @@ class Inputs(unittest.TestCase):
                     (target / name).write_bytes(data)
                 (target / "build.log").write_bytes(logs["strict"]["lean-build.log"])
                 (target / "compiler.txt").write_bytes(logs["original"]["compiler.txt"])
+                (target / "lake.txt").write_text("Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)\n")
                 for dep in json.loads(sources["lake-manifest.json"])["packages"]:
                     (target / ".lake/packages" / dep["name"] / ".git").mkdir(parents=True)
             for role in "BCDE":
@@ -155,6 +235,11 @@ class Inputs(unittest.TestCase):
                 result = kit.compare_native(root, self.trees, self.ordered, self.original, self.ledger)
                 self.assertEqual(result["strict"]["constants"], 2435)
                 self.assertEqual(result["analytical"]["review_only"], 144)
+                extra = root / "strict" / "FFBBP" / "New.lean"
+                extra.write_bytes(b"")
+                with self.assertRaisesRegex(ValueError, "unexpected input"):
+                    kit.compare_native(root, self.trees, self.ordered, self.original, self.ledger)
+                extra.unlink()
                 (root / "analytical" / "batch12-45e-lean.log").write_bytes(logs["C"]["batch12-45c-lean.log"])
                 with self.assertRaisesRegex(ValueError, "residual reports E"):
                     kit.compare_native(root, self.trees, self.ordered, self.original, self.ledger)

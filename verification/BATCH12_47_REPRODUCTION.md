@@ -11,6 +11,12 @@
 
 The kit reads the two frozen trees from Git's object database. Its own code and the 12.46 documentary corrections postdate those trees. Record the kit revision separately with `git rev-parse HEAD`. A later branch tip does not change the pins.
 
+## Run the repository checks
+
+Use a full clone. Run `bash verification/diagnostics/verify_mathematics.sh` from its root. The command works offline with both pinned histories available. It checks the replay script syntax, reconstructs the strict Git ZIP, verifies all 19 original RC1 sizes and Git blob identities against the unchanged edition document, generates a review sheet in a temporary directory, runs seven suites and tests the verifier. The temporary directory is removed at exit. Use `--review-sheet` with the Python command below to keep a worksheet.
+
+The hosted workflow retains separate checks of the current examples and Lean library. The pinned-history job uses a full checkout, including the analytical branch, and needs no expiring artifact or repository write permission. The installed-tool check compares the actual Lean and Lake versions, input files and nine dependency revisions with the frozen records. Both primitive diagnostics must match the pinned text. These checks do not promote analytical statements.
+
 ## Recheck the retained evidence
 
 From a full clone containing the two histories and the kit, use Git and Python 3.10 or later. A shallow clone or a source download can lack the objects used to verify the PR merge. If necessary, fetch both histories with `git fetch origin main review/analytical-evidence`. Run the following in the repository root.
@@ -43,7 +49,7 @@ python3 -I -B verification/diagnostics/test_batch12_47.py -v
 
 All six digests, ZIP integrity checks and lockfiles matched. The ordered strict log had SHA-256 `8fc3f7bf17722ee7963a7338e017b361a31a1f9a045bdae3890b2ad612b6e6d1`. Replaying the pinned source validators against the archived logs matched 1,678 explicit source declarations, 51 modules and 2,435 native constants, including the 28-record delta. Of the native constants, 2,420 have empty axiom lists and 15 have conventional foundations only. All 1,102 named strict reports are empty. All 144 analytical project reports remain review-only. The 11 upstream checks never enter that total.
 
-All 16 verifier tests passed with the six archives available. The archive-dependent test exercises the submitted-output parser with historical logs and simulated package answers. Without the ZIPs that test skips. The script checks internal consistency against pinned observations. It cannot authenticate the original runner or certify that an outside reviewer performed a build.
+All 23 verifier tests passed with the six archives available. The archive-dependent test exercises the submitted-output parser with historical logs and simulated package answers. Without the ZIPs that test skips and 22 tests run. The script checks internal consistency against pinned observations. It cannot authenticate the original runner or certify that an outside reviewer performed a build.
 
 ## Independent replay
 
@@ -56,6 +62,8 @@ bash verification/diagnostics/replay_batch12_47.sh "$out/build" 2>&1 | tee "$out
 python3 -I -B verification/diagnostics/check_batch12_47.py \
     --compare-native "$out/build" --review-sheet "$out/statements.json"
 ```
+
+The strict replay builds the diagnostic import `Mathlib.Data.Nat.Basic` separately. It checks the signed-integer and fixed-event probes and the equality of the expected and observed extension. The comparator rejects altered sources, extra modules in the checked directories, dirty package worktrees, a mismatched Lean or Lake identity, failed build endings and unexpected analytical diagnostics. The two analytical probes that also print types are compared by their full log digests. Both copies of each package must match the lockfile. The comparison assumes trusted local Git and compiler installations.
 
 The [build script](diagnostics/replay_batch12_47.sh) materializes both trees, requests cache-disabled Lake builds, compiles the strict root and diagnostics, and elaborates the 16 original analytical files and all four additions separately. The [verifier](diagnostics/check_batch12_47.py) compares submitted files and package revisions, reruns the original validators outside the submitted build, and reports what it observed. It does not infer a fresh compilation from logs alone. The field `fresh_native_run` therefore remains false for a comparison. The script passed Bash syntax checks here, materialized both snapshots and ran the arithmetic suites. It stopped before compilation because this environment lacks Lean and Lake. A fresh Lean compilation on a reviewer-controlled host remains open.
 

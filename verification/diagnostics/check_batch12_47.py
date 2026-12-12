@@ -19,6 +19,20 @@ REGISTER = "verification/register/"
 STRICT = "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f"
 ANALYTICAL = "266e63fba4c32ea33d66b65f38299153a802cd54"
 COMPILER = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+EDITION = "editions/ABSTRACT_MATH_0.1.0_RC1.md"
+RC1 = {"commit": "8bda6958f7176665b29a6768cadeaecba750d493",
+       "tree": "49eef0bace5c2a9f7fa98ed5447d5f91920596c4", "paths": 19,
+       "ls_tree_sha256": "f5cbeefa2b067cfadf2133e91853a1cb8d2863297d1c8285ceebae467bc8b163"}
+PRIMITIVES = {
+    "int-primitive-audit.log": "BATCH12_25_R1_INT_PRIMITIVE_AUDIT.txt",
+    "fixed-event-primitive-audit.log": "BATCH12_27_R3_FIXED_EVENT_DIAGNOSTIC.txt",
+}
+# Two upstream probes print types as well as axiom reports. Retain their full
+# output identity from the original hosted capture, including those types.
+TYPE_PROBES = {
+    "AnalyticalDependencies.lean": "17aa594b71d688b420119d994c84d00a518750fe693b9cb9aa5c2d9ff0f023e2",
+    "AnalyticalPreflight.lean": "2e3f67f0ffd5a49efcfb25fe456258c4b786344b850ac07fdb825d12d568927f",
+}
 SUITES = {
     "strict": {"abstract_counterexamples": 126, "finite_evidence_checks": 5, "residual_finite_checks": 3},
     "analytical": {"structural_correspondence_checks": 3, "real_residual_checks": 3,
@@ -91,6 +105,15 @@ def source_zip(path, sources):
         check(files == sources.keys(), "missing source members")
 
 
+def verify_edition(text, files):
+    rows = re.findall(r"^\| `([^`]+)` \| (\d+) \| `([a-f0-9]{40})` \|$", text, re.M)
+    check(len(rows) == len(files) == 19 and {name for name, _, _ in rows} == files.keys(),
+          "RC1 inventory")
+    check(RC1["commit"] in text and sum(map(len, files.values())) == 65580, "RC1 baseline")
+    for name, size, oid in rows:
+        check(len(files[name]) == int(size) and blob(files[name]) == oid, "RC1 member " + name)
+
+
 def dependencies(manifest, strict, analytical):
     licenses = manifest["source_license_observations"]
     for path in ["lake-manifest.json", "lakefile.toml", "lean-toolchain"]:
@@ -124,6 +147,15 @@ def dependencies(manifest, strict, analytical):
 def reports(log):
     return [{"declaration": m[1], "axioms": sorted(s.strip() for s in (m[2] or "").split(",") if s.strip())}
             for m in REPORT.finditer(log.decode())]
+
+
+def original_output(record, data):
+    source = record["source"]
+    check(reports(data) == record["reports"], "analytical reports " + source)
+    if source in TYPE_PROBES:
+        check(sha(data) == TYPE_PROBES[source], "analytical probe " + source)
+    else:
+        check(not REPORT.sub("", data.decode()).strip(), "unexpected analytical output " + source)
 
 
 def scope(ledger, strict, analytical):
@@ -188,6 +220,8 @@ def check_metadata(meta, ledger, strict, analytical):
     check(meta["strict"]["commit"] == ledger["reconciled_main"] == STRICT, "strict pin")
     check(meta["analytical"]["commit"] == ledger["analytical_head"] == ANALYTICAL, "analytical pin")
     merge = ledger["final_reconciliation_merge"]
+    check(merge["merge"] == STRICT and merge["pr"] == 52 and merge["conclusion"] == "success"
+          and merge["tree_exact_match"] is True, "PR #52 merge record")
     check(merge["tree"] == meta["strict"]["tree"] == git("rev-parse", STRICT + "^2^{tree}").decode().strip()
           and merge["head"] == git("rev-parse", STRICT + "^2").decode().strip(), "PR #52 tree")
     check([a["role"] for a in meta["archives"]] == ROLES, "archive roles")
@@ -198,7 +232,9 @@ def check_metadata(meta, ledger, strict, analytical):
               re.fullmatch("sha256:[a-f0-9]{64}", record["digest"]), "artifact metadata")
     strict_run = meta["archives"][0]
     check((strict_run["run"], strict_run["artifact"]) == (merge["run"], merge["native_artifact"])
-          and {job["id"] for job in strict_run["jobs"]} == {merge["native_job"], merge["python_job"]},
+          and len(strict_run["jobs"]) == 2
+          and {job["name"]: job["id"] for job in strict_run["jobs"]} ==
+          {"Lean bootstrap": merge["native_job"], "Exact arithmetic examples": merge["python_job"]},
           "PR archive join")
     replays = ledger["final_analytical_post_merge"]
     check(replays["head"] == ANALYTICAL and replays["status_at_capture"] == "SUCCESS"
@@ -225,6 +261,8 @@ def check_metadata(meta, ledger, strict, analytical):
         path = REGISTER + "BATCH12_46_" + name + ".json"
         before, now = json.loads(strict[path]), json.loads((ROOT / path).read_bytes())
         check(all(now[k] == before[k] for k in fields) and now["reconciled_main"] == STRICT, "register drift")
+    check(strict[EDITION] == (ROOT / EDITION).read_bytes(), "changed RC1 document")
+    verify_edition(strict[EDITION].decode(), frozen(RC1))
     prior_ledger = json.loads(strict[EVIDENCE + "BATCH12_46_EVIDENCE_LEDGER.json"])
     check(all(ledger[k] == prior_ledger[k] for k in ("strict", "analytical", "completed_E")), "baseline ledger")
     dependencies(meta, strict, analytical)
@@ -274,6 +312,10 @@ def archives(directory, meta, lake):
 def strict_replay(root, logs, ordered, ledger):
     check(logs["lean-smoke.log"] == b"".join(ordered), "strict order or content")
     check(logs["integrated-extension-report.txt"] == b"".join(ordered[1:]), "strict extension")
+    for log, name in PRIMITIVES.items():
+        check(logs[log] == (root / EVIDENCE / name).read_bytes(), "primitive diagnostic " + log)
+    check((root / EVIDENCE / "BATCH12_45A_EXPECTED_AXIOMS.txt").read_bytes() == ordered[-1],
+          "expected extension differs from observations")
     (root / "environment-audit.log").write_bytes(logs["environment-audit.log"])
     (root / "integrated-extension-report.txt").write_bytes(logs["integrated-extension-report.txt"])
     run(root, sys.executable, "-I", "-B", "verification/diagnostics/BATCH12_36_CHECK_ENVIRONMENT.py",
@@ -298,7 +340,7 @@ def analytical_replay(root, logs, original, ledger):
     (root / "analytical-logs").mkdir(exist_ok=True)
     for record in original["records"]:
         log = "analytical-logs/" + Path(record["source"]).stem + ".log"
-        check(reports(original_logs[log]) == record["reports"], log)
+        original_output(record, original_logs[log])
         (root / log).write_bytes(original_logs[log])
     run(root, sys.executable, "-I", "-B", "verification/analytical/check_reports.py")
     for role, batch in zip("BCDE", ledger["analytical"]["batches"], strict=True):
@@ -314,25 +356,54 @@ def analytical_replay(root, logs, original, ledger):
     return {"review_only": ledger["analytical"]["project_named"], "upstream": original["upstream_checks"]}
 
 
+def check_toolchain(compiler, lake):
+    check(re.fullmatch(rb"Lean \(version 4\.35\.0, [^,\r\n]+, commit " + COMPILER.encode()
+                       + rb", Release\)\r?\n?", compiler), "compiler identity")
+    expected = f"Lake version 5.0.0-src+{COMPILER[:7]} (Lean version 4.35.0)"
+    check(lake.decode().strip() == expected, "Lake identity")
+
+
+def check_build(data, branch):
+    # A previous success followed by a failed command is not a successful build.
+    lines = data.decode().splitlines()
+    pattern = r"Build completed successfully \([1-9][0-9]* jobs?\)\."
+    check(lines and re.fullmatch(pattern, lines[-1]) and
+          sum(line.startswith("Build completed successfully") for line in lines) == 1
+          and not any(line.startswith(("error:", "Build failed")) for line in lines),
+          "build log " + branch)
+
+
+def check_dependencies(root, lock):
+    check((root / "lake-manifest.json").read_bytes() == lock, "changed Lake manifest")
+    for dep in json.loads(lock)["packages"]:
+        package = root / ".lake/packages" / dep["name"]
+        check((package / ".git").exists(), "no Git identity for " + dep["name"])
+        actual = run(package, "git", "rev-parse", "HEAD").decode().strip()
+        check(actual == dep["rev"] and not run(package, "git", "status", "--porcelain",
+                                               "--untracked-files=normal"),
+              "dirty or mismatched dependency " + dep["name"])
+
+
 def compare_native(work, trees, ordered, original, ledger):
     """Check externally produced logs. This cannot establish reviewer independence."""
     review = {}
     for branch, sources in trees.items():
         root = work / branch
         for name, content in sources.items():
-            check((root / name).read_bytes() == content, "changed input " + name)
+            path = root / name
+            check(path.resolve() == root.resolve() / name and path.read_bytes() == content,
+                  "changed input " + name)
+        for folder in ("verification", "FFBBP", "examples"):
+            for path in (root / folder).rglob("*"):
+                if path.suffix in (".lean", ".olean", ".py"):
+                    check(path.relative_to(root).as_posix() in sources, "unexpected input " + str(path))
         compiler = (root / "compiler.txt").read_bytes()
-        check(COMPILER.encode() in compiler and b"4.35.0" in compiler, "compiler identity")
-        for dep in json.loads(sources["lake-manifest.json"])["packages"]:
-            package = root / ".lake/packages" / dep["name"]
-            check((package / ".git").exists(), "no Git identity for " + dep["name"])
-            actual = run(package, "git", "rev-parse", "HEAD").decode().strip()
-            check(actual == dep["rev"] and not run(package, "git", "status", "--porcelain", "--untracked-files=no"),
-                  "dirty or mismatched dependency " + dep["name"])
-        check(b"Build completed successfully" in (root / "build.log").read_bytes(), "build log " + branch)
+        check_toolchain(compiler, (root / "lake.txt").read_bytes())
+        check_dependencies(root, sources["lake-manifest.json"])
+        check_build((root / "build.log").read_bytes(), branch)
         if branch == "strict":
             output = {name: (root / name).read_bytes() for name in
-                      ("lean-smoke.log", "integrated-extension-report.txt", "environment-audit.log")}
+                      ("lean-smoke.log", "integrated-extension-report.txt", "environment-audit.log", *PRIMITIVES)}
         else:
             logs = {"original": {"compiler.txt": compiler}}
             for r in original["records"]:
@@ -367,12 +438,14 @@ def main():
     parser.add_argument("--python", action="store_true", help="execute all seven pinned example suites")
     parser.add_argument("--archives", type=Path, help="directory with the six unmodified workflow ZIPs")
     parser.add_argument("--source-zip", type=Path, help="verify a source ZIP against the strict Git payload")
+    parser.add_argument("--installed", action="store_true", help="check the live Lean, Lake and resolved packages")
     parser.add_argument("--prepare-native", type=Path, help="populate a new directory with both source trees")
     parser.add_argument("--compare-native", type=Path, help="check the outputs of the reviewer build script")
     parser.add_argument("--review-sheet", type=Path, help="write a blank, statement-by-statement review form")
     args = parser.parse_args()
     meta, ledger, trees, ordered, original = inputs()
     result = {"scope": "PINNED_GIT_INPUTS", "strict": STRICT, "analytical": ANALYTICAL,
+              "rc1_files": RC1["paths"],
               "lake_packages": 9, "source_license_records": 13, "statement_rows": 51,
               "fresh_native_run": False, "independent_review": False, "release_authorized": False}
     if args.prepare_native:
@@ -380,6 +453,12 @@ def main():
         for branch, sources in trees.items():
             materialize(args.prepare_native / branch, sources)
         result["review_inputs_written"] = True
+    if args.installed:
+        check_toolchain(run(ROOT, "lean", "--version"), run(ROOT, "lake", "--version"))
+        for path in ("lean-toolchain", "lakefile.toml"):
+            check((ROOT / path).read_bytes() == trees["strict"][path], "changed setup " + path)
+        check_dependencies(ROOT, trees["strict"]["lake-manifest.json"])
+        result["installed_packages_checked"] = 9
     if args.compare_native:
         result["submitted_native_outputs"] = compare_native(args.compare_native, trees, ordered, original, ledger)
     if args.source_zip:
