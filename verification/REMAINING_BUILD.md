@@ -1,5 +1,11 @@
 # Remaining build roadmap
 
+## DEV57 · renewed counterparts and current-source replay
+
+The [DEV57 verification record](DEV57_VERIFICATION.md) reports seven regenerated witnesses with separate arithmetic review, 175 passing renewed counterparts, all 50 intended refusal reasons, and a distinct native compatibility profile with 272 strict-warning passes. The source inventory, original-campaign census and new programme reference table are separately bound. N31's restored module passed all 35 tests after its bounded-handshake repair. The original owner-bound tests and earlier receipts remain unchanged.
+
+Remaining work: qualify the 11 Linux host identities on a suitable host; decide whether to adopt the renewed witness and compatibility profiles as new runtime defaults; renew the remaining N21/N22 premises and review conditional integration. The four immutable-owner comparisons retain their exact recorded source differences. Mathematical edition admission, general numerical enclosures, performance, scientific evaluation, final manuscript qualification and independent acceptance retain their separate requirements. All 74 programme requirements remain open; the narrower engineering results do not authorize a final release.
+
 ## DEV56 · next qualification work
 
 Use [DEV56](DEV56_VERIFICATION.md) and the candidate runtime artifact for current counts. Preserve 39 historical source comparisons, issue separately reviewed current-source evidence, exercise the 11 Linux checks on a suitable host and resolve the 45 strict-warning outcomes. Recheck the exact reasons for the [50 expected-error passes](DEV56_OWNER.md). Follow the [edition review](DEV56_EDITION_REVIEW.md) before adopting proof changes. Earlier milestones below retain their original counts.

@@ -1,6 +1,6 @@
 """N31 synthetic-only source/worker governance tests. Public test keys: NOT real auth."""
 from __future__ import annotations
-import copy,hashlib,json,os,signal,sqlite3,subprocess,sys,time
+import copy,hashlib,json,os,selectors,signal,sqlite3,subprocess,sys,time
 from pathlib import Path
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -233,6 +233,26 @@ def test_source_signature_rehash_attack_refused(governed):
     with pytest.raises((g.Corrupt,g.Refusal)):governed.verify()
 
 
+def _wait_for_uncommitted(stream, timeout=10.0):
+    """Read the small readiness marker with one deadline, including partial lines."""
+    deadline = time.monotonic() + timeout
+    received = b''
+    with selectors.DefaultSelector() as selector:
+        selector.register(stream, selectors.EVENT_READ)
+        while b'\n' not in received:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not selector.select(remaining):
+                raise TimeoutError('WAL writer did not reach its uncommitted handshake')
+            part = os.read(stream.fileno(), 64 - len(received))
+            if not part:
+                raise RuntimeError('WAL writer exited before its uncommitted handshake')
+            received += part
+            if len(received) >= 64 and b'\n' not in received:
+                raise RuntimeError('WAL writer handshake exceeded its size bound')
+    if received != b'UNCOMMITTED\n':
+        raise RuntimeError('WAL writer returned an unexpected handshake')
+
+
 def test_wal_uncommitted_process_kill_keeps_previous_head(governed):
     old=governed.anchor()
     code='import sqlite3,sys,time; c=sqlite3.connect(sys.argv[1],isolation_level=None); c.execute("PRAGMA journal_mode=WAL"); c.execute("BEGIN IMMEDIATE"); c.execute("UPDATE n31_governance_meta SET head=? WHERE id=1",("0"*64,)); print("UNCOMMITTED",flush=True);time.sleep(30)'
@@ -240,7 +260,7 @@ def test_wal_uncommitted_process_kill_keeps_previous_head(governed):
     with subprocess.Popen([sys.executable, '-c', code, str(governed.journal.path)],
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as child:
         try:
-            assert child.stdout.readline().strip()=='UNCOMMITTED'
+            _wait_for_uncommitted(child.stdout)
         finally:
             if child.poll() is None:
                 child.kill()

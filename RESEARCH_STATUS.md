@@ -1,5 +1,13 @@
 # Research status
 
+## DEV57 current-source renewal and regression integrity
+
+[DEV57](verification/DEV57_VERIFICATION.md) generated seven new finite numerical witnesses and separately recomputed their arithmetic checks. All 175 unchanged test bodies passed on the derived witness tree. All 50 previously intercepted expected-error cases reached their predeclared intended rejection reason; all 35 original common-owner refusals have separately passing renewed counterparts. These results add zero passes to the unchanged historical campaign. N23 retains its historical N21/N22 premises.
+
+The [separate native profile](verification/DEV57_NATIVE.md) passes 272 tests under warnings-as-errors and matches measured outputs on nine tracker sequences and four images. Its original admission locks continue to reject the derived dependency bytes. The two current project-test changes bound N31's readiness handshake and assert the deliberate duplicate-ZIP warning. Production solver code is unchanged.
+
+The [fresh regression export](verification/evidence/DEV57_REGRESSION.json) joins the public sweep, restored fixtures, custody, legacy and native contexts by exact identity. Local observations cover 7,960 distinct original-campaign passes; the 18 guest cases require this candidate's hosted source-bound receipts. Four immutable-owner comparisons and all 11 host obligations remain unpassed. The bare full sweep and current-source legacy suite retain their failure status. All 74 independent qualification requirements remain open and full release remains denied.
+
 ## DEV56 integrated verification · 13 December 2026
 
 [DEV56](verification/DEV56_VERIFICATION.md) exercised all 458 previously input-blocked cases. The local ledger records 7,960 distinct passes, including 45 that require the ordinary warning policy. The 18 guest cases require the run for this revision. The [source audit](verification/DEV56_OWNER.md) identifies 35 current refusals and a separate group of 50 passing controls with uncertain rejection reasons. The [partition results](verification/DEV56_LEAN.md) remain conditional. Scientific acceptance and release remain open.

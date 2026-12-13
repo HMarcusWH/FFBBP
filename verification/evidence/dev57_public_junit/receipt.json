@@ -1,0 +1,45 @@
+{
+  "exports": [
+    {
+      "derived": "01-tests.xml",
+      "derived_sha256": "827feb7b2ca292d7de5b4e88b8429e98be77385b966ef22b68203c535306727c",
+      "identities": 40,
+      "identity_outcome_sha256": "3b3319404b6e02144baf35bb0b1840fdb2535af18e0624b272863c0d5d596acb",
+      "original": "dev56_custody/tests.xml",
+      "original_sha256": "226b48a5b292dd3abbb1a9d7ce796d0fd700f7fe70ecd34e1dfd1a059bc8f998",
+      "outcomes": {
+        "passed": 40
+      }
+    },
+    {
+      "derived": "02-tests.test_b017_native_beta_gamma_n17.xml",
+      "derived_sha256": "ea09e82897b267e4db92086ea5494fc014c50b352a4c41dc9d95c0d7e0c51846",
+      "identities": 24,
+      "identity_outcome_sha256": "d1f938789c010cfaa90c359da1fad4855cca3da950ab8029b248d87b7404cc98",
+      "original": "dev56_profiles/n17/tests.test_b017_native_beta_gamma_n17.xml",
+      "original_sha256": "ce6eb10f8be95ddf271aeefa03e1ddbc64d0f448ab146959897f5ea3ef960290",
+      "outcomes": {
+        "error": 5,
+        "passed": 19
+      }
+    },
+    {
+      "derived": "03-tests.test_u06_gp_graph_contract.xml",
+      "derived_sha256": "2c8b84ea307a124a80da5a78ac19ce4d0c872a07b068c5c553bbd20b6aa7e2fc",
+      "identities": 23,
+      "identity_outcome_sha256": "2edfd86ff56be104ba3d06e3cc90da88c6feae24ad62036ba3d6f38732ec722c",
+      "original": "dev56_profiles/u06/tests.test_u06_gp_graph_contract.xml",
+      "original_sha256": "a543a2d83d6ac5ce20c1359272759405894067dd0fd1e2c84f06409e8b6b969a",
+      "outcomes": {
+        "passed": 23
+      }
+    }
+  ],
+  "historical_originals_retained": true,
+  "new_test_executions": 0,
+  "only_content_transformation": "testsuite hostname -> research-host",
+  "process_exit_codes_independently_observed": false,
+  "schema": "FFBBP_DEV57_PUBLIC_JUNIT_DERIVATION_1",
+  "scope": "Verifies saved identity/outcome consistency; original runs remain recorded evidence.",
+  "source_state_independently_observed": false
+}

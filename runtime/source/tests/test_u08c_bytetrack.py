@@ -261,7 +261,11 @@ def test_stage_checks_members_beyond_archive_digest(tmp_path,case):
             if j==0 and case=='symlink':i.external_attr=(0o120777<<16)
             dst.writestr(i,raw)
         if case=='extra':dst.writestr('extra.py',b'x')
-        if case=='duplicate':dst.writestr(src.namelist()[0],src.read(src.namelist()[0]))
+        if case=='duplicate':
+            # The duplicate is deliberate fixture construction. Assert its exact
+            # warning so -W error still reaches the independent staging refusal.
+            with pytest.warns(UserWarning,match="^Duplicate name: 'bbox/LICENSE'$"):
+                dst.writestr(src.namelist()[0],src.read(src.namelist()[0]))
         if case=='unsafe':
             dst.writestr('../escape',b'x');lock['root_manifests']['..']={'escape':hashlib.sha256(b'x').hexdigest()}
     lock['runtime_archive_sha256']=hashlib.sha256(new.read_bytes()).hexdigest()

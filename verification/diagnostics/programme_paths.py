@@ -11,8 +11,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 BASE = 'cfbc8f1d97afbcebbee5d27aaf399d2922f793f0'
 PROGRAMME = '0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620'
-# The DEV53 and DEV54 tables remain dated records. New source bytes get a new table.
-TABLE = ROOT / 'verification/register/PROGRAMME_PUBLIC_PATHS_DEV56.csv'
+# Earlier tables remain dated records. New source bytes get a new table.
+TABLE = ROOT / 'verification/register/PROGRAMME_PUBLIC_PATHS_DEV57.csv'
 
 
 def sha(data):
@@ -70,7 +70,7 @@ def reconcile(plan, *, dev54=False):
     previous = json.loads(base)['files']
     if dev54:
         # Historical assessment only. The default invocation still hashes
-        # every live path and compares the separate DEV56 reference table.
+        # every live path and compares the separate DEV57 reference table.
         raw = subprocess.check_output(['git', '--no-replace-objects', 'show',
                                        '010bb7e5e43f23f637b4f5745ad1ce1e9166e1e4:runtime/PUBLIC_MANIFEST.json'],
                                       cwd=ROOT)
