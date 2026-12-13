@@ -1,0 +1,158 @@
+{
+  "archive_sha256": "401847b5940fbd489b33d02c4635ee6f42828cba9f86719dc2847ed1b274672e",
+  "baseline_source_sha256": "cf02ebd5177b86277ca54ad7b6cd33a23d0d3f5b47e87ca74254d92d04da6416",
+  "changed_test_files": [
+    "tests/test_n31_governed_worker.py",
+    "tests/test_u08c_bytetrack.py"
+  ],
+  "exporter_sha256": "005d754c0441b4ff860d8a2e29675b85bde1530d80527f2b44901e06c622bccc",
+  "independent_acceptance": false,
+  "members": {
+    "custody.json": "b86a9e0b84799f725cf333f310ba2e2300ab20b066dcc1e6cae087ff8d5d9fb5",
+    "public.json": "4d47f90eb2f80b8e10114eca115fbb95b32fdfae87395cbeec59488c9f6b59eb",
+    "restored.json": "4a2ca62b10140fe616b115a229c6789609a99830c30042fb1841107b428f2e77",
+    "u06.json": "216b6593f388458dc8619e03fe3b0b859c817713b6115a82e64626040f9b29e0"
+  },
+  "observation_basis": "Fresh local processes. Public export checks recorded outcomes and identity accounting; it does not rerun tests.",
+  "production_source_unchanged": true,
+  "raw_logs_published": false,
+  "reconciliation": {
+    "additional_current_test_observations": {
+      "count": 36,
+      "qualified_outcomes": {
+        "passed": 13,
+        "skipped": 22
+      },
+      "unqualified_observations": 1
+    },
+    "all_original_suites_passed": false,
+    "baseline_source_sha256": "cf02ebd5177b86277ca54ad7b6cd33a23d0d3f5b47e87ca74254d92d04da6416",
+    "changed_test_files": [
+      "tests/test_n31_governed_worker.py",
+      "tests/test_u08c_bytetrack.py"
+    ],
+    "disjoint_contributions": {
+      "custody": 40,
+      "gp": 2,
+      "legacy_individual": 107,
+      "native_original_dependencies": 69,
+      "public_sweep": 7413,
+      "restored_modules": 329
+    },
+    "frozen_identities": 8028,
+    "guest_verification": null,
+    "host_qualified": false,
+    "independent_acceptance": false,
+    "individual_original_campaign_passes": 7960,
+    "legacy_suite": "FAIL",
+    "native_compatibility_strict_passes": 272,
+    "native_default_runtime_admission": false,
+    "original_expected_error_passes_with_prior_source_refusal": 50,
+    "production_source_unchanged": true,
+    "public_sweep_all_passed": false,
+    "release_authorized": false,
+    "remaining": {
+      "common_owner": [
+        "tests.test_b017_native_beta_gamma_n17::test_20_expected_scalar_cases_proved",
+        "tests.test_b017_native_beta_gamma_n17::test_source_poisson_bounded_three_values",
+        "tests.test_b017_native_emission_n20::test_frozen_native_emission_inside_new_scoped_ceiling[case-001]",
+        "tests.test_b017_n23_issued_ideal::test_frozen_cert_reproduces",
+        "tests.test_b017_native_population_n18::test_independent_review",
+        "tests.test_b017_native_population_n18::test_no_survival_birth_support_mislabeled",
+        "tests.test_b017_n23_issued_ideal::test_independent_different_algorithm",
+        "tests.test_b017_native_exp15::test_replay_byte_identical_to_frozen_release",
+        "tests.test_b017_native_beta_gamma_n17::test_producer_output_byte_replay",
+        "tests.test_b017_native_emission_n20::test_frozen_native_emission_inside_new_scoped_ceiling[case-003]",
+        "tests.test_b017_native_population_n18::test_source_certificate_byte_replay",
+        "tests.test_b017_native_exp15::test_all_rows_have_proved_rational_rate_enclosure",
+        "tests.test_b017_native_emission_n20::test_case_sha_and_source_root_locked",
+        "tests.test_b017_native_exp15::test_bound_magnitude_and_no_continuum_promotion",
+        "tests.test_b017_native_emission_n20::test_full_N15_rate_table_locked",
+        "tests.test_b017_native_population_n18::test_expected_complete_source_support",
+        "tests.test_b017_native_beta_n16::test_independent_20_node_reviewer_passes",
+        "tests.test_b017_native_population_n18::test_source_parent_universe_matches_independent",
+        "tests.test_b017_native_emission_n20::test_independent_proved_pi_and_gaussian_catalog",
+        "tests.test_b017_native_emission_n20::test_complete_q2_weight_closure",
+        "tests.test_b017_native_beta_n16::test_all_axis_node_counts",
+        "tests.test_b017_native_emission_n20::test_common_epoch0_and_opportunity_nonalias",
+        "tests.test_b017_native_transition_n19::test_exact_producer_replay_byte_identity",
+        "tests.test_b017_native_transition_n19::test_source_parent_is_still_frozen",
+        "tests.test_b017_native_exp15::test_parent_source_lock_and_both_cases",
+        "tests.test_b017_native_population_n18::test_math_scope_gates",
+        "tests.test_b017_native_population_n18::test_all_original_pop_rows_positive_and_defects_visible",
+        "tests.test_b017_native_beta_gamma_n17::test_verified_certificates_have_typed_scope",
+        "tests.test_b017_native_beta_gamma_n17::test_independent_review_passed",
+        "tests.test_b017_native_beta_n16::test_parent_propagation_and_shape_rounding",
+        "tests.test_b017_native_beta_n16::test_canonical_evidence_reproduces",
+        "tests.test_b017_native_transition_n19::test_independent_review_complete_byte_identity",
+        "tests.test_b017_native_emission_n20::test_frozen_native_emission_inside_new_scoped_ceiling[case-002]",
+        "tests.test_b017_native_population_n18::test_not_represented_as_group_kernel_or_observation",
+        "tests.test_b017_native_exp15::test_independent_MPFR_reviewer_recomputes_finite_universe"
+      ],
+      "linux_host": [
+        "tests.test_n32_local_boundary::test_kernel_address_space_enforcement",
+        "tests.test_n32_local_boundary::test_kernel_fsize_limit_enforcement",
+        "tests.test_p1_n29_owner_integration::test_real_N33_worker_to_N34_commit_under_P1_contract",
+        "tests.test_n34_atomic_commit::test_actual_n33_namespaced_worker_to_n34_atomic_commit",
+        "tests.test_n32_local_boundary::test_kernel_rejects_access_to_root_secret_and_journal",
+        "tests.test_n32_local_boundary::test_kernel_cpu_limit_enforcement",
+        "tests.test_n32_local_boundary::test_real_unprivileged_uid_and_no_new_privileges",
+        "tests.test_n33_namespace_broker::test_fail_closed_unavailable_namespace_launcher",
+        "tests.test_n33_namespace_broker::test_actual_network_namespace_seccomp_and_protected_key",
+        "r92.tests.test_r92_process.Process::test_09_actual_kernel_cgroup_refuses_non_delegated_host",
+        "tests.test_n32_local_boundary::test_killed_worker_wall_budget"
+      ],
+      "numerical_guests": [
+        "tests.test_e7_e3g_d18_initial_pair_extinct::test_independent_gauss_jacobi_inside_rational_enclosure",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-003]",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-004]",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-005]",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-002]",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-007]",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-008]",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-003]",
+        "tests.test_e7_s8_e_frozen_study::test_all_seven_frozen_artifacts_replay_byte_identical",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-008]",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-002]",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-006]",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-001]",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-006]",
+        "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[case-004]",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-005]",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-001]",
+        "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[case-007]"
+      ],
+      "other_owner": [
+        "tests.test_u01_branch_integration::test_all_62_product_additions_are_exact_and_conflict_is_explicit",
+        "r92.tests.test_r92.R92::test_01_parent_2911_immutable",
+        "tests.test_u01_branch_integration::test_canonical_backlog_acceptance_and_release_guard_are_unchanged",
+        "tests.test_u01_branch_integration::test_all_2724_mathematical_source_paths_are_unchanged"
+      ]
+    },
+    "remaining_counts": {
+      "common_owner": 35,
+      "linux_host": 11,
+      "numerical_guests": 18,
+      "other_owner": 4
+    },
+    "renewed_counterpart_results": {
+      "N23_historical_N21_N22_dependencies_renewed": false,
+      "derived_counterparts_passed": 175,
+      "full_numerical_recomputation_performed_by_this_check": false,
+      "historical_ledger_additional_passes": 0,
+      "independent_scientific_acceptance": false,
+      "intended_rejection_reasons_checked": 50,
+      "numerical_pairs": 7,
+      "owner_refusal_counterparts_passed": 35,
+      "release_authorized": false,
+      "status": "PASS_SAVED_DERIVATION_AND_RECEIPTS"
+    },
+    "schema": "FFBBP_DEV57_CURRENT_CENSUS_V1",
+    "source_files": 1690,
+    "source_sha256": "8eaf93484a791bf4f91ee2bf7c092dc1376213797fc98c97a24afa42ac828be0"
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_DEV57_REGRESSION_EXPORT_V1",
+  "source_files": 1690,
+  "source_sha256": "8eaf93484a791bf4f91ee2bf7c092dc1376213797fc98c97a24afa42ac828be0"
+}
