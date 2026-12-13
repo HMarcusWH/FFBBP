@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=70", "wheel"]
+requires = ["setuptools>=70.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ffbbp-runtime"
-version = "2.0.0.post2.dev53+build20261213"
+version = "2.0.0.post2.dev54+build20261213"
 description = "FFBBP synthetic research reference runtime"
 requires-python = ">=3.11"
 dependencies = [
@@ -36,8 +36,11 @@ packages = [
 
 [tool.setuptools.cmdclass]
 build_py = "wheel_build.RuntimeBuild"
+bdist_wheel = "wheel_build.RuntimeWheel"
+sdist = "wheel_build.RuntimeSdist"
 
 [tool.setuptools.package-data]
+scripts = ["p1_c4b_cgroup_entry.sh"]
 ffbbp = ["r90_native_contract.json"]
 "ffbbp._assets.frozen" = ["FFBBP_B16_JANOSSY_MPFR256_LOCAL_VERIFIED_2026-10-11.zip"]
 "ffbbp._assets.records" = ["science_r83_fixture.json", "R88_FROZEN_PROTOCOL.json"]

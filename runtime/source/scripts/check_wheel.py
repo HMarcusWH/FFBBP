@@ -1,4 +1,4 @@
-"""Build the private wheel offline and exercise it from an isolated Python environment.
+"""Build the research wheel offline and exercise it from an isolated Python environment.
 
 No archive, signing key, editable install, source checkout or network appears on
 the target interpreter's import path. All build inputs are copied into scratch.
@@ -26,7 +26,8 @@ from packaging.utils import canonicalize_name
 SOURCE = Path(__file__).resolve().parents[1]
 ROOT = SOURCE.parent
 ENV = {key: value for key, value in os.environ.items()
-       if key in {'TMPDIR', 'PATH', 'LANG', 'LC_ALL', 'SYSTEMROOT'}}
+       if key in {'TMPDIR', 'PATH', 'LANG', 'LC_ALL', 'SYSTEMROOT',
+                  'OPENBLAS_CORETYPE', 'NPY_DISABLE_CPU_FEATURES', 'MKL_CBWR'}}
 ENV.update(PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1',
            OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
            PIP_NO_INDEX='1', PIP_DISABLE_PIP_VERSION_CHECK='1',
@@ -114,7 +115,7 @@ def build(scratch):
                  'frozen', 'scripts', 'tools'):
         shutil.copytree(SOURCE/name, directory/name,
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-    for name in ('pyproject.toml', 'MANIFEST.in', 'wheel_build.py'):
+    for name in ('pyproject.toml', 'MANIFEST.in', 'wheel_build.py', 'setup.cfg'):
         shutil.copyfile(SOURCE/name, directory/name)
     run(scratch, sys.executable, '-I', '-B', '-m', 'pip', 'wheel', '--no-index',
         '--no-deps', '--no-build-isolation', '--no-cache-dir', '--wheel-dir', scratch,
@@ -139,6 +140,7 @@ def build(scratch):
 
 PROBE = r"""
 import sys,json,tempfile,importlib.metadata as md
+import ctypes,os,platform
 from pathlib import Path
 import ffbbp
 from ffbbp import cli
@@ -184,7 +186,26 @@ batch=evaluate_hypotheses(model,epochs,[Hypothesis(dyn.Kernel(),6,particles=8)],
 if batch['target_evaluations']!=64 or len(advance_selection.designs())!=3:
     raise ValueError('incomplete installed batch or sampler')
 
-print(json.dumps({'version':ffbbp.__version__,'R92_profiles':6,'adapter_contracts':5,
+import numpy as np
+import scipy
+import scipy.special
+
+def blas_core(package, suffix):
+    directory = Path(package.__file__).resolve().parent.parent / (package.__name__ + '.libs')
+    libraries = list(directory.glob('*openblas*.so*'))
+    if len(libraries) != 1:
+        return {'observed': False, 'reason': 'Linux OpenBLAS library not uniquely identifiable'}
+    function = getattr(ctypes.CDLL(str(libraries[0])), 'scipy_openblas_get_corename' + suffix)
+    function.restype = ctypes.c_char_p
+    return {'observed': True, 'core': function().decode('ascii')}
+
+functions = np.lib.introspect.opt_func_info(func_name='^(exp|log)$', signature='float64')
+arithmetic = {'python':platform.python_version(), 'machine':platform.machine(),
+              'libc':list(platform.libc_ver()), 'numpy':np.__version__, 'scipy':scipy.__version__,
+              'numpy_blas':blas_core(np, '64_'), 'scipy_blas':blas_core(scipy, ''),
+              'float64':{name:functions[name]['dd']['current'] for name in ('exp','log')},
+              'selectors':{key:os.environ.get(key) for key in ('OPENBLAS_CORETYPE','NPY_DISABLE_CPU_FEATURES','MKL_CBWR')}}
+print(json.dumps({'arithmetic_profile':arithmetic,'version':ffbbp.__version__,'R92_profiles':6,'adapter_contracts':5,
                   'R93_policy_checked':True,'C2_frozen_anchors_checked':True,
                   'B16_members_checked':True,'checkpoint_parity':True,'hypotheses_checked':True,'synthetic_dynamic_smoke':True,
                   'lazy_numerical_imports':True,'full_release_authorized':False}))

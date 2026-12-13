@@ -1,0 +1,347 @@
+{
+  "historical_r81_mathematical_owner_unchanged": true,
+  "independent_host_qualification": false,
+  "numerical_profile": {
+    "MKL_NUM_THREADS": "1",
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_CORETYPE": "Haswell",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "original_cases": [
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_full_eight_generation_journey"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[False-after_intent]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[False-after_source]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[False-after_prepare]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[False-after_native_commit]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[False-before_settlement]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[True-after_intent]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[True-after_source]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[True-after_prepare]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[True-after_native_commit]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_crash_boundary_recovery_exact_once[True-before_settlement]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_cancellation_retains_native_evidence_without_claim[after_intent]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_cancellation_retains_native_evidence_without_claim[after_source]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_cancellation_retains_native_evidence_without_claim[after_prepare]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_cancellation_retains_native_evidence_without_claim[after_native_commit]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_idempotent_create_and_request"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_wrong_prepared_output_cannot_commit"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_native_commit_not_bound_to_pending_request_quarantined"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_actual_coordinator_process_exit_after_native_commit"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_admission_refusals[real_source]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_admission_refusals[wrong_profile]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_admission_refusals[root_alias]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_admission_refusals[too_many_h]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_admission_refusals[wrong_clock]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_legacy_root_not_silently_migrated"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_private_root_required"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_owner_symlink_refused"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_concurrency_fence"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_cancel_before_first_run"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_pending_payload_tamper_refused"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_wsgi_auth_and_remote_refusal[bad-127.0.0.1]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_wsgi_auth_and_remote_refusal[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-10.0.0.1]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_wsgi_auth_and_remote_refusal[-127.0.0.1]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_wsgi_real_service_run"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_unknown_wsgi_route_not_callable"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_strict_json[{\"x\":1,\"x\":2}]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_strict_json[{\"x\":NaN}]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_strict_json[{\"x\":Infinity}]"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_local_audit_tamper_refused"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_same_key_receipt_is_explicitly_historical_after_cancel"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_cross_job_request_key_refused"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_worker_output_retains_tilt_not_only_moments"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_foreign_database_not_modified_on_open"
+    },
+    {
+      "classname": "tests.test_u04_current_service",
+      "name": "test_actual_loopback_http_bearer_and_owner"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_native_owner_registration_is_idempotent_across_restart[P1P2_R80_JOINT_HGCO_CONTINUOUS_FIELD_POISSON_TILT_SYNTHETIC]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_native_owner_registration_is_idempotent_across_restart[U07_FINITE_CELL_CO_SHARED_GAUSSIAN_V1]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_actual_native_commit_idempotency_and_no_other_posterior[P1P2_R80_JOINT_HGCO_CONTINUOUS_FIELD_POISSON_TILT_SYNTHETIC]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_actual_native_commit_idempotency_and_no_other_posterior[U07_FINITE_CELL_CO_SHARED_GAUSSIAN_V1]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_both_profiles_coexist_no_profile_or_token_confusion"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_token_wrapper_substitution_rejected[route_id]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_token_wrapper_substitution_rejected[profile_id]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_token_wrapper_substitution_rejected[kind]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_token_wrapper_substitution_rejected[native_digest]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_token_wrapper_substitution_rejected[programme_release]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_token_wrapper_substitution_rejected[production_authorized]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_wrong_request_type_and_unknown_fields_are_refused"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_create_key_does_not_allow_rebinding_model_or_profile"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_keys_refused[../escape]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_keys_refused[]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_keys_refused[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_keys_refused[a\\n]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_keys_refused[False]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_routes_refused[../../outside]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_routes_refused[route-xyz]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_routes_refused[]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_invalid_routes_refused[False]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_foreign_catalog_private_root_and_symlink_refused"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_catalog_native_owner_binding_is_checked"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_real_process_death_registration_retry[P1P2_R80_JOINT_HGCO_CONTINUOUS_FIELD_POISSON_TILT_SYNTHETIC-after_catalog_intent]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_real_process_death_registration_retry[P1P2_R80_JOINT_HGCO_CONTINUOUS_FIELD_POISSON_TILT_SYNTHETIC-after_native_admission]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_real_process_death_registration_retry[U07_FINITE_CELL_CO_SHARED_GAUSSIAN_V1-after_catalog_intent]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_real_process_death_registration_retry[U07_FINITE_CELL_CO_SHARED_GAUSSIAN_V1-after_native_admission]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_lost_response_after_actual_native_commit_replays_once[P1P2_R80_JOINT_HGCO_CONTINUOUS_FIELD_POISSON_TILT_SYNTHETIC]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_lost_response_after_actual_native_commit_replays_once[U07_FINITE_CELL_CO_SHARED_GAUSSIAN_V1]"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_co_pending_recovery_cancel_and_stale_fence"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_r8_cancel_is_job_level_and_not_reinterpreted"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_loopback_input_guards"
+    },
+    {
+      "classname": "tests.test_u08b_profile_broker",
+      "name": "test_real_http_co_journey_with_full_export"
+    }
+  ],
+  "original_prepared_posterior_byte_equality_preserved": true,
+  "raw_evidence_sha256": {
+    "dev54-worker-profile.log": "65592afb6d800473c96b814e19ba4d8aa12a63e97cdda89f93709ad38679301c",
+    "dev54-worker-profile.xml": "5c630107e8da1ac3f000864870ad260005294c2a542d232cf7401141b6c30f48"
+  },
+  "release": "DENY_FULL_RELEASE",
+  "schema": "DEV54_PREPARE_WORKER_NUMERICAL_PROFILE_V1",
+  "source_sha256": {
+    "runtime/source/ffbbp/p1p2_r81_transaction.py": "41f3d926fc933649b3a3f97dedef6ba557f6bd72bddbe0fd13efab8e60e08f04",
+    "runtime/source/ffbbp/u04_service.py": "20decafb589103ea579b6e129febe82fd04b8685a464cdfce325ec9e01d23e00",
+    "runtime/source/scripts/u04_prepare_worker.py": "95c32dd43a4c4b9809a92f219e3c876f5bdd4fd865c07cb201e6fc1acdcb190f",
+    "runtime/source/tests/test_u04_current_service.py": "23a80bed861524aef85107c1098c5887ffd2cc5a9960b722165b0801a0f8877b",
+    "runtime/source/tests/test_u08b_profile_broker.py": "05206e6ad5bf6c2e9b14ad7418428cd79f86078dc5d30d143d91ef735451cbca",
+    "verification/diagnostics/test_dev54_worker_profile.py": "6e2ca245e28a880e944e636c616901adf386ffe10376e5c142b9427c0e85244f"
+  },
+  "test_results": {
+    "environment_control_tests": 2,
+    "errors": 0,
+    "failed": 0,
+    "passed": 78,
+    "skipped": 0
+  }
+}

@@ -11,7 +11,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 BASE = 'cfbc8f1d97afbcebbee5d27aaf399d2922f793f0'
 PROGRAMME = '0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620'
-TABLE = ROOT / 'verification/register/PROGRAMME_PUBLIC_PATHS.csv'
+# The DEV53 table remains a dated record. New source bytes get a new table.
+TABLE = ROOT / 'verification/register/PROGRAMME_PUBLIC_PATHS_DEV54.csv'
 
 
 def sha(data):

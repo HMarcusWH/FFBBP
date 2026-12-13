@@ -142,7 +142,9 @@ def test_simulated_kernel_counter_rollback_refused(service):
 
 def test_simulated_invalid_hint_never_creates_posterior(service,tmp_path):
     j,g=setup_grant(service)
-    fake=tmp_path/'wrong_hint.py';fake.write_text('import json; print(json.dumps({"bogus":"ok"}))\n')
+    # Reach the hint stage deterministically: a worker that exits before reading
+    # its grant is correctly refused earlier by the supervisor.
+    fake=tmp_path/'wrong_hint.py';fake.write_text('import json,sys; json.loads(sys.stdin.readline()); print(json.dumps({"bogus":"ok"}))\n')
     service.worker_script=fake
     with pytest.raises(Refusal,match='HINT'):
         service._launch(g,j,'HG_INIT',0,time.time_ns()+20_000_000_000)

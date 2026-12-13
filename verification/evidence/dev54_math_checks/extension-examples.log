@@ -1,0 +1,17 @@
+test_common_likelihood_odds_and_variance (__main__.ExactChecks.test_common_likelihood_odds_and_variance) ... ok
+test_discarded_mass_transport (__main__.ExactChecks.test_discarded_mass_transport) ... ok
+test_empirical_tails (__main__.ExactChecks.test_empirical_tails) ... ok
+test_equal_means (__main__.ExactChecks.test_equal_means) ... ok
+test_finite_centered_energy (__main__.ExactChecks.test_finite_centered_energy) ... ok
+test_identifiability_after_summary (__main__.ExactChecks.test_identifiability_after_summary) ... ok
+test_sample_threshold (__main__.ExactChecks.test_sample_threshold) ... ok
+test_stationarity_nonconsecutive_and_repeated_times (__main__.ExactChecks.test_stationarity_nonconsecutive_and_repeated_times) ... ok
+test_two_horizons_and_separation (__main__.ExactChecks.test_two_horizons_and_separation) ... ok
+test_two_point_obstruction (__main__.ExactChecks.test_two_point_obstruction) ... ok
+test_weight_perturbation (__main__.ExactChecks.test_weight_perturbation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.139s
+
+OK
+Source and expected reports matched. Lean compilation was not requested.

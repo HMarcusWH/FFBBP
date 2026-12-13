@@ -1,14 +1,18 @@
 # Remaining build roadmap
 
-## Research runtime · 13 December 2026
+## Current engineering and qualification · 13 December 2026
 
-Use the [PR #56 verification record](PR56_RUNTIME.md) for the public checkout. Check the exact numerical receipts on the revision under review, preserve the separate R6 and R93 results, and track release approval independently. All 74 programme decisions remain open. Model provenance, independent custody, host qualification and prospective scientific evaluation require external evidence.
+The [DEV54 candidate record](DEV54_VERIFICATION.md) contains the verified implementation and distribution results, the complete incomplete-outcome ledger, and the engineering merge versus final-release recommendation. Use its [source-sweep classification](DEV54_SWEEP.md) to identify the original inputs and numerical profiles still needed; the historical 8,028-case count is not a current full pass.
 
-Two edge cases in the frozen `ffbbp/common.py` helpers need a versioned repair. Reject a nonfinite normalization total and require a numeric, non-boolean timeout. The journal hashes this module as part of its owner identity. Keep the old journal and its replay available when introducing a new owner.
+The [DEV54 plan](DEV54_PLAN.md) collects the active implementation work in one PR. The [current programme assessment](DEV54_PROGRAMME.md) accounts for all 74 requirements, with each engineering change and remaining qualification criterion linked separately. The historical programme and its old failure totals are preserved.
 
-## Public mathematics · 12 December 2026
+The normalization-overflow and boolean-timeout defects previously listed here were repaired in [DEV53](DEV53_REPAIRS.md), merged in [PR #57](https://github.com/HMarcusWH/FFBBP/pull/57). The final runtime run passed all 18 strict cases and reconciliation. The original owner and its records remain available. These are completed repairs, not current backlog items.
 
-[PR #55](https://github.com/HMarcusWH/FFBBP/pull/55) completed the [hosted checks and offline recovery](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745). The [current inventory](../RESEARCH_STATUS.md) and [recovery procedure](BATCH12_50_RECOVERY.md) cover both proof histories and six original captures.
+DEV54 covers epoch-output publication, native GP/graph correctness, exact finite error transport, recovered synthetic fixtures, reproducible packages, dependency inventories and broader regression accounting. Its [architecture](../docs/CURRENT_ARCHITECTURE.md) and verification records state the supported scope. General continuous numerical certification, independently controlled host reproduction, licensed portfolio inputs, prospective scientific evaluation, complete final manuscript qualification and rights decisions remain open where specified by the programme.
+
+## Public mathematics
+
+All five [mathematics jobs on merged main](https://github.com/HMarcusWH/FFBBP/actions/runs/49114321729) passed after PR #57. The [current inventory](../RESEARCH_STATUS.md) and [recovery procedure](BATCH12_50_RECOVERY.md) cover both proof histories and six original captures. The strict library, analytical track and frozen edition retain their current classifications.
 
 ### Remaining decisions for a new edition
 

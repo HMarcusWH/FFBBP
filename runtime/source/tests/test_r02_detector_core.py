@@ -66,7 +66,11 @@ def test_symlink_refuses(picture,lock,tmp_path):
 
 @pytest.mark.parametrize('mode',['RGBA','P','I'])
 def test_unsupported_image_mode(mode,lock,tmp_path):
- p=tmp_path/'bad.png';Image.new(mode,(4,3)).save(p);r=ImageRequest('bad',hashlib.sha256(p.read_bytes()).hexdigest(),4,3)
+ p=tmp_path/'bad.png';image=Image.new(mode,(4,3))
+ # Pillow 13 no longer implicitly converts mode I when saving a PNG. Keep
+ # the same unsupported integer-image refusal, with explicit PNG encoding.
+ if mode=='I':image=image.convert('I;16')
+ image.save(p);r=ImageRequest('bad',hashlib.sha256(p.read_bytes()).hexdigest(),4,3)
  with pytest.raises(Refusal,match='MODE'):decode_image(p,r,lock)
 
 def test_gray_is_explicit_rgb(lock,tmp_path):

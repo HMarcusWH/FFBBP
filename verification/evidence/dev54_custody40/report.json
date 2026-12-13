@@ -1,0 +1,63 @@
+{
+  "collected": 40,
+  "command": [
+    "/workspace/scratch/0b3aa0e37f20/ffbbp-extended-env/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "-p",
+    "dev54_collection_plugin",
+    "--rootdir=.",
+    "--tb=short",
+    "-q",
+    "--junitxml=<evidence>/tests.xml",
+    "--basetemp=<disposable-stage>/pytest-temp",
+    "r93_overlay/tests/test_r93_custody.py",
+    "-W",
+    "error"
+  ],
+  "context": "Isolated current source, exact unmodified custody test body, two original fixture files; ephemeral journals and signing keys destroyed with temporary test tree.",
+  "counts": {
+    "passed": 40
+  },
+  "cryptography_version": "50.0.0",
+  "evidence_sha256": {
+    "collection.json": "1d995bc3b793bca04119dbc1bac1c79ef2eceed5780f3a53ad9c6491339bf012",
+    "identities.json": "b11039378477dbe0c151687bfd3db2855e1580331bfa27bcae179e34fc239048",
+    "invocation.py": "764c98eb0808e03b68a13e6ad3ad4a22639b2cd1bddb4072a14bd8f8b3753adf",
+    "pytest.log": "597704a85852115eeb38412ff69c75b1c9560cc0775ab6f3aaa060e10b0b046b",
+    "source-manifest.json": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c",
+    "tests.xml": "65d43a700822a2e48b8c2b833d74605b646b0459cecc09c7a795b8ce1d8fe6e4"
+  },
+  "executed": 40,
+  "exit_code": 0,
+  "fixture_sha256": {
+    "runtime/regression/legacy/fixtures/r90/external/r83/fixtures/R83_SYNTHETIC_JOINT_LAW.json": "6d718479be001922d1c735861f060ce2903f24b500442dbeb6ad1fbf98610309",
+    "runtime/regression/legacy/fixtures/r90/external/r88/fixtures/R88_FROZEN_PROTOCOL.json": "6211ffbabc14822d4d72392acbbf7a58f46cff4b280d376b7bffd4785cb43449"
+  },
+  "host_qualification": false,
+  "independent_acceptance": false,
+  "invocation_script_evidence": "invocation.py",
+  "invocation_script_sha256": "764c98eb0808e03b68a13e6ad3ad4a22639b2cd1bddb4072a14bd8f8b3753adf",
+  "original_8028_requalification": false,
+  "publication_excludes": [
+    "temporary test journals",
+    "private signing keys"
+  ],
+  "pytest_version": "8.4.2",
+  "python": "3.12.16",
+  "r8_identities_sha256": "6ee469ba5da1f1341cb07ead5b281525af3e2f29d6cabeaaa6a28b0e0f6fae53",
+  "release_authorized": false,
+  "runner_helper_sha256": "c8d54c327fcc5ffb8d1136052391b735219410da0e477a531155a1f587ac896b",
+  "schema": "FFBBP_DEV54_CURRENT_SOURCE_CUSTODY40_V1",
+  "source_files": 1690,
+  "source_sha256": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c",
+  "source_sweep_overlay_count_changed": false,
+  "source_unchanged_after_tests": true,
+  "status": "PASS_CURRENT_SOURCE_ONLY",
+  "strict_guest_receipt": false,
+  "test_path": "runtime/regression/test_r93_custody.py",
+  "test_sha256": "ddf3b467f375239523d66f3ad3ba79dd8a6991cf38d113c4d12018571dad434d"
+}

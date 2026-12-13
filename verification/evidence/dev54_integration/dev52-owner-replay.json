@@ -1,0 +1,19 @@
+{
+  "commit": "cfbc8f1d97afbcebbee5d27aaf399d2922f793f0",
+  "historical_digests": {
+    "runtime_demo": "3e73e748951f317dd0cd5c2fce9445e44766b3475435d716d19691a5b7dc1b2f",
+    "bounds": "688f3470ff568518ca3ab4f6da6dc05d16a3773a2fa1bbdeb246fb31498b5382"
+  },
+  "cross_owner_refusals": {
+    "dev52": {
+      "bounded": "CO_BOUNDS_REPLAY_MISMATCH",
+      "durable": "U08_SCHEMA_OR_SOURCE_IDENTITY_NO_AUTOMATIC_MIGRATION"
+    },
+    "dev53": {
+      "bounded": "CO_BOUNDS_REPLAY_MISMATCH",
+      "durable": "U08_SCHEMA_OR_SOURCE_IDENTITY_NO_AUTOMATIC_MIGRATION"
+    }
+  },
+  "automatic_migration": false,
+  "release_authorized": false
+}

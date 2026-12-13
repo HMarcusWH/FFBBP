@@ -1,0 +1,62 @@
+{
+  "scope": "PINNED_GIT_INPUTS",
+  "strict": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+  "analytical": "266e63fba4c32ea33d66b65f38299153a802cd54",
+  "review_baseline": "50e147745d674a4ba5f95a2a1259ed15ccfc836d",
+  "live_inputs_match": true,
+  "rc1_files": 19,
+  "lake_packages": 9,
+  "source_license_records": 13,
+  "statement_rows": 51,
+  "fresh_native_run": false,
+  "independent_review": false,
+  "release_authorized": false,
+  "strict_source_zip": "008443947281eaadf4706ca844fa2cbcf8c23e9373a59c4c3e54cacef354c76f",
+  "python": {
+    "abstract_counterexamples": 126,
+    "finite_evidence_checks": 5,
+    "residual_finite_checks": 3,
+    "structural_correspondence_checks": 3,
+    "real_residual_checks": 3,
+    "measure_residual_checks": 2,
+    "strong_law_residual_checks": 3
+  }
+}
+test_all_recorded_license_blobs (__main__.Inputs.test_all_recorded_license_blobs) ... ok
+test_altered_theorem_or_supporting_definition (__main__.Inputs.test_altered_theorem_or_supporting_definition) ... ok
+test_archive_and_native_parsers (__main__.Inputs.test_archive_and_native_parsers) ... skipped 'six original captures required'
+test_build_must_finish_successfully (__main__.Inputs.test_build_must_finish_successfully) ... ok
+test_changed_license_reference (__main__.Inputs.test_changed_license_reference) ... ok
+test_changed_manifest (__main__.Inputs.test_changed_manifest) ... ok
+test_changed_tool (__main__.Inputs.test_changed_tool) ... ok
+test_changed_tree_digest (__main__.Inputs.test_changed_tree_digest) ... ok
+test_complete_metadata_bytes (__main__.Inputs.test_complete_metadata_bytes) ... ok
+test_duplicate_role (__main__.Inputs.test_duplicate_role) ... ok
+test_edition_preserves_all_original_bytes (__main__.Inputs.test_edition_preserves_all_original_bytes) ... ok
+test_exact_pins (__main__.Inputs.test_exact_pins) ... ok
+test_extra_missing_or_redirected_sources (__main__.Inputs.test_extra_missing_or_redirected_sources) ... ok
+test_failure_retained (__main__.Inputs.test_failure_retained) ... ok
+test_git_checkout_index_and_shadow_modules (__main__.Inputs.test_git_checkout_index_and_shadow_modules) ... ok
+test_ledger_qualifications (__main__.Inputs.test_ledger_qualifications) ... ok
+test_loose_native_validators_reject_changed_module (__main__.Inputs.test_loose_native_validators_reject_changed_module) ... ok
+test_missing_native_input (__main__.Inputs.test_missing_native_input) ... ok
+test_older_job_identity_even_with_equivalent_sources (__main__.Inputs.test_older_job_identity_even_with_equivalent_sources) ... ok
+test_real_dependency_checkout (__main__.Inputs.test_real_dependency_checkout) ... ok
+test_reject_altered_download (__main__.Inputs.test_reject_altered_download) ... ok
+test_reject_extra_dependency (__main__.Inputs.test_reject_extra_dependency) ... ok
+test_statement_scope_changes (__main__.Inputs.test_statement_scope_changes) ... ok
+test_strict_payload (__main__.Inputs.test_strict_payload) ... ok
+test_substituted_primitive_log (__main__.Inputs.test_substituted_primitive_log) ... ok
+test_swapped_job_ids (__main__.Inputs.test_swapped_job_ids) ... ok
+test_symlink (__main__.Inputs.test_symlink) ... ok
+test_toolchain_pair (__main__.Inputs.test_toolchain_pair) ... ok
+test_unexpected_analytical_diagnostic (__main__.Inputs.test_unexpected_analytical_diagnostic) ... ok
+test_unmatched_replay (__main__.Inputs.test_unmatched_replay) ... ok
+test_whole_capture_identity (__main__.Inputs.test_whole_capture_identity) ... ok
+test_wrong_analytical_law (__main__.Inputs.test_wrong_analytical_law) ... ok
+test_wrong_file (__main__.Inputs.test_wrong_file) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.664s
+
+OK (skipped=1)

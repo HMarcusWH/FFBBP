@@ -1,3 +1,4 @@
 include wheel_build.py
 exclude tests/*
 global-exclude *.pyc
+include scripts/p1_c4b_cgroup_entry.sh

@@ -40,6 +40,24 @@ def unpack_prepared(raw):
     except ValueError as exc:raise Refusal('U04_BAD_WORKER_BASE64') from exc
     return x
 
+
+def _worker_environment():
+    """Keep the coordinator's selected numerical kernels in the isolated worker.
+
+    Preparation is byte-compared with a coordinator recomputation. Dropping its
+    explicit CPU-dispatch settings can change last-bit arithmetic even with the
+    same source and package versions. Inherit only these numerical selectors;
+    retain the fixed single-thread limit and the minimal process environment.
+    """
+    env={'PATH':'/usr/bin:/bin','HOME':'/nonexistent','LANG':'C.UTF-8',
+         'PYTHONDONTWRITEBYTECODE':'1','OPENBLAS_NUM_THREADS':'1',
+         'OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}
+    for key in ('OPENBLAS_CORETYPE','NPY_DISABLE_CPU_FEATURES','MKL_CBWR'):
+        if key in os.environ:
+            env[key]=os.environ[key]
+    return env
+
+
 class CurrentService:
     def __init__(self,private_root):
         self.root=require_private_dir(private_root)
@@ -238,7 +256,7 @@ class CurrentService:
         target=jobdir/('prepared-'+nonce+'.json')
         script=Path(__file__).resolve().parents[1]/'scripts/u04_prepare_worker.py'
         if script.is_symlink() or not script.is_file():raise Refusal('U04_WORKER_SCRIPT_NOT_REGULAR')
-        env={'PATH':'/usr/bin:/bin','HOME':'/nonexistent','LANG':'C.UTF-8','PYTHONDONTWRITEBYTECODE':'1','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1'}
+        env=_worker_environment()
         proc=subprocess.Popen([sys.executable,'-I','-B',str(script)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                               cwd=jobdir,env=env,start_new_session=True,close_fds=True)
         grant={'worker_pid':proc.pid,'worker_start':proc_start(proc.pid),'boot_id':boot_id()}

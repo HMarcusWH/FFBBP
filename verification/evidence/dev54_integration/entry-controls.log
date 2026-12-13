@@ -1,0 +1,13 @@
+test_equal_record (__main__.PrivacyComparison.test_equal_record) ... ok
+test_host_difference_does_not_change_exact_replay (__main__.PrivacyComparison.test_host_difference_does_not_change_exact_replay) ... ok
+test_unknown_mount_and_other_differences_refused (__main__.PrivacyComparison.test_unknown_mount_and_other_differences_refused) ... ok
+test_disposition_changes_refused (__main__.Programme.test_disposition_changes_refused) ... ok
+test_frozen_scope (__main__.Programme.test_frozen_scope) ... ok
+test_incomplete_or_misattributed_subtasks_refused (__main__.Programme.test_incomplete_or_misattributed_subtasks_refused) ... ok
+test_denial_is_distinct_from_argument_or_inventory_errors (__main__.PublicInventory.test_denial_is_distinct_from_argument_or_inventory_errors) ... ok
+test_schema_checked_before_inventory (__main__.PublicInventory.test_schema_checked_before_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.209s
+
+OK

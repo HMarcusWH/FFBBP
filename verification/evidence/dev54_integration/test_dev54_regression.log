@@ -1,0 +1,18 @@
+test_collection_error_is_incomplete (__main__.ActualSubprocess.test_collection_error_is_incomplete) ... ok
+test_failed_and_skipped_tests_remain_nonpasses (__main__.ActualSubprocess.test_failed_and_skipped_tests_remain_nonpasses) ... ok
+test_passing_parameterized_identities_accounted (__main__.ActualSubprocess.test_passing_parameterized_identities_accounted) ... ok
+test_source_mutation_invalidates_pass (__main__.ActualSubprocess.test_source_mutation_invalidates_pass) ... ok
+test_timeout_remains_incomplete (__main__.ActualSubprocess.test_timeout_remains_incomplete) ... ok
+test_child_environment_keeps_only_declared_execution_and_fixture_keys (__main__.Receipts.test_child_environment_keeps_only_declared_execution_and_fixture_keys) ... ok
+test_exact_frozen_census_and_guest_selection (__main__.Receipts.test_exact_frozen_census_and_guest_selection) ... ok
+test_new_identity_cannot_fill_historical_gap (__main__.Receipts.test_new_identity_cannot_fill_historical_gap) ... ok
+test_refuse_source_symlinks (__main__.Receipts.test_refuse_source_symlinks) ... ok
+test_reject_ambiguous_junit (__main__.Receipts.test_reject_ambiguous_junit) ... ok
+test_reject_duplicate_and_inconsistent_junit (__main__.Receipts.test_reject_duplicate_and_inconsistent_junit) ... ok
+test_reject_nested_testcase_and_xml_declarations (__main__.Receipts.test_reject_nested_testcase_and_xml_declarations) ... ok
+test_unqualified_observation_does_not_count_as_current_pass (__main__.Receipts.test_unqualified_observation_does_not_count_as_current_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.792s
+
+OK

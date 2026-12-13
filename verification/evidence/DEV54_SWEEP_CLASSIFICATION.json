@@ -1,0 +1,1725 @@
+{
+  "actual_fixable_current_defects_identified_by_this_review": 0,
+  "bindings": {
+    "identity_ledger_path": "verification/evidence/DEV54_SWEEP_IDENTITIES.csv",
+    "identity_ledger_sha256": "016a17a390f8e492ac3dfc02740ab8a2124d020eb076a4823f43d14471995f18",
+    "r8_identities_sha256": "6ee469ba5da1f1341cb07ead5b281525af3e2f29d6cabeaaa6a28b0e0f6fae53",
+    "raw_archive_members": 735,
+    "raw_archive_path": "verification/evidence/DEV54_SOURCE_SWEEP.zip",
+    "raw_archive_sha256": "0b7e3c59ae109d76d0e72beb33b6f4bf8321794939dcdd3afdfec1ec273ea4e5",
+    "raw_plan_member": "plan.json",
+    "raw_plan_sha256": "4cb69ae8cfa6a04763a51d9ab78c68f64ad413266ead41d9836e27bd18f7d484",
+    "raw_report_member": "report.json",
+    "raw_report_sha256": "906f7316ec0f47673e9deddd60e3a648c0bf692e5443ddf2506918242581781c",
+    "raw_source_manifest_member": "source-manifest.json",
+    "raw_source_manifest_sha256": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c",
+    "runner_path": "verification/diagnostics/dev54_regression.py",
+    "runner_sha256": "c8d54c327fcc5ffb8d1136052391b735219410da0e477a531155a1f587ac896b",
+    "source_files": 1690,
+    "source_sha256": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c",
+    "strict_plan_sha256": "f1e9f21ea922dd0ae300b92fdf668785703b8f79da63f5ce6642e921b1a37fde"
+  },
+  "classification_counts": {
+    "DEPENDENCY_PROFILE": 65,
+    "HISTORICAL_OWNER_MISMATCH": 34,
+    "MISSING_ORIGINAL_INPUTS": 458,
+    "NUMERICAL_GUEST_SCOPE": 18,
+    "PASSED_CURRENT_SOURCE": 7413,
+    "SEPARATE_OVERLAY_RECEIPT": 40
+  },
+  "date": "2026-12-13",
+  "environment": {
+    "dispatch_environment": {
+      "MKL_CBWR": null,
+      "MKL_NUM_THREADS": "1",
+      "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": "Haswell",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "matches_public_replay_profile": true,
+    "numerical_profile": {
+      "float64": {
+        "exp": "AVX2",
+        "log": "AVX2"
+      },
+      "interpreter": "cpython",
+      "libc": [
+        "glibc",
+        "2.41"
+      ],
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "numpy_blas": "Haswell",
+      "python": "3.12.16",
+      "scipy": "1.17.0",
+      "scipy_blas": "Haswell"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anyio": "4.14.2",
+      "attrs": "26.1.0",
+      "certifi": "2026.10.19",
+      "cffi": "2.1.1",
+      "click": "8.4.2",
+      "cryptography": "50.0.0",
+      "fastapi": "0.141.1",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.1",
+      "httpx": "0.28.1",
+      "httpx2": "2.18.1",
+      "idna": "3.18",
+      "iniconfig": "2.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "mpmath": "1.3.0",
+      "numpy": "2.3.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pip": "26.2.2",
+      "pluggy": "1.6.0",
+      "psutil": "7.2.2",
+      "pycparser": "3.0",
+      "pydantic": "2.13.4",
+      "pydantic_core": "2.46.4",
+      "pytest": "8.4.2",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.6.3",
+      "scipy": "1.17.0",
+      "setuptools": "84.2.1",
+      "starlette": "1.6.0",
+      "sympy": "1.14.0",
+      "truststore": "0.10.5",
+      "typing-inspection": "0.4.3",
+      "typing_extensions": "4.16.0",
+      "uvicorn": "0.52.1",
+      "wheel": "0.48.0"
+    },
+    "platform": "linux",
+    "python": "3.12.16"
+  },
+  "full_8028_current_source_pass": false,
+  "historical_counts": {
+    "error": 191,
+    "failed": 227,
+    "historical_overlay_inputs_required": 149,
+    "passed": 7413,
+    "skipped": 22,
+    "unobserved": 26
+  },
+  "historical_identity_total": 8028,
+  "historical_overlay_identity_total": 149,
+  "historical_source_identity_total": 7879,
+  "independent_acceptance": false,
+  "launch_options": {
+    "allow_warnings": false,
+    "jobs": 3,
+    "provenance": "Launch options were confirmed by the executing root agent; jobs/timeout/warnings are not serialized into the original raw plan/report. Runner implementation and raw logs independently bind the executed module behavior.",
+    "run": true,
+    "selection": "All available runtime/source/tests and tests_subset modules",
+    "timeout_seconds_per_module": 1200,
+    "warnings": "error"
+  },
+  "new_or_unmatched_observations": {
+    "collection_error_pseudo_cases": 1,
+    "collection_error_pseudo_identity": "::tests.test_u01_branch_integration",
+    "new_dev54_native_backend_cases": {
+      "passed": 13,
+      "skipped_missing_torch": 22
+    },
+    "not_added_to_8028": true
+  },
+  "no_defect_claim_limit": "No additional implementation defect was identified among the first observed blockers. Missing inputs, native environments and later scientific assertions were not executed; their absence cannot prove correctness.",
+  "nonpassing_historical_identities": 615,
+  "nonpassing_modules_and_overlay_groups": [
+    {
+      "collection_errors": null,
+      "historical_identities": 19,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 19
+      },
+      "module_or_historical_group": "r92.tests.test_r90_cold.Tests",
+      "nonpass_reasons": {
+        "LEGACY109_ORIGINAL_CONTEXT": 19
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": null,
+      "historical_identities": 30,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 30
+      },
+      "module_or_historical_group": "r92.tests.test_r91.R91",
+      "nonpass_reasons": {
+        "LEGACY109_ORIGINAL_CONTEXT": 30
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": null,
+      "historical_identities": 2,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 2
+      },
+      "module_or_historical_group": "r92.tests.test_r91.R91StrictLawIdentity",
+      "nonpass_reasons": {
+        "LEGACY109_ORIGINAL_CONTEXT": 2
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": null,
+      "historical_identities": 35,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 35
+      },
+      "module_or_historical_group": "r92.tests.test_r92.R92",
+      "nonpass_reasons": {
+        "LEGACY109_ORIGINAL_CONTEXT": 35
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": null,
+      "historical_identities": 6,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 6
+      },
+      "module_or_historical_group": "r92.tests.test_r92_http.Http",
+      "nonpass_reasons": {
+        "LEGACY109_ORIGINAL_CONTEXT": 6
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": null,
+      "historical_identities": 7,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 7
+      },
+      "module_or_historical_group": "r92.tests.test_r92_independent.Independent",
+      "nonpass_reasons": {
+        "LEGACY109_ORIGINAL_CONTEXT": 7
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": null,
+      "historical_identities": 10,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 10
+      },
+      "module_or_historical_group": "r92.tests.test_r92_process.Process",
+      "nonpass_reasons": {
+        "LEGACY109_ORIGINAL_CONTEXT": 10
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": null,
+      "historical_identities": 40,
+      "historical_outcomes": {
+        "historical_overlay_inputs_required": 40
+      },
+      "module_or_historical_group": "r93_overlay.tests.test_r93_custody",
+      "nonpass_reasons": {
+        "CUSTODY40_SEPARATE_CONTEXT": 40
+      },
+      "raw_artifact_sha256": {},
+      "receipt_valid": null,
+      "source_test_sha256": null
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 17,
+      "historical_outcomes": {
+        "failed": 2,
+        "passed": 15
+      },
+      "module_or_historical_group": "tests/test_b017_n23_issued_ideal.py",
+      "nonpass_reasons": {
+        "ORIGINAL_COMMON_OWNER": 2
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_n23_issued_ideal.collection.json": "d913edf36c9127f2eccd03c58e88caefd8a1d025c987ce0e0f09b662a3c010bd",
+        "tests.test_b017_n23_issued_ideal.log": "3c3f2697fcb3e4ba2024ba0a77b838a75e4d1690a953b80558e6f2f3d37bb245",
+        "tests.test_b017_n23_issued_ideal.xml": "ccf13d4463067ef95af09d887d18eb34364428e2efa1830c9c2c78819166c1e8"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "6ca94d088b90201cd1283e13b822cd2f5a6fb6cba292df860fbf78b34198957d"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 26,
+      "historical_outcomes": {
+        "error": 26
+      },
+      "module_or_historical_group": "tests/test_b017_n24_count_composition.py",
+      "nonpass_reasons": {
+        "N24_ARCHIVE": 26
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_n24_count_composition.collection.json": "dc484205a993a72858bb9af847b21be55519c5721b742fd1b54179f39b6e197d",
+        "tests.test_b017_n24_count_composition.log": "444e21afa183d64f7d2f9f59ce6e281601c61b00ba21f8af2635b403a0635d22",
+        "tests.test_b017_n24_count_composition.xml": "bc65ba56fae1e4e3cc140863ca49576be90cec6d19edaf2c37fe75ebac8107eb"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "d0583a90c2f349b69f02d44e941589ee5790dacc256e4559cdd6ba015dff989e"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 24,
+      "historical_outcomes": {
+        "error": 5,
+        "passed": 19
+      },
+      "module_or_historical_group": "tests/test_b017_native_beta_gamma_n17.py",
+      "nonpass_reasons": {
+        "N17_ORIGINAL_ABI": 1,
+        "ORIGINAL_COMMON_OWNER": 4
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_beta_gamma_n17.collection.json": "a6c9f4fca69ec479dc3e4f27c6cc6914297347c495a1e8ff7abe7cffb2cff08f",
+        "tests.test_b017_native_beta_gamma_n17.log": "d339433784731caad8e099e35b6ed18218f4aa3a4993b8ea66a97ecee880d3d0",
+        "tests.test_b017_native_beta_gamma_n17.xml": "19a07792acb02ee8dd131e22283407a43b734cd3d6ecd746e8c9e610281b5f2e"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "e552585985d4abd5a7b6f4a6210d110a8fd543b4432c1710a540456df6de328a"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 29,
+      "historical_outcomes": {
+        "error": 4,
+        "passed": 25
+      },
+      "module_or_historical_group": "tests/test_b017_native_beta_n16.py",
+      "nonpass_reasons": {
+        "ORIGINAL_COMMON_OWNER": 4
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_beta_n16.collection.json": "d5c5f6949d44face4c47d26c9d45a36d4f55af2f7e662c9e3d52767205388fc5",
+        "tests.test_b017_native_beta_n16.log": "4401220b162889c8e4f34d8d189d6879b81c87a79005723bbca431293803fa19",
+        "tests.test_b017_native_beta_n16.xml": "6f734e25388555b4e4ae8fffd18b1d9b5c433b26d1a6baa83f74784a03f90047"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "9d79e8ff30a48ddc16f0fdd04464440728d3446d3333f97b73a6709eae9c552d"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 24,
+      "historical_outcomes": {
+        "failed": 8,
+        "passed": 16
+      },
+      "module_or_historical_group": "tests/test_b017_native_d4_n21.py",
+      "nonpass_reasons": {
+        "N21_ARCHIVE_AND_REPLAY": 8
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_d4_n21.collection.json": "c183cfbffc4017e7db69237b7ebf9beb8361d8c1584c4143ba44676400f5b490",
+        "tests.test_b017_native_d4_n21.log": "a7f1a68daed80ae2f2c79e8c8add99a3702f243666ad85dea97555387a9bacb0",
+        "tests.test_b017_native_d4_n21.xml": "4a1a307849cfd85eb4d1d5c77262ad7a51d09f54ba519c1b38761ad7b3db17a6"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "e53ca33712bd3c848e29b1c77240f80f9f08308f8dcab65b2199affc59105182"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 25,
+      "historical_outcomes": {
+        "failed": 7,
+        "passed": 18
+      },
+      "module_or_historical_group": "tests/test_b017_native_d4_n22.py",
+      "nonpass_reasons": {
+        "N22_INHERITED_REPLAY": 7
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_d4_n22.collection.json": "4369aa9cd6dfe921c2fac1b37ae3d559db1974446a91c1ef80e1e18999cd97b8",
+        "tests.test_b017_native_d4_n22.log": "917bff0bc0d0fd460f75ddecf5c63eb3a7bc10b4aef10c9e236363a97d80066e",
+        "tests.test_b017_native_d4_n22.xml": "3617c6f6c8783d3c7e5c40a0d5f27b4e5790ef1c0baefe7877da55dd1cc3509c"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "00edf349bd189ddaad446b0270635807b80d015d877fbccfae65688d910064e5"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 28,
+      "historical_outcomes": {
+        "error": 8,
+        "passed": 20
+      },
+      "module_or_historical_group": "tests/test_b017_native_emission_n20.py",
+      "nonpass_reasons": {
+        "ORIGINAL_COMMON_OWNER": 8
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_emission_n20.collection.json": "81f3305e505d91f5c7e2ad144fdaa35d569953a4ac1323038bee1ce698939917",
+        "tests.test_b017_native_emission_n20.log": "341ad62b8917dca8df19ac77e3c0bcb83a38277b5f2aa018f40db01ff994fda3",
+        "tests.test_b017_native_emission_n20.xml": "7f1b2ebdf938d575d4a1564dbf9f7a003f451469da5c280e09a20d308ac8be83"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "bc1fe704afa1685faebde597bcc77de3169ae094be05e75a09999f988b2acdc0"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 18,
+      "historical_outcomes": {
+        "error": 4,
+        "failed": 1,
+        "passed": 13
+      },
+      "module_or_historical_group": "tests/test_b017_native_exp15.py",
+      "nonpass_reasons": {
+        "ORIGINAL_COMMON_OWNER": 5
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_exp15.collection.json": "5f887b9dd48daea196c12be2fc10c976abdc4f2466d2c971eba895abcd2a822d",
+        "tests.test_b017_native_exp15.log": "419fe6d1a79e6914ddf802f373a77b252266dc3ef4c0df425bc9f8da44bc08c9",
+        "tests.test_b017_native_exp15.xml": "d2b8fde7b7550cc6b8e7c2e6323699f718e0b2d93b8f111239e10626541ed312"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "8baac86cc4feb8bef47291dae7e892b9c32b543328576ee62570ae6222cdf887"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 32,
+      "historical_outcomes": {
+        "error": 6,
+        "failed": 2,
+        "passed": 24
+      },
+      "module_or_historical_group": "tests/test_b017_native_population_n18.py",
+      "nonpass_reasons": {
+        "ORIGINAL_COMMON_OWNER": 8
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_population_n18.collection.json": "249d077c44ac3d115b47f97152bfe0f4814964b62f8de8d08e342d1604d00e19",
+        "tests.test_b017_native_population_n18.log": "aaf9c5d3e8f2b56beb3f62c9646c1e3fca20833ed379fe30bf6285e4b976d4f9",
+        "tests.test_b017_native_population_n18.xml": "d93aec87960e91a17f2e7d8e22aab69c7ba497189ca3f9f5fc670c81f7c264c8"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "73b4b27312f87def5f664c20f062a79b85eca502a2628d30758fbebe1530913f"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 27,
+      "historical_outcomes": {
+        "failed": 3,
+        "passed": 24
+      },
+      "module_or_historical_group": "tests/test_b017_native_transition_n19.py",
+      "nonpass_reasons": {
+        "ORIGINAL_COMMON_OWNER": 3
+      },
+      "raw_artifact_sha256": {
+        "tests.test_b017_native_transition_n19.collection.json": "62a96736b21f8831b63977180856d733fca29f5e610b186d925338f2c21675ef",
+        "tests.test_b017_native_transition_n19.log": "7240192e87531b821f55d46ee5ec61ac5f3f348f85d6915a8d736f3091b21dfa",
+        "tests.test_b017_native_transition_n19.xml": "d523f9aebe2efcf19979e7dc3699bf70e6b43df4db399a30d2189272fec957fb"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "c03750235f6d81dfd77070f6d4b15a9599f981e5c6bc7c89d0f7f604432936d5"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 43,
+      "historical_outcomes": {
+        "failed": 2,
+        "passed": 41
+      },
+      "module_or_historical_group": "tests/test_d24av_parent_quarter.py",
+      "nonpass_reasons": {
+        "D24AV_PARENT_CERT": 2
+      },
+      "raw_artifact_sha256": {
+        "tests.test_d24av_parent_quarter.collection.json": "f44679fc4c54f44d5406d8e4619d0fae9abfe861facdafe37a8f5bc4bc5b2d05",
+        "tests.test_d24av_parent_quarter.log": "59b11813d7f28b021578fe51d500d80c0486c46b38e8b009356799cce46481f9",
+        "tests.test_d24av_parent_quarter.xml": "305a5309963c62ba750bef1320e207407aaf07bb85edd1da9bf015fb46020d88"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "19f24f4f98f17d5b9a96b6265743ad7a9c2aa233dc3a7eef4b853ff7d61f9a89"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 19,
+      "historical_outcomes": {
+        "failed": 19
+      },
+      "module_or_historical_group": "tests/test_d24az_independent_reviewer.py",
+      "nonpass_reasons": {
+        "D24AZ_WITNESS": 19
+      },
+      "raw_artifact_sha256": {
+        "tests.test_d24az_independent_reviewer.collection.json": "8ce242d6a4360d990e2c6fea55f35576ad9b1f32de4173fd7455dc683c2c7f3b",
+        "tests.test_d24az_independent_reviewer.log": "189e380fda508875d750b09d1eedcf4b93ed65dc711efeb8f7d880b7b4bd7125",
+        "tests.test_d24az_independent_reviewer.xml": "ec165ab5719ac344bca411184c3afd6db61023b4df9779fa0925b6226ede54e4"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "8dc5bbf6df371cbd9eea3056f7f1a3f827f051bc84477e6997af0dc7a710a2a6"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 15,
+      "historical_outcomes": {
+        "error": 14,
+        "failed": 1
+      },
+      "module_or_historical_group": "tests/test_d24ba_independent_witness.py",
+      "nonpass_reasons": {
+        "D24BA_WITNESS": 15
+      },
+      "raw_artifact_sha256": {
+        "tests.test_d24ba_independent_witness.collection.json": "f4a15970940584ef8648bac524bf5a228477d9c35d6dc8ada2f89153ea903ed1",
+        "tests.test_d24ba_independent_witness.log": "c7271c68e0def102310ee228cc7d322c9e5e3a1d6e8bb5d898726ee94d7d3b4e",
+        "tests.test_d24ba_independent_witness.xml": "c8b9a9c63e5ce427df68971030034479c918a2d20ffc51b88cf9bfdca4f4d588"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "b430b3d6844bd00c27f97799ef0470d7d5bedd4c2cb0285a684b356e5e596bee"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 1,
+      "historical_outcomes": {
+        "failed": 1
+      },
+      "module_or_historical_group": "tests/test_d24bd_witness.py",
+      "nonpass_reasons": {
+        "D24BD_WITNESS": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_d24bd_witness.collection.json": "0011774c9ae5b7848ba6670d5cc38ab1218dff2fa57a9efcfbd599d64777e4ac",
+        "tests.test_d24bd_witness.log": "f14ca860692cf169f4bf5dedf35c48ee8d9f74930c1b2f4a15c70a25e77a6352",
+        "tests.test_d24bd_witness.xml": "1d73408501389de6320b7701b71a0bef4cec16048a69664243ad99ae6178c4f8"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "005a49d8987b40e63c114e52e36d57f924e789ed29367db22d32adfe55797350"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 109,
+      "historical_outcomes": {
+        "failed": 2,
+        "passed": 107
+      },
+      "module_or_historical_group": "tests/test_d24bp_controlled_beta.py",
+      "nonpass_reasons": {
+        "D24BP_GATE": 2
+      },
+      "raw_artifact_sha256": {
+        "tests.test_d24bp_controlled_beta.collection.json": "b2592b8e7ebb9e49ddcae23817352c0678a6dd3a35a96023c77bf1619e0fa55e",
+        "tests.test_d24bp_controlled_beta.log": "83aa2dbfb087413cc01bae8e0257bf5d825906f3bc15fd051441464a668684f9",
+        "tests.test_d24bp_controlled_beta.xml": "8be8a24deab8b3855585b66ed4ba69511534dd5bff9e7bb808f1e8b781d257db"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "3c626ad58e19a94e9d32cf5374fc6ff12b882e98ccfb48230ccb198e92bbf473"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 70,
+      "historical_outcomes": {
+        "error": 4,
+        "passed": 66
+      },
+      "module_or_historical_group": "tests/test_d24bq_sixteenth_whole_history.py",
+      "nonpass_reasons": {
+        "D24BQ_GATE": 4
+      },
+      "raw_artifact_sha256": {
+        "tests.test_d24bq_sixteenth_whole_history.collection.json": "0cf4a09d3f6b1a748138928b803b7d6fe7f7c26b517e4eb6509d062b5e3de709",
+        "tests.test_d24bq_sixteenth_whole_history.log": "bad7a76a4e727c7c47ed704fb4d08c6be450aec62706d4fffa85709bc94d5ff8",
+        "tests.test_d24bq_sixteenth_whole_history.xml": "8cc5ce32d726522c7df60fcf4b1747471480d2899785487c5e07a4910ef4a184"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "e8d0449e8072acd7aa4dfe9e39e7e07a774e56a427711fe44dd40a7eb3cafe92"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 58,
+      "historical_outcomes": {
+        "failed": 1,
+        "passed": 57
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_c_count_error.py",
+      "nonpass_reasons": {
+        "E3G_COUNT_PROTOCOL": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_c_count_error.collection.json": "db41ab71ad1efe9e6d09fbab6f3f1efb8cfee283d29febab543fc3c0155e3024",
+        "tests.test_e7_e3g_c_count_error.log": "c2b2f8623175a5cac4c18ccca06a7aae5f7dc2c6f1a0f3187ec76398b4662993",
+        "tests.test_e7_e3g_c_count_error.xml": "e164f56c2ee3e9bdf0a0de7b49cf82ca075a57e5d1cb34698561f41619249aec"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "4e8282e0c31f28a4c3d25841c8dc64f72219f2b0d51c1dd2646c40b87a1e87b6"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 22,
+      "historical_outcomes": {
+        "failed": 1,
+        "passed": 21
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_d18_initial_pair_extinct.py",
+      "nonpass_reasons": {
+        "STRICT_D18": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_d18_initial_pair_extinct.collection.json": "d278609814532602385f7a7ed0c9173b8f60ca494a28f936b4ad3a89413d41e9",
+        "tests.test_e7_e3g_d18_initial_pair_extinct.log": "65ebc1936ea62d6a4a27b3445dd99deeff5ee4ffe3c54f3d24eba8d244bf2165",
+        "tests.test_e7_e3g_d18_initial_pair_extinct.xml": "1a0164cac9ff248dcfff654d2073ae17c447386200e470f583753e17c77aa3e6"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "646c35eaa37d44e7e380b6d730340721e42c97e7465ea6fcc6219a72f193a457"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 50,
+      "historical_outcomes": {
+        "failed": 9,
+        "passed": 41
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_d20_initial_pair_both_survive.py",
+      "nonpass_reasons": {
+        "D20_FROZEN_STAGES": 9
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_d20_initial_pair_both_survive.collection.json": "0b83f3fc47ea4941db6fd5ee8d9f66c78656267094ac773805838a84098a60d3",
+        "tests.test_e7_e3g_d20_initial_pair_both_survive.log": "9dbf3fc370e1b999e219993635db7a0c941780cbffa711a8a82d82c1663dfaec",
+        "tests.test_e7_e3g_d20_initial_pair_both_survive.xml": "dc159f8a39f469e46eb1b435adeead1069f6f5111c528b23cf7275bcb4150e7e"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "bb7fb568fcd0359d81a0dfa05752adeced15c7aa430464da15d757ff0d5df63a"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 22,
+      "historical_outcomes": {
+        "failed": 2,
+        "passed": 20
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_d21_complete_mixed_births.py",
+      "nonpass_reasons": {
+        "D21_D14_INPUTS": 2
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_d21_complete_mixed_births.collection.json": "8216a30cd2b6428e70bb7f1b223a4b184c7313bd792004f5c3a0f49df6a7e39e",
+        "tests.test_e7_e3g_d21_complete_mixed_births.log": "0ec48bcc4f4aba87588e85d227b45339dcbf5f65f54c03438154793a9726279c",
+        "tests.test_e7_e3g_d21_complete_mixed_births.xml": "1f642e2e4e6fdfe3ad78764d8dbb6022dc751cec0f98c7bf286353cef11c5cec"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "d8afaded16659abd4ffaf95afe757357d10d2b3630dad212a4b1d73ccc0191f8"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 14,
+      "historical_outcomes": {
+        "failed": 1,
+        "passed": 13
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_d24i_source_bound.py",
+      "nonpass_reasons": {
+        "D24I_PARENT_LOCK": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_d24i_source_bound.collection.json": "58c9e1767889e89f5939fe0a0703fbf5ecf20b43ec5301ee4bf68fd31fea878d",
+        "tests.test_e7_e3g_d24i_source_bound.log": "d8fe2af3812252d29336f70e9602fdd4a33e584715f7c236a56e78c5720b67ce",
+        "tests.test_e7_e3g_d24i_source_bound.xml": "af0c8fbea816c3a32a0253455ff063510da2cba4003c7251881077ec25d37681"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "c6cc7bfdb391cd9292ea24798c79362b3ab026bfeefe02824c8fcd3d58e8ac4e"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 11,
+      "historical_outcomes": {
+        "failed": 1,
+        "passed": 10
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_d24j_source_bound.py",
+      "nonpass_reasons": {
+        "D24J_PARENT_LOCK": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_d24j_source_bound.collection.json": "3ddf4cbf2d4c594374b1bd3ea94d195b74089ca0971baad304dab06536ec78ee",
+        "tests.test_e7_e3g_d24j_source_bound.log": "a0665da2313f9ae8e6fd602a12c70bae892c25684e8e0a7c3f43ff01a44c8a4e",
+        "tests.test_e7_e3g_d24j_source_bound.xml": "07905efb072ba605d100439adec375ea05e6eb086e74918b46abaa0950d1d2ed"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "8f444045056028f13ab4b5264598d7e886a1a224a0f34ccfdec22df0cce26504"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 39,
+      "historical_outcomes": {
+        "passed": 38,
+        "skipped": 1
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_d24k_source_bound.py",
+      "nonpass_reasons": {
+        "D24K_PRIOR_SOURCE": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_d24k_source_bound.collection.json": "611754cbd6cf6e6eb478853dfd1d1e360331d147fe0edcf465a90962dbc8d1ae",
+        "tests.test_e7_e3g_d24k_source_bound.log": "adfc4064a806d62562caf3d37792725aebb181ff7b64610387351218136b516f",
+        "tests.test_e7_e3g_d24k_source_bound.xml": "f9215a47f67ba970d8131cb309e4698ee71324887ef4bee6579aead4884837bd"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "2f0b3f043dc2e2fb453ba180dc79e9625f39ddeb590170ebb2a70b33c5215c61"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 11,
+      "historical_outcomes": {
+        "error": 5,
+        "failed": 5,
+        "passed": 1
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_d7_second_epoch_factors.py",
+      "nonpass_reasons": {
+        "D7_FROZEN_INPUTS": 10
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_d7_second_epoch_factors.collection.json": "fa249b3a9670e1db7688f43abdbb3f5f99521c742ba7f416a93bcf47f64ad748",
+        "tests.test_e7_e3g_d7_second_epoch_factors.log": "bd277b3f3639e32d2167c54b9dd74ced92f1afae09f65126cedfec7554befd1a",
+        "tests.test_e7_e3g_d7_second_epoch_factors.xml": "f4b2ee30642988cda81e2f0528fff18aef2ab22c070a9eb0fe2e39c6f99cdf9d"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "1b7d1ff1048dfd44a943edebd5945935d5b62c14931c57ac41e7239f5079f381"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 32,
+      "historical_outcomes": {
+        "failed": 1,
+        "passed": 31
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_population_quadrature.py",
+      "nonpass_reasons": {
+        "E3G_POPULATION_STUDY": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_population_quadrature.collection.json": "31fa5a0abad8e167f02c1c1daf80d0e43e6e4006282a118ad9b1239121a3e23d",
+        "tests.test_e7_e3g_population_quadrature.log": "d01f0057301942750e497f20fd0b336a3396f8ddec61a5ebd447bac50a47b1ac",
+        "tests.test_e7_e3g_population_quadrature.xml": "fed94295153bd9889d0dbe23ea104a6f8297ad7b9d4de311e843371de22cccf3"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "97fa853d41838e46ce6db29d2a124bcdc546cb1bc9348bfecfb505ac833fe802"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 39,
+      "historical_outcomes": {
+        "failed": 1,
+        "passed": 38
+      },
+      "module_or_historical_group": "tests/test_e7_e3g_selected_gaussian.py",
+      "nonpass_reasons": {
+        "E3G_SELECTED_STUDY": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_e3g_selected_gaussian.collection.json": "68ec4f5d61854304553ce58b1dc4e38f17abcb97acb1dae74acd7e5f1f66b335",
+        "tests.test_e7_e3g_selected_gaussian.log": "d17f09240bbb46f7f62215627032b0149f4228c32c28fbe9dc3bf8473aa0e33e",
+        "tests.test_e7_e3g_selected_gaussian.xml": "89917ae4538c291c8a7c8fdbe7f7f77171d76b6da4137c288d61446132bad4cc"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "678cd73ccd8fca7ca4f1e7f6c00b93508b8084379fc08265eb1237fa5ca63cf7"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 18,
+      "historical_outcomes": {
+        "failed": 3,
+        "passed": 15
+      },
+      "module_or_historical_group": "tests/test_e7_s2_physical_probe.py",
+      "nonpass_reasons": {
+        "S2_FROZEN_INPUTS": 3
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_s2_physical_probe.collection.json": "77b1b6f7b896648414f8ec34604a49caf343c759e941d49873d6ef7a979d46e6",
+        "tests.test_e7_s2_physical_probe.log": "760d8beed8db2b42189826d3df7c54d355fb445ec924b1b2a8c1ce530df23573",
+        "tests.test_e7_s2_physical_probe.xml": "7c16822d2825be80179fa0fd51dad571a5a992d07787befbe8b4196cf8c1d6ff"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "3c96462de092f454c95d44f91005af3fda4e6191e408559de7cd6fa9b99cd868"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 11,
+      "historical_outcomes": {
+        "failed": 11
+      },
+      "module_or_historical_group": "tests/test_e7_s7_d_frozen_study.py",
+      "nonpass_reasons": {
+        "S7D_FROZEN_INPUTS": 11
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_s7_d_frozen_study.collection.json": "42c4e4e090f9805de8b2e3d6b75309f1a409aae293c6819690c63b7d30ed8759",
+        "tests.test_e7_s7_d_frozen_study.log": "0133078032f6798c7487755d252b38a3afb711431c73a8bf1df9d6b45d2bc13e",
+        "tests.test_e7_s7_d_frozen_study.xml": "3c76d3a6b041b1de756b8c032bb3bffc406f5a86ed68341cf6a783ff4d14f9d4"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "e59d0fa6a08cec998403c243f8e1654d13e7f750a1d3bf0ec20d7daeff7b05e7"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 5,
+      "historical_outcomes": {
+        "failed": 1,
+        "passed": 4
+      },
+      "module_or_historical_group": "tests/test_e7_s8_e_frozen_study.py",
+      "nonpass_reasons": {
+        "STRICT_S8E": 1
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_s8_e_frozen_study.collection.json": "ebcbf660ef0d594fb47f4e297c2b41ab2dfdd172ddf3ba02d44cc21766a9a6b1",
+        "tests.test_e7_s8_e_frozen_study.log": "2ac0bf5260d7e7f8c24da25762e283bed85158255d152fbd92986b38461ffd05",
+        "tests.test_e7_s8_e_frozen_study.xml": "0172e6c6721d13548c629c84be021f2c01c267859e610cb052a0735b7f03c919"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "188e47d3ed6516bf5d44d5b62051e7fd4d1a3b6c0eb45985613c7d5f1d73e182"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 10,
+      "historical_outcomes": {
+        "failed": 9,
+        "passed": 1
+      },
+      "module_or_historical_group": "tests/test_e7_s8_frozen_study.py",
+      "nonpass_reasons": {
+        "S8_FROZEN_INPUTS": 9
+      },
+      "raw_artifact_sha256": {
+        "tests.test_e7_s8_frozen_study.collection.json": "31110d6689e4f3261c4abe8143b8b9390bdc4f677028a286bc5ce97bbbd591d3",
+        "tests.test_e7_s8_frozen_study.log": "09d34b79f95b6d36fc103b821326a3271ecbbae37e528b045147f2480f660457",
+        "tests.test_e7_s8_frozen_study.xml": "ba5334d90d9335cc169f7ccc700e5f166d91bbce6d1421e60f765c721b158227"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "3d704c5b67193a86be05644bf77481a2a58fe86b35a945a8879a94444ff8399f"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 34,
+      "historical_outcomes": {
+        "error": 34
+      },
+      "module_or_historical_group": "tests/test_n30_durable_replay.py",
+      "nonpass_reasons": {
+        "N29_OBSERVATIONS": 34
+      },
+      "raw_artifact_sha256": {
+        "tests.test_n30_durable_replay.collection.json": "805556b831ab8f7d3cf0b4fb552a29232a66b02049cfdae0ecdb3005be9e465b",
+        "tests.test_n30_durable_replay.log": "532c5e7d25ed3e4295bbe69dbb017229f80321482111a680663a0273d962c858",
+        "tests.test_n30_durable_replay.xml": "ca2c0351642e8cc541f04dc893c2082e3715156247f17c8a39dea1d7bb69988b"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "bc52d3bdd7d9bd37ad240e59819029a3fbb9042b6435391e94046124b3a37f84"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 35,
+      "historical_outcomes": {
+        "error": 34,
+        "failed": 1
+      },
+      "module_or_historical_group": "tests/test_n31_governed_worker.py",
+      "nonpass_reasons": {
+        "N29_OBSERVATIONS": 35
+      },
+      "raw_artifact_sha256": {
+        "tests.test_n31_governed_worker.collection.json": "9089c13614d9364f42280373dac26498d3a83c7657b7f6843b11be84cd6169f0",
+        "tests.test_n31_governed_worker.log": "f36f1dc9a6b6e1c948516a747dac90c35f053f90a917eaece0ca9fdd94056ac7",
+        "tests.test_n31_governed_worker.xml": "7e19e573ba464b044b3ffb80613ad45161a04f402b74d32d18a15b8dbcc33882"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "0b782ebd69858b975ba7388445d3f011f45018b165d9abe1af423439f7caa126"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 38,
+      "historical_outcomes": {
+        "failed": 2,
+        "passed": 30,
+        "skipped": 6
+      },
+      "module_or_historical_group": "tests/test_n32_local_boundary.py",
+      "nonpass_reasons": {
+        "HOST_QUALIFICATION": 6,
+        "N32_PUBLIC_CAMPAIGN": 2
+      },
+      "raw_artifact_sha256": {
+        "tests.test_n32_local_boundary.collection.json": "c2b7817fb51981ea0cf193360c8580d824b1d12f3cdd4ab660a5b9e27c33ed11",
+        "tests.test_n32_local_boundary.log": "1f5f8ffff2c7411a206b48aa8ae92becd7aab6059090226098fdbe87d815b268",
+        "tests.test_n32_local_boundary.xml": "a1b4fef1d6ed2e786b77f41eb3325e8a49460eb519e1c6ad7b692e79c3c0de56"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "2896e583414ebb8d4b7750b5d1da790121a2c6242256de32c8d8524bbd57ee21"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 32,
+      "historical_outcomes": {
+        "failed": 27,
+        "passed": 3,
+        "skipped": 2
+      },
+      "module_or_historical_group": "tests/test_n33_namespace_broker.py",
+      "nonpass_reasons": {
+        "HOST_QUALIFICATION": 2,
+        "N29_OBSERVATIONS": 2,
+        "N33_PUBLIC_ANCHORS": 25
+      },
+      "raw_artifact_sha256": {
+        "tests.test_n33_namespace_broker.collection.json": "78c79213ca922f3a6e3d848c200b95443247980d8daa6eef372f0922cd29ef16",
+        "tests.test_n33_namespace_broker.log": "53fb32409b6408ca0fbe98709d1b5f2a8ecbbb1207239ca02f8a3927e8395b01",
+        "tests.test_n33_namespace_broker.xml": "b7c063c27e5015444e437bc1b63417141f732a36b5f12b70d9c7e4fb99dc54fa"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "0af48bfc63b50f288ade2409018ebd4e33f98770a9cb8d5673b942e2ca433fe2"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 22,
+      "historical_outcomes": {
+        "error": 9,
+        "failed": 12,
+        "skipped": 1
+      },
+      "module_or_historical_group": "tests/test_n34_atomic_commit.py",
+      "nonpass_reasons": {
+        "HOST_QUALIFICATION": 1,
+        "N29_OBSERVATIONS": 21
+      },
+      "raw_artifact_sha256": {
+        "tests.test_n34_atomic_commit.collection.json": "e5912f4f7ddf286acd1f5957609a263739a6790151766c16e3da3a4c76ea0c57",
+        "tests.test_n34_atomic_commit.log": "9cea7f1888ff22f529b80e89ef012d445d1738fd7567f7d7aed565bc3e86706e",
+        "tests.test_n34_atomic_commit.xml": "122c7a96f9082bb8b9fa62180460f8c35f263da46bfe10d6d9d071ffc18cf80a"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "7b77ddb4fd93722051193e119884d8a3fa1a502b69355f6e952c17cde618ba81"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 11,
+      "historical_outcomes": {
+        "skipped": 11
+      },
+      "module_or_historical_group": "tests/test_p0_posterior_witness.py",
+      "nonpass_reasons": {
+        "N33_FROZEN_JOURNAL": 11
+      },
+      "raw_artifact_sha256": {
+        "tests.test_p0_posterior_witness.collection.json": "3943c5e36089e219e3c24069f98d7f89fb99c9de4e02c5b2a8aeaa1571d2b44a",
+        "tests.test_p0_posterior_witness.log": "3fa5daddcfb0d229712ced334fd405462efe234d1cee8adb54b0b78a7000eca2",
+        "tests.test_p0_posterior_witness.xml": "dfd2b26e5f14bdc6ad9d3bddb8fbdd1180b4fe4b008379a61cec498431e7f9fc"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "43520ef591af2ffb5d7593dcecba19472759635cfb28aa4e7c479352db95891a"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 21,
+      "historical_outcomes": {
+        "failed": 20,
+        "skipped": 1
+      },
+      "module_or_historical_group": "tests/test_p1_n29_owner_integration.py",
+      "nonpass_reasons": {
+        "HOST_QUALIFICATION": 1,
+        "N29_OBSERVATIONS": 20
+      },
+      "raw_artifact_sha256": {
+        "tests.test_p1_n29_owner_integration.collection.json": "197e6abef077226fea7e54e5548b0a4ff717affd4c8d1d0cfe88504b9f57ac06",
+        "tests.test_p1_n29_owner_integration.log": "c85da5452fb7fe563e6793408125580c5f4db6e969a81730742157a3a538a532",
+        "tests.test_p1_n29_owner_integration.xml": "118a890257cbc28141780e440a4f6e17d73da63bfb86c3deaf4e71e74d4516a5"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "1a07989b425deb7f798560f3c6caa491bdff2272a658ba730953d1836c17af2d"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 50,
+      "historical_outcomes": {
+        "failed": 16,
+        "passed": 34
+      },
+      "module_or_historical_group": "tests/test_p1p2_r83_scalar_interval.py",
+      "nonpass_reasons": {
+        "STRICT_R83": 16
+      },
+      "raw_artifact_sha256": {
+        "tests.test_p1p2_r83_scalar_interval.collection.json": "3db5d90583ec0e5c7a78a0b57b1611d6307944f24776dbb8fc11205ca0d1cd51",
+        "tests.test_p1p2_r83_scalar_interval.log": "bc773f13a2d3dd63b19b10de5c3f1f3c089ce1a8052809fb48fb81d81fc2f3be",
+        "tests.test_p1p2_r83_scalar_interval.xml": "5a7b6ae17fa011317e45ac905a14bac62c337171fdfeaa616074d575a4d8075d"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "07765cd4ba35bcf4412e37544e24dcfe17489c9e0df22d343319ab1e58a7a077"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 37,
+      "historical_outcomes": {
+        "failed": 3,
+        "passed": 34
+      },
+      "module_or_historical_group": "tests/test_r01_mot_intake_bridge.py",
+      "nonpass_reasons": {
+        "BYTETRACK_PROCESS_PROFILE": 3
+      },
+      "raw_artifact_sha256": {
+        "tests.test_r01_mot_intake_bridge.collection.json": "0507dc3aaa9b799ac534cdb6bb7518e28c042558f8582e1903847b04509191e1",
+        "tests.test_r01_mot_intake_bridge.log": "13e3feaa566e1f389890ee3db7f52551951f319d29a08d79e6e6e7daff60e589",
+        "tests.test_r01_mot_intake_bridge.xml": "a9ed049d368cc1cf3e178219f284772a51daa917de5ddc22c6eb8b9c2e5c534a"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "315075aa0627511c8c23ef2d74cca27a8c8de863ef3d3057d651669bd1a6c64e"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 61,
+      "historical_outcomes": {
+        "error": 7,
+        "failed": 2,
+        "passed": 52
+      },
+      "module_or_historical_group": "tests/test_r02_detector_core.py",
+      "nonpass_reasons": {
+        "R02_NATIVE_INPUTS": 9
+      },
+      "raw_artifact_sha256": {
+        "tests.test_r02_detector_core.collection.json": "d1aaf91c03d398045cd86a72c29f6b195d97b372a84b2d5d93caee335f4a03a2",
+        "tests.test_r02_detector_core.log": "eced57712ea886f2b0858a1f091f4b736ef10e46f3202ed7ea5e40f78cc5d0e5",
+        "tests.test_r02_detector_core.xml": "1a680e097f38d438b06f8544c621d719aeadc7a0a42f26d52c8229b1b714ed3f"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "07a9e019bebba63fbfbb2ab9a00ec25dc7e46ad58f4d20d08c2fac95174f3a2f"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 68,
+      "historical_outcomes": {
+        "error": 2,
+        "passed": 66
+      },
+      "module_or_historical_group": "tests/test_r03_scene_pipeline.py",
+      "nonpass_reasons": {
+        "R02_NATIVE_INPUTS": 2
+      },
+      "raw_artifact_sha256": {
+        "tests.test_r03_scene_pipeline.collection.json": "01d27eeebb944842cc80c01f025b39f6769f46a5e5d347d8e2215fbde36077f9",
+        "tests.test_r03_scene_pipeline.log": "68620f2bd4d9bd829394b74b04202a0481327777da50b33813e8a883911c7cd5",
+        "tests.test_r03_scene_pipeline.xml": "2bf718360cde59e3def5c78b417df6beb959e6da15b2939c6a2a6f431f864ace"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "09d878aca816480eb0ce1b1d40f8b5ef227d58fa553349e23a92eeaca335e316"
+    },
+    {
+      "collection_errors": 1,
+      "historical_identities": 26,
+      "historical_outcomes": {
+        "unobserved": 26
+      },
+      "module_or_historical_group": "tests/test_u01_branch_integration.py",
+      "nonpass_reasons": {
+        "U01_ORIGINAL_SOURCE_MAPS": 26
+      },
+      "raw_artifact_sha256": {
+        "tests.test_u01_branch_integration.collection.json": "05258c7526c73508d659aba8a888423abdfa7cb445ecb0f512ab2136ba556423",
+        "tests.test_u01_branch_integration.log": "4b23cd4f236bf560bffad3ef58239e33999ced5ce1acdb5132d399d167e8091f",
+        "tests.test_u01_branch_integration.xml": "57e3e0d4955a049d31d0908db1172f1d0937515564b50d31ffd73c72ae1cbcdb"
+      },
+      "receipt_valid": false,
+      "source_test_sha256": "77c6f26bb36f4044864b7766ebef990ff232eddf7f78a6506d375fca9f6593ac"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 23,
+      "historical_outcomes": {
+        "failed": 2,
+        "passed": 21
+      },
+      "module_or_historical_group": "tests/test_u06_gp_graph_contract.py",
+      "nonpass_reasons": {
+        "TORCH_PROFILE": 2
+      },
+      "raw_artifact_sha256": {
+        "tests.test_u06_gp_graph_contract.collection.json": "3f536fb187a7967efb1734b95146599893c94241a1aaccb94d62e4d82aa79559",
+        "tests.test_u06_gp_graph_contract.log": "8de001db50a7cf309fea38b83a231dedc0ba4096a69023af30c9d5ee1a377042",
+        "tests.test_u06_gp_graph_contract.xml": "0a33f823527fe8d141bff58da7693aae26f3057648b579ba4fb1c07ed5f9824a"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "26fce5031d35b0c94db71c80e1dd90f33caa372a7ad7f3ef0bb008a5a5c2f069"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 75,
+      "historical_outcomes": {
+        "error": 15,
+        "passed": 60
+      },
+      "module_or_historical_group": "tests/test_u08_native_evaluation.py",
+      "nonpass_reasons": {
+        "TRACKEVAL_ARCHIVE": 15
+      },
+      "raw_artifact_sha256": {
+        "tests.test_u08_native_evaluation.collection.json": "d84a5297b2c482ff084ec6e32d606a6b37ee73bd30c633fd1a29cf4019a586e9",
+        "tests.test_u08_native_evaluation.log": "28fa816a78650330eabc30173046c01dbec432f4225655abdc0dea656499348e",
+        "tests.test_u08_native_evaluation.xml": "1a3b419945d9f09aff45f11d6bbae37c5168480ac542764af6766cafbea0f4eb"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "373a6ba0dde399aec517318c8731f23fe3674520f3df413ee81d765e8058eafb"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 29,
+      "historical_outcomes": {
+        "failed": 7,
+        "passed": 22
+      },
+      "module_or_historical_group": "tests/test_u08_native_pipeline.py",
+      "nonpass_reasons": {
+        "U08_NATIVE_ROOTS": 7
+      },
+      "raw_artifact_sha256": {
+        "tests.test_u08_native_pipeline.collection.json": "43cf36f99c3cab5276da8d5895f3c7d424f0c942e7f94cdfe6c5db2c152612aa",
+        "tests.test_u08_native_pipeline.log": "1020c1d1a2e07752a76b8f684fbfc7e65bb2f756a01473c1c13b34089cf923e7",
+        "tests.test_u08_native_pipeline.xml": "45d08a2f1864b73d0966358565a68935d60e06463c91ade6f8e1b505291ccf98"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "583f66d9426122f1940c442e885159a6976ef104c9b4c4fca595bb93b4fe60d4"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 19,
+      "historical_outcomes": {
+        "error": 14,
+        "passed": 5
+      },
+      "module_or_historical_group": "tests/test_u08b_native_graph.py",
+      "nonpass_reasons": {
+        "TORCH_PROFILE": 14
+      },
+      "raw_artifact_sha256": {
+        "tests.test_u08b_native_graph.collection.json": "4269bbbba0fdefba4ffb2b4ae062419406dfe432a5b41d10e6fcc3e71d5b3fce",
+        "tests.test_u08b_native_graph.log": "97078f4390b3ecdd141fd19ac5935a153a3129f8715e9b21057095051b53c7d5",
+        "tests.test_u08b_native_graph.xml": "931a08618579f561c4885f248ca78f14fe18cf377ee3907ab6c603db77039407"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "5f5bbf8a94926c3b85b687cfa0601a7ddac1a8a8fe8b64836dc4284835f5fedb"
+    },
+    {
+      "collection_errors": 0,
+      "historical_identities": 87,
+      "historical_outcomes": {
+        "failed": 41,
+        "passed": 46
+      },
+      "module_or_historical_group": "tests/test_u08c_bytetrack.py",
+      "nonpass_reasons": {
+        "BYTETRACK_ARCHIVE": 6,
+        "BYTETRACK_PROCESS_PROFILE": 35
+      },
+      "raw_artifact_sha256": {
+        "tests.test_u08c_bytetrack.collection.json": "58933a929ccd8ca54f165bb971f9e29ac35ee2fafd1b288fd808095a07e12894",
+        "tests.test_u08c_bytetrack.log": "b885dfb16b869344c981fd886a1540d61993f77951b20459868ffbe2e16dc420",
+        "tests.test_u08c_bytetrack.xml": "7a893f48e19c6fdbbf92e948eab2033239676667fe2b5e3208b6fcc88c09763c"
+      },
+      "receipt_valid": true,
+      "source_test_sha256": "63a5df9f1bfc35f522affc3c83f9c43222d389695c17ad078e391d4e9d9ce797"
+    }
+  ],
+  "preserved_boundaries": [
+    "No original test assertion, tolerance, source-owner pin or frozen artifact was changed by this review.",
+    "Passed means a complete source-bound module receipt observed the exact historical identity; it does not assert the historical body/source remained unchanged.",
+    "Missing-input records describe the first observed cause, not a guarantee of success after supplying the input.",
+    "The 18 strict numerical identities require their independent ci18 guest receipts for this candidate.",
+    "The 40 separate current-source custody passes do not rewrite or fill slots in the immutable broad source sweep.",
+    "Only the final clean sweep and separate clean custody receipts are referenced. Initial diagnostic logs are not published."
+  ],
+  "reason_catalog": {
+    "BYTETRACK_ARCHIVE": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "U08C_RUNTIME_ARCHIVE"
+      ],
+      "first_observed_cause": "Six original offline/native archive controls require U08C_RUNTIME_ARCHIVE, absent from the clean sweep environment.",
+      "historical_identity_count": 6,
+      "input_checks": {},
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "BYTETRACK_PROCESS_PROFILE": {
+      "category": "DEPENDENCY_PROFILE",
+      "external_inputs": [],
+      "first_observed_cause": "The original native adapter refused U08C_DEDICATED_SEQUENTIAL_PROCESS_REQUIRED before native execution. Three negative controls also stop at this earlier guard rather than reaching their later expected refusal.",
+      "historical_identity_count": 38,
+      "input_checks": {},
+      "next_step": "Use the declared dedicated sequential native process and exact locked runtime/roots; keep process admission and original negative assertions intact."
+    },
+    "CURRENT_PASS": {
+      "category": "PASSED_CURRENT_SOURCE",
+      "external_inputs": [],
+      "first_observed_cause": "Valid complete module receipt reports this exact historical test identity passed against the final source snapshot.",
+      "historical_identity_count": 7413,
+      "input_checks": {},
+      "next_step": "Retain the source-bound observation. Matching an identity string does not certify unchanged historical body bytes or independent scientific acceptance."
+    },
+    "CUSTODY40_SEPARATE_CONTEXT": {
+      "category": "SEPARATE_OVERLAY_RECEIPT",
+      "external_inputs": [],
+      "first_observed_cause": "These 40 historical custody identities were outside the source-test sweep. Their exact original body and R83/R88 fixtures are present and a separate clean current-source run passed all 40. The broad sweep overlay count remains unchanged.",
+      "historical_identity_count": 40,
+      "input_checks": {},
+      "next_step": "Read evidence/dev54_custody40/report.json. Keep its separate source and test-body bindings; it does not requalify the 109 other overlays or authorize deployment/release."
+    },
+    "D20_FROZEN_STAGES": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The original D20 exact-stage and merge controls require two absent frozen records; copied test trees inherit the same absence.",
+      "historical_identity_count": 9,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_d20_research/D20_PAIR_G1_FULL_MIX.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_e3g_d20_research/D20_PAIR_G2_MOMENTS.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D21_D14_INPUTS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The original D21 partition and source-identity assertions require missing D14 frozen records.",
+      "historical_identity_count": 2,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_d14_research/D14_ADAPTIVE_LEAVES_64.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_e3g_d14_research/D14_FROZEN_CONTENT_HASHES.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24AV_PARENT_CERT": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The independent D24AV reviewer requires the missing original D24AU parent certificates.",
+      "historical_identity_count": 2,
+      "input_checks": {
+        "runtime/source/evidence/d24au_survivor_cells/C06_B1_unavailable_unscheduled.D24AU_CERT.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/d24au_survivor_cells/C08_B1_shift_minus025.D24AU_CERT.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24AZ_WITNESS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original D24AZ independent review cannot load its missing synthetic witness.",
+      "historical_identity_count": 19,
+      "input_checks": {
+        "runtime/source/evidence/d24az_revisioned_owner/D24AZ_SYNTHETIC_WITNESS.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24BA_WITNESS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original D24BA witness tests cannot load the missing frozen common-law witness.",
+      "historical_identity_count": 15,
+      "input_checks": {
+        "runtime/source/evidence/d24ba_native_joint/D24BA_FROZEN_COMMON_LAW_WITNESS.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24BD_WITNESS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original D24BD replay cannot load the missing admission joint witness.",
+      "historical_identity_count": 1,
+      "input_checks": {
+        "runtime/source/evidence/d24bd/D24BD_ADMISSION_JOINT_WITNESS.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24BP_GATE": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original D24BP gate checks cannot load the missing integration gate.",
+      "historical_identity_count": 2,
+      "input_checks": {
+        "runtime/source/evidence/d24bp_controlled_beta/D24BP_INTEGRATION_GATE.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24BQ_GATE": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original D24BQ fixture cannot load the missing native numeric gate.",
+      "historical_identity_count": 4,
+      "input_checks": {
+        "runtime/source/evidence/d24bq_sixteenth_history/D24BQ_NATIVE_NUMERIC_GATE.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24I_PARENT_LOCK": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The original source-bound test requires the missing D24I parent lock.",
+      "historical_identity_count": 1,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_d24i_research/D24I_PARENT_LOCK.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24J_PARENT_LOCK": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The original source-identity assertion requires the missing D24J parent hash lock.",
+      "historical_identity_count": 1,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_d24j_research/D24J_PARENT_SOURCE_HASH_LOCK.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D24K_PRIOR_SOURCE": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "original prior D24J source and release manifest"
+      ],
+      "first_observed_cause": "The original test skipped because its prior source was not mounted; no prior-source comparison was executed.",
+      "historical_identity_count": 1,
+      "input_checks": {},
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "D7_FROZEN_INPUTS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original D7 second-epoch checks require absent scenario, independent reference and protocol records.",
+      "historical_identity_count": 10,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_d7_research/D7_FROZEN_PROTOCOL.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_e3g_d7_research/D7_INDEPENDENT_T2_EMPTY.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_e3g_d7_research/D7_SCENARIO_T2_EMPTY.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_e3g_d7_research/D7_SCENARIO_T2_SECOND_MARK_MISSING_A.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "E3G_COUNT_PROTOCOL": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The original count-bound study replay requires its missing frozen protocol.",
+      "historical_identity_count": 1,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_c_count_bounds/FROZEN_PROTOCOL.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "E3G_POPULATION_STUDY": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The original source-separated population study requires its missing frozen protocol.",
+      "historical_identity_count": 1,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_b_population/FROZEN_PROTOCOL.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "E3G_SELECTED_STUDY": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "The original selected-return study requires its missing frozen score.",
+      "historical_identity_count": 1,
+      "input_checks": {
+        "runtime/source/evidence/e7_e3g_a_selected_returns/FROZEN_STUDY_SCORE.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "HOST_QUALIFICATION": {
+      "category": "DEPENDENCY_PROFILE",
+      "external_inputs": [],
+      "first_observed_cause": "The original test explicitly skipped because the required Linux root/namespace host qualification was unavailable.",
+      "historical_identity_count": 10,
+      "input_checks": {},
+      "next_step": "Run the original test on its qualified host. A contract test, local current-source pass or skipped host test does not qualify a deployment."
+    },
+    "LEGACY109_ORIGINAL_CONTEXT": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "These 109 historical unittest overlay identities are outside the source-test sweep. The retained original runner requires three repository inputs that are absent: its original 2918-file owner map, fixture hash manifest and exact 109-identity list.",
+      "historical_identity_count": 109,
+      "input_checks": {
+        "runtime/records/programme_r93.json": {
+          "present_in_repository_at_review": false
+        },
+        "runtime/regression/legacy/identities109.txt": {
+          "present_in_repository_at_review": false
+        },
+        "runtime/regression/legacy/inputs.sha256": {
+          "present_in_repository_at_review": false
+        }
+      },
+      "next_step": "Recover the original pinned runner inputs and exact historical source/context. Preserve all 109 obligations; do not manufacture a replacement manifest or count old receipts as current passes."
+    },
+    "N17_ORIGINAL_ABI": {
+      "category": "DEPENDENCY_PROFILE",
+      "external_inputs": [],
+      "first_observed_cause": "The original N17 certificate requires Python 3.13.5 / glibc 2.41. The public sweep ran Python 3.12.16 / glibc 2.41 and the original exact ABI check refused it.",
+      "historical_identity_count": 1,
+      "input_checks": {},
+      "next_step": "Use the pinned original arithmetic environment and original source for historical replay; do not rewrite the frozen ABI receipt."
+    },
+    "N21_ARCHIVE_AND_REPLAY": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "FFBBP_B017_BUILD3I3_EXPLICIT_INDEX_ADD_ONLY_2026-10-24.zip"
+      ],
+      "first_observed_cause": "Original N21 replay evidence and the indexed BUILD3I3 archive are absent; the original existence/hash assertions remain failing.",
+      "historical_identity_count": 8,
+      "input_checks": {
+        "runtime/source/evidence/b017_n21/N21_ORIGINAL_D4_NATIVE_REPLAY.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "N22_INHERITED_REPLAY": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "N22 is blocked by the absent original N21 native replay. Its inherited-identity refusals and one later-expected archive-error assertion all stop at this first missing record.",
+      "historical_identity_count": 7,
+      "input_checks": {
+        "runtime/source/evidence/b017_n21/N21_ORIGINAL_D4_NATIVE_REPLAY.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "N24_ARCHIVE": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "FFBBP_B017_N21_ORIGINAL_D4_Q2_MARGINALS_ADD_ONLY_2026-10-27.zip"
+      ],
+      "first_observed_cause": "The N24 fixture requires the independently sealed original N21 D4/Q2 archive, which was absent.",
+      "historical_identity_count": 26,
+      "input_checks": {},
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "N29_OBSERVATIONS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original N30/N31/N33/N34/P1 integration preflights cannot load the missing N29 observation-only fixture.",
+      "historical_identity_count": 112,
+      "input_checks": {
+        "runtime/source/evidence/n29/N29_OBSERVATIONS_ONLY.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "N32_PUBLIC_CAMPAIGN": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original N32 public-campaign tests require the absent evidence directory/public authority ledger.",
+      "historical_identity_count": 2,
+      "input_checks": {
+        "runtime/source/evidence/n32/N32_PUBLIC_AUTHORITY_LEDGER.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "N33_FROZEN_JOURNAL": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "FFBBP_P0_N33_DB original frozen N33 synthetic journal"
+      ],
+      "first_observed_cause": "The original P0 tests skipped because FFBBP_P0_N33_DB was not supplied; no posterior-witness assertion executed.",
+      "historical_identity_count": 11,
+      "input_checks": {},
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "N33_PUBLIC_ANCHORS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original N33 checks require the missing public trust and anchor record.",
+      "historical_identity_count": 25,
+      "input_checks": {
+        "runtime/source/evidence/n33/N33_PUBLIC_TRUST_AND_ANCHORS.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "ORIGINAL_COMMON_OWNER": {
+      "category": "HISTORICAL_OWNER_MISMATCH",
+      "external_inputs": [],
+      "first_observed_cause": "The immutable numerical certificate pins ffbbp/common.py SHA-256 743bb3c251324041042b3d057fade5d1685fd98066322a988e3b8401829fda84; the current source hash is 41ab8395e307f9fc8516688d7aec99e1bf6408ba168b0f1656c43d08780988f3. The original owner check refuses this changed owner.",
+      "historical_identity_count": 34,
+      "input_checks": {},
+      "next_step": "Keep original pins unchanged. The separate 175-case historical-owner replay passed on its exact older Git tree; it is not a current-source pass."
+    },
+    "R02_NATIVE_INPUTS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "R02_NATIVE_ROOT",
+        "R02_CHECKPOINT",
+        "R02_IMAGE_ROOT"
+      ],
+      "first_observed_cause": "The original native detector fixture requires R02_NATIVE_ROOT, R02_CHECKPOINT and R02_IMAGE_ROOT; R02_NATIVE_ROOT was absent from the clean sweep environment. Dependent scene tests were blocked at the same prerequisite.",
+      "historical_identity_count": 11,
+      "input_checks": {},
+      "next_step": "Provide the genuine pinned native runtime, checkpoint and image inputs with applicable provenance/rights, then run the native detector and scene tests. These results establish no current detector qualification."
+    },
+    "S2_FROZEN_INPUTS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original S2 confirmation and reuse controls require missing frozen protocol/oracle records.",
+      "historical_identity_count": 3,
+      "input_checks": {
+        "runtime/source/evidence/e7_frozen_science/SELECT_SCORING_ORACLE_ONLY.jsonl": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_s2_science/FROZEN_PROTOCOL.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "S7D_FROZEN_INPUTS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original S7D study tests require missing generation, protocol, public observation and sealed score records.",
+      "historical_identity_count": 11,
+      "input_checks": {
+        "runtime/source/evidence/e7_s7_d_frozen_horizon/FROZEN_PROTOCOL.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_s7_d_frozen_horizon/GENERATION_RECEIPT.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_s7_d_frozen_horizon/PUBLIC_OBSERVATIONS.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_s7_d_frozen_horizon/SEALED_SYNTHETIC_HORIZON_SCORE.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "S8_FROZEN_INPUTS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Original S8 study checks require missing acquisition, protocol, public observation and sealed score records.",
+      "historical_identity_count": 9,
+      "input_checks": {
+        "runtime/source/evidence/e7_s8_a_frozen_synthetic/ACQUISITION_RECEIPT.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_s8_a_frozen_synthetic/FROZEN_PROTOCOL.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_s8_a_frozen_synthetic/PUBLIC_OBSERVATIONS.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/evidence/e7_s8_a_frozen_synthetic/SEALED_S8_STUDY_SCORES.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "STRICT_D18": {
+      "category": "NUMERICAL_GUEST_SCOPE",
+      "external_inputs": [],
+      "first_observed_cause": "The exact pinned ci18 identity failed byte-equality of the independent quadrature receipt; the fourth-order value differs at the last binary64 bit in this public arithmetic profile.",
+      "historical_identity_count": 1,
+      "input_checks": {},
+      "next_step": "Verify the unchanged assertion in the required ci18 guest and retain its exact source, arithmetic and identity receipts. No tolerance change or public-profile substitute."
+    },
+    "STRICT_R83": {
+      "category": "NUMERICAL_GUEST_SCOPE",
+      "external_inputs": [],
+      "first_observed_cause": "The 16 exact pinned ci18 identities failed original component-provenance digests under the public arithmetic profile. The moment-comparison assertions were blocked by that provenance check.",
+      "historical_identity_count": 16,
+      "input_checks": {},
+      "next_step": "Verify both unchanged R83 assertion families in the required ci18 guest; preserve the original component hashes and tolerances."
+    },
+    "STRICT_S8E": {
+      "category": "NUMERICAL_GUEST_SCOPE",
+      "external_inputs": [],
+      "first_observed_cause": "The exact pinned ci18 identity reported FROZEN_REPLAY_MISMATCH:SEALED_INFERENCE.json under the public arithmetic profile.",
+      "historical_identity_count": 1,
+      "input_checks": {},
+      "next_step": "Verify the unchanged frozen replay in the required ci18 guest. Do not regenerate the frozen artifact from the public profile."
+    },
+    "TORCH_PROFILE": {
+      "category": "DEPENDENCY_PROFILE",
+      "external_inputs": [],
+      "first_observed_cause": "The public dependency environment does not contain torch. The original GP/native graph fixture refused or failed import before native arithmetic could execute.",
+      "historical_identity_count": 16,
+      "input_checks": {},
+      "next_step": "Use the explicitly pinned native dependency profile and actual libraries, then rerun the unchanged native assertions. Do not simulate imports."
+    },
+    "TRACKEVAL_ARCHIVE": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "FFBBP_U08_TRACKEVAL_ARCHIVE or original TrackEval-master.zip"
+      ],
+      "first_observed_cause": "The original native evaluator fixture could not open a required regular TrackEval archive. Its default is /mnt/data/TrackEval-master.zip and it accepts FFBBP_U08_TRACKEVAL_ARCHIVE.",
+      "historical_identity_count": 15,
+      "input_checks": {
+        "runtime/source/release/U08_TRACKEVAL_SOURCE_LOCK.json": {
+          "present_in_frozen_source": true
+        }
+      },
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    },
+    "U01_ORIGINAL_SOURCE_MAPS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [],
+      "first_observed_cause": "Module collection stopped at the missing original R84 source map. All 26 historical identities remain unobserved, not replaced by the one collection-error pseudo-case. This module also reads the original C4B map and branch disposition at import.",
+      "historical_identity_count": 26,
+      "input_checks": {
+        "runtime/source/release/CURRENT_BRANCH_DISPOSITION.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/release/U01_PARENT_C4B_SOURCE_MAP.json": {
+          "present_in_frozen_source": false
+        },
+        "runtime/source/release/U01_PARENT_R84_SOURCE_MAP.json": {
+          "present_in_frozen_source": false
+        }
+      },
+      "next_step": "Recover the exact original branch manifests with provenance. The assertions include unchanged 2724 mathematical paths and 62 product additions, so recovery alone does not establish a current-owner pass."
+    },
+    "U08_NATIVE_ROOTS": {
+      "category": "MISSING_ORIGINAL_INPUTS",
+      "external_inputs": [
+        "U08_STONESOUP_ROOT",
+        "U08_TRACKEVAL_ROOT"
+      ],
+      "first_observed_cause": "The original native pipeline requires genuine Stone Soup and TrackEval roots; U08_STONESOUP_ROOT / U08_TRACKEVAL_ROOT were absent.",
+      "historical_identity_count": 7,
+      "input_checks": {},
+      "next_step": "Recover the original inputs and their recorded provenance, then execute unchanged assertions in their declared context. Further blockers may appear after the first prerequisite is restored."
+    }
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_DEV54_SOURCE_SWEEP_CLASSIFICATION_V1",
+  "scientific_qualification": false,
+  "scope": "Classification of the final clean public source sweep only. Categories explain observed first blockers, not exemptions or successful execution of blocked assertions.",
+  "separate_receipts": {
+    "current_source_custody40": {
+      "counts": {
+        "passed": 40
+      },
+      "does_not_change_raw_source_sweep_overlay_count": true,
+      "does_not_execute_legacy109": true,
+      "path": "verification/evidence/dev54_custody40/report.json",
+      "sha256": "7af9750584d9d21e4607792efb9fa864b1d853701d9c75ad7a78ed3af80e3e24",
+      "source_sha256": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c",
+      "test_sha256": "ddf3b467f375239523d66f3ad3ba79dd8a6991cf38d113c4d12018571dad434d"
+    },
+    "historical_numerical_owner": {
+      "counts": {
+        "error": 0,
+        "failure": 0,
+        "passed": 175,
+        "skipped": 0,
+        "tests": 175
+      },
+      "current_runtime_verified_by_this_run": false,
+      "does_not_change_raw_source_sweep_counts": true,
+      "path": "verification/evidence/DEV54_HISTORICAL_NUMERICS.json",
+      "sha256": "c0ec49c155dbb5049e28cb80487401894821adf203fbbced49b69207b9c886a8"
+    },
+    "portable_current_source_custody40": {
+      "counts": {
+        "passed": 40
+      },
+      "does_not_change_raw_source_sweep_counts": true,
+      "duplicates_original_separate_40_case_execution": true,
+      "path": "verification/evidence/dev54_custody40_portable/report.json",
+      "runner_path": "verification/diagnostics/dev54_custody.py",
+      "runner_sha256": "4f6bf3c22b0bf95bb6b6a1df1e5d03d3f3fc65dee809d984fd982dfcfe28ed33",
+      "sha256": "fe9148cf3194486768020523d122e193f21bfce3b196d23b1b7037408ab5508f",
+      "source_sha256": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c"
+    }
+  },
+  "status": "COMPLETE_FIRST_CAUSE_REVIEW_WITH_OUTSTANDING_QUALIFICATION",
+  "verification": {
+    "actual_collected_cases": 7888,
+    "all_passed_modules": 196,
+    "all_source_copies_unchanged": true,
+    "exact_r8_reconciliation_recomputed": true,
+    "invalid_collection_module": "tests/test_u01_branch_integration.py",
+    "junit_and_collection_receipts_reparsed": true,
+    "no_module_timeout": true,
+    "planned_and_completed_modules": 244,
+    "raw_archive_matches_all_original_files": true,
+    "raw_junit_cases_including_collection_error": 7889,
+    "raw_module_file_hashes_checked": 732,
+    "source_map_matches_current_tree": true,
+    "strict_18_membership_recomputed": true,
+    "valid_complete_module_receipts": 243,
+    "valid_non_all_passed_modules": 47
+  }
+}

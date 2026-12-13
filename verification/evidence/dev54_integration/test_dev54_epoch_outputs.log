@@ -1,0 +1,11 @@
+test_concurrent_publication_preserves_other_run (__main__.EpochPublication.test_concurrent_publication_preserves_other_run) ... ok
+test_inference_failure_does_not_publish_inputs (__main__.EpochPublication.test_inference_failure_does_not_publish_inputs) ... ok
+test_interrupted_commit_write_preserves_empty_directory (__main__.EpochPublication.test_interrupted_commit_write_preserves_empty_directory) ... ok
+test_nonempty_destination_refused_before_input_or_solver_access (__main__.EpochPublication.test_nonempty_destination_refused_before_input_or_solver_access) ... ok
+test_roundtrip_inputs_results_and_commit_digests (__main__.EpochPublication.test_roundtrip_inputs_results_and_commit_digests) ... ok
+test_working_directory_identity_and_reuse (__main__.EpochPublication.test_working_directory_identity_and_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.582s
+
+OK

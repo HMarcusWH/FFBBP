@@ -1,0 +1,8 @@
+..<temporary-directory>/mathematics.bundle is okay
+<temporary-directory>/mathematics.bundle is okay
+...
+----------------------------------------------------------------------
+Ran 5 tests in 0.134s
+
+OK
+Unusable retained copy 1 Error -3 while decompressing data: invalid block type

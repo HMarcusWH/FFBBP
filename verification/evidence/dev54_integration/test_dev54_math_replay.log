@@ -1,0 +1,11 @@
+test_boolean_cannot_replace_integer_zero (__main__.ReplayIdentityTests.test_boolean_cannot_replace_integer_zero) ... ok
+test_duplicate_keys_refuse (__main__.ReplayIdentityTests.test_duplicate_keys_refuse) ... ok
+test_equal_canonical_json_accepts_formatting_changes (__main__.ReplayIdentityTests.test_equal_canonical_json_accepts_formatting_changes) ... ok
+test_float_cannot_replace_integer_one (__main__.ReplayIdentityTests.test_float_cannot_replace_integer_one) ... ok
+test_integer_cannot_replace_boolean (__main__.ReplayIdentityTests.test_integer_cannot_replace_boolean) ... ok
+test_nonfinite_json_refuses_with_structured_message (__main__.ReplayIdentityTests.test_nonfinite_json_refuses_with_structured_message) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.322s
+
+OK

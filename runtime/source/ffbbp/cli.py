@@ -63,6 +63,46 @@ def _publish_in_cwd(stage, out):
         raise
 
 
+def _publish_directory(stage, out):
+    """Publish a complete run without replacing another nonempty run."""
+    _require_empty_output(out)
+    if out.exists() and out.samefile('.'):
+        _publish_in_cwd(stage, out)
+    elif os.name == 'nt' and out.is_dir():
+        out.rmdir()
+        try:
+            stage.rename(out)
+        except OSError:
+            out.mkdir(exist_ok=True)
+            raise
+    else:
+        stage.replace(out)
+
+
+def save_epoch_run(out, model, epochs, result, algorithm):
+    """Stage epoch inputs and posterior together after successful inference."""
+    from .common import digest, write_json
+    out = Path(out)
+    _require_empty_output(out)
+    display = str(out)
+    out = out.resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    model_spec, epoch_specs = asdict(model), [asdict(e) for e in epochs]
+    with TemporaryDirectory(dir=out.parent, prefix='.ffbbp-epoch-') as temp:
+        stage = Path(temp)
+        write_json(stage / 'model.json', model_spec)
+        write_json(stage / 'epochs.json', epoch_specs)
+        write_json(stage / 'posterior.json', result)
+        write_json(stage / 'run.json', {
+            'schema': 'FFBBP_EPOCH_RUN_V1', 'algorithm': algorithm,
+            'model_digest': digest(model_spec), 'epochs_digest': digest(epoch_specs),
+            'posterior_digest': digest(result), 'claim': 'SOFT_ONLY',
+        })
+        _publish_directory(stage, out)
+    print(json.dumps({'status': result['status'], 'claim': 'SOFT_ONLY',
+                      'out': display, 'log_evidence': result['log_evidence']}))
+
+
 def save_run(out, run, *, demo=None):
     """Publish all inputs and results together, after successful analysis."""
     from .common import write_json
@@ -87,19 +127,7 @@ def save_run(out, run, *, demo=None):
                 write_json(stage / f'{name}.json', run[name])
         metadata = {k: v for k, v in run.items() if k not in ('result', 'decision', 'comparison', 'checkpoint')}
         write_json(stage / 'run.json', metadata)
-        # A same-filesystem directory rename cannot overwrite a nonempty run.
-        # Windows requires removing an existing empty directory first.
-        if out.exists() and out.samefile('.'):
-            _publish_in_cwd(stage, out)
-        elif os.name == 'nt' and out.is_dir():
-            out.rmdir()
-            try:
-                stage.rename(out)
-            except OSError:
-                out.mkdir(exist_ok=True)
-                raise
-        else:
-            stage.replace(out)
+        _publish_directory(stage, out)
     print(summary)
 
 
@@ -118,8 +146,8 @@ def main(argv=None):
     p=sub.add_parser('adapt-csv');p.add_argument('--input',required=True);p.add_argument('--calibration',required=True);p.add_argument('--out',required=True)
     p=sub.add_parser('keys');p.add_argument('--out',required=True)
     p=sub.add_parser('serve');p.add_argument('--model',required=True);p.add_argument('--database',required=True);p.add_argument('--keys',required=True);p.add_argument('--auth-config',required=True);p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=8765);p.add_argument('--tls-cert');p.add_argument('--tls-key');p.add_argument('--particles',type=int,default=32)
-    p=sub.add_parser('epoch-demo');p.add_argument('--out',required=True);p.add_argument('--entities',type=int,choices=[1,2,3],default=2);p.add_argument('--epochs',type=int,default=2)
-    p=sub.add_parser('epoch-infer');p.add_argument('--model',required=True);p.add_argument('--epochs-json',required=True);p.add_argument('--algorithm',choices=['A','B'],default='A');p.add_argument('--out',required=True)
+    p=sub.add_parser('epoch-demo');p.add_argument('--out',required=True,help='new or empty directory for this run');p.add_argument('--entities',type=int,choices=[1,2,3],default=2);p.add_argument('--epochs',type=int,default=2)
+    p=sub.add_parser('epoch-infer');p.add_argument('--model',required=True);p.add_argument('--epochs-json',required=True);p.add_argument('--algorithm',choices=['A','B'],default='A');p.add_argument('--out',required=True,help='new or empty directory for this run')
     p=sub.add_parser('epoch-ledger-infer')
     p.add_argument('--model',required=True);p.add_argument('--epochs-json',required=True)
     p.add_argument('--database',required=True);p.add_argument('--out',required=True)
@@ -1137,6 +1165,8 @@ def main(argv=None):
                               'head':verification['head'],'out':str(dest),'claim':'SOFT_ONLY'}))
             return 0
         if args.command in ('epoch-demo','epoch-infer'):
+            output = Path(args.out)
+            _require_empty_output(output)
             from .multisensor_group import (
                 demo_model, PhysicalEpoch, ObservationOpportunity, FiniteGroupFieldModel,
                 ExactGroupFieldFilter,
@@ -1154,12 +1184,9 @@ def main(argv=None):
                 raw=json.loads(Path(args.epochs_json).read_text())
                 if not isinstance(raw,list) or not raw:raise Refusal('physical epochs JSON must be a nonempty list')
                 epochs=[PhysicalEpoch.from_dict(x) for x in raw]
-            output=Path(args.out);output.mkdir(parents=True,exist_ok=True)
-            write_json(output/'model.json',asdict(model))
-            write_json(output/'epochs.json',[asdict(e) for e in epochs])
-            result=ExactGroupFieldFilter(model).run(epochs,algorithm=args.algorithm if args.command=='epoch-infer' else 'A')
-            write_json(output/'posterior.json',result)
-            print(json.dumps({'status':result['status'],'claim':'SOFT_ONLY','out':str(output),'log_evidence':result['log_evidence']}))
+            algorithm = args.algorithm if args.command == 'epoch-infer' else 'A'
+            result = ExactGroupFieldFilter(model).run(epochs, algorithm=algorithm)
+            save_epoch_run(output, model, epochs, result, algorithm)
             return 0
         if args.command=='doctor':
             import importlib.metadata as md

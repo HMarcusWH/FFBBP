@@ -1,0 +1,206 @@
+name: Research engineering qualification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full_source_sweep:
+        description: Run every available historical source module and retain incomplete outcomes
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engineering-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  finite-and-distribution:
+    name: Finite bounds, coverage controls and reproducible packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the pinned research build environment
+        run: |
+          python -m venv "$RUNNER_TEMP/engineering-env"
+          echo "$RUNNER_TEMP/engineering-env/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/engineering-env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-build.txt -r runtime/requirements-extended.txt
+          "$RUNNER_TEMP/engineering-env/bin/python" -m pip check
+      - name: Check exact finite arithmetic and recovered historical shards
+        run: |
+          python -I -B runtime/tests/test_dev54_finite_bounds.py -v
+          python -I -B verification/diagnostics/test_dev54_math_replay.py -v
+          python -I -B verification/diagnostics/dev54_math.py --check verification/evidence/DEV54_MATH.json
+          python -I -B verification/diagnostics/dev54_math_recover_shards.py
+      - name: Check publication and evidence controls
+        run: |
+          python -I -B verification/diagnostics/test_dev54_epoch_outputs.py -v
+          python -I -B verification/diagnostics/test_dev54_worker_profile.py -v
+          python -I -B verification/diagnostics/test_dev54_regression.py -v
+          python -I -B verification/diagnostics/test_dev54_distribution.py -v
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
+            python -I -B verification/diagnostics/dev54_programme.py
+          python -I -B verification/diagnostics/dev54_regression.py > "$RUNNER_TEMP/source-census.json"
+          python -I -B verification/diagnostics/dev54_custody.py --out "$RUNNER_TEMP/custody40"
+      - name: Rebuild wheels and source archives through independent routes
+        run: |
+          python -I -B verification/diagnostics/dev54_distribution.py check-build --out "$RUNNER_TEMP/distribution"
+          wheels=("$RUNNER_TEMP"/distribution/0/*.whl)
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          python - "$RUNNER_TEMP/cyclonedx-schema" <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          import sys
+          destination = Path(sys.argv[1])
+          destination.mkdir()
+          base = 'https://raw.githubusercontent.com/CycloneDX/specification/c320fc0f0b46873864927d9d5684eea7ba439728/schema/'
+          for name in ('bom-1.5.schema.json', 'spdx.schema.json', 'jsf-0.82.schema.json'):
+              with urlopen(base + name, timeout=30) as response:
+                  (destination / name).write_bytes(response.read())
+          PY
+          python -I -B verification/diagnostics/dev54_distribution.py sbom --wheel "${wheels[0]}" --lock runtime/requirements-replay.txt --lock runtime/requirements-build.txt --lock runtime/requirements-extended.txt --project-extra verify --schema-dir "$RUNNER_TEMP/cyclonedx-schema" --out "$RUNNER_TEMP/sbom"
+          python -I -B runtime/source/scripts/check_wheel.py "$RUNNER_TEMP/installed-wheel"
+          python -I -B runtime/ffbbp_build.py check
+      - name: Preserve distribution evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev54-distribution
+          path: |
+            ${{ runner.temp }}/distribution
+            ${{ runner.temp }}/sbom
+            ${{ runner.temp }}/installed-wheel
+            ${{ runner.temp }}/source-census.json
+            ${{ runner.temp }}/custody40
+          if-no-files-found: warn
+          retention-days: 30
+
+  native-backends:
+    name: Native CPU GP and graph synthetic qualification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install the separate hash-pinned CPU profile
+        run: |
+          python -m venv "$RUNNER_TEMP/native-env"
+          echo "$RUNNER_TEMP/native-env/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/native-env/bin/python" -m pip install --only-binary=:all: --require-hashes -r runtime/requirements-native-dev54.txt
+          "$RUNNER_TEMP/native-env/bin/python" -m pip check
+      - name: Exercise native validation and reference parity
+        run: |
+          PYTHONPATH="$GITHUB_WORKSPACE/runtime/source" python -B -m pytest -p no:cacheprovider -q \
+            runtime/source/tests/test_dev54_native_backends.py \
+            runtime/source/tests/test_u06_gp_graph_contract.py \
+            runtime/source/tests/test_u06b_u05_native_bridge.py \
+            runtime/source/tests/test_u06c_multiepoch_proposals.py \
+            --junitxml="$RUNNER_TEMP/native-tests.xml"
+          python -I -B verification/diagnostics/dev54_backends.py --out "$RUNNER_TEMP/native-backends.json"
+          python -I -B runtime/ffbbp_build.py check
+      - name: Preserve optional profile evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev54-native-backends
+          path: |
+            ${{ runner.temp }}/native-tests.xml
+            ${{ runner.temp }}/native-backends.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  cli-portability:
+    name: CLI publication on ${{ matrix.os }} Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.11'
+          - os: windows-2025
+            python: '3.11'
+          - os: windows-2025
+            python: '3.12'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the portable research dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+      - name: Exercise complete output publication and input refusals
+        run: |
+          python -I -B verification/diagnostics/test_cli_outputs.py -v
+          python -I -B verification/diagnostics/test_dev54_epoch_outputs.py -v
+          python -I -B runtime/ffbbp_build.py check
+
+  source-sweep:
+    name: Complete public source sweep with all historical dispositions
+    if: github.event_name == 'workflow_dispatch' && inputs.full_source_sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install the expanded regression environment
+        run: |
+          python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-extended.txt
+      - name: Run every available module and retain incomplete results
+        run: python -I -B verification/diagnostics/dev54_regression.py --run --jobs 2 --timeout 1200 --out "${{ runner.temp }}/source-sweep"
+      - name: Preserve the full coverage ledger and raw outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev54-source-sweep
+          path: ${{ runner.temp }}/source-sweep
+          if-no-files-found: warn
+          retention-days: 30
