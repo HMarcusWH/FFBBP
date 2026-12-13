@@ -18,6 +18,9 @@ MANIFEST = ROOT / "PUBLIC_MANIFEST.json"
 SCOPE = "public research subset"
 STAGES = ("hermite", "precision", "runtime_demo", "bounds", "science_receipt",
           "dynamic", "privacy_audit", "conformance")
+# The journal and bounds contain source identities. Keep the dev52 files
+# intact for the pinned replay in verification/diagnostics/replay_dev52.py.
+VERSIONED_RECORDS = {"runtime_demo": "dev53/runtime_demo", "bounds": "dev53/bounds"}
 # Fixed selection. Dropping a module or finding fewer tests must fail visibly.
 TESTS = {
     "adaptive": 8, "batch": 4, "boundary_repairs": 5, "bounds": 23,
@@ -182,13 +185,14 @@ def replay(stages):
     for name in stages:
         print("Recomputing", name, file=sys.stderr, flush=True)
         actual = canonical(calculate(name))
-        expected = canonical(read(name))
+        expected = canonical(read(VERSIONED_RECORDS.get(name, name)))
         if actual != expected:
             raise ValueError(f"{name} differs from its record, including environment fields "
                              f"(expected {hashlib.sha256(expected).hexdigest()}, "
                              f"observed {hashlib.sha256(actual).hexdigest()})")
         matched[name] = hashlib.sha256(actual).hexdigest()
-    return dict(recomputed=list(stages), canonical_sha256=matched, programme_rebuilt_in_memory=False)
+    return dict(recomputed=list(stages), canonical_sha256=matched, programme_rebuilt_in_memory=False,
+                record_paths={s: f"records/{VERSIONED_RECORDS.get(s, s)}.json" for s in stages})
 
 
 def privacy_on_host():

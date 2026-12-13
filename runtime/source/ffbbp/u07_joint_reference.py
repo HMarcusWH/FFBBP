@@ -75,9 +75,10 @@ class COModel:
         return math.fsum(f.log_likelihood(a) for f in self.factors)
 
     def log_joint(self,x):
-        a=np.asarray(x,dtype=float);self.log_likelihood(a)
+        a=np.asarray(x,dtype=float)
+        likelihood = self.log_likelihood(a)
         L=np.linalg.cholesky(self.covariance);v=np.linalg.solve(L,a-np.asarray(self.mean));d=len(v)
-        return -.5*d*math.log(2*math.pi)-float(np.log(np.diag(L)).sum())-.5*float(v@v)+self.log_likelihood(a)
+        return -.5*d*math.log(2*math.pi)-float(np.log(np.diag(L)).sum())-.5*float(v@v)+likelihood
 
     @classmethod
     def from_spec(cls,spec):
@@ -139,7 +140,9 @@ def _quadrature(model:COModel,order:int,*,max_nodes:int,max_scalar_terms:int,dia
     nodes,weights=roots_hermitenorm(order);weights=weights/math.sqrt(2*math.pi)
     if not np.all(weights>0):raise NumericInconclusive('nonpositive quadrature weight')
     ix=np.array(list(product(range(order),repeat=d)),dtype=int)
-    x=np.asarray(model.mean)+nodes[ix]@np.linalg.cholesky(model.covariance).T
+    origin = np.asarray(model.mean, dtype=float)
+    offsets = nodes[ix] @ np.linalg.cholesky(model.covariance).T
+    x = origin + offsets
     logprior=np.log(weights[ix]).sum(axis=1)
     # Remove each factor's common log offset BEFORE adding quadrature weights
     # or other factors. An enormous constant must not swallow the prior or a
@@ -158,7 +161,19 @@ def _quadrature(model:COModel,order:int,*,max_nodes:int,max_scalar_terms:int,dia
     w=np.exp(logmass-relative_logz)
     if not np.all(np.isfinite(w)) or not math.isclose(float(w.sum()),1.,rel_tol=0.,abs_tol=1e-11):
         raise NumericInconclusive('quadrature weights are not normalized')
-    mu=w@x;dx=x-mu;cov=(dx*w[:,None]).T@dx
+    # Keep small displacements before adding the prior mean rounds them away.
+    # Switch frames when adding the mean costs over half the mantissa.
+    sigma = np.sqrt(np.diag(model.covariance))
+    if not model.factors:
+        mu, cov = origin, np.asarray(model.covariance, dtype=float)
+    else:
+        if np.any(sigma < np.sqrt(np.finfo(float).eps) * np.abs(origin)):
+            shift = w @ offsets
+            mu, dx = origin + shift, offsets - shift
+        else:
+            mu = w @ x
+            dx = x - mu
+        cov = (dx*w[:,None]).T@dx
     if not np.all(np.isfinite(cov)) or np.linalg.eigvalsh(cov).min()<-1e-10:raise NumericInconclusive('invalid estimated covariance')
     summary = {'method':'TENSOR_GAUSS_HERMITE_PROBABILISTS','order':order,'node_evaluations':nn,
             'factor_evaluations':nn*len(model.factors),'log_evidence_estimate':logz,
@@ -243,6 +258,10 @@ class RevisionedCOReference:
         if type(new_factor)is not type(old) or new_factor.revision!=old.revision+1:raise Refusal('replacement type or revision')
         if parameters(new_factor)!=parameters(old):raise Refusal('model/calibration changes require a new model; not a source correction')
         fs=list(self._model.factors);fs[matches[0]]=new_factor;proposed=replace(self._model,factors=tuple(fs))
+        # Equality of Python numbers does not imply equal serialized calibration.
+        # Match the durable owner's decision before computing or committing.
+        if proposed.model_digest != self._model.model_digest:
+            raise Refusal('U08_MODEL_CALIBRATION_CHANGE_REQUIRES_NEW_OWNER')
         result=solve(proposed,self.policy) # Refusals leave all committed state unchanged.
         self._model=proposed;self._result=result;self._generation+=1;self._history.append(proposed.source_digest)
         return self.export()

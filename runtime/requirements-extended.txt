@@ -1,0 +1,5 @@
+# Optional test client for the extended pytest run on Linux x86-64.
+# Install after replay so the original dependency set stays independently testable.
+httpcore2==2.18.1
+httpx2==2.18.1
+truststore==0.10.5

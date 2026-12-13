@@ -15,7 +15,7 @@ from .u07_joint_reference import COModel, QuadraturePolicy, parameters, solve, M
 from .p1_c3_store import require_private_dir as _legacy_private_dir
 from .u04_service import private_file as _legacy_private_file
 
-SCHEMA='FFBBP_U08_DURABLE_CO_OWNER_V1'
+SCHEMA='FFBBP_U08_DURABLE_CO_OWNER_V2'
 MAX_GENERATIONS=16
 MAX_REQUESTS=128
 KEY=re.compile(r'[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}\Z')

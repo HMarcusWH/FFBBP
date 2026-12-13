@@ -1,0 +1,164 @@
+{
+  "scope": "Local synthetic research checks",
+  "baseline": "cfbc8f1d97afbcebbee5d27aaf399d2922f793f0",
+  "source_sha256": "9d5166b55849a50132ee67e001dd10c7f8f1bbf01f0ace0d6d7448e7273c51b6",
+  "profile": {
+    "float64": {
+      "exp": "AVX2",
+      "log": "AVX2"
+    },
+    "interpreter": "cpython",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "numpy_blas": "Haswell",
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "scipy_blas": "Haswell"
+  },
+  "test": {
+    "scope": "public research subset",
+    "package_files": 1788,
+    "manifest_sha256": "eddb8c0f8162f888679e3135d30195249c1c5a47430e273fdaf1fd42bd99e453",
+    "release_authorized": false,
+    "modules": [
+      "adaptive",
+      "batch",
+      "boundary_repairs",
+      "bounds",
+      "conformance",
+      "contention",
+      "distribution",
+      "dynamic",
+      "dynamic_memory",
+      "hermite",
+      "incremental",
+      "numerical_portability",
+      "precision",
+      "privacy",
+      "runtime_journal",
+      "runtime_repair",
+      "science",
+      "selection",
+      "service_retries"
+    ],
+    "passed": 192
+  },
+  "replay": {
+    "scope": "public research subset",
+    "package_files": 1788,
+    "manifest_sha256": "eddb8c0f8162f888679e3135d30195249c1c5a47430e273fdaf1fd42bd99e453",
+    "release_authorized": false,
+    "recomputed": [
+      "hermite",
+      "precision",
+      "runtime_demo",
+      "bounds",
+      "science_receipt",
+      "dynamic",
+      "privacy_audit",
+      "conformance"
+    ],
+    "canonical_sha256": {
+      "hermite": "33490804f0efab1ec321a7f27cbe31fe38db0d4dcf2e174187795ce2bb6e0fd2",
+      "precision": "c3be519e8f6d86c4c5b2a38a2008535d50d793982ebcd5398b9beaa9ab42b983",
+      "runtime_demo": "4267e0d0b8f388a11c3a3d71a5e6766211f7e9f293b15c10eba2da0a503d7f29",
+      "bounds": "fc8e16f9f40ffbce280929877d314e18b5ac5ce5a73eb2c842a3a41368bb3dc4",
+      "science_receipt": "d7b376b7a366fc3ba4d98367ad5f467f8a961d647a7e912152cd4a5da3602a81",
+      "dynamic": "f3fa4e89749b27825b0e5984f812d5d7dba33acd0b4232c4ab03f0c2dc491727",
+      "privacy_audit": "dabfa1190dc0eaae1e947fdc499e7ace2000b75b962724c4e4b29f98c8e7ed85",
+      "conformance": "bbcd4374bf1a010d23b7fa23bd7fb1bb196f62a7c57dbb05bf04bfbc8aa0577a"
+    },
+    "programme_rebuilt_in_memory": false,
+    "record_paths": {
+      "hermite": "records/hermite.json",
+      "precision": "records/precision.json",
+      "runtime_demo": "records/dev53/runtime_demo.json",
+      "bounds": "records/dev53/bounds.json",
+      "science_receipt": "records/science_receipt.json",
+      "dynamic": "records/dynamic.json",
+      "privacy_audit": "records/privacy_audit.json",
+      "conformance": "records/conformance.json"
+    }
+  },
+  "privacy": {
+    "scope": "public research subset",
+    "package_files": 1788,
+    "manifest_sha256": "eddb8c0f8162f888679e3135d30195249c1c5a47430e273fdaf1fd42bd99e453",
+    "release_authorized": false,
+    "observed_mount": "NO_VERIFIED_CGROUP2_MOUNT",
+    "recorded_mount": "NO_VERIFIED_CGROUP2_MOUNT",
+    "exact_privacy_replay": true,
+    "audit_sha256": "dabfa1190dc0eaae1e947fdc499e7ace2000b75b962724c4e4b29f98c8e7ed85"
+  },
+  "legacy": {
+    "commit": "cfbc8f1d97afbcebbee5d27aaf399d2922f793f0",
+    "historical_digests": {
+      "runtime_demo": "3e73e748951f317dd0cd5c2fce9445e44766b3475435d716d19691a5b7dc1b2f",
+      "bounds": "688f3470ff568518ca3ab4f6da6dc05d16a3773a2fa1bbdeb246fb31498b5382"
+    },
+    "cross_owner_refusals": {
+      "dev52": {
+        "bounded": "CO_BOUNDS_REPLAY_MISMATCH",
+        "durable": "U08_SCHEMA_OR_SOURCE_IDENTITY_NO_AUTOMATIC_MIGRATION"
+      },
+      "dev53": {
+        "bounded": "CO_BOUNDS_REPLAY_MISMATCH",
+        "durable": "U08_SCHEMA_OR_SOURCE_IDENTITY_NO_AUTOMATIC_MIGRATION"
+      }
+    },
+    "automatic_migration": false,
+    "release_authorized": false
+  },
+  "repair_test_count": 25,
+  "extended": {
+    "passed": 695,
+    "skipped": 0,
+    "warnings_as_errors": true,
+    "identity_sha256": "38c668965310a295f358b025c25ddcbd429a3c62ba472c72cb8b4b2efd035257",
+    "historical_overlap": 695
+  },
+  "historical_paths": {
+    "paths": {
+      "absent": 33,
+      "match": 208,
+      "changed": 17
+    },
+    "cited_paths": 252,
+    "tasks_matching_now": 34,
+    "tasks_matching_across_both_trees": 42,
+    "tasks_no_public_files": [
+      "B039",
+      "B063",
+      "B065",
+      "B066"
+    ],
+    "independent_acceptances": 0,
+    "release_authorized": false,
+    "local_crosswalk": {
+      "identities": 74,
+      "sha256": "f48e34403df64605219de86309a291c0ebefcb5e6782cb9f04d0a64ac76e08b9",
+      "accepted": 0
+    }
+  },
+  "fresh_precision_sha256": "e5c0e2959f63e0eb71fbcbc8649bd87c8301403e484d610c4cde7f39fe5af2a9",
+  "wheel": {
+    "name": "ffbbp_runtime-2.0.0.post2.dev53+build20261213-py3-none-any.whl",
+    "sha256": "1a168eee257537cc8d718450040d6a03e329c5043a12e5cfbe302ae15f75fd00",
+    "sdist_matching_members": 408,
+    "installed_journal_match": true
+  },
+  "proof_tools": {
+    "verifier": 33,
+    "archive": 5,
+    "review": 13,
+    "extension_examples": 11,
+    "statement_edits_correctly_classified": 9
+  },
+  "guest_receipts": "Separate GitHub Actions jobs required for this source",
+  "independent_acceptances": 0,
+  "release_authorized": false
+}

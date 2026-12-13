@@ -28,6 +28,16 @@ The public copy removes private storage identifiers from four release records an
 
 The S8-E replay uses generated labels for 56 synthetic examples. These labels can be regenerated from the fixed protocol and belong only to the scoring step. This is a known-answer regression test. Restricted evaluation sets, raw journals, machine logs, private links, third-party model weights, licensed data, vendor installations and separately withheld publications are outside this checkout.
 
+## Development build 53
+
+The package version is `2.0.0.post2.dev53+build20261213`. It keeps the original synthetic models and uses a new implementation identity. The bounded journal uses schema V3 and the durable count/operator journal uses V2. Open an existing database with the implementation that created it. Use a separate directory for a new database. No automatic migration is supported.
+
+The [previous journal](records/runtime_demo.json) and [previous bounds](records/bounds.json) remain unchanged. Replay those two records in an isolated directory with the pinned dev52 implementation by running `python3 -I -B ../verification/diagnostics/replay_dev52.py` in the public arithmetic environment. This command needs a Git clone containing merge `cfbc8f1`. It also tests refusal and recovery in both directions with temporary databases. The other six records are shared. The ordinary dev53 replay reports the precise record path for each stage.
+
+For the general-purpose `ffbbp demo` and `ffbbp infer` commands, pass a missing or empty directory to `--out`. A run stages its inputs and results together before publication. A nonempty destination or a malformed model gives a structured refusal and exit 2. Choose a new path for each successful run. An existing output directory is never cleared. On Windows, replacing an existing empty directory requires removing it immediately before the rename.
+
+The [repair verification](../verification/DEV53_REPAIRS.md) records the new numerical cases, diagnostics and the separate extended test command.
+
 ## Run the synthetic journal
 
 The public CI profile uses Linux x86-64, Debian trixie (glibc 2.41), CPython 3.12.16 and the [replay dependencies](requirements-replay.txt). It selects AVX2 for NumPy's binary64 exponential and logarithm functions and Haswell for both OpenBLAS libraries. Keep virtual environments, generated output and local data outside the checked tree.
@@ -53,7 +63,7 @@ print("Verified generations", demo["replay"]["verified_generations"])
 PY
 ```
 
-The [recorded example](records/runtime_demo.json) has six generations, numbered 0 through 5. The initial posterior mean is about 0.26458. Raising the count to five changes it to 0.65135. Withdrawing the count gives 0.19079. Restoring it gives 0.26458 again. The last two generations correct the measurement and mark it unavailable. The demo uses a temporary database and verifies the exported history before removing it. JSON output contains numerical estimates, interval bounds and the replay result.
+The [dev53 example](records/dev53/runtime_demo.json) has six generations, numbered 0 through 5. The initial posterior mean is about 0.26458. Raising the count to five changes it to 0.65135. Withdrawing the count gives 0.19079. Restoring it gives 0.26458 again. The last two generations correct the measurement and mark it unavailable. The demo uses a temporary database and verifies the exported history before removing it. JSON output contains numerical estimates, interval bounds and the replay result.
 
 ## Test and reproduce the public subset
 
@@ -74,7 +84,7 @@ The replay command computes each selected record and compares canonical JSON byt
 | --- | --- |
 | `hermite` | Exact integer moment identities for the selected quadrature orders |
 | `precision` | Three-scan model inputs, fingerprints, interval checks and the saved B16 integration results |
-| `runtime_demo` | All six journal generations and their replay |
+| `runtime_demo` | [All six generations](records/dev53/runtime_demo.json) and their replay |
 | `bounds` | Numerical error bounds for eleven fixed cases |
 | `science_receipt` | The finite synthetic identifiability study and its recorded design |
 | `dynamic` | Sequential and batch reference calculations, sampling comparisons and local package discovery |

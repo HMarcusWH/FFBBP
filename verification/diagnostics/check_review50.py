@@ -157,16 +157,30 @@ DECL = re.compile(r"^(?P<mod>(?:(?:private|protected|noncomputable|local|scoped|
 
 
 def split_header(mask, start, stop):
-    """Skip named arguments and binder defaults. Retain the whole span on ambiguity."""
+    """Skip arguments, binder defaults and local let assignments in a statement."""
     brackets, end = {"(": ")", "[": "]", "{": "}", "⦃": "⦄", "⟨": "⟩"}, []
-    for token in re.finditer(r"[:]=|[(){}\[\]⦃⦄⟨⟩]|\bwhere\b|^\s*\|", mask[start:stop], re.M):
+    pending_lets = 0
+    saw_let = False
+    tokens = r"[:]=|[(){}\[\]⦃⦄⟨⟩]|(?<![\w'.])let(?![\w'!?])|\bwhere\b|^\s*\|"
+    for token in re.finditer(tokens, mask[start:stop], re.M):
         value = token.group().strip()
         if value in brackets:
             end.append(brackets[value])
         elif value in brackets.values():
             if not end or end.pop() != value:
                 return stop
-        elif not end:
+        elif end:
+            continue
+        elif value == "let":
+            saw_let = True
+            pending_lets += 1
+        elif value == ":=" and pending_lets:
+            pending_lets -= 1
+        elif saw_let and value != ":=":
+            # A local equation or match arm can also start with a bar.
+            # Keep the entire declaration when the split is ambiguous.
+            return stop
+        else:
             return start + token.start()
     return stop
 

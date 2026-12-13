@@ -6,9 +6,11 @@ Selection conditions the count BEFORE reporting; missing is not observed zero.
 """
 from __future__ import annotations
 from dataclasses import dataclass
+from fractions import Fraction
 import math
+from sys import float_info
 import numpy as np
-from scipy.special import logsumexp
+from scipy.special import betainc, logsumexp
 from scipy.stats import nbinom, poisson
 from ffbbp.common import Refusal, NumericInconclusive
 
@@ -76,12 +78,28 @@ def log_count_interval(lo: int, hi: int | None, mu: float, dispersion: float | N
     if lo == 0: return 0.
     if mu == 0: return -math.inf
     if lo == 1:
-        lp0=logpmf(0,mu,dispersion)
+        # The second factorial moment bounds mu - P(N >= 1) by
+        # (1 + 1/r) * mu**2 / 2, at most 10.5 * mu**2 here.
+        if mu < 1e-18:
+            return math.log(mu)
+        if dispersion is not None and not math.isfinite(mu / dispersion):
+            lp0 = -dispersion * (math.log(mu) - math.log(dispersion))
+        else:
+            lp0=logpmf(0,mu,dispersion)
         result=math.log(-math.expm1(lp0))
+    elif dispersion is not None and mu < dispersion * min(1., lo / 128):
+        # P(N >= lo) = I_q(lo, r). For small q the leading power q**lo
+        # amplifies the rounding in 1-p by roughly lo*r/mu. Switch before
+        # losing seven bits and form q directly from the smaller argument.
+        q = mu / (mu + dispersion)
+        tail = float(betainc(lo, dispersion, q))
+        if not float_info.min <= tail <= 1.:
+            raise NumericInconclusive('negative binomial tail below resolved range')
+        result = math.log(tail)
     else:
         result=float(poisson.logsf(lo-1,mu) if dispersion is None
                      else nbinom.logsf(lo-1,dispersion,1/(1+mu/dispersion)))
-    if not math.isfinite(result):
+    if not math.isfinite(result) or (lo > 1 and result < math.log(float_info.min)):
         raise NumericInconclusive('positive count-tail probability not resolved; no zero substitution')
     return result
 
@@ -195,17 +213,37 @@ class CountFactor:
         return min(out,0.)
 
 
+def _cox_psd(matrix):
+    """Check all principal minors of a finite matrix of order at most three."""
+    if not np.array_equal(matrix, matrix.T) or np.any(np.diag(matrix) < 0):
+        return False
+    # Exact binary64 ratios distinguish singular inputs from tiny negative
+    # minors. A fixed tolerance can become a large error after exponentiation.
+    a = [[Fraction(float(x)) for x in row] for row in matrix]
+    for i in range(len(a)):
+        for j in range(i):
+            if a[i][i] * a[j][j] < a[i][j] ** 2:
+                return False
+    if len(a) == 3:
+        (x, b, c), (_, y, d), (_, _, z) = a
+        return x*y*z + 2*b*c*d >= x*d*d + y*c*c + z*b*b
+    return True
+
+
 def cox_count_moments(mean, covariance, efforts):
     """Exact moments for the DECLARED piecewise-constant Gaussian log-rate cells.
 
 Counts conditionally independent Poisson. This is not a continuum mesh-error bound.
 """
     m=np.asarray(mean,dtype=float);K=np.asarray(covariance,dtype=float);e=np.asarray(efforts,dtype=float)
+    if m.ndim != 1:
+        raise Refusal('Cox mean must be a vector')
     d=len(m)
     if d<1 or d>3 or K.shape!=(d,d) or e.shape!=(d,) or not np.all(np.isfinite(m)) or not np.all(np.isfinite(K)) or not np.all(np.isfinite(e)) or np.any(e<0):raise Refusal('Cox moment dimensions/values')
-    if not np.allclose(K,K.T,atol=1e-12,rtol=0) or np.linalg.eigvalsh(K).min()<-1e-12:raise Refusal('Cox covariance not PSD')
+    if not _cox_psd(K):raise Refusal('Cox covariance must be symmetric and PSD')
     with np.errstate(over='ignore',under='ignore',invalid='ignore'):
         avg=e*np.exp(m+.5*np.diag(K));cov=np.outer(avg,avg)*np.expm1(K)+np.diag(avg)
     if np.any((e>0)&(avg==0)):raise NumericInconclusive('positive Cox mean underflow')
     if not np.all(np.isfinite(avg)) or not np.all(np.isfinite(cov)):raise NumericInconclusive('Cox moment overflow')
+    if not _cox_psd(cov):raise NumericInconclusive('invalid computed Cox count covariance')
     return avg,cov
