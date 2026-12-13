@@ -53,6 +53,8 @@ jobs:
           python -I -B verification/diagnostics/test_dev54_math_replay.py -v
           python -I -B verification/diagnostics/test_dev55_closeout.py -v
           python -I -B verification/diagnostics/test_dev56_bounds.py -v
+          python -I -B verification/diagnostics/dev56_quadrature.py > "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
+          cat "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
           python -I -B verification/diagnostics/test_dev56_profiles.py -v
           python -I -B verification/diagnostics/test_dev56_reconcile.py -v
           python -I -B verification/diagnostics/dev56_reconcile.py --check
@@ -92,7 +94,7 @@ jobs:
           python -I -B runtime/ffbbp_build.py check
       - name: Require every completed evidence record
         run: |
-          for record in distribution/build-check.json distribution/source-files.json sbom/sbom.cdx.json sbom/schema-validation.json sbom/dependency-files.json installed-wheel/wheel-smoke.json source-census.json custody40/report.json custody40/tests.xml; do
+          for record in quadrature56.txt distribution/build-check.json distribution/source-files.json sbom/sbom.cdx.json sbom/schema-validation.json sbom/dependency-files.json installed-wheel/wheel-smoke.json source-census.json custody40/report.json custody40/tests.xml; do
             test -s "$RUNNER_TEMP/dev54-engineering/$record"
           done
       - name: Preserve distribution evidence

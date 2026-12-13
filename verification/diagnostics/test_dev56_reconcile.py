@@ -16,6 +16,34 @@ class TestReconciliation(unittest.TestCase):
         cls.rows = replay.baseline()
         cls.data = audit.pinned(audit.EVIDENCE / 'DEV56_REPLAY.json', audit.REPLAY)
 
+    def test_owner_evidence_bound_to_both_profiles(self):
+        data = audit.pinned(audit.EVIDENCE / 'DEV56_OWNER.json', audit.OWNER)
+        owners = audit.ids(self.rows, 'ORIGINAL_COMMON_OWNER') | audit.ids(self.rows, 'N17_ORIGINAL_ABI')
+        public = audit.ids(self.rows, 'CURRENT_PASS')
+        caught = audit.check_owner(data, public, owners)
+        self.assertEqual(len(caught), 50)
+        self.assertFalse(caught & owners)
+        for kind in ('duplicate', 'changed', 'credit', 'historical'):
+            altered = deepcopy(data)
+            profile = altered['historical_profile']
+            current = profile['current']
+            if kind == 'duplicate':
+                selectors = current['passed_with_owner_refusal_during_call']
+                selectors[0] = selectors[1]
+            elif kind == 'changed':
+                current['refused'][0] = 'tests.test_different::test_other'
+            elif kind == 'credit':
+                altered['new_credit_for_owner_refusals'] = 1
+            else:
+                profile['matching_transcripts'].popitem()
+            with self.assertRaises(ValueError):
+                audit.check_owner(altered, public, owners)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'DEV56_OWNER.json'
+            path.write_bytes(audit.sweep.canonical(altered))
+            with self.assertRaisesRegex(ValueError, 'changed evidence'):
+                audit.pinned(path, audit.OWNER)
+
     def test_recovered_selection(self):
         observed, legacy = audit.check_private(self.data, self.rows)
         self.assertEqual(len(observed), 970)

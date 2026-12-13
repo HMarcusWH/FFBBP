@@ -11,7 +11,19 @@ I regenerated the [12.51 candidate](BATCH12_51_OPTIMIZATION.md) and compared bot
 | [PR #59](https://github.com/HMarcusWH/FFBBP/actions/runs/49137975496/job/151156052203) | 2.700 s | 1.367 s | 49.36% |
 | [Merged main](https://github.com/HMarcusWH/FFBBP/actions/runs/49140614088/job/151164426818) | 2.382 s | 1.361 s | 42.86% |
 
-The candidate was faster in all eight alternating pairs. Every invocation emitted the same 13 empty-axiom reports. Timings include startup and imports. The [benchmark](diagnostics/optimize51.py) checks the module in isolation. `SamplingMoments` and `ConditionalMoments` import it directly, and the transitive import graph contains 28 downstream files including the root. Before changing pins, rebuild that graph against the replacement in a separate checkout and compare native types, dependencies and the complete axiom inventory. These timings establish no runtime speedup.
+The candidate was faster in all eight alternating pairs. Every invocation emitted the same 13 empty-axiom reports. Timings include startup and imports. The [benchmark](diagnostics/optimize51.py) checks the module in isolation. `SamplingMoments` and `ConditionalMoments` import it directly, and the transitive import graph contains 28 downstream files including the root. These timings establish no runtime speedup.
+
+### Full downstream comparison
+
+After the stock Lean bootstrap has produced `lean-smoke.log` and `environment-audit.log`, run the [isolated comparison](diagnostics/dev56_downstream.py) from the repository root.
+
+```bash
+lake env python3 -I -B verification/diagnostics/dev56_downstream.py
+```
+
+The diagnostic regenerates the candidate from the strict Git inputs. It removes the stock FFBBP modules from the candidate search path and compiles all 51 modules in dependency order outside the checkout. This includes the changed file and all 28 downstream importers. The existing `rareDenPositive` linter warning in `FiniteRareOutlier` must match a fresh stock comparison exactly. Other modules treat warnings as errors.
+
+The check requires byte equality for all 1,102 named reports, the 2,435 project constants with ownership, kinds and axiom lists, and a second inventory containing the compiler's representations of their kernel types. The CI artifact `downstream56.json` records the hashes and affected module names. The local Lean 4.34.0 preflight matched all three comparisons, including all 2,435 types. The pinned CI comparison uses Lean 4.35.0. Proof terms deliberately differ. Direct proof dependencies can also change while the axiom sets agree. Review those changes before adopting new pins.
 
 ## Standalone extensions
 

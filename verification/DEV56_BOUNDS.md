@@ -53,3 +53,16 @@ python -I -B verification/diagnostics/dev56_bounds.py
 The tests replay the full receipt byte for byte, check the prior event mass and posterior odds identity, and reject changed input bytes, malformed node sets and incorrect bounds. The reported error separation is a regression check derived from these examples. It does not establish a prospective acceptance threshold.
 
 This result applies only to the stated conditional event. Survival-dependent weights, the full history posterior, other observables and other observation models need their own bounds. The checks establish neither a continuous-to-atomic total variation guarantee nor a formal proof of the runtime or its source enclosures. Historical dispositions, independent scientific review and the release decision remain unchanged.
+
+## Independent numerical cross-check
+
+The [NumPy calculation](diagnostics/dev56_quadrature.py) reads the frozen protocol directly and imports no FFBBP code. It recomputes the likelihood and integrates on each side of the threshold with $Y=t^2$. Gauss–Legendre orders 12, 24 and 48 per axis agreed within $10^{-13}$ in absolute value for both quantities. All orders fell inside all four levels of the rational intervals. A separate inverse-CDF calculation reproduced both four-node estimates to the ten decimals recorded for A and B.
+
+| Case | Field | Evidence at order 48 | Event probability at order 48 |
+| --- | ---: | ---: | ---: |
+| C06 | 0 | 0.310954559779 | 0.591910271849 |
+| C06 | 1 | 0.287059545860 | 0.613417641430 |
+| C08 | 0 | 0.017014724222 | 0.592053406968 |
+| C08 | 1 | 0.015700355692 | 0.613771718146 |
+
+Run `python -I -B verification/diagnostics/dev56_quadrature.py` in the same pinned environment. Agreement between orders is an empirical check. The conditional rational intervals above remain the error bounds.

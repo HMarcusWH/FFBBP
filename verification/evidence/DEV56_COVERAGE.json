@@ -16,6 +16,8 @@
   "individual_passes": 7960,
   "legacy_suite": "FAIL",
   "native_warnings_error_nonpasses": 45,
+  "owner_audit_sha256": "e7da4075ad1796eec6c8cc6d2051d9ebc637529288c4d1085dc0be11d7f52e00",
+  "passes_with_prior_source_refusal": 50,
   "release_authorized": false,
   "remaining": {
     "common_owner": [

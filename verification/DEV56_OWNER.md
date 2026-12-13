@@ -41,7 +41,7 @@ N20 uses the original conservative support superset. For every one of its 26,470
 
 ## Reproduction
 
-In a full clone, use the Linux CPython 3.12.16 engineering environment and CPU settings in [engineering.yml](../.github/workflows/engineering.yml). Public CI checks the two numerical transcripts for this environment only.
+In a full clone, use the Linux CPython 3.12.16 engineering environment and CPU settings in [engineering.yml](../.github/workflows/engineering.yml). Public CI reruns the numerical comparison for this environment. The [reconciler](diagnostics/dev56_reconcile.py) separately pins the entire saved receipt, checks agreement across the two profiles, and matches all 35 unsuccessful identities and 50 flagged passes to the frozen ledger. It cannot rerun the historical tests without the historical environment.
 
 ```bash
 python -I -B verification/diagnostics/dev56_owner.py --check

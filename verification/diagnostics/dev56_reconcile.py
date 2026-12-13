@@ -20,6 +20,7 @@ from ci18 import verify
 SUMMARY = EVIDENCE / 'DEV56_COVERAGE.json'
 REPLAY = '54253b0b743333cef5b25bcbfa96672fbc5a35e7000b815f0676c4f74efb1974'
 NATIVE = '7861ef9ff5a1b028dfb74fa38604367da8dea4c7086898ddca3142bbada4c64d'
+OWNER = 'e7da4075ad1796eec6c8cc6d2051d9ebc637529288c4d1085dc0be11d7f52e00'
 CUSTODY = '0107d55a02cc792453c3475f6071463a2654a61476e82d0f1fa1306b98554ce5'
 
 
@@ -49,6 +50,34 @@ def custody(rows):
             {digest(k.encode()) for k, v in observed.items() if v['outcome'] == 'passed'} == expected,
             'custody IDs')
     return expected
+
+
+def check_owner(data, public, owners):
+    """Bind both profiles and keep caught source refusals visible within raw passes."""
+    require(data['current_source_manifest_sha256'] == SOURCE_SHA
+            and data['audit_sha256'] == file_digest(HERE / 'dev56_owner.py')
+            and data['new_credit_for_owner_refusals'] == 0
+            and data['historical_assertions_modified'] is False
+            and data['current_owner_certificates_issued'] is False
+            and data['release_authorized'] is False, 'owner audit context')
+    profile = data['historical_profile']
+    prior, current = profile['historical'], profile['current']
+    caught = current['passed_with_owner_refusal_during_call']
+    require(profile['matching_transcripts'] == data['public']['matching_transcripts']
+            and prior['outcomes'] == {'passed': 175} and not prior['refused']
+            and not prior['passed_with_owner_refusal_during_call']
+            and current['outcomes'] == {'passed': 140, 'failure': 8, 'error': 27}
+            and len(current['refused']) == len(owners) == 35
+            and {digest(key.encode()) for key in current['refused']} == owners,
+            'owner comparisons changed')
+    # Call-phase selectors use pytest paths. The frozen inventory uses JUnit class names.
+    keys = set()
+    for selector in caught:
+        module, case = selector.split('.py::', 1)
+        keys.add(digest((module.replace('/', '.') + '::' + case).encode()))
+    require(len(caught) == len(keys) == 50 and keys <= public and not keys & owners,
+            'incorrect passing controls with source refusals')
+    return keys
 
 
 def check_private(data, rows):
@@ -113,6 +142,7 @@ def reconcile(guests=None):
     strict = sweep.strict_identities()
     owners = ids(rows, 'ORIGINAL_COMMON_OWNER') | moved
     require(moved == ids(rows, 'N17_ORIGINAL_ABI'), 'N17 owner')
+    caught = check_owner(pinned(EVIDENCE / 'DEV56_OWNER.json', OWNER), public, owners)
     host = ids(rows, 'HOST_QUALIFICATION') | {k for k, v in legacy.items() if v == 'skipped'}
     other_owners = {k for k, v in (legacy | module).items() if v == 'failed'}
     passes = {'public_sweep': public, 'custody': custody(rows),
@@ -136,6 +166,7 @@ def reconcile(guests=None):
             'remaining': {k: [rows[key]['historical_identity'] for key in sorted(v)] for k, v in pending.items()},
             'guest_verification': guest_result, 'legacy_suite': 'FAIL', 'all_suites_passed': False,
             'native_warnings_error_nonpasses': len(regular_only),
+            'passes_with_prior_source_refusal': len(caught), 'owner_audit_sha256': OWNER,
             'host_qualified': False, 'independent_acceptance': False, 'release_authorized': False}
 
 
