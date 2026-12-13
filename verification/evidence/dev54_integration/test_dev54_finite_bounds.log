@@ -1,0 +1,31 @@
+test_input_identity_and_no_caller_acceptance (__main__.BudgetReplayTests.test_input_identity_and_no_caller_acceptance) ... ok
+test_intervals_remain_conditional (__main__.BudgetReplayTests.test_intervals_remain_conditional) ... ok
+test_labels_shapes_and_events_refuse (__main__.BudgetReplayTests.test_labels_shapes_and_events_refuse) ... ok
+test_large_intermediate_denominators_refuse_before_decimal_conversion (__main__.BudgetReplayTests.test_large_intermediate_denominators_refuse_before_decimal_conversion) ... ok
+test_whole_sequence_against_an_independent_target (__main__.BudgetReplayTests.test_whole_sequence_against_an_independent_target) ... ok
+test_all_two_state_kernel_pairs_and_laws (__main__.CompositionTests.test_all_two_state_kernel_pairs_and_laws) ... ok
+test_common_kernel_can_erase_prior_error (__main__.CompositionTests.test_common_kernel_can_erase_prior_error) ... ok
+test_conditioning_amplifies_error (__main__.CompositionTests.test_conditioning_amplifies_error) ... ok
+test_inaccessible_kernel_error_has_zero_weight (__main__.CompositionTests.test_inaccessible_kernel_error_has_zero_weight) ... ok
+test_kernel_contracts_refuse_invalid_inputs (__main__.CompositionTests.test_kernel_contracts_refuse_invalid_inputs) ... ok
+test_likelihood_perturbations_against_all_endpoint_laws (__main__.CompositionTests.test_likelihood_perturbations_against_all_endpoint_laws) ... ok
+test_masks_and_tv_inputs_are_checked (__main__.CompositionTests.test_masks_and_tv_inputs_are_checked) ... ok
+test_possible_zero_evidence_refuses (__main__.CompositionTests.test_possible_zero_evidence_refuses) ... ok
+test_pruning_cost_is_exact_with_zero_prior_error (__main__.CompositionTests.test_pruning_cost_is_exact_with_zero_prior_error) ... ok
+test_tiny_but_positive_evidence_is_exact (__main__.CompositionTests.test_tiny_but_positive_evidence_is_exact) ... ok
+test_all_event_extrema_and_tv_are_attained (__main__.PosteriorRectangleTests.test_all_event_extrema_and_tv_are_attained) ... ok
+test_component_zero_and_empty_events (__main__.PosteriorRectangleTests.test_component_zero_and_empty_events) ... ok
+test_interior_weights_also_enclosed (__main__.PosteriorRectangleTests.test_interior_weights_also_enclosed) ... ok
+test_large_box_is_explicitly_nontight (__main__.PosteriorRectangleTests.test_large_box_is_explicitly_nontight) ... ok
+test_large_point_box_is_exact (__main__.PosteriorRectangleTests.test_large_point_box_is_exact) ... ok
+test_zero_lower_total_and_reversed_boxes_refuse (__main__.PosteriorRectangleTests.test_zero_lower_total_and_reversed_boxes_refuse) ... ok
+test_extreme_positive_weights_do_not_overflow (__main__.RationalInputTests.test_extreme_positive_weights_do_not_overflow) ... ok
+test_float_is_exact_binary_value (__main__.RationalInputTests.test_float_is_exact_binary_value) ... ok
+test_laws_are_not_silently_renormalized (__main__.RationalInputTests.test_laws_are_not_silently_renormalized) ... ok
+test_types_and_bad_numbers_refuse (__main__.RationalInputTests.test_types_and_bad_numbers_refuse) ... ok
+test_zero_and_negative_weights_refuse (__main__.RationalInputTests.test_zero_and_negative_weights_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.780s
+
+OK

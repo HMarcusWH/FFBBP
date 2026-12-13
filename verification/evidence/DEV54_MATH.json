@@ -1,0 +1,668 @@
+{
+  "cases": {
+    "interval_inputs": {
+      "independent_exact_targets": 64,
+      "independent_target_tv": [
+        "19/1000",
+        "401/21002",
+        "133/7006",
+        "401/21020",
+        "133/7060",
+        "401/21182",
+        "133/7066",
+        "401/21200",
+        "15561/820000",
+        "15639/820078",
+        "2384408077/121455600384",
+        "20951267/1062837504",
+        "15561/827000",
+        "15639/827078",
+        "2223/118246",
+        "15639/827800",
+        "19/1000",
+        "401/21002",
+        "133/7006",
+        "401/21020",
+        "133/7060",
+        "401/21182",
+        "133/7066",
+        "401/21200",
+        "16359/862000",
+        "16441/862082",
+        "17394034441/893734463232",
+        "873389465/44690970368",
+        "16359/869360",
+        "16441/869442",
+        "16359/870118",
+        "16441/870200",
+        "15561/818000",
+        "15639/818078",
+        "5187/272894",
+        "5213/272920",
+        "15561/825040",
+        "15639/825118",
+        "15561/825722",
+        "15639/825800",
+        "19/1000",
+        "401/21002",
+        "133/7006",
+        "401/21020",
+        "133/7060",
+        "401/21182",
+        "133/7066",
+        "401/21200",
+        "16359/860000",
+        "16441/860082",
+        "5453/286906",
+        "16441/860800",
+        "16359/867400",
+        "16441/867482",
+        "16359/868118",
+        "16441/868200",
+        "19/1000",
+        "401/21002",
+        "133/7006",
+        "401/21020",
+        "133/7060",
+        "401/21182",
+        "133/7066",
+        "401/21200"
+      ],
+      "input": {
+        "events": [
+          {
+            "members": [
+              "a"
+            ],
+            "name": "first"
+          },
+          {
+            "members": [
+              "c"
+            ],
+            "name": "removed"
+          },
+          {
+            "members": [
+              "a",
+              "b",
+              "c"
+            ],
+            "name": "all"
+          },
+          {
+            "members": [],
+            "name": "empty"
+          }
+        ],
+        "initial": {
+          "approximate_weights": [
+            1,
+            2,
+            1
+          ],
+          "target_lower": [
+            "9/10",
+            "19/10",
+            "9/10"
+          ],
+          "target_upper": [
+            "11/10",
+            "21/10",
+            "11/10"
+          ]
+        },
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "schema": "FFBBP_DEV54_FINITE_BUDGET_INPUT_V1",
+        "steps": [
+          {
+            "approximate_kernel": [
+              [
+                "949/1000",
+                "41/1000",
+                "1/100"
+              ],
+              [
+                "899/1000",
+                "91/1000",
+                "1/100"
+              ],
+              [
+                "849/1000",
+                "141/1000",
+                "1/100"
+              ]
+            ],
+            "kind": "transition",
+            "target_kernel": [
+              [
+                "19/20",
+                "1/25",
+                "1/100"
+              ],
+              [
+                "9/10",
+                "9/100",
+                "1/100"
+              ],
+              [
+                "17/20",
+                "7/50",
+                "1/100"
+              ]
+            ]
+          },
+          {
+            "approximate": [
+              "2001/1000",
+              "2999/1000",
+              4
+            ],
+            "kind": "likelihood",
+            "target_lower": [
+              "199/100",
+              "299/100",
+              "399/100"
+            ],
+            "target_upper": [
+              "201/100",
+              "301/100",
+              "401/100"
+            ]
+          },
+          {
+            "keep": [
+              true,
+              true,
+              false
+            ],
+            "kind": "prune"
+          }
+        ]
+      },
+      "largest_checked_target_tv": "20951267/1062837504",
+      "report": {
+        "arithmetic": "EXACT_RATIONAL",
+        "continuous_to_atomic_tv_certified": false,
+        "events": [
+          {
+            "approximate_probability": "1798899/2071808",
+            "members": [
+              "a"
+            ],
+            "name": "first",
+            "target_probability_interval": [
+              "247365846697/296241610496",
+              "267072495929/296241610496"
+            ]
+          },
+          {
+            "approximate_probability": "0",
+            "members": [
+              "c"
+            ],
+            "name": "removed",
+            "target_probability_interval": [
+              "0",
+              "152189/4575584"
+            ]
+          },
+          {
+            "approximate_probability": "1",
+            "members": [
+              "a",
+              "b",
+              "c"
+            ],
+            "name": "all",
+            "target_probability_interval": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "approximate_probability": 0,
+            "members": [],
+            "name": "empty",
+            "target_probability_interval": [
+              "0",
+              "0"
+            ]
+          }
+        ],
+        "final_approximate_law": [
+          "1798899/2071808",
+          "272909/2071808",
+          "0"
+        ],
+        "final_tv_upper": "152189/4575584",
+        "implementation_sha256": "33e5f3cce3cf4a527d68f905eb51571f0875b3d0ebc5b9907e75ca7ee6b7772d",
+        "initial": {
+          "evidence_lower": "37/10",
+          "evidence_upper": "43/10",
+          "lower": [
+            "9/41",
+            "19/41",
+            "9/41"
+          ],
+          "tv_method": "EXACT_EVENT_ENUMERATION",
+          "tv_upper": "1/26",
+          "upper": [
+            "11/39",
+            "7/13",
+            "11/39"
+          ],
+          "witness_event": [
+            false,
+            true,
+            false
+          ],
+          "witness_weights": [
+            "9/10",
+            "21/10",
+            "9/10"
+          ]
+        },
+        "input_sha256": "c790ef7dedf094df626f8280bd42d39c27100a7477d21e2264240d952226a640",
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "programme_release": "DENY_FULL_RELEASE",
+        "schema": "FFBBP_DEV54_FINITE_BUDGET_REPORT_V1",
+        "scientific_qualification": false,
+        "scope": "SUPPLIED_FINITE_INTERVAL_FAMILIES",
+        "steps": [
+          {
+            "approximate_law": [
+              "899/1000",
+              "91/1000",
+              "1/100"
+            ],
+            "index": 0,
+            "kind": "transition",
+            "target_contraction": "1/10",
+            "tv_upper": "63/13000",
+            "uniform_kernel_error": "1/1000",
+            "weighted_kernel_error": "1/1000"
+          },
+          {
+            "approximate_evidence": "32997/15625",
+            "approximate_law": [
+              "599633/703936",
+              "272909/2111808",
+              "625/32997"
+            ],
+            "index": 1,
+            "kind": "likelihood",
+            "likelihood_gain_upper": "1149/125000",
+            "likelihood_loss_upper": "1351/125000",
+            "normalization_numerator_upper": "196567/6500000",
+            "target_evidence_lower": "27187/13000",
+            "target_evidence_upper": "27699/13000",
+            "tv_upper": "196567/13726752"
+          },
+          {
+            "approximate_law": [
+              "1798899/2071808",
+              "272909/2071808",
+              "0"
+            ],
+            "discarded_mass": "625/32997",
+            "index": 2,
+            "kind": "prune",
+            "tv_upper": "152189/4575584"
+          }
+        ],
+        "upstream_enclosure_provenance_verified": false
+      }
+    },
+    "point_inputs": {
+      "independent_exact_targets": 1,
+      "independent_target_tv": [
+        "4/211"
+      ],
+      "input": {
+        "events": [
+          {
+            "members": [
+              "a"
+            ],
+            "name": "first"
+          },
+          {
+            "members": [
+              "c"
+            ],
+            "name": "removed"
+          },
+          {
+            "members": [
+              "a",
+              "b",
+              "c"
+            ],
+            "name": "all"
+          },
+          {
+            "members": [],
+            "name": "empty"
+          }
+        ],
+        "initial": {
+          "approximate_weights": [
+            1,
+            1,
+            1
+          ],
+          "target_lower": [
+            1,
+            2,
+            1
+          ],
+          "target_upper": [
+            1,
+            2,
+            1
+          ]
+        },
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "schema": "FFBBP_DEV54_FINITE_BUDGET_INPUT_V1",
+        "steps": [
+          {
+            "approximate_kernel": [
+              [
+                "949/1000",
+                "41/1000",
+                "1/100"
+              ],
+              [
+                "899/1000",
+                "91/1000",
+                "1/100"
+              ],
+              [
+                "849/1000",
+                "141/1000",
+                "1/100"
+              ]
+            ],
+            "kind": "transition",
+            "target_kernel": [
+              [
+                "19/20",
+                "1/25",
+                "1/100"
+              ],
+              [
+                "9/10",
+                "9/100",
+                "1/100"
+              ],
+              [
+                "17/20",
+                "7/50",
+                "1/100"
+              ]
+            ]
+          },
+          {
+            "approximate": [
+              "2001/1000",
+              "2999/1000",
+              4
+            ],
+            "kind": "likelihood",
+            "target_lower": [
+              2,
+              3,
+              4
+            ],
+            "target_upper": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "keep": [
+              true,
+              true,
+              false
+            ],
+            "kind": "prune"
+          }
+        ]
+      },
+      "largest_checked_target_tv": "4/211",
+      "report": {
+        "arithmetic": "EXACT_RATIONAL",
+        "continuous_to_atomic_tv_certified": false,
+        "events": [
+          {
+            "approximate_probability": "1798899/2071808",
+            "members": [
+              "a"
+            ],
+            "name": "first",
+            "target_probability_interval": [
+              "167239999625/205090345728",
+              "188909622193/205090345728"
+            ]
+          },
+          {
+            "approximate_probability": "0",
+            "members": [
+              "c"
+            ],
+            "name": "removed",
+            "target_probability_interval": [
+              "0",
+              "334697/6335424"
+            ]
+          },
+          {
+            "approximate_probability": "1",
+            "members": [
+              "a",
+              "b",
+              "c"
+            ],
+            "name": "all",
+            "target_probability_interval": [
+              "1",
+              "1"
+            ]
+          },
+          {
+            "approximate_probability": 0,
+            "members": [],
+            "name": "empty",
+            "target_probability_interval": [
+              "0",
+              "0"
+            ]
+          }
+        ],
+        "final_approximate_law": [
+          "1798899/2071808",
+          "272909/2071808",
+          "0"
+        ],
+        "final_tv_upper": "334697/6335424",
+        "implementation_sha256": "33e5f3cce3cf4a527d68f905eb51571f0875b3d0ebc5b9907e75ca7ee6b7772d",
+        "initial": {
+          "evidence_lower": "4",
+          "evidence_upper": "4",
+          "lower": [
+            "1/4",
+            "1/2",
+            "1/4"
+          ],
+          "tv_method": "EXACT_POINT_LAW",
+          "tv_upper": "1/6",
+          "upper": [
+            "1/4",
+            "1/2",
+            "1/4"
+          ],
+          "witness_weights": [
+            "1",
+            "2",
+            "1"
+          ]
+        },
+        "input_sha256": "52defbdecdaeca01b52313e864bee5417fd70415fdc962fd8b3bccf02e84c3aa",
+        "labels": [
+          "a",
+          "b",
+          "c"
+        ],
+        "programme_release": "DENY_FULL_RELEASE",
+        "schema": "FFBBP_DEV54_FINITE_BUDGET_REPORT_V1",
+        "scientific_qualification": false,
+        "scope": "SUPPLIED_EXACT_FINITE_LAWS",
+        "steps": [
+          {
+            "approximate_law": [
+              "899/1000",
+              "91/1000",
+              "1/100"
+            ],
+            "index": 0,
+            "kind": "transition",
+            "target_contraction": "1/10",
+            "tv_upper": "53/3000",
+            "uniform_kernel_error": "1/1000",
+            "weighted_kernel_error": "1/1000"
+          },
+          {
+            "approximate_evidence": "32997/15625",
+            "approximate_law": [
+              "599633/703936",
+              "272909/2111808",
+              "625/32997"
+            ],
+            "index": 1,
+            "kind": "likelihood",
+            "likelihood_gain_upper": "91/1000000",
+            "likelihood_loss_upper": "899/1000000",
+            "normalization_numerator_upper": "214697/3000000",
+            "target_evidence_lower": "6227/3000",
+            "target_evidence_upper": "6439/3000",
+            "tv_upper": "214697/6335424"
+          },
+          {
+            "approximate_law": [
+              "1798899/2071808",
+              "272909/2071808",
+              "0"
+            ],
+            "discarded_mass": "625/32997",
+            "index": 2,
+            "kind": "prune",
+            "tv_upper": "334697/6335424"
+          }
+        ],
+        "upstream_enclosure_provenance_verified": false
+      }
+    }
+  },
+  "expected_refusal": {
+    "input": {
+      "events": [
+        {
+          "members": [
+            "a"
+          ],
+          "name": "first"
+        },
+        {
+          "members": [
+            "c"
+          ],
+          "name": "removed"
+        },
+        {
+          "members": [
+            "a",
+            "b",
+            "c"
+          ],
+          "name": "all"
+        },
+        {
+          "members": [],
+          "name": "empty"
+        }
+      ],
+      "initial": {
+        "approximate_weights": [
+          1,
+          1,
+          1
+        ],
+        "target_lower": [
+          1,
+          0,
+          0
+        ],
+        "target_upper": [
+          1,
+          0,
+          0
+        ]
+      },
+      "labels": [
+        "a",
+        "b",
+        "c"
+      ],
+      "schema": "FFBBP_DEV54_FINITE_BUDGET_INPUT_V1",
+      "steps": [
+        {
+          "approximate": [
+            0,
+            0,
+            1
+          ],
+          "kind": "likelihood",
+          "target_lower": [
+            0,
+            0,
+            1
+          ],
+          "target_upper": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "reason": "target likelihood evidence is not separated from zero",
+    "type": "UnresolvedEvidence"
+  },
+  "finite_input_bounds_only": true,
+  "historical_baseline": "00dd28cdaa278ef1e995b5d5fbd971af6a27081a",
+  "historical_certificates_reclassified": false,
+  "independent_acceptances_added": 0,
+  "lean_verification_of_new_python_implementation": false,
+  "release_authorized": false,
+  "schema": "FFBBP_DEV54_MATHEMATICAL_REPLAY_V1",
+  "source_sha256": {
+    "runtime/source/ffbbp/dev54_finite_bounds.py": "33e5f3cce3cf4a527d68f905eb51571f0875b3d0ebc5b9907e75ca7ee6b7772d",
+    "runtime/tests/test_dev54_finite_bounds.py": "2bf4a47054fa7c1681773cab5b9f56efaa26efa2a7972eaf73e0c77d7b9bdc0c",
+    "verification/diagnostics/dev54_math.py": "ca38d10a43c0fc600308c90e5520e07858eba642ed7248680f8940d368b7a76d"
+  },
+  "upstream_continuous_error_certificate": false
+}

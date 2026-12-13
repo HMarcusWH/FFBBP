@@ -1,0 +1,471 @@
+{
+  "additional_recheck": {
+    "all_original_acceptance_limits_retained": true,
+    "canonical_backend_fields_match_frozen_archive_excluding_runtime_seconds": true,
+    "canonical_summary_matches_existing_fresh_receipt": true,
+    "cross_backend_endpoints": [
+      {
+        "max_endpoint_difference_exact": "215127336110529656367313663918099308867519/500000000000000000000000000000000000000000000000000000000000000",
+        "overlap": true,
+        "quantity": "evidence",
+        "strict_difference_limit": "1/100000000000000000"
+      },
+      {
+        "max_endpoint_difference_exact": "474343701848787891008861121648950461832241/2500000000000000000000000000000000000000000000000000000000000",
+        "overlap": true,
+        "quantity": "posterior_mean_0",
+        "strict_difference_limit": "1/1000000000000000"
+      },
+      {
+        "max_endpoint_difference_exact": "2463983118886492455138398797461117515883951/10000000000000000000000000000000000000000000000000000000000000",
+        "overlap": true,
+        "quantity": "posterior_mean_1",
+        "strict_difference_limit": "1/1000000000000000"
+      },
+      {
+        "max_endpoint_difference_exact": "236580765640664386718391452897507063622619/1250000000000000000000000000000000000000000000000000000000000",
+        "overlap": true,
+        "quantity": "posterior_mean_2",
+        "strict_difference_limit": "1/1000000000000000"
+      }
+    ],
+    "elapsed_time_excluded_from_identity_comparison": true,
+    "exact_endpoint_widths": [
+      {
+        "backend": "MPFR_256",
+        "intervals": [
+          {
+            "exact_endpoint_difference": "695395529784484898922514606442757064484615560263186638241841/1000000000000000000000000000000000000000000000000000000000000000",
+            "original_limit": "0.001",
+            "quantity": "evidence",
+            "within_limit": true
+          },
+          {
+            "exact_endpoint_difference": "942219843162048527898408278617778283618301235084204264786891/2500000000000000000000000000000000000000000000000000000000000",
+            "original_limit": "1.0",
+            "quantity": "posterior_mean_0",
+            "within_limit": true
+          },
+          {
+            "exact_endpoint_difference": "40328645124269708584665988752088569959708446533216915765909759/100000000000000000000000000000000000000000000000000000000000000",
+            "original_limit": "1.0",
+            "quantity": "posterior_mean_1",
+            "within_limit": true
+          },
+          {
+            "exact_endpoint_difference": "733845952804087814431500798151868920747093328965915085663501/2000000000000000000000000000000000000000000000000000000000000",
+            "original_limit": "1.0",
+            "quantity": "posterior_mean_2",
+            "within_limit": true
+          }
+        ],
+        "leaves": 5832
+      },
+      {
+        "backend": "DECIMAL_48",
+        "intervals": [
+          {
+            "exact_endpoint_difference": "34769776489224244903686602294835586726524464027/50000000000000000000000000000000000000000000000000",
+            "original_limit": "0.001",
+            "quantity": "evidence",
+            "within_limit": true
+          },
+          {
+            "exact_endpoint_difference": "603020699623711057282299952186082457513481959/1600000000000000000000000000000000000000000000",
+            "original_limit": "1.0",
+            "quantity": "posterior_mean_0",
+            "within_limit": true
+          },
+          {
+            "exact_endpoint_difference": "4032864512426970854908787993379197622306285796611/10000000000000000000000000000000000000000000000000",
+            "original_limit": "1.0",
+            "quantity": "posterior_mean_1",
+            "within_limit": true
+          },
+          {
+            "exact_endpoint_difference": "183461488201021953431222533713892838814474869273/500000000000000000000000000000000000000000000000",
+            "original_limit": "1.0",
+            "quantity": "posterior_mean_2",
+            "within_limit": true
+          }
+        ],
+        "leaves": 5832
+      }
+    ]
+  },
+  "baseline_commit": "00dd28cdaa278ef1e995b5d5fbd971af6a27081a",
+  "boundaries": {
+    "accepted_lean_sources_changed": false,
+    "archived_executable_was_not_executed": true,
+    "b15_original_failure_preserved": true,
+    "formal_implementation_proof": false,
+    "independent_administration_or_peer_review": false,
+    "new_general_continuous_certificate": false,
+    "operational_or_scientific_qualification": false,
+    "release_authorized": false,
+    "strict_guest_18_case_receipt": false
+  },
+  "date": "2026-12-13",
+  "decimal_output": {
+    "axis_cells": 18,
+    "evidence_interval": [
+      "0.00184885880427581534481408823563892379796812457629",
+      "0.00254425433406030024288782028153563553249861385683"
+    ],
+    "evidence_width": "0.00069539552978448489807373204589671173453048928054",
+    "field_mean_intervals": [
+      [
+        "-0.156162122784914315659999160981793757568115744618",
+        "0.220725814479905095141438309134507778377810479757"
+      ],
+      [
+        "0.0478719801264573506857026340108081530083146238539",
+        "0.451158431369154436176581433348727915238943203515"
+      ],
+      [
+        "-0.128866881815375575496989652599921620214807080720",
+        "0.238056094586668331365455414827864057414142657826"
+      ]
+    ],
+    "field_mean_widths": [
+      "0.376887937264819410801437470116301535945926224375",
+      "0.403286451242697085490878799337919762230628579662",
+      "0.366922976402043906862445067427785677628949738546"
+    ],
+    "global_likelihood_upper": "3.99259231716060900542273500629985380193395390938",
+    "leaves": 5832,
+    "model_digest": "7004149342c03dd395ed30a35775576553ff9c091c1f0fedb90e610e9a9aa885",
+    "nonclaims": "no general PMBM/GLMB closure, no mechanized proof, no causal identification, no operational or privacy qualification",
+    "numeric_targets_within_enclosure": true,
+    "proof_status": "CONDITIONAL; not Lean-mechanized; requires independent source-law, analytic-inequality and decimal-library review",
+    "runtime_seconds": 130.2433950069999,
+    "status": "B16_CONDITIONAL_DIRECTED_DECIMAL_ENCLOSURE",
+    "tail_union_bound": "3.73257634456307047410959710355291305349323036740E-15"
+  },
+  "execution": {
+    "argv": [
+      "$PYTHON",
+      "-B",
+      "source/scripts/advance_precision.py",
+      "--fresh",
+      "--output-dir",
+      "$NEW_OUTPUT"
+    ],
+    "cwd": "runtime",
+    "elapsed_seconds_reported_by_backend": {
+      "DECIMAL_48": 130.2433950069999,
+      "MPFR_256": 25.0592
+    },
+    "environment": {
+      "MKL_NUM_THREADS": "1",
+      "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": "Haswell",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "source"
+    },
+    "exit_code": 0,
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "platform": {
+      "libc": [
+        "glibc",
+        "2.41"
+      ],
+      "machine": "x86_64",
+      "system": "Linux"
+    },
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "fresh_output_files": {
+    "precision.json": {
+      "bytes": 2397,
+      "sha256": "e5c0e2959f63e0eb71fbcbc8649bd87c8301403e484d610c4cde7f39fe5af2a9"
+    },
+    "precision_decimal.json": {
+      "bytes": 1559,
+      "sha256": "55d06fa8a88cf6911eb2eba020c4153d5612ec5b0a1717628e60e2b9bbcccf0e"
+    },
+    "precision_mpfr.json": {
+      "bytes": 5167,
+      "sha256": "1eebfc937976e0f5fa549be1982b81eb91d2c8c80ad572d71e9c1083974ea3a9"
+    }
+  },
+  "fresh_stdout": {
+    "bytes": 2397,
+    "sha256": "f03881b7f3adba4c6f6479ab5506ab9e5c38e79a022fa8e7cbdea622f42599f1"
+  },
+  "mpfr_output": {
+    "archived_binary_executed": false,
+    "archived_decimal_comparison": "INDEPENDENT_MPFR_ACCEPTANCE_PASS\nFrozen profile: T=3, D=2, N=3, source digest 7004149342c03d...\nCells: 5832 / 12000\nEvidence width: 6.953955297844848989225146064427570644846155602631866382418394e-04 limit 0.001\nField mean widths: ['3.768879372648194111593633114471113134473204940336817059147563e-01', '4.032864512426970858466598875208856995970844653321691576590976e-01', '3.669229764020439072157503990759344603735466644829575428317504e-01'] limit 1.0 each\nInput fingerprint, exact Janossy symbolic proof, and independent oracle are separate gates.",
+    "bridge": "FROZEN_MODEL_BRIDGE_PASS 63 exact IEEE-754 parameter/edge checks\nFROZEN_DIGEST 7004149342c03dd395ed30a35775576553ff9c091c1f0fedb90e610e9a9aa885",
+    "compiled_sha256": "a1fa12ad3a09b969b7fc750dd813c2bc67bb77c4e5a544d3ac02004b4765da1e",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "fingerprint": {
+      "births": [
+        [
+          "0x1.eb851eb851eb8p-2",
+          "0x1.c28f5c28f5c29p-3"
+        ],
+        [
+          "0x1.70a3d70a3d70ap-3",
+          "0x1.eb851eb851eb8p-4"
+        ],
+        [
+          "0x1.70a3d70a3d70ap-3",
+          "0x1.eb851eb851eb8p-4"
+        ]
+      ],
+      "clip_scale": "0x1p+1",
+      "clutter_mean": "0x0p+0",
+      "clutter_rate": "0x1.c28f5c28f5c29p-3",
+      "clutter_variance": "0x1.4p+1",
+      "detection": [
+        "0x1.4cccccccccccdp-1",
+        "0x1.eb851eb851eb8p-2"
+      ],
+      "gamma_birth": [
+        [
+          "0x1.3333333333333p-1",
+          "-0x1.3333333333333p-2"
+        ],
+        [
+          "0x1.3333333333333p-1",
+          "-0x1.3333333333333p-2"
+        ],
+        [
+          "0x1.3333333333333p-1",
+          "-0x1.3333333333333p-2"
+        ]
+      ],
+      "gamma_detection": [
+        "0x1.4cccccccccccdp-1",
+        "-0x1p-1"
+      ],
+      "gamma_motion": [
+        [
+          "0x1.199999999999ap-1",
+          "-0x1p-2"
+        ],
+        [
+          "-0x1.6666666666666p-2",
+          "0x1.999999999999ap-3"
+        ]
+      ],
+      "gamma_survival": [
+        "0x1.6666666666666p-1",
+        "-0x1.999999999999ap-1"
+      ],
+      "observation_variance": [
+        "0x1.70a3d70a3d70ap-2",
+        "0x1p-1"
+      ],
+      "observations": [
+        [
+          "-0x1.999999999999ap-3"
+        ],
+        [
+          "0x1.999999999999ap-2"
+        ],
+        [
+          "-0x1.999999999999ap-4"
+        ]
+      ],
+      "offset": [
+        "0x1.999999999999ap-4",
+        "0x1.b333333333333p-1"
+      ],
+      "prior": [
+        "0x1.999999999999ap-4",
+        "0x1.999999999999ap-1",
+        "0x1.6666666666666p-2",
+        "0x1.999999999999ap-5",
+        "0x1.6666666666666p-1"
+      ],
+      "response": [
+        "0x1.999999999999ap-1",
+        "-0x1p-1"
+      ],
+      "survival": [
+        "0x1.8p-1",
+        "0x1.3d70a3d70a3d7p-1"
+      ],
+      "transition": [
+        [
+          "0x1.a3d70a3d70a3dp-1",
+          "0x1.70a3d70a3d70ap-3"
+        ],
+        [
+          "0x1.47ae147ae147bp-2",
+          "0x1.5c28f5c28f5c3p-1"
+        ]
+      ]
+    },
+    "fresh_compilation": true,
+    "high_precision": "MPFR_VERSUS_INDEPENDENT_HIGH_PRECISION_PASS 13 point and CDF checks",
+    "mpfr_runtime": "4.2.2",
+    "numerical": {
+      "axis_cells": 18,
+      "axis_mass_interval": [
+        "9.999999999999987558078851456431752968009654823623155022565442e-01",
+        "9.999999999999987558078851456431752968009654823623155022565443e-01"
+      ],
+      "backend": "MPFR_4.2.2_BINARY256_INDEPENDENT",
+      "evidence_interval": [
+        "1.848858804275815344395560347313937780748625624403011979493197e-03",
+        "2.544254334060300243318074953756694845233241184666198617735038e-03"
+      ],
+      "evidence_width": "6.953955297844848989225146064427570644846155602631866382418394e-04",
+      "field_mean_intervals": [
+        [
+          "-1.561621227849143158281875215730883786659655656171015211818600e-01",
+          "2.207258144799050953311757898740229347813549284165801847328964e-01"
+        ],
+        [
+          "4.787198012645735057631985771649146115569861792894259392929751e-02",
+          "4.511584313691544364229797452373771607527830832611117515883951e-01"
+        ],
+        [
+          "-1.288668818153755756610303717355388935846908443389518919336553e-01",
+          "2.380560945866683315547200273403955667888558201440056508980952e-01"
+        ]
+      ],
+      "field_mean_widths": [
+        "3.768879372648194111593633114471113134473204940336817059147563e-01",
+        "4.032864512426970858466598875208856995970844653321691576590976e-01",
+        "3.669229764020439072157503990759344603735466644829575428317504e-01"
+      ],
+      "global_likelihood_upper": "3.992592317160609005422735006299853801933953908717970674984062e+00",
+      "leaves": 5832,
+      "runtime_seconds": 25.0592,
+      "tail_upper": "3.732576344563070474109597103552913053493230367340165480914259e-15"
+    },
+    "symbolic": "PASS: complete physical histories normalize to the birth intensity\nPASS: every marked physical history integrates/sums to probability one\nPASS: first-detection recursion equals positive complete-history intensity\nPASS: independent legal partitions equal mask-based Janossy recurrence\nPASS: Poisson PGFL coefficient equals positive-history Janossy polynomial\nCOMPLETE_PATHS 22 TARGET_BLOCKS 7\nEXACT_SCOPE: generic algebraic 3-scan/2-state/3-distinct-scan-mark specialization; no empirical assertion"
+  },
+  "runtime_manifest_check": {
+    "manifest_sha256": "9f10e766dc2d072565305217d5c1eff401d2e93c462e77791f3407f3f2d0bdf9",
+    "package_files": 1802,
+    "release_authorized": false,
+    "scope": "public research subset"
+  },
+  "schema": "FFBBP_DEV54_FRESH_PRECISION_RECHECK_V1",
+  "scope": "FRESH_B16_FROZEN_THREE_SCAN_MODEL_ONLY",
+  "source_inputs": {
+    "runtime/records/precision_b15.json": {
+      "bytes": 742,
+      "sha256": "b7915531a1f3cc0246d6386abeec191c1ec024c2ff46db9f90a3e624edf44cb9",
+      "unchanged_from_baseline": true
+    },
+    "runtime/records/precision_contract.json": {
+      "bytes": 891,
+      "sha256": "4127fb7cf06207245f4640dc2c7015d762b8b193adacb8e44ce62135e11a3cf2",
+      "unchanged_from_baseline": true
+    },
+    "runtime/records/precision_fresh.json": {
+      "bytes": 2397,
+      "sha256": "e5c0e2959f63e0eb71fbcbc8649bd87c8301403e484d610c4cde7f39fe5af2a9",
+      "unchanged_from_baseline": true
+    },
+    "runtime/source/ffbbp/advance_precision.py": {
+      "bytes": 15352,
+      "sha256": "abf570b4be0a7c5ba3474c6374989f5d437e0a42dcca2609eac09e3d87bba731",
+      "unchanged_from_baseline": true
+    },
+    "runtime/source/ffbbp/b16_bridge.py": {
+      "bytes": 2181,
+      "sha256": "e1f78797b240ebd6c3ad6ff8167f614713459f9db6736153df3b86101f4aab05",
+      "unchanged_from_baseline": true
+    },
+    "runtime/source/ffbbp/common.py": {
+      "bytes": 3791,
+      "sha256": "41ab8395e307f9fc8516688d7aec99e1bf6408ba168b0f1656c43d08780988f3",
+      "unchanged_from_baseline": true
+    },
+    "runtime/source/ffbbp/pmbm.py": {
+      "bytes": 10535,
+      "sha256": "c15bd6a720ed5d9ecb4ffe2fd73e457ebf63a6820d655fa720c7f98345d576d5",
+      "unchanged_from_baseline": true
+    },
+    "runtime/source/ffbbp/reference.py": {
+      "bytes": 6328,
+      "sha256": "a51040752ddf3e60ab8cabd76c480573142a38078a80dd3449b41810a769ae7c",
+      "unchanged_from_baseline": true
+    },
+    "runtime/source/frozen/FFBBP_B16_JANOSSY_MPFR256_LOCAL_VERIFIED_2026-10-11.zip": {
+      "bytes": 189707,
+      "sha256": "25dba316c4edeab395cb4d6bacf27468539c95b06da96d8432c2ae0bef1ce391",
+      "unchanged_from_baseline": true
+    },
+    "runtime/source/scripts/advance_precision.py": {
+      "bytes": 1320,
+      "sha256": "bd9e909dafd69a1b3f94d74aa14741acc42855e24ac9e1d1228458c8ed84bd7d",
+      "unchanged_from_baseline": true
+    }
+  },
+  "summary": {
+    "b15_evidence_width": "0.8756685738947001",
+    "b15_historical_decision": "NO_GO_NOT_MET",
+    "b15_recheck_sha256": "b7915531a1f3cc0246d6386abeec191c1ec024c2ff46db9f90a3e624edf44cb9",
+    "b16_archive_sha256": "0f46ae9b08073e5535bf4a41900e77d911fb2bc3cba6d314da7d4151557fb751",
+    "b16_decimal_evidence_width": "0.00069539552978448489807373204589671173453048928054",
+    "b16_decimal_mean_widths": [
+      "0.376887937264819410801437470116301535945926224375",
+      "0.403286451242697085490878799337919762230628579662",
+      "0.366922976402043906862445067427785677628949738546"
+    ],
+    "b16_disposition": "CONDITIONAL_FINITE_WIDTHS_WITHIN_LIMITS",
+    "b16_mpfr_evidence_width": "6.953955297844848989225146064427570644846155602631866382418394e-04",
+    "b16_mpfr_mean_widths": [
+      "3.768879372648194111593633114471113134473204940336817059147563e-01",
+      "4.032864512426970858466598875208856995970844653321691576590976e-01",
+      "3.669229764020439072157503990759344603735466644829575428317504e-01"
+    ],
+    "b16_routes": [
+      "MPFR_256",
+      "DECIMAL_48"
+    ],
+    "binary64_parameter_and_edge_checks": 65,
+    "binary_matches_archive": true,
+    "compiled_sha256": "a1fa12ad3a09b969b7fc750dd813c2bc67bb77c4e5a544d3ac02004b4765da1e",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "conditional_runtime_parity": {
+      "conditional_points_only": true,
+      "max_abs_likelihood": 1.734723475976807e-18,
+      "max_abs_log_against_b": 8.881784197001252e-16,
+      "max_abs_log_against_pmbm": 1.7763568394002505e-15,
+      "model": "7004149342c03dd395ed30a35775576553ff9c091c1f0fedb90e610e9a9aa885",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "contract_sha256": "4127fb7cf06207245f4640dc2c7015d762b8b193adacb8e44ce62135e11a3cf2",
+    "formal_implementation_proof": false,
+    "frozen_limits": {
+      "each_mean_width": "1.0",
+      "evidence_width": "0.001",
+      "leaves": 12000
+    },
+    "high_precision_spot_checks": 13,
+    "independent_peer_review": false,
+    "matches_archived_numerical_fields": true,
+    "model_digest": "7004149342c03dd395ed30a35775576553ff9c091c1f0fedb90e610e9a9aa885",
+    "mpfr_runtime": "4.2.2",
+    "per_route_leaves": 5832,
+    "programme_release": "DENY_FULL_RELEASE",
+    "schema": "PRIVATE_B16_TWO_BACKEND_REPLAY_V2",
+    "scientific_validation": false,
+    "symbolic_checks": 5,
+    "transfers_to_other_models": false,
+    "verification_mode": "FRESH_TWO_BACKENDS"
+  }
+}

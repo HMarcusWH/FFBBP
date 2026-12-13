@@ -156,6 +156,11 @@ class CgroupSupervisedSyntheticService(SupervisedSyntheticService):
             return fields
         except BaseException:
             # Do not erase any unverified live leaf or mark a successful native commit.
+            if proc is not None and proc.stdin is not None and not proc.stdin.closed:
+                # Refusal can occur before a grant is written. Closing the pipe
+                # releases the descriptor and lets a waiting worker observe EOF.
+                try:proc.stdin.close()
+                except OSError:pass
             if self.cgroups.path(gid).is_dir():
                 try:self.cgroups.kill(gid)
                 except Exception:pass

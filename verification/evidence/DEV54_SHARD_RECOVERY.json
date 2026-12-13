@@ -1,0 +1,73 @@
+{
+  "all_original_shard_hashes_matched": true,
+  "external_independent_acceptance": false,
+  "historical_aggregate_sha256": "51c35b3d396509d8f86bfbea9ee0b487ed042aa0726b9920d007f2ed88f6b7e2",
+  "historical_assertions_changed": false,
+  "merged_aggregate_byte_identical": true,
+  "release_authorized": false,
+  "schema": "FFBBP_DEV54_BUILD3G3_RECONSTRUCTION_V1",
+  "separate_rational_review": {
+    "all_source_shards_replayed_byte_identically": false,
+    "claim": "SOFT_ONLY",
+    "continuous_beta_quadrature_certified": false,
+    "decision": "PASS_SCOPED_ONLY",
+    "frozen_parent_dev48_sha256": "43c5dd4d692d76bc11da53a41a3fea85710debe96c76d9a269dc68703eb19c43",
+    "full_runtime_accuracy_established": false,
+    "independent_old_math_TV_ceiling_supported": true,
+    "independent_old_math_spatial_max_error_18dp": "15574940036907974341529/104857600000000000000000000000000000000",
+    "independent_rational_spatial_contexts": 4818,
+    "operational_authorization": false,
+    "sample_assembled_rows": 18,
+    "schema": "FFBBP_B017_BUILD3G3_INDEPENDENT_REVIEW_V1",
+    "source_arc_support": 1153156,
+    "spatial_entity_count_contexts": {
+      "0": 2,
+      "1": 144,
+      "2": 4672
+    }
+  },
+  "shards": [
+    {
+      "bytes": 128217,
+      "file": "SHARD_0000_0160.json",
+      "sha256": "8a6bf21898f66cf3182866661c181305614bfd3c2dc0d3852d334f2e052bfac0"
+    },
+    {
+      "bytes": 98780,
+      "file": "SHARD_0160_0320.json",
+      "sha256": "f89d2fe4b446e1de79862b29c7e724061615348a8ba40e4ebcb1eb561a522ad7"
+    },
+    {
+      "bytes": 99312,
+      "file": "SHARD_0320_0480.json",
+      "sha256": "d7c7bf9fd860b074c50e860ceaa5821d50d7f09b2de6f7784de8fe002d9e8019"
+    },
+    {
+      "bytes": 132544,
+      "file": "SHARD_0480_0640.json",
+      "sha256": "0ff1d4e8bb85dd5ecb06cd46d36c3ba2da00e5b7387ab95bad11772b2e34fd05"
+    },
+    {
+      "bytes": 98776,
+      "file": "SHARD_0640_0800.json",
+      "sha256": "77b3f7aaf2dac289efb4d372130edd512ba21b10d95f3c737c8f129d15f95d12"
+    },
+    {
+      "bytes": 55893,
+      "file": "SHARD_0800_0875.json",
+      "sha256": "3e14833be006b2c6974a2807f15247419c6391d26550e6a60659a5da671f8719"
+    },
+    {
+      "bytes": 51067,
+      "file": "SHARD_0875_0950.json",
+      "sha256": "253a62f54502e2d190678708b8e9b4fc4afafe3c79ed8c3dd01014d3253edd68"
+    },
+    {
+      "bytes": 68224,
+      "file": "SHARD_0950_1058.json",
+      "sha256": "ac68c870c1ab85f5fd608b8af32d9f122837724066c095645623261f67053167"
+    }
+  ],
+  "source_conditional_arcs": 1153156,
+  "source_conditional_parent_rows": 1058
+}

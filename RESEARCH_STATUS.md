@@ -1,6 +1,14 @@
 # Research status
 
-## Development build 53 · 13 December 2026
+## Development build 54 · 13 December 2026
+
+The [candidate verification record](verification/DEV54_VERIFICATION.md) binds the final local source sweep, reproducible packages, installed execution and fresh dual-backend precision calculation. The sweep accounts for all 8,028 historical identities: 7,413 passed, 227 failed, 191 errors, 22 skipped, 26 unobserved and 149 historical-overlay input obligations. The [classified ledger](verification/DEV54_SWEEP.md) preserves these incomplete outcomes. Selected passing suites, historical-owner results and optional native environments are reported separately.
+
+The [integrated implementation](verification/DEV54_PLAN.md) repairs native GP precision and validation, graph random-state ownership, proposal normalisation and epoch output publication. It adds [exact finite error transport](verification/DEV54_MATHEMATICS.md), restores eight missing synthetic shards against their original hashes, and makes source/wheel builds reproducible. The [distribution and regression tools](verification/DEV54_DISTRIBUTION.md) keep every historical identity and incomplete result visible. Read the [current programme assessment](verification/DEV54_PROGRAMME.md) for all 74 remaining qualification criteria.
+
+PR #57 merged at [`00dd28c`](https://github.com/HMarcusWH/FFBBP/commit/00dd28cdaa278ef1e995b5d5fbd971af6a27081a). Its final [runtime run](https://github.com/HMarcusWH/FFBBP/actions/runs/49068443207) and [mathematics run](https://github.com/HMarcusWH/FFBBP/actions/runs/49068443221) passed, followed by all five [mathematics checks on main](https://github.com/HMarcusWH/FFBBP/actions/runs/49114321729). These are the verified baseline for DEV54, not automatically a pass on the new candidate.
+
+## Preserved development build 53 results
 
 The [post-merge repairs](verification/DEV53_REPAIRS.md) preserve the original numerical records and isolate the previous journal implementation. All 695 expanded test identities were already present in the historical register. The new checks cover selected synthetic models and failure cases. The 74 requirements remain open.
 
@@ -21,9 +29,9 @@ The R6 total is **8,008 passed, two failed and 18 pending**. The two successful 
 
 The 74 programme requirements still await independent acceptance. The reference runtime uses synthetic examples. These results confer no authority to deploy it on real observations or to make decisions about individuals.
 
-## Public mathematics · 12 December 2026
+## Public mathematics · 13 December 2026
 
-All five [post-merge jobs](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745) passed for [320f70b](https://github.com/HMarcusWH/FFBBP/commit/320f70bd8c16c68f68945c6bc6fe9dbf8ac32fa5) after [PR #55](https://github.com/HMarcusWH/FFBBP/pull/55). The workflow checked the pinned histories, current exact examples, strict Lean library, fresh analytical elaboration and offline recovery.
+All five [post-merge jobs](https://github.com/HMarcusWH/FFBBP/actions/runs/49114321729) passed at [00dd28c](https://github.com/HMarcusWH/FFBBP/commit/00dd28cdaa278ef1e995b5d5fbd971af6a27081a) after PR #57. The workflow checked the pinned histories, current exact examples, strict Lean library, fresh analytical elaboration and offline recovery. No accepted Lean source is changed by the DEV54 runtime additions.
 
 ### What the counts mean
 

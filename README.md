@@ -1,8 +1,10 @@
 # FFBBP
 
-FFBBP studies which quantities an observation law determines, how that information changes under transformations, and which ambiguities can persist with more samples. Start with the [mathematical foundations](mathematics/FOUNDATIONS.md) and [51 statement records](verification/register/BATCH12_46_STATEMENT_RECONCILIATION.json).
+FFBBP is a research runtime for Bayesian inference over physical histories, group structure, shared fields, aggregate counts and observation operators. It combines executable synthetic reference models with a separate mathematical library studying identifiability and the limits of inference. Start with the [current architecture](docs/CURRENT_ARCHITECTURE.md), [mathematical foundations](mathematics/FOUNDATIONS.md) and [51 statement records](verification/register/BATCH12_46_STATEMENT_RECONCILIATION.json).
 
 ## Research runtime and validation
+
+Development build 54 adds [exact finite error transport](verification/DEV54_MATHEMATICS.md), [verified native GP and graph repairs](verification/DEV54_BACKENDS.md), [reproducible distribution checks](verification/DEV54_DISTRIBUTION.md) and [runtime integration repairs](verification/DEV54_RUNTIME.md). The [candidate verification record](verification/DEV54_VERIFICATION.md) reports the complete source sweep, fresh precision calculation, installed package and remaining qualifications. The [integrated plan](verification/DEV54_PLAN.md) and [current assessment of all 74 requirements](verification/DEV54_PROGRAMME.md) retain the distinction between implementation, measured results and scientific qualification.
 
 The [development build 53 repair record](verification/DEV53_REPAIRS.md) covers the numerical edge cases, journal compatibility, command-line output handling and mathematical review tools. It includes instructions for repeating the checks and a [map of 258 historical references](verification/register/PROGRAMME_PUBLIC_PATHS.csv).
 
@@ -19,9 +21,9 @@ The [PR #56 verification record](verification/PR56_RUNTIME.md) identifies the te
 
 The [publication scope](governance/PUBLICATION_SCOPE.md) covers the selected source, tests and synthetic research records. Scientific review, deployment approval and a final release remain open.
 
-## Public mathematics · 12 December 2026
+## Public mathematics · 13 December 2026
 
-[PR #55](https://github.com/HMarcusWH/FFBBP/pull/55) merged as [320f70b](https://github.com/HMarcusWH/FFBBP/commit/320f70bd8c16c68f68945c6bc6fe9dbf8ac32fa5). All five [checks on main](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745) passed. The [research status](RESEARCH_STATUS.md) distinguishes the accepted mathematics, the analytical review and the new experiments.
+[PR #57](https://github.com/HMarcusWH/FFBBP/pull/57) merged as [00dd28c](https://github.com/HMarcusWH/FFBBP/commit/00dd28cdaa278ef1e995b5d5fbd971af6a27081a). All five [mathematics checks on main](https://github.com/HMarcusWH/FFBBP/actions/runs/49114321729) passed. The accepted proof sources and analytical review categories are preserved in development build 54. The [research status](RESEARCH_STATUS.md) distinguishes accepted mathematics, analytical review and new finite runtime calculations.
 
 | Scope | What has been checked |
 | --- | --- |

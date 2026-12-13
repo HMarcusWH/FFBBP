@@ -1,0 +1,225 @@
+test_invalid_cut_or_duplicate_refused (test_adaptive.AdaptiveGeometry.test_invalid_cut_or_duplicate_refused) ... ok
+test_no_nonfinite_reversed_or_huge_endpoints (test_adaptive.AdaptiveGeometry.test_no_nonfinite_reversed_or_huge_endpoints) ... ok
+test_partition_coverage_and_no_dropped_mass (test_adaptive.AdaptiveGeometry.test_partition_coverage_and_no_dropped_mass) ... ok
+test_ratio_rounds_outward_and_requires_positive_denominator (test_adaptive.AdaptiveGeometry.test_ratio_rounds_outward_and_requires_positive_denominator) ... ok
+test_strict_budget_includes_parents (test_adaptive.AdaptiveGeometry.test_strict_budget_includes_parents) ... ok
+test_mutated_control_and_geometry_accounting (test_adaptive.AdaptiveReceipt.test_mutated_control_and_geometry_accounting) ... ok
+test_saved_enclosures_and_budget (test_adaptive.AdaptiveReceipt.test_saved_enclosures_and_budget) ... ok
+test_saved_tail_or_intervals_must_be_consistent (test_adaptive.AdaptiveReceipt.test_saved_tail_or_intervals_must_be_consistent) ... ok
+test_aggregate_refused_before_scheduling (test_batch.Batch.test_aggregate_refused_before_scheduling) ... ok
+test_equal_with_spawn_and_individual (test_batch.Batch.test_equal_with_spawn_and_individual) ... ok
+test_failed_trial_never_returns_subset (test_batch.Batch.test_failed_trial_never_returns_subset) ... ok
+test_invalid_jobs (test_batch.Batch.test_invalid_jobs) ... ok
+test_domain_agreement (test_boundary_repairs.IntegerDistanceTest.test_domain_agreement) ... ok
+test_endpoints_and_bankers_rounding (test_boundary_repairs.IntegerDistanceTest.test_endpoints_and_bankers_rounding) ... ok
+test_invalid_integer_rejected_before_scaling (test_boundary_repairs.IntegerDistanceTest.test_invalid_integer_rejected_before_scaling) ... ok
+test_complete_ordered_parity (test_boundary_repairs.ProtocolIdentityTest.test_complete_ordered_parity) ... ok
+test_swapped_digests_fail_before_detector (test_boundary_repairs.ProtocolIdentityTest.test_swapped_digests_fail_before_detector) ... ok
+test_coefficients_are_immutable_and_factor_local (test_bounds.Arithmetic.test_coefficients_are_immutable_and_factor_local) ... ok
+test_constants_and_exponential (test_bounds.Arithmetic.test_constants_and_exponential) ... ok
+test_denominator_refusal (test_bounds.Arithmetic.test_denominator_refusal) ... ok
+test_explicit_tensor_tail (test_bounds.Arithmetic.test_explicit_tensor_tail) ... ok
+test_extrema_match_all_four_products (test_bounds.Arithmetic.test_extrema_match_all_four_products) ... ok
+test_fused_horner_matches_unfused_rounding (test_bounds.Arithmetic.test_fused_horner_matches_unfused_rounding) ... ok
+test_shifted_rule_moments (test_bounds.Arithmetic.test_shifted_rule_moments) ... ok
+test_signed_outward_rounding (test_bounds.Arithmetic.test_signed_outward_rounding) ... ok
+test_sum_rounds_only_after_accumulation (test_bounds.Arithmetic.test_sum_rounds_only_after_accumulation) ... ok
+test_t5_centered_integral (test_bounds.Arithmetic.test_t5_centered_integral) ... ok
+test_tensor_symmetry_guard_and_full_grid_parity (test_bounds.Arithmetic.test_tensor_symmetry_guard_and_full_grid_parity) ... ok
+test_all_eleven_frozen_targets (test_bounds.Bounded.test_all_eleven_frozen_targets) ... ok
+test_analytic_prior_and_odd_order (test_bounds.Bounded.test_analytic_prior_and_odd_order) ... ok
+test_bad_input_shape (test_bounds.Bounded.test_bad_input_shape) ... ok
+test_cross_target_and_tamper (test_bounds.Bounded.test_cross_target_and_tamper) ... ok
+test_default_and_explicit_diagnostics_are_separate (test_bounds.Bounded.test_default_and_explicit_diagnostics_are_separate) ... ok
+test_discontinuous_statistic (test_bounds.Bounded.test_discontinuous_statistic) ... ok
+test_missing_or_malformed_sign_data_refused (test_bounds.Bounded.test_missing_or_malformed_sign_data_refused) ... ok
+test_profile_locked (test_bounds.Bounded.test_profile_locked) ... ok
+test_shifted_solver_results_refuse (test_bounds.Bounded.test_shifted_solver_results_refuse) ... ok
+test_sign_symmetry (test_bounds.Bounded.test_sign_symmetry) ... ok
+test_unobserved_prior (test_bounds.Bounded.test_unobserved_prior) ... ok
+test_unsupported_models_skip_sign_integration (test_bounds.Bounded.test_unsupported_models_skip_sign_integration) ... ok
+test_candidate_schema_and_empty (test_conformance.Conformance.test_candidate_schema_and_empty) ... ok
+test_crop_and_revision_invalidation (test_conformance.Conformance.test_crop_and_revision_invalidation) ... ok
+test_frame_order_scene_reset_and_aging (test_conformance.Conformance.test_frame_order_scene_reset_and_aging) ... ok
+test_gmc_and_reid_admission (test_conformance.Conformance.test_gmc_and_reid_admission) ... ok
+test_inherited_truth_and_duplicate_controls (test_conformance.Conformance.test_inherited_truth_and_duplicate_controls) ... ok
+test_pose_empty_no_fallback_and_no_covariance_invention (test_conformance.Conformance.test_pose_empty_no_fallback_and_no_covariance_invention) ... ok
+test_receipt_replay_and_refusals (test_conformance.Conformance.test_receipt_replay_and_refusals) ... ok
+test_tensor_parity (test_conformance.Conformance.test_tensor_parity) ... ok
+test_typed_empty_and_no_mutable_alias (test_conformance.Conformance.test_typed_empty_and_no_mutable_alias) ... ok
+test_damage_between_verification_and_publication (test_contention.ContentionTests.test_damage_between_verification_and_publication) ... ok
+test_different_payload_same_key (test_contention.ContentionTests.test_different_payload_same_key) ... ok
+test_equal_writers_commit_once (test_contention.ContentionTests.test_equal_writers_commit_once) ... ok
+test_last_slot_is_idempotent (test_contention.ContentionTests.test_last_slot_is_idempotent) ... ok
+test_replay_and_solve_keep_all_integrals_outside_transactions (test_contention.ContentionTests.test_replay_and_solve_keep_all_integrals_outside_transactions) ... ok
+test_rollback_and_retry (test_contention.ContentionTests.test_rollback_and_retry) ... ok
+test_stale_winner_cannot_be_overwritten (test_contention.ContentionTests.test_stale_winner_cannot_be_overwritten) ... ok
+test_unverified_competing_receipt_cannot_be_returned (test_contention.ContentionTests.test_unverified_competing_receipt_cannot_be_returned) ... ok
+test_api_and_version (test_distribution.Distribution.test_api_and_version) ... ok
+test_c2_and_fixture_bytes (test_distribution.Distribution.test_c2_and_fixture_bytes) ... ok
+test_help_before_scientific_imports (test_distribution.Distribution.test_help_before_scientific_imports) ... ok
+test_resource_paths_are_relative_and_scoped (test_distribution.Distribution.test_resource_paths_are_relative_and_scoped) ... ok
+test_active_vs_absent_gp_information (test_dynamic.DynamicStudy.test_active_vs_absent_gp_information) ... ok
+test_candidate_correction_arbitrary_batch (test_dynamic.DynamicStudy.test_candidate_correction_arbitrary_batch) ... ok
+test_caps_and_partition (test_dynamic.DynamicStudy.test_caps_and_partition) ... ok
+test_continuous_reuses_rejection_scores_not_observation_histories (test_dynamic.DynamicStudy.test_continuous_reuses_rejection_scores_not_observation_histories) ... ok
+test_discrete_cache_never_changes_estimate_or_work_budget (test_dynamic.DynamicStudy.test_discrete_cache_never_changes_estimate_or_work_budget) ... ok
+test_exact_parity_all_group_transitions (test_dynamic.DynamicStudy.test_exact_parity_all_group_transitions) ... ok
+test_gp_scale_has_real_effect (test_dynamic.DynamicStudy.test_gp_scale_has_real_effect) ... ok
+test_graph_work_is_accounted_and_unneeded_scores_are_skipped (test_dynamic.DynamicStudy.test_graph_work_is_accounted_and_unneeded_scores_are_skipped) ... ok
+test_kernel_range_psd_and_clock (test_dynamic.DynamicStudy.test_kernel_range_psd_and_clock) ... ok
+test_native_unavailable_fails_closed (test_dynamic.DynamicStudy.test_native_unavailable_fails_closed) ... ok
+test_no_active_operators (test_dynamic.DynamicStudy.test_no_active_operators) ... ok
+test_no_move_and_single_candidate (test_dynamic.DynamicStudy.test_no_move_and_single_candidate) ... ok
+test_predictive_calibration_accounting (test_dynamic.DynamicStudy.test_predictive_calibration_accounting) ... ok
+test_revision_restarts_memory (test_dynamic.DynamicStudy.test_revision_restarts_memory) ... ok
+test_revision_settings_and_source_are_bound (test_dynamic.DynamicStudy.test_revision_settings_and_source_are_bound) ... ok
+test_smc_ess_and_continuous_influence (test_dynamic.DynamicStudy.test_smc_ess_and_continuous_influence) ... ok
+test_soft_sensor_origin_conservation (test_dynamic.DynamicStudy.test_soft_sensor_origin_conservation) ... ok
+test_temporal_and_group_graph (test_dynamic.DynamicStudy.test_temporal_and_group_graph) ... ok
+test_unknown_or_shared_raw_evidence (test_dynamic.DynamicStudy.test_unknown_or_shared_raw_evidence) ... ok
+test_bounded_cache_after_each_epoch (test_dynamic_memory.DynamicMemory.test_bounded_cache_after_each_epoch) ... ok
+test_digest_matches_canonical_array_at_chunk_boundaries (test_dynamic_memory.DynamicMemory.test_digest_matches_canonical_array_at_chunk_boundaries) ... ok
+test_full_record (test_dynamic_memory.DynamicMemory.test_full_record) ... ok
+test_moments_bitwise_match_even_under_cancellation (test_dynamic_memory.DynamicMemory.test_moments_bitwise_match_even_under_cancellation) ... ok
+test_campaign_binding (test_hermite.HermiteProof.test_campaign_binding) ... ok
+test_each_campaign_order (test_hermite.HermiteProof.test_each_campaign_order) ... ok
+test_invalid_budget (test_hermite.HermiteProof.test_invalid_budget) ... ok
+test_mutated_evidence (test_hermite.HermiteProof.test_mutated_evidence) ... ok
+test_small_witnesses (test_hermite.HermiteProof.test_small_witnesses) ... ok
+test_wrong_rule_rejected (test_hermite.HermiteProof.test_wrong_rule_rejected) ... ok
+test_capture_is_opt_in (test_incremental.Incremental.test_capture_is_opt_in) ... ok
+test_checkpoint_bound_to_model_settings_and_implementation (test_incremental.Incremental.test_checkpoint_bound_to_model_settings_and_implementation) ... ok
+test_exact_equivalence_every_boundary (test_incremental.Incremental.test_exact_equivalence_every_boundary) ... ok
+test_missing_or_changed_trusted_anchors_and_prefix_overlap (test_incremental.Incremental.test_missing_or_changed_trusted_anchors_and_prefix_overlap) ... ok
+test_no_prefix_sampling_or_target_evaluations (test_incremental.Incremental.test_no_prefix_sampling_or_target_evaluations) ... ok
+test_reuse_across_suffix_only (test_incremental.Incremental.test_reuse_across_suffix_only) ... ok
+test_structural_validation_after_digest (test_incremental.Incremental.test_structural_validation_after_digest) ... ok
+test_work_budget_is_cumulative (test_incremental.Incremental.test_work_budget_is_cumulative) ... ok
+test_d18_enclosure (test_numerical_portability.NumericalPortability.test_d18_enclosure) ... ok
+test_s8e_decisions (test_numerical_portability.NumericalPortability.test_s8e_decisions) ... ok
+test_tilt_even_on_digest_mismatch (test_numerical_portability.NumericalPortability.test_tilt_even_on_digest_mismatch) ... ok
+test_historical_and_successor_dispositions (test_precision.PrecisionReplay.test_historical_and_successor_dispositions) ... ok
+test_missing_detection_gain_no_longer_escapes (test_precision.PrecisionReplay.test_missing_detection_gain_no_longer_escapes) ... ok
+test_modified_interior_result_refused (test_precision.PrecisionReplay.test_modified_interior_result_refused) ... ok
+test_saved_provenance_fields_bound (test_precision.PrecisionReplay.test_saved_provenance_fields_bound) ... ok
+test_scoped_successor (test_precision.PrecisionReplay.test_scoped_successor) ... ok
+test_unhashed_prior_change_refused (test_precision.PrecisionReplay.test_unhashed_prior_change_refused) ... ok
+test_width_budget_and_shape_refusal (test_precision.PrecisionReplay.test_width_budget_and_shape_refusal) ... ok
+test_all_ten_signatures_never_grant (test_privacy.Intake.test_all_ten_signatures_never_grant) ... ok
+test_changed_evidence (test_privacy.Intake.test_changed_evidence) ... ok
+test_context_substitution (test_privacy.Intake.test_context_substitution) ... ok
+test_decision_tampering (test_privacy.Intake.test_decision_tampering) ... ok
+test_duplicate_json_field (test_privacy.Intake.test_duplicate_json_field) ... ok
+test_original_contract_and_local_posture (test_privacy.Intake.test_original_contract_and_local_posture) ... ok
+test_pins_expiry_and_revocation (test_privacy.Intake.test_pins_expiry_and_revocation) ... ok
+test_role_collapse_and_incomplete_quorum (test_privacy.Intake.test_role_collapse_and_incomplete_quorum) ... ok
+test_unbound_bytes_and_incomplete_claims (test_privacy.Intake.test_unbound_bytes_and_incomplete_claims) ... ok
+test_unknown_and_fail_remain_blocked (test_privacy.Intake.test_unknown_and_fail_remain_blocked) ... ok
+test_domain (test_privacy.IntegerMass.test_domain) ... ok
+test_every_ticket_small_caps (test_privacy.IntegerMass.test_every_ticket_small_caps) ... ok
+test_explicit_probabilities (test_privacy.IntegerMass.test_explicit_probabilities) ... ok
+test_ratios_normalization_and_expected_loss (test_privacy.IntegerMass.test_ratios_normalization_and_expected_loss) ... ok
+test_concurrent_distinct_requests_charge_once (test_privacy.Ledger.test_concurrent_distinct_requests_charge_once) ... ok
+test_concurrent_identical_requests_return_one_receipt (test_privacy.Ledger.test_concurrent_identical_requests_return_one_receipt) ... ok
+test_head_fences_and_rollback (test_privacy.Ledger.test_head_fences_and_rollback) ... ok
+test_invalid_input_and_precommit_failure_no_debit (test_privacy.Ledger.test_invalid_input_and_precommit_failure_no_debit) ... ok
+test_modified_output (test_privacy.Ledger.test_modified_output) ... ok
+test_policy_key_and_reinitialization (test_privacy.Ledger.test_policy_key_and_reinitialization) ... ok
+test_sequence_and_budget (test_privacy.Ledger.test_sequence_and_budget) ... ok
+test_plaintext_comparison_and_leakage (test_privacy.Recall.test_plaintext_comparison_and_leakage) ... ok
+test_anchor_prevents_truncation_and_document_injection (test_runtime_journal.JournalTests.test_anchor_prevents_truncation_and_document_injection) ... ok
+test_certificate_failure_leaves_no_effect_and_key_can_retry (test_runtime_journal.JournalTests.test_certificate_failure_leaves_no_effect_and_key_can_retry) ... ok
+test_concurrent_writers_one_head (test_runtime_journal.JournalTests.test_concurrent_writers_one_head) ... ok
+test_damaged_journal_and_insecure_files_refused (test_runtime_journal.JournalTests.test_damaged_journal_and_insecure_files_refused) ... ok
+test_duplicate_keys_nonfinite_and_oversize_transport_refused (test_runtime_journal.JournalTests.test_duplicate_keys_nonfinite_and_oversize_transport_refused) ... ok
+test_exact_frozen_case_and_unpromoted_diagnostics (test_runtime_journal.JournalTests.test_exact_frozen_case_and_unpromoted_diagnostics) ... ok
+test_fail_closed_certificate_validation (test_runtime_journal.JournalTests.test_fail_closed_certificate_validation) ... ok
+test_idempotent_after_later_revision (test_runtime_journal.JournalTests.test_idempotent_after_later_revision) ... ok
+test_malformed_and_unsupported_commands (test_runtime_journal.JournalTests.test_malformed_and_unsupported_commands) ... ok
+test_real_process_exit_transaction_boundaries (test_runtime_journal.JournalTests.test_real_process_exit_transaction_boundaries) ... ok
+test_rebound_false_certificates_and_results_fail_offline_recomputation (test_runtime_journal.JournalTests.test_rebound_false_certificates_and_results_fail_offline_recomputation) ... ok
+test_revise_withdraw_restore_and_reopen (test_runtime_journal.JournalTests.test_revise_withdraw_restore_and_reopen) ... ok
+test_unavailable_is_not_zero_and_neutral_updates_restore_prior (test_runtime_journal.JournalTests.test_unavailable_is_not_zero_and_neutral_updates_restore_prior) ... ok
+test_unrelated_enclosure_is_never_committed (test_runtime_journal.JournalTests.test_unrelated_enclosure_is_never_committed) ... ok
+test_competing_creators_cannot_overwrite (test_runtime_repair.PublicationTests.test_competing_creators_cannot_overwrite) ... ok
+test_directory_sync_error_after_publication_keeps_complete_genesis (test_runtime_repair.PublicationTests.test_directory_sync_error_after_publication_keeps_complete_genesis) ... ok
+test_exits_on_each_side_of_publication (test_runtime_repair.PublicationTests.test_exits_on_each_side_of_publication) ... ok
+test_incomplete_database_is_never_published (test_runtime_repair.PublicationTests.test_incomplete_database_is_never_published) ... ok
+test_orphan_sidecar_and_existing_symlink_are_preserved (test_runtime_repair.PublicationTests.test_orphan_sidecar_and_existing_symlink_are_preserved) ... ok
+test_u08_cli_and_wsgi_current_match (test_runtime_repair.PublicationTests.test_u08_cli_and_wsgi_current_match) ... ok
+test_u08_reads_are_transactional (test_runtime_repair.PublicationTests.test_u08_reads_are_transactional) ... ok
+test_one_verified_snapshot_per_command_no_stale_cache (test_runtime_repair.SnapshotTests.test_one_verified_snapshot_per_command_no_stale_cache) ... ok
+test_only_supported_positive_event_is_exposed (test_runtime_repair.SnapshotTests.test_only_supported_positive_event_is_exposed) ... ok
+test_unsupported_or_rebound_sign_cannot_enter_journal (test_runtime_repair.SnapshotTests.test_unsupported_or_rebound_sign_cannot_enter_journal) ... ok
+test_calibrated_control_replays (test_science.ClusterProtocol.test_calibrated_control_replays) ... ok
+test_design_and_source_lock (test_science.ClusterProtocol.test_design_and_source_lock) ... ok
+test_exhaustive_native_and_receipt_replay (test_science.ClusterProtocol.test_exhaustive_native_and_receipt_replay) ... ok
+test_full_set_cannot_win_with_perfect_coverage (test_science.ClusterProtocol.test_full_set_cannot_win_with_perfect_coverage) ... ok
+test_partial_extended_duplicate_switched_and_altered_panels_refused (test_science.ClusterProtocol.test_partial_extended_duplicate_switched_and_altered_panels_refused) ... ok
+test_radius_requires_independent_clusters (test_science.ClusterProtocol.test_radius_requires_independent_clusters) ... ok
+test_zero_denominator_uncertainty_is_not_success (test_science.ClusterProtocol.test_zero_denominator_uncertainty_is_not_success) ... ok
+test_alias_and_near_alias_have_distinct_exact_bounds (test_science.FiniteScience.test_alias_and_near_alias_have_distinct_exact_bounds) ... ok
+test_conditioned_terminal_brier_comparison (test_science.FiniteScience.test_conditioned_terminal_brier_comparison) ... ok
+test_exact_or_refuse (test_science.FiniteScience.test_exact_or_refuse) ... ok
+test_independent_slot_marginalization (test_science.FiniteScience.test_independent_slot_marginalization) ... ok
+test_intertwining_intervention_and_observation_refusals (test_science.FiniteScience.test_intertwining_intervention_and_observation_refusals) ... ok
+test_missing_rival_and_bad_history_refuse (test_science.FiniteScience.test_missing_rival_and_bad_history_refuse) ... ok
+test_power_bound_handles_zero_support_and_partial_atom (test_science.FiniteScience.test_power_bound_handles_zero_support_and_partial_atom) ... ok
+test_unavailable_is_neither_empty_nor_censored_zero (test_science.FiniteScience.test_unavailable_is_neither_empty_nor_censored_zero) ... ok
+test_unequal_alias_priors_and_structural_abstention (test_science.FiniteScience.test_unequal_alias_priors_and_structural_abstention) ... ok
+test_matched_controls_and_stress (test_science.MatchedForecastTests.test_matched_controls_and_stress) ... ok
+test_all_cases_have_valid_moments_and_unique_histories (test_selection.FiniteFourEpochReference.test_all_cases_have_valid_moments_and_unique_histories) ... ok
+test_two_epoch_batch_parity_and_invisible_future (test_selection.FiniteFourEpochReference.test_two_epoch_batch_parity_and_invisible_future) ... ok
+test_unsupported_reference_scope (test_selection.FiniteFourEpochReference.test_unsupported_reference_scope) ... ok
+test_budget_changes_route (test_selection.SamplerPolicy.test_budget_changes_route) ... ok
+test_calibration_keeps_worst_case_and_rejects_unpaired_seeds (test_selection.SamplerPolicy.test_calibration_keeps_worst_case_and_rejects_unpaired_seeds) ... ok
+test_full_dispatch_is_reproducible_and_retains_default (test_selection.SamplerPolicy.test_full_dispatch_is_reproducible_and_retains_default) ... ok
+test_invalid_budget (test_selection.SamplerPolicy.test_invalid_budget) ... ok
+test_no_retry_or_downgrade (test_selection.SamplerPolicy.test_no_retry_or_downgrade) ... ok
+test_profile_binding_and_shape (test_selection.SamplerPolicy.test_profile_binding_and_shape) ... ok
+test_unmatched_domains_and_reused_calibration_inputs (test_selection.SamplerPolicy.test_unmatched_domains_and_reused_calibration_inputs) ... ok
+test_trial_accounting (test_selection.SelectionRecord.test_trial_accounting) ... ok
+test_competing_initializer_never_replaces_a_file (test_service_retries.ServiceRetries.test_competing_initializer_never_replaces_a_file) ... ok
+test_concurrent_exact_retries_on_last_slot_append_once (test_service_retries.ServiceRetries.test_concurrent_exact_retries_on_last_slot_append_once) ... ok
+test_exact_retry_recovers_the_original_prefix_after_corrections (test_service_retries.ServiceRetries.test_exact_retry_recovers_the_original_prefix_after_corrections) ... ok
+test_io_failure_before_publication_leaves_room_for_initialization (test_service_retries.ServiceRetries.test_io_failure_before_publication_leaves_room_for_initialization) ... ok
+test_lost_final_ack_in_both_score_modes_and_independent_read (test_service_retries.ServiceRetries.test_lost_final_ack_in_both_score_modes_and_independent_read) ... ok
+test_no_retry_before_full_chain_verification (test_service_retries.ServiceRetries.test_no_retry_before_full_chain_verification) ... ok
+test_process_exit_on_either_side_of_publication (test_service_retries.ServiceRetries.test_process_exit_on_either_side_of_publication) ... ok
+test_reader_keeps_a_consistent_snapshot_across_a_concurrent_commit (test_service_retries.ServiceRetries.test_reader_keeps_a_consistent_snapshot_across_a_concurrent_commit) ... ok
+test_routing_requires_operator_even_for_exact_retry (test_service_retries.ServiceRetries.test_routing_requires_operator_even_for_exact_retry) ... ok
+test_same_revision_different_content_is_never_an_acknowledgement (test_service_retries.ServiceRetries.test_same_revision_different_content_is_never_an_acknowledgement) ... ok
+
+----------------------------------------------------------------------
+Ran 192 tests in 56.378s
+
+OK
+{
+  "scope": "public research subset",
+  "package_files": 1802,
+  "manifest_sha256": "9f10e766dc2d072565305217d5c1eff401d2e93c462e77791f3407f3f2d0bdf9",
+  "release_authorized": false,
+  "modules": [
+    "adaptive",
+    "batch",
+    "boundary_repairs",
+    "bounds",
+    "conformance",
+    "contention",
+    "distribution",
+    "dynamic",
+    "dynamic_memory",
+    "hermite",
+    "incremental",
+    "numerical_portability",
+    "precision",
+    "privacy",
+    "runtime_journal",
+    "runtime_repair",
+    "science",
+    "selection",
+    "service_retries"
+  ],
+  "passed": 192
+}

@@ -1,13 +1,13 @@
 """Optional native GPyTorch / PyG prototypes for isolated worker environments.
 
-These are *real* library entrypoints when installed, never silent torch-only
-substitutes. This host has no native dependencies: no native test is claimed.
-The optional worker code is staged, NOT accepted as native-executed.
+These are real library entrypoints when installed, never silent torch-only
+substitutes. Native execution is assessed for an explicitly recorded environment;
+it does not qualify a trained model, independent worker or scientific claim.
 """
 from __future__ import annotations
 import importlib.util,math
 from .common import Refusal
-from .u06_exact_gp_contract import exact_torch_gp,_rows,_positive
+from .u06_exact_gp_contract import exact_torch_gp,_rows
 from .u06b_u05_bridge import normalized_proposal_from_logits
 from .u05_joint import JointPopulationModel
 
@@ -41,7 +41,7 @@ def native_gpytorch_exact_regression(*,train_points,train_values,query_points,no
             spatial_lengthscale_meters=spatial_lengthscale_meters,
             kernel_variance=kernel_variance, prior_mean=prior_mean, data_role=data_role)
     except Refusal as exc:
-        if not isinstance(exc.__cause__, ImportError):
+        if not isinstance(exc.__cause__, (ImportError, OSError)):
             raise
         raise Refusal('U06B GPyTorch reference environment missing') from exc
     except (ImportError, OSError) as exc:
@@ -57,7 +57,11 @@ def native_gpytorch_exact_regression(*,train_points,train_values,query_points,no
     q=torch.tensor(_rows(query_points,'queries'),dtype=torch.float64,device='cpu')
     y=torch.tensor(train_values,dtype=torch.float64,device='cpu')
     nv=torch.tensor(noise_variances,dtype=torch.float64,device='cpu')
-    lik=gpytorch.likelihoods.FixedNoiseGaussianLikelihood(noise=nv,learn_additional_noise=False)
+    # These are supplied measurement variances, not trainable regularizers.
+    # GPyTorch otherwise raises small double variances to 1e-6 silently apart
+    # from a warning, which changes the conditioned model.
+    with gpytorch.settings.min_fixed_noise(double_value=0.):
+        lik=gpytorch.likelihoods.FixedNoiseGaussianLikelihood(noise=nv,learn_additional_noise=False)
     class Model(gpytorch.models.ExactGP):
         def __init__(self,xx,yy,likelihood):
             super().__init__(xx,yy,likelihood)
@@ -66,18 +70,35 @@ def native_gpytorch_exact_regression(*,train_points,train_values,query_points,no
                 gpytorch.kernels.RBFKernel(ard_num_dims=3))
         def forward(self,xx):
             return gpytorch.distributions.MultivariateNormal(self.mean_module(xx),self.covar_module(xx))
-    model=Model(x,y,lik).double()
-    model.mean_module.initialize(constant=float(prior_mean))
-    model.covar_module.initialize(outputscale=float(kernel_variance))
+    with torch.device('cpu'):
+        model=Model(x,y,lik).to(dtype=torch.float64,device='cpu')
+    # Passing Python floats lets library setters construct default-dtype
+    # tensors first. Preserve the represented binary64 hyperparameters.
+    model.mean_module.initialize(constant=torch.tensor(prior_mean,dtype=torch.float64,device='cpu'))
+    model.covar_module.initialize(outputscale=torch.tensor(kernel_variance,dtype=torch.float64,device='cpu'))
     model.covar_module.base_kernel.initialize(lengthscale=torch.tensor([
         float(time_lengthscale_seconds),float(spatial_lengthscale_meters),
-        float(spatial_lengthscale_meters)],dtype=torch.float64))
+        float(spatial_lengthscale_meters)],dtype=torch.float64,device='cpu'))
     model.eval();lik.eval()
     try:
         with torch.no_grad(),gpytorch.settings.fast_pred_var(False):
             dist=model(q)
-            mean=[float(a) for a in dist.mean.tolist()]
-            cov=dist.covariance_matrix.tolist()
+            native_mean=dist.mean
+            native_cov=dist.covariance_matrix
+            size=len(q)
+            if (tuple(native_mean.shape)!=(size,) or tuple(native_cov.shape)!=(size,size)
+                    or not bool(torch.all(torch.isfinite(native_mean)))
+                    or not bool(torch.all(torch.isfinite(native_cov)))):
+                raise Refusal('U06B invalid native GP moment shape or value')
+            eigenvalues=torch.linalg.eigvalsh((native_cov+native_cov.T)/2)
+            if (not torch.allclose(native_cov,native_cov.T,rtol=0.,atol=1e-12)
+                    or not bool(torch.all(torch.isfinite(eigenvalues)))
+                    or float(eigenvalues.min()) < -1e-9):
+                raise Refusal('U06B invalid native GP covariance')
+            mean=native_mean.tolist()
+            cov=native_cov.tolist()
+    except Refusal:
+        raise
     except Exception as exc:
         raise Refusal('U06B GPyTorch native evaluation failed') from exc
     refm=baseline['posterior_mean'];refc=baseline['posterior_covariance']
@@ -124,7 +145,7 @@ def native_pyg_logits(model,worlds,*,seed=17,allow_untrained_research=False):
     An untrained deterministic network is for research parity only. It is
     never admitted as a trained, calibrated, or independent native worker.
     """
-    if not allow_untrained_research:raise Refusal('U06B untrained graph proposals are research only')
+    if allow_untrained_research is not True:raise Refusal('U06B untrained graph proposals are research only')
     if type(seed) is not int or seed<0 or seed>2**32-1:raise Refusal('U06B graph seed')
     if not isinstance(worlds,(tuple,list)) or not 1<=len(worlds)<=2000:
         raise Refusal('U06B graph support')
@@ -137,18 +158,23 @@ def native_pyg_logits(model,worlds,*,seed=17,allow_untrained_research=False):
         from torch_geometric.nn import GCNConv, global_mean_pool
     except (ImportError, OSError) as exc:
         raise Refusal('U06B native PyG environment missing') from exc
-    torch.manual_seed(seed)
     data=[]
     for nodes,edges in specs:
-        data.append(Data(x=torch.tensor(nodes,dtype=torch.float32),
-                         edge_index=torch.tensor(edges,dtype=torch.long).T.contiguous()))
+        data.append(Data(x=torch.tensor(nodes,dtype=torch.float32,device='cpu'),
+                         edge_index=torch.tensor(edges,dtype=torch.long,device='cpu').T.contiguous()))
     batch=Batch.from_data_list(data)
-    torch.manual_seed(seed)
-    layer1=GCNConv(6,12);layer2=GCNConv(12,1)
-    with torch.no_grad():
-        h=torch.relu(layer1(batch.x,batch.edge_index))
-        output=layer2(h,batch.edge_index)
-        logit=global_mean_pool(output,batch.batch).flatten().tolist()
+    # Isolated research workers must not reseed their caller or any GPU device.
+    # fork_rng restores the CPU stream on both success and exceptional exit.
+    with torch.random.fork_rng(devices=[]),torch.device('cpu'),torch.no_grad():
+        torch.random.default_generator.manual_seed(seed)
+        layer1=GCNConv(6,12).to(dtype=torch.float32,device='cpu')
+        layer2=GCNConv(12,1).to(dtype=torch.float32,device='cpu')
+        try:
+            h=torch.relu(layer1(batch.x,batch.edge_index))
+            output=layer2(h,batch.edge_index)
+            logit=global_mean_pool(output,batch.batch).flatten().tolist()
+        except RuntimeError as exc:
+            raise Refusal('U06B native graph evaluation failed') from exc
     if len(logit)!=len(worlds) or not all(math.isfinite(float(z)) for z in logit):
         raise Refusal('U06B invalid native graph logits')
     return {'schema':'U06B_NATIVE_PYG_UNTRAINED_GRAPH_SCORES_V1',

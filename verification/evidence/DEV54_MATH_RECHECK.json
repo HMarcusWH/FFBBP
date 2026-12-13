@@ -1,0 +1,219 @@
+{
+  "additional_controls": [
+    {
+      "argv": [
+        "$PYTHON",
+        "-I",
+        "-B",
+        "verification/diagnostics/test_archive49.py"
+      ],
+      "failed": 0,
+      "passed": 5,
+      "python": "3.12.16",
+      "scope": "Disposable Git bundles and synthetic archive/parser fixtures; deliberate corrupt-copy fallback retained.",
+      "skipped": 0
+    },
+    {
+      "argv": [
+        "$PYTHON",
+        "-I",
+        "-B",
+        "verification/diagnostics/test_review50.py"
+      ],
+      "failed": 0,
+      "passed": 13,
+      "python": "3.12.16",
+      "scope": "Statement inventory and review tooling controls.",
+      "skipped": 0
+    },
+    {
+      "argv": [
+        "$PYTHON",
+        "-I",
+        "-B",
+        "verification/extensions/check.py"
+      ],
+      "failed": 0,
+      "passed": 11,
+      "python": "3.12.16",
+      "scope": "Exact extension examples and source/report identity only; Lean compilation was not requested.",
+      "skipped": 0
+    },
+    {
+      "argv": [
+        "$PYTHON",
+        "-I",
+        "-B",
+        "verification/diagnostics/optimize51.py"
+      ],
+      "exit_code": 0,
+      "python": "3.12.16",
+      "result": {
+        "admitted": false,
+        "baseline": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+        "candidate_bytes": 7947,
+        "candidate_sha256": "94ef703f84e9b25d8d40856c27aac7041a311d21687000521a92cd6db438816f",
+        "module": "FFBBP.SamplingArithmetic",
+        "native": null,
+        "original_bytes": 75895,
+        "original_sha256": "92971edde846884d43149af895c3bf3a2656ddd681bff8c61b34f806fef12437",
+        "replaced_bodies": [
+          "empiricalMeanCollect",
+          "empiricalVarianceCollect",
+          "empiricalVarianceRegroup",
+          "fairVarianceCross",
+          "firstStepCollect",
+          "firstStepExpand",
+          "rawSumExpansion",
+          "varianceStepCollect",
+          "varianceStepExpand",
+          "varianceSumExpansion"
+        ],
+        "source_reduction": 0.8952895447657948,
+        "unchanged_public_statements": [
+          "exactDifference",
+          "squareSum",
+          "rawSumExpansion",
+          "varianceSumExpansion",
+          "firstStepExpand",
+          "firstStepCollect",
+          "varianceStepExpand",
+          "varianceStepCollect",
+          "empiricalVarianceRegroup",
+          "empiricalVarianceCollect",
+          "empiricalMeanCollect",
+          "fairVarianceCross",
+          "fairMeanCross"
+        ]
+      },
+      "scope": "Static sampling-proof comparison only."
+    }
+  ],
+  "baseline_commit": "00dd28cdaa278ef1e995b5d5fbd971af6a27081a",
+  "boundaries": {
+    "accepted_lean_source_changes": false,
+    "candidate_proofs_admitted": false,
+    "fresh_native_lean_compilation": false,
+    "frozen_rc1_changes": false,
+    "independent_acceptances_added": 0,
+    "release_authorized": false
+  },
+  "date": "2026-12-13",
+  "logs": {
+    "archive-controls": {
+      "bytes": 280,
+      "original_stdout_stderr_sha256": "02a524c7222989a0e642b08c78babf4955f837d85049c9ca215b72c4a4bcdaba",
+      "path": "verification/evidence/dev54_math_checks/archive-controls.log",
+      "sha256": "e65b6b3186f3a79b6ebb2e53bb9056eb5f650110141f62cba865ef80d3b3e0c1",
+      "temporary_paths_sanitized": true
+    },
+    "extension-examples": {
+      "bytes": 1164,
+      "original_stdout_stderr_sha256": "421cd0fe49dfe371f543c85fa67daeb840e8d3698ada018f9caab1b7b741fd12",
+      "path": "verification/evidence/dev54_math_checks/extension-examples.log",
+      "sha256": "421cd0fe49dfe371f543c85fa67daeb840e8d3698ada018f9caab1b7b741fd12",
+      "temporary_paths_sanitized": false
+    },
+    "mathematics-offline": {
+      "bytes": 3692,
+      "original_stdout_stderr_sha256": "5fcf75d86722d22aafa19bf5c31de06d7481b951402c673426deb7dd6e42e5bc",
+      "path": "verification/evidence/dev54_math_checks/mathematics-offline.log",
+      "sha256": "5fcf75d86722d22aafa19bf5c31de06d7481b951402c673426deb7dd6e42e5bc",
+      "temporary_paths_sanitized": false
+    },
+    "review-controls": {
+      "bytes": 112,
+      "original_stdout_stderr_sha256": "2930a2aa2b2f54fecf4ad8423999c905a4409fa06f699ef3b6ec3e9a8f81bf0f",
+      "path": "verification/evidence/dev54_math_checks/review-controls.log",
+      "sha256": "2930a2aa2b2f54fecf4ad8423999c905a4409fa06f699ef3b6ec3e9a8f81bf0f",
+      "temporary_paths_sanitized": false
+    },
+    "sampling-static": {
+      "bytes": 1078,
+      "original_stdout_stderr_sha256": "48205aab111a23188b494b9d3798d16d669eb531a88f213514d879183572957b",
+      "path": "verification/evidence/dev54_math_checks/sampling-static.log",
+      "sha256": "48205aab111a23188b494b9d3798d16d669eb531a88f213514d879183572957b",
+      "temporary_paths_sanitized": false
+    }
+  },
+  "offline": {
+    "command": "bash verification/diagnostics/verify_mathematics.sh",
+    "cwd": "repository root",
+    "example_checks": 145,
+    "exit_code": 0,
+    "interpreter_version": "not emitted in the original offline log",
+    "observed_pinned_input_result": {
+      "analytical": "266e63fba4c32ea33d66b65f38299153a802cd54",
+      "fresh_native_run": false,
+      "independent_review": false,
+      "lake_packages": 9,
+      "live_inputs_match": true,
+      "python": {
+        "abstract_counterexamples": 126,
+        "finite_evidence_checks": 5,
+        "measure_residual_checks": 2,
+        "real_residual_checks": 3,
+        "residual_finite_checks": 3,
+        "strong_law_residual_checks": 3,
+        "structural_correspondence_checks": 3
+      },
+      "rc1_files": 19,
+      "release_authorized": false,
+      "review_baseline": "50e147745d674a4ba5f95a2a1259ed15ccfc836d",
+      "scope": "PINNED_GIT_INPUTS",
+      "source_license_records": 13,
+      "statement_rows": 51,
+      "strict": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+      "strict_source_zip": "008443947281eaadf4706ca844fa2cbcf8c23e9373a59c4c3e54cacef354c76f"
+    },
+    "original_six_captures_rechecked_by_this_run": false,
+    "skip": {
+      "reason": "six original captures required",
+      "test": "Inputs.test_archive_and_native_parsers"
+    },
+    "verifier_tests_discovered": 33,
+    "verifier_tests_failed": 0,
+    "verifier_tests_passed": 32,
+    "verifier_tests_skipped": 1
+  },
+  "schema": "FFBBP_DEV54_MATHEMATICAL_SCOPE_RECHECK_V1",
+  "source_inputs": {
+    "verification/diagnostics/archive49.py": {
+      "bytes": 6780,
+      "sha256": "3fd9cc197c115581a378f157cb77728c48170e09a5a9a9c5a8109d589c1a38bd"
+    },
+    "verification/diagnostics/check_batch12_47.py": {
+      "bytes": 30766,
+      "sha256": "e5a8394d8adbdc8fabb2dc277541da35f8d6fca3439249c21e101b8c6b304876"
+    },
+    "verification/diagnostics/check_review50.py": {
+      "bytes": 18291,
+      "sha256": "4670548c217111ad3ebd40c9b39249b35b1187a2a4a5a346893c3e522b70fd9a"
+    },
+    "verification/diagnostics/optimize51.py": {
+      "bytes": 9987,
+      "sha256": "8a330c96a4b269ed632aca9f9f90b73ea7cb8fa4552bd4503e544ab9e3fbe496"
+    },
+    "verification/diagnostics/test_archive49.py": {
+      "bytes": 5699,
+      "sha256": "ccaf26afe9904a92211745ad3f00140544ed5eaefe198ef2f58b98bf94a2666b"
+    },
+    "verification/diagnostics/test_batch12_47.py": {
+      "bytes": 21069,
+      "sha256": "1c7b2038523d64c2f0e9340881608cca95e922c3266c028d93554fdb44ccebfa"
+    },
+    "verification/diagnostics/test_review50.py": {
+      "bytes": 13457,
+      "sha256": "801333d7019ce0a0383ef0bc6ce63634277ea4ce9b374c06d4b1794dd36cd40b"
+    },
+    "verification/diagnostics/verify_mathematics.sh": {
+      "bytes": 1209,
+      "sha256": "c367df9386a3f3aca8c671ac3f15153ae66ce0f97fe5dbb9eae926879bfd1971"
+    },
+    "verification/extensions/check.py": {
+      "bytes": 9747,
+      "sha256": "06bfbadf56176e0632e6a1590ae1cfb21b1b9df8a35de03b6d11b1286b5e2fb7"
+    }
+  },
+  "status": "PASS_AVAILABLE_OFFLINE_CHECKS_WITH_ONE_EXPLICIT_ARCHIVE_SKIP"
+}

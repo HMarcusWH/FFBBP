@@ -1,0 +1,38 @@
+{
+  "baseline": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+  "module": "FFBBP.SamplingArithmetic",
+  "original_sha256": "92971edde846884d43149af895c3bf3a2656ddd681bff8c61b34f806fef12437",
+  "candidate_sha256": "94ef703f84e9b25d8d40856c27aac7041a311d21687000521a92cd6db438816f",
+  "original_bytes": 75895,
+  "candidate_bytes": 7947,
+  "source_reduction": 0.8952895447657948,
+  "unchanged_public_statements": [
+    "exactDifference",
+    "squareSum",
+    "rawSumExpansion",
+    "varianceSumExpansion",
+    "firstStepExpand",
+    "firstStepCollect",
+    "varianceStepExpand",
+    "varianceStepCollect",
+    "empiricalVarianceRegroup",
+    "empiricalVarianceCollect",
+    "empiricalMeanCollect",
+    "fairVarianceCross",
+    "fairMeanCross"
+  ],
+  "replaced_bodies": [
+    "empiricalMeanCollect",
+    "empiricalVarianceCollect",
+    "empiricalVarianceRegroup",
+    "fairVarianceCross",
+    "firstStepCollect",
+    "firstStepExpand",
+    "rawSumExpansion",
+    "varianceStepCollect",
+    "varianceStepExpand",
+    "varianceSumExpansion"
+  ],
+  "native": null,
+  "admitted": false
+}

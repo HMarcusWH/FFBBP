@@ -1,4 +1,4 @@
-# Build frontend and backend used for the private wheel.
+# Pinned frontend and backend used for reproducible research distributions.
 packaging==26.4
 pip==26.2.2
 setuptools==84.2.1

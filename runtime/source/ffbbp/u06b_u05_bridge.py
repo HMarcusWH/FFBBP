@@ -32,7 +32,8 @@ def normalized_proposal_from_logits(logits, *, uniform_floor=0.05):
     if total<=0:raise Refusal('U06B proposal normalization')
     n=len(z);floor=float(uniform_floor)
     q=[(1.-floor)*v/total+floor/n for v in z]
-    return [v/math.fsum(q) for v in q]
+    normalizer=math.fsum(q)
+    return [v/normalizer for v in q]
 
 
 def finite_b016_joint_proposal(model:JointPopulationModel, epoch:JointEpoch,

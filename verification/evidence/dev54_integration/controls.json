@@ -1,0 +1,55 @@
+{
+  "release_authorized": false,
+  "rows": [
+    {
+      "exit": 0,
+      "log": "test_dev54_finite_bounds.log",
+      "log_sha256": "a53e38392da0b32f18d4e4fcf3839ff3fd188624e045f60560d48475cc0a2c56",
+      "passed": 26,
+      "source_sha256": "2bf4a47054fa7c1681773cab5b9f56efaa26efa2a7972eaf73e0c77d7b9bdc0c",
+      "test_file": "runtime/tests/test_dev54_finite_bounds.py"
+    },
+    {
+      "exit": 0,
+      "log": "test_dev54_math_replay.log",
+      "log_sha256": "6ad8a6cd02c9d44b0d0795310dc31547fd2226240630a644c8f7f623133ba1ff",
+      "passed": 6,
+      "source_sha256": "656dda2808dfa7934b9ece42c6f05d34a88d2295cf7b04ec63de0c2971cde29a",
+      "test_file": "verification/diagnostics/test_dev54_math_replay.py"
+    },
+    {
+      "exit": 0,
+      "log": "test_dev54_epoch_outputs.log",
+      "log_sha256": "899e27650afdd1eabbbace6c6e2544ecf90c24f31031bb91f30cd003d9cd4cc5",
+      "passed": 6,
+      "source_sha256": "588fc861603dd0bb67749a35782d245d087e2c2aad45bc82f5177ac98f1a83ad",
+      "test_file": "verification/diagnostics/test_dev54_epoch_outputs.py"
+    },
+    {
+      "exit": 0,
+      "log": "test_dev54_worker_profile.log",
+      "log_sha256": "7bf86b3aa6415b73d9a93226e7888dbffe3c62273b90622070ccb484addaeaf0",
+      "passed": 2,
+      "source_sha256": "6e2ca245e28a880e944e636c616901adf386ffe10376e5c142b9427c0e85244f",
+      "test_file": "verification/diagnostics/test_dev54_worker_profile.py"
+    },
+    {
+      "exit": 0,
+      "log": "test_dev54_regression.log",
+      "log_sha256": "1b3968eca0327d47e105a685b6d493f4c6f985a66797feece1db42e4f8e75bad",
+      "passed": 13,
+      "source_sha256": "cf6a5912c1e995d94832ed9dc1346af60326d444b0522060b181f25b1b105acd",
+      "test_file": "verification/diagnostics/test_dev54_regression.py"
+    },
+    {
+      "exit": 0,
+      "log": "test_dev54_distribution.log",
+      "log_sha256": "bca0cfcbf1a2dcdfc8736d6e37aa5fbd913ed04e97a7f719829891c4b46358d3",
+      "passed": 12,
+      "source_sha256": "e7b6b86321b255318d65637eb5ce519781049aec7a1f6229ec698c63aa59fa8e",
+      "test_file": "verification/diagnostics/test_dev54_distribution.py"
+    }
+  ],
+  "schema": "FFBBP_DEV54_CONTROL_EXECUTION_V1",
+  "total_passed": 65
+}

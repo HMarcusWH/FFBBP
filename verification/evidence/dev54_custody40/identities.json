@@ -1,0 +1,202 @@
+[
+  {
+    "frozen_identity_sha256": "6aaac042a9214af88b7f0f40837e901097d4197be51b76bc2910e7ead1799d84",
+    "identity": "r93_overlay.tests.test_r93_custody::test_bad_ed25519_signature",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "992ba9ab7ffea4535aaa4d95f94c3964995bf00347c01939694e1d04924161ac",
+    "identity": "r93_overlay.tests.test_r93_custody::test_broken_attestation_link",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "cf33481103fa9f025e7bebfd253ea484849fcfbd2e5018c9570f8c22471460cd",
+    "identity": "r93_overlay.tests.test_r93_custody::test_changed_protocol_byte_refused",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "5929762bfd6b8a022b638e7f0d97d05e6097166d544db240d78eb5b27497c624",
+    "identity": "r93_overlay.tests.test_r93_custody::test_cli_rejects_missing_external_pin",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "ad44c05a87361accf1e785d0dd53ce0a22fc7d788de1a2ac2b8943d4da2b13ff",
+    "identity": "r93_overlay.tests.test_r93_custody::test_corrupt_event_hash",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "1cb429bc2236084d201bfc4c2c04ebcfee128f1382cce62efe3605ca538daa4f",
+    "identity": "r93_overlay.tests.test_r93_custody::test_duplicate_signer",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "a6f90ef1411baffd9953ea4275b1693af1a5f8ba77a301560392670c43520c13",
+    "identity": "r93_overlay.tests.test_r93_custody::test_forged_horizon",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "b7698ade01ed668483a24f1dfe268d76c6cbf7d7a5ce528edeb7cd80c7d6c54f",
+    "identity": "r93_overlay.tests.test_r93_custody::test_forged_local_head",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "b1f81ecf69e954fe13ec8a1311a9bb53c37cc5c069bf7b090eb69d40e49f010f",
+    "identity": "r93_overlay.tests.test_r93_custody::test_forged_release",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "2f6586c011167a9619fe06a00841e77bebce747648bf70a94b866bdb86637ad2",
+    "identity": "r93_overlay.tests.test_r93_custody::test_high_only_censored_zero_high_is_not_empty",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "a70e2762d713542810a5d0c36f07da045c4ccb4403ec27d3cc69d7b29ccbeae5",
+    "identity": "r93_overlay.tests.test_r93_custody::test_malformed_json_duplicate_key",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "847aa449ac2ac67b34dd8cdb6c92e26b40d4e51865ba1942d51f5e76c4d0922f",
+    "identity": "r93_overlay.tests.test_r93_custody::test_malformed_signature_base64",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "b184efa74f693cbb2836460cab6ee15fd57f56b81d489caa4a7b04a2b755ae8c",
+    "identity": "r93_overlay.tests.test_r93_custody::test_missing_required_payload_field",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "859cb67a52504fd6207c3b59789538a5e66f24b2b4989e2801e8fe2eb3a96d9b",
+    "identity": "r93_overlay.tests.test_r93_custody::test_missing_signer",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "cf8a4e7d72d405a317a7f29c29eac4553bcacb2d62533b6b536c495ba2efec6d",
+    "identity": "r93_overlay.tests.test_r93_custody::test_missing_source_protocol_file_refused",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "541ac6d5e96128ffecdce1985daebefa85b9926c09a8d13a2d128d86b844aefb",
+    "identity": "r93_overlay.tests.test_r93_custody::test_multiple_processes_validate_same_external_pin",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "d475975c4c43133e5871d44439b337da693f5d2a514fc23b717df1278d68f27c",
+    "identity": "r93_overlay.tests.test_r93_custody::test_no_external_roster_pin",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "9b4f86dc91ab95aeafe133a8dfc8a5183ccb575e66ed9e63a11f216610aba5ff",
+    "identity": "r93_overlay.tests.test_r93_custody::test_no_keys_or_signing_in_runtime",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "603ac41f1361f16039fd725917ef80404d564e07a342cacd6743a6683a5d07f7",
+    "identity": "r93_overlay.tests.test_r93_custody::test_no_previous_consumer_pin",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "8090c06418a9cfa547d4922507e15fe229a7f5b0eaab113bfd147f69b1279566",
+    "identity": "r93_overlay.tests.test_r93_custody::test_nonadvancing_signed_current",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "95b1a6345bce77da45f3fb2b36f6bf514559bf9087c3f5b645af59515ded7948",
+    "identity": "r93_overlay.tests.test_r93_custody::test_noncomparable_fork_refused",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "4e9bdb3b4bc6d348161c322631f752e66dd3720bf12f9dfcfdd180e953b3acbe",
+    "identity": "r93_overlay.tests.test_r93_custody::test_nonprivate_file",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "cdc039d0d7611d83b07071be3a5e0b03a57bfecd1dcb5a43661c89b1dc2dca84",
+    "identity": "r93_overlay.tests.test_r93_custody::test_nonprivate_parent",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "370bf77983bfe7ce375d758345d7b22910572b243007d7b78300b63be1356e2f",
+    "identity": "r93_overlay.tests.test_r93_custody::test_policy_pinned_and_source_unmodified",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "4f0237df379d85bbc4dbb1b7a5607f3ff9002492b3347e16848b60b5b2308b7a",
+    "identity": "r93_overlay.tests.test_r93_custody::test_prior_signed_parent_fork_fails_ancestry",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "0f5c5f20b15cf4012ff45c89742a6e346e7fef70d12d9d525c12bf5fdf398c98",
+    "identity": "r93_overlay.tests.test_r93_custody::test_readonly_verifier_does_not_mutate_database",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "05bf87ac0c420dc86d79f19bb4b46537273d753c873e31600fe25a37d808baac",
+    "identity": "r93_overlay.tests.test_r93_custody::test_rollback_of_journal_only",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "2a8e9318ee986b6f643a281e50fc0b593152b77baa5a4c1c713f9e996d594758",
+    "identity": "r93_overlay.tests.test_r93_custody::test_roster_duplicate_domain",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "099dc96fd770900e2cefba109076a71ae05093e1b59804a3a063641dc4614ab1",
+    "identity": "r93_overlay.tests.test_r93_custody::test_roster_duplicate_key",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "ec99e8b953aeda5634b2ace2bb4b6daa82fcc35fcf9e21bd85ca23dbce41816f",
+    "identity": "r93_overlay.tests.test_r93_custody::test_same_envelope_no_equivocation",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "57fec4f08963231fa65c75bab1209352f9410edfe39ebf12220900c2864d5e04",
+    "identity": "r93_overlay.tests.test_r93_custody::test_signed_equivocation_detection",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "3b98e9c0143ea8a56a533202462e941830d53b4d10a1b908688e5e4fc4dc902a",
+    "identity": "r93_overlay.tests.test_r93_custody::test_signed_genesis_not_synthetic",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "0ae90618c1a2f2e6dd5ebc9fcd62585182bd5f885039492a1002dd0e3ef316c1",
+    "identity": "r93_overlay.tests.test_r93_custody::test_signed_prior_nonancestor_refused",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "e2f7bb58b9c2361fa00f7478ac0f4dcd27206727f6dd2ac8a93e3928a2198308",
+    "identity": "r93_overlay.tests.test_r93_custody::test_symlink_to_journal",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "2130bd945795cad19a5b8ba234e3dd64f5db0b25e75512c1ad578fd0fd3a7944",
+    "identity": "r93_overlay.tests.test_r93_custody::test_valid_repeated_checkpoints_with_ancestral_head",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "b7a3a79b902760ae2a5a044e5fc6c84f0e847e3fa276862da1dbc94ce77b80ab",
+    "identity": "r93_overlay.tests.test_r93_custody::test_valid_two_custodians_and_pinned_ancestry",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "9de7f93ce5a5f8e914ba7e2d1699f27a07dd21a9d70bc5810189d2ac163c248d",
+    "identity": "r93_overlay.tests.test_r93_custody::test_wrong_checkpoint_index",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "063875abe0f81d705352f549a4f7630a2150d8ae5154ffa65a3a9e5e1253fbb0",
+    "identity": "r93_overlay.tests.test_r93_custody::test_wrong_checkpoint_signature",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "10335ec0a5c8df63047c57f62d530cb042a4f87706ff427b0ebb9c0e6e0474ae",
+    "identity": "r93_overlay.tests.test_r93_custody::test_wrong_profile",
+    "outcome": "passed"
+  },
+  {
+    "frozen_identity_sha256": "6e3ae416cc1a5a680cf9c89412e812ad9cf0eb9d39e1a5ab43e32e46b71c3025",
+    "identity": "r93_overlay.tests.test_r93_custody::test_wrong_source_scope",
+    "outcome": "passed"
+  }
+]

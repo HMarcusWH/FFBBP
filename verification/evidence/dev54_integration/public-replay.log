@@ -1,0 +1,41 @@
+Recomputing hermite
+Recomputing precision
+Recomputing runtime_demo
+Recomputing bounds
+Recomputing science_receipt
+Recomputing dynamic
+Recomputing conformance
+{
+  "scope": "public research subset",
+  "package_files": 1802,
+  "manifest_sha256": "9f10e766dc2d072565305217d5c1eff401d2e93c462e77791f3407f3f2d0bdf9",
+  "release_authorized": false,
+  "recomputed": [
+    "hermite",
+    "precision",
+    "runtime_demo",
+    "bounds",
+    "science_receipt",
+    "dynamic",
+    "conformance"
+  ],
+  "canonical_sha256": {
+    "hermite": "33490804f0efab1ec321a7f27cbe31fe38db0d4dcf2e174187795ce2bb6e0fd2",
+    "precision": "c3be519e8f6d86c4c5b2a38a2008535d50d793982ebcd5398b9beaa9ab42b983",
+    "runtime_demo": "4267e0d0b8f388a11c3a3d71a5e6766211f7e9f293b15c10eba2da0a503d7f29",
+    "bounds": "fc8e16f9f40ffbce280929877d314e18b5ac5ce5a73eb2c842a3a41368bb3dc4",
+    "science_receipt": "d7b376b7a366fc3ba4d98367ad5f467f8a961d647a7e912152cd4a5da3602a81",
+    "dynamic": "f3fa4e89749b27825b0e5984f812d5d7dba33acd0b4232c4ab03f0c2dc491727",
+    "conformance": "bbcd4374bf1a010d23b7fa23bd7fb1bb196f62a7c57dbb05bf04bfbc8aa0577a"
+  },
+  "programme_rebuilt_in_memory": false,
+  "record_paths": {
+    "hermite": "records/hermite.json",
+    "precision": "records/precision.json",
+    "runtime_demo": "records/dev53/runtime_demo.json",
+    "bounds": "records/dev53/bounds.json",
+    "science_receipt": "records/science_receipt.json",
+    "dynamic": "records/dynamic.json",
+    "conformance": "records/conformance.json"
+  }
+}

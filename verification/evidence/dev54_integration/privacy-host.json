@@ -1,0 +1,10 @@
+{
+  "scope": "public research subset",
+  "package_files": 1802,
+  "manifest_sha256": "9f10e766dc2d072565305217d5c1eff401d2e93c462e77791f3407f3f2d0bdf9",
+  "release_authorized": false,
+  "observed_mount": "NO_VERIFIED_CGROUP2_MOUNT",
+  "recorded_mount": "NO_VERIFIED_CGROUP2_MOUNT",
+  "exact_privacy_replay": true,
+  "audit_sha256": "dabfa1190dc0eaae1e947fdc499e7ace2000b75b962724c4e4b29f98c8e7ed85"
+}

@@ -1,0 +1,46 @@
+test_invalid_weights_still_refused (test_owner_repairs.Arithmetic.test_invalid_weights_still_refused) ... ok
+test_joint_evaluates_each_factor_once (test_owner_repairs.Arithmetic.test_joint_evaluates_each_factor_once) ... ok
+test_normalization_handles_overflow_without_mutation (test_owner_repairs.Arithmetic.test_normalization_handles_overflow_without_mutation) ... ok
+test_prior_identity_and_small_displacements (test_owner_repairs.Arithmetic.test_prior_identity_and_small_displacements) ... ok
+test_timeout_is_a_positive_finite_number (test_owner_repairs.Arithmetic.test_timeout_is_a_positive_finite_number) ... ok
+test_all_bounds_numerics_preserved (test_owner_repairs.Owners.test_all_bounds_numerics_preserved) ... ok
+test_durable_owner_refuses_a_different_implementation (test_owner_repairs.Owners.test_durable_owner_refuses_a_different_implementation) ... ok
+test_journal_owner_changes_without_rewriting_results (test_owner_repairs.Owners.test_journal_owner_changes_without_rewriting_results) ... ok
+test_revision_admission_is_identical_and_atomic (test_owner_repairs.Owners.test_revision_admission_is_identical_and_atomic) ... ok
+test_cox_rejects_invalid_covariances (test_probability_edges.ProbabilityEdges.test_cox_rejects_invalid_covariances) ... ok
+test_cox_singular_covariance_and_zero_effort (test_probability_edges.ProbabilityEdges.test_cox_singular_covariance_and_zero_effort) ... ok
+test_geometric_tail_and_underflow (test_probability_edges.ProbabilityEdges.test_geometric_tail_and_underflow) ... ok
+test_integrated_negative_binomial_tail (test_probability_edges.ProbabilityEdges.test_integrated_negative_binomial_tail) ... ok
+test_integrated_t5_interval (test_probability_edges.ProbabilityEdges.test_integrated_t5_interval) ... ok
+test_narrow_cauchy_intervals_across_locations_and_scales (test_probability_edges.ProbabilityEdges.test_narrow_cauchy_intervals_across_locations_and_scales) ... ok
+test_small_scalar_probabilities (test_probability_edges.ProbabilityEdges.test_small_scalar_probabilities) ... ok
+test_absolute_cwd_publication_preserves_competing_file_and_rolls_back (test_cli_outputs.CliOutputs.test_absolute_cwd_publication_preserves_competing_file_and_rolls_back) ... ok
+test_concurrent_nonempty_destination_is_preserved (test_cli_outputs.CliOutputs.test_concurrent_nonempty_destination_is_preserved) ... ok
+test_demo_and_infer_in_new_and_existing_empty_directories (test_cli_outputs.CliOutputs.test_demo_and_infer_in_new_and_existing_empty_directories) ... ok
+test_demo_and_infer_preserve_working_directory (test_cli_outputs.CliOutputs.test_demo_and_infer_preserve_working_directory) ... ok
+test_failed_last_write_publishes_nothing_and_cleans_staging (test_cli_outputs.CliOutputs.test_failed_last_write_publishes_nothing_and_cleans_staging) ... ok
+test_invalid_model_types_return_structured_refusals (test_cli_outputs.CliOutputs.test_invalid_model_types_return_structured_refusals) ... ok
+test_invalid_nested_model_fields_leave_empty_destination_untouched (test_cli_outputs.CliOutputs.test_invalid_nested_model_fields_leave_empty_destination_untouched) ... ok
+test_nonempty_refused_before_simulation_or_reading_inputs (test_cli_outputs.CliOutputs.test_nonempty_refused_before_simulation_or_reading_inputs) ... ok
+test_optional_results_are_exclusive_to_their_own_runs (test_cli_outputs.CliOutputs.test_optional_results_are_exclusive_to_their_own_runs) ... ok
+test_rejected_analysis_publishes_no_demo_inputs (test_cli_outputs.CliOutputs.test_rejected_analysis_publishes_no_demo_inputs) ... ok
+test_symlink_to_an_empty_working_directory_is_refused (test_cli_outputs.CliOutputs.test_symlink_to_an_empty_working_directory_is_refused) ... ok
+test_unrelated_files_and_regular_file_destinations_survive (test_cli_outputs.CliOutputs.test_unrelated_files_and_regular_file_destinations_survive) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.588s
+
+OK
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 41%]
+........................................................................ [ 51%]
+........................................................................ [ 62%]
+........................................................................ [ 72%]
+........................................................................ [ 82%]
+........................................................................ [ 93%]
+...............................................                          [100%]
+--------------- generated xml file: /tmp/tmpmur4jx32/results.xml ---------------
+695 passed in 52.25s
+All 695 original extended cases passed. Identity SHA-256 38c668965310a295f358b025c25ddcbd429a3c62ba472c72cb8b4b2efd035257

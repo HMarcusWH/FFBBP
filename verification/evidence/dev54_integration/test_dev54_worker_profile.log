@@ -1,0 +1,7 @@
+test_explicit_cpu_dispatch_preserved_and_unrelated_state_excluded (__main__.WorkerProfile.test_explicit_cpu_dispatch_preserved_and_unrelated_state_excluded) ... ok
+test_no_cpu_selection_is_invented_when_coordinator_uses_defaults (__main__.WorkerProfile.test_no_cpu_selection_is_invented_when_coordinator_uses_defaults) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
