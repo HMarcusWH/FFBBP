@@ -1,0 +1,32 @@
+{
+  "arcs_full": 1153156,
+  "backward_evidence": 0.03793574431416057,
+  "calculation": "source B observation, forward alpha0/prediction/update and backward kernel action",
+  "case": "C06_B1_unavailable_unscheduled",
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_SOURCE_MODEL_TRUTH_FULL_JOINT_NUMERICAL_AND_OPERATIONAL",
+  "forward_backward_conditional_parity_passed": true,
+  "forward_reference_file_sha256": "dc3032db8d6279e7b6b3bdca642887bd1a244ad03af8e8bdcabe813ed0300168",
+  "max_forward_vs_backward_post_error_threshold": 2e-12,
+  "not_full_continuous_beta_error_certificate": true,
+  "not_independent_mathematical_law": true,
+  "numerical_evidence": 0.03793574431416057,
+  "schema": "FFBBP_W3_B017_C06_BACKWARD_ALGORITHM_PARITY_V1",
+  "smoothed_and_filtered_marginals": {
+    "('field0', 0)": 0.5645240130387433,
+    "('field0', 1)": 0.43547598696125567,
+    "('field1', 0)": 0.547283063608031,
+    "('field1', 1)": 0.452716936391972,
+    "('group_field', False, 0)": 0.5118156556595754,
+    "('group_field', False, 1)": 0.4265559244517266,
+    "('group_field', True, 0)": 0.03546740794845292,
+    "('group_field', True, 1)": 0.02616101194024354,
+    "('terminal_count', 0)": 0.4600796548186802,
+    "('terminal_count', 1)": 0.33793533832935235,
+    "('terminal_count', 2)": 0.2019850068519643
+  },
+  "source_index_file_sha256": "f8d7965fb267814ae330ef2c0426a56b8baac311cb56104c929fbb25016dee26",
+  "source_model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "worlds_initial": 1058,
+  "worlds_second": 21958
+}

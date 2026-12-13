@@ -1,0 +1,90 @@
+[
+  {
+    "epoch": 0,
+    "epoch_id": "physical_epoch:0",
+    "event_time": 0.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b017-stress-0",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          0
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "afcc39dd750ce33a806ba9161cf5fe49401dc2fb0b4b5250eeee5aed8eac31fd",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "epoch": 1,
+    "epoch_id": "physical_epoch:1",
+    "event_time": 1.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b017-stress-1",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "a1b9185682004afcac357f35903f64fbe3f618cae1b9a2c706358cf37ca9f48c",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "epoch": 2,
+    "epoch_id": "physical_epoch:2",
+    "event_time": 2.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b017-stress-2",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          0
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "66592fe6a43583fef0f918f4c4eaf560bc83ba55f0fbf8643aa09126597c9a6c",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "epoch": 3,
+    "epoch_id": "physical_epoch:3",
+    "event_time": 3.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b017-stress-3",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "8618da0f7521a3b4c02e1107acd2342088986e62c3014b1a8eb7c25760f48aa9",
+        "status": "ACTIVE"
+      }
+    ]
+  }
+]

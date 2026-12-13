@@ -1,0 +1,324 @@
+{
+  "extent_initial_by_site": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "extent_transition_by_site": [
+    [
+      [
+        0.73,
+        0.27
+      ],
+      [
+        0.32,
+        0.68
+      ]
+    ],
+    [
+      [
+        0.38,
+        0.62
+      ],
+      [
+        0.59,
+        0.41
+      ]
+    ]
+  ],
+  "field_return_gain": 0.22,
+  "group": {
+    "base": {
+      "birth_rate": 1.15,
+      "birth_site": [
+        1.0,
+        0.0
+      ],
+      "field_initial": [
+        0.65,
+        0.35
+      ],
+      "field_motion_gain": 0.55,
+      "field_transition": [
+        [
+          0.28,
+          0.72
+        ],
+        [
+          0.68,
+          0.32
+        ]
+      ],
+      "field_values": [
+        [
+          -1.0,
+          0.5
+        ],
+        [
+          0.75,
+          -0.5
+        ]
+      ],
+      "group_event_weights": [
+        0.09,
+        0.46,
+        0.45
+      ],
+      "group_motion_coupling": 0.9,
+      "influence_initial": [
+        1.0,
+        0.0
+      ],
+      "influence_options": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "influence_transition": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "max_births_per_epoch": 2,
+      "max_ever_born": 3,
+      "max_live": 3,
+      "model_id": "E3G18_POP_20261013_7",
+      "motion_transition": [
+        [
+          0.46,
+          0.54
+        ],
+        [
+          0.48,
+          0.52
+        ]
+      ],
+      "nongroup_motion_coupling": -0.35,
+      "population_coupling": 0.4,
+      "sensors": [
+        {
+          "clutter_mix": [
+            0.55,
+            0.45
+          ],
+          "clutter_rate": 0.08,
+          "detection_by_state": [
+            0.65,
+            0.9
+          ],
+          "field_gain": 0.35,
+          "mark_one_by_state": [
+            0.15,
+            0.85
+          ],
+          "source_id": "A"
+        },
+        {
+          "clutter_mix": [
+            0.55,
+            0.45
+          ],
+          "clutter_rate": 0.08,
+          "detection_by_state": [
+            0.65,
+            0.9
+          ],
+          "field_gain": 0.35,
+          "mark_one_by_state": [
+            0.15,
+            0.85
+          ],
+          "source_id": "B"
+        }
+      ],
+      "site_count": 2,
+      "survival_by_site": [
+        0.85,
+        0.85
+      ]
+    },
+    "beta_initial": [
+      [
+        2.0,
+        2.0
+      ],
+      [
+        2.5,
+        2.0
+      ]
+    ],
+    "model_id": "E3G18_W_20261013_7",
+    "persistence": [
+      2.6,
+      3.1
+    ]
+  },
+  "model_id": "E3G18_MULTIAXIS_20261013_7",
+  "observation": {
+    "birth_intensity": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "extent_covariances": [
+      [
+        [
+          0.03
+        ]
+      ],
+      [
+        [
+          0.34
+        ]
+      ]
+    ],
+    "id": "E3G_SYNTHETIC_OBSERVATION_CATALOG",
+    "model_kind": "FINITE_EXTENT_POISSON_GAUSSIAN_JANOSSY_V1",
+    "sensors": {
+      "A": {
+        "clutter_covariance": [
+          [
+            2.5
+          ]
+        ],
+        "clutter_mean": [
+          0.3
+        ],
+        "clutter_rate": 0.025,
+        "mark_offsets": [
+          [
+            [
+              0.0
+            ],
+            [
+              0.12
+            ]
+          ],
+          [
+            [
+              0.0
+            ],
+            [
+              -0.12
+            ]
+          ]
+        ],
+        "measurement_covariance": [
+          [
+            0.07
+          ]
+        ],
+        "return_rates": [
+          [
+            0.15,
+            0.42
+          ],
+          [
+            0.27,
+            0.51
+          ]
+        ]
+      },
+      "B": {
+        "clutter_covariance": [
+          [
+            2.5
+          ]
+        ],
+        "clutter_mean": [
+          0.3
+        ],
+        "clutter_rate": 0.025,
+        "mark_offsets": [
+          [
+            [
+              0.0
+            ],
+            [
+              0.12
+            ]
+          ],
+          [
+            [
+              0.0
+            ],
+            [
+              -0.12
+            ]
+          ]
+        ],
+        "measurement_covariance": [
+          [
+            0.12
+          ]
+        ],
+        "return_rates": [
+          [
+            0.12,
+            0.3
+          ],
+          [
+            0.255,
+            0.39
+          ]
+        ]
+      }
+    },
+    "site_centers": [
+      [
+        0.0
+      ],
+      [
+        1.0
+      ]
+    ],
+    "survival": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "transition": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+}

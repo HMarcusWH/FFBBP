@@ -1,0 +1,39 @@
+{
+  "CDF_endpoint_source_lemmas_inherited_not_reproved": true,
+  "case": "C08_B1_shift_minus025",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "field_pairs": {
+    "0,0": {
+      "lower_exact": "1208039478226270103077080956997/41538374868278621028243970633760768",
+      "upper_exact": "8868377620977953060010686855541/41538374868278621028243970633760768"
+    },
+    "0,1": {
+      "lower_exact": "565289237766900212578664355173/83076749736557242056487941267521536",
+      "upper_exact": "3404047355228383825535559522645/83076749736557242056487941267521536"
+    },
+    "1,0": {
+      "lower_exact": "220657125662466729842518761029/41538374868278621028243970633760768",
+      "upper_exact": "3042214125238191705550711832255/83076749736557242056487941267521536"
+    },
+    "1,1": {
+      "lower_exact": "208642587148072639547536136603/10384593717069655257060992658440192",
+      "upper_exact": "293805987003553911673915467515/2596148429267413814265248164610048"
+    }
+  },
+  "independent_new_factor_signatures": 256,
+  "independent_old_factor_signatures": 64,
+  "independent_rational_LP_dual_child_probability_optimization": true,
+  "native_libm_fsum_betaincinv_certified": false,
+  "original_numeric_gate": "NUMERIC_INCONCLUSIVE",
+  "producer_interval_contains_independent_directed_review": true,
+  "producer_interval_intersects_independent_directed_review": true,
+  "reviewed_original_discrete_paths": 4096,
+  "reviewer_integral": {
+    "lower_exact": "5091823142728954994798152884049/83076749736557242056487941267521536",
+    "upper_exact": "16792404153268103412336470013231/41538374868278621028243970633760768"
+  },
+  "schema": "FFBBP_D24BT_PHASE8_INDEPENDENT_DUAL_4096_REVIEW_V1",
+  "separate_outward_dyadic_precision_bits": 116,
+  "status": "PASS_SCOPED_ONLY"
+}

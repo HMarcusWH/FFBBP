@@ -1,0 +1,10 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_NUMERIC_DIAGNOSTIC_ONLY",
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "not_a_quadrature_error_certificate": true,
+  "number_finite_grid_contributing_paths": 2048,
+  "schema": "FFBBP_D17_UNMODIFIED_SOURCE_Q2_COMPLETE_LATE_PAIR_V1",
+  "source_inference_interface_unchanged": true,
+  "total_two_newborn_source_q2": 0.0001209126928443304
+}

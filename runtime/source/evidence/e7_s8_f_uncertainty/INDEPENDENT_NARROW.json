@@ -1,0 +1,13 @@
+{
+  "claim": "SOFT_ONLY",
+  "continuum_proof_is_separate_nonnegative_interval_extension": true,
+  "field_detection_or_E3G_qualification": false,
+  "one_pair_normalized": true,
+  "physical_sensor_authenticity": false,
+  "reference_independent_of_FFBBP_imports": true,
+  "rho_nonidentifiability_if_witness_never_scheduled": true,
+  "sampled_box_profiles_checked": 243,
+  "schema": "FFBBP_E7_S8_F_SEPARATE_EXACT_FRACTION_POINT_REFERENCE_V1",
+  "two_epoch_point_word_diagnostics": 81,
+  "two_epoch_rho_alias_reference_only_histories": 9
+}

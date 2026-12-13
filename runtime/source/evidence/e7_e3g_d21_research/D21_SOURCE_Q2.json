@@ -1,0 +1,19 @@
+{
+  "claim": "SOFT_ONLY",
+  "complete_mixed_source_paths": {
+    "replacement": 1024,
+    "survive_newborn": 32768
+  },
+  "decision": "ABSTAIN_NUMERIC_DIAGNOSTIC_NOT_CERTIFICATE",
+  "first_singleton_q2_states": 32,
+  "mandatory_abstention": true,
+  "maximum_source_row_mass_error": 0.0,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "not_a_continuous_W_quadrature_or_posterior_certificate": true,
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "replacement_q2_source_binary64": 4.4540885348798964e-05,
+  "schema": "FFBBP_D21_UNMODIFIED_SOURCE_Q2_MIXED_BIRTH_DIAGNOSTIC_V1",
+  "source_functions_unchanged": true,
+  "survive_newborn_q2_source_binary64": 0.0002478484295091408
+}

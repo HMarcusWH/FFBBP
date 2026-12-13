@@ -1,0 +1,1965 @@
+{
+  "predictions": [
+    {
+      "case_id": "W000",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -36.20201741339718,
+          "equiv_sensor": -36.20201741339718,
+          "field_plus_interaction": -34.88009280580876,
+          "independent": -36.48050704300699,
+          "interaction_only": -35.3573948525008,
+          "physical_field": -35.071575579883266,
+          "sensor_nuisance": -35.88298444059818
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.07514570970140859,
+          "equiv_sensor": 0.07514570970140859,
+          "field_plus_interaction": 0.28184397349939866,
+          "independent": 0.056879750278173345,
+          "interaction_only": 0.17487152923408042,
+          "physical_field": 0.23272810905898264,
+          "sensor_nuisance": 0.10338521852654772
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "05637b0226eb07ae1ea46a030630001ab6476c81f4c733580f0c3acc37c64659",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.5145720825583813,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W001",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -29.448464627320813,
+          "equiv_sensor": -29.448464627320813,
+          "field_plus_interaction": -30.414275207782843,
+          "independent": -29.001413946585615,
+          "interaction_only": -30.491193226125723,
+          "physical_field": -29.61656251327186,
+          "sensor_nuisance": -28.720392180172116
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.1386344304494355,
+          "equiv_sensor": 0.1386344304494355,
+          "field_plus_interaction": 0.05277459351006273,
+          "independent": 0.21678176420495207,
+          "interaction_only": 0.04886746673086169,
+          "physical_field": 0.11718367620273645,
+          "sensor_nuisance": 0.28712363845251604
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "132dac431383abedc1030308e4e90e6b076f689a51fa9c8c849df018c9d93614",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.16995826971279918,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W002",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -21.951138385159616,
+          "equiv_sensor": -21.951138385159616,
+          "field_plus_interaction": -18.592236508154553,
+          "independent": -22.23885873952944,
+          "interaction_only": -20.321145413627853,
+          "physical_field": -18.944244297255832,
+          "sensor_nuisance": -20.047772258561814
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.01573704554626667,
+          "equiv_sensor": 0.01573704554626667,
+          "field_plus_interaction": 0.45255956907258843,
+          "independent": 0.011802332335132526,
+          "interaction_only": 0.08031934438410676,
+          "physical_field": 0.3182736698634264,
+          "sensor_nuisance": 0.10557099325221261
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "daff648c865484f598b0ff31672508f5beee9b9fb2bb174b257451b4cc34711a",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.7708332389360149,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W003",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -44.9678170248808,
+          "equiv_sensor": -44.9678170248808,
+          "field_plus_interaction": -45.00726483645084,
+          "independent": -44.15798055120342,
+          "interaction_only": -45.06349038201571,
+          "physical_field": -44.66016276047421,
+          "sensor_nuisance": -44.316307010343564
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.10642501104539674,
+          "equiv_sensor": 0.10642501104539674,
+          "field_plus_interaction": 0.10230850465196432,
+          "independent": 0.23919451451342189,
+          "interaction_only": 0.09671487901067237,
+          "physical_field": 0.14476255955473186,
+          "sensor_nuisance": 0.204169520178416
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "ef06ae95fa9531bf98ef4aff2a52221a6b7f51831938d8d5d2d5ea2c2a863cd7",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.24707106420669617,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W004",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.89164438380787,
+          "equiv_sensor": -31.89164438380787,
+          "field_plus_interaction": -31.967705671332872,
+          "independent": -30.475224013922578,
+          "interaction_only": -31.20954629665892,
+          "physical_field": -31.437284135224548,
+          "sensor_nuisance": -31.406886694080548
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.08179245043331948,
+          "equiv_sensor": 0.08179245043331948,
+          "field_plus_interaction": 0.07580192278120265,
+          "independent": 0.3371760900347934,
+          "interaction_only": 0.16178738476505428,
+          "physical_field": 0.12883663351644006,
+          "sensor_nuisance": 0.1328130680358707
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "69624f560f7de499b2e00457f6e5a152e5d247debb39eb43d2e097d73ac6b626",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.20463855629764272,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W005",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -45.79674147414295,
+          "equiv_sensor": -45.79674147414295,
+          "field_plus_interaction": -44.370863865877645,
+          "independent": -42.56036719321905,
+          "interaction_only": -42.921823362053175,
+          "physical_field": -43.96955050173716,
+          "sensor_nuisance": -44.423255900601845
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.016808902471693032,
+          "equiv_sensor": 0.016808902471693032,
+          "field_plus_interaction": 0.06995038907978154,
+          "independent": 0.427640519952803,
+          "interaction_only": 0.2979205282386731,
+          "physical_field": 0.1044908625106348,
+          "sensor_nuisance": 0.06637989527472145
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "3c00aacd5c86c489587aba74b4074f8d5e019fea99e421466f1c0021e70ca0de",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.17444125159041635,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W006",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -32.2771196246467,
+          "equiv_sensor": -32.2771196246467,
+          "field_plus_interaction": -31.26559330832361,
+          "independent": -31.258573910252462,
+          "interaction_only": -31.348993230638932,
+          "physical_field": -31.249995154898876,
+          "sensor_nuisance": -31.599196185380848
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.06751496764693957,
+          "equiv_sensor": 0.06751496764693957,
+          "field_plus_interaction": 0.1856523117123721,
+          "independent": 0.1869600636371597,
+          "interaction_only": 0.17079699887703473,
+          "physical_field": 0.18857084766625232,
+          "sensor_nuisance": 0.1329898428133021
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "14984c16b6f1d1811ad95c0a1119653aaa9c6f56af70122203ab79b8fb3cc1c1",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.3742231593786244,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W007",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -34.790787522745504,
+          "equiv_sensor": -34.790787522745504,
+          "field_plus_interaction": -35.41063166333285,
+          "independent": -36.41128323104431,
+          "interaction_only": -35.61141578909134,
+          "physical_field": -35.570600169843196,
+          "sensor_nuisance": -35.51664494786991
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.2428136081926086,
+          "equiv_sensor": 0.2428136081926086,
+          "field_plus_interaction": 0.13064058987842522,
+          "independent": 0.04802868306240059,
+          "interaction_only": 0.10687563173291643,
+          "physical_field": 0.11132807330609781,
+          "sensor_nuisance": 0.1174998056349427
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "f52ffbb3cae82616104253cc2553f8f28543f5f7d3e4202cca3531af2446b665",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.24196866318452304,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W008",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -27.255127575790986,
+          "equiv_sensor": -27.255127575790986,
+          "field_plus_interaction": -27.115899398368413,
+          "independent": -28.573666706689792,
+          "interaction_only": -27.44286893257486,
+          "physical_field": -27.301345312766742,
+          "sensor_nuisance": -27.884498468347406
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.17441346688919224,
+          "equiv_sensor": 0.17441346688919224,
+          "field_plus_interaction": 0.20046845532470317,
+          "independent": 0.04666010869006748,
+          "interaction_only": 0.14455894816028328,
+          "physical_field": 0.16653591467595355,
+          "sensor_nuisance": 0.09294963937060807
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "519ee22662b1a7c574efd131499d26c7e073a690100dc05c550e3806c6189cab",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.3670043700006567,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W009",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -33.04054720554679,
+          "equiv_sensor": -33.04054720554679,
+          "field_plus_interaction": -30.97394876939441,
+          "independent": -32.88342287274941,
+          "interaction_only": -31.967648305542927,
+          "physical_field": -30.95914215186679,
+          "sensor_nuisance": -32.39704446766871
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.04182218367843613,
+          "equiv_sensor": 0.04182218367843613,
+          "field_plus_interaction": 0.33030793143059034,
+          "independent": 0.04893785566978109,
+          "interaction_only": 0.12228150548952185,
+          "physical_field": 0.3352350616875683,
+          "sensor_nuisance": 0.07959327836566622
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "3d848f5894b2d07a880fa32409d78a3afd025dc4ce9939684c66ed17b040d49e",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.6655429931181587,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W010",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.09190051193317,
+          "equiv_sensor": -31.09190051193317,
+          "field_plus_interaction": -31.930138599858594,
+          "independent": -31.820187876329744,
+          "interaction_only": -32.0989695248219,
+          "physical_field": -31.89833336554181,
+          "sensor_nuisance": -32.43058439443699
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.2506810240614254,
+          "equiv_sensor": 0.2506810240614254,
+          "field_plus_interaction": 0.10841248119544886,
+          "independent": 0.1210125121060309,
+          "interaction_only": 0.09157078663307366,
+          "physical_field": 0.11191598511173004,
+          "sensor_nuisance": 0.0657261868308658
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "152ee71259a985e62237bcd2cb0c204193e60d4c3c0a704b7727d984bae08cb7",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.2203284663071789,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W011",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -32.240869162876564,
+          "equiv_sensor": -32.240869162876564,
+          "field_plus_interaction": -32.81387628155274,
+          "independent": -33.45523001281092,
+          "interaction_only": -33.855562123792424,
+          "physical_field": -32.592036562826884,
+          "sensor_nuisance": -32.335706012393565
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.21399226593202222,
+          "equiv_sensor": 0.21399226593202222,
+          "field_plus_interaction": 0.12065470099164624,
+          "independent": 0.06353424322472138,
+          "interaction_only": 0.04257413515724645,
+          "physical_field": 0.15062186246406503,
+          "sensor_nuisance": 0.19463052629827643
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "4810eff3de0478c1c3cfe18f368a880bdd24604078309b72cac303f605e0ce9d",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.2712765634557113,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W012",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -44.82273080620274,
+          "equiv_sensor": -44.82273080620274,
+          "field_plus_interaction": -44.766706660783804,
+          "independent": -45.93326906039354,
+          "interaction_only": -45.0846677673334,
+          "physical_field": -44.894193845513044,
+          "sensor_nuisance": -45.049127767849
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.16992363355271875,
+          "equiv_sensor": 0.16992363355271875,
+          "field_plus_interaction": 0.17971518050340016,
+          "independent": 0.05596972208912183,
+          "interaction_only": 0.1307663523104405,
+          "physical_field": 0.15820411753821234,
+          "sensor_nuisance": 0.1354973604533877
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "cdc21fe9dcc8d6afbf9cc1b5906826a195e7d518bbc6bcdf6b6853d4f74c8b03",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.33791929804161247,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W013",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -38.007684730609135,
+          "equiv_sensor": -38.007684730609135,
+          "field_plus_interaction": -40.9590143624014,
+          "independent": -41.67326197219452,
+          "interaction_only": -42.165053095946874,
+          "physical_field": -41.2223516852035,
+          "sensor_nuisance": -38.44570387411217
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.35984291537754826,
+          "equiv_sensor": 0.35984291537754826,
+          "field_plus_interaction": 0.018809046638272174,
+          "independent": 0.009208162771669214,
+          "interaction_only": 0.005631068577211895,
+          "physical_field": 0.014454425569530601,
+          "sensor_nuisance": 0.23221146568821963
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "ddf0e0fe9de67ab28b7c9c9cea16b941dfedc3f453a8705e0e9b565fba606500",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.03326347220780278,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W014",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -27.116705340093702,
+          "equiv_sensor": -27.116705340093702,
+          "field_plus_interaction": -25.385179865460522,
+          "independent": -27.172003747927732,
+          "interaction_only": -25.76668520795844,
+          "physical_field": -25.573226753608704,
+          "sensor_nuisance": -25.776775422974687
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.04772679275777211,
+          "equiv_sensor": 0.04772679275777211,
+          "field_plus_interaction": 0.26962130701554055,
+          "independent": 0.04515922262802231,
+          "interaction_only": 0.18410625529683894,
+          "physical_field": 0.2234017052385374,
+          "sensor_nuisance": 0.1822579243055166
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "4cd68e13edf676ca17568712e2475d3ec29bf8e499c373c784e16428f2ac2b79",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.49302301225407796,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W015",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -42.00271792086565,
+          "equiv_sensor": -42.00271792086565,
+          "field_plus_interaction": -41.39244622567808,
+          "independent": -39.918412047870206,
+          "interaction_only": -40.5783357876291,
+          "physical_field": -41.027992883851105,
+          "sensor_nuisance": -41.008318384887104
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.046753507360686494,
+          "equiv_sensor": 0.046753507360686494,
+          "field_plus_interaction": 0.08607000457933227,
+          "independent": 0.37585188754242765,
+          "interaction_only": 0.1942743644925055,
+          "physical_field": 0.1239172883607381,
+          "sensor_nuisance": 0.12637944030362339
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "81754d3e6e92c45b7557133bb9ec08adf924bbed9af906483d5578a98a179882",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.20998729294007037,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W016",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -41.784716587221595,
+          "equiv_sensor": -41.784716587221595,
+          "field_plus_interaction": -42.33457966552639,
+          "independent": -42.261144370971664,
+          "interaction_only": -42.233459259846626,
+          "physical_field": -42.37655144194582,
+          "sensor_nuisance": -41.45067355290366
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.1728198810895404,
+          "equiv_sensor": 0.1728198810895404,
+          "field_plus_interaction": 0.09972205080210424,
+          "independent": 0.10732076122838864,
+          "interaction_only": 0.1103334594465498,
+          "physical_field": 0.09562315976072074,
+          "sensor_nuisance": 0.24136080658315567
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "756a5b1344770cede2d634e3256fb0779e6b8641397ef90c0b7772661cdf3059",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.19534521056282497,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W017",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -30.494132276372746,
+          "equiv_sensor": -30.494132276372746,
+          "field_plus_interaction": -26.500196203831603,
+          "independent": -28.467479691798033,
+          "interaction_only": -26.51955729533219,
+          "physical_field": -26.859746158407074,
+          "sensor_nuisance": -28.020684677858682
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.00599426687389632,
+          "equiv_sensor": 0.00599426687389632,
+          "field_plus_interaction": 0.3252973099334668,
+          "independent": 0.045488342119974545,
+          "interaction_only": 0.31905977652319834,
+          "physical_field": 0.22705439387580392,
+          "sensor_nuisance": 0.07111164379976374
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "da5a26a5b1d2e9f2e7e2bbe16a2af6eae125aa81c9b2c2644588fb10a46536da",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.5523517038092707,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W018",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -33.10380993392785,
+          "equiv_sensor": -33.10380993392785,
+          "field_plus_interaction": -33.4489929847407,
+          "independent": -32.57326704310888,
+          "interaction_only": -33.156562641739015,
+          "physical_field": -33.20694360815658,
+          "sensor_nuisance": -33.151834649509595
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.13866400653469152,
+          "equiv_sensor": 0.13866400653469152,
+          "field_plus_interaction": 0.0981866969214774,
+          "independent": 0.23570869009910958,
+          "interaction_only": 0.13153869671875465,
+          "physical_field": 0.12507582001466214,
+          "sensor_nuisance": 0.13216208317661324
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "b4a09bd2dd80d837b992a417a097bba4a5f1bbaaf0d905617aa314bfb1e52e70",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.22326251693613952,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W019",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -30.00212657588192,
+          "equiv_sensor": -30.00212657588192,
+          "field_plus_interaction": -29.256090722188688,
+          "independent": -26.60115715974119,
+          "interaction_only": -27.752902142205063,
+          "physical_field": -28.047153482825813,
+          "sensor_nuisance": -28.02184158457697
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.017273930835449237,
+          "equiv_sensor": 0.017273930835449237,
+          "field_plus_interaction": 0.036424234299677706,
+          "independent": 0.5180998027084011,
+          "interaction_only": 0.16376343395309054,
+          "physical_field": 0.12201836545714555,
+          "sensor_nuisance": 0.12514630191078663
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "66bfd6b79085baa32f0be24258ec414a8d29c4c79e622a7f0dac5fd03850142b",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.15844259975682326,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W020",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -33.607945423292676,
+          "equiv_sensor": -33.607945423292676,
+          "field_plus_interaction": -33.715075236563386,
+          "independent": -34.64129393732553,
+          "interaction_only": -33.497817706378584,
+          "physical_field": -33.89496656462808,
+          "sensor_nuisance": -33.4012780513476
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.15746264493787476,
+          "equiv_sensor": 0.15746264493787476,
+          "field_plus_interaction": 0.14146586367517344,
+          "independent": 0.05602733749119289,
+          "interaction_only": 0.1757945479640965,
+          "physical_field": 0.11817506347451907,
+          "sensor_nuisance": 0.19361189751926866
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "712fe1f39f99cf5f6f150240387d983863bb1f18e38a09c91adaa7286417d828",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.2596409271496925,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W021",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -34.48203062640161,
+          "equiv_sensor": -34.48203062640161,
+          "field_plus_interaction": -33.99700725330991,
+          "independent": -29.032968529978604,
+          "interaction_only": -33.15467850377855,
+          "physical_field": -31.996279910269372,
+          "sensor_nuisance": -30.73469767801867
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.0033972793989068897,
+          "equiv_sensor": 0.0033972793989068897,
+          "field_plus_interaction": 0.0055179052667644985,
+          "independent": 0.7900032275355021,
+          "interaction_only": 0.012811293122446934,
+          "physical_field": 0.04080177766370987,
+          "sensor_nuisance": 0.14407123761376286
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "85f258f08f62a15aa4ec88dfe9ded17da4a9662b5aa7463055a34cba7338d063",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.046319682930474365,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W022",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -29.030333171817205,
+          "equiv_sensor": -29.030333171817205,
+          "field_plus_interaction": -24.736513467070132,
+          "independent": -25.843430876585387,
+          "interaction_only": -24.004488618405176,
+          "physical_field": -25.06511489395021,
+          "sensor_nuisance": -26.576276103990324
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.0031633048652358717,
+          "equiv_sensor": 0.0031633048652358717,
+          "field_plus_interaction": 0.23169851662043217,
+          "independent": 0.07659406702357353,
+          "interaction_only": 0.4817676182242245,
+          "physical_field": 0.16680669089202335,
+          "sensor_nuisance": 0.03680649750927472
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "28d69b993bbb1ead34c3b7badd06ea7a162987bf33fa7b2712558dab129e0199",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.39850520751245555,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W023",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -38.09091265159825,
+          "equiv_sensor": -38.09091265159825,
+          "field_plus_interaction": -37.85775597411251,
+          "independent": -41.05526467074797,
+          "interaction_only": -39.59505735926218,
+          "physical_field": -38.130860132429206,
+          "sensor_nuisance": -38.11566781886399
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.1827228571024182,
+          "equiv_sensor": 0.1827228571024182,
+          "field_plus_interaction": 0.23070209364837288,
+          "independent": 0.009427383038932643,
+          "interaction_only": 0.04060234628414208,
+          "physical_field": 0.175567411808196,
+          "sensor_nuisance": 0.17825505101551994
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "34fc10de489888cadfc357aa775d8c500d784f75700696606178c361e7a1f99f",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.40626950545656887,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W024",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.376431012676115,
+          "equiv_sensor": -31.376431012676115,
+          "field_plus_interaction": -31.691765362448063,
+          "independent": -31.20769685473116,
+          "interaction_only": -31.282201236558876,
+          "physical_field": -31.61364857468189,
+          "sensor_nuisance": -32.33128564760456
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.16165926451215756,
+          "equiv_sensor": 0.16165926451215756,
+          "field_plus_interaction": 0.1179376936296734,
+          "independent": 0.19137310896895454,
+          "interaction_only": 0.17763317171922755,
+          "physical_field": 0.12752000480122022,
+          "sensor_nuisance": 0.0622174918566091
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "bc79201d006109a09d820055cf4dacd9fa81c644c064ca57f7a1b76ac55c9e85",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.24545769843089363,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W025",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -32.63910688928145,
+          "equiv_sensor": -32.63910688928145,
+          "field_plus_interaction": -31.697723762388232,
+          "independent": -31.887248225759926,
+          "interaction_only": -32.474381534065536,
+          "physical_field": -31.71445149186725,
+          "sensor_nuisance": -32.07914422765344
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.0824053198860068,
+          "equiv_sensor": 0.0824053198860068,
+          "field_plus_interaction": 0.21124806859459502,
+          "independent": 0.17477661277491013,
+          "interaction_only": 0.09716157863320952,
+          "physical_field": 0.20774375933223016,
+          "sensor_nuisance": 0.1442593408930416
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "b2890ee414620ff80fa40f011f04bdd96e246a5ccb80c34bfcb1244a0cb76280",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.4189918279268252,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W026",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -34.897559083434565,
+          "equiv_sensor": -34.897559083434565,
+          "field_plus_interaction": -38.0693919866597,
+          "independent": -38.37412781126092,
+          "interaction_only": -37.85488968603016,
+          "physical_field": -38.21743945510988,
+          "sensor_nuisance": -35.83861856415165
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.39197720543201453,
+          "equiv_sensor": 0.39197720543201453,
+          "field_plus_interaction": 0.01643430281497472,
+          "independent": 0.012117309419007892,
+          "interaction_only": 0.020366127132026093,
+          "physical_field": 0.014172781324081962,
+          "sensor_nuisance": 0.15295506844588017
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "8a3f8bca5be91e35c25f7d3c2319675cb214505e8ab015dd77b55ca9cb22f2ec",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.030607084139056683,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W027",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -36.170724673587394,
+          "equiv_sensor": -36.170724673587394,
+          "field_plus_interaction": -37.46114817382674,
+          "independent": -37.76284970836434,
+          "interaction_only": -38.31356661863491,
+          "physical_field": -37.21376788384357,
+          "sensor_nuisance": -36.197084462918575
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.25495029467159036,
+          "equiv_sensor": 0.25495029467159036,
+          "field_plus_interaction": 0.07015065215350036,
+          "independent": 0.051880529649607834,
+          "interaction_only": 0.029911010544744224,
+          "physical_field": 0.08983955822327362,
+          "sensor_nuisance": 0.24831766008569334
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "150a38801618d89866c0f325b22738ae8d7104a995b8206b44c6dda09a3f9ec6",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.15999021037677397,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W028",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.816593138371612,
+          "equiv_sensor": -31.816593138371612,
+          "field_plus_interaction": -30.301791646852628,
+          "independent": -29.70398765071642,
+          "interaction_only": -29.312382431688395,
+          "physical_field": -30.445020293115558,
+          "sensor_nuisance": -31.214991144151917
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.03047037493108744,
+          "equiv_sensor": 0.03047037493108744,
+          "field_plus_interaction": 0.13859505243017042,
+          "independent": 0.25198268768854126,
+          "interaction_only": 0.37277148998721904,
+          "physical_field": 0.12010036198408013,
+          "sensor_nuisance": 0.05560965804781418
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "b999595013eaa06a2d16e44698f903730426ec195ed1152bd2975cd124a61fd2",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.25869541441425054,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W029",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -36.191790124827705,
+          "equiv_sensor": -36.191790124827705,
+          "field_plus_interaction": -36.793474125103714,
+          "independent": -37.215051947149234,
+          "interaction_only": -36.838924530269274,
+          "physical_field": -36.79676855419635,
+          "sensor_nuisance": -36.16528986005586
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.19984837529848462,
+          "equiv_sensor": 0.19984837529848462,
+          "field_plus_interaction": 0.10949456959022917,
+          "independent": 0.07182963489703019,
+          "interaction_only": 0.10462939656756967,
+          "physical_field": 0.10913444102940376,
+          "sensor_nuisance": 0.205215207318798
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "a798725c32d2cac41cb5cc626766a68aa0675b5cb2fcb7ee1c261737d81a99a2",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.2186290106196329,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W030",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -37.05326756607302,
+          "equiv_sensor": -37.05326756607302,
+          "field_plus_interaction": -35.193343257769726,
+          "independent": -36.423816190745654,
+          "interaction_only": -36.05992483599146,
+          "physical_field": -35.48668778469643,
+          "sensor_nuisance": -36.77270384718365
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.05231715476467681,
+          "equiv_sensor": 0.05231715476467681,
+          "field_plus_interaction": 0.3360461939691417,
+          "independent": 0.09817736596004943,
+          "interaction_only": 0.1412691667099372,
+          "physical_field": 0.25061154369771305,
+          "sensor_nuisance": 0.06926142013380504
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "63caf9cee2cf3e7cdc88ce5b144dce2ba71e8a705a0d468448332d6de7ac5cf6",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.5866577376668547,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W031",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -32.96967808192109,
+          "equiv_sensor": -32.96967808192109,
+          "field_plus_interaction": -33.683687716410816,
+          "independent": -34.27639466718967,
+          "interaction_only": -34.031221406961514,
+          "physical_field": -33.73907133751075,
+          "sensor_nuisance": -33.3740905431595
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.23601779329384878,
+          "equiv_sensor": 0.23601779329384878,
+          "field_plus_interaction": 0.11557244502702176,
+          "independent": 0.06389177345854699,
+          "interaction_only": 0.08164363587871408,
+          "physical_field": 0.10934564738625997,
+          "sensor_nuisance": 0.15751091166175962
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "860507248edccd1b7d158412e09b55e1aa4f2122e0f27a622ce838626b794720",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.22491809241328173,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W032",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -33.92534224638242,
+          "equiv_sensor": -33.92534224638242,
+          "field_plus_interaction": -33.62539048634072,
+          "independent": -32.93332462801756,
+          "interaction_only": -33.21614248711078,
+          "physical_field": -33.47319556239056,
+          "sensor_nuisance": -34.14507676013129
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.09566410011046753,
+          "equiv_sensor": 0.09566410011046753,
+          "field_plus_interaction": 0.12912679888130624,
+          "independent": 0.2579744933327309,
+          "interaction_only": 0.19442429488181973,
+          "physical_field": 0.15035358937476254,
+          "sensor_nuisance": 0.07679262330844551
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "b310edeb0e95716ac7376278b853e48ba6aad524ebcd6057e1a006e2deb93b7a",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.2794803882560688,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W033",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -27.667471481420165,
+          "equiv_sensor": -27.667471481420165,
+          "field_plus_interaction": -27.343962362452856,
+          "independent": -27.119849557590605,
+          "interaction_only": -26.02843026882597,
+          "physical_field": -27.493734129760767,
+          "sensor_nuisance": -28.017152770931517
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.08226397167574816,
+          "equiv_sensor": 0.08226397167574816,
+          "field_plus_interaction": 0.11368623879272731,
+          "independent": 0.14224560375213155,
+          "interaction_only": 0.423678306513428,
+          "physical_field": 0.09787298780523786,
+          "sensor_nuisance": 0.05798891978497886
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "1e6d645f3099d04f28da45b43f7a1194ff32f05f617bd84c13185ac47ebfc82c",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.21155922659796517,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W034",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.238318690998263,
+          "equiv_sensor": -31.238318690998263,
+          "field_plus_interaction": -31.167692146886235,
+          "independent": -32.45144282462417,
+          "interaction_only": -31.01528426194362,
+          "physical_field": -31.418873615401004,
+          "sensor_nuisance": -31.152083693180415
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.15278417726668556,
+          "equiv_sensor": 0.15278417726668556,
+          "field_plus_interaction": 0.16396497920088882,
+          "independent": 0.045417713121858945,
+          "interaction_only": 0.19095938252706826,
+          "physical_field": 0.12754527441876365,
+          "sensor_nuisance": 0.16654429619804914
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "2365542cfad91e28911f4cbf5c41096fbf9cdf8d3cdb3f914b024ef54319fdc8",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.29151025361965244,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W035",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -46.71330726736371,
+          "equiv_sensor": -46.71330726736371,
+          "field_plus_interaction": -46.954201950106295,
+          "independent": -46.978346226365964,
+          "interaction_only": -46.86463662132962,
+          "physical_field": -47.06669327837381,
+          "sensor_nuisance": -47.00354233701936
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.1705594372943656,
+          "equiv_sensor": 0.1705594372943656,
+          "field_plus_interaction": 0.13404682229959594,
+          "independent": 0.13084911726641366,
+          "interaction_only": 0.14660684614357083,
+          "physical_field": 0.11978492353355415,
+          "sensor_nuisance": 0.12759341616813427
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "ee6c2b5111b501f0cd122ba95845a61c846ceca9f18d72ab83fc3d824642c991",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.2538317458331501,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W036",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -25.581852783910943,
+          "equiv_sensor": -25.581852783910943,
+          "field_plus_interaction": -23.275256672066934,
+          "independent": -26.494592548342595,
+          "interaction_only": -24.646372885607626,
+          "physical_field": -23.61535679061054,
+          "sensor_nuisance": -24.492717623604506
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.03982897901982794,
+          "equiv_sensor": 0.03982897901982794,
+          "field_plus_interaction": 0.39989054623972464,
+          "independent": 0.015988264733699402,
+          "interaction_only": 0.10150161013163463,
+          "physical_field": 0.2846017278298349,
+          "sensor_nuisance": 0.11835989302545062
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "169d782f962315b9a56be0fb57074bd030fe17f3b8c77e056944067839956a33",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.6844922740695596,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W037",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -48.8565257500822,
+          "equiv_sensor": -48.8565257500822,
+          "field_plus_interaction": -46.36569879976184,
+          "independent": -48.07117950648451,
+          "interaction_only": -46.70819454844109,
+          "physical_field": -46.59650443076675,
+          "sensor_nuisance": -48.77851617092819
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.028169497380667454,
+          "equiv_sensor": 0.028169497380667454,
+          "field_plus_interaction": 0.3400411669983649,
+          "independent": 0.06178038893564089,
+          "interaction_only": 0.24142791526199506,
+          "physical_field": 0.26995656040959165,
+          "sensor_nuisance": 0.030454973633072552
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "e3f965aec95f4cef6744a40132b41fa8b86c81a9bdcd8f8288afbfd097c28790",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.6099977274079565,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W038",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -35.81339001674896,
+          "equiv_sensor": -35.81339001674896,
+          "field_plus_interaction": -38.77756839058792,
+          "independent": -38.026233997873035,
+          "interaction_only": -39.03111527336431,
+          "physical_field": -38.50909662003959,
+          "sensor_nuisance": -35.615355609527
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.28673530811279035,
+          "equiv_sensor": 0.28673530811279035,
+          "field_plus_interaction": 0.014796359118259342,
+          "independent": 0.03136571877324632,
+          "interaction_only": 0.011482616260769418,
+          "physical_field": 0.019353105847900967,
+          "sensor_nuisance": 0.3495315837742432
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "1a6aa139fbf7ea069c1c497a4cb1cfe876dfad391d21992ed40812c12b745441",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.03414946496616031,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W039",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -28.432580277631224,
+          "equiv_sensor": -28.432580277631224,
+          "field_plus_interaction": -31.02683299261463,
+          "independent": -31.17573445052235,
+          "interaction_only": -31.897052901656668,
+          "physical_field": -30.87607208171569,
+          "sensor_nuisance": -28.951881566982216
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.3506125349748767,
+          "equiv_sensor": 0.3506125349748767,
+          "field_plus_interaction": 0.026191344924245543,
+          "independent": 0.022567877640707022,
+          "interaction_only": 0.010970491757273057,
+          "physical_field": 0.030453164727311074,
+          "sensor_nuisance": 0.20859205100070996
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "e4f90da26ff5132040a88d4c3e3856472e752a720536e1100d0bb5f364ca386b",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.05664450965155662,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W040",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -36.33961617058097,
+          "equiv_sensor": -36.33961617058097,
+          "field_plus_interaction": -37.70362961097139,
+          "independent": -38.276199046543745,
+          "interaction_only": -37.01345896470557,
+          "physical_field": -37.90538678229654,
+          "sensor_nuisance": -37.03465478764029
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.27642967034922006,
+          "equiv_sensor": 0.27642967034922006,
+          "field_plus_interaction": 0.07066447641765437,
+          "independent": 0.03986000960932144,
+          "interaction_only": 0.14090890780977802,
+          "physical_field": 0.057753607796003144,
+          "sensor_nuisance": 0.13795365766880294
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "d935b02f6fab7120238b98c00c9e497d1d3dc8a25e9ee8c53be469b1f895b655",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.12841808421365752,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W041",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.429607965097667,
+          "equiv_sensor": -31.429607965097667,
+          "field_plus_interaction": -32.51772058557239,
+          "independent": -30.210148193154144,
+          "interaction_only": -32.181158319241895,
+          "physical_field": -31.90150528885605,
+          "sensor_nuisance": -30.807828431847973
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.11520868208778495,
+          "equiv_sensor": 0.11520868208778495,
+          "field_plus_interaction": 0.03880823592811957,
+          "independent": 0.3900226766582341,
+          "interaction_only": 0.054336421971439765,
+          "physical_field": 0.07186919905130257,
+          "sensor_nuisance": 0.2145461022153341
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "a077da7d72a53f3dc755e9b672ae9280bc716a9b9956d950eed22029ed36e5c4",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.11067743497942215,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W042",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -34.94342127236022,
+          "equiv_sensor": -34.94342127236022,
+          "field_plus_interaction": -34.99975667065164,
+          "independent": -34.30129675977848,
+          "interaction_only": -34.97221403650819,
+          "physical_field": -34.8124639466479,
+          "sensor_nuisance": -35.02707770825038
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.1269515557570272,
+          "equiv_sensor": 0.1269515557570272,
+          "field_plus_interaction": 0.11999741065380261,
+          "independent": 0.2412732420150421,
+          "interaction_only": 0.123348391012414,
+          "physical_field": 0.14471450763014185,
+          "sensor_nuisance": 0.11676333717454493
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "e8681cd4908987e933cd4e37b65186fe3264751df9172ddda8d348483b94fc14",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.26471191828394447,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W043",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -36.04524597662246,
+          "equiv_sensor": -36.04524597662246,
+          "field_plus_interaction": -36.109919179386324,
+          "independent": -35.41022358422582,
+          "interaction_only": -34.96991233105845,
+          "physical_field": -36.09318670202902,
+          "sensor_nuisance": -36.55072924124776
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.10739047200468409,
+          "equiv_sensor": 0.10739047200468409,
+          "field_plus_interaction": 0.10066500886425742,
+          "independent": 0.20265273628418853,
+          "interaction_only": 0.3147583207587439,
+          "physical_field": 0.10236355465612794,
+          "sensor_nuisance": 0.06477943542731406
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "f3cc7b2a131290fec9d89548d03a9a3c44f302d09aaa3fca47f614ce76abf4da",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.20302856352038534,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W044",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -33.96280434761455,
+          "equiv_sensor": -33.96280434761455,
+          "field_plus_interaction": -34.414075249209326,
+          "independent": -35.9665537805692,
+          "interaction_only": -35.005213025572985,
+          "physical_field": -34.54295985821257,
+          "sensor_nuisance": -34.20223945332007
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.2236568514100881,
+          "equiv_sensor": 0.2236568514100881,
+          "field_plus_interaction": 0.1424287767290999,
+          "independent": 0.030155385506114463,
+          "interaction_only": 0.07886237825791413,
+          "physical_field": 0.12520563345869815,
+          "sensor_nuisance": 0.17603412322799714
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "5f5a55513ef94a40dfae4c828876da7f8bb0b16b7ba37ba1bf3e26a32df92a41",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.26763441018779804,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W045",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -42.93146610336342,
+          "equiv_sensor": -42.93146610336342,
+          "field_plus_interaction": -39.91995172516841,
+          "independent": -41.33842316829357,
+          "interaction_only": -40.2154471099333,
+          "physical_field": -40.49022534691079,
+          "sensor_nuisance": -42.51125496723415
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.018061490361528026,
+          "equiv_sensor": 0.018061490361528026,
+          "field_plus_interaction": 0.36697599807150205,
+          "independent": 0.08883893422972396,
+          "interaction_only": 0.2730899043135261,
+          "physical_field": 0.20747748418335013,
+          "sensor_nuisance": 0.02749469847884177
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "cd183a35ec71f73b62ebdc6036568f8302baaabe4d8e63254f50e94c7d7d1ab6",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.5744534822548522,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W046",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -38.19225669445879,
+          "equiv_sensor": -38.19225669445879,
+          "field_plus_interaction": -39.94095933501474,
+          "independent": -40.312860849343195,
+          "interaction_only": -39.81590138066639,
+          "physical_field": -40.136732394693134,
+          "sensor_nuisance": -38.95008728292449
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.3222810585737326,
+          "equiv_sensor": 0.3222810585737326,
+          "field_plus_interaction": 0.05607675498325519,
+          "independent": 0.03866055627805911,
+          "interaction_only": 0.06354697087885419,
+          "physical_field": 0.046106240855224516,
+          "sensor_nuisance": 0.1510473598571417
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "07b4b63801d9cb70a1c6db222bf767dd131487eb157112c9837e98145d21f55e",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.1021829958384797,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W047",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -42.459688893842355,
+          "equiv_sensor": -42.459688893842355,
+          "field_plus_interaction": -38.818363343194235,
+          "independent": -39.98410358880372,
+          "interaction_only": -38.54369083272777,
+          "physical_field": -39.39021677070447,
+          "sensor_nuisance": -41.52281083216577
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.007916859626000285,
+          "equiv_sensor": 0.007916859626000285,
+          "field_plus_interaction": 0.30196773260093257,
+          "independent": 0.09412088063842124,
+          "interaction_only": 0.39741961071258886,
+          "physical_field": 0.17045421696471608,
+          "sensor_nuisance": 0.02020383983134079
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "d1281464425f9755dcb9634d90c2126750ce2184ed2fbeb4e5d566f790788fd3",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.47242194956564865,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W048",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -38.15138455451469,
+          "equiv_sensor": -38.15138455451469,
+          "field_plus_interaction": -39.58156849673458,
+          "independent": -40.125057926196135,
+          "interaction_only": -39.91831786621218,
+          "physical_field": -39.615958596485996,
+          "sensor_nuisance": -38.491212392173374
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.28635769951762857,
+          "equiv_sensor": 0.28635769951762857,
+          "field_plus_interaction": 0.06851534842330843,
+          "independent": 0.03978811920469189,
+          "interaction_only": 0.04892597371423572,
+          "physical_field": 0.06619915410504376,
+          "sensor_nuisance": 0.20385600551746305
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "9865b3afe3a3c4ed1acfb90186dd1b9ca217ca5fa06ad7f881fd760e30f2a646",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.1347145025283522,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W049",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -38.09258586452609,
+          "equiv_sensor": -38.09258586452609,
+          "field_plus_interaction": -39.14213295169152,
+          "independent": -39.04168192317056,
+          "interaction_only": -39.01466540462718,
+          "physical_field": -39.07172225527063,
+          "sensor_nuisance": -38.00175298391008
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.21712699680008885,
+          "equiv_sensor": 0.21712699680008885,
+          "field_plus_interaction": 0.07601535306517665,
+          "independent": 0.08404785696799918,
+          "interaction_only": 0.08634948849618397,
+          "physical_field": 0.08156057782319473,
+          "sensor_nuisance": 0.23777273004726784
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "8f48836c79c97cbb86b69b1133a965f30cdbaa916827723acfab8383a1fb74b7",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.15757593088837138,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W050",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.515000918063166,
+          "equiv_sensor": -31.515000918063166,
+          "field_plus_interaction": -31.530345766844942,
+          "independent": -31.63765164446545,
+          "interaction_only": -31.747035547672443,
+          "physical_field": -31.589136934948925,
+          "sensor_nuisance": -32.001556104800926
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.16114608855136953,
+          "equiv_sensor": 0.16114608855136953,
+          "field_plus_interaction": 0.15869220160290917,
+          "independent": 0.1425454091239761,
+          "interaction_only": 0.1277757413022318,
+          "physical_field": 0.1496314572218773,
+          "sensor_nuisance": 0.09906301364626657
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "3ec94b7e79dac346281dcc57d4993d2805c45c89784b29fd98c730dc042047c9",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.30832365882478646,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W051",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -29.87602654159651,
+          "equiv_sensor": -29.87602654159651,
+          "field_plus_interaction": -25.74882261192722,
+          "independent": -27.866973185231725,
+          "interaction_only": -26.19084350260006,
+          "physical_field": -26.055145369033454,
+          "sensor_nuisance": -28.14382212333871
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.006149664494532427,
+          "equiv_sensor": 0.006149664494532427,
+          "field_plus_interaction": 0.38130571550163683,
+          "independent": 0.04585347025455238,
+          "interaction_only": 0.24507898971731437,
+          "physical_field": 0.28069781498102997,
+          "sensor_nuisance": 0.03476468055640158
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "7e8c8304b38e2beeb11519cb6f53290037d95310e87dcdd4fcf803e5d8c489ee",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.6620035304826668,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W052",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -37.590727698427415,
+          "equiv_sensor": -37.590727698427415,
+          "field_plus_interaction": -38.20714739872274,
+          "independent": -36.41860203727692,
+          "interaction_only": -37.677201368223926,
+          "physical_field": -37.51947679626871,
+          "sensor_nuisance": -36.79129040672255
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.1001600361994375,
+          "equiv_sensor": 0.1001600361994375,
+          "field_plus_interaction": 0.05407378855152063,
+          "independent": 0.32340161143355367,
+          "interaction_only": 0.09186274849908509,
+          "physical_field": 0.10755691732357836,
+          "sensor_nuisance": 0.2227848617933873
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "d57122b1f1df504891dbbfbec649774c55be6394baac65ea0a64db891c549cdf",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.16163070587509898,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W053",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -28.511470184166065,
+          "equiv_sensor": -28.511470184166065,
+          "field_plus_interaction": -30.245860059275174,
+          "independent": -31.33110211055754,
+          "interaction_only": -31.57077293957743,
+          "physical_field": -30.462186410062266,
+          "sensor_nuisance": -29.25044234505677
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.34449106406684793,
+          "equiv_sensor": 0.34449106406684793,
+          "field_plus_interaction": 0.06080538025907003,
+          "independent": 0.02054127393805563,
+          "interaction_only": 0.01616365811305942,
+          "physical_field": 0.048977055109658635,
+          "sensor_nuisance": 0.16453050444646047
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "7c474e916deb3706a8cfd06a511b6658fd1ea721fdc924c436d2d23ee669f2b0",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.10978243536872867,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W054",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -38.33174890207435,
+          "equiv_sensor": -38.33174890207435,
+          "field_plus_interaction": -37.49535667164224,
+          "independent": -38.78549546470879,
+          "interaction_only": -37.735402688116274,
+          "physical_field": -37.71926214074826,
+          "sensor_nuisance": -38.46797934824699
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.10552533326462482,
+          "equiv_sensor": 0.10552533326462482,
+          "field_plus_interaction": 0.24355511947508615,
+          "independent": 0.0670343039211321,
+          "interaction_only": 0.19157842671795938,
+          "physical_field": 0.19469569693797878,
+          "sensor_nuisance": 0.09208578641859402
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "f59715e845d141b423ba8f575c2ec75b2274357aff4a43b6fff0751ee0e120eb",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.43825081641306496,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    },
+    {
+      "case_id": "W055",
+      "result": {
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW",
+        "family_log_evidence": {
+          "equiv_field": -31.04953805170607,
+          "equiv_sensor": -31.04953805170607,
+          "field_plus_interaction": -30.852973594077156,
+          "independent": -32.05058064621584,
+          "interaction_only": -31.931320439068333,
+          "physical_field": -30.909529646934672,
+          "sensor_nuisance": -31.46697967129964
+        },
+        "family_posterior_conditional_on_model": {
+          "equiv_field": 0.17218319973108487,
+          "equiv_sensor": 0.17218319973108487,
+          "field_plus_interaction": 0.20958376289156433,
+          "independent": 0.06327665300224465,
+          "interaction_only": 0.07129146660758301,
+          "physical_field": 0.19805948789179095,
+          "sensor_nuisance": 0.11342223014464738
+        },
+        "missing_vs_unscheduled_distinct": true,
+        "never_replaces_s8b_mandatory_missingness_refusal": true,
+        "no_real_world_detection_or_e3g_qualification": true,
+        "observation_digest": "b447e2931144e4dd6946aeaeb4cb7eb6e90dfe7cead873fa5ee617dd6e9a89ab",
+        "physical_field_class_probability_conditional_on_assumed_law": 0.4076432507833553,
+        "physical_stimulus_or_source_authenticated": false,
+        "profile_digest": "e17e7f9dd8ebf75c4585baa42c5e9491b63e58a016846406d41a29d53dd0dcde",
+        "rho_and_selection_propensities_physically_calibrated": false,
+        "schema": "E7_S8_E_JOINT_REFERENCE_WITNESS_CORRECTNESS_CORRELATION_AND_MNAR_REPORTING_V1",
+        "status": "E7_S8_E_ALTERNATIVE_NORMALIZED_JOINT_SELECTION_LAW"
+      }
+    }
+  ],
+  "schema": "FFBBP_E7_S8_E_INFERENCE_SEALED_V1"
+}

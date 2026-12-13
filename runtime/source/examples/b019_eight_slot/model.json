@@ -1,0 +1,153 @@
+{
+  "entity_ids": [
+    "slot-00",
+    "slot-01",
+    "slot-02",
+    "slot-03",
+    "slot-04",
+    "slot-05",
+    "slot-06",
+    "slot-07"
+  ],
+  "field_values": [
+    [
+      -1.0,
+      0.5
+    ],
+    [
+      0.75,
+      -0.5
+    ]
+  ],
+  "field_initial": [
+    0.55,
+    0.45
+  ],
+  "field_transition": [
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.2,
+      0.8
+    ]
+  ],
+  "site_count": 2,
+  "birth_probability": [
+    0.47,
+    0.47,
+    0.47,
+    0.47,
+    0.47,
+    0.47,
+    0.47,
+    0.47
+  ],
+  "survival_probability": [
+    0.79,
+    0.79,
+    0.79,
+    0.79,
+    0.79,
+    0.79,
+    0.79,
+    0.79
+  ],
+  "birth_site": [
+    0.5,
+    0.5
+  ],
+  "motion_transition": [
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.25,
+      0.75
+    ]
+  ],
+  "influence_options": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.75,
+      0.75
+    ]
+  ],
+  "influence_initial": [
+    0.35,
+    0.3,
+    0.35
+  ],
+  "influence_transition": [
+    [
+      0.8,
+      0.1,
+      0.1
+    ],
+    [
+      0.1,
+      0.8,
+      0.1
+    ],
+    [
+      0.1,
+      0.1,
+      0.8
+    ]
+  ],
+  "sensors": [
+    {
+      "source_id": "A",
+      "detection_by_state": [
+        0.65,
+        0.9
+      ],
+      "mark_one_by_state": [
+        0.15,
+        0.85
+      ],
+      "clutter_rate": 0.08,
+      "clutter_mix": [
+        0.55,
+        0.45
+      ],
+      "field_gain": 0.35
+    },
+    {
+      "source_id": "B",
+      "detection_by_state": [
+        0.72,
+        0.8
+      ],
+      "mark_one_by_state": [
+        0.2,
+        0.8
+      ],
+      "clutter_rate": 0.05,
+      "clutter_mix": [
+        0.65,
+        0.35
+      ],
+      "field_gain": -0.25
+    }
+  ],
+  "group_event_weights": [
+    0.55,
+    0.2,
+    0.25
+  ],
+  "population_coupling": 0.02,
+  "group_motion_coupling": 0.025,
+  "nongroup_motion_coupling": -0.035,
+  "field_motion_gain": 0.2,
+  "model_id": "B019_EIGHT_SLOT_RESEARCH_EXAMPLE"
+}

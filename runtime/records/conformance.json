@@ -1,0 +1,482 @@
+{
+  "absolute_tolerance": 1e-12,
+  "candidate_root": "5dcc9fc428d7171e0113360dbeb4744cd2c3aa8637efe3810b7ce709b3241a6a",
+  "executed_local": [
+    "public_detections",
+    "validate_frames",
+    "mot_result_bytes"
+  ],
+  "fixture_sha256": "1c7fd6d9ed44023a67d5fd7c9865c5f9bd8ff4e9378a05a07a08a987d144573c",
+  "mot_format_control": "a4cf78dcb620494e080e6148fb25c9c1f5fe89f24e8cb8ce25556896cdbaf6e6",
+  "native_backends_executed": [],
+  "native_qualified": 0,
+  "posterior_factors": 0,
+  "schema": "FFBBP_OFFLINE_TILE_CHECK_1",
+  "scope": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+  "sources": {
+    "ffbbp/u08_mot_native.py": "29ec481691d8ff57111c67006b869997ba4d7b15ef5f01164ca7f73f2798d944",
+    "ffbbp/u08c_bytetrack.py": "336e68db129138c397d12c4e6c0cd9ade22559ddbb084233be5bff5271865bea",
+    "release/FULL_BACKLOG_CANONICAL.json": "6766bd1b3507e4e67e5ce59b28f0f0233e8a9ae134e64b50ef04a74e1f0a00a9"
+  },
+  "tasks": {
+    "B036": {
+      "backend": "MMDetection",
+      "evidence_required": [
+        "MMDETECTION_NATIVE_CONFIGURATION.json",
+        "MMDETECTION_ABI_AND_CHECKPOINT_MANIFEST.json",
+        "MMDETECTION_PORT_PARITY_RECEIPTS/"
+      ],
+      "mask": {
+        "dtype": "bool",
+        "matched": true,
+        "reference_sha256": "cfb45cf1b6d09f7909bf5c541a7a6382ad9b6741fdaf1767f1d4a040ff9d2037",
+        "shape": [
+          1,
+          4,
+          4
+        ]
+      },
+      "native_execution": false,
+      "native_parity": "UNVERIFIED",
+      "qualification": "REFUSED_MISSING_AUTHENTIC_EVIDENCE",
+      "role": "DEPENDENT_CANDIDATE",
+      "subtasks": [
+        "B036.1",
+        "B036.2",
+        "B036.3",
+        "B036.4",
+        "B036.5"
+      ],
+      "task_contract_digest": "dc54440846ab6972dd0695d835c69807cd2b27f456f5ef1bf45303270447fe00"
+    },
+    "B037": {
+      "backend": "FastReID",
+      "crop": {
+        "dtype": "uint8",
+        "matched": true,
+        "reference_sha256": "eb13cdfac4fa96b2d46e76e252f857ad920d1b646435bae4baf75a7c212bbc11",
+        "shape": [
+          2,
+          2,
+          3
+        ]
+      },
+      "evidence_required": [
+        "FASTREID_CROP_AND_MODEL_MANIFEST.json",
+        "FASTREID_NATIVE_PARITY_RECEIPT.json",
+        "APPEARANCE_ROLE_AND_CALIBRATION_REPORT.json"
+      ],
+      "native_execution": false,
+      "native_parity": "UNVERIFIED",
+      "qualification": "REFUSED_MISSING_AUTHENTIC_EVIDENCE",
+      "role": "DEPENDENT_FEATURE",
+      "subtasks": [
+        "B037.1",
+        "B037.2",
+        "B037.3",
+        "B037.4",
+        "B037.5"
+      ],
+      "task_contract_digest": "7b159df53aa47b19925531e8ef8664331ab83c0cbce3254a02bcf99f0e476b42",
+      "vector": {
+        "dtype": "float64",
+        "matched": true,
+        "reference_sha256": "5a535ebfd6a5483cbf5c1f707b2b270df08f402cbb46c719c17fd16f19fa7f54",
+        "shape": [
+          2
+        ]
+      }
+    },
+    "B038": {
+      "backend": "MMPose",
+      "covariance": null,
+      "empty_outputs": 0,
+      "evidence_required": [
+        "MMPOSE_NATIVE_PORT_SPEC.json",
+        "POSE_EMPTY_INPUT_AND_COORDINATE_PARITY.json",
+        "POSE_UNCERTAINTY_CALIBRATION_REPORT.json"
+      ],
+      "native_execution": false,
+      "native_parity": "UNVERIFIED",
+      "qualification": "REFUSED_MISSING_AUTHENTIC_EVIDENCE",
+      "role": "DEPENDENT_FEATURE",
+      "subtasks": [
+        "B038.1",
+        "B038.2",
+        "B038.3",
+        "B038.4",
+        "B038.5"
+      ],
+      "task_contract_digest": "3882c0bc189eb324b6499901374d8274714d48f30d38d56d84a8527109259ba6",
+      "visible_and_missing": [
+        [
+          2.0,
+          2.0
+        ],
+        null
+      ]
+    },
+    "B041": {
+      "backend": "BoT-SORT",
+      "evidence_required": [
+        "BOTSORT_CONFIGURATION_AND_RIGHTS_MANIFEST.json",
+        "BOTSORT_GMC_REID_PARITY_RECEIPTS/",
+        "BOTSORT_TOTAL_COST_RECEIPT.json"
+      ],
+      "native_execution": false,
+      "native_parity": "UNVERIFIED",
+      "qualification": "REFUSED_MISSING_AUTHENTIC_EVIDENCE",
+      "reid": false,
+      "role": "COMPARATOR",
+      "scenes": [
+        {
+          "scene": "motion",
+          "trace": [
+            {
+              "frame": 1,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "46b3d94999a62c4cce06af2107e16f3f7714c6a9ccb9e035d98a6446d855d58a",
+                "shape": [
+                  1,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 2,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 3,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 4,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "efa1e98d64bde1ba36bf1f7dc016b1f2006985505c6cfffde6895e8183611058",
+                "shape": [
+                  1,
+                  5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "scene": "empty",
+          "trace": [
+            {
+              "frame": 1,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 2,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 3,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 4,
+              "gmc": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              ],
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "subtasks": [
+        "B041.1",
+        "B041.2",
+        "B041.3",
+        "B041.4",
+        "B041.5"
+      ],
+      "task_contract_digest": "5d0336dbbad24474d14f9b24bd38afaa36ed87a129d7513b3149144204983af6"
+    },
+    "B042": {
+      "backend": "OC-SORT",
+      "evidence_required": [
+        "OCSORT_INPUT_SEMANTICS_SPEC.md",
+        "OCSORT_NATIVE_PARITY_RECEIPT.json",
+        "OCSORT_EMPTY_FRAME_RESET_RECEIPT.json"
+      ],
+      "native_execution": false,
+      "native_parity": "UNVERIFIED",
+      "qualification": "REFUSED_MISSING_AUTHENTIC_EVIDENCE",
+      "reid": false,
+      "role": "COMPARATOR",
+      "scenes": [
+        {
+          "scene": "motion",
+          "trace": [
+            {
+              "frame": 1,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "46b3d94999a62c4cce06af2107e16f3f7714c6a9ccb9e035d98a6446d855d58a",
+                "shape": [
+                  1,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 2,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 3,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 4,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "efa1e98d64bde1ba36bf1f7dc016b1f2006985505c6cfffde6895e8183611058",
+                "shape": [
+                  1,
+                  5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "scene": "empty",
+          "trace": [
+            {
+              "frame": 1,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 2,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 3,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "frame": 4,
+              "gmc": null,
+              "input": {
+                "dtype": "float64",
+                "matched": true,
+                "reference_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "shape": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "subtasks": [
+        "B042.1",
+        "B042.2",
+        "B042.3",
+        "B042.4",
+        "B042.5"
+      ],
+      "task_contract_digest": "6fe5c27f13f1843fa27121a77e211939582843af16f4c42fa68e54d26f7e7193"
+    }
+  }
+}

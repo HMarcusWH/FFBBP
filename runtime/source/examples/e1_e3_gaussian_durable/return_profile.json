@@ -1,0 +1,9 @@
+{
+  "field_log_slopes_by_event": {},
+  "mean_returns_by_event": {
+    "0/camera_A": 0.65,
+    "0/camera_B": 0.5,
+    "1/camera_A": 0.85
+  },
+  "profile_kind": "POISSON_IID_GAUSSIAN_RETURNS_V1"
+}

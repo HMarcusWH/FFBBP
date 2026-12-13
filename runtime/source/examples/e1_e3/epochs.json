@@ -1,0 +1,76 @@
+[
+  {
+    "epoch": 0,
+    "epoch_id": "physical_epoch:0",
+    "event_time": 0.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "a0",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          0
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "camera_a",
+        "source_sha256": "237ef3710a24ebab0e36ace6dfe550dacbd0913d6ae9d80cc12accd443200ab3",
+        "status": "ACTIVE"
+      },
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b0",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "camera_b",
+        "source_sha256": "5d87c5644c796fe0b88ca90d759691a5c425b177bb69456d067dd0169271b605",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "epoch": 1,
+    "epoch_id": "physical_epoch:1",
+    "event_time": 1.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "a1",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "camera_a",
+        "source_sha256": "16bebc39c06c1989b144a45d71703a456dcf32d9401f7d8b93af33a2db95372e",
+        "status": "ACTIVE"
+      },
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "b1",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          0
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "camera_b",
+        "source_sha256": "6e640bafaebbbb88530d410a195b6ad9c0875831bef70d8d662d019c92d6e475",
+        "status": "ACTIVE"
+      }
+    ]
+  }
+]

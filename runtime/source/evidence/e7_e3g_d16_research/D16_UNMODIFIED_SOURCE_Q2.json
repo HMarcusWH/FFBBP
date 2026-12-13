@@ -1,0 +1,17 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_NUMERIC_DIAGNOSTIC_ONLY",
+  "empty_first_epoch_worlds": 2,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "no_complete_posterior_claim": true,
+  "no_quadrature_error_or_floating_point_certification": true,
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "q": 2,
+  "restricted_two_newborn_q2_numeric": 1.2598473626686177e-05,
+  "schema": "FFBBP_D16_UNMODIFIED_SOURCE_Q2_LATE_NEWBORN_DIAGNOSTIC_V1",
+  "second_epoch_arcs_scanned": 2116,
+  "single_eligible_paths": 64,
+  "single_newborn_q2_numeric": 0.00037616813922117844,
+  "two_restricted_eligible_paths": 16
+}

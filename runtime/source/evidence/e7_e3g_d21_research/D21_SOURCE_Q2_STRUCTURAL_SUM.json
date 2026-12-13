@@ -1,0 +1,32 @@
+{
+  "absolute_binary64_sum_difference": 0.0,
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_NUMERIC_STRUCTURAL_PARITY_ONLY",
+  "does_not_certify_continuous_W_vs_q2_error": true,
+  "does_not_certify_physical_source_or_deployment": true,
+  "independent_ten_class_q2_density_binary64": 0.0015698908229420097,
+  "mandatory_abstention": true,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "new_mixed_birth_path_counts": {
+    "replacement": 1024,
+    "survive_newborn": 32768
+  },
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "original_d11_full_second_mark_q2_density_binary64": 0.0015698908229420097,
+  "original_q2_transition_arcs": 1153156,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_D21_SOURCE_FROZEN_Q2_TEN_CLASS_EXHAUSTIVE_ACCOUNTING_V1",
+  "ten_class_source_q2_diagnostic_contributions": {
+    "0_births_0_late": 0.00011953279891312395,
+    "0_births_1_late": 0.00037616813922117844,
+    "0_births_2_late": 0.0001209126928443304,
+    "1_births_extinct_1_late": 4.4540885348798964e-05,
+    "1_births_extinct_no_late": 1.4144248345346456e-05,
+    "1_births_survive_1_late": 0.0002478484295091408,
+    "1_births_survive_no_late": 0.00038718151939678156,
+    "2_births_extinct_no_late": 1.1238212325411574e-06,
+    "2_births_one_survive_no_late": 6.211069492694155e-05,
+    "2_births_two_survive_no_late": 0.0001963275932038263
+  },
+  "whole_frozen_q2_source_inference_structural_paths_accounted_for": true
+}

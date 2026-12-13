@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"FFBBP P1-C1 synthetic-only request shape, not work authorization",
+  "type":"object","additionalProperties":false,
+  "required":["schema","request_id","operation","profile_id","source_class","partition","evidence_role","expected_generation","model_card_sha256","requested_claim","fixture_mode"],
+  "properties":{
+    "schema":{"const":"FFBBP_P1_C1_SYNTHETIC_JOB_REQUEST_V1"},
+    "request_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+    "operation":{"enum":["RUN_PUBLIC_SYNTHETIC_FIXTURE","INSPECT_SOFT_POSTERIOR","INTERNAL_REPLAY_VERIFICATION","INDEPENDENT_READ_ONLY_VERIFY"]},
+    "profile_id":{"const":"P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1"},
+    "source_class":{"const":"SYNTHETIC"},
+    "partition":{"const":"RESEARCH"},
+    "evidence_role":{"const":"SOURCE_EVENT_NOT_DERIVED_LIKELIHOOD"},
+    "expected_generation":{"type":"integer","minimum":0},
+    "model_card_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "requested_claim":{"const":"PRIVATE_SOFT_ONLY_ABSTAIN"},
+    "fixture_mode":{"const":true}
+  }
+}

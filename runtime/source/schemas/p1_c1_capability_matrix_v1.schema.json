@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FFBBP P1-C1 bounded synthetic capability matrix (structural, not an acceptance certificate)",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema","scope","status","claim_ceiling","original_task_exits_preserved","full_68_tasks_accepted","architecture_gates_accepted","mathematical_obligations_accepted","admitted_real_sources","registered_profiles","pinned_parent_source_anchors_sha256","product_admission_policy_sha256","no_cross_profile_evidence_product","primitive_source_factor_can_be_consumed_once","multiple_sources_with_shared_nuisance_require_joint_law","partition_truth_isolation_required","allowed_public_fixture_operations","not_yet_frozen_decisions"],
+  "properties": {
+    "schema": {"const":"FFBBP_P1_C1_CAPABILITY_MATRIX_V1"},
+    "scope": {"const":"EXISTING_FIVE_SYNTHETIC_REFERENCE_PROFILES_NOT_FINAL_P1_PORTFOLIO"},
+    "status": {"const":"CONTRACT_CANDIDATE_NOT_FULL_PHASE_ACCEPTANCE"},
+    "claim_ceiling": {"const":"PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE"},
+    "original_task_exits_preserved": {"const":true},
+    "full_68_tasks_accepted":{"const":false},
+    "architecture_gates_accepted":{"const":false},
+    "mathematical_obligations_accepted":{"const":false},
+    "admitted_real_sources":{"const":0},
+    "registered_profiles": {"type":"array","minItems":5,"maxItems":5,"uniqueItems":true,"items":{"type":"object","required":["profile_id","registered_card_sha256","mathematical_law","observation_measure","claim_ceiling","source_class","product_api","unimplemented"]}},
+    "pinned_parent_source_anchors_sha256": {"type":"object","minProperties":12,"maxProperties":12,"additionalProperties":{"type":"string","pattern":"^[0-9a-f]{64}$"}},
+    "product_admission_policy_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "no_cross_profile_evidence_product":{"const":true},
+    "primitive_source_factor_can_be_consumed_once":{"const":true},
+    "multiple_sources_with_shared_nuisance_require_joint_law":{"const":true},
+    "partition_truth_isolation_required":{"const":true},
+    "allowed_public_fixture_operations":{"type":"array","items":{"type":"string"},"minItems":4,"maxItems":4},
+    "not_yet_frozen_decisions":{"type":"array","minItems":1,"items":{"type":"string"}}
+  }
+}

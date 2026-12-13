@@ -1,0 +1,68 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_PARTIAL_HISTORY_ONLY",
+  "diagnostic_only_not_an_interval_certificate": true,
+  "does_not_qualify_binary64_source_or_continuous_W_posterior": true,
+  "independent_numerical_continuous_Beta_Markov_Gauss_Jacobi": {
+    "3": 0.00038708927685532493,
+    "5": 0.0003870892763949843,
+    "8": 0.0003870892763949836
+  },
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_D15_INDEPENDENT_SOURCE_Q2_AND_CONTINUOUS_BETA_SURVIVOR_DIAGNOSTIC_V1",
+  "source_free_110_digit_one_survivor_marked_Janossy_witnesses": [
+    {
+      "extent": 0,
+      "field": 0,
+      "site": 0,
+      "true_110_digit": "0.04230724220223749205281154290726169989464626692136718807953921576717411796432575416539"
+    },
+    {
+      "extent": 1,
+      "field": 0,
+      "site": 0,
+      "true_110_digit": "0.01688470377712322919165727485709234166567211579286914939189050692419323148990983891554"
+    },
+    {
+      "extent": 0,
+      "field": 0,
+      "site": 1,
+      "true_110_digit": "0.007610602861866606940211610599974903378354846624377978947398693458388030486993890676753"
+    },
+    {
+      "extent": 1,
+      "field": 0,
+      "site": 1,
+      "true_110_digit": "0.008086530231340017894632307056351936697815891256971004114541703491068119003641238990192"
+    },
+    {
+      "extent": 0,
+      "field": 1,
+      "site": 0,
+      "true_110_digit": "0.04203823983657973342421715214856032546085970059500735906705080234560415892802466084389"
+    },
+    {
+      "extent": 1,
+      "field": 1,
+      "site": 0,
+      "true_110_digit": "0.01846798038971464247708930341452508361465501783283589998149425584142103926162288771352"
+    },
+    {
+      "extent": 0,
+      "field": 1,
+      "site": 1,
+      "true_110_digit": "0.00815338590004455874044510599134354167238314923672175577931989006280493745145829762813"
+    },
+    {
+      "extent": 1,
+      "field": 1,
+      "site": 1,
+      "true_110_digit": "0.009197867963567763516057314954428765715467990705245336308748112237043122784160185338477"
+    }
+  ],
+  "unmodified_source_q2_first_epoch_worlds": 32,
+  "unmodified_source_q2_second_epoch_worlds": 1024,
+  "unmodified_source_q2_survivor_history_density_binary64": 0.00038718151939678156
+}

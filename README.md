@@ -2,38 +2,64 @@
 
 FFBBP studies which quantities an observation law determines, how that information changes under transformations, and which ambiguities can persist with more samples. Start with the [mathematical foundations](mathematics/FOUNDATIONS.md) and [51 statement records](verification/register/BATCH12_46_STATEMENT_RECONCILIATION.json).
 
+## Research runtime and validation
+
+The [Python runtime](runtime/README.md) runs synthetic inference, applies corrections to earlier observations and records how the posterior changes. Start with the six-generation journal in the runtime guide. To verify the file inventory and the historical results table, use Python 3.11 or later from the repository root.
+
+```bash
+python3 -I -B runtime/ffbbp_build.py check
+python3 -I -B runtime/evidence/r8/check.py
+```
+
+[Runtime checks on GitHub](https://github.com/HMarcusWH/FFBBP/actions/workflows/runtime.yml) exercise 192 focused tests, synthetic replay and [18 strict numerical cases](ci18/README.md). Consult the run for the commit being reviewed. The [historical snapshot](runtime/evidence/r8/README.md) preserves the two R6 source mismatches, the separate results on the original R93 source and the 18 cases pending at capture time.
+
+The [PR #56 verification record](verification/PR56_RUNTIME.md) identifies the tested revisions, the fresh two-backend precision calculation and the evidence needed to close each numerical case. The [research status](RESEARCH_STATUS.md) separates these results from scientific qualification.
+
+The [publication scope](governance/PUBLICATION_SCOPE.md) covers the selected source, tests and synthetic research records. Scientific review, deployment approval and a final release remain open.
+
 ## Public mathematics · 12 December 2026
 
-[Batch 12.46](verification/BATCH12_46_CONSOLIDATED_RECONCILIATION.md) records the [PR #52 merge](https://github.com/HMarcusWH/FFBBP/pull/52) and successful analytical replays. The strict root has 1,102 named empty-axiom reports, 2,435 inventoried native constants and 134 Python tests. The separate analytical branch contains 144 project reports under review. The 51 historical statements have 18 strict matches and 33 analytical matches within their recorded hypotheses.
+[PR #55](https://github.com/HMarcusWH/FFBBP/pull/55) merged as [320f70b](https://github.com/HMarcusWH/FFBBP/commit/320f70bd8c16c68f68945c6bc6fe9dbf8ac32fa5). All five [checks on main](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745) passed. The [research status](RESEARCH_STATUS.md) distinguishes the accepted mathematics, the analytical review and the new experiments.
 
-[Batch 12.47 reproduction and source review](verification/BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
-
-[Batch 12.48](verification/BATCH12_48_LIVE_VERIFICATION.md) checks the current checkout against the accepted source files and the complete records from [PR #53](https://github.com/HMarcusWH/FFBBP/pull/53). A changed theorem or supporting definition fails even when the declaration name and reported axioms stay the same.
-
-### Batches 12.49–12.52
-
-| Goal | Entry point |
+| Scope | What has been checked |
 | --- | --- |
-| Recover both public proof histories and six original compiler archives | [Offline restoration and scheduled verification](verification/BATCH12_50_RECOVERY.md) |
-| Inspect the declaration index, compare a proposed revision or check a completed review | [Statement review](verification/BATCH12_50_REVIEW.md) |
-| Compare shorter proofs against the same 13 sampling statements | [Isolated Lean benchmark](verification/BATCH12_51_OPTIMIZATION.md) |
-| Explore stationary processes, variance, identifiability, sample complexity and approximation error | [Seven extensions and 20 standalone theorem candidates](verification/extensions/README.md) |
-
-The two accepted input histories stay pinned. Independent review, admission of any candidate and authorization for publication are separate decisions. The new results do not change the historical counts.
+| [Strict library](verification/BATCH12_48_LIVE_VERIFICATION.md) | All 1,102 named Lean reports have empty axiom lists. The wider inventory includes 2,435 native constants, of which 15 use conventional foundations. |
+| [Analytical review](verification/BATCH12_50_REVIEW.md) | 144 project reports across 20 files remain under review. Of the 51 historical statements, 18 match the strict sources and 33 match analytical statements under their recorded hypotheses. |
+| [Seven extensions](verification/extensions/README.md) | 20 standalone theorem candidates and 11 exact examples passed their separate checks. |
+| [Sampling proof experiment](verification/BATCH12_51_OPTIMIZATION.md) | Ten shorter proofs preserved the 13 public statements and their axiom reports in both hosted comparisons. The accepted library still uses the original proofs. |
 
 ### Verify the mathematics
 
-Run this in a full Git clone with both main and `review/analytical-evidence` available, using Bash, Git and Python 3.10 or later.
+Run these commands in Bash with Git and Python 3.10 or later. A full clone supplies both pinned histories.
 
 ```bash
+git clone https://github.com/HMarcusWH/FFBBP.git
+cd FFBBP
+git rev-parse HEAD
 bash verification/diagnostics/verify_mathematics.sh
 ```
 
-The command checks the two pinned trees, 19 original edition files, the strict source archive, all seven example suites and the verifier itself. Set `FFBBP_ARCHIVES` to an absolute directory containing the [six retained archives](verification/BATCH12_47_REPRODUCTION.md#recheck-the-retained-evidence) to include the archived compiler checks. See [independent replay](verification/BATCH12_47_REPRODUCTION.md#independent-replay) to compile both snapshots from source.
+This offline check compares the live inputs with the pins, verifies the 19 frozen edition files, runs 145 example checks and runs 32 verifier tests. One more test requires the [six original archives](verification/BATCH12_47_REPRODUCTION.md#recheck-the-retained-evidence). Set `FFBBP_ARCHIVES` to their absolute directory and repeat the last command to run all 33. Compiling Lean is a [separate step](verification/CURRENT_REVIEW_HANDOFF.md).
+
+For the archive and review tools, extension examples and static sampling comparison, run the following from the same directory.
+
+```bash
+python3 -I -B verification/diagnostics/test_archive49.py
+python3 -I -B verification/diagnostics/test_review50.py
+python3 -I -B verification/extensions/check.py
+python3 -I -B verification/diagnostics/optimize51.py
+```
+
+### Reproduce a result or propose a change
+
+- [Restore both histories and all six captures offline](verification/BATCH12_50_RECOVERY.md).
+- [Find a declaration or compare proposed changes](verification/BATCH12_50_REVIEW.md).
+- [Rebuild the two snapshots and review the 51 statements](verification/CURRENT_REVIEW_HANDOFF.md).
+- [Check the remaining work before a new edition](verification/REMAINING_BUILD.md).
 
 ### Scope and licensing
 
-The [publication scope](governance/PUBLICATION_SCOPE.md) limits this repository to public mathematical material. No project-wide redistribution license has been selected.
+The [publication scope](governance/PUBLICATION_SCOPE.md) covers the public mathematics, research runtime, tests and selected project-owned synthetic evidence. Independent review remains open. The [frozen mathematical edition](editions/ABSTRACT_MATH_0.1.0_RC1.md) is unchanged. No project-wide redistribution license has been selected.
 
 ## Historical records
 

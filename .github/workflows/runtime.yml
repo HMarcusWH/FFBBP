@@ -1,0 +1,132 @@
+name: Research runtime
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  inventory:
+    name: Public inventory and receipt checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Check inventory, programme and negative controls
+        run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
+          python3 -I -B runtime/ffbbp_build.py check
+          python3 -I -B runtime/ffbbp_build.py status
+          python3 -I -B runtime/evidence/r8/check.py
+          python3 -I -B ci18/selftest.py
+          python3 -I -B verification/diagnostics/test_runtime_public.py -v
+          status=0
+          denial=$(python3 -I -B runtime/ffbbp_build.py require-release 2>&1) || status=$?
+          printf '%s\n' "$denial"
+          test "$status" -eq 2
+          [[ "$denial" == DENY_FULL_RELEASE.* ]]
+
+  public:
+    name: 192 research tests and synthetic replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Match the public 3.12 reference. The separate ci18 guests use SkylakeX.
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    defaults:
+      run:
+        shell: bash
+        working-directory: runtime
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - id: install
+        name: Isolate the replay environment
+        run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
+          python -m venv "$RUNNER_TEMP/env"
+          echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/env/bin/python" -m pip install --only-binary=:all: -r requirements-replay.txt
+          "$RUNNER_TEMP/env/bin/python" -m pip check
+      - name: Verify the public arithmetic profile
+        run: python -I -B ../verification/diagnostics/public_profile.py
+      - name: Run all 19 selected modules
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -I -B ffbbp_build.py test
+      - name: Recompute seven frozen records including the six-generation journal
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -I -B ffbbp_build.py replay --only hermite precision runtime_demo bounds science_receipt dynamic conformance
+      - name: Check privacy results and report the job container mount separately
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -I -B ffbbp_build.py privacy-host
+
+  strict:
+    name: Strict numerical replay ${{ matrix.group }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [a, b, c]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Check source inventory and build the pinned guest tools
+        run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
+          python3 -I -B runtime/ffbbp_build.py check
+          docker build --platform linux/amd64 -t ffbbp-ci18 ci18
+      - name: Run the original tests in an offline guest
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          out="$RUNNER_TEMP/receipt"
+          mkdir "$out"
+          docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+            --network none --cap-drop ALL --security-opt no-new-privileges \
+            -v "$GITHUB_WORKSPACE/runtime/source:/source:ro" -v "$out:/out" \
+            -e GROUP="$GROUP" ffbbp-ci18
+          python3 -I -B ci18/verify.py --group "$GROUP" "$out"
+      - name: Retain the guest records even on failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.group }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: warn
+          retention-days: 30
+          overwrite: true
+
+  reconcile:
+    name: Verify all 18 identities against this checkout
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: strict
+    if: always()
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          path: ${{ runner.temp }}/joined
+      - name: Reconstruct receipts from the raw records
+        run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
+          python3 -I -B runtime/ffbbp_build.py check
+          python3 -I -B ci18/verify.py --all "$RUNNER_TEMP/joined" --source runtime/source
+          test "${{ needs.strict.result }}" = success

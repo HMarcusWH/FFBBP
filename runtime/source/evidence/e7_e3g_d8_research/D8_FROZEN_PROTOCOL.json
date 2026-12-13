@@ -1,0 +1,51 @@
+{
+  "Gaussian_full_evidence_or_continuum_posterior_certified": false,
+  "all_1058_first_parent_spatial_conditionals_covered": true,
+  "all_1153156_complete_transition_arithmetic_certified": false,
+  "decision": "ABSTAIN",
+  "first_parent_ranges": [
+    [
+      0,
+      128
+    ],
+    [
+      128,
+      256
+    ],
+    [
+      256,
+      384
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      512,
+      640
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      768,
+      896
+    ],
+    [
+      896,
+      1024
+    ],
+    [
+      1024,
+      1058
+    ]
+  ],
+  "float_product_summation_and_inverse_beta_errors_certified": false,
+  "immutable_parent_D7_sha256": "65efb790c6578da330600096c1a31628c11e1e7dfdeac65f44ef8be356101e1c",
+  "independent_witness_checks": 30,
+  "research_claim": "SOFT_ONLY",
+  "schema": "FFBBP_E7_E3G_D8_FROZEN_LOCAL_PROTOCOL_V1",
+  "source_scenario_sha256": "e79360ad360d96570f929f34aa1d4a455d1d47c540aa2c796f8fccadce42ebc5",
+  "source_test_label_not_external_calibration": true
+}

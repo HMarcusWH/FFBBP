@@ -1,0 +1,63 @@
+{
+  "checkpoint_bytes": 128610783,
+  "checkpoint_loaded": false,
+  "checkpoint_sha256": "353e6bb89c521b69929fe7a0641bc3943f23ff54bc3dbbb037d0d709fde25796",
+  "detector_inputs_sha256": "dced99b6efb3d36bcdcf9fbe9adddb6b8745b7be96483b187a6b26bd93a54623",
+  "image_count": 4,
+  "model_packages": {
+    "numpy": {
+      "matches": true,
+      "observed": "2.3.5",
+      "required": "2.3.5"
+    },
+    "pillow": {
+      "matches": false,
+      "observed": "13.0.0",
+      "required": "12.3.0"
+    },
+    "pydantic": {
+      "matches": false,
+      "observed": "2.13.4",
+      "required": "2.13.5"
+    },
+    "torch": {
+      "matches": false,
+      "observed": null,
+      "required": "2.10.0+cpu"
+    },
+    "torchvision": {
+      "matches": false,
+      "observed": null,
+      "required": "0.25.0+cpu"
+    }
+  },
+  "native_machine": "x86_64",
+  "native_packages": {
+    "numpy": {
+      "matches": true,
+      "observed": "2.3.5",
+      "required": "2.3.5"
+    },
+    "torch": {
+      "matches": false,
+      "observed": null,
+      "required": "2.10.0+cpu"
+    }
+  },
+  "native_python_minor": "3.13",
+  "native_sha256": "1e03664f19d637c9a3b08b3aa00d309b0554b6d5d5822cd16e2c82d4634f430e",
+  "observed_machine": "x86_64",
+  "observed_python": "3.12.16",
+  "ordered_parts_sha256": [
+    "9c8103c6cd9b6f4eeb7264cb834aa883a506560d1198eaabc11d59a6228e7562",
+    "04156d93edbac6c59a28d9973e2a9626ce634caf4e8c52afa39b91822bffef5f"
+  ],
+  "release_authorized": false,
+  "schema": "FFBBP_RESEARCH_INPUT_PREFLIGHT_V1",
+  "u08c_capture_sha256": "8e012667c60ab9cd4bda1522b3826c4286747e4a47bbfc49b5e7a0f841ea1a1d",
+  "u08c_members": 182,
+  "vendor_members": 182,
+  "vendor_wheel_sha256": "bf175931561788c938e8156794d9c030cc2a6baafc7e8d1d5b95dfbc0b3208ce",
+  "verified_inputs_only": true,
+  "worker_executed": false
+}

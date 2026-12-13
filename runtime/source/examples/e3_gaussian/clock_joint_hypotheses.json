@@ -1,0 +1,88 @@
+[
+  {
+    "epochs": [
+      {
+        "epoch": 0,
+        "opportunities": [
+          {
+            "calibration_id": "frozen-synthetic",
+            "clock_lower": 0.8,
+            "clock_upper": 1.2,
+            "clutter_scale": 1.0,
+            "detection_scale": 1.0,
+            "epoch": 0,
+            "event_id": "ambiguous",
+            "event_time": 1.0,
+            "extra_covariance": null,
+            "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+            "marks": [
+              [
+                0.17
+              ]
+            ],
+            "measurement_bias": null,
+            "measurement_matrix": null,
+            "partition": "EXPERIMENT",
+            "raw_origin_sha256": null,
+            "revision": 0,
+            "sensor_id": "camera_a",
+            "source_sha256": "885becabeef038e0fbcf220de188584754745e6b70b84e2c9b0693af1b657ba4",
+            "status": "ACTIVE"
+          }
+        ],
+        "time_end": 1.0,
+        "time_start": 0.0
+      },
+      {
+        "epoch": 1,
+        "opportunities": [],
+        "time_end": 2.0,
+        "time_start": 1.0
+      }
+    ],
+    "prior": 0.3
+  },
+  {
+    "epochs": [
+      {
+        "epoch": 0,
+        "opportunities": [],
+        "time_end": 1.0,
+        "time_start": 0.0
+      },
+      {
+        "epoch": 1,
+        "opportunities": [
+          {
+            "calibration_id": "frozen-synthetic",
+            "clock_lower": 0.8,
+            "clock_upper": 1.2,
+            "clutter_scale": 1.0,
+            "detection_scale": 1.0,
+            "epoch": 1,
+            "event_id": "ambiguous",
+            "event_time": 1.0,
+            "extra_covariance": null,
+            "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+            "marks": [
+              [
+                0.17
+              ]
+            ],
+            "measurement_bias": null,
+            "measurement_matrix": null,
+            "partition": "EXPERIMENT",
+            "raw_origin_sha256": null,
+            "revision": 0,
+            "sensor_id": "camera_a",
+            "source_sha256": "885becabeef038e0fbcf220de188584754745e6b70b84e2c9b0693af1b657ba4",
+            "status": "ACTIVE"
+          }
+        ],
+        "time_end": 2.0,
+        "time_start": 1.0
+      }
+    ],
+    "prior": 0.7
+  }
+]

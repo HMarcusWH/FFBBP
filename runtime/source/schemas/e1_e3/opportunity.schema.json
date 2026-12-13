@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "INACTIVE",
+              "UNKNOWN"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "marks": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "calibration_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "clock_uncertainty": {
+      "const": 0,
+      "type": "number"
+    },
+    "event_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "independence": {
+      "const": "CONDITIONAL_INDEPENDENT"
+    },
+    "marks": {
+      "items": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "raw_evidence_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reference_measure": {
+      "const": "CATEGORICAL_COUNT_POISSON_V1"
+    },
+    "revision": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "source_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ACTIVE",
+        "INACTIVE",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "required": [
+    "source_id",
+    "event_id",
+    "status",
+    "marks",
+    "revision",
+    "source_sha256",
+    "calibration_id",
+    "clock_uncertainty",
+    "independence",
+    "reference_measure",
+    "raw_evidence_id"
+  ],
+  "type": "object"
+}

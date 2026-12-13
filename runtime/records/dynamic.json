@@ -1,0 +1,5360 @@
+{
+  "calibration": {
+    "active": "O only, independent H and C absent",
+    "coverage": 0.91015625,
+    "covered": 233,
+    "mean_log_density": -1.421416366673298,
+    "nominal": 0.9,
+    "physical_validation": false,
+    "pit_deciles": [
+      22,
+      28,
+      33,
+      21,
+      26,
+      19,
+      29,
+      35,
+      25,
+      18
+    ],
+    "scope": "one ordinal, exact predictive mixture",
+    "seed": 310031,
+    "simulations": 256,
+    "smc_calibration": false,
+    "unit": "one synthetic two-epoch history",
+    "wilson_95": [
+      0.8687984850418649,
+      0.9393866327337874
+    ]
+  },
+  "continuous_four_epochs": {
+    "approximation": "SMC",
+    "certified_error": false,
+    "gp_at_latent_centroids": {
+      "covariance": [
+        [
+          0.24255659949817857,
+          0.13239966817430812,
+          0.08193893634584981,
+          0.035177088254000524
+        ],
+        [
+          0.13239966817430812,
+          0.21990523036994258,
+          0.14418834151216348,
+          0.07811439978832668
+        ],
+        [
+          0.08193893634584981,
+          0.14418834151216348,
+          0.22718770811813468,
+          0.18275767608710386
+        ],
+        [
+          0.035177088254000524,
+          0.07811439978832668,
+          0.18275767608710386,
+          0.2666869534553944
+        ]
+      ],
+      "mean": [
+        -0.03316359210804414,
+        -0.11617002252118301,
+        -0.04635526080008458,
+        -0.01169070704697928
+      ]
+    },
+    "graph_is_evidence": false,
+    "kernel": {
+      "metres": 0.65,
+      "seconds": 1.8,
+      "variance": 0.32
+    },
+    "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+    "log_evidence": -14.593941007144604,
+    "model_sha256": "72dc00f37a48aee9a26f40ef90a1ff8ceb8e3924efb54979d14d56effde9837e",
+    "native_qualified": false,
+    "observations_sha256": "a283bc0a3565819b3c0297786f4d5f01c58b12c2d5313be2ce08b4cc3e1d4344",
+    "physical_validation": false,
+    "posterior_sha256": "a6daeb8bbe6b4ad87776e74050b4517863874e4401bc9ada7f6e80e3a474fee4",
+    "private": true,
+    "release": "DENY_FULL_RELEASE",
+    "revision_snapshot": {
+      "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+      "model_sha256": "72dc00f37a48aee9a26f40ef90a1ff8ceb8e3924efb54979d14d56effde9837e",
+      "observations_sha256": "a283bc0a3565819b3c0297786f4d5f01c58b12c2d5313be2ce08b4cc3e1d4344",
+      "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+      "settings": {
+        "candidates": 3,
+        "kernel": {
+          "metres": 0.65,
+          "seconds": 1.8,
+          "variance": 0.32
+        },
+        "max_draws": 1000000,
+        "max_evaluations": 200000,
+        "method": "TEMPORAL_GRAPH",
+        "move": true,
+        "native": false,
+        "particles": 384,
+        "role": "SYNTHETIC_DEVELOPMENT",
+        "seed": 167
+      }
+    },
+    "smoothed": [
+      {
+        "cardinality": {
+          "0": 0.06862549472099146,
+          "1": 0.826614560248533,
+          "2": 0.1047599450304756,
+          "3": 0.0
+        },
+        "continuous_W": {
+          "0": {
+            "covariance_given_present": 0.006779601053118145,
+            "mean_given_present": [
+              0.49297776310549934,
+              0.5771065653947198
+            ],
+            "p_overlap_given_present": 0.33787782284032786,
+            "p_present": 0.9313745052790086,
+            "variance_given_present": [
+              0.04815625159639325,
+              0.04310292148323891
+            ]
+          },
+          "1": {
+            "covariance_given_present": 0.015279493684996315,
+            "mean_given_present": [
+              0.48258658113092967,
+              0.6058336484695428
+            ],
+            "p_overlap_given_present": 0.41085954374454803,
+            "p_present": 0.1047599450304756,
+            "variance_given_present": [
+              0.07960435439752664,
+              0.026239880865708165
+            ]
+          }
+        },
+        "distinct_ancestors": 100,
+        "epoch": 0,
+        "field": {
+          "0": 0.6122391062171829,
+          "1": 0.38776089378281703
+        },
+        "group_events": {
+          "MERGE": 0.008302268963504604,
+          "SPLIT": 0.0,
+          "STAY": 0.9916977310364954
+        },
+        "group_pairs": [
+          {
+            "ordinal_pair": [
+              0,
+              1
+            ],
+            "p_both_present": 0.1047599450304756,
+            "p_cogroup_given_both": 0.07925041351529347,
+            "p_present_and_cogroup": 0.008302268963504604
+          },
+          {
+            "ordinal_pair": [
+              0,
+              2
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              0,
+              3
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              1,
+              2
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              1,
+              3
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              2,
+              3
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          }
+        ],
+        "mark_origins": {
+          "by_birth_ordinal": [
+            [
+              0.0,
+              0.8554711838515322
+            ],
+            [
+              0.0,
+              0.05281029846202666
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "expected_clutter": [
+            0.0,
+            0.09171851768644118
+          ],
+          "observed_marks": [
+            0,
+            1
+          ]
+        },
+        "mean_population": 1.036134450309484
+      },
+      {
+        "cardinality": {
+          "0": 0.020009889686744567,
+          "1": 0.6795113461438453,
+          "2": 0.2964505205712428,
+          "3": 0.0040282435981672205
+        },
+        "continuous_W": {
+          "0": {
+            "covariance_given_present": 0.002676351978090852,
+            "mean_given_present": [
+              0.4983189644670591,
+              0.5179323109605235
+            ],
+            "p_overlap_given_present": 0.264473142708542,
+            "p_present": 0.8274658464287955,
+            "variance_given_present": [
+              0.033748716774580134,
+              0.03488282735036441
+            ]
+          },
+          "1": {
+            "covariance_given_present": 0.006652196351202955,
+            "mean_given_present": [
+              0.5334466908385845,
+              0.5645591169751689
+            ],
+            "p_overlap_given_present": 0.40775273547855456,
+            "p_present": 0.40137400402636986,
+            "variance_given_present": [
+              0.03205597274419475,
+              0.03363434143050881
+            ]
+          },
+          "2": {
+            "covariance_given_present": 0.0252318858563102,
+            "mean_given_present": [
+              0.5920938528644711,
+              0.4889159041308995
+            ],
+            "p_overlap_given_present": 0.6343442018275814,
+            "p_present": 0.05565726762566735,
+            "variance_given_present": [
+              0.07741495244367391,
+              0.010595676225591488
+            ]
+          }
+        },
+        "distinct_ancestors": 128,
+        "epoch": 1,
+        "field": {
+          "0": 0.7829780262503612,
+          "1": 0.2170219737496388
+        },
+        "group_events": {
+          "MERGE": 0.0,
+          "SPLIT": 0.0,
+          "STAY": 1.0
+        },
+        "group_pairs": [
+          {
+            "ordinal_pair": [
+              0,
+              1
+            ],
+            "p_both_present": 0.25614992416309007,
+            "p_cogroup_given_both": 0.032411756476720906,
+            "p_present_and_cogroup": 0.008302268963504604
+          },
+          {
+            "ordinal_pair": [
+              0,
+              2
+            ],
+            "p_both_present": 0.020351402617759307,
+            "p_cogroup_given_both": 0.0,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              0,
+              3
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              1,
+              2
+            ],
+            "p_both_present": 0.032033924584895145,
+            "p_cogroup_given_both": 0.0,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              1,
+              3
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              2,
+              3
+            ],
+            "p_both_present": 0.0,
+            "p_cogroup_given_both": null,
+            "p_present_and_cogroup": 0.0
+          }
+        ],
+        "mark_origins": {
+          "by_birth_ordinal": [
+            [
+              0.6711892892118199,
+              0.0
+            ],
+            [
+              0.2544398941551829,
+              0.0
+            ],
+            [
+              0.03101974135305593,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "expected_clutter": [
+            0.0433510752799412,
+            0.0
+          ],
+          "observed_marks": [
+            1,
+            0
+          ]
+        },
+        "mean_population": 1.2844971180808327
+      },
+      {
+        "cardinality": {
+          "0": 0.0,
+          "1": 0.017102056795012456,
+          "2": 0.4023492375382065,
+          "3": 0.580548705666781
+        },
+        "continuous_W": {
+          "0": {
+            "covariance_given_present": 0.0009157898809116771,
+            "mean_given_present": [
+              0.4960801838766344,
+              0.5245261136450773
+            ],
+            "p_overlap_given_present": 0.27639858772413606,
+            "p_present": 0.8139827208157684,
+            "variance_given_present": [
+              0.03704681190813153,
+              0.029299712577918857
+            ]
+          },
+          "1": {
+            "covariance_given_present": 0.0023020075248771366,
+            "mean_given_present": [
+              0.4853729230650701,
+              0.557468013599077
+            ],
+            "p_overlap_given_present": 0.298936690983334,
+            "p_present": 0.9441240966799781,
+            "variance_given_present": [
+              0.05083617680367397,
+              0.03242666353256374
+            ]
+          },
+          "2": {
+            "covariance_given_present": -0.001964459993373191,
+            "mean_given_present": [
+              0.49960147746812494,
+              0.5751077294939838
+            ],
+            "p_overlap_given_present": 0.32185968240889284,
+            "p_present": 0.6673762642038649,
+            "variance_given_present": [
+              0.04642275093861728,
+              0.03974653252109245
+            ]
+          },
+          "3": {
+            "covariance_given_present": -0.0015013000422926526,
+            "mean_given_present": [
+              0.5319955206985368,
+              0.542314080593913
+            ],
+            "p_overlap_given_present": 0.2717170204085763,
+            "p_present": 0.13796356717215713,
+            "variance_given_present": [
+              0.04153850636417822,
+              0.03971683319963076
+            ]
+          }
+        },
+        "distinct_ancestors": 214,
+        "epoch": 2,
+        "field": {
+          "0": 0.5707120222511975,
+          "1": 0.4292879777488024
+        },
+        "group_events": {
+          "MERGE": 0.19795493585168855,
+          "SPLIT": 0.0,
+          "STAY": 0.8020450641483114
+        },
+        "group_pairs": [
+          {
+            "ordinal_pair": [
+              0,
+              1
+            ],
+            "p_both_present": 0.7654070015169266,
+            "p_cogroup_given_both": 0.14233897049891722,
+            "p_present_and_cogroup": 0.10894724460858252
+          },
+          {
+            "ordinal_pair": [
+              0,
+              2
+            ],
+            "p_both_present": 0.4877739442386133,
+            "p_cogroup_given_both": 0.07917419536984294,
+            "p_present_and_cogroup": 0.03861910955746684
+          },
+          {
+            "ordinal_pair": [
+              0,
+              3
+            ],
+            "p_both_present": 0.03455505737073769,
+            "p_cogroup_given_both": 0.47238118705642923,
+            "p_present_and_cogroup": 0.016323159019592085
+          },
+          {
+            "ordinal_pair": [
+              1,
+              2
+            ],
+            "p_both_present": 0.6379077564661086,
+            "p_cogroup_given_both": 0.06641664284544983,
+            "p_present_and_cogroup": 0.04236769162955173
+          },
+          {
+            "ordinal_pair": [
+              1,
+              3
+            ],
+            "p_both_present": 0.09610832578023931,
+            "p_cogroup_given_both": 0.0,
+            "p_present_and_cogroup": 0.0
+          },
+          {
+            "ordinal_pair": [
+              2,
+              3
+            ],
+            "p_both_present": 0.12224326916592394,
+            "p_cogroup_given_both": 0.0,
+            "p_present_and_cogroup": 0.0
+          }
+        ],
+        "mark_origins": {
+          "by_birth_ordinal": [
+            [
+              0.3322780485441213,
+              0.3045050030263615
+            ],
+            [
+              0.38193184003661007,
+              0.3495369274914042
+            ],
+            [
+              0.21975811445793447,
+              0.26027710859006414
+            ],
+            [
+              0.04366288687928852,
+              0.056408648858553026
+            ]
+          ],
+          "expected_clutter": [
+            0.02236911008204556,
+            0.029272312033617066
+          ],
+          "observed_marks": [
+            1,
+            1
+          ]
+        },
+        "mean_population": 2.5634466488717687
+      },
+      {
+        "cardinality": {
+          "0": 0.0025604898880423077,
+          "1": 0.06280169235812968,
+          "2": 0.3833982623165524,
+          "3": 0.5512395554372757
+        },
+        "continuous_W": {
+          "0": {
+            "covariance_given_present": 0.001434059097168705,
+            "mean_given_present": [
+              0.49106065092624446,
+              0.5511207370781299
+            ],
+            "p_overlap_given_present": 0.29171560250132583,
+            "p_present": 0.6816684219284525,
+            "variance_given_present": [
+              0.03305522579194248,
+              0.026575902051105937
+            ]
+          },
+          "1": {
+            "covariance_given_present": 0.00270004023385928,
+            "mean_given_present": [
+              0.4815921726274214,
+              0.5601598233730004
+            ],
+            "p_overlap_given_present": 0.28412988737037187,
+            "p_present": 0.8009701390640376,
+            "variance_given_present": [
+              0.04306850512752902,
+              0.03348119188880766
+            ]
+          },
+          "2": {
+            "covariance_given_present": -0.0024483926708867565,
+            "mean_given_present": [
+              0.5094810661387498,
+              0.5691689785569445
+            ],
+            "p_overlap_given_present": 0.32238006579507744,
+            "p_present": 0.7497424350100417,
+            "variance_given_present": [
+              0.0346989622327033,
+              0.03388540404658319
+            ]
+          },
+          "3": {
+            "covariance_given_present": -0.0035435965889347165,
+            "mean_given_present": [
+              0.5515313533781935,
+              0.5498809987266708
+            ],
+            "p_overlap_given_present": 0.3787559871638321,
+            "p_present": 0.2509358873005295,
+            "variance_given_present": [
+              0.04892991171127781,
+              0.03607477071750903
+            ]
+          }
+        },
+        "distinct_ancestors": 384,
+        "epoch": 3,
+        "field": {
+          "0": 0.5408303413927328,
+          "1": 0.45916965860726716
+        },
+        "group_events": {
+          "MERGE": 0.21051702325181357,
+          "SPLIT": 0.037525239500515166,
+          "STAY": 0.7519577372476712
+        },
+        "group_pairs": [
+          {
+            "ordinal_pair": [
+              0,
+              1
+            ],
+            "p_both_present": 0.5378982185663929,
+            "p_cogroup_given_both": 0.213381694330074,
+            "p_present_and_cogroup": 0.11477763325482539
+          },
+          {
+            "ordinal_pair": [
+              0,
+              2
+            ],
+            "p_both_present": 0.48750455266418624,
+            "p_cogroup_given_both": 0.17861620940520245,
+            "p_present_and_cogroup": 0.08707621526465584
+          },
+          {
+            "ordinal_pair": [
+              0,
+              3
+            ],
+            "p_both_present": 0.07261400821614108,
+            "p_cogroup_given_both": 0.15009314134804966,
+            "p_present_and_cogroup": 0.010898864599033704
+          },
+          {
+            "ordinal_pair": [
+              1,
+              2
+            ],
+            "p_both_present": 0.5734237779517003,
+            "p_cogroup_given_both": 0.12963293842891413,
+            "p_present_and_cogroup": 0.07433460930088809
+          },
+          {
+            "ordinal_pair": [
+              1,
+              3
+            ],
+            "p_both_present": 0.1543955610076485,
+            "p_cogroup_given_both": 0.2622988557087869,
+            "p_present_and_cogroup": 0.0404977789788224
+          },
+          {
+            "ordinal_pair": [
+              2,
+              3
+            ],
+            "p_both_present": 0.21128081022231027,
+            "p_cogroup_given_both": 0.14003482946036705,
+            "p_present_and_cogroup": 0.029586672227729392
+          }
+        ],
+        "mark_origins": {
+          "by_birth_ordinal": [
+            [
+              0.0,
+              0.28866697378089007
+            ],
+            [
+              0.0,
+              0.32202186637279423
+            ],
+            [
+              0.0,
+              0.2806276480251717
+            ],
+            [
+              0.0,
+              0.09599063886408156
+            ]
+          ],
+          "expected_clutter": [
+            0.0,
+            0.012692872957061974
+          ],
+          "observed_marks": [
+            0,
+            1
+          ]
+        },
+        "mean_population": 2.483316883303061
+      }
+    ],
+    "snapshot_sha256": "bd597426c1dcac85875683558975a065dd2b00205f3a2ca42b8edb77433846d0",
+    "solver": "TEMPORAL_GRAPH",
+    "synthetic_only": true,
+    "trace": [
+      {
+        "epoch": 0,
+        "ess": 245.5350635058424,
+        "min_selection_mass": 0.027801685133101058,
+        "move_acceptance": 0.4817708333333333,
+        "predictive_log": -3.8505382128615424
+      },
+      {
+        "epoch": 1,
+        "ess": 138.68712334596637,
+        "min_selection_mass": 0.016671419120103326,
+        "move_acceptance": 0.4036458333333333,
+        "predictive_log": -4.026403165717765
+      },
+      {
+        "epoch": 2,
+        "ess": 285.6476282158527,
+        "min_selection_mass": 0.016699081764968343,
+        "move_acceptance": 0.5677083333333334,
+        "predictive_log": -4.3175762631467185
+      },
+      {
+        "epoch": 3,
+        "ess": 288.57411021900333,
+        "min_selection_mass": 0.0720533466854905,
+        "move_acceptance": 0.7291666666666666,
+        "predictive_log": -2.3994233654185786
+      }
+    ],
+    "work": {
+      "candidates": 3,
+      "graph_candidate_slots": 4608,
+      "graph_evaluations": 4608,
+      "moves": true,
+      "native_requested": false,
+      "particles": 384,
+      "physical_target_evaluations": 6144,
+      "seed": 167,
+      "spatial_draws": 36609,
+      "spatial_score_evaluations": 14710,
+      "target_cache_capacity": 0,
+      "target_cache_hits": 0,
+      "target_evaluations": 6144
+    }
+  },
+  "dependency_discovery": {
+    "gpytorch": false,
+    "linear_operator": false,
+    "torch": false,
+    "torch_geometric": false
+  },
+  "finite_reference": {
+    "discordant": {
+      "batch": {
+        "gp_at_latent_centroids": {
+          "covariance": [
+            [
+              0.2006711876846336,
+              0.059745491476103314
+            ],
+            [
+              0.059745491476103314,
+              0.255603463384642
+            ]
+          ],
+          "mean": [
+            -0.6833370052718353,
+            0.13633581796356706
+          ]
+        },
+        "log_evidence": -16.459028905124825,
+        "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+        "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+        "paths": 6052,
+        "shares_transition_law": true,
+        "smoothed": [
+          {
+            "cardinality": {
+              "0": 0.0018978462534425344,
+              "1": 0.10871175864868528,
+              "2": 0.8893903950978722
+            },
+            "field": {
+              "0": 0.816341117080113,
+              "1": 0.18365888291988705
+            },
+            "group_events": {
+              "MERGE": 0.3191825738722865,
+              "SPLIT": 0.0,
+              "STAY": 0.6808174261277136
+            },
+            "p_joined": 0.3191825738722865
+          },
+          {
+            "cardinality": {
+              "0": 0.05566413990590824,
+              "1": 0.31947147386384156,
+              "2": 0.6248643862302502
+            },
+            "field": {
+              "0": 0.3937966140001271,
+              "1": 0.6062033859998729
+            },
+            "group_events": {
+              "MERGE": 0.09139354660779152,
+              "SPLIT": 0.04916046356313047,
+              "STAY": 0.859445989829078
+            },
+            "p_joined": 0.28044779652390905
+          }
+        ]
+      },
+      "max_abs": {
+        "cardinality": 4.440892098500626e-16,
+        "co_group": 2.7755575615628914e-16,
+        "field": 4.440892098500626e-16,
+        "gp_covariance": 2.220446049250313e-16,
+        "gp_mean": 1.942890293094024e-16,
+        "group_events": 3.3306690738754696e-16,
+        "log_evidence": 3.552713678800501e-15
+      },
+      "sequential": {
+        "approximation": "BINARY64",
+        "certified_error": false,
+        "gp_at_latent_centroids": {
+          "covariance": [
+            [
+              0.20067118768463338,
+              0.059745491476103224
+            ],
+            [
+              0.059745491476103224,
+              0.25560346338464185
+            ]
+          ],
+          "mean": [
+            -0.6833370052718353,
+            0.13633581796356725
+          ]
+        },
+        "graph_is_evidence": false,
+        "kernel": {
+          "metres": 0.65,
+          "seconds": 1.8,
+          "variance": 0.32
+        },
+        "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+        "log_evidence": -16.45902890512482,
+        "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+        "native_qualified": false,
+        "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+        "physical_validation": false,
+        "posterior_sha256": "44076a1ed495f81c3ca8a71082f96a6fb6981ce1f41ce2e6bd2a10e8a39679f9",
+        "private": true,
+        "release": "DENY_FULL_RELEASE",
+        "smoothed": [
+          {
+            "cardinality": {
+              "0": 0.001897846253442529,
+              "1": 0.10871175864868511,
+              "2": 0.8893903950978723
+            },
+            "continuous_W": {},
+            "distinct_ancestors": 74,
+            "epoch": 0,
+            "field": {
+              "0": 0.8163411170801131,
+              "1": 0.1836588829198869
+            },
+            "group_events": {
+              "MERGE": 0.31918257387228677,
+              "SPLIT": 0.0,
+              "STAY": 0.6808174261277132
+            },
+            "group_pairs": [
+              {
+                "ordinal_pair": [
+                  0,
+                  1
+                ],
+                "p_both_present": 0.8893903950978723,
+                "p_cogroup_given_both": 0.35887791866378604,
+                "p_present_and_cogroup": 0.31918257387228677
+              }
+            ],
+            "mark_origins": {
+              "by_birth_ordinal": [
+                [
+                  0.0,
+                  0.9750853073048449
+                ],
+                [
+                  0.0,
+                  0.8674070655485393
+                ]
+              ],
+              "expected_clutter": [
+                0.0,
+                0.15750762714661642
+              ],
+              "observed_marks": [
+                0,
+                2
+              ]
+            },
+            "mean_population": 1.8874925488444299
+          },
+          {
+            "cardinality": {
+              "0": 0.05566413990590809,
+              "1": 0.3194714738638412,
+              "2": 0.6248643862302506
+            },
+            "continuous_W": {},
+            "distinct_ancestors": 6052,
+            "epoch": 1,
+            "field": {
+              "0": 0.39379661400012755,
+              "1": 0.6062033859998724
+            },
+            "group_events": {
+              "MERGE": 0.09139354660779148,
+              "SPLIT": 0.04916046356313051,
+              "STAY": 0.859445989829078
+            },
+            "group_pairs": [
+              {
+                "ordinal_pair": [
+                  0,
+                  1
+                ],
+                "p_both_present": 0.6248643862302506,
+                "p_cogroup_given_both": 0.4488138589811864,
+                "p_present_and_cogroup": 0.28044779652390933
+              }
+            ],
+            "mark_origins": {
+              "by_birth_ordinal": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "expected_clutter": [
+                0.0,
+                0.0
+              ],
+              "observed_marks": [
+                0,
+                0
+              ]
+            },
+            "mean_population": 1.5692002463243426
+          }
+        ],
+        "solver": "ENUMERATE",
+        "synthetic_only": true,
+        "trace": [
+          {
+            "epoch": 0,
+            "histories": 74,
+            "predictive_log": -10.002093821513764
+          },
+          {
+            "epoch": 1,
+            "histories": 6052,
+            "predictive_log": -6.456935083611057
+          }
+        ],
+        "work": {
+          "paths": 6052
+        }
+      }
+    },
+    "ordinary": {
+      "batch": {
+        "gp_at_latent_centroids": {
+          "covariance": [
+            [
+              0.23409268205912123,
+              0.12343302058613088
+            ],
+            [
+              0.12343302058613088,
+              0.22267314862946144
+            ]
+          ],
+          "mean": [
+            -0.04987456216620447,
+            -0.14148095804060196
+          ]
+        },
+        "log_evidence": -7.538845970669003,
+        "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+        "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+        "paths": 6052,
+        "shares_transition_law": true,
+        "smoothed": [
+          {
+            "cardinality": {
+              "0": 0.040220089832873146,
+              "1": 0.7509178148714817,
+              "2": 0.2088620952956452
+            },
+            "field": {
+              "0": 0.6711161763762062,
+              "1": 0.32888382362379376
+            },
+            "group_events": {
+              "MERGE": 0.030900570424471946,
+              "SPLIT": 0.0,
+              "STAY": 0.9690994295755281
+            },
+            "p_joined": 0.030900570424471946
+          },
+          {
+            "cardinality": {
+              "0": 0.017753844950670488,
+              "1": 0.7190222945290611,
+              "2": 0.26322386052026847
+            },
+            "field": {
+              "0": 0.8465573838109948,
+              "1": 0.15344261618900523
+            },
+            "group_events": {
+              "MERGE": 0.034638852353208946,
+              "SPLIT": 0.005954647089055296,
+              "STAY": 0.9594065005577358
+            },
+            "p_joined": 0.04716894202726606
+          }
+        ]
+      },
+      "max_abs": {
+        "cardinality": 1.6653345369377348e-16,
+        "co_group": 2.0816681711721685e-17,
+        "field": 1.1102230246251565e-16,
+        "gp_covariance": 5.551115123125783e-17,
+        "gp_mean": 2.220446049250313e-16,
+        "group_events": 1.0408340855860843e-17,
+        "log_evidence": 0.0
+      },
+      "sequential": {
+        "approximation": "BINARY64",
+        "certified_error": false,
+        "gp_at_latent_centroids": {
+          "covariance": [
+            [
+              0.23409268205912126,
+              0.12343302058613088
+            ],
+            [
+              0.12343302058613088,
+              0.2226731486294615
+            ]
+          ],
+          "mean": [
+            -0.04987456216620438,
+            -0.14148095804060173
+          ]
+        },
+        "graph_is_evidence": false,
+        "kernel": {
+          "metres": 0.65,
+          "seconds": 1.8,
+          "variance": 0.32
+        },
+        "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+        "log_evidence": -7.538845970669003,
+        "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+        "native_qualified": false,
+        "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+        "physical_validation": false,
+        "posterior_sha256": "fe097797633a9d1942fa9e9a3ca5b09739ece1f3ae3fc4d527a6149bd22e2967",
+        "private": true,
+        "release": "DENY_FULL_RELEASE",
+        "smoothed": [
+          {
+            "cardinality": {
+              "0": 0.04022008983287317,
+              "1": 0.7509178148714817,
+              "2": 0.20886209529564514
+            },
+            "continuous_W": {},
+            "distinct_ancestors": 74,
+            "epoch": 0,
+            "field": {
+              "0": 0.6711161763762064,
+              "1": 0.32888382362379365
+            },
+            "group_events": {
+              "MERGE": 0.030900570424471935,
+              "SPLIT": 0.0,
+              "STAY": 0.9690994295755281
+            },
+            "group_pairs": [
+              {
+                "ordinal_pair": [
+                  0,
+                  1
+                ],
+                "p_both_present": 0.20886209529564514,
+                "p_cogroup_given_both": 0.14794723944874752,
+                "p_present_and_cogroup": 0.030900570424471935
+              }
+            ],
+            "mark_origins": {
+              "by_birth_ordinal": [
+                [
+                  0.0,
+                  0.8313356153848601
+                ],
+                [
+                  0.0,
+                  0.10266986690719083
+                ]
+              ],
+              "expected_clutter": [
+                0.0,
+                0.0659945177079491
+              ],
+              "observed_marks": [
+                0,
+                1
+              ]
+            },
+            "mean_population": 1.168642005462772
+          },
+          {
+            "cardinality": {
+              "0": 0.01775384495067048,
+              "1": 0.7190222945290612,
+              "2": 0.2632238605202683
+            },
+            "continuous_W": {},
+            "distinct_ancestors": 6052,
+            "epoch": 1,
+            "field": {
+              "0": 0.8465573838109949,
+              "1": 0.15344261618900512
+            },
+            "group_events": {
+              "MERGE": 0.03463885235320894,
+              "SPLIT": 0.005954647089055292,
+              "STAY": 0.9594065005577358
+            },
+            "group_pairs": [
+              {
+                "ordinal_pair": [
+                  0,
+                  1
+                ],
+                "p_both_present": 0.2632238605202683,
+                "p_cogroup_given_both": 0.17919706038060337,
+                "p_present_and_cogroup": 0.04716894202726604
+              }
+            ],
+            "mark_origins": {
+              "by_birth_ordinal": [
+                [
+                  0.7297975296849196,
+                  0.0
+                ],
+                [
+                  0.22946348696193913,
+                  0.0
+                ]
+              ],
+              "expected_clutter": [
+                0.04073898335314113,
+                0.0
+              ],
+              "observed_marks": [
+                1,
+                0
+              ]
+            },
+            "mean_population": 1.245470015569598
+          }
+        ],
+        "solver": "ENUMERATE",
+        "synthetic_only": true,
+        "trace": [
+          {
+            "epoch": 0,
+            "histories": 74,
+            "predictive_log": -3.8738428220444163
+          },
+          {
+            "epoch": 1,
+            "histories": 6052,
+            "predictive_log": -3.6650031486245873
+          }
+        ],
+        "work": {
+          "paths": 6052
+        }
+      }
+    }
+  },
+  "limits": {
+    "empirical_development_only": true,
+    "equal_logical_target_calls": true,
+    "equal_physical_target_calls": false,
+    "equal_wall_time": false,
+    "native_executed": false,
+    "release": "DENY_FULL_RELEASE"
+  },
+  "matched_target_work": [
+    {
+      "case": "ordinary",
+      "mean_final_ess": 36.12124175831333,
+      "mean_max_abs": {
+        "cardinality": 0.09801665661672135,
+        "co_group": 0.015332975877865394,
+        "field": 0.07750294300204573,
+        "gp_covariance": 0.010443503195877701,
+        "gp_mean": 0.04287709082022818,
+        "group_events": 0.018635186542779146,
+        "log_evidence": 0.2155038204726325
+      },
+      "method": "UNIFORM",
+      "proposal": "UNIFORM",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.18441989517938095,
+            "co_group": 0.02727290507531878,
+            "field": 0.11172883164070935,
+            "gp_covariance": 0.0071588010409675,
+            "gp_mean": 0.04570949978236939,
+            "group_events": 0.02727290507531878,
+            "log_evidence": 0.08566736422387677
+          },
+          "posterior_sha256": "fc69f392fba2b9921217c44be9bee898a88ad93aab4f88935430f43f95d8afe1",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "f613078f38b891842ae92ea7df3fdcef10f6a1fe12af39de16e46fea0f032096",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 49.38183510592749,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.65625,
+              "predictive_log": -3.8262753916429677
+            },
+            {
+              "epoch": 1,
+              "ess": 34.54904768901192,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.71875,
+              "predictive_log": -3.626903214802159
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 327,
+            "seed": 161,
+            "spatial_draws": 1614,
+            "spatial_score_evaluations": 1614,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 697,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.06822737583449379,
+            "co_group": 0.00737646648607523,
+            "field": 0.06700337067377721,
+            "gp_covariance": 0.004423958098618702,
+            "gp_mean": 0.04264381842099594,
+            "group_events": 0.02369618881869795,
+            "log_evidence": 0.20855729514815025
+          },
+          "posterior_sha256": "39ef22118ab492970b27cf6f6d2becf9ccc1a467dc2dc2f2d6d2b222dd783e1e",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "b9769a7e6313ead267c747e30d69c65a8ac15eabd8d2792e0d3959052fef9e3d",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 47.75394604162208,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6875,
+              "predictive_log": -3.8788071419472248
+            },
+            {
+              "epoch": 1,
+              "ess": 40.946536841406335,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6328125,
+              "predictive_log": -3.4514815335736277
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 342,
+            "seed": 162,
+            "spatial_draws": 1610,
+            "spatial_score_evaluations": 1610,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 682,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.10572617963868929,
+            "co_group": 0.016908252745398124,
+            "field": 0.0529528710378635,
+            "gp_covariance": 0.011870656696344378,
+            "gp_mean": 0.05149478052487236,
+            "group_events": 0.0169082527453982,
+            "log_evidence": 0.12775470242238285
+          },
+          "posterior_sha256": "e19cc25a7e6139ee48f4eaa5ccf80fdc27146db6b7bb2c576cde9ee42c479778",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "89a029f0fcdaff032b719e22e5bb1b2bc100cf17b84f972522e941a9863c6298",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 44.13226964460073,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6953125,
+              "predictive_log": -3.973196791589001
+            },
+            {
+              "epoch": 1,
+              "ess": 33.069882805258544,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.7734375,
+              "predictive_log": -3.6934038815023853
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 300,
+            "seed": 163,
+            "spatial_draws": 1545,
+            "spatial_score_evaluations": 1545,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 724,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.04957997408651926,
+            "co_group": 0.011989511880739885,
+            "field": 0.036732556849295536,
+            "gp_covariance": 0.0173263765518626,
+            "gp_mean": 0.01131234001119974,
+            "group_events": 0.0154830535375996,
+            "log_evidence": 0.17295874138975975
+          },
+          "posterior_sha256": "da3e1a4d97e93d59133382563d6fc47f89ca682082ca8f762323890ae6cb0e3f",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "9b717d530e7f460747c154ee170e9d8e21f491e6f17ea75c8c7bcc805e66218c",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 48.45942584813592,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6640625,
+              "predictive_log": -3.8099536542197483
+            },
+            {
+              "epoch": 1,
+              "ess": 38.78815645068008,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6015625,
+              "predictive_log": -3.5559335750594956
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 297,
+            "seed": 164,
+            "spatial_draws": 1438,
+            "spatial_score_evaluations": 1438,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 727,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.08000592992865196,
+            "co_group": 0.01481834496090724,
+            "field": 0.12767217199448688,
+            "gp_covariance": 0.01482893824718523,
+            "gp_mean": 0.054370543695641704,
+            "group_events": 0.01481834496090724,
+            "log_evidence": 0.26410090560552035
+          },
+          "posterior_sha256": "6d56c742361a4a70ab4aeabdef23ded0882d249ccd0458dadfb6166f37382107",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "2de15a58155b2949c00abc3ae24510f77e9a51e602470a4eb0ac58a80eab199e",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 50.65186181662711,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6640625,
+              "predictive_log": -3.8505312318561034
+            },
+            {
+              "epoch": 1,
+              "ess": 40.66485911685806,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.5859375,
+              "predictive_log": -3.4242138332073795
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 341,
+            "seed": 165,
+            "spatial_draws": 1630,
+            "spatial_score_evaluations": 1630,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 683,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.10014058503259282,
+            "co_group": 0.013632374118753107,
+            "field": 0.06892785581614191,
+            "gp_covariance": 0.0070522885402877905,
+            "gp_mean": 0.05173156248628993,
+            "group_events": 0.013632374118753107,
+            "log_evidence": 0.43398391404610503
+          },
+          "posterior_sha256": "b6d77c36d8d006a477eb81a415e53e8f6c660d481adbf7d63fe37e86b5709ff6",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "20b90528b680a1b108bd5e9e1a91c8b367b9ea080fb0ed5a6eb9d902694988c2",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 49.33903737205241,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.640625,
+              "predictive_log": -3.863849752482394
+            },
+            {
+              "epoch": 1,
+              "ess": 28.70896764666505,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6796875,
+              "predictive_log": -4.108980132232714
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 321,
+            "seed": 166,
+            "spatial_draws": 1631,
+            "spatial_score_evaluations": 1631,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 703,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 28.70896764666505
+    },
+    {
+      "case": "ordinary",
+      "mean_final_ess": 62.901911582107395,
+      "mean_max_abs": {
+        "cardinality": 0.062005961126228165,
+        "co_group": 0.019145072711276776,
+        "field": 0.0605321507210223,
+        "gp_covariance": 0.009421224388020358,
+        "gp_mean": 0.027171949174602198,
+        "group_events": 0.019768373438744803,
+        "log_evidence": 0.1030801394889848
+      },
+      "method": "TEMPORAL_GRAPH",
+      "proposal": "TEMPORAL_GRAPH",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.0822848955512614,
+            "co_group": 0.028821449503005313,
+            "field": 0.04587941613485891,
+            "gp_covariance": 0.006288109036936704,
+            "gp_mean": 0.027095354700903816,
+            "group_events": 0.028821449503005313,
+            "log_evidence": 0.0405049151723631
+          },
+          "posterior_sha256": "b1455184f584ebd23144415811a84da0d59b03e5f786e44710ba23d35c8acf47",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "332fcf5037ef3d8a7bb7ac528b2817576cb3dadc5a0128bdd154df171272560a",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 83.97708684101714,
+              "min_selection_mass": 0.028088190428216805,
+              "move_acceptance": 0.4921875,
+              "predictive_log": -3.8485354938661174
+            },
+            {
+              "epoch": 1,
+              "ess": 62.52545907194365,
+              "min_selection_mass": 0.01760504082713112,
+              "move_acceptance": 0.5625,
+              "predictive_log": -3.649805561630523
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 325,
+            "seed": 161,
+            "spatial_draws": 1608,
+            "spatial_score_evaluations": 1608,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 699,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.05559864399617892,
+            "co_group": 0.016144442555174034,
+            "field": 0.0671592400676968,
+            "gp_covariance": 0.00798211439578965,
+            "gp_mean": 0.006258074055858764,
+            "group_events": 0.02480344183978267,
+            "log_evidence": 0.2889698319555194
+          },
+          "posterior_sha256": "283e55d3d262b54dff6ec8d8891b20a81a1e18fcbf1d06dd1966d09098c42e3e",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "cd2899432d7a258d256386e0f0b9eb8f9c3691b0ed25b575e7aee164b3b6c58e",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 83.96670287531393,
+              "min_selection_mass": 0.031030543811543757,
+              "move_acceptance": 0.53125,
+              "predictive_log": -3.8074580407958485
+            },
+            {
+              "epoch": 1,
+              "ess": 68.08168050627702,
+              "min_selection_mass": 0.017156723849537734,
+              "move_acceptance": 0.4296875,
+              "predictive_log": -3.4424180979176353
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 349,
+            "seed": 162,
+            "spatial_draws": 1678,
+            "spatial_score_evaluations": 1678,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 675,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.03521869746285035,
+            "co_group": 0.022609564583079222,
+            "field": 0.09321477829586924,
+            "gp_covariance": 0.011848350412639555,
+            "gp_mean": 0.07009852345094102,
+            "group_events": 0.022609564583079222,
+            "log_evidence": 0.12522976256845197
+          },
+          "posterior_sha256": "053896f3f125cc97b3822ed360844938624425a4ad26a91b6702c32985f97364",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "da00902895b15943a2aa73be81c0c5ac8cc45152558d09ffa0c3216f3be95123",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 84.33523635354263,
+              "min_selection_mass": 0.028088190428216805,
+              "move_acceptance": 0.5625,
+              "predictive_log": -3.907380690341546
+            },
+            {
+              "epoch": 1,
+              "ess": 63.203266946894104,
+              "min_selection_mass": 0.017187087340343174,
+              "move_acceptance": 0.46875,
+              "predictive_log": -3.5062355177590048
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 299,
+            "seed": 163,
+            "spatial_draws": 1549,
+            "spatial_score_evaluations": 1549,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 725,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.03687255002747575,
+            "co_group": 0.01065494048222975,
+            "field": 0.022191693249442507,
+            "gp_covariance": 0.005684529810851838,
+            "gp_mean": 0.012658443861345528,
+            "group_events": 0.010654940482229813,
+            "log_evidence": 0.026557984283691383
+          },
+          "posterior_sha256": "fb275bc291a47fc48c0375205b53215ce004dd59ccfefcc257e85c6b7bd41963",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "4c4c6365ba285b2d7e897838738a53625c8e8f7560c65d7c76b360e3278e7bc0",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 81.70955368415139,
+              "min_selection_mass": 0.028739086967845322,
+              "move_acceptance": 0.4765625,
+              "predictive_log": -3.840839167246748
+            },
+            {
+              "epoch": 1,
+              "ess": 61.58034158826258,
+              "min_selection_mass": 0.017722546681713358,
+              "move_acceptance": 0.5078125,
+              "predictive_log": -3.724564787705947
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 306,
+            "seed": 164,
+            "spatial_draws": 1523,
+            "spatial_score_evaluations": 1523,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 718,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.049731121054714944,
+            "co_group": 0.01858964838324142,
+            "field": 0.05424477164198008,
+            "gp_covariance": 0.01596592023464348,
+            "gp_mean": 0.02434265802878033,
+            "group_events": 0.013670453463440837,
+            "log_evidence": 0.07437338231535229
+          },
+          "posterior_sha256": "d70412a537a5b5fef22512d20328dbddbbedc7e429f3bbcd724a1767d09c50f3",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "94decfeebfd04166621311c91ddb9b5641ec6b125dd34e8b93cd2c57b4e1428d",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 82.00311314483893,
+              "min_selection_mass": 0.029951721277095264,
+              "move_acceptance": 0.5390625,
+              "predictive_log": -3.9153563890860994
+            },
+            {
+              "epoch": 1,
+              "ess": 63.99228685789082,
+              "min_selection_mass": 0.01700011124067927,
+              "move_acceptance": 0.546875,
+              "predictive_log": -3.6978629638982556
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 322,
+            "seed": 165,
+            "spatial_draws": 1566,
+            "spatial_score_evaluations": 1566,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 702,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.11232985866488765,
+            "co_group": 0.018050390760930922,
+            "field": 0.08050300493628626,
+            "gp_covariance": 0.00875832243726092,
+            "gp_mean": 0.022578640949783742,
+            "group_events": 0.018050390760930957,
+            "log_evidence": 0.06284496063853062
+          },
+          "posterior_sha256": "4d25427e3ebda7e117e5c5aea08d474b020c4657b0b609ef48c79991359d6650",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "69db25f886975bbad275dcd15c8c293b4475d3b24710ec23d1b4ef584f50e9d2",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 81.45156483238189,
+              "min_selection_mass": 0.028739086967845322,
+              "move_acceptance": 0.453125,
+              "predictive_log": -3.7346451221503525
+            },
+            {
+              "epoch": 1,
+              "ess": 58.0284345213762,
+              "min_selection_mass": 0.01775773835753578,
+              "move_acceptance": 0.40625,
+              "predictive_log": -3.8670458091571813
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 293,
+            "seed": 166,
+            "spatial_draws": 1651,
+            "spatial_score_evaluations": 1651,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 731,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 58.0284345213762
+    },
+    {
+      "case": "ordinary",
+      "mean_final_ess": 65.6722942957415,
+      "mean_max_abs": {
+        "cardinality": 0.05645437654718948,
+        "co_group": 0.021250895360656406,
+        "field": 0.057214228471942935,
+        "gp_covariance": 0.00950208318584398,
+        "gp_mean": 0.03367566644157783,
+        "group_events": 0.029349978350521593,
+        "log_evidence": 0.09003226828034316
+      },
+      "method": "LOCAL_LIKELIHOOD",
+      "proposal": "LOCAL_LIKELIHOOD",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.031314891237714276,
+            "co_group": 0.03397838472239314,
+            "field": 0.02560387293295735,
+            "gp_covariance": 0.017276317941106387,
+            "gp_mean": 0.01626321047318873,
+            "group_events": 0.053879148759656714,
+            "log_evidence": 0.06318006411493826
+          },
+          "posterior_sha256": "64bcb2526523292db96492ad711fb13219c28016e93abb98e086f0d97e979e14",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "72388503e82891441fa43a104ec81109cad7820a8886c536ba40f972ab5b9453",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 85.88151163680018,
+              "min_selection_mass": 0.022629060146761866,
+              "move_acceptance": 0.4765625,
+              "predictive_log": -3.856680999692231
+            },
+            {
+              "epoch": 1,
+              "ess": 63.7011714960534,
+              "min_selection_mass": 0.017129986089503488,
+              "move_acceptance": 0.5390625,
+              "predictive_log": -3.6189849068618334
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 311,
+            "seed": 161,
+            "spatial_draws": 1625,
+            "spatial_score_evaluations": 1625,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 713,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.055004514247496084,
+            "co_group": 0.026127760599161755,
+            "field": 0.067848784537058,
+            "gp_covariance": 0.002523864926788022,
+            "gp_mean": 0.020679519878524188,
+            "group_events": 0.026127760599161776,
+            "log_evidence": 0.1714214811590269
+          },
+          "posterior_sha256": "76fd06ec68e2118527ecef526415b91f072a4c6acb7171cd9591260e6345209e",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "b63f01f4b5de648ff4bfa4484b938f7003323117ca4e3a3a19546de438f7b055",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 84.62145854160224,
+              "min_selection_mass": 0.024483444776641432,
+              "move_acceptance": 0.53125,
+              "predictive_log": -3.833898979837358
+            },
+            {
+              "epoch": 1,
+              "ess": 70.57394382620733,
+              "min_selection_mass": 0.016747523885388513,
+              "move_acceptance": 0.515625,
+              "predictive_log": -3.5335255096726184
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 322,
+            "seed": 162,
+            "spatial_draws": 1628,
+            "spatial_score_evaluations": 1628,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 702,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.0594846224625713,
+            "co_group": 0.02701718810879917,
+            "field": 0.07056247094970858,
+            "gp_covariance": 0.007132113152308592,
+            "gp_mean": 0.05350343924958188,
+            "group_events": 0.02701718810879917,
+            "log_evidence": 0.0819345659686963
+          },
+          "posterior_sha256": "27853a2b57434c38feeec0b3b8f9c73eaa29775f8ea190c5063bbd020c12e10a",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "eec5cb146cc7fc599f0c589e48cd67f1d00078ac05abbd1a0c9dd7527d4cccc0",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 85.19607457783339,
+              "min_selection_mass": 0.022629060146761866,
+              "move_acceptance": 0.5546875,
+              "predictive_log": -3.9241649497320656
+            },
+            {
+              "epoch": 1,
+              "ess": 64.01164732500446,
+              "min_selection_mass": 0.016712560887607295,
+              "move_acceptance": 0.53125,
+              "predictive_log": -3.532746454968241
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 315,
+            "seed": 163,
+            "spatial_draws": 1563,
+            "spatial_score_evaluations": 1563,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 709,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.09319907498451385,
+            "co_group": 0.01618201009329958,
+            "field": 0.018689887436237118,
+            "gp_covariance": 0.011887234757324366,
+            "gp_mean": 0.008231689829510995,
+            "group_events": 0.020521200665969748,
+            "log_evidence": 0.029678722490579013
+          },
+          "posterior_sha256": "90c7a6fba3dac4493009f2c3b22154cfbb3e82574f2c1ffe9be0bc2ed90ca860",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "c67392aa2b7d7f14cca6680d01eaab3f2d3acdfb8fd22566cd3ab80b01e8a478",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 83.62098139851068,
+              "min_selection_mass": 0.023028354842678497,
+              "move_acceptance": 0.46875,
+              "predictive_log": -3.8338992599374633
+            },
+            {
+              "epoch": 1,
+              "ess": 68.22967844841016,
+              "min_selection_mass": 0.017002733002436755,
+              "move_acceptance": 0.484375,
+              "predictive_log": -3.734625433222119
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 322,
+            "seed": 164,
+            "spatial_draws": 1528,
+            "spatial_score_evaluations": 1528,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 702,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.05950306651796822,
+            "co_group": 0.005584425696279698,
+            "field": 0.07421346031570708,
+            "gp_covariance": 0.004821057549580315,
+            "gp_mean": 0.051644934560940464,
+            "group_events": 0.0191703967850112,
+            "log_evidence": 0.1702755755717753
+          },
+          "posterior_sha256": "e38e39ca9a5f80798659c7c0141a35c50e1a638e2f1ee918d717a8d58a313d5a",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "a4fdba68219885c30186413deb21daa913a2503aaff5952ebc6ec9e9ad418397",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 83.85014484991625,
+              "min_selection_mass": 0.023797976812129844,
+              "move_acceptance": 0.515625,
+              "predictive_log": -3.9282148911867996
+            },
+            {
+              "epoch": 1,
+              "ess": 64.3086090720446,
+              "min_selection_mass": 0.0167167695857012,
+              "move_acceptance": 0.5078125,
+              "predictive_log": -3.7809066550539794
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 304,
+            "seed": 165,
+            "spatial_draws": 1579,
+            "spatial_score_evaluations": 1579,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 720,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.040220089832873146,
+            "co_group": 0.018615602944005088,
+            "field": 0.08636689465998948,
+            "gp_covariance": 0.013371910787956201,
+            "gp_mean": 0.05173120465772072,
+            "group_events": 0.02938417518453096,
+            "log_evidence": 0.02370320037704321
+          },
+          "posterior_sha256": "91f7c727a4fef9a4eaf8967094b722da95addb3b065e1b26537e8bc122916401",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "a55cc8f21e8797f203fbf70fc9835d4b122e1e638d3c0e6ee24885d0600fb4b8",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 83.23963577105198,
+              "min_selection_mass": 0.023028354842678497,
+              "move_acceptance": 0.4140625,
+              "predictive_log": -3.7225956566801934
+            },
+            {
+              "epoch": 1,
+              "ess": 63.208715606729044,
+              "min_selection_mass": 0.016898145006239578,
+              "move_acceptance": 0.375,
+              "predictive_log": -3.7925471136117666
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 298,
+            "seed": 166,
+            "spatial_draws": 1660,
+            "spatial_score_evaluations": 1660,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 726,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 63.208715606729044
+    },
+    {
+      "case": "ordinary",
+      "mean_final_ess": 74.91738636033628,
+      "mean_max_abs": {
+        "cardinality": 0.11459613997507884,
+        "co_group": 0.02862096980210039,
+        "field": 0.02132204575269095,
+        "gp_covariance": 0.009461608009580798,
+        "gp_mean": 0.03255092906216729,
+        "group_events": 0.026652850289242327,
+        "log_evidence": 0.1214595539118662
+      },
+      "method": "BOOTSTRAP_MOVE",
+      "proposal": "UNIFORM",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.04517828178439953,
+            "co_group": 0.01659552680296955,
+            "field": 0.04495665015714523,
+            "gp_covariance": 0.01795457561139134,
+            "gp_mean": 0.04660460478597406,
+            "group_events": 0.01659552680296955,
+            "log_evidence": 0.3401696197300872
+          },
+          "posterior_sha256": "d6bad8174e5cd8feef519d6b16bfc72345af5727e9ab91fbcc9af40043e2a2a6",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "233d4032f117d8802cd42fb736025516e6bd43f4380fa6d526a008c893111bad",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 95.83378140753726,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.67578125,
+              "predictive_log": -3.9452480207782994
+            },
+            {
+              "epoch": 1,
+              "ess": 69.36578648473142,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.6875,
+              "predictive_log": -3.9337675696207914
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 344,
+            "seed": 161,
+            "spatial_draws": 1679,
+            "spatial_score_evaluations": 1679,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 680,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.15273470901114794,
+            "co_group": 0.01918803901364318,
+            "field": 0.005914926659784769,
+            "gp_covariance": 0.006995913027880468,
+            "gp_mean": 0.044107000440638526,
+            "group_events": 0.007379321936494605,
+            "log_evidence": 0.08300665922375572
+          },
+          "posterior_sha256": "a105c8b09d6703810b79de8ad4b4ccfb00d90631b6f065af6fdc1b39ffb5c5a5",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "a779a556b424f82f500c75b8abe7ce6929fe7220c13849a025ca81e3f040ffa1",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 97.99028899540808,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.6875,
+              "predictive_log": -3.8253724648779173
+            },
+            {
+              "epoch": 1,
+              "ess": 82.34299635255078,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.56640625,
+              "predictive_log": -3.63046684656733
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 334,
+            "seed": 162,
+            "spatial_draws": 1628,
+            "spatial_score_evaluations": 1628,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 690,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.11636541311864203,
+            "co_group": 0.02973284202508849,
+            "field": 0.01812471684805439,
+            "gp_covariance": 0.00905263775636203,
+            "gp_mean": 0.03985253794886464,
+            "group_events": 0.02973284202508849,
+            "log_evidence": 0.08922454272820168
+          },
+          "posterior_sha256": "6420b34466d7aca6fdf9e4969d1c24b69d3266d255e6484e5a1bc56a8206a280",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "e44cb240a0db30cd613e2411aca9061ee8ebf54963296114ff9225e9ba510773",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 92.17743931603884,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.70703125,
+              "predictive_log": -3.8922305014784975
+            },
+            {
+              "epoch": 1,
+              "ess": 74.14697797183427,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.65625,
+              "predictive_log": -3.557390926462304
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 291,
+            "seed": 163,
+            "spatial_draws": 1543,
+            "spatial_score_evaluations": 1543,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 733,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.07927149857460136,
+            "co_group": 0.029788104075297493,
+            "field": 0.026242455775995155,
+            "gp_covariance": 0.0020057169310526562,
+            "gp_mean": 0.021266233681522306,
+            "group_events": 0.029788104075297528,
+            "log_evidence": 0.04490560142459543
+          },
+          "posterior_sha256": "2d1acb5108a7590f562ec96cbd6df1d3a4d840a7cfada1e64ffafa267cc36092",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "a50e593998c748d54ac7b606c759662bc7c011046e31dc10185ed547bb187941",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 99.67615721255964,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.640625,
+              "predictive_log": -3.759017822094524
+            },
+            {
+              "epoch": 1,
+              "ess": 70.50471943291997,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.6328125,
+              "predictive_log": -3.824733749999075
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 333,
+            "seed": 164,
+            "spatial_draws": 1548,
+            "spatial_score_evaluations": 1548,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 691,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.19393394846817014,
+            "co_group": 0.059920854670534596,
+            "field": 0.021979650050971244,
+            "gp_covariance": 0.013714641903217778,
+            "gp_mean": 0.0357003098286592,
+            "group_events": 0.05992085467053465,
+            "log_evidence": 0.021449718231851378
+          },
+          "posterior_sha256": "f7677e825c590634efc4a6ff228947cf856b6f4bb18b27c53f011a021a77c682",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "65a7d3618e78b5129532eb596e1da510f18e549b3e357cf49518dfebe4cbfa6b",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 94.98844094223516,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.671875,
+              "predictive_log": -3.9433627854337034
+            },
+            {
+              "epoch": 1,
+              "ess": 83.09411093557533,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.67578125,
+              "predictive_log": -3.6169329034671507
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 346,
+            "seed": 165,
+            "spatial_draws": 1556,
+            "spatial_score_evaluations": 1556,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 678,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.10009298889351204,
+            "co_group": 0.016500452225069025,
+            "field": 0.010713875024194908,
+            "gp_covariance": 0.007046162827580513,
+            "gp_mean": 0.0077748876873450015,
+            "group_events": 0.01650045222506913,
+            "log_evidence": 0.15000118213270586
+          },
+          "posterior_sha256": "71b4c05d08d663a742eb7476881692aff4ccdb9e46829e1f1b6624c9345907cc",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "b415f6bc484f42fe61d36902bfa0daab62b898cbd3f2037c78d8a64795b12224",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 106.67438104287818,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.625,
+              "predictive_log": -3.6767353241689253
+            },
+            {
+              "epoch": 1,
+              "ess": 70.04972698440591,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.6015625,
+              "predictive_log": -3.712109464367372
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 311,
+            "seed": 166,
+            "spatial_draws": 1643,
+            "spatial_score_evaluations": 1643,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 713,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 69.36578648473142
+    },
+    {
+      "case": "ordinary",
+      "mean_final_ess": 147.62264349433178,
+      "mean_max_abs": {
+        "cardinality": 0.037482195340114786,
+        "co_group": 0.012745262439334134,
+        "field": 0.025372719141269245,
+        "gp_covariance": 0.004102700827391617,
+        "gp_mean": 0.013934030068368129,
+        "group_events": 0.013917223255466972,
+        "log_evidence": 0.08905398110189051
+      },
+      "method": "BOOTSTRAP",
+      "proposal": "UNIFORM",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.05130345167267869,
+            "co_group": 0.0098696604327779,
+            "field": 0.034663857612724724,
+            "gp_covariance": 0.003952616725006353,
+            "gp_mean": 0.013157163810395223,
+            "group_events": 0.011692298902858111,
+            "log_evidence": 0.033008983996812624
+          },
+          "posterior_sha256": "28a531295475987f24e07b5ccead1cc7d2b230985ad8767c9794d4f0ecd6bed0",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "5fd45a6f160a411c4946238a92db2850b3a4aa14674b5f297b756bb573012455",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 194.02687657927888,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.893511629098242
+            },
+            {
+              "epoch": 1,
+              "ess": 143.44409410701044,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.6783433255675737
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 336,
+            "seed": 161,
+            "spatial_draws": 1689,
+            "spatial_score_evaluations": 1689,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 688,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.06143495800595555,
+            "co_group": 0.017104576626257494,
+            "field": 0.017045372342546772,
+            "gp_covariance": 0.003581789854742695,
+            "gp_mean": 0.019729385274141392,
+            "group_events": 0.017104576626257494,
+            "log_evidence": 0.17609621295414257
+          },
+          "posterior_sha256": "62359d69d9be1a24dddaa78c62abbe4f33fe510588087b03741ae83a2c49154a",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "f683c94649accc77b3abc3a9883cc998db9d50509bbd5f7dc34bbddeb914d3ba",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 197.70425001197086,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.8444392563744696
+            },
+            {
+              "epoch": 1,
+              "ess": 157.06341670142308,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.518310501340391
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 336,
+            "seed": 162,
+            "spatial_draws": 1620,
+            "spatial_score_evaluations": 1620,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 688,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.027802831709642706,
+            "co_group": 0.01775239491225117,
+            "field": 0.035283337004861026,
+            "gp_covariance": 0.004071292136181265,
+            "gp_mean": 0.02062052287118639,
+            "group_events": 0.01608447522369859,
+            "log_evidence": 0.09456000073375126
+          },
+          "posterior_sha256": "f637bbefb83ad0fe98403c0ea79107977ded98d2c0226f910e2d8a844ac9a164",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "5f6c2b569f8e7170dbb7893e6d5102bbc5bacaacd75087d740ad4ba777ff63ca",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 189.3362957334174,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.866729966546914
+            },
+            {
+              "epoch": 1,
+              "ess": 156.93347617747233,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.577556003388338
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 324,
+            "seed": 163,
+            "spatial_draws": 1620,
+            "spatial_score_evaluations": 1620,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 700,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.02459189549813212,
+            "co_group": 0.003819935711837613,
+            "field": 0.02379837490212533,
+            "gp_covariance": 0.002455031088997639,
+            "gp_mean": 0.009654558793128348,
+            "group_events": 0.010696981827107016,
+            "log_evidence": 0.13177922873016357
+          },
+          "posterior_sha256": "888ef120075acee0daaf4bc6c4c3e0120660d943f6f295a10336278849d00686",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "82f895902bbed3bfd4e7f83027a74849a3d87ab1efce853fb6185a4e16c64b48",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 191.2991830871972,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.8210493677321606
+            },
+            {
+              "epoch": 1,
+              "ess": 147.48985638043473,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.849575831667006
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 340,
+            "seed": 164,
+            "spatial_draws": 1498,
+            "spatial_score_evaluations": 1498,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 684,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.036312191589326304,
+            "co_group": 0.008262092647805093,
+            "field": 0.012182759769900187,
+            "gp_covariance": 0.0042755034029857975,
+            "gp_mean": 0.006328403510178604,
+            "group_events": 0.008262092647805093,
+            "log_evidence": 0.054764630080109455
+          },
+          "posterior_sha256": "8910550c4bb96c669ddd500464bb20f75bd6eb6f0e8ca02812082b67b59e1362",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "cbc311148175661f50725008b57ba2094275268f14e0c4f824db765bda36f750",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 186.80007788564384,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.923645405223766
+            },
+            {
+              "epoch": 1,
+              "ess": 140.991702293826,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.6699651955253465
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 341,
+            "seed": 165,
+            "spatial_draws": 1603,
+            "spatial_score_evaluations": 1603,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 683,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.02344784356495333,
+            "co_group": 0.01966291430507553,
+            "field": 0.029262613215457423,
+            "gp_covariance": 0.006279971756435951,
+            "gp_mean": 0.014114146151178814,
+            "group_events": 0.01966291430507553,
+            "log_evidence": 0.044114830116363635
+          },
+          "posterior_sha256": "77752e1921beacb046d47aecf0021304d5bdc2ff03f8265fc461d213bac421a9",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "37c35b32533d1bb5154db8b01bc4ae2891a92fdf36aae37ba68306050de2daa3",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "d8555534c1768b176afdc1a3cf16843cc804a071078e5de285c3e9abd34f05ab",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 200.8897822487983,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.746848261512824
+            },
+            {
+              "epoch": 1,
+              "ess": 139.8133153058242,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -3.7478828790398158
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 331,
+            "seed": 166,
+            "spatial_draws": 1612,
+            "spatial_score_evaluations": 1612,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 693,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 139.8133153058242
+    },
+    {
+      "case": "discordant",
+      "mean_final_ess": 16.554199145931452,
+      "mean_max_abs": {
+        "cardinality": 0.1637295578016111,
+        "co_group": 0.16519493235711635,
+        "field": 0.14404862320991887,
+        "gp_covariance": 0.05641427406903109,
+        "gp_mean": 0.14842994051425534,
+        "group_events": 0.15998149322583366,
+        "log_evidence": 0.49222533110252237
+      },
+      "method": "UNIFORM",
+      "proposal": "UNIFORM",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.32766932878064847,
+            "co_group": 0.18028869765661976,
+            "field": 0.08587659508130564,
+            "gp_covariance": 0.05812485819204954,
+            "gp_mean": 0.16560847396705627,
+            "group_events": 0.18028869765661976,
+            "log_evidence": 1.1233690148596622
+          },
+          "posterior_sha256": "ce4738fdc000883f0466aaceb79323e6611719cffc16c3ddb09b32d1b29d5a9d",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "ce939f0366312bef0f0558d692739abe4fd0e000deaa48045e8a7e784b0344ce",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 10.44444695837702,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.5859375,
+              "predictive_log": -10.695781826924353
+            },
+            {
+              "epoch": 1,
+              "ess": 29.027783130127375,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.7421875,
+              "predictive_log": -6.886616093060133
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 298,
+            "seed": 161,
+            "spatial_draws": 1911,
+            "spatial_score_evaluations": 1911,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 726,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.11930912751339218,
+            "co_group": 0.09850126345869711,
+            "field": 0.06562322471086701,
+            "gp_covariance": 0.034969776980604245,
+            "gp_mean": 0.12975493084105794,
+            "group_events": 0.06722062867100065,
+            "log_evidence": 0.5853552252624379
+          },
+          "posterior_sha256": "93f9cb92a58601d975bdb2c09db10fc9764349a3af35a3a796b150cb9c8360aa",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "fd3e4aa3a58285aa7d2d6143525021092783215f6f19816afda6027dafa997b8",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 8.16562125065159,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6015625,
+              "predictive_log": -9.76489120568154
+            },
+            {
+              "epoch": 1,
+              "ess": 13.769677706679087,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6484375,
+              "predictive_log": -6.108782474180847
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 269,
+            "seed": 162,
+            "spatial_draws": 1822,
+            "spatial_score_evaluations": 1822,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 755,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.05137970178569423,
+            "co_group": 0.1658147317116963,
+            "field": 0.19997902092049394,
+            "gp_covariance": 0.07447671656610039,
+            "gp_mean": 0.14352392515057455,
+            "group_events": 0.16581473171169636,
+            "log_evidence": 0.4057835350776102
+          },
+          "posterior_sha256": "b89f1426ac33604d7ecd7930aeca7d8a7340822641e721d3cebf7a546a223c81",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "d77c260b57fa960c0fc3ce5eff8203c706294d0578666168ba321bd323f657b1",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 12.529473915999692,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6015625,
+              "predictive_log": -10.551312597591604
+            },
+            {
+              "epoch": 1,
+              "ess": 17.761450940003765,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6640625,
+              "predictive_log": -6.313499842610829
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 250,
+            "seed": 163,
+            "spatial_draws": 1771,
+            "spatial_score_evaluations": 1771,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 774,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.11537711600425188,
+            "co_group": 0.20555047678002902,
+            "field": 0.12497253455126713,
+            "gp_covariance": 0.056858570836589795,
+            "gp_mean": 0.14005125122433504,
+            "group_events": 0.20555047678002902,
+            "log_evidence": 0.45574803046061874
+          },
+          "posterior_sha256": "f5ad5a03b44b47fa02138800c12915b1b992835f34c3b7b870fe513da65b2ec0",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "e8c5b34eba2f5b9b15a0d59648d55b2e0033b9a4c5cd445a4b65d288d1b4be14",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 8.023641839605265,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.546875,
+              "predictive_log": -10.27614049454677
+            },
+            {
+              "epoch": 1,
+              "ess": 16.955126748887345,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6796875,
+              "predictive_log": -6.638636441038674
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 284,
+            "seed": 164,
+            "spatial_draws": 1804,
+            "spatial_score_evaluations": 1804,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 740,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.16322901466575895,
+            "co_group": 0.2422537484660922,
+            "field": 0.07708065017076389,
+            "gp_covariance": 0.009320709644116798,
+            "gp_mean": 0.06942994856542967,
+            "group_events": 0.24225374846609238,
+            "log_evidence": 0.3473538940026337
+          },
+          "posterior_sha256": "355604df66e1134b9298396f6d1cddcd1d17ea2e3078ebbe087bb42bd3712642",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "a4d1a6632f4726dfffeb8a7e0c7d6d4b254a75efcaf827f74eabe2ee35e339bf",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 9.478690799454354,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.578125,
+              "predictive_log": -9.589411942853712
+            },
+            {
+              "epoch": 1,
+              "ess": 9.759292282999915,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6484375,
+              "predictive_log": -6.522263068268479
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 258,
+            "seed": 165,
+            "spatial_draws": 1805,
+            "spatial_score_evaluations": 1805,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 766,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.20541305805992094,
+            "co_group": 0.09876067606956379,
+            "field": 0.3107597138248157,
+            "gp_covariance": 0.10473501219472575,
+            "gp_mean": 0.24221111333707857,
+            "group_events": 0.09876067606956379,
+            "log_evidence": 0.0357422869521713
+          },
+          "posterior_sha256": "67d5296b4931cd31713a88b41068d554709fd5f8e8849ffbc47edb4cc6d7c151",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "bec0599c96235d21bc2feec1aab536023e40047f4e7b69ca0b8df02c39cd9a94",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 6.828773848589411,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.578125,
+              "predictive_log": -10.156545602968531
+            },
+            {
+              "epoch": 1,
+              "ess": 12.051864066891236,
+              "min_selection_mass": 0.3333333333333333,
+              "move_acceptance": 0.6796875,
+              "predictive_log": -6.266741015204121
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 286,
+            "seed": 166,
+            "spatial_draws": 1774,
+            "spatial_score_evaluations": 1774,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 738,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 9.759292282999915
+    },
+    {
+      "case": "discordant",
+      "mean_final_ess": 31.72574604285487,
+      "mean_max_abs": {
+        "cardinality": 0.10083050902037606,
+        "co_group": 0.09209455333219675,
+        "field": 0.08601373199698406,
+        "gp_covariance": 0.03889382597106249,
+        "gp_mean": 0.07911476774092328,
+        "group_events": 0.09379715284767841,
+        "log_evidence": 0.19746511872253691
+      },
+      "method": "TEMPORAL_GRAPH",
+      "proposal": "TEMPORAL_GRAPH",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.09728736029087781,
+            "co_group": 0.0957367713453659,
+            "field": 0.10308817595608664,
+            "gp_covariance": 0.034362358481248134,
+            "gp_mean": 0.11706628602867142,
+            "group_events": 0.0957367713453659,
+            "log_evidence": 0.2924728038961675
+          },
+          "posterior_sha256": "ad7ba746c5b2e0540b820b1c10d532e7f718cca22222740138b14676def570e1",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "caa5b6c714b13a66e51c61817a8e8973fb40ab3c5f422d3b37609108303295fb",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 21.54174309050532,
+              "min_selection_mass": 0.016703244560281817,
+              "move_acceptance": 0.40625,
+              "predictive_log": -10.111135179516236
+            },
+            {
+              "epoch": 1,
+              "ess": 34.79583472550862,
+              "min_selection_mass": 0.017096250359785892,
+              "move_acceptance": 0.640625,
+              "predictive_log": -6.640366529504756
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 306,
+            "seed": 161,
+            "spatial_draws": 1888,
+            "spatial_score_evaluations": 1888,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 718,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.044222148953420526,
+            "co_group": 0.05399591634571449,
+            "field": 0.10947680759402334,
+            "gp_covariance": 0.04982697900211602,
+            "gp_mean": 0.10988501647189752,
+            "group_events": 0.05399591634571449,
+            "log_evidence": 0.21249935339792358
+          },
+          "posterior_sha256": "27c184b244569ce21e6a72cfcc20bc3c08d4be4b644a6b2f32cdd900fd42ae5c",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "b94d2d9dbba6c35554339c78fd1edf81120c019029857f043a487474155eb0f9",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 19.263152262646187,
+              "min_selection_mass": 0.01670103730026651,
+              "move_acceptance": 0.3828125,
+              "predictive_log": -9.923170389555356
+            },
+            {
+              "epoch": 1,
+              "ess": 30.989880570645756,
+              "min_selection_mass": 0.017614851780362536,
+              "move_acceptance": 0.5,
+              "predictive_log": -6.323359162171544
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 282,
+            "seed": 162,
+            "spatial_draws": 1718,
+            "spatial_score_evaluations": 1718,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 742,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.10395368864382626,
+            "co_group": 0.15229460389992006,
+            "field": 0.2090549118513686,
+            "gp_covariance": 0.07293962159203343,
+            "gp_mean": 0.1406765605736623,
+            "group_events": 0.15229460389992006,
+            "log_evidence": 0.2900122387703945
+          },
+          "posterior_sha256": "2a4d903a797ad825c5b97bea220998683f3bedea874c5f073ace488a326340b1",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "36e51f4a20e8074fb818a42189569a60667bcfcea81028f183fb7d5827d0cd7f",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 24.056820308306936,
+              "min_selection_mass": 0.016756534392716866,
+              "move_acceptance": 0.3671875,
+              "predictive_log": -10.53577482582374
+            },
+            {
+              "epoch": 1,
+              "ess": 31.98369300042976,
+              "min_selection_mass": 0.018492619201734957,
+              "move_acceptance": 0.5703125,
+              "predictive_log": -6.213266318071481
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 256,
+            "seed": 163,
+            "spatial_draws": 1847,
+            "spatial_score_evaluations": 1847,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 768,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.21247391053879555,
+            "co_group": 0.1549342206605509,
+            "field": 0.048753847333267875,
+            "gp_covariance": 0.041548407561136425,
+            "gp_mean": 0.03294824232512142,
+            "group_events": 0.15493422066055107,
+            "log_evidence": 0.3378867443711755
+          },
+          "posterior_sha256": "9d864c74da00cdacbbbfa521783dc636d2819191f13daa9448926af9e998b02a",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "5e154c25d46049c62bad4e756e2171b646807069da73d2ecb22b0cad2c05a299",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 16.142824473099445,
+              "min_selection_mass": 0.01669952843928962,
+              "move_acceptance": 0.3125,
+              "predictive_log": -9.939794367765607
+            },
+            {
+              "epoch": 1,
+              "ess": 28.83185629684227,
+              "min_selection_mass": 0.016967442446123075,
+              "move_acceptance": 0.5078125,
+              "predictive_log": -6.181347792988042
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 293,
+            "seed": 164,
+            "spatial_draws": 1675,
+            "spatial_score_evaluations": 1675,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 731,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.0642696547141881,
+            "co_group": 0.03603537276987995,
+            "field": 0.029490993061012438,
+            "gp_covariance": 0.022532944213266543,
+            "gp_mean": 0.023700974755777704,
+            "group_events": 0.03611089120512978,
+            "log_evidence": 0.048771717422603444
+          },
+          "posterior_sha256": "d4e41bd1a253c8b7d3d76cf24a91e5f7e09ee8b0949b2ac27a58e2d9f91e6dcb",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "fba5cb5564e3e45f4fb92c8a57b2ac8c18cba52c374af63523c9a0de475cd674",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 18.04395836750567,
+              "min_selection_mass": 0.01670037197391472,
+              "move_acceptance": 0.3984375,
+              "predictive_log": -9.993342155373046
+            },
+            {
+              "epoch": 1,
+              "ess": 32.84262565591194,
+              "min_selection_mass": 0.018276828799232706,
+              "move_acceptance": 0.5,
+              "predictive_log": -6.416915032329177
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 288,
+            "seed": 165,
+            "spatial_draws": 1793,
+            "spatial_score_evaluations": 1793,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 736,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.08277629098114814,
+            "co_group": 0.05957043497174924,
+            "field": 0.016217656186145457,
+            "gp_covariance": 0.012152644976574367,
+            "gp_mean": 0.05041152629040935,
+            "group_events": 0.06971051362938918,
+            "log_evidence": 0.0031478544769569794
+          },
+          "posterior_sha256": "9ff093b506eef296a686b8daf3fa58163814affe9edb255dda79920c641b514e",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "TEMPORAL_GRAPH",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "5f886ee419061bef0b110873400736245e01c32f443c9a37f857429b1efbd974",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 18.931626534423483,
+              "min_selection_mass": 0.016703530828471324,
+              "move_acceptance": 0.3671875,
+              "predictive_log": -10.073154663679386
+            },
+            {
+              "epoch": 1,
+              "ess": 30.910586007790872,
+              "min_selection_mass": 0.018142421021452516,
+              "move_acceptance": 0.453125,
+              "predictive_log": -6.382726386968482
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 768,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 312,
+            "seed": 166,
+            "spatial_draws": 1767,
+            "spatial_score_evaluations": 1767,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 712,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 28.83185629684227
+    },
+    {
+      "case": "discordant",
+      "mean_final_ess": 27.831715551115558,
+      "mean_max_abs": {
+        "cardinality": 0.1510578200796415,
+        "co_group": 0.115726762995352,
+        "field": 0.12156758576237417,
+        "gp_covariance": 0.034330115488426245,
+        "gp_mean": 0.07463465912798277,
+        "group_events": 0.11199019491578842,
+        "log_evidence": 0.27100412393260953
+      },
+      "method": "LOCAL_LIKELIHOOD",
+      "proposal": "LOCAL_LIKELIHOOD",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.14220482585833683,
+            "co_group": 0.1189805482704098,
+            "field": 0.08654665738721794,
+            "gp_covariance": 0.029280464960437902,
+            "gp_mean": 0.09096515281097095,
+            "group_events": 0.1189805482704098,
+            "log_evidence": 0.38761095876355967
+          },
+          "posterior_sha256": "1d68c386833aec7730e958df55796c6efaf0d4609c5064a902f3f64f1a4aa288",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "5f67d44907b29fa66737e833892b79cc581ab92698a9314a1883b312c39ad4ea",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 21.67443173419502,
+              "min_selection_mass": 0.01667452970792186,
+              "move_acceptance": 0.3984375,
+              "predictive_log": -10.123025798227982
+            },
+            {
+              "epoch": 1,
+              "ess": 31.5067910242259,
+              "min_selection_mass": 0.016805480951766597,
+              "move_acceptance": 0.5859375,
+              "predictive_log": -6.723614065660401
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 304,
+            "seed": 161,
+            "spatial_draws": 1908,
+            "spatial_score_evaluations": 1908,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 720,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.03278149636135408,
+            "co_group": 0.048167647231648125,
+            "field": 0.06324906849804635,
+            "gp_covariance": 0.032551299824065905,
+            "gp_mean": 0.05424179749659705,
+            "group_events": 0.025748238754266524,
+            "log_evidence": 0.07216214771260354
+          },
+          "posterior_sha256": "36840cc343948b61aac26a495662eb77f4e6fd0a64fe20c68ccaaba6c9fb4450",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "78a1353a81f53464bde5dfb1f6052c01156bf0e611cfbad6aa4ccbebc58b8aa8",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 19.43737703484775,
+              "min_selection_mass": 0.016674122508049463,
+              "move_acceptance": 0.390625,
+              "predictive_log": -9.928989767416503
+            },
+            {
+              "epoch": 1,
+              "ess": 42.54252849011805,
+              "min_selection_mass": 0.017747596686169282,
+              "move_acceptance": 0.4921875,
+              "predictive_log": -6.457876989995716
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 300,
+            "seed": 162,
+            "spatial_draws": 1715,
+            "spatial_score_evaluations": 1715,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 724,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.17455222077353477,
+            "co_group": 0.17783687098594778,
+            "field": 0.2538743914268087,
+            "gp_covariance": 0.06764450901899183,
+            "gp_mean": 0.12456615081512934,
+            "group_events": 0.17783687098594778,
+            "log_evidence": 0.27394226689694534
+          },
+          "posterior_sha256": "e116bdd588f9bec95c765e86202bbb8eb1fe08fdd7de063c441a67b2e668b5f2",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "05ff3fe562ce56e58ff7a4549f98e3f42ef7a97c48c7b5cfbf080a8ea3b017a2",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 24.070949761002943,
+              "min_selection_mass": 0.016684187130985774,
+              "move_acceptance": 0.3671875,
+              "predictive_log": -10.548301649419415
+            },
+            {
+              "epoch": 1,
+              "ess": 23.899549628889886,
+              "min_selection_mass": 0.017157664623046215,
+              "move_acceptance": 0.5703125,
+              "predictive_log": -6.184669522602354
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 261,
+            "seed": 163,
+            "spatial_draws": 1799,
+            "spatial_score_evaluations": 1799,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 763,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.24599338135642201,
+            "co_group": 0.10027431795144562,
+            "field": 0.11628305938846484,
+            "gp_covariance": 0.024039656363904732,
+            "gp_mean": 0.056870439633204706,
+            "group_events": 0.10027431795144562,
+            "log_evidence": 0.3917170136842607
+          },
+          "posterior_sha256": "ed09498f145a2067bf0af809e32db8ad30f54f20c57f42b4d0929d13f22747f2",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "81f87c61cb224cad73ab9156be66714a8b00fc21d70a9b03c5cc81d501b6b8a7",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 16.3945104647235,
+              "min_selection_mass": 0.016673567281115916,
+              "move_acceptance": 0.296875,
+              "predictive_log": -9.940293138368098
+            },
+            {
+              "epoch": 1,
+              "ess": 26.20069955468612,
+              "min_selection_mass": 0.01899256894080168,
+              "move_acceptance": 0.46875,
+              "predictive_log": -6.127018753072466
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 302,
+            "seed": 164,
+            "spatial_draws": 1674,
+            "spatial_score_evaluations": 1674,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 722,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.18730589290496885,
+            "co_group": 0.13649284574801274,
+            "field": 0.095127675150106,
+            "gp_covariance": 0.0330106215374551,
+            "gp_mean": 0.050891533547676115,
+            "group_events": 0.1364928457480128,
+            "log_evidence": 0.262032481519892
+          },
+          "posterior_sha256": "8ed67d59f3333add787e0db27375e746c3d7fa1d1f350e5bddba0dfedd44826d",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "111b1b2e604cb6b57acb115d15081a13bf6a0f29cf1a824c8340736b8b14652a",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 18.286998813963216,
+              "min_selection_mass": 0.016673979564710634,
+              "move_acceptance": 0.390625,
+              "predictive_log": -9.990656916627962
+            },
+            {
+              "epoch": 1,
+              "ess": 20.676988296463364,
+              "min_selection_mass": 0.016907459129113803,
+              "move_acceptance": 0.421875,
+              "predictive_log": -6.206339506976971
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 274,
+            "seed": 165,
+            "spatial_draws": 1788,
+            "spatial_score_evaluations": 1788,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 750,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.12350910322323246,
+            "co_group": 0.11260834778464801,
+            "field": 0.1143246627236012,
+            "gp_covariance": 0.019454141225702014,
+            "gp_mean": 0.07027288046431845,
+            "group_events": 0.11260834778464801,
+            "log_evidence": 0.23855987501839593
+          },
+          "posterior_sha256": "635a81016b88f56b331e58c826bda3d5acd25618fb8c92c87dfff8247d57b3da",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 3,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "LOCAL_LIKELIHOOD",
+              "move": true,
+              "native": false,
+              "particles": 128,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "a5a39d87b79c9593f3bd880a34ed93e0349f61aff8517ad1d3ff9cda24764d73",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 18.924330935604242,
+              "min_selection_mass": 0.016674565973474147,
+              "move_acceptance": 0.359375,
+              "predictive_log": -10.083191987573876
+            },
+            {
+              "epoch": 1,
+              "ess": 22.163736312310018,
+              "min_selection_mass": 0.016751689580477805,
+              "move_acceptance": 0.578125,
+              "predictive_log": -6.614396792569344
+            }
+          ],
+          "work": {
+            "candidates": 3,
+            "graph_candidate_slots": 768,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 128,
+            "physical_target_evaluations": 290,
+            "seed": 166,
+            "spatial_draws": 1838,
+            "spatial_score_evaluations": 1838,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 734,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 20.676988296463364
+    },
+    {
+      "case": "discordant",
+      "mean_final_ess": 30.43118660065569,
+      "mean_max_abs": {
+        "cardinality": 0.12179576612159375,
+        "co_group": 0.16568725744141544,
+        "field": 0.11525156120521843,
+        "gp_covariance": 0.036347460537887157,
+        "gp_mean": 0.0537186701922603,
+        "group_events": 0.14174751168917496,
+        "log_evidence": 0.2598815578068834
+      },
+      "method": "BOOTSTRAP_MOVE",
+      "proposal": "UNIFORM",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.15661069035732322,
+            "co_group": 0.158639838893149,
+            "field": 0.1557514155587323,
+            "gp_covariance": 0.035487915925129586,
+            "gp_mean": 0.0837857790124951,
+            "group_events": 0.158639838893149,
+            "log_evidence": 0.41138688376855725
+          },
+          "posterior_sha256": "d00c6eb9077526840dd1fced8ad8cdd424eb5c4c128eadc397905f8353a88c35",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "1cc1b1bd475684c7643c3972214cd0281862c075cd6a545a37a3f6fc0a3d238a",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 18.78350223687989,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.5859375,
+              "predictive_log": -10.269565000386216
+            },
+            {
+              "epoch": 1,
+              "ess": 57.337328730292136,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.69140625,
+              "predictive_log": -6.600850788507168
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 322,
+            "seed": 161,
+            "spatial_draws": 1824,
+            "spatial_score_evaluations": 1824,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 702,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.09646976117749206,
+            "co_group": 0.10470946610881371,
+            "field": 0.07466819124410207,
+            "gp_covariance": 0.03779954023402593,
+            "gp_mean": 0.0503529426999062,
+            "group_events": 0.05954693254418986,
+            "log_evidence": 0.3553635714361789
+          },
+          "posterior_sha256": "a09f1ca981fe316f63093d623aba366c4f1bfb5c12ee043f11efa54f7788ae31",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "6c2c39c6a80c619d46eac7b2412fca138404f7b1e0b8a7b45196aae51a4b9393",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 16.832570991032473,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.6015625,
+              "predictive_log": -9.645897256218271
+            },
+            {
+              "epoch": 1,
+              "ess": 29.922286840112804,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.703125,
+              "predictive_log": -6.457768077470375
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 302,
+            "seed": 162,
+            "spatial_draws": 1772,
+            "spatial_score_evaluations": 1772,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 722,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.15607027974004353,
+            "co_group": 0.2421367454268687,
+            "field": 0.1625978282394563,
+            "gp_covariance": 0.056277814489407885,
+            "gp_mean": 0.018633282018564373,
+            "group_events": 0.2421367454268687,
+            "log_evidence": 0.5490847592014063
+          },
+          "posterior_sha256": "7106378d500efd1868fbec74d50f7cec97d546a3318434cabbfb599239c157a8",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "ae3da4f0321c902143488895ed6f9f1d121eef62bf98befc3773d0d2837ff90c",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 16.907967068531516,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.66015625,
+              "predictive_log": -10.717561822593314
+            },
+            {
+              "epoch": 1,
+              "ess": 16.03576329850175,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.69140625,
+              "predictive_log": -6.290551841732919
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 282,
+            "seed": 163,
+            "spatial_draws": 1687,
+            "spatial_score_evaluations": 1687,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 742,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.055553941817622965,
+            "co_group": 0.18589640816830882,
+            "field": 0.0912890247264652,
+            "gp_covariance": 0.017400780899470836,
+            "gp_mean": 0.03230143172572658,
+            "group_events": 0.18589640816830888,
+            "log_evidence": 0.007362611125440566
+          },
+          "posterior_sha256": "2b269f4394e9a8d060c0db86f042c832a26fe125001373972418d6d540aa6f3c",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "c296570e0bbf57dd4af01374522984b39a5985b9a1c4b9443246fe51a76cb5c9",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 12.133106988838168,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.57421875,
+              "predictive_log": -9.868191398146703
+            },
+            {
+              "epoch": 1,
+              "ess": 26.093217393853365,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.66796875,
+              "predictive_log": -6.598200118103562
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 256,
+            "seed": 164,
+            "spatial_draws": 1684,
+            "spatial_score_evaluations": 1684,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 768,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.09380789442015336,
+            "co_group": 0.1017890740505967,
+            "field": 0.07248232898106809,
+            "gp_covariance": 0.023098300973021346,
+            "gp_mean": 0.04734533070785474,
+            "group_events": 0.0543660334221201,
+            "log_evidence": 0.23198739916886524
+          },
+          "posterior_sha256": "4ba5c1bd8fbd4d7eb689b1582e16614a0763c5f184cbfbb2a4062685af2d53a7",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "fe710fa8be93b33a2d3d1ac6060b7d0d4d5a6ba5785672f431b27833a3378538",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 14.574392602818916,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.609375,
+              "predictive_log": -10.218020517849034
+            },
+            {
+              "epoch": 1,
+              "ess": 25.915716487784838,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.71484375,
+              "predictive_log": -6.472995786444654
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 348,
+            "seed": 165,
+            "spatial_draws": 1777,
+            "spatial_score_evaluations": 1777,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 676,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.17226202921692735,
+            "co_group": 0.20095201200075563,
+            "field": 0.13472057848148666,
+            "gp_covariance": 0.04802041070626734,
+            "gp_mean": 0.08989325498901479,
+            "group_events": 0.14989911168041326,
+            "log_evidence": 0.004104122140851985
+          },
+          "posterior_sha256": "b98bea8a63dbf2a42f83f8da2fc9b0ce23d197aede0df75cfdd2591744049bad",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": true,
+              "native": false,
+              "particles": 256,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "3d2210ba70abad5d3196e69c69f5f875391a6b54967cf6d2127a49c48f495859",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 15.614371570622826,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.60546875,
+              "predictive_log": -10.012098197764356
+            },
+            {
+              "epoch": 1,
+              "ess": 27.28280685338925,
+              "min_selection_mass": 1.0,
+              "move_acceptance": 0.71875,
+              "predictive_log": -6.442826585219619
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 512,
+            "graph_evaluations": 0,
+            "moves": true,
+            "native_requested": false,
+            "particles": 256,
+            "physical_target_evaluations": 321,
+            "seed": 166,
+            "spatial_draws": 1781,
+            "spatial_score_evaluations": 1781,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 703,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 16.03576329850175
+    },
+    {
+      "case": "discordant",
+      "mean_final_ess": 51.96561646892421,
+      "mean_max_abs": {
+        "cardinality": 0.11801661229782165,
+        "co_group": 0.09160057342777939,
+        "field": 0.06860540540772628,
+        "gp_covariance": 0.021943144910118877,
+        "gp_mean": 0.052398588954575394,
+        "group_events": 0.08670889214620085,
+        "log_evidence": 0.13962495533599828
+      },
+      "method": "BOOTSTRAP",
+      "proposal": "UNIFORM",
+      "seeds": [
+        {
+          "errors": {
+            "cardinality": 0.06196602844492834,
+            "co_group": 0.12683681588383633,
+            "field": 0.04085545385411926,
+            "gp_covariance": 0.021324937711590088,
+            "gp_mean": 0.05560713075823828,
+            "group_events": 0.12683681588383633,
+            "log_evidence": 0.13696859483714263
+          },
+          "posterior_sha256": "204c27c9b28b8363b25994e121d713847aac757f16f8bb584bfa3ef7789ea6d1",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 161
+            }
+          },
+          "snapshot_sha256": "cbae5c266f5a53312f4413be58e71345a6eebdd8d0811ab784b065f03007c6d2",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 35.45868300886055,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -10.175549915259143
+            },
+            {
+              "epoch": 1,
+              "ess": 57.06098150388276,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -6.420447584702826
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 327,
+            "seed": 161,
+            "spatial_draws": 1859,
+            "spatial_score_evaluations": 1859,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 697,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.19351434954886584,
+            "co_group": 0.04643048245265691,
+            "field": 0.10763096503375125,
+            "gp_covariance": 0.01601158790067647,
+            "gp_mean": 0.0798061981004371,
+            "group_events": 0.05774996344072947,
+            "log_evidence": 0.1492640939885881
+          },
+          "posterior_sha256": "b3bd492161f049635cf79b25950a7eac4ef6686a45ba2ffb761c153f8d987408",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 162
+            }
+          },
+          "snapshot_sha256": "4cc96a85c303040ddf919632621ae9372a50398c56c5183dd03860dbd97fae41",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 31.12598370331319,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -9.695858112345796
+            },
+            {
+              "epoch": 1,
+              "ess": 72.66140277734583,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -6.613906698790441
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 339,
+            "seed": 162,
+            "spatial_draws": 1773,
+            "spatial_score_evaluations": 1773,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 685,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.16916056779140026,
+            "co_group": 0.2030436485400467,
+            "field": 0.10707096930191162,
+            "gp_covariance": 0.034456017093378755,
+            "gp_mean": 0.03143954031856799,
+            "group_events": 0.2030436485400467,
+            "log_evidence": 0.49470114023135636
+          },
+          "posterior_sha256": "4049943e7870ed555403a1a9a3e6a1f3e9bfab4c6723a871f817f42c68c875e5",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 163
+            }
+          },
+          "snapshot_sha256": "87f4a4f7e722a07786e56f47c506e69c586a65f44fa7fd6921e05fe1f8fc2af2",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 37.71271385644758,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -10.515239576068208
+            },
+            {
+              "epoch": 1,
+              "ess": 50.4994993640751,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -6.4384904692879745
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 298,
+            "seed": 163,
+            "spatial_draws": 1872,
+            "spatial_score_evaluations": 1872,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 726,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.08648542566474308,
+            "co_group": 0.05187991552965976,
+            "field": 0.06917700314526343,
+            "gp_covariance": 0.03492974831596135,
+            "gp_mean": 0.04904301786697482,
+            "group_events": 0.025293132642808747,
+            "log_evidence": 0.04454317729889823
+          },
+          "posterior_sha256": "eee0e552fe460cf958118d559115bbedd86d07119881228d6600a55ae6d6d7f7",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 164
+            }
+          },
+          "snapshot_sha256": "1ce6e2d7ef9fe52151efb4d31a27d07cec3f2b0751f8d73a97525cd6670c950c",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 24.058842051445254,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -10.056056789509611
+            },
+            {
+              "epoch": 1,
+              "ess": 50.03522615502687,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -6.447515292914111
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 319,
+            "seed": 164,
+            "spatial_draws": 1717,
+            "spatial_score_evaluations": 1717,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 705,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.10051490733398727,
+            "co_group": 0.045815197031079335,
+            "field": 0.032317019259729685,
+            "gp_covariance": 0.010788705520142605,
+            "gp_mean": 0.04851208227187176,
+            "group_events": 0.03173241124038658,
+            "log_evidence": 0.01224939181536655
+          },
+          "posterior_sha256": "b06973e181d0e2203b6363582ed9cb29f16edb445954c60a039d1f13eb7de250",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 165
+            }
+          },
+          "snapshot_sha256": "7097f2862d88c905e0b21d83b74c8d307d461309f78593a8667da29f5f1ae083",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 29.94383840325459,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -10.015567169765735
+            },
+            {
+              "epoch": 1,
+              "ess": 46.92047632960575,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -6.431212343543724
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 337,
+            "seed": 165,
+            "spatial_draws": 1704,
+            "spatial_score_evaluations": 1704,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 687,
+            "target_evaluations": 1024
+          }
+        },
+        {
+          "errors": {
+            "cardinality": 0.09645839500300513,
+            "co_group": 0.07559738112939726,
+            "field": 0.05458102185158242,
+            "gp_covariance": 0.014147872918963987,
+            "gp_mean": 0.049983564411362424,
+            "group_events": 0.07559738112939726,
+            "log_evidence": 2.33338446378184e-05
+          },
+          "posterior_sha256": "f748742eee7a33506fd561d00bc9ece452752584ea041a771353c53d4f2320b0",
+          "revision_snapshot": {
+            "law": "SYNTHETIC_U05_SPACE_TIME_GP_RESIDUAL_V1",
+            "model_sha256": "a94ca2494d743c22429d899c9ec73f486206114403f9a6a8cb11e95e55b16471",
+            "observations_sha256": "ce6112a3546deb38226991db219672994be9c99004d08f5a0789c76876440984",
+            "schema": "DYNAMIC_SMC_SNAPSHOT_V2",
+            "settings": {
+              "candidates": 1,
+              "kernel": {
+                "metres": 0.65,
+                "seconds": 1.8,
+                "variance": 0.32
+              },
+              "max_draws": 1000000,
+              "max_evaluations": 200000,
+              "method": "UNIFORM",
+              "move": false,
+              "native": false,
+              "particles": 512,
+              "role": "SYNTHETIC_DEVELOPMENT",
+              "seed": 166
+            }
+          },
+          "snapshot_sha256": "3950023ac82aa9b6504c86d9ad7fb30cfdead29da70135b0b10356ac01e949e7",
+          "trace": [
+            {
+              "epoch": 0,
+              "ess": 27.607739278565102,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -10.068822090530102
+            },
+            {
+              "epoch": 1,
+              "ess": 34.61611268360895,
+              "min_selection_mass": 1.0,
+              "move_acceptance": null,
+              "predictive_log": -6.390183480750084
+            }
+          ],
+          "work": {
+            "candidates": 1,
+            "graph_candidate_slots": 1024,
+            "graph_evaluations": 0,
+            "moves": false,
+            "native_requested": false,
+            "particles": 512,
+            "physical_target_evaluations": 333,
+            "seed": 166,
+            "spatial_draws": 1863,
+            "spatial_score_evaluations": 1863,
+            "target_cache_capacity": 8192,
+            "target_cache_hits": 691,
+            "target_evaluations": 1024
+          }
+        }
+      ],
+      "worst_final_ess": 34.61611268360895
+    }
+  ],
+  "schema": "PRIVATE_DYNAMIC_DEVELOPMENT_V2"
+}

@@ -1,0 +1,138 @@
+{
+  "followup_controls": [
+    "stack",
+    "assets"
+  ],
+  "lanes": {
+    "assets": [
+      "tests.test_r02_detector_core::test_extra_runtime_source_refuses",
+      "tests.test_r02_detector_core::test_runtime_substitution_refuses",
+      "tests.test_u08c_bytetrack::test_offline_stage_exact_runtime",
+      "tests.test_u08c_bytetrack::test_stage_checks_members_beyond_archive_digest[corrupt]",
+      "tests.test_u08c_bytetrack::test_stage_checks_members_beyond_archive_digest[duplicate]",
+      "tests.test_u08c_bytetrack::test_stage_checks_members_beyond_archive_digest[extra]",
+      "tests.test_u08c_bytetrack::test_stage_checks_members_beyond_archive_digest[symlink]",
+      "tests.test_u08c_bytetrack::test_stage_checks_members_beyond_archive_digest[unsafe]"
+    ],
+    "cgroup": [
+      "test_r92_process.Process::test_09_actual_kernel_cgroup_refuses_non_delegated_host"
+    ],
+    "kernel": [
+      "tests.test_n32_local_boundary::test_kernel_address_space_enforcement",
+      "tests.test_n32_local_boundary::test_kernel_cpu_limit_enforcement",
+      "tests.test_n32_local_boundary::test_kernel_fsize_limit_enforcement",
+      "tests.test_n32_local_boundary::test_kernel_rejects_access_to_root_secret_and_journal",
+      "tests.test_n32_local_boundary::test_killed_worker_wall_budget",
+      "tests.test_n32_local_boundary::test_real_unprivileged_uid_and_no_new_privileges",
+      "tests.test_n33_namespace_broker::test_actual_network_namespace_seccomp_and_protected_key",
+      "tests.test_n33_namespace_broker::test_fail_closed_unavailable_namespace_launcher",
+      "tests.test_n34_atomic_commit::test_actual_n33_namespaced_worker_to_n34_atomic_commit",
+      "tests.test_p1_n29_owner_integration::test_real_N33_worker_to_N34_commit_under_P1_contract"
+    ],
+    "r01": [
+      "tests.test_r01_mot_intake_bridge::test_native_empty_sequence_keeps_opportunities",
+      "tests.test_r01_mot_intake_bridge::test_native_sequence_ids_reset_and_source_revision_is_bound",
+      "tests.test_r01_mot_intake_bridge::test_native_unchanged_path_matches_bridge"
+    ],
+    "r02": [
+      "tests.test_r02_detector_core::test_actual_image_repeat_is_exact",
+      "tests.test_r02_detector_core::test_changed_in_memory_model_refuses",
+      "tests.test_r02_detector_core::test_real_image_native_and_numpy[astronaut.png]",
+      "tests.test_r02_detector_core::test_real_image_native_and_numpy[camera.png]",
+      "tests.test_r02_detector_core::test_real_image_native_and_numpy[chelsea.png]",
+      "tests.test_r02_detector_core::test_real_image_native_and_numpy[coffee.png]",
+      "tests.test_r02_detector_core::test_real_runtime_and_strict_checkpoint"
+    ],
+    "r03": [
+      "tests.test_r03_scene_pipeline::test_real_trained_image_to_native_tracker[0]",
+      "tests.test_r03_scene_pipeline::test_real_trained_image_to_native_tracker[1]"
+    ],
+    "stack": [
+      "tests.test_b017_native_beta_gamma_n17::test_independent_review_passed",
+      "tests.test_b017_native_beta_gamma_n17::test_producer_output_byte_replay",
+      "tests.test_b017_native_population_n18::test_source_certificate_byte_replay",
+      "tests.test_b017_native_transition_n19::test_exact_producer_replay_byte_identity",
+      "tests.test_r02_detector_core::test_unsupported_image_mode[I]"
+    ],
+    "strict": [
+      "tests.test_e7_e3g_d18_initial_pair_extinct::test_independent_gauss_jacobi_inside_rational_enclosure",
+      "tests.test_e7_s8_e_frozen_study::test_all_seven_frozen_artifacts_replay_byte_identical",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[0]",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[1]",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[2]",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[3]",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[4]",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[5]",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[6]",
+      "tests.test_p1p2_r83_scalar_interval::test_frozen_original_component_provenance[7]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[0]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[1]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[2]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[3]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[4]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[5]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[6]",
+      "tests.test_p1p2_r83_scalar_interval::test_tilted_component_moments_agree_with_B_within_interval_tolerance[7]"
+    ],
+    "u06": [
+      "tests.test_u06_gp_graph_contract::test_gp_matches_numpy_direct_matrix_inverse_independent_implementation",
+      "tests.test_u06_gp_graph_contract::test_gp_spatial_time_changes_prediction_and_covariance_psd"
+    ],
+    "u08b": [
+      "tests.test_u08b_native_graph::test_actual_gcn_arithmetic_matches_independent_dense_reference[0]",
+      "tests.test_u08b_native_graph::test_actual_gcn_arithmetic_matches_independent_dense_reference[17]",
+      "tests.test_u08b_native_graph::test_actual_gcn_arithmetic_matches_independent_dense_reference[99]",
+      "tests.test_u08b_native_graph::test_actual_native_graph_used_inside_particle_owner",
+      "tests.test_u08b_native_graph::test_all_revision_targets_retained_and_four_epochs_executed",
+      "tests.test_u08b_native_graph::test_batch_permutation_and_singleton_semantics",
+      "tests.test_u08b_native_graph::test_full_support_exact_finite_target_preserved",
+      "tests.test_u08b_native_graph::test_native_multiepoch_revision_and_refusal_invariants[continuous_native_graph_refused]",
+      "tests.test_u08b_native_graph::test_native_multiepoch_revision_and_refusal_invariants[corrected_source_replay_identical]",
+      "tests.test_u08b_native_graph::test_native_multiepoch_revision_and_refusal_invariants[failed_horizon_update_restored]",
+      "tests.test_u08b_native_graph::test_native_multiepoch_revision_and_refusal_invariants[four_epoch_ancestor_links_checked]",
+      "tests.test_u08b_native_graph::test_native_multiepoch_revision_and_refusal_invariants[replay_identical]",
+      "tests.test_u08b_native_graph::test_native_multiepoch_revision_and_refusal_invariants[torch_rng_restored]",
+      "tests.test_u08b_native_graph::test_real_dependencies_used_and_no_training_claim"
+    ],
+    "u08c": [
+      "tests.test_u08c_bytetrack::test_all_empty_sequence_still_advances",
+      "tests.test_u08c_bytetrack::test_authentic_namespace_repeat_is_admitted",
+      "tests.test_u08c_bytetrack::test_compiled_overlap_matches_independent_inclusive_reference[0-5]",
+      "tests.test_u08c_bytetrack::test_compiled_overlap_matches_independent_inclusive_reference[1-1]",
+      "tests.test_u08c_bytetrack::test_compiled_overlap_matches_independent_inclusive_reference[17-19]",
+      "tests.test_u08c_bytetrack::test_compiled_overlap_matches_independent_inclusive_reference[5-0]",
+      "tests.test_u08c_bytetrack::test_compiled_overlap_matches_independent_inclusive_reference[5-7]",
+      "tests.test_u08c_bytetrack::test_configuration_and_sequence_ids_isolated",
+      "tests.test_u08c_bytetrack::test_delayed_new_track_requires_confirmation",
+      "tests.test_u08c_bytetrack::test_direct_native_whole_sequence_exact_parity[17]",
+      "tests.test_u08c_bytetrack::test_direct_native_whole_sequence_exact_parity[5]",
+      "tests.test_u08c_bytetrack::test_direct_native_whole_sequence_exact_parity[91]",
+      "tests.test_u08c_bytetrack::test_empty_gap_and_reappearance_preserve_identity",
+      "tests.test_u08c_bytetrack::test_exact_primary_threshold_not_reclassified",
+      "tests.test_u08c_bytetrack::test_fileless_fake_namespace_refused",
+      "tests.test_u08c_bytetrack::test_low_score_second_association_is_used",
+      "tests.test_u08c_bytetrack::test_native_budget_refuses_without_input_mutation[config0]",
+      "tests.test_u08c_bytetrack::test_native_budget_refuses_without_input_mutation[config1]",
+      "tests.test_u08c_bytetrack::test_native_budget_refuses_without_input_mutation[config2]",
+      "tests.test_u08c_bytetrack::test_native_global_counter_and_dtype_spellings_restored",
+      "tests.test_u08c_bytetrack::test_native_lap_partial_assignment_objective[1-1]",
+      "tests.test_u08c_bytetrack::test_native_lap_partial_assignment_objective[1-3]",
+      "tests.test_u08c_bytetrack::test_native_lap_partial_assignment_objective[2-3]",
+      "tests.test_u08c_bytetrack::test_native_lap_partial_assignment_objective[3-1]",
+      "tests.test_u08c_bytetrack::test_native_lap_partial_assignment_objective[4-4]",
+      "tests.test_u08c_bytetrack::test_native_new_track_threshold_boundaries[0.1-False]",
+      "tests.test_u08c_bytetrack::test_native_new_track_threshold_boundaries[0.1001-False]",
+      "tests.test_u08c_bytetrack::test_native_new_track_threshold_boundaries[0.5-False]",
+      "tests.test_u08c_bytetrack::test_native_new_track_threshold_boundaries[0.5001-False]",
+      "tests.test_u08c_bytetrack::test_native_new_track_threshold_boundaries[0.5999-False]",
+      "tests.test_u08c_bytetrack::test_native_new_track_threshold_boundaries[0.6-True]",
+      "tests.test_u08c_bytetrack::test_native_new_track_threshold_boundaries[0.9-True]",
+      "tests.test_u08c_bytetrack::test_native_receipt_and_actual_extensions",
+      "tests.test_u08c_bytetrack::test_preloaded_vendor_substitution_refused",
+      "tests.test_u08c_bytetrack::test_runtime_version_lock"
+    ]
+  },
+  "r2_ledger_sha256": "9641887988976d597192796502b7b16225f2a76ae42499b25d693419986fb2f6",
+  "r2_source_sha256": "627e2df68fbc1585a5db0a1a5cb1ae19918b914931f7308b7c5cce9e4ae4a563",
+  "schema": "FFBBP_R3_COMPATIBILITY_PLAN_V1"
+}

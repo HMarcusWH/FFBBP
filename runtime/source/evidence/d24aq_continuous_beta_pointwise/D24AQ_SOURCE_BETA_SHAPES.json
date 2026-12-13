@@ -1,0 +1,40 @@
+{
+  "beta_normalization_premise": "standard_beta_normalizing_constant_B(a,b)",
+  "cases": [
+    "C06_B1_unavailable_unscheduled",
+    "C08_B1_shift_minus025"
+  ],
+  "claim": "SOFT_ONLY",
+  "continuous_posterior_global_integral_certified": false,
+  "rows": [
+    {
+      "axis": 0,
+      "initial_alpha_exact": "2",
+      "initial_beta_exact": "2",
+      "initial_mean_exact": "1/2",
+      "persistence_exact": "9",
+      "proof": "Beta(a+kappa*w,b+kappa*(1-w)); alpha+beta=S; variance alpha*(S-alpha)/(S^2*(S+1)); maximize concave quadratic by clamping S/2",
+      "survivor_mean_max_exact": "11/13",
+      "survivor_mean_min_exact": "2/13",
+      "survivor_shape_sum_exact": "13",
+      "survivor_variance_max_exact": "1/56"
+    },
+    {
+      "axis": 1,
+      "initial_alpha_exact": "5/2",
+      "initial_beta_exact": "2",
+      "initial_mean_exact": "5/9",
+      "persistence_exact": "8",
+      "proof": "Beta(a+kappa*w,b+kappa*(1-w)); alpha+beta=S; variance alpha*(S-alpha)/(S^2*(S+1)); maximize concave quadratic by clamping S/2",
+      "survivor_mean_max_exact": "21/25",
+      "survivor_mean_min_exact": "1/5",
+      "survivor_shape_sum_exact": "25/2",
+      "survivor_variance_max_exact": "1/54"
+    }
+  ],
+  "schema": "FFBBP_D24AQ_FROZEN_PARENT_CONDITIONAL_BETA_EXACT_SHAPES_V1",
+  "scope": "ANALYTIC_BETA_SOURCE_SHAPES_ONLY_NOT_W_INTEGRAL",
+  "source_float_coefficients_interpreted_as_dyadics": true,
+  "source_model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "source_protocol_sha256": "fe98a55b5e6b3603d033b03ff2fc39235ad05010c4e95b901a9567f626f782a0"
+}

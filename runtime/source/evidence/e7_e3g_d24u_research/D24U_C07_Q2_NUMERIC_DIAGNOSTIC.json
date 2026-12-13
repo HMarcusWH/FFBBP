@@ -1,0 +1,33 @@
+{
+  "B017_source_model_normalization_and_mathematical_likelihood_assumed": true,
+  "claim": "SOFT_ONLY",
+  "continuous_W_quadrature_error_conditional_posterior": false,
+  "decision": "ABSTAIN_NUMERIC_ONLY_NOT_CERTIFIED",
+  "diagnostic_case_id": "C07_B1_empty",
+  "epochs": 2,
+  "first_event_density_binary64": 0.12263029024899637,
+  "first_world_count": 1058,
+  "full_joint_inference_licensed": false,
+  "full_transition_arcs": 1153156,
+  "general_G_or_operational_mechanism_detection": false,
+  "joint_T2_event_density_binary64": 0.02298571196915894,
+  "largest_T2_row": 1090,
+  "max_source_numeric_transition_row_mass_discrepancy": 2.220446049250313e-16,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "new_TV_error_certified": false,
+  "new_source_binary64_to_ideal_q2_allowance_derived": false,
+  "no_path_pruning_or_partial_result": true,
+  "observations_sha256": "646b0635e4e2f410594112b2a823abb2ddefc4a75e2ca69c977cddb5e50f2b30",
+  "posterior_W_first_live_means_binary64": [
+    0.5034958603536516,
+    0.5571059740251898
+  ],
+  "posterior_field1_binary64": 0.4543529497576996,
+  "posterior_grouped_binary64": 0.029541337800564713,
+  "posterior_live_binary64": 0.35459307744857294,
+  "posterior_two_binary64": 0.09277660612753683,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "q": 2,
+  "schema": "FFBBP_E7_E3G_D4_TWO_EPOCH_STREAMED_Q1_Q2_RESEARCH_V1",
+  "source_float_error_enclosure": false
+}

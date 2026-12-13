@@ -66,13 +66,19 @@ class Inputs(unittest.TestCase):
             kit.check_checkout(root, self.trees["strict"], names)
 
     def test_git_checkout_index_and_shadow_modules(self):
+        # Exercise Git's checkout conversion even on LF-only CI hosts.
+        for name in ("FFBBP.lean", "lake-manifest.json", "examples/finite_evidence_checks.py"):
+            with self.subTest(path=name):
+                converted = kit.git("-c", "core.autocrlf=true", "cat-file", "--filters", "HEAD:" + name)
+                self.assertEqual(converted, self.trees["strict"][name])
         with tempfile.TemporaryDirectory() as work:
             root = Path(work) / "copy"
             # Shared object store only. This test never fetches a remote.
             subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout",
                             str(kit.ROOT), str(root)], check=True)
             with patch.object(kit, "ROOT", root):
-                kit.git("checkout", "-q", "--detach", kit.REVIEW)
+                # The historical review predates the LF rule on the current branch.
+                kit.git("-c", "core.autocrlf=false", "checkout", "-q", "--detach", kit.REVIEW)
                 ignored = root / ".lake/packages/sample/File.lean"
                 ignored.parent.mkdir(parents=True)
                 ignored.write_bytes(b"")
@@ -313,7 +319,7 @@ class Inputs(unittest.TestCase):
     def test_strict_payload(self):
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "strict.zip"
-            path.write_bytes(kit.git("archive", "--format=zip", kit.STRICT))
+            path.write_bytes(kit.git("-c", "core.autocrlf=false", "archive", "--format=zip", kit.STRICT))
             kit.source_zip(path, self.trees["strict"])
             with zipfile.ZipFile(path, "a") as z:
                 z.writestr("vendor/other.py", "test")

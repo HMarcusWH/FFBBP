@@ -1,0 +1,34 @@
+#!/bin/busybox sh
+BB=/bin/busybox
+export PATH=/usr/bin:/usr/sbin:/bin:/sbin
+# A setup failure powers the guest off without a completion marker.
+trap '/bin/busybox sleep 1; /bin/busybox poweroff -f' EXIT
+set -eu
+$BB mount -t devtmpfs devtmpfs /dev
+$BB mount -t proc proc /proc
+$BB mount -t sysfs sysfs /sys
+$BB mount -t tmpfs -o mode=1777 tmpfs /tmp
+$BB mkdir -p /dev/shm
+$BB mount -t tmpfs -o mode=1777 tmpfs /dev/shm
+$BB uname -a
+/usr/sbin/ldconfig
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 HOME=/root LANG=C.UTF-8
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=/kit/source
+cd /kit/source
+echo "START STRICT"
+$BB cat /identity
+$BB cat /proc/uptime
+status=0
+/usr/bin/python3 -B -u /cpu-profile.py || status=$?
+echo "STATUS strict $status"
+$BB cat /proc/uptime
+if test -s /tmp/tests.xml; then
+    echo "START strict tests.xml"
+    $BB base64 /tmp/tests.xml
+    echo "END strict tests.xml"
+    echo FINISHED
+    # A completed write only queues bytes. Power-off can otherwise interleave
+    # the kernel's final line with XML that is still in the serial driver.
+    /usr/bin/python3 -I -B -S -c 'import termios; termios.tcdrain(1)'
+fi
+exit "$status"

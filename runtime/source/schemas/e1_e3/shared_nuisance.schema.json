@@ -1,0 +1,94 @@
+{
+  "$comment": "Semantic normalization, matching sensor IDs and state dimensions require the Python validator.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "components": {
+      "items": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "clutter_mix": {
+              "items": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "clutter_rate": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "detection_by_state": {
+              "items": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 1,
+              "type": "array"
+            },
+            "field_gain": {
+              "type": "number"
+            },
+            "mark_one_by_state": {
+              "items": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 1,
+              "type": "array"
+            },
+            "source_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_id",
+            "detection_by_state",
+            "mark_one_by_state",
+            "clutter_rate",
+            "clutter_mix",
+            "field_gain"
+          ],
+          "type": "object"
+        },
+        "maxItems": 3,
+        "minItems": 1,
+        "type": "array"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "type": "array"
+    },
+    "profile_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "weights": {
+      "items": {
+        "maximum": 1,
+        "minimum": 0,
+        "type": "number"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "weights",
+    "components",
+    "profile_id"
+  ],
+  "type": "object"
+}

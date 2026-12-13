@@ -1,0 +1,24 @@
+{
+  "claim": "SOFT_ONLY",
+  "direct_parent_sha256": "64cc1e52ea1d376e1ebdbc0267c7b1213c6e29f1881a85ba7059c0e0c2c919d0",
+  "frozen_before_full_source_regressions": true,
+  "physical_sources_authenticated": false,
+  "schema": "FFBBP_E7_S8_G_LOCALLY_FROZEN_SOURCE_REFERENCE_V1",
+  "source_definition_sha256": {
+    "e7_mechanism_reference.py": "94419abc02680612d1e550b3b351c1da8f46a49f3c9a01ff246d6faddcdc27e2",
+    "e7_s5_reference_integrity.py": "d8f832418cff614f0eaac851934e5a3e8db060666f53f525086a144f7d5107f4",
+    "e7_s7_d_temporal.py": "56854659b5366b3a6523da247f4620a7dc44f9f26cd259779ca0def719a9dc87",
+    "e7_s8_e_joint_observation.py": "10aed8bf7cdeed4d036256bf502bda205b76b4bd04a9cd4fb428d091484bf25f",
+    "e7_s8_f_parameter_envelope.py": "ee8dbcc99f7a9dca814842725a36dd91a9ee49ea2d29202e9d2adeec194f4f64"
+  },
+  "stage_sha256": {
+    "CERTIFICATE_NARROW.json": "a484eb482dde39c701c2a59b058442e3ffcba18eaad72cf0523f82ee0c8ec035",
+    "CERTIFICATE_WIDE.json": "5807a77e78bde4491a5bd12af2533adfdf1a853fb44e4d96d5e896bd7a932360",
+    "INDEPENDENT_NARROW.json": "58d88961c4dc9726d2077f62c0ab64651d138f45318538c54b1009a7a1bc74df",
+    "INDEPENDENT_WIDE.json": "55afd4ff5d52d3d5833c44d22dd378278020549b64bf235e4b09b69f34f5f576",
+    "SCENARIO_NARROW.json": "be634f058743e090a89dc12e4386e1980b5a9a4c4b85313013bb2eb0d2d43665",
+    "SCENARIO_WIDE.json": "20c0bcafbca34ef7f6e3ec7b3a7fc1a979a422e71d55201b16b64ad3d09d166d",
+    "SOURCE_FLOAT_NARROW.json": "e19f57ac881a79241040dbe367b900f2f37ca4ea3db5fbf3d81bda36326b9777",
+    "SOURCE_FLOAT_WIDE.json": "f1f43279156fdbe3978000ee91cc7b5843cac2b5a96f396d04ef9ff145970d80"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "D8_spatial_mathematical_certificate_hash": "15a63ecfb7b2109e9b019fb144208121fe3f2ac8c589169e26a22f0a9c63b9bf",
+  "all_T2_first_parents": 1058,
+  "all_T2_source_arcs_verified": 1153156,
+  "all_gaussian_poisson_mark_likelihood_error_included": false,
+  "all_source_emitted_factors_compared_as_exact_binary_rationals": true,
+  "claim": "SOFT_ONLY",
+  "continuous_W_model_error_included": false,
+  "decision": "ABSTAIN_NO_GAUSSIAN_OR_POSTERIOR_FULL_CERTIFICATE",
+  "direct_D8_parent_SHA256": "157bd6a20b18ec4b4c125fc65e93d4e5584e8948585b66b17a6938f4da125c82",
+  "independent_arithmetic_witnesses_checked": 40,
+  "inverse_beta_quantile_error_included": false,
+  "max_absolute_source_product_error": "1123620962911105/40564819207303340847894502572032",
+  "max_relative_source_product_error": "243697311847765514121569103640289312455215535316394936059606839088245285629959/613892504716225314221608357288934096976810886173625844296506004774158042004742499921172410375",
+  "max_row_L1_source_product_error": "306585064486175887381708849007713664877689784964491201522605843917719482164010389999/2187250724783011924372502227117621365353169430893212436425770606409952999199375923223513177023053824",
+  "maximum_emitted_source_factor": "1",
+  "minimum_emitted_source_arc": "2944325898073803/2361183241434822606848",
+  "minimum_emitted_source_factor": "4994066988426029/2305843009213693952",
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "physical_or_operational_qualification": false,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_E7_E3G_D9_COMPLETE_T2_EMITTED_FACTOR_PRODUCT_LEDGER_V1",
+  "shard_coverage": [
+    [
+      0,
+      128
+    ],
+    [
+      128,
+      256
+    ],
+    [
+      256,
+      384
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      512,
+      640
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      768,
+      896
+    ],
+    [
+      896,
+      1024
+    ],
+    [
+      1024,
+      1058
+    ]
+  ],
+  "source_group_event_final_partition_collision_count": 0,
+  "source_rounding_to_exact_emitted_factors_only": true,
+  "source_transcendental_error_included": false,
+  "source_unrounded_exact_emitted_factor_product_roundoff_gamma6": "3/4503599627370493",
+  "spatial_conditional_rebuilds": 86740,
+  "structural_categories": [
+    [
+      0,
+      0,
+      false
+    ],
+    [
+      0,
+      1,
+      false
+    ],
+    [
+      0,
+      2,
+      false
+    ],
+    [
+      0,
+      2,
+      true
+    ],
+    [
+      1,
+      0,
+      false
+    ],
+    [
+      1,
+      1,
+      false
+    ],
+    [
+      1,
+      2,
+      false
+    ],
+    [
+      1,
+      2,
+      true
+    ]
+  ],
+  "two_epoch_posterior_accumulation_error_included": false,
+  "two_live_entity_arcs": 1083392
+}

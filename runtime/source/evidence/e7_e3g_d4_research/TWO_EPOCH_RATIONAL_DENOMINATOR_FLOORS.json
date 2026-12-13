@@ -1,0 +1,176 @@
+{
+  "certifies_actual_python_binary64_rounded_integral": false,
+  "certifies_continuous_W_ideal_real_source_normalized_evidence_density_positive": true,
+  "certifies_posterior_numerator_or_conditional_ratio": false,
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN",
+  "records": {
+    "ONE_GAUSSIAN_MARK": {
+      "numeric_comparison_not_proof": true,
+      "observed_numeric_q2_evidence_not_certified": 0.001491082771107729,
+      "source_binary64_ratio_error_certified": false,
+      "source_empty_birth_history_floor": {
+        "applies_to_ideal_continuous_W_and_ideal_normalized_q1_q2_q3": true,
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_INCOMPLETE_FULL_NUMERIC_ERROR_BUDGET",
+        "exact_source_B016_population_and_e3g_selected_clutter_law": true,
+        "external_sensor_calibration": false,
+        "initial_no_birth_probability_lower_exact": "40564819207303340847894502572032000000000000000000000000000000000000000000000000/107809155448831550678561606618170045056475900396031939335510433125457348065920431",
+        "joint_evidence_density_lower_display": 0.00012267349704047799,
+        "joint_evidence_density_lower_exact": "1425811238658096479390089388561574379494065644378874371502046285000239106450224930790848482396924082708352156003409899045914416457189011769561255604236845056/11622813998590325633440567734416856205994081147888722781702040891985749196044019418538653269564946368271212766027679706946523578288316880446754908899479223225761",
+        "next_no_birth_probability_given_empty_lower_exact": "40564819207303340847894502572032000000000000000000000000000000000000000000000000/107809155448831550678561606618170045056475900396031939335510433125457348065920431",
+        "observations_sha256": "adaf9fa5dccc23a07e6e85becc8bd3215c1b2a22c245aa1c3d81769589ff205f",
+        "posterior_numerator_or_full_ratio_certified": false,
+        "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+        "schema": "FFBBP_E7_E3G_D4_EXACT_RATIONAL_EMPTY_PATH_T2_JANOSSY_LOWER_V1",
+        "source_float_population_and_transition_error_certified": false,
+        "source_model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+        "two_epoch_clutter_only_janossy_lower_exact": [
+          "652689651001745330543525343815457224212832581/500000000000000000000000000000000000000000000000",
+          "663783147218674380962125829707282272238244129187/1000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "stronger_lower_display": 0.00012267349704047799,
+      "stronger_lower_exact": "1425811238658096479390089388561574379494065644378874371502046285000239106450224930790848482396924082708352156003409899045914416457189011769561255604236845056/11622813998590325633440567734416856205994081147888722781702040891985749196044019418538653269564946368271212766027679706946523578288316880446754908899479223225761",
+      "uniform_floor": {
+        "applies_to_ideal_exact_real_continuous_W_G_and_ideal_normalized_q1_q2_q3": true,
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_NO_SOURCE_FLOAT_OR_CONDITIONAL_POSTERIOR_CERTIFICATE",
+        "includes_binary64_source_path_likelihood_error": false,
+        "lower_display": 2.6709571605688026e-11,
+        "lower_exact": "45641038947800696842716024845543595346019125246189469604432805128173736796881164846783103975983994027062568737548617698028179170872424422728624961157848586887749120052414206350882575023470652910937794610768907931954260562175690928864182384878342632444355595263092685887196427593/1708789628736728065916017364935641691682163617885322215957633286257775780624512440018369669549260800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+        "observations_sha256": "adaf9fa5dccc23a07e6e85becc8bd3215c1b2a22c245aa1c3d81769589ff205f",
+        "only_source_law_with_normalized_population_and_G_kernel": true,
+        "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+        "provides_full_conditional_posterior_error": false,
+        "rational_source_exponential_and_clutter_gaussian_bound": true,
+        "schema": "FFBBP_E7_E3G_D4_EXACT_REAL_SOURCE_T2_EVIDENCE_DENSITY_FLOOR_V1",
+        "sensor_physical_calibration_authenticated": false,
+        "source_factors": [
+          {
+            "epoch": 0,
+            "mark_count": 0,
+            "reason": "source scheduled-M: lower convex report-loss probability",
+            "sensor": "A",
+            "status": "SCHEDULED_MISSING",
+            "strict_lower_display": 0.12,
+            "strict_lower_exact": "1080863910568919/9007199254740992"
+          },
+          {
+            "epoch": 0,
+            "mark_count": 1,
+            "reason": "source active Janossy: Poisson-void bound and clutter-only positive mark intensity",
+            "sensor": "B",
+            "status": "ACTIVE",
+            "strict_lower_display": 3.898868677913577e-05,
+            "strict_lower_exact": "91171247304141848603866006181689055931393492867713150626804484413806037065054712922663807139023415302240475369242488339383487263186985170603/2338402619729444669125895732346052831449492068761600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "epoch": 1,
+            "mark_count": 0,
+            "reason": "source active Janossy: Poisson-void bound and clutter-only positive mark intensity",
+            "sensor": "A",
+            "status": "ACTIVE",
+            "strict_lower_display": 0.000941304419229069,
+            "strict_lower_exact": "8478516463364473022186006942051927042495510826145092522786417/9007199254740992000000000000000000000000000000000000000000000000"
+          },
+          {
+            "epoch": 1,
+            "mark_count": 0,
+            "reason": "source active Janossy: Poisson-void bound and clutter-only positive mark intensity",
+            "sensor": "B",
+            "status": "ACTIVE",
+            "strict_lower_display": 0.006064806810007683,
+            "strict_lower_exact": "54626923379249294629538979274312730286680347273295709603221997/9007199254740992000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "strict_positive": true
+      }
+    },
+    "ORIGINAL_ZERO_RETURN": {
+      "numeric_comparison_not_proof": true,
+      "observed_numeric_q2_evidence_not_certified": 0.02298571196915894,
+      "source_binary64_ratio_error_certified": false,
+      "source_empty_birth_history_floor": {
+        "applies_to_ideal_continuous_W_and_ideal_normalized_q1_q2_q3": true,
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_INCOMPLETE_FULL_NUMERIC_ERROR_BUDGET",
+        "exact_source_B016_population_and_e3g_selected_clutter_law": true,
+        "external_sensor_calibration": false,
+        "initial_no_birth_probability_lower_exact": "40564819207303340847894502572032000000000000000000000000000000000000000000000000/107809155448831550678561606618170045056475900396031939335510433125457348065920431",
+        "joint_evidence_density_lower_display": 0.013154852356579918,
+        "joint_evidence_density_lower_exact": "152896402119446014846855749925949733609195501305454405599235585088512361390576636289840656058503493534138840331141092371351794175804545279996972287828774879232/11622813998590325633440567734416856205994081147888722781702040891985749196044019418538653269564946368271212766027679706946523578288316880446754908899479223225761",
+        "next_no_birth_probability_given_empty_lower_exact": "40564819207303340847894502572032000000000000000000000000000000000000000000000000/107809155448831550678561606618170045056475900396031939335510433125457348065920431",
+        "observations_sha256": "14a95846a1c5af17d002c80225dbb500a000da783267d3126e26c530d7a9ef51",
+        "posterior_numerator_or_full_ratio_certified": false,
+        "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+        "schema": "FFBBP_E7_E3G_D4_EXACT_RATIONAL_EMPTY_PATH_T2_JANOSSY_LOWER_V1",
+        "source_float_population_and_transition_error_certified": false,
+        "source_model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+        "two_epoch_clutter_only_janossy_lower_exact": [
+          "69990961379070662951006408886413097027700695407/500000000000000000000000000000000000000000000000",
+          "663783147218674380962125829707282272238244129187/1000000000000000000000000000000000000000000000000"
+        ]
+      },
+      "stronger_lower_display": 0.013154852356579918,
+      "stronger_lower_exact": "152896402119446014846855749925949733609195501305454405599235585088512361390576636289840656058503493534138840331141092371351794175804545279996972287828774879232/11622813998590325633440567734416856205994081147888722781702040891985749196044019418538653269564946368271212766027679706946523578288316880446754908899479223225761",
+      "uniform_floor": {
+        "applies_to_ideal_exact_real_continuous_W_G_and_ideal_normalized_q1_q2_q3": true,
+        "claim": "SOFT_ONLY",
+        "decision": "ABSTAIN_NO_SOURCE_FLOAT_OR_CONDITIONAL_POSTERIOR_CERTIFICATE",
+        "includes_binary64_source_path_likelihood_error": false,
+        "lower_display": 4.154753728541848e-09,
+        "lower_exact": "27346664779451534031485807944487576079617776296694808560522194660907304362934394657819759937068293879725799607279085663101474484207023051867887479543586771692167473258934385686790331260214426345123007/6582018229284824168619876730229402019930943462534319453394436096000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+        "observations_sha256": "14a95846a1c5af17d002c80225dbb500a000da783267d3126e26c530d7a9ef51",
+        "only_source_law_with_normalized_population_and_G_kernel": true,
+        "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+        "provides_full_conditional_posterior_error": false,
+        "rational_source_exponential_and_clutter_gaussian_bound": true,
+        "schema": "FFBBP_E7_E3G_D4_EXACT_REAL_SOURCE_T2_EVIDENCE_DENSITY_FLOOR_V1",
+        "sensor_physical_calibration_authenticated": false,
+        "source_factors": [
+          {
+            "epoch": 0,
+            "mark_count": 0,
+            "reason": "source scheduled-M: lower convex report-loss probability",
+            "sensor": "A",
+            "status": "SCHEDULED_MISSING",
+            "strict_lower_display": 0.12,
+            "strict_lower_exact": "1080863910568919/9007199254740992"
+          },
+          {
+            "epoch": 0,
+            "mark_count": 0,
+            "reason": "source active Janossy: Poisson-void bound and clutter-only positive mark intensity",
+            "sensor": "B",
+            "status": "ACTIVE",
+            "strict_lower_display": 0.006064806810007683,
+            "strict_lower_exact": "54626923379249294629538979274312730286680347273295709603221997/9007199254740992000000000000000000000000000000000000000000000000"
+          },
+          {
+            "epoch": 1,
+            "mark_count": 0,
+            "reason": "source active Janossy: Poisson-void bound and clutter-only positive mark intensity",
+            "sensor": "A",
+            "status": "ACTIVE",
+            "strict_lower_display": 0.000941304419229069,
+            "strict_lower_exact": "8478516463364473022186006942051927042495510826145092522786417/9007199254740992000000000000000000000000000000000000000000000000"
+          },
+          {
+            "epoch": 1,
+            "mark_count": 0,
+            "reason": "source active Janossy: Poisson-void bound and clutter-only positive mark intensity",
+            "sensor": "B",
+            "status": "ACTIVE",
+            "strict_lower_display": 0.006064806810007683,
+            "strict_lower_exact": "54626923379249294629538979274312730286680347273295709603221997/9007199254740992000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "strict_positive": true
+      }
+    }
+  },
+  "schema": "FFBBP_E7_E3G_D4_TWO_EPOCH_GAUSSIAN_DENOMINATOR_FLOORS_V1"
+}

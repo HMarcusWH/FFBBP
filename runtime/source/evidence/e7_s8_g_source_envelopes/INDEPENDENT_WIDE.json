@@ -1,0 +1,37 @@
+{
+  "claim": "SOFT_ONLY",
+  "evidence_containments_checked": 21,
+  "external_sensor_authenticity": false,
+  "families_verified": [
+    "independent",
+    "physical_field",
+    "interaction_only",
+    "sensor_nuisance",
+    "field_plus_interaction",
+    "equiv_field",
+    "equiv_sensor"
+  ],
+  "method": "NO_FFBBP_IMPORT_FULL_TWO_EPOCH_HISTORY",
+  "not_a_rigorous_binary64_or_continuum_certificate": true,
+  "posterior_containments_checked": 3,
+  "precision_digits": 65,
+  "profiles_checked": 3,
+  "samples": [
+    {
+      "all_seven_evidence_contained": true,
+      "profile_point": "mid",
+      "theta_field_mp65": "0.24741031131854470873606503668399796"
+    },
+    {
+      "all_seven_evidence_contained": true,
+      "profile_point": "lower",
+      "theta_field_mp65": "0.2450336354670534020650966334301847"
+    },
+    {
+      "all_seven_evidence_contained": true,
+      "profile_point": "upper",
+      "theta_field_mp65": "0.24965736151153852048421685449837802"
+    }
+  ],
+  "schema": "FFBBP_E7_S8_G_INDEPENDENT_HIGH_PRECISION_V1"
+}

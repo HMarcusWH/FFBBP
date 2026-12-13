@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapter_state": {
+      "const": "STRUCTURAL_OPPORTUNITY_EXAMPLE_ONLY"
+    },
+    "destination_portfolio_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "no_direct_cross_profile_posterior_conversion": {
+      "const": true
+    },
+    "real_source_migration_authorized": {
+      "const": false
+    },
+    "reference_only_migration_plans": {
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "clock_and_measure": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "direct_run_authorized": {
+            "const": false
+          },
+          "from_profile_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "from_registered_card_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "relationship": {
+            "const": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET"
+          },
+          "required_validation": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 4,
+            "type": "array"
+          },
+          "status": {
+            "const": "NOT_IMPLEMENTED_NOT_QUALIFIED"
+          },
+          "to_target_profile_id": {
+            "const": "JOINT_HGCO_NORMALIZED"
+          }
+        },
+        "required": [
+          "from_profile_id",
+          "from_registered_card_sha256",
+          "to_target_profile_id",
+          "relationship",
+          "clock_and_measure",
+          "status",
+          "required_validation",
+          "direct_run_authorized"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    },
+    "schema": {
+      "const": "FFBBP_P1_C2_MIGRATION_PLANS_V1"
+    },
+    "source_matrix_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "status": {
+      "const": "PLANNED_PORTS_NOT_EXECUTABLE"
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "source_matrix_sha256",
+    "destination_portfolio_sha256",
+    "no_direct_cross_profile_posterior_conversion",
+    "reference_only_migration_plans",
+    "adapter_state",
+    "real_source_migration_authorized"
+  ],
+  "type": "object"
+}

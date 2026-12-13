@@ -1,0 +1,706 @@
+{
+  "all_original_tasks": [
+    "B001",
+    "B002",
+    "B003",
+    "B004",
+    "B005",
+    "B006",
+    "B007",
+    "B008",
+    "B009",
+    "B010",
+    "B011",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B016",
+    "B017",
+    "B018",
+    "B019",
+    "B020",
+    "B021",
+    "B022",
+    "B023",
+    "B024",
+    "B025",
+    "B026",
+    "B027",
+    "B028",
+    "B029",
+    "B030",
+    "B031",
+    "B032",
+    "B033",
+    "B034",
+    "B035",
+    "B036",
+    "B037",
+    "B038",
+    "B039",
+    "B040",
+    "B041",
+    "B042",
+    "B043",
+    "B044",
+    "B045",
+    "B046",
+    "B047",
+    "B048",
+    "B049",
+    "B050",
+    "B051",
+    "B052",
+    "B053",
+    "B054",
+    "B055",
+    "B056",
+    "B057",
+    "B058",
+    "B059",
+    "B060",
+    "B061",
+    "B062",
+    "B063",
+    "B064",
+    "B065",
+    "B066",
+    "B067",
+    "B068"
+  ],
+  "architecture_gates": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9"
+  ],
+  "capability_admission": "NONE",
+  "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+  "contract_scope": "FULL_PROGRAMME_TARGET_NOT_RUNTIME_IMPLEMENTATION",
+  "contract_status": "STRUCTURALLY_FROZEN_PENDING_EXTERNAL_AND_NUMERICAL_DECISIONS",
+  "global_gates": [
+    "MODEL_LAW_AND_BASE_MEASURE",
+    "INDEPENDENT_REFERENCE_PARITY",
+    "SOURCE_AND_FACTOR_ANCESTRY",
+    "NUMERICAL_ERROR_AND_NORMALIZATION",
+    "PRECOMMITTED_SCIENTIFIC_PROTOCOL",
+    "REAL_SOURCE_RIGHTS_AND_MEASURED_CLOCK_WHERE_RELEVANT",
+    "HARDWARE_RESOURCE_ENVELOPE",
+    "PRIVACY_SECURITY_AND_WORKER_ISOLATION",
+    "INDEPENDENT_COLD_REPRODUCTION",
+    "RELEASE_CLAIM_AND_TASK_COVERAGE"
+  ],
+  "mathematical_obligations": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14"
+  ],
+  "no_cross_model_evidence_multiplication": true,
+  "no_inference_or_authorization_by_contract_validation": true,
+  "original_requirements_may_not_be_waived_by_scope_label": true,
+  "parent_c1_capability_sha256": "b52b4a89a0fcc08fd01e5860f1979fff43eb1b9bb9b84ae8ab1bdc36c82b0889",
+  "parent_c1_registered_profile_sha256": {
+    "D24BB_SHARED_DISCRETE_CLOCK_HGCO_V1": "a60e3c240302bba05abc111e8d72dad234d7fc9a752b30bd117078331fe32a7d",
+    "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
+    "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
+    "N29_TWO_EPOCH": "26965620352a7a74eea8f2761c7724f7483f62469e5591bb5cedb121f4c5c14e",
+    "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95"
+  },
+  "parent_c1_source_anchors_sha256": {
+    "ffbbp/p1_c1_contracts.py": "fcf49924df53e412005a10999c2bbc42ba917304ab41a825491ec620081601da",
+    "ffbbp/p1_c1_operator.py": "e7e09cf1175f53cabeca89ec44f2f583658710d09c5bec0bdbe961d3c1fd3a03",
+    "ffbbp/p1_product_admitted_owner.py": "239f69dae6a5bc966cf64c100a6612741e2a4a755c33604521eeff9d62c4997f",
+    "ffbbp/p1_product_gateway_v4.py": "bbc627f6f46fdceaaee32da191907f861cd458a8d28ad94e73fce2b830a54ad2",
+    "release/P1_C1_API_CONTRACT.json": "e46448d83d23acb520b99587a1fd91ba1208d6fbd99a1de551289c38e7ec1831",
+    "release/P1_C1_CAPABILITY_MATRIX.json": "4f6bb96beb2ea67c2efe0af05f17ecbd8ec7aefb5bd38bb9a9899c4776a7eec9"
+  },
+  "programme": "FFBBP-FULL-PLAN-20261028-R1",
+  "real_source_permissions": 0,
+  "schema": "FFBBP_P1_C2_PORTFOLIO_CONTRACT_V1",
+  "status_not_probability_of_truth": true,
+  "supplemental_tasks": [
+    "F001",
+    "F002",
+    "F003",
+    "F004",
+    "F005",
+    "F006"
+  ],
+  "target_profiles": [
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "H",
+      "full_programme_requirement": true,
+      "generative_law": "PHYSICAL_HISTORY_JANOSSY",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "H_FINITE_POINT_HISTORY",
+      "quantities": [
+        "object_cardinality_posterior",
+        "physical_history_posterior",
+        "data_origin_posterior",
+        "evidence"
+      ],
+      "reference_measure": "FINITE_MARKED_SETS",
+      "reference_obligations": [
+        "NORMALIZED_JANOSSY_EMPTY_AND_NONEMPTY",
+        "ORIGIN_PARTITION_EXHAUSTIVENESS",
+        "FIRST_DETECTION_VS_FULL_HISTORY"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B010",
+        "B011",
+        "B012",
+        "B013",
+        "B014",
+        "B015"
+      ],
+      "state_and_support": "UNKNOWN_OBJECT_COUNT_BIRTH_SURVIVAL_DEATH_MISSED_DETECTIONS_CLUTTER"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "H",
+      "full_programme_requirement": true,
+      "generative_law": "CONDITIONAL_CONTINUOUS_TRAJECTORY",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "H_CONDITIONAL_GAUSSIAN",
+      "quantities": [
+        "trajectory_mixture_posterior",
+        "mixture_covariance",
+        "association_posterior",
+        "log_evidence"
+      ],
+      "reference_measure": "MIXED_DISCRETE_CONTINUOUS_DENSITY",
+      "reference_obligations": [
+        "INDEPENDENT_GAUSSIAN_INTEGRATION",
+        "MIXTURE_COVARIANCE_AND_MISSED_DETECTIONS",
+        "NONDEGENERATE_NORMALIZATION"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B016",
+        "B017",
+        "B018"
+      ],
+      "state_and_support": "TRAJECTORY_AND_ORIGIN_UNCERTAINTY_WITH_CONDITIONAL_GAUSSIAN_STATE"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "H",
+      "full_programme_requirement": true,
+      "generative_law": "CORRELATED_SENSORS_EXTENDED_MULTIRETURN",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "H_CORRELATED_MULTISENSOR_EXTENDED",
+      "quantities": [
+        "joint_observation_likelihood",
+        "origin_and_track_posterior",
+        "evidence"
+      ],
+      "reference_measure": "JOINT_MARKED_OBSERVATION_LAW",
+      "reference_obligations": [
+        "SAME_EPOCH_ONE_TRANSITION",
+        "NO_INDEPENDENCE_PRODUCT_WITH_COMMON_NUISANCE",
+        "EXTENDED_TARGET_NORMALIZATION"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B009",
+        "B012",
+        "B013",
+        "B014"
+      ],
+      "state_and_support": "COMMON_NUISANCE_AND_ZERO_TO_MULTIPLE_RETURNS_PER_OBJECT_PER_EXPOSURE"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "G",
+      "full_programme_requirement": true,
+      "generative_law": "NORMALIZED_GROUP_PARTITION_AND_LINEAGE",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "G_EXCLUSIVE_GROUP_PARTITIONS",
+      "quantities": [
+        "group_partition_posterior",
+        "co_membership_posterior",
+        "split_merge_lineage"
+      ],
+      "reference_measure": "FINITE_PARTITION_HISTORY",
+      "reference_obligations": [
+        "PARTITION_NORMALIZATION",
+        "SPLIT_MERGE_BIRTH_DEATH",
+        "GROUP_LABEL_PERMUTATION_INVARIANCE"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B019",
+        "B020",
+        "B021"
+      ],
+      "state_and_support": "GROUP_CO_MEMBERSHIP_SPLIT_MERGE_WITH_IDENTITY_UNCERTAINTY"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "G",
+      "full_programme_requirement": true,
+      "generative_law": "NONEXCLUSIVE_CONTINUOUS_INFLUENCE_FIELD",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "G_OVERLAPPING_DYNAMIC_INFLUENCES",
+      "quantities": [
+        "nonexclusive_influence_posterior",
+        "field_path_posterior",
+        "field_uncertainty",
+        "joint_group_field_evidence"
+      ],
+      "reference_measure": "CONTINUOUS_INFLUENCE_AND_DYNAMIC_FIELD",
+      "reference_obligations": [
+        "NONEXCLUSIVE_WEIGHTS_NOT_PARTITION",
+        "FIELD_GAUGE_AND_BACKGROUND",
+        "RETRODICTION_AND_NO_REFIT_REPLAY"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B019",
+        "B020",
+        "B025",
+        "B026",
+        "B027",
+        "B028",
+        "B029"
+      ],
+      "state_and_support": "OVERLAPPING_MEMBERSHIP_COUPLED_TO_TIME_EVOLVING_LATENT_FIELD_AND_GAUGE"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "C",
+      "full_programme_requirement": true,
+      "generative_law": "EXPOSURE_AWARE_POISSON_MARKED_PROCESS",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "C_POISSON_MARKED_EXPOSURE",
+      "quantities": [
+        "count_likelihood",
+        "marked_event_likelihood",
+        "posterior_intensity",
+        "evidence"
+      ],
+      "reference_measure": "COUNTING_AND_MARK_DENSITY",
+      "reference_obligations": [
+        "ZERO_EXPOSURE_VS_MISSING_EXPOSURE",
+        "CENSORING_VS_OBSERVED_ZERO",
+        "MARKED_PROCESS_NORMALIZATION"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B030",
+        "B031"
+      ],
+      "state_and_support": "ZERO_AND_MISSING_EXPOSURE_DISTINCT_WITH_DECLARED_SELECTION_PROCESS"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "C",
+      "full_programme_requirement": true,
+      "generative_law": "OVERDISPERSED_EXPOSURE_COUNT",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "OPTIONAL_RETAINED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "C_OVERDISPERSED",
+      "quantities": [
+        "overdispersed_count_posterior",
+        "dispersion_posterior",
+        "evidence"
+      ],
+      "reference_measure": "DISCRETE_OVERDISPERSED_COUNTS",
+      "reference_obligations": [
+        "DISPERSION_BOUNDARY_CASE",
+        "ZERO_EXPOSURE_NO_FORCED_ZERO_IF_UNAVAILABLE",
+        "NO_POISSON_CONFLATION"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B022",
+        "B030",
+        "B032"
+      ],
+      "state_and_support": "OVERDISPERSION_WITH_SOURCE_AND_EXPOSURE_DEPENDENCE"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "C",
+      "full_programme_requirement": true,
+      "generative_law": "LOG_GAUSSIAN_COX_EXPOSURE",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "OPTIONAL_RETAINED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "C_LOG_GAUSSIAN_COX",
+      "quantities": [
+        "latent_intensity_field_posterior",
+        "count_predictive_distribution",
+        "evidence"
+      ],
+      "reference_measure": "LATENT_INTENSITY_MIXED_POINT_PROCESS",
+      "reference_obligations": [
+        "POSITIVE_INTENSITY_SUPPORT",
+        "QUADRATURE_ERROR_DECLARATION",
+        "NO_CONDITIONAL_LIKELIHOOD_AS_MARGINAL"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B022",
+        "B031",
+        "B032"
+      ],
+      "state_and_support": "STOCHASTIC_LOG_INTENSITY_WITH_QUADRATURE_AND_CALIBRATED_EXPOSURE"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "O",
+      "full_programme_requirement": true,
+      "generative_law": "FULL_COVARIANCE_LINEAR_GAUSSIAN_INVERSE",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "O_LINEAR_GAUSSIAN_FULL_COV",
+      "quantities": [
+        "inverse_parameter_posterior",
+        "full_posterior_covariance",
+        "model_evidence"
+      ],
+      "reference_measure": "MULTIVARIATE_GAUSSIAN_DENSITY",
+      "reference_obligations": [
+        "CORRELATED_COVARIANCE",
+        "RANK_DEFICIENCY_AND_GAUGE",
+        "INDEPENDENT_MATRIX_REFERENCE"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B033",
+        "B034"
+      ],
+      "state_and_support": "STATIC_OR_DYNAMIC_OPERATOR_WITH_BOUNDED_CALIBRATION_NUISANCE"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "O",
+      "full_programme_requirement": true,
+      "generative_law": "NONLINEAR_NON_GAUSSIAN_INVERSE",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "OPTIONAL_RETAINED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "O_NONLINEAR_NON_GAUSSIAN",
+      "quantities": [
+        "operator_parameter_posterior",
+        "posterior_predictive",
+        "approximate_evidence_or_refusal"
+      ],
+      "reference_measure": "DECLARED_NON_GAUSSIAN_REFERENCE_MEASURE",
+      "reference_obligations": [
+        "NON_GAUSSIAN_SUPPORT",
+        "OPERATOR_JACOBIAN_AND_UNITS",
+        "APPROXIMATION_BIAS_AND_REFUSAL"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B024",
+        "B033",
+        "B034"
+      ],
+      "state_and_support": "NONLINEAR_RESPONSE_WITH_NON_GAUSSIAN_PRIOR_NOISE_AND_NUMERIC_APPROXIMATION"
+    },
+    {
+      "claim_policy": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED",
+      "current_qualifying_evidence": null,
+      "family": "JOINT_HGCO",
+      "full_programme_requirement": true,
+      "generative_law": "ONE_JOINT_PHYSICAL_HISTORY_GROUP_COUNT_OPERATOR_LAW",
+      "implementation_state": "TARGET_CONTRACT_NOT_QUALIFIED",
+      "inclusion": "REQUIRED",
+      "opportunity_states": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ],
+      "physical_time": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED",
+      "profile_id": "JOINT_HGCO_NORMALIZED",
+      "quantities": [
+        "joint_posterior",
+        "marginal_projections",
+        "model_evidence",
+        "claim_specific_uncertainty"
+      ],
+      "reference_measure": "MIXED_JANOSSY_MARKED_COUNT_AND_OPERATOR_MEASURES",
+      "reference_obligations": [
+        "ONE_POSTERIOR_OWNER",
+        "SHARED_NUISANCE_INTEGRATED_BEFORE_NORMALIZATION",
+        "EPOCH_AND_FACTOR_UNIQUENESS",
+        "INDEPENDENT_TINY_WORLD"
+      ],
+      "runtime_registered": false,
+      "shared_nuisance": "JOINT_CONDITIONING_NO_INDEPENDENT_FACTOR_PRODUCT",
+      "source_role": "RIGHTS_AND_CALIBRATION_REQUIRED_WHERE_REAL",
+      "source_task_anchors": [
+        "B004",
+        "B005",
+        "B006",
+        "B007",
+        "B008",
+        "B009",
+        "B018",
+        "B020",
+        "B029",
+        "B034"
+      ],
+      "state_and_support": "SINGLE_FACTOR_LEDGER_AND_COUPLED_SHARED_FIELD_NUISANCE_POSTERIOR"
+    }
+  ],
+  "unresolved_authority_and_acceptance_decisions": [
+    {
+      "decision_id": "HARDWARE_RESOURCE_ENVELOPE",
+      "decision_record_sha256": null,
+      "owner_role": "PLATFORM_LEAD",
+      "required_fields": [
+        "host_identity",
+        "memory_and_concurrency",
+        "latency_and_throughput"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    },
+    {
+      "decision_id": "NUMERIC_TOLERANCE_BY_QUANTITY",
+      "decision_record_sha256": null,
+      "owner_role": "NUMERICAL_LEAD",
+      "required_fields": [
+        "metric_and_support",
+        "tolerance_and_comparator",
+        "error_budget"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    },
+    {
+      "decision_id": "SCIENTIFIC_POWER_AND_COVERAGE",
+      "decision_record_sha256": null,
+      "owner_role": "SCIENTIFIC_LEAD",
+      "required_fields": [
+        "study_design",
+        "false_alarm_and_coverage",
+        "untouched_partition"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    },
+    {
+      "decision_id": "REAL_SOURCE_RIGHTS_AND_CONSENT",
+      "decision_record_sha256": null,
+      "owner_role": "DATA_OWNER_AND_PRIVACY_OFFICER",
+      "required_fields": [
+        "lawful_purpose",
+        "source_rights",
+        "retention"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    },
+    {
+      "decision_id": "PHYSICAL_CLOCK_CALIBRATION",
+      "decision_record_sha256": null,
+      "owner_role": "INDEPENDENT_CLOCK_AND_CALIBRATION_CUSTODIAN",
+      "required_fields": [
+        "clock_standard",
+        "instrument_measurements",
+        "time_error_model"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    },
+    {
+      "decision_id": "WORKER_SECURITY_AND_KEY_ROOT",
+      "decision_record_sha256": null,
+      "owner_role": "SECURITY_LEAD_AND_INDEPENDENT_CUSTODIAN",
+      "required_fields": [
+        "host_isolation",
+        "key_rotation",
+        "checkpoint_heads"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    },
+    {
+      "decision_id": "PRODUCT_AUTHENTICATION_AND_BUDGETS",
+      "decision_record_sha256": null,
+      "owner_role": "PRODUCT_OWNER",
+      "required_fields": [
+        "identity_provider",
+        "grant_and_cancel",
+        "API_retention"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    },
+    {
+      "decision_id": "INDEPENDENT_FINAL_ACCEPTANCE",
+      "decision_record_sha256": null,
+      "owner_role": "INDEPENDENT_REVIEWER",
+      "required_fields": [
+        "profile_protocol",
+        "artifact_identity",
+        "qualified_claim"
+      ],
+      "signed_off_by": null,
+      "status": "UNRESOLVED"
+    }
+  ]
+}

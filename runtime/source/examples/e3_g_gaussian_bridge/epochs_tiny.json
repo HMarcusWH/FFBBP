@@ -1,0 +1,62 @@
+[
+  {
+    "epoch": 0,
+    "opportunities": [
+      {
+        "calibration_id": "frozen-synthetic",
+        "clock_lower": 0.5,
+        "clock_upper": 0.5,
+        "clutter_scale": 1.0,
+        "detection_scale": 1.0,
+        "epoch": 0,
+        "event_id": "E3G-tiny-A-0",
+        "event_time": 0.5,
+        "extra_covariance": null,
+        "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+        "marks": [
+          [
+            0.08
+          ],
+          [
+            0.42
+          ]
+        ],
+        "measurement_bias": null,
+        "measurement_matrix": null,
+        "partition": "EXPERIMENT",
+        "raw_origin_sha256": null,
+        "revision": 0,
+        "sensor_id": "A",
+        "source_sha256": "f9755f46780457efe31ce109347a7771350170bc92d5c5366a046f4ae06d87ed",
+        "status": "ACTIVE"
+      },
+      {
+        "calibration_id": "frozen-synthetic",
+        "clock_lower": 0.5,
+        "clock_upper": 0.5,
+        "clutter_scale": 1.0,
+        "detection_scale": 1.0,
+        "epoch": 0,
+        "event_id": "E3G-tiny-B-0",
+        "event_time": 0.5,
+        "extra_covariance": null,
+        "independence": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT",
+        "marks": [
+          [
+            0.2
+          ]
+        ],
+        "measurement_bias": null,
+        "measurement_matrix": null,
+        "partition": "EXPERIMENT",
+        "raw_origin_sha256": null,
+        "revision": 0,
+        "sensor_id": "B",
+        "source_sha256": "8d84f0465a60a7fc9ad5fa077f82f50fea9a0c2d733569c5284cf995d8c016c4",
+        "status": "ACTIVE"
+      }
+    ],
+    "time_end": 1,
+    "time_start": 0
+  }
+]

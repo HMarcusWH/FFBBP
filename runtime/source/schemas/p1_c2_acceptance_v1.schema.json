@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "failure_policy": {
+      "const": "ABSTAIN_OR_REJECT_NEVER_SELF_PROMOTE"
+    },
+    "full_programme_qualification": {
+      "const": false
+    },
+    "independent_calculation_and_administration_distinct": {
+      "const": true
+    },
+    "permission_to_change_thresholds_after_results": {
+      "const": false
+    },
+    "portfolio_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "profile_acceptance": {
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "evidence_record_sha256": {
+            "type": "null"
+          },
+          "inclusion": {
+            "enum": [
+              "REQUIRED",
+              "OPTIONAL_RETAINED"
+            ]
+          },
+          "independently_qualified": {
+            "const": false
+          },
+          "mandatory_acceptance_gates": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 10,
+            "type": "array"
+          },
+          "negative_tests": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 5,
+            "type": "array"
+          },
+          "profile_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "quantitative_acceptance": {
+            "items": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "additionalProperties": false,
+              "properties": {
+                "confidence_or_interval_rule": {
+                  "type": "null"
+                },
+                "data_and_partition_identity": {
+                  "type": "null"
+                },
+                "error_metric": {
+                  "type": "string", "minLength": 10, "not": {"const": "MODEL_AND_QUANTITY_SPECIFIC"}
+                },
+                "error_tolerance": {
+                  "type": "null"
+                },
+                "host_resource_envelope": {
+                  "type": "null"
+                },
+                "independent_reviewer": {
+                  "type": "null"
+                },
+                "quantity_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "reference_method": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "status": {
+                  "const": "PRECOMMITMENT_REQUIRED_BEFORE_RESERVED_TESTS"
+                }
+              },
+              "required": [
+                "quantity_id",
+                "reference_method",
+                "error_metric",
+                "error_tolerance",
+                "confidence_or_interval_rule",
+                "host_resource_envelope",
+                "data_and_partition_identity",
+                "independent_reviewer",
+                "status"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "reference_obligations": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array"
+          },
+          "release_accepted": {
+            "const": false
+          }
+        },
+        "required": [
+          "profile_id",
+          "inclusion",
+          "reference_obligations",
+          "negative_tests",
+          "quantitative_acceptance",
+          "mandatory_acceptance_gates",
+          "evidence_record_sha256",
+          "independently_qualified",
+          "release_accepted"
+        ],
+        "type": "object"
+      },
+      "maxItems": 11,
+      "minItems": 11,
+      "type": "array"
+    },
+    "real_source_admission_remains_denied": {
+      "const": true
+    },
+    "reserved_data_unopened_required": {
+      "const": true
+    },
+    "schema": {
+      "const": "FFBBP_P1_C2_ACCEPTANCE_PROTOCOL_V1"
+    },
+    "study_status": {
+      "const": "SPECIFIED_NO_FROZEN_EMPIRICAL_THRESHOLDS"
+    }
+  },
+  "required": [
+    "schema",
+    "portfolio_sha256",
+    "study_status",
+    "profile_acceptance",
+    "failure_policy",
+    "reserved_data_unopened_required",
+    "independent_calculation_and_administration_distinct",
+    "real_source_admission_remains_denied",
+    "full_programme_qualification",
+    "permission_to_change_thresholds_after_results"
+  ],
+  "type": "object"
+}

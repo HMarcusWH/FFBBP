@@ -1,0 +1,14 @@
+{
+  "D17_disjoint_initial_birth_count_no_double_counting": true,
+  "all_history_continuous_W_evidence_error_certified": false,
+  "claim": "SOFT_ONLY",
+  "complete_initial_pair_extinct_history_certified": true,
+  "decision": "ABSTAIN",
+  "full_continuous_W_posterior_or_global_q2_bias_certified": false,
+  "mandatory_abstention": true,
+  "no_mutation_to_existing_D9_D17_artifacts": true,
+  "original_Phase_B_q2_two_entity_refusal_preserved": true,
+  "physical_sensors_or_production_qualification_allowed": false,
+  "schema": "FFBBP_D18_SCIENTIFIC_STATUS_LOCK_V1",
+  "two_initial_birth_one_or_two_survivor_histories_certified": false
+}

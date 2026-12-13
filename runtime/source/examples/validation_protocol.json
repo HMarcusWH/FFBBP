@@ -1,0 +1,20 @@
+{
+  "protocol": "FFBBP_INTEGRATED_SYNTHETIC_ENGINEERING_CHECK_1",
+  "class": "engineering and descriptive statistical evaluation, not external qualification",
+  "frozen_before_run": true,
+  "world_seeds": [9101, 9102, 9103, 9104],
+  "inference_seed": 8801,
+  "families": ["finite_state", "continuous_gaussian"],
+  "worlds": ["shared_field", "independent_agents"],
+  "steps": 6,
+  "particles": 12,
+  "hypotheses": 12,
+  "history_lag": 3,
+  "model_bank": "all seven normalized implemented mechanisms",
+  "equal_model_priors": true,
+  "field_preference_reporting_threshold": 0.95,
+  "gates": ["all engines return finite evidence", "all bank probabilities sum to one", "all hard action decisions are refused", "all interval and reference fixtures unchanged"],
+  "no_accuracy_qualification_threshold": true,
+  "external_blinding": false,
+  "domain_calibration": false
+}

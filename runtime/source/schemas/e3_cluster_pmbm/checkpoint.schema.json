@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ffbbp.local/schemas/e3_cluster_pmbm/checkpoint.v1",
+  "title": "FFBBP bounded Poisson-cluster PMBM recomputed checkpoint; identity not external authenticity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "model_digest",
+    "return_profile_digest",
+    "budget",
+    "epochs",
+    "fields",
+    "state_digest",
+    "scientific_claim"
+  ],
+  "properties": {
+    "schema": {
+      "const": "FFBBP_CLUSTER_PMBM_REPLAY_CHECKPOINT_V1"
+    },
+    "model_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "return_profile_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_hypotheses",
+        "history_lag"
+      ],
+      "properties": {
+        "max_hypotheses": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history_lag": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "epochs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "state_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "scientific_claim": {
+      "const": "SOFT_ONLY"
+    }
+  }
+}

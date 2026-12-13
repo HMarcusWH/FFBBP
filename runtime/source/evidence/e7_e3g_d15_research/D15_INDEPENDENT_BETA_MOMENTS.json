@@ -1,0 +1,155 @@
+{
+  "claim": "SOFT_ONLY",
+  "continuous_W_posterior_or_physical_detection": false,
+  "decision": "ABSTAIN",
+  "exact_rational_certificate_from_this_diagnostic": false,
+  "high_precision_digits": 85,
+  "independent_parent_Beta_density_and_conditional_Beta_binomial_rising_factorials": true,
+  "schema": "FFBBP_D15_SOURCE_FREE_PARENT_CHILD_BETA_MOMENT_NUMERICAL_DIAGNOSTIC_V1",
+  "source_free_integrals": [
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 0,
+      "numeric_joint_beta_binomial_moment": "0.1263000392464678178963893249607535321821036106750392464678178963893249608",
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 2,
+      "numeric_joint_beta_binomial_moment": "0.2764815541601255886970172684458398744113029827315541601255886970172684458",
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 4,
+      "numeric_joint_beta_binomial_moment": "0.1263000392464678178963893249607535321821036106750392464678178963893249608",
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 0,
+      "numeric_joint_beta_binomial_moment": "0.05277482516350139815541601255886970172684458398744113029827315541601255887",
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 2,
+      "numeric_joint_beta_binomial_moment": "0.03308417591232707025117739403453689167974882260596546310832025117739403454",
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 4,
+      "numeric_joint_beta_binomial_moment": "0.002097670287127771781789638932496075353218210361067503924646781789638932496",
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 0,
+      "numeric_joint_beta_binomial_moment": "0.07352521408296641974097331240188383045525902668759811616954474097331240188",
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 2,
+      "numeric_joint_beta_binomial_moment": "0.2433973782477985184458398744113029827315541601255886970172684458398744113",
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "degree": 4,
+      "index": 4,
+      "numeric_joint_beta_binomial_moment": "0.1242023689593400461145996860282574568288854003139717425431711145996860283",
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 0,
+      "numeric_joint_beta_binomial_moment": "0.08558264350626234200576061903462719183890856119258047326271278811137913845",
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 2,
+      "numeric_joint_beta_binomial_moment": "0.2801074529365222728218649612791251649242008900889138189842676309120506377",
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 4,
+      "numeric_joint_beta_binomial_moment": "0.1613966833049764702218045438908125844227685780027888543523199313583691287",
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 0,
+      "numeric_joint_beta_binomial_moment": "0.02431729711670386494264877653828339775688681880747138440872219144373389831",
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 2,
+      "numeric_joint_beta_binomial_moment": "0.02228109844535502674175273359552187879959478031409807457267598164891453731",
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 4,
+      "numeric_joint_beta_binomial_moment": "0.001919067441773998441901049736916749646943689707254161586135384182597135261",
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 0,
+      "numeric_joint_beta_binomial_moment": "0.06126534638955847706311184249634379408202174238510908885399059666764524013",
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 2,
+      "numeric_joint_beta_binomial_moment": "0.2578263544911672460801122276836032861246061097748157444115916492631361004",
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "degree": 4,
+      "index": 4,
+      "numeric_joint_beta_binomial_moment": "0.1594776158632024717799034941538958347758248882955346927661845471757719935",
+      "y0": "0.5",
+      "y1": "1.0"
+    }
+  ]
+}

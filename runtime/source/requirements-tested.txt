@@ -1,0 +1,16 @@
+# Exact versions in the recorded Linux/Python 3.13.5 verification environment.
+# Native dependencies (g++ and libmpfr.so.6) are separate for full B16 verification.
+numpy==2.3.5
+scipy==1.17.0
+cryptography==46.0.4
+fastapi==0.128.2
+uvicorn==0.48.0
+pytest==9.0.2
+httpx==0.28.1
+sympy==1.14.0
+mpmath==1.3.0
+jsonschema==4.26.0
+pydantic==2.13.5
+starlette==0.50.0
+anyio==4.13.0
+setuptools==82.0.1

@@ -1,0 +1,55 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_DIAGNOSTIC_ONLY",
+  "first_pair_grid_worlds": 1024,
+  "implied_first_pair_second_empty_arcs": 2048,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "no_source_program_or_quadrature_error_certification": true,
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_D18_UNMODIFIED_SOURCE_Q2_INITIAL_TWO_EXTINCT_DIAGNOSTIC_V1",
+  "t1_full_row_witnesses": [
+    {
+      "population_kernel_probability": 0.015950596490941143,
+      "source_index": 0,
+      "structural_probability": 0.015950596490941143
+    },
+    {
+      "population_kernel_probability": 0.004875067663883915,
+      "source_index": 101,
+      "structural_probability": 0.004875067663883915
+    },
+    {
+      "population_kernel_probability": 0.015950596490941143,
+      "source_index": 202,
+      "structural_probability": 0.015950596490941143
+    },
+    {
+      "population_kernel_probability": 0.0021658313113558565,
+      "source_index": 301,
+      "structural_probability": 0.0021658313113558565
+    },
+    {
+      "population_kernel_probability": 0.0021658313113558565,
+      "source_index": 511,
+      "structural_probability": 0.0021658313113558565
+    },
+    {
+      "population_kernel_probability": 0.015950596490941143,
+      "source_index": 723,
+      "structural_probability": 0.015950596490941143
+    },
+    {
+      "population_kernel_probability": 0.004875067663883915,
+      "source_index": 911,
+      "structural_probability": 0.004875067663883915
+    },
+    {
+      "population_kernel_probability": 0.0021658313113558565,
+      "source_index": 1023,
+      "structural_probability": 0.0021658313113558565
+    }
+  ],
+  "two_epoch_initial_two_both_extinct_source_q2_numeric": 1.1238212325411574e-06,
+  "unchanged_source_used": true
+}

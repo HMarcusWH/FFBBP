@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:ffbbp:p1-c4-local-grant-v1",
+  "type":"object","additionalProperties":false,
+  "required":["schema","grant_id","job_id","step","expected_generation","native_path","model_digest"],
+  "properties":{
+    "schema":{"const":"FFBBP_P1_C4_NATIVE_GRANT_V1"},
+    "grant_id":{"type":"string","pattern":"^grant-[0-9a-f]{32}$"},
+    "job_id":{"type":"string","pattern":"^job-[0-9a-f]{32}$"},
+    "step":{"enum":["HG_INIT","C_INIT","O_INIT","CC_INIT","CORRECT_CC","WITHDRAW_C","RETURN_C"]},
+    "expected_generation":{"type":"integer","minimum":0,"maximum":6},
+    "native_path":{"type":"string","minLength":1},
+    "model_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+  }
+}

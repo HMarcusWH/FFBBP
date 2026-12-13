@@ -1,0 +1,55 @@
+{
+  "claim": "SOFT_ONLY",
+  "continuum_proof_not_derived_from_three_points": true,
+  "epochs": 4,
+  "full_history_T2_parity": 0,
+  "no_FFBBP_package_imports": true,
+  "nuisance_mode": "EPOCHWISE",
+  "precision_digits": 65,
+  "real_physical_source_calibration": false,
+  "realworld_E3G_transfer": false,
+  "samples": [
+    {
+      "family_likelihoods": {
+        "equiv_field": "5.0579357284514218549772843e-14",
+        "equiv_sensor": "5.0579357284514218549772843e-14",
+        "field_plus_interaction": "5.0579357284514218549772843e-14",
+        "independent": "5.0579357284514218549772843e-14",
+        "interaction_only": "5.0579357284514218549772843e-14",
+        "physical_field": "5.0579357284514218549772843e-14",
+        "sensor_nuisance": "5.0579357284514218549772843e-14"
+      },
+      "field_class_probability": "0.2857142857142857142857142857142857142857",
+      "vector": "low"
+    },
+    {
+      "family_likelihoods": {
+        "equiv_field": "4.3003782286775860086620492e-14",
+        "equiv_sensor": "4.3003782286775860086620492e-14",
+        "field_plus_interaction": "4.3003782286775860086620492e-14",
+        "independent": "4.3003782286775860086620492e-14",
+        "interaction_only": "4.3003782286775860086620492e-14",
+        "physical_field": "4.3003782286775860086620492e-14",
+        "sensor_nuisance": "4.3003782286775860086620492e-14"
+      },
+      "field_class_probability": "0.2857142857142857142857142857142857142857",
+      "vector": "mid"
+    },
+    {
+      "family_likelihoods": {
+        "equiv_field": "3.4972311124838235430589907e-14",
+        "equiv_sensor": "3.4972311124838235430589907e-14",
+        "field_plus_interaction": "3.4972311124838235430589907e-14",
+        "independent": "3.4972311124838235430589907e-14",
+        "interaction_only": "3.4972311124838235430589907e-14",
+        "physical_field": "3.4972311124838235430589907e-14",
+        "sensor_nuisance": "3.4972311124838235430589907e-14"
+      },
+      "field_class_probability": "0.2857142857142857142857142857142857142857",
+      "vector": "high"
+    }
+  ],
+  "schema": "FFBBP_E7_S8_H_INDEPENDENT_SOURCE_MP65_V1",
+  "source_family_interval_containments": 21,
+  "source_posterior_interval_containments": 3
+}

@@ -1,0 +1,17 @@
+{
+  "all_remaining_spatial_beta_janossy_native_arithmetic_certified": false,
+  "case": "C06_B1_unavailable_unscheduled",
+  "claim": "SOFT_ONLY",
+  "classification": "PRIVATE",
+  "contexts": 16,
+  "independent_intervals_within_producer": true,
+  "joint_mask_group_cases": 80,
+  "masked_cases": 64,
+  "max_independent_native_joint_subset_discrepancy_upper_exact": "418014466949286274084954547270529395403295852345209501356048170595985893013917504508319623/2659083731347506874773311627878483686015192472673247871417200771324878123898523445071279921969578943447040",
+  "max_independent_native_mask_subset_discrepancy_upper_exact": "228467512017303504452379074038275187281437707834510627353602089076723599208998580450714347/1661927332092191796733319767424052303759495295420779919635750482078048827436577153169549951230986839654400",
+  "new_count_TV_bound": false,
+  "original_B001_B068_new_full_acceptances": 0,
+  "review_method": "192_BIT_ALTERNATE_POSITIVE_SERIES_AND_EXACT_ALL_SUBSETS_REVERSE_SOURCE_GROUP_ENUMERATION",
+  "schema": "FFBBP_D24BR_INDEPENDENT_FINITE_MASK_GROUP_REVIEW_V1",
+  "source_exact_real_discrete_population_independent_of_continuous_weight": true
+}

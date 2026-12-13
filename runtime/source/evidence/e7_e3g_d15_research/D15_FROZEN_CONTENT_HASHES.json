@@ -1,0 +1,18 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN",
+  "full_source_posterior_or_continuous_W_quadrature_certified": false,
+  "schema": "FFBBP_D15_FROZEN_MATHEMATICAL_CONTENT_HASHES_V1",
+  "sha256_by_name": {
+    "D15_BASE_1_1.json": "b23e13e72ebc8c85e961634fcf49ad7f62afeb8407740b1c5c279b55652855f3",
+    "D15_BERNSTEIN_2_2.json": "e0dc9ebf9fb4cb70bab2b14e181b8a293653b7cf3402dd3bf9fa73832acf556f",
+    "D15_CHEB_4_1_RADIUS_1_3.json": "b464b4f3e83fb825ac9f0c42ed0b45d92ad0a9732f6a1c0a73c20ce21a030d9e",
+    "D15_FINAL_MATHEMATICAL_CERTIFICATE.json": "68bbfa100a5973ef9cd6e5066f52f89b2564143d797a4beb94b62794813ce36a",
+    "D15_INDEPENDENT_BETA_MOMENTS.json": "f9ab44ce007df02f9b64cc7c9a1f3015b88dc1d9c5b1878fc405b367a17c309b",
+    "D15_INDEPENDENT_SOURCE_Q2.json": "45df8c6593c87a8099e375d143c393e1b3a046cf5fa52e97a21851e91f63c8cc",
+    "D15_INDEPENDENT_WITNESS_CONTAINMENT.json": "7ae01cda9a3ca05e4f6e07ee08a8cee779fdd6fd49bce3eb384141eb7a06a341",
+    "D15_SCIENTIFIC_STATUS.json": "93b87f88d6d6f8a94f1e3aed4b1455493a6b08f7ac5777ac4ebb73a0ef1195d4",
+    "D15_SOURCE_TEST_RECEIPT.json": "dbd24ef3737b7cd8133b98ff84c981ef63a6afe41a37619fdc350ec40931e50d",
+    "D15_SUPPORT_8_1.json": "ede4c0392fe04fb050e0ca4ab24008ff35e4461e7f04de4da8a38f82edabf8eb"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "$id": "urn:ffbbp:e3-gaussian:epoch:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "epoch": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "opportunities": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "calibration_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "clock_lower": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "clock_upper": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "clutter_scale": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "detection_scale": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "epoch": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "event_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "event_time": {
+              "type": "number"
+            },
+            "extra_covariance": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "independence": {
+              "const": "CONDITIONAL_ON_STATE_FIELD_INDEPENDENT"
+            },
+            "marks": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "measurement_bias": {
+              "items": {
+                "type": "number"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "measurement_matrix": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "partition": {
+              "enum": [
+                "EXPERIMENT",
+                "TRAIN",
+                "SELECT",
+                "CONFIRM",
+                "AUDIT"
+              ]
+            },
+            "raw_origin_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "revision": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sensor_id": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "ACTIVE",
+                "UNAVAILABLE",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "epoch",
+            "event_id",
+            "sensor_id",
+            "source_sha256",
+            "event_time"
+          ],
+          "type": "object"
+        },
+        "maxItems": 6,
+        "type": "array"
+      },
+      "time_end": {
+        "type": "number"
+      },
+      "time_start": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "epoch",
+      "time_start",
+      "time_end",
+      "opportunities"
+    ],
+    "type": "object"
+  },
+  "maxItems": 4,
+  "minItems": 1,
+  "title": "Bounded conditional continuous-Gaussian physical epochs (semantic validation additionally required)",
+  "type": "array"
+}

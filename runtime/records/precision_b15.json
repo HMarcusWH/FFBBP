@@ -1,0 +1,18 @@
+{
+  "claim_cap": "RECHECK_EXISTING_B15_BOUNDS_NOT_NEW_STRONG_COUPLING_CERTIFICATION",
+  "each_mean_target": "1.0",
+  "evidence_interval_width": "0.8756685738947001",
+  "evidence_target": "0.001",
+  "formal_arithmetic_disposition": "NOT_MACHINE_PROVED",
+  "frozen_contract_sha256": "4127fb7cf06207245f4640dc2c7015d762b8b193adacb8e44ce62135e11a3cf2",
+  "frozen_model_digest": "7004149342c03dd395ed30a35775576553ff9c091c1f0fedb90e610e9a9aa885",
+  "posterior_mean_widths": [
+    "810723.0225320244",
+    "828186.3656176407",
+    "827461.0967512189"
+  ],
+  "precision_disposition": "NO_GO_NOT_MET",
+  "solver_status": "B15_GLOBAL_ENCLOSURE_PRECISION_NO_GO",
+  "source": "FROZEN_V20_PARENT_B15_ORIGINAL",
+  "within_12000_leaves_qualified": false
+}

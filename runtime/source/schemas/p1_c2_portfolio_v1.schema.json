@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "all_original_tasks": {
+      "items": {
+        "pattern": "^B[0-9]{3}$",
+        "type": "string"
+      },
+      "maxItems": 68,
+      "minItems": 68,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "architecture_gates": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 10,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "capability_admission": {
+      "const": "NONE"
+    },
+    "claim_ceiling": {
+      "const": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE"
+    },
+    "contract_scope": {
+      "const": "FULL_PROGRAMME_TARGET_NOT_RUNTIME_IMPLEMENTATION"
+    },
+    "contract_status": {
+      "const": "STRUCTURALLY_FROZEN_PENDING_EXTERNAL_AND_NUMERICAL_DECISIONS"
+    },
+    "global_gates": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 10,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "mathematical_obligations": {
+      "items": {
+        "pattern": "^M[0-9]{2}$",
+        "type": "string"
+      },
+      "maxItems": 14,
+      "minItems": 14,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "no_cross_model_evidence_multiplication": {
+      "const": true
+    },
+    "no_inference_or_authorization_by_contract_validation": {
+      "const": true
+    },
+    "original_requirements_may_not_be_waived_by_scope_label": {
+      "const": true
+    },
+    "parent_c1_capability_sha256": {
+      "const": "b52b4a89a0fcc08fd01e5860f1979fff43eb1b9bb9b84ae8ab1bdc36c82b0889"
+    },
+    "parent_c1_registered_profile_sha256": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxProperties": 5,
+      "minProperties": 5,
+      "type": "object"
+    },
+    "parent_c1_source_anchors_sha256": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxProperties": 6,
+      "minProperties": 6,
+      "type": "object"
+    },
+    "programme": {
+      "const": "FFBBP-FULL-PLAN-20261028-R1"
+    },
+    "real_source_permissions": {
+      "const": 0
+    },
+    "schema": {
+      "const": "FFBBP_P1_C2_PORTFOLIO_CONTRACT_V1"
+    },
+    "status_not_probability_of_truth": {
+      "const": true
+    },
+    "supplemental_tasks": {
+      "items": {
+        "pattern": "^F[0-9]{3}$",
+        "type": "string"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "target_profiles": {
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "claim_policy": {
+            "const": "ABSTAIN_UNTIL_INDEPENDENTLY_QUALIFIED"
+          },
+          "current_qualifying_evidence": {
+            "type": "null"
+          },
+          "family": {
+            "enum": [
+              "H",
+              "G",
+              "C",
+              "O",
+              "JOINT_HGCO"
+            ]
+          },
+          "full_programme_requirement": {
+            "const": true
+          },
+          "generative_law": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "implementation_state": {
+            "const": "TARGET_CONTRACT_NOT_QUALIFIED"
+          },
+          "inclusion": {
+            "enum": [
+              "REQUIRED",
+              "OPTIONAL_RETAINED"
+            ]
+          },
+          "opportunity_states": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 7,
+            "minItems": 7,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "physical_time": {
+            "const": "MODEL_OWNED_EPOCH_AND_CLOCK_SUPPORT_NOT_HARDCODED"
+          },
+          "profile_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "quantities": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "reference_measure": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "reference_obligations": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "runtime_registered": {
+            "const": false
+          },
+          "shared_nuisance": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_role": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_task_anchors": {
+            "items": {
+              "pattern": "^B[0-9]{3}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "state_and_support": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile_id",
+          "family",
+          "inclusion",
+          "implementation_state",
+          "runtime_registered",
+          "full_programme_requirement",
+          "generative_law",
+          "reference_measure",
+          "state_and_support",
+          "physical_time",
+          "opportunity_states",
+          "source_role",
+          "shared_nuisance",
+          "quantities",
+          "reference_obligations",
+          "source_task_anchors",
+          "current_qualifying_evidence",
+          "claim_policy"
+        ],
+        "type": "object"
+      },
+      "maxItems": 11,
+      "minItems": 11,
+      "type": "array"
+    },
+    "unresolved_authority_and_acceptance_decisions": {
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "decision_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "decision_record_sha256": {
+            "type": "null"
+          },
+          "owner_role": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "required_fields": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "signed_off_by": {
+            "type": "null"
+          },
+          "status": {
+            "const": "UNRESOLVED"
+          }
+        },
+        "required": [
+          "decision_id",
+          "owner_role",
+          "required_fields",
+          "status",
+          "decision_record_sha256",
+          "signed_off_by"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "minItems": 8,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "programme",
+    "contract_scope",
+    "contract_status",
+    "claim_ceiling",
+    "real_source_permissions",
+    "parent_c1_capability_sha256",
+    "parent_c1_registered_profile_sha256",
+    "parent_c1_source_anchors_sha256",
+    "target_profiles",
+    "global_gates",
+    "unresolved_authority_and_acceptance_decisions",
+    "all_original_tasks",
+    "supplemental_tasks",
+    "architecture_gates",
+    "mathematical_obligations",
+    "original_requirements_may_not_be_waived_by_scope_label",
+    "capability_admission",
+    "status_not_probability_of_truth",
+    "no_cross_model_evidence_multiplication",
+    "no_inference_or_authorization_by_contract_validation"
+  ],
+  "type": "object"
+}

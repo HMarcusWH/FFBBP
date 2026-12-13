@@ -1,0 +1,110 @@
+{
+  "C": [
+    [
+      {
+        "event": "EMPTY",
+        "exposure": 0.5,
+        "mark": null,
+        "raw_origin_id": "raw-C-0-A",
+        "sensor": "A",
+        "status": "ACTIVE"
+      },
+      {
+        "event": null,
+        "exposure": 1.0,
+        "mark": null,
+        "raw_origin_id": "raw-C-0-B",
+        "sensor": "B",
+        "status": "SCHEDULED_MISSING"
+      }
+    ],
+    [
+      {
+        "event": "SINGLE",
+        "exposure": 1.5,
+        "mark": 0.1,
+        "raw_origin_id": "raw-C-1-A",
+        "sensor": "A",
+        "status": "ACTIVE"
+      },
+      {
+        "event": null,
+        "exposure": 0.75,
+        "mark": null,
+        "raw_origin_id": "raw-C-1-B",
+        "sensor": "B",
+        "status": "SCHEDULED_MISSING"
+      }
+    ]
+  ],
+  "H": [
+    [
+      {
+        "event": null,
+        "mark": null,
+        "raw_origin_id": "raw-H-0-A",
+        "sensor": "A",
+        "status": "SCHEDULED_MISSING"
+      },
+      {
+        "event": "SINGLE",
+        "mark": 0.25,
+        "raw_origin_id": "raw-H-0-B",
+        "sensor": "B",
+        "status": "ACTIVE"
+      }
+    ],
+    [
+      {
+        "event": "SINGLE",
+        "mark": -0.35,
+        "raw_origin_id": "raw-H-1-A",
+        "sensor": "A",
+        "status": "ACTIVE"
+      },
+      {
+        "event": null,
+        "mark": null,
+        "raw_origin_id": null,
+        "sensor": "B",
+        "status": "UNAVAILABLE"
+      }
+    ]
+  ],
+  "O": [
+    {
+      "raw_origin_id": "raw-O-1-A",
+      "reading": 0.31,
+      "sensor": "A",
+      "status": "ACTIVE"
+    },
+    {
+      "raw_origin_id": "raw-O-1-B",
+      "reading": null,
+      "sensor": "B",
+      "status": "SCHEDULED_MISSING"
+    }
+  ],
+  "case_id": "R4_CASE_B_HO_CALIBRATION",
+  "case_sha256": "154404c8fce61e48a7257abc6b9e7d716275632204fdba9f43c027936b7f66e1",
+  "claim": "PRIVATE_SOFT_ONLY_RESEARCH_SYNTHETIC",
+  "derived_proposals": [
+    {
+      "not_evidence": true,
+      "proposal_id": "H-A1-derived-box",
+      "raw_origin_id": "raw-H-1-A",
+      "role": "DERIVED_CANDIDATE_ONLY"
+    }
+  ],
+  "model_id": "FFBBP_P1P2_R4_SHARED_CALIBRATION_HO_TWO_EPOCH_SYNTHETIC",
+  "model_sha256": "99c9d3082ac1c5c8ef6b4c15720f1f8e21fe4a5309239d10b1635e514838c3a8",
+  "partition": "RESEARCH",
+  "physical_times": [
+    100.0,
+    101.0
+  ],
+  "rights": "SYNTHETIC_ONLY",
+  "schema": "FFBBP_P1P2_R4_CALIBRATION_CASE_V1",
+  "source_class": "SYNTHETIC_OBSERVATION_ONLY",
+  "source_revision_id": "P1P2_R4_SYNTHETIC_SOURCE_REV_1"
+}

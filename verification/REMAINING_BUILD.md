@@ -1,12 +1,23 @@
 # Remaining build roadmap
 
+## Research runtime · 13 December 2026
+
+Use the [PR #56 verification record](PR56_RUNTIME.md) for the public checkout. Check the exact numerical receipts on the revision under review, preserve the separate R6 and R93 results, and track release approval independently. All 74 programme decisions remain open. Model provenance, independent custody, host qualification and prospective scientific evaluation require external evidence.
+
+Two edge cases in the frozen `ffbbp/common.py` helpers need a versioned repair. Reject a nonfinite normalization total and require a numeric, non-boolean timeout. The journal hashes this module as part of its owner identity. Keep the old journal and its replay available when introducing a new owner.
+
 ## Public mathematics · 12 December 2026
 
-[Batch 12.46](BATCH12_46_CONSOLIDATED_RECONCILIATION.md) records the [PR #52 merge](https://github.com/HMarcusWH/FFBBP/pull/52) and successful analytical replays. The strict root has 1,102 named empty-axiom reports, 2,435 inventoried native constants and 134 Python tests. The separate analytical branch contains 144 project reports under review. The 51 historical statements have 18 strict matches and 33 analytical matches within their recorded hypotheses.
+[PR #55](https://github.com/HMarcusWH/FFBBP/pull/55) completed the [hosted checks and offline recovery](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745). The [current inventory](../RESEARCH_STATUS.md) and [recovery procedure](BATCH12_50_RECOVERY.md) cover both proof histories and six original captures.
 
-[Batch 12.47 reproduction and source review](BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
+### Remaining decisions for a new edition
 
-[Batch 12.48](BATCH12_48_LIVE_VERIFICATION.md) requires exact live source and record comparisons against the frozen strict inputs and the PR #53 merge. The mathematical scope remains unchanged.
+1. **Independent reproduction.** Use the [reviewer handoff](CURRENT_REVIEW_HANDOFF.md) to rebuild both source trees, preserve the logs and prepare the evidence-bound review form.
+2. **Statement review.** Reconcile each of the 51 [correspondences](BATCH12_46_CONSOLIDATED_RECONCILIATION.md) with its assumptions and exclusions. Resolve or explicitly retain disagreements. Keep the 144 analytical reports separate from the strict library.
+3. **Candidate selection.** Decide whether the edition should include any [sampling changes](BATCH12_51_OPTIMIZATION.md) or [mathematical extensions](extensions/README.md). For any inclusion, [compare the proposed source](BATCH12_50_REVIEW.md), compile it, review downstream claims and record new accepted pins and evidence.
+4. **Distribution.** Identify the exact source payload and edition, settle [project licensing](../governance/PUBLICATION_SCOPE.md) and review [authorship, notices and dependencies](BATCH12_47_REPRODUCTION.md#source-and-distribution-review). Preserve the frozen RC1 identity and record the publication decision for the selected revision.
+
+The older plans below describe their own milestones. Use the list above for the current review.
 
 ## Historical baselines — before final 12.45 integration
 

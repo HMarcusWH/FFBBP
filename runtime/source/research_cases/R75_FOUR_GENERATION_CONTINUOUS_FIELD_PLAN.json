@@ -1,0 +1,11 @@
+{
+  "schema": "FFBBP_P1P2_R75_FOUR_GENERATION_SYNTHETIC_PLAN_V1",
+  "source_class": "SYNTHETIC_ONLY",
+  "programme_release": "DENY_FULL_RELEASE",
+  "case": "research_cases/R74_CASE_A_CROSS_EPOCH_FOUR_OPPORTUNITIES.json",
+  "events": [
+    {"event_id":"r75-correct-epoch1","family":"H","epoch":1,"sensor":"H0","action":"CORRECT","payload":{"status":"ACTIVE","marks":[0.28]}},
+    {"event_id":"r75-withdraw-epoch0","family":"H","epoch":0,"sensor":"H1","action":"WITHDRAW","payload":null},
+    {"event_id":"r75-return-empty","family":"H","epoch":0,"sensor":"H1","action":"RETURN","payload":{"status":"ACTIVE","marks":[]}}
+  ]
+}

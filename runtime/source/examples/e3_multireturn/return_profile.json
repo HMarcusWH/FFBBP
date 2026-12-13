@@ -1,0 +1,17 @@
+{
+  "field_log_slopes_by_event": {
+    "0/A": [
+      0.2
+    ],
+    "1/B": [
+      -0.1
+    ]
+  },
+  "mean_returns_by_event": {
+    "0/A": 1.2,
+    "0/B": 0.65,
+    "1/A": 1.2,
+    "1/B": 0.65
+  },
+  "profile_kind": "POISSON_IID_GAUSSIAN_RETURNS_V1"
+}

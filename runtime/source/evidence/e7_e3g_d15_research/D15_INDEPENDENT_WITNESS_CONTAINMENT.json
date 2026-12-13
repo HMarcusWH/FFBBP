@@ -1,0 +1,186 @@
+{
+  "all_8_likelihood_and_18_moment_diagnostics_pass": true,
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN",
+  "full_posterior_or_physical_source_qualified": false,
+  "high_precision_numeric_verification_not_the_rational_proof": true,
+  "schema": "FFBBP_D15_SOURCE_INDEPENDENT_NUMERICAL_CONTAINMENT_AUDIT_V1",
+  "source_free_110_digit_Gaussian_Poisson_containments": [
+    {
+      "extent": 0,
+      "field": 0,
+      "site": 0,
+      "within_exact_rational_enclosure": true
+    },
+    {
+      "extent": 1,
+      "field": 0,
+      "site": 0,
+      "within_exact_rational_enclosure": true
+    },
+    {
+      "extent": 0,
+      "field": 0,
+      "site": 1,
+      "within_exact_rational_enclosure": true
+    },
+    {
+      "extent": 1,
+      "field": 0,
+      "site": 1,
+      "within_exact_rational_enclosure": true
+    },
+    {
+      "extent": 0,
+      "field": 1,
+      "site": 0,
+      "within_exact_rational_enclosure": true
+    },
+    {
+      "extent": 1,
+      "field": 1,
+      "site": 0,
+      "within_exact_rational_enclosure": true
+    },
+    {
+      "extent": 0,
+      "field": 1,
+      "site": 1,
+      "within_exact_rational_enclosure": true
+    },
+    {
+      "extent": 1,
+      "field": 1,
+      "site": 1,
+      "within_exact_rational_enclosure": true
+    }
+  ],
+  "source_free_85_digit_Beta_binomial_moment_matches": [
+    {
+      "axis": 0,
+      "index": 0,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "index": 2,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "index": 4,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "index": 0,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 0,
+      "index": 2,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 0,
+      "index": 4,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 0,
+      "index": 0,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "index": 2,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 0,
+      "index": 4,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "index": 0,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "index": 2,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "index": 4,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "index": 0,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 1,
+      "index": 2,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 1,
+      "index": 4,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.0",
+      "y1": "0.5"
+    },
+    {
+      "axis": 1,
+      "index": 0,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "index": 2,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.5",
+      "y1": "1.0"
+    },
+    {
+      "axis": 1,
+      "index": 4,
+      "within_1e-65_of_exact_rational_polynomial_integral": true,
+      "y0": "0.5",
+      "y1": "1.0"
+    }
+  ]
+}

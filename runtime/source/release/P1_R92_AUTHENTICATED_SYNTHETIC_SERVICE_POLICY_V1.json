@@ -1,0 +1,53 @@
+{
+  "R90_model_contract_sha256": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a",
+  "allowed_research_operations": [
+    "READ_SYNTHETIC_PROFILE_MATRIX",
+    "READ_SYNTHETIC_JOURNAL",
+    "SUBMIT_SYNTHETIC_SOURCE_REVISION",
+    "READ_SYNTHETIC_NUMERICAL_CERTIFICATE",
+    "READ_RESEARCH_CLAIM_DENIAL"
+  ],
+  "discoverable_profile_count": 6,
+  "executable_profile_count": 1,
+  "external_actor_identification": false,
+  "fixture_sha256": "6d718479be001922d1c735861f060ce2903f24b500442dbeb6ad1fbf98610309",
+  "full_release_authorized": false,
+  "host_cgroup_enforcement": false,
+  "independent_source_custody": false,
+  "max_committed_revision_rows": 12,
+  "parent_R91_matrix_raw_sha256": "355f8afc8feb81bef6109ee3234ff035a06733fe0c3f48791a612e6257756fc8",
+  "parent_R91_source_count": 2911,
+  "parent_R91_tree_map_sha256": "649b9a124c308f6045dee3eed0ab184a9a681fb5423b12d2399b2d4ac6178b54",
+  "partition": "RESEARCH_ONLY",
+  "production_authentication": false,
+  "profile_id": "R90_THREE_EPOCH_MARKED_OPPORTUNITY_SYNTHETIC_V1",
+  "programme": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+  "real_recordings_admitted": false,
+  "roles": {
+    "auditor": [
+      "READ_SYNTHETIC_PROFILE_MATRIX",
+      "READ_SYNTHETIC_JOURNAL",
+      "READ_SYNTHETIC_NUMERICAL_CERTIFICATE",
+      "READ_RESEARCH_CLAIM_DENIAL"
+    ],
+    "operator": [
+      "READ_SYNTHETIC_PROFILE_MATRIX",
+      "READ_SYNTHETIC_JOURNAL",
+      "SUBMIT_SYNTHETIC_SOURCE_REVISION",
+      "READ_RESEARCH_CLAIM_DENIAL"
+    ],
+    "reader": [
+      "READ_SYNTHETIC_PROFILE_MATRIX",
+      "READ_SYNTHETIC_JOURNAL",
+      "READ_RESEARCH_CLAIM_DENIAL"
+    ]
+  },
+  "schema": "FFBBP_R92_AUTHENTICATED_LOCAL_SYNTHETIC_SERVICE_POLICY_V1",
+  "source_class": "SYNTHETIC_ONLY",
+  "source_protocol_sha256": "6211ffbabc14822d4d72392acbbf7a58f46cff4b280d376b7bffd4785cb43449",
+  "status": "R92_SCOPED_LOCAL_RESEARCH_CANDIDATE_NOT_PRODUCTION",
+  "supported_score_modes": [
+    "all_scores",
+    "high_only"
+  ]
+}

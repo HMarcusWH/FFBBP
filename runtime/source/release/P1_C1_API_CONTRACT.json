@@ -1,0 +1,72 @@
+{
+  "claim_ceiling": "PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE",
+  "existing_local_demonstration": "public fixture CLI, independent read-only replay",
+  "localhost_dry_run_existing": "POST /v1/dry-run (EXTERNAL_ENROLLMENT_ONLY_NO_INFERENCE)",
+  "missing_hard_gates": [
+    "AUTHENTICATED_HOST",
+    "BUDGET_ENFORCEMENT",
+    "CANCELLATION",
+    "SOURCE_RIGHTS",
+    "REAL_CLOCK_CALIBRATION",
+    "DATA_RETENTION",
+    "QUALIFIED_HOST_SECURITY",
+    "INDEPENDENT_KEY_CUSTODY"
+  ],
+  "no_inference_from_an_api_specification": true,
+  "planned_routes": [
+    {
+      "method": "POST",
+      "path": "/v1/jobs",
+      "status": "NOT_IMPLEMENTED_AUTHENTICATED_JOB_API"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/jobs/{job_id}/cancel",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/posterior",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/{source_id}/corrections",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/replay",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/claims",
+      "status": "NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/jobs/{job_id}/evidence",
+      "status": "NOT_IMPLEMENTED"
+    }
+  ],
+  "response_required_fields": [
+    "schema",
+    "profile_id",
+    "model_digest",
+    "source_revision_ids",
+    "generation",
+    "posterior_scope",
+    "numerical_status",
+    "claim_ceiling",
+    "refusal_reason"
+  ],
+  "schema": "FFBBP_P1_C1_PRODUCT_API_SPECIFICATION_V1",
+  "security": "NO_PUBLIC_INTERFACE_NO_REAL_SOURCE_INGESTION",
+  "status": "DESIGNED_NOT_IMPLEMENTED_AS_NETWORK_SERVICE"
+}

@@ -1,0 +1,108 @@
+{
+  "box_partition_leaves": 32,
+  "calibration_hidden_states": 18,
+  "claim": "SOFT_ONLY",
+  "conditional_ordering_only": "NOT_CERTIFIED",
+  "decision": "ABSTAIN_UNQUALIFIED_SOURCE_BOX_PROVENANCE_AND_REAL_SENSOR_TRUTH",
+  "epoch_specific_boxes": true,
+  "epochs": 4,
+  "families": [
+    "independent",
+    "physical_field",
+    "interaction_only",
+    "sensor_nuisance",
+    "field_plus_interaction",
+    "equiv_field",
+    "equiv_sensor"
+  ],
+  "family_evidence_intervals": {
+    "equiv_field": {
+      "high": "0.000000000001",
+      "high_fraction": "1/1000000000000",
+      "ideal_real_only": true,
+      "low": "0.000000000000",
+      "low_fraction": "0/1000000000000",
+      "outward": true
+    },
+    "equiv_sensor": {
+      "high": "0.000000000001",
+      "high_fraction": "1/1000000000000",
+      "ideal_real_only": true,
+      "low": "0.000000000000",
+      "low_fraction": "0/1000000000000",
+      "outward": true
+    },
+    "field_plus_interaction": {
+      "high": "0.000000000001",
+      "high_fraction": "1/1000000000000",
+      "ideal_real_only": true,
+      "low": "0.000000000000",
+      "low_fraction": "0/1000000000000",
+      "outward": true
+    },
+    "independent": {
+      "high": "0.000000000001",
+      "high_fraction": "1/1000000000000",
+      "ideal_real_only": true,
+      "low": "0.000000000000",
+      "low_fraction": "0/1000000000000",
+      "outward": true
+    },
+    "interaction_only": {
+      "high": "0.000000000001",
+      "high_fraction": "1/1000000000000",
+      "ideal_real_only": true,
+      "low": "0.000000000000",
+      "low_fraction": "0/1000000000000",
+      "outward": true
+    },
+    "physical_field": {
+      "high": "0.000000000001",
+      "high_fraction": "1/1000000000000",
+      "ideal_real_only": true,
+      "low": "0.000000000000",
+      "low_fraction": "0/1000000000000",
+      "outward": true
+    },
+    "sensor_nuisance": {
+      "high": "0.000000000001",
+      "high_fraction": "1/1000000000000",
+      "ideal_real_only": true,
+      "low": "0.000000000000",
+      "low_fraction": "0/1000000000000",
+      "outward": true
+    }
+  },
+  "field_class_posterior_enclosure": {
+    "high": "0.559689452276",
+    "high_fraction": "559689452276/1000000000000",
+    "ideal_real_only": true,
+    "low": "0.012601910631",
+    "low_fraction": "12601910631/1000000000000",
+    "outward": true
+  },
+  "no_E3G_or_production_qualification": true,
+  "no_prior_S5_S6_or_S8_gate_mutation": true,
+  "no_unbounded_temporal_or_within_epoch_stochastic_drift_certificate": true,
+  "not_sharp_identified_set_or_population_confidence_interval": true,
+  "nuisance_mode": "EPOCHWISE",
+  "nuisance_ranges_externally_measured": false,
+  "observation_and_profile_digest": "b50f9c7f9df6fbd52039ec4a292d0a3e7a70eb617906fe9016cae7163b87477b",
+  "physical_hidden_states": {
+    "equiv_field": 2,
+    "equiv_sensor": 2,
+    "field_plus_interaction": 8,
+    "independent": 4,
+    "interaction_only": 4,
+    "physical_field": 8,
+    "sensor_nuisance": 8
+  },
+  "proof_method": "NESTED_RATIONAL_PARAMETER_BOXES_NONNEGATIVE_OUTWARD_FIXED_POINT_REAL_S5_TENSOR_HMM",
+  "schema": "FFBBP_E7_S8_H_SOURCE_REAL_TEMPORAL_NUISANCE_ENVELOPE_V1",
+  "shared_box_exactly_across_epochs": false,
+  "source_float_rounding_certified": false,
+  "source_ideal_real_only": true,
+  "source_physical_authenticity_certified": false,
+  "status": "RIGOROUS_SOURCE_REAL_TEMPORAL_ASSUMED_BOX_ENCLOSURE",
+  "structural_no_physical_observation_identity": "NOT_APPLICABLE"
+}

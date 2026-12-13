@@ -1,0 +1,41 @@
+{
+  "claim": "SOFT_ONLY",
+  "epochs": 4,
+  "fixed_conditional_inference_profile": {
+    "reference_report_if_correct": 0.92,
+    "reference_report_if_wrong": 0.3,
+    "rho": 0.4,
+    "witness_report_if_correct": 0.94,
+    "witness_report_if_wrong": 0.6
+  },
+  "mechanism_families": [
+    "independent",
+    "physical_field",
+    "interaction_only",
+    "sensor_nuisance",
+    "field_plus_interaction",
+    "equiv_field",
+    "equiv_sensor"
+  ],
+  "no_real_source_authentication": true,
+  "no_source_timestamp_external": true,
+  "regimes": [
+    "NO_CORRELATION_COMPLETE",
+    "CORRELATED_COMPLETE",
+    "INDEPENDENT_MNAR",
+    "CORRELATED_MNAR"
+  ],
+  "replicates_per_family_regime": 2,
+  "sample_design": "EQUAL_FIXED_FAMILY_REGIME_QUOTA_NOT_IID_POPULATION",
+  "schema": "FFBBP_E7_S8_E_FROZEN_SYNTHETIC_PROTOCOL_V1",
+  "seed_base": 281733,
+  "single_selection_profile_for_every_regime_and_world": true,
+  "source_sha256": {
+    "ffbbp/e7_mechanism_reference.py": "94419abc02680612d1e550b3b351c1da8f46a49f3c9a01ff246d6faddcdc27e2",
+    "ffbbp/e7_s5_reference_integrity.py": "d8f832418cff614f0eaac851934e5a3e8db060666f53f525086a144f7d5107f4",
+    "ffbbp/e7_s8_d_selection_identifiability.py": "d94c685eaf51977cd40f3e04ef374dac0f1a4f53d8fdd39cdab4c6ae794cc913",
+    "ffbbp/e7_s8_e_joint_observation.py": "10aed8bf7cdeed4d036256bf502bda205b76b4bd04a9cd4fb428d091484bf25f",
+    "scripts/e7_s8_e_study.py": "d3e369823ac2f51370f8f726ec9f852fc559f8910204124a75829526603424f9",
+    "scripts/e7_s8_e_synthetic_generator.py": "30677796cf4c4ab580eeae59d2395ebcbd17d0b4ac12c06cba0613ccb2058336"
+  }
+}

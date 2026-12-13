@@ -1,0 +1,96 @@
+{
+  "case_observation_digest": "af5d71d6007346f9ab4f4fe1fc564e5098f7cfa7a99ce73a1a2ad695fba0221a",
+  "claim": "SOFT_ONLY",
+  "complete_continuous_Beta_and_factor_generator_error_certified": false,
+  "count_transition_joint": {
+    "(0, 0)": 0.40796924737267387,
+    "(0, 1)": 0.14874577425291752,
+    "(0, 2)": 0.045291770361509685,
+    "(1, 0)": 0.04827476980855357,
+    "(1, 1)": 0.16559684066421754,
+    "(1, 2)": 0.08989107722398099,
+    "(2, 0)": 0.003835637637452727,
+    "(2, 1)": 0.023592723412217624,
+    "(2, 2)": 0.06680215926647547
+  },
+  "decision": "NUMERIC_INCONCLUSIVE_CONTINUOUS_BETA_AND_ABSTAIN_OPERATIONAL",
+  "derived_evidence_used_as_independent_likelihood": false,
+  "epoch0_source_worlds": 1058,
+  "factor_dag_sha256": "2d515e6a566571189337629aa642ceb2b3bd397b2ff9c41de3823ab0cc5e70a2",
+  "factor_dag_summary": [
+    {
+      "joint_factor": true,
+      "model_transition_count_increment": 0,
+      "physical_epoch": 0,
+      "source_roots": 2,
+      "statuses": {
+        "A": "SCHEDULED_MISSING",
+        "B": "ACTIVE"
+      }
+    },
+    {
+      "joint_factor": true,
+      "model_transition_count_increment": 1,
+      "physical_epoch": 1,
+      "source_roots": 1,
+      "statuses": {
+        "A": "ACTIVE",
+        "B": "UNAVAILABLE"
+      }
+    }
+  ],
+  "full_joint_source_B017_finite_q2_only": true,
+  "independent_full_B017_tiny_world_oracle_available": false,
+  "independent_tiny_world_oracle_applies_to_this_B017_model": false,
+  "joint_posterior_group_field_t1": {
+    "(False, 0)": 0.511815655659578,
+    "(False, 1)": 0.42655592445173446,
+    "(True, 0)": 0.035467407948454634,
+    "(True, 1)": 0.026161011940243745
+  },
+  "joint_posterior_implicit_path_Law": "p0(X0)*L0(Y0|X0)*K(X1|X0)*L1(Y1|X1) / Z; U_t conditionals reinserted per epoch",
+  "marginal_U0": {
+    "-1": 0.33241898848664364,
+    "0": 0.35100349501509853,
+    "1": 0.31657751649827764
+  },
+  "marginal_U1": {
+    "-1": 0.41636713094505645,
+    "0": 0.3348139621379106,
+    "1": 0.24881890691699574
+  },
+  "marginal_fields": {
+    "('t0', 0)": 0.5645240130387456,
+    "('t0', 1)": 0.435475986961249,
+    "('t1', 0)": 0.5472830636080138,
+    "('t1', 1)": 0.45271693639198257
+  },
+  "marginal_groups": {
+    "('t0', False)": 0.9764242709125184,
+    "('t0', True)": 0.02357572908743308,
+    "('t1', False)": 0.9383715801113112,
+    "('t1', True)": 0.0616284198886991
+  },
+  "mark_origin_posterior": "TRIVIAL_NO_OBSERVED_MARKS_IN_SELECTED_C06; source status outcomes only",
+  "max_absolute_difference_vs_independently_recomposed_q2_count": 2.525757381022231e-15,
+  "mean_W_coordinates_given_an_entity_live_t1": [
+    0.5022715071567483,
+    0.5573893062460682
+  ],
+  "model_hash": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "physical_path_support": 1153156,
+  "physical_sensor_authenticity_calibrated": false,
+  "posterior_event_density": 0.03793574431416057,
+  "profile_index_hash": "f8d7965fb267814ae330ef2c0426a56b8baac311cb56104c929fbb25016dee26",
+  "raw_dependency_no_reuse": true,
+  "real_world_mechanism_attribution_permitted": false,
+  "schema": "FFBBP_W3_B017_C06_FINITE_Q2_NATIVE_JOINT_PATH_POSTERIOR_V1",
+  "shared_epoch_nuisance_integrated_in_observation_then_recovered_conditionally": true,
+  "source_case_id": "C06_B1_unavailable_unscheduled",
+  "terminal_count": {
+    "0": 0.46007965481867896,
+    "1": 0.33793533832935174,
+    "2": 0.20198500685196474
+  },
+  "two_epochs_one_physical_transition": true
+}

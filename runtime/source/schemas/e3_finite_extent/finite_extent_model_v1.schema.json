@@ -1,0 +1,35 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://hmwh.se/ffbbp/schema/finite-extent-poisson-gaussian-v1",
+  "title":"FFBBP finite spatial state x extent state Poisson-Gaussian target return law",
+  "description":"Shape schema only; source implementation separately checks array dimensions, row-stochastic transitions, finite support, SPD matrices, clock/source semantics and numerical bounds.",
+  "type":"object",
+  "required":["model_kind","id","site_centers","extent_covariances","birth_intensity","survival","transition","sensors"],
+  "additionalProperties":false,
+  "properties":{
+    "model_kind":{"const":"FINITE_EXTENT_POISSON_GAUSSIAN_JANOSSY_V1"},
+    "id":{"type":"string","minLength":1,"maxLength":256},
+    "site_centers":{"type":"array","minItems":1,"maxItems":3,"items":{"type":"array","minItems":1,"maxItems":2,"items":{"type":"number"}}},
+    "extent_covariances":{"type":"array","minItems":1,"maxItems":3,"items":{"$ref":"#/$defs/matrix"}},
+    "birth_intensity":{"$ref":"#/$defs/vector"},
+    "survival":{"$ref":"#/$defs/vector"},
+    "transition":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/vector"}},
+    "sensors":{"type":"object","minProperties":1,"maxProperties":6,"additionalProperties":{"$ref":"#/$defs/sensor"}}
+  },
+  "$defs":{
+    "vector":{"type":"array","minItems":1,"items":{"type":"number"}},
+    "matrix":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/vector"}},
+    "sensor":{
+      "type":"object","additionalProperties":false,
+      "required":["return_rates","mark_offsets","measurement_covariance","clutter_rate","clutter_mean","clutter_covariance"],
+      "properties":{
+        "return_rates":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/vector"}},
+        "mark_offsets":{"type":"array","minItems":1,"items":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/vector"}}},
+        "measurement_covariance":{"$ref":"#/$defs/matrix"},
+        "clutter_rate":{"type":"number","minimum":0},
+        "clutter_mean":{"$ref":"#/$defs/vector"},
+        "clutter_covariance":{"$ref":"#/$defs/matrix"}
+      }
+    }
+  }
+}

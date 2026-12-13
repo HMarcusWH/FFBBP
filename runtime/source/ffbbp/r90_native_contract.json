@@ -1,0 +1,46 @@
+{
+  "error_target": "EXACT_FRACTION_ZERO_ERROR",
+  "exhaustive_support": {
+    "all_scores": 1331,
+    "high_only": 125
+  },
+  "expected_exact_epochs": 3,
+  "fixture_sha256": "6d718479be001922d1c735861f060ce2903f24b500442dbeb6ad1fbf98610309",
+  "full_changed_source_accepted": false,
+  "inter_epoch_dependence": "R83_BINARY_MARKOV_TRANSITIONS_AND_INFORMATIVE_AVAILABLE_STATE",
+  "journal": "SEPARATE_SQLITE_ONE_WRITER_BEGIN_IMMEDIATE_APPEND_ONLY_REPLAY_AND_CAS",
+  "modes": [
+    "all_scores",
+    "high_only"
+  ],
+  "native_observation_schema": "FFBBP_R90_TYPED_SYNTHETIC_OPPORTUNITY_V1",
+  "new_profile_id": "R90_THREE_EPOCH_MARKED_OPPORTUNITY_SYNTHETIC_V1",
+  "no_profile_fusion": true,
+  "no_real_recordings": true,
+  "no_reuse_existing_hgco_profile": true,
+  "no_source_authentication_claim": true,
+  "numerical_certification": "EXACT_RATIONAL_NATIVE_RESULT; R85_GRID_REFUSALS_REPRODUCED_ONLY_IN_INDEPENDENT_AUDIT",
+  "observation_base_measure": "FINITE_DISCRETE_JOINT_OPPORTUNITY_AND_HIGH_LOW_COUNT",
+  "physical_science_admitted": false,
+  "private_candidate_only": true,
+  "profile_registration": "SEPARATE_P1_PRODUCT_GATEWAY_V5_NOT_C1_MATRIX",
+  "release": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+  "schema": "FFBBP_R90_FROZEN_NATIVE_SYNTHETIC_MODEL_CONTRACT_V1",
+  "source_archives_sha256": {
+    "R04": "b26a9f4af504330599981cac3042cfcd6aa22f6d953e49b4fd01203cf48cdc82",
+    "R51": "f31b3c199be0162750bc4234e3d0dec9206978878c3d1e9a560be179267dc8b6",
+    "R83": "dde506fb8ad8f9413dd1c577660a26b9effd1c8435ab6a6e9f1e63ef00979ca8",
+    "R88": "c9d79e42c8cb5582ba711214f440e03513f6fa669cbe9fdf3ce6f3f657ca98a0",
+    "R89": "53bef60985fd609e648dd356e83329d075bea731051dc65553ca2712ea5af9d9"
+  },
+  "source_event_schema": "FFBBP_R88_OBSERVATION_OPPORTUNITY_V1",
+  "source_event_score_modes": [
+    "all_scores",
+    "high_only"
+  ],
+  "source_protocol_sha256": "6211ffbabc14822d4d72392acbbf7a58f46cff4b280d376b7bffd4785cb43449",
+  "study": "R90",
+  "synthetic_only": true,
+  "target": "EXACT_THREE_EPOCH_BINARY_MARKOV_INFORMATIVE_OPPORTUNITY_3_SLOT_MARKED_LAW",
+  "zero_high_censoring": "AVAILABLE_HIGH_ZERO_IS_NOT_AVAILABLE_EMPTY"
+}

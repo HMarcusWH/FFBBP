@@ -1,0 +1,102 @@
+{
+  "birth_rate": 0.95,
+  "birth_site": [
+    0.5,
+    0.5
+  ],
+  "field_initial": [
+    0.55,
+    0.45
+  ],
+  "field_motion_gain": 0.2,
+  "field_transition": [
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.2,
+      0.8
+    ]
+  ],
+  "field_values": [
+    [
+      -1.0,
+      0.5
+    ],
+    [
+      0.75,
+      -0.5
+    ]
+  ],
+  "group_event_weights": [
+    0.55,
+    0.2,
+    0.25
+  ],
+  "group_motion_coupling": 0.75,
+  "influence_initial": [
+    0.55,
+    0.45
+  ],
+  "influence_options": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.7,
+      0.7
+    ]
+  ],
+  "influence_transition": [
+    [
+      0.83,
+      0.17
+    ],
+    [
+      0.15,
+      0.85
+    ]
+  ],
+  "max_births_per_epoch": 2,
+  "max_ever_born": 2,
+  "max_live": 2,
+  "model_id": "B016_DYNAMIC_BOUNDED_DEMO",
+  "motion_transition": [
+    [
+      0.8,
+      0.2
+    ],
+    [
+      0.25,
+      0.75
+    ]
+  ],
+  "nongroup_motion_coupling": -0.2,
+  "population_coupling": 0.45,
+  "sensors": [
+    {
+      "clutter_mix": [
+        0.55,
+        0.45
+      ],
+      "clutter_rate": 0.08,
+      "detection_by_state": [
+        0.65,
+        0.9
+      ],
+      "field_gain": 0.35,
+      "mark_one_by_state": [
+        0.15,
+        0.85
+      ],
+      "source_id": "A"
+    }
+  ],
+  "site_count": 2,
+  "survival_by_site": [
+    0.85,
+    0.93
+  ]
+}

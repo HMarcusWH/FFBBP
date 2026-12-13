@@ -1,0 +1,386 @@
+[
+  {
+    "epoch": 0,
+    "channels": [
+      0,
+      1
+    ],
+    "physical_probes": [
+      0,
+      1
+    ],
+    "environment_probe": 1,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        null,
+        1
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "epoch": 1,
+    "channels": [
+      0,
+      0
+    ],
+    "physical_probes": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "calibration_checks": {
+      "physical_probe": [
+        1,
+        null
+      ],
+      "environment_probe": [
+        0,
+        0
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        null
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "epoch": 2,
+    "channels": [
+      1,
+      0
+    ],
+    "physical_probes": [
+      1,
+      0
+    ],
+    "environment_probe": 0,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        null
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "epoch": 3,
+    "channels": [
+      1,
+      0
+    ],
+    "physical_probes": [
+      1,
+      1
+    ],
+    "environment_probe": 0,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        null
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "epoch": 4,
+    "channels": [
+      1,
+      1
+    ],
+    "physical_probes": [
+      1,
+      1
+    ],
+    "environment_probe": 1,
+    "calibration_checks": {
+      "physical_probe": [
+        null,
+        1
+      ],
+      "environment_probe": [
+        0,
+        0
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        null,
+        1
+      ]
+    }
+  },
+  {
+    "epoch": 5,
+    "channels": [
+      1,
+      1
+    ],
+    "physical_probes": [
+      null,
+      0
+    ],
+    "environment_probe": 0,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        null,
+        1
+      ],
+      "environment_probe": [
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "epoch": 6,
+    "channels": [
+      1,
+      1
+    ],
+    "physical_probes": [
+      1,
+      1
+    ],
+    "environment_probe": 1,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        null,
+        0
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        null
+      ]
+    }
+  },
+  {
+    "epoch": 7,
+    "channels": [
+      null,
+      0
+    ],
+    "physical_probes": [
+      1,
+      1
+    ],
+    "environment_probe": 1,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        1,
+        1
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        null
+      ]
+    }
+  },
+  {
+    "epoch": 8,
+    "channels": [
+      0,
+      1
+    ],
+    "physical_probes": [
+      0,
+      0
+    ],
+    "environment_probe": 1,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        1,
+        1
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        null
+      ]
+    }
+  },
+  {
+    "epoch": 9,
+    "channels": [
+      0,
+      1
+    ],
+    "physical_probes": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        0
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "epoch": 10,
+    "channels": [
+      0,
+      null
+    ],
+    "physical_probes": [
+      1,
+      0
+    ],
+    "environment_probe": 0,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        1,
+        null
+      ]
+    }
+  },
+  {
+    "epoch": 11,
+    "channels": [
+      0,
+      0
+    ],
+    "physical_probes": [
+      0,
+      0
+    ],
+    "environment_probe": 0,
+    "calibration_checks": {
+      "physical_probe": [
+        0,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    },
+    "reference_audits": {
+      "physical_probe": [
+        1,
+        1
+      ],
+      "environment_probe": [
+        0,
+        1
+      ]
+    }
+  }
+]

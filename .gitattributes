@@ -1,0 +1,5 @@
+# Keep the pinned mathematical text and scripts at LF on every checkout.
+* text=auto eol=lf
+# The source and regression manifests require original bytes, including CRLF fixtures.
+/runtime/** -text
+/ci18/** -text

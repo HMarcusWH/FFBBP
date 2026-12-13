@@ -1,0 +1,35 @@
+{
+  "initial": [
+    0.5,
+    0.5
+  ],
+  "model_kind": "SHARED_FINITE_MARKOV_ADDITIVE_SENSOR_BIAS_V1",
+  "sensor_bias_by_state": {
+    "A": [
+      [
+        -0.3
+      ],
+      [
+        0.25
+      ]
+    ],
+    "B": [
+      [
+        -0.1
+      ],
+      [
+        0.15
+      ]
+    ]
+  },
+  "transition": [
+    [
+      0.95,
+      0.05
+    ],
+    [
+      0.1,
+      0.9
+    ]
+  ]
+}

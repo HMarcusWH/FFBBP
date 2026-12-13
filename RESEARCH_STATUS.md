@@ -1,14 +1,34 @@
 # Research status
 
+## Runtime evidence · 13 December 2026
+
+The [PR #56 verification record](verification/PR56_RUNTIME.md) gives results by source revision. On [c9b76d5](https://github.com/HMarcusWH/FFBBP/commit/c9b76d51655e989bd71d663bcbd87acdb669708c), all 192 selected tests passed locally and all eight records matched, including the privacy audit. Both proof histories and six captures restored offline. The [local results](verification/evidence/PR56_LOCAL.json) include the original test hashes and replay digests.
+
+The [R8 snapshot](runtime/evidence/r8/README.md) accounts for 8,028 frozen identities. Of the 92 historical cases that required follow-up, 63 passed natively and 11 passed in a guest. R8 recorded the other 18 as pending. Use the [three numerical jobs and reconciliation](ci18/README.md) on the same revision to assess that selection separately. Interrupted runs receive no credit.
+
+| Historical check | Candidate source | Preserved parent |
+| --- | --- | --- |
+| U01 source identity | 5 of 2,724 paths differ | Passed on R93 |
+| R92 source identity | 15 of 2,911 paths differ | Passed on R93 |
+
+The R6 total is **8,008 passed, two failed and 18 pending**. The two successful R93 comparisons establish historical identity only. The [published tree](runtime/README.md) has its own manifest because it excludes restricted inputs and contains public adaptations. A fresh [workflow run](https://github.com/HMarcusWH/FFBBP/actions/workflows/runtime.yml) reports results for that revision separately. The 192 focused tests overlap with the historical checks and must not be added to the 8,028.
+
+The 74 programme requirements still await independent acceptance. The reference runtime uses synthetic examples. These results confer no authority to deploy it on real observations or to make decisions about individuals.
+
 ## Public mathematics · 12 December 2026
 
-[Batch 12.46](verification/BATCH12_46_CONSOLIDATED_RECONCILIATION.md) records the [PR #52 merge](https://github.com/HMarcusWH/FFBBP/pull/52) and successful analytical replays. The strict root has 1,102 named empty-axiom reports, 2,435 inventoried native constants and 134 Python tests. The separate analytical branch contains 144 project reports under review. The 51 historical statements have 18 strict matches and 33 analytical matches within their recorded hypotheses.
+All five [post-merge jobs](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745) passed for [320f70b](https://github.com/HMarcusWH/FFBBP/commit/320f70bd8c16c68f68945c6bc6fe9dbf8ac32fa5) after [PR #55](https://github.com/HMarcusWH/FFBBP/pull/55). The workflow checked the pinned histories, current exact examples, strict Lean library, fresh analytical elaboration and offline recovery.
 
-[Batch 12.47 reproduction and source review](verification/BATCH12_47_REPRODUCTION.md) pins both trees, the six verification archives and the dependency inventory. Use its commands for this baseline. Independent compilation and statement review, project licensing and distribution decisions remain open. No analytical promotion or new edition is authorized.
+### What the counts mean
 
-[Batch 12.48](verification/BATCH12_48_LIVE_VERIFICATION.md) requires exact live source and record comparisons against the frozen strict inputs and the PR #53 merge. The mathematical scope remains unchanged.
+| Evidence | Observation | Scope |
+| --- | --- | --- |
+| [Strict declarations](verification/BATCH12_48_LIVE_VERIFICATION.md) | 51 modules, 1,678 explicit source declarations, 2,435 native constants | The 1,102 named reports all have empty axiom lists. The native inventory includes generated constants and has 2,420 empty lists and 15 with conventional foundations. |
+| [Analytical declarations](verification/BATCH12_50_REVIEW.md) | 20 files, 235 explicit declarations and 144 named project reports | The 11 upstream checks are counted separately. Analytical results retain their recorded assumptions. |
+| [Historical statements](verification/BATCH12_46_CONSOLIDATED_RECONCILIATION.md) | 18 strict matches and 33 analytical matches | These 51 correspondences remain subject to independent review. |
+| [Exact examples](verification/BATCH12_47_REPRODUCTION.md) | 134 strict and 11 analytical checks | Seven suites cover the two pinned trees. The 11 extension examples run separately. |
 
-[Batches 12.49–12.50](verification/BATCH12_50_RECOVERY.md) add a standalone restore exercise and hosted elaboration of both proof scopes. The [review tools](verification/BATCH12_50_REVIEW.md) compare changes to the chosen pin and require evidence for each reviewer form. [Shorter sampling proofs](verification/BATCH12_51_OPTIMIZATION.md) and [seven mathematical extensions](verification/extensions/README.md) remain separate candidates. These additions do not enlarge the accepted theorem inventory. The independent assessments and edition decisions remain open.
+The [shorter sampling proofs](verification/BATCH12_51_OPTIMIZATION.md) and [20 standalone theorem candidates](verification/extensions/README.md) remain outside the accepted inventory. The [reviewer handoff](verification/CURRENT_REVIEW_HANDOFF.md) covers independent compilation and statement assessment. The [roadmap](verification/REMAINING_BUILD.md) lists the outstanding edition and distribution decisions.
 
 ## Historical baselines — before final 12.45 integration
 

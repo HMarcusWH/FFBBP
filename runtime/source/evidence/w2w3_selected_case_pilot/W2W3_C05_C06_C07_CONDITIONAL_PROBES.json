@@ -1,0 +1,232 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_FULL_JOINT_AND_OPERATIONAL",
+  "full_history_TV_or_real_world_mechanism_qualification": false,
+  "no_general_H_G_joint_integration_claim": true,
+  "original_first_epoch_unchanged": true,
+  "scheduled_missing_vs_unscheduled_vs_active_empty_distinct": true,
+  "schema": "FFBBP_W2W3_C05_C06_C07_FROZEN_CONDITIONAL_PILOT_V1",
+  "selected_cases": {
+    "C05_B1_scheduled_missing": {
+      "H_G_integrated_general_posterior_qualified": false,
+      "case_id": "C05_B1_scheduled_missing",
+      "claim": "SOFT_ONLY",
+      "complete_history_posterior_or_TV_certified": false,
+      "conditional_world_epoch_checks": [
+        {
+          "A_B_match": true,
+          "conditional_world_index": 0,
+          "physical_epoch": 0,
+          "source_algorithm_A": 0.13998192275814134,
+          "source_algorithm_B": 0.13998192275814134
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 1,
+          "physical_epoch": 0,
+          "source_algorithm_A": 0.1707217572724376,
+          "source_algorithm_B": 0.1707217572724376
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 0,
+          "physical_epoch": 1,
+          "source_algorithm_A": 0.09219204245439744,
+          "source_algorithm_B": 0.09219204245439744
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 1,
+          "physical_epoch": 1,
+          "source_algorithm_A": 0.12627481350157718,
+          "source_algorithm_B": 0.12627481350157718
+        }
+      ],
+      "conditional_worlds_supplied_not_inferred": true,
+      "decision": "ABSTAIN_FULL_JOINT_AND_OPERATIONAL",
+      "factor_graph_sha256": "a689252a05e05f1009b57dcdaaa0d95ee6b739641390a11a0d601674073ff08e",
+      "joint_epoch_factors_count": 2,
+      "mandatory_abstention": true,
+      "measurement_truth_or_calibration_verified": false,
+      "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+      "observation_sha256": "043c496107ef37d644fc720ed3584071d3d9553d3b3bf85cfdfc2ac0c69800be",
+      "operational_or_actor_identification_authority": false,
+      "opportunities": [
+        {
+          "joint_factor": true,
+          "model_transition_count_increment": 0,
+          "physical_epoch": 0,
+          "source_roots": 2,
+          "statuses": {
+            "A": "SCHEDULED_MISSING",
+            "B": "ACTIVE"
+          }
+        },
+        {
+          "joint_factor": true,
+          "model_transition_count_increment": 1,
+          "physical_epoch": 1,
+          "source_roots": 2,
+          "statuses": {
+            "A": "ACTIVE",
+            "B": "SCHEDULED_MISSING"
+          }
+        }
+      ],
+      "physical_transition_count": 1,
+      "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+      "schema": "FFBBP_W2W3_D24AD1_C05_C06_C07_SELECTED_CASE_PILOT_V1",
+      "shared_nuisance_marginalized_once_per_epoch": true,
+      "source_A_B_conditional_matches": 4,
+      "unscheduled_not_observed_empty": true
+    },
+    "C06_B1_unavailable_unscheduled": {
+      "H_G_integrated_general_posterior_qualified": false,
+      "case_id": "C06_B1_unavailable_unscheduled",
+      "claim": "SOFT_ONLY",
+      "complete_history_posterior_or_TV_certified": false,
+      "conditional_world_epoch_checks": [
+        {
+          "A_B_match": true,
+          "conditional_world_index": 0,
+          "physical_epoch": 0,
+          "source_algorithm_A": 0.13998192275814134,
+          "source_algorithm_B": 0.13998192275814134
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 1,
+          "physical_epoch": 0,
+          "source_algorithm_A": 0.1707217572724376,
+          "source_algorithm_B": 0.1707217572724376
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 0,
+          "physical_epoch": 1,
+          "source_algorithm_A": 0.7809375049988434,
+          "source_algorithm_B": 0.7809375049988434
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 1,
+          "physical_epoch": 1,
+          "source_algorithm_A": 0.4929425148729748,
+          "source_algorithm_B": 0.4929425148729748
+        }
+      ],
+      "conditional_worlds_supplied_not_inferred": true,
+      "decision": "ABSTAIN_FULL_JOINT_AND_OPERATIONAL",
+      "factor_graph_sha256": "2d515e6a566571189337629aa642ceb2b3bd397b2ff9c41de3823ab0cc5e70a2",
+      "joint_epoch_factors_count": 2,
+      "mandatory_abstention": true,
+      "measurement_truth_or_calibration_verified": false,
+      "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+      "observation_sha256": "af5d71d6007346f9ab4f4fe1fc564e5098f7cfa7a99ce73a1a2ad695fba0221a",
+      "operational_or_actor_identification_authority": false,
+      "opportunities": [
+        {
+          "joint_factor": true,
+          "model_transition_count_increment": 0,
+          "physical_epoch": 0,
+          "source_roots": 2,
+          "statuses": {
+            "A": "SCHEDULED_MISSING",
+            "B": "ACTIVE"
+          }
+        },
+        {
+          "joint_factor": true,
+          "model_transition_count_increment": 1,
+          "physical_epoch": 1,
+          "source_roots": 1,
+          "statuses": {
+            "A": "ACTIVE",
+            "B": "UNAVAILABLE"
+          }
+        }
+      ],
+      "physical_transition_count": 1,
+      "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+      "schema": "FFBBP_W2W3_D24AD1_C05_C06_C07_SELECTED_CASE_PILOT_V1",
+      "shared_nuisance_marginalized_once_per_epoch": true,
+      "source_A_B_conditional_matches": 4,
+      "unscheduled_not_observed_empty": true
+    },
+    "C07_B1_empty": {
+      "H_G_integrated_general_posterior_qualified": false,
+      "case_id": "C07_B1_empty",
+      "claim": "SOFT_ONLY",
+      "complete_history_posterior_or_TV_certified": false,
+      "conditional_world_epoch_checks": [
+        {
+          "A_B_match": true,
+          "conditional_world_index": 0,
+          "physical_epoch": 0,
+          "source_algorithm_A": 0.13998192275814134,
+          "source_algorithm_B": 0.13998192275814134
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 1,
+          "physical_epoch": 0,
+          "source_algorithm_A": 0.1707217572724376,
+          "source_algorithm_B": 0.1707217572724376
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 0,
+          "physical_epoch": 1,
+          "source_algorithm_A": 0.6637831472186744,
+          "source_algorithm_B": 0.6637831472186744
+        },
+        {
+          "A_B_match": true,
+          "conditional_world_index": 1,
+          "physical_epoch": 1,
+          "source_algorithm_A": 0.2937225950295367,
+          "source_algorithm_B": 0.2937225950295367
+        }
+      ],
+      "conditional_worlds_supplied_not_inferred": true,
+      "decision": "ABSTAIN_FULL_JOINT_AND_OPERATIONAL",
+      "factor_graph_sha256": "c254c4cef998671c4affe13877248769ab83686156c24e1947c4cc65e8b8f35a",
+      "joint_epoch_factors_count": 2,
+      "mandatory_abstention": true,
+      "measurement_truth_or_calibration_verified": false,
+      "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+      "observation_sha256": "646b0635e4e2f410594112b2a823abb2ddefc4a75e2ca69c977cddb5e50f2b30",
+      "operational_or_actor_identification_authority": false,
+      "opportunities": [
+        {
+          "joint_factor": true,
+          "model_transition_count_increment": 0,
+          "physical_epoch": 0,
+          "source_roots": 2,
+          "statuses": {
+            "A": "SCHEDULED_MISSING",
+            "B": "ACTIVE"
+          }
+        },
+        {
+          "joint_factor": true,
+          "model_transition_count_increment": 1,
+          "physical_epoch": 1,
+          "source_roots": 2,
+          "statuses": {
+            "A": "ACTIVE",
+            "B": "ACTIVE"
+          }
+        }
+      ],
+      "physical_transition_count": 1,
+      "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+      "schema": "FFBBP_W2W3_D24AD1_C05_C06_C07_SELECTED_CASE_PILOT_V1",
+      "shared_nuisance_marginalized_once_per_epoch": true,
+      "source_A_B_conditional_matches": 4,
+      "unscheduled_not_observed_empty": true
+    }
+  },
+  "source_A_B_checks": 12,
+  "source_protocol_sha256": "fe98a55b5e6b3603d033b03ff2fc39235ad05010c4e95b901a9567f626f782a0"
+}

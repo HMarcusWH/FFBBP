@@ -1,0 +1,40 @@
+{
+  "certified_evidence_minimum": "1/1024",
+  "clock_semantics": "EXACT_DISCRETE_ONLY",
+  "epochs": 3,
+  "event_ids": [
+    "R88_EPOCH_000",
+    "R88_EPOCH_001",
+    "R88_EPOCH_002"
+  ],
+  "event_policy": "ONE_LATEST_ACTIVE_REVISION_PER_SOURCE_EPOCH_TOMBSTONE_IS_MISSING_NOT_UNAVAILABLE",
+  "event_time_ticks": [
+    0,
+    1,
+    2
+  ],
+  "external_archives_sha256": {
+    "r83": "dde506fb8ad8f9413dd1c577660a26b9effd1c8435ab6a6e9f1e63ef00979ca8",
+    "r84": "0672f10548a9c738827eba66fa03d0c5e78a6695f1e26af1fbf55101793dd1d6",
+    "r85": "d8cb7093fd73fc0bcb7a9af9d99a2e52f47c90b11239d3d57006b8934c74226d",
+    "r86": "66d76cf02345b5784345fbfbe8d8892e88d1443ece065ba5d79d2c6fd571b934",
+    "r87": "fc462f65405cbd12a5ea85914202d956e7b1f05de7ac4a4f620b602248ef5581"
+  },
+  "ledger_policy": "IDEMPOTENT_DUPLICATE_NOOP_STALE_REJECT_ATOMIC_REPLAY",
+  "likelihood_abs_error_target": "1/1024",
+  "model_fixture_sha256": "6d718479be001922d1c735861f060ce2903f24b500442dbeb6ad1fbf98610309",
+  "models": [
+    "all_scores",
+    "high_only"
+  ],
+  "numeric_grid_denominator": 65536,
+  "permitted_claim": "SYNTHETIC_EXACT_REFERENCE_ONLY",
+  "posterior_path_tv_error_target": "1/20",
+  "programme": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+  "r83_model_source_sha256": "411f53d321924a6fea5770120d93db2d31331f8464ec3745a24bf61685ec55b4",
+  "schema": "FFBBP_R88_SYNTHETIC_FACTOR_PROTOCOL_V1",
+  "source_id": "R88_ABSTRACT_SYNTHETIC_SOURCE",
+  "source_provenance_sha256": "6f4d7ce923b210ac007fdb34c9862e97b45fd7581c34c34e39bc33c766a6d539",
+  "study": "R88",
+  "synthetic_only": true
+}

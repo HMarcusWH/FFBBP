@@ -1,0 +1,25 @@
+{
+  "claim": "SOFT_ONLY",
+  "families_checked": 7,
+  "not_a_continuum_or_IEEE_754_rounding_proof": true,
+  "not_real_world_calibrated": true,
+  "sample_count": 3,
+  "samples": [
+    {
+      "field_probability": 0.11261752411253756,
+      "vector": "low",
+      "within_mathematical_box_to_float_tolerance": true
+    },
+    {
+      "field_probability": 0.11309058003485921,
+      "vector": "mid",
+      "within_mathematical_box_to_float_tolerance": true
+    },
+    {
+      "field_probability": 0.11358101522389479,
+      "vector": "high",
+      "within_mathematical_box_to_float_tolerance": true
+    }
+  ],
+  "schema": "FFBBP_E7_S8_H_ORIGINAL_SOURCE_NONCERTIFYING_FLOAT_V1"
+}

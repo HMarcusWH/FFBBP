@@ -1,0 +1,7 @@
+{
+  "cases": 56,
+  "oracle_data_cannot_establish_real_source_truth": true,
+  "public_digest": "5339f3ca1fdd17f940b903ccf596c652ae81a43fcf67bf8f3d340b023cd009b3",
+  "schema": "FFBBP_E7_S8_E_GENERATION_RECEIPT_V1",
+  "source_lock": "9e1c0f9bb7ec974b530ae6fe7704291eacc29411befbb8cf56e79b972f70ac33"
+}

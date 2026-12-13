@@ -18,7 +18,8 @@ fi
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 bash -n "$kit/replay_batch12_47.sh"
-git --no-replace-objects archive --format=zip -o "$work/strict.zip" 5bc31d47b95be6350804ead655ca6bb9ccb3dc5f
+# The historical commit predates the checkout rules in .gitattributes.
+git -c core.autocrlf=false --no-replace-objects archive --format=zip -o "$work/strict.zip" 5bc31d47b95be6350804ead655ca6bb9ccb3dc5f
 args=(--python --source-zip "$work/strict.zip" --review-sheet "$work/review.json")
 if [[ -n ${FFBBP_ARCHIVES:-} ]]; then
     args+=(--archives "$FFBBP_ARCHIVES")

@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:ffbbp:p1:external-enrollment-dossier:v1",
+  "title":"Real source simulated proof dossier, never source authority",
+  "type":"object","additionalProperties":false,
+  "required":["schema","source_class","proofs"],
+  "properties":{
+    "schema":{"const":"FFBBP_P1_EXTERNAL_ENROLLMENT_V1_DOSSIER"},
+    "source_class":{"const":"REAL"},
+    "proofs":{"type":"object","additionalProperties":false,
+      "required":["CUSTODY","RIGHTS","CALIBRATION","CLOCK"],
+      "properties":{"CUSTODY":{"$ref":"#/$defs/signed"},
+                    "RIGHTS":{"$ref":"#/$defs/signed"},
+                    "CALIBRATION":{"$ref":"#/$defs/signed"},
+                    "CLOCK":{"$ref":"#/$defs/signed"}}
+    }
+  },
+  "$defs":{"signed":{"type":"object","additionalProperties":false,
+    "required":["schema","role","key_id","claims","signature"],
+    "properties":{"schema":{"const":"FFBBP_P1_EXTERNAL_ENROLLMENT_V1_SIGNED"},
+                  "role":{"enum":["CUSTODY","RIGHTS","CALIBRATION","CLOCK"]},
+                  "key_id":{"type":"string","minLength":1},
+                  "claims":{"type":"object"},
+                  "signature":{"type":"string","pattern":"^[a-f0-9]{128}$"}}
+  }}
+}

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "arrival_time_reference": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "censoring_code": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clock_law_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "epoch_id": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "evidence_role": {
+      "const": "SOURCE_EVENT_NOT_DERIVED_LIKELIHOOD"
+    },
+    "exposure": {
+      "anyOf": [
+        {
+          "pattern": "^(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exposure_unit": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "is_oracle_truth": {
+      "const": false
+    },
+    "marked_observation_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model_profile_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "opportunity_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "partition": {
+      "const": "RESEARCH"
+    },
+    "physical_time_reference": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "registered_card_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "reported_timestamp": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reporting_law_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema": {
+      "const": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1"
+    },
+    "selection_policy_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_class": {
+      "const": "SYNTHETIC"
+    },
+    "source_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "source_revision_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ACTIVE_MARKED",
+        "ACTIVE_EMPTY",
+        "ACTIVE_CENSORED",
+        "SCHEDULED_MISSING",
+        "UNAVAILABLE",
+        "UNKNOWN_AVAILABILITY",
+        "NOT_SELECTED"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "source_id",
+    "source_revision_id",
+    "source_class",
+    "partition",
+    "model_profile_id",
+    "registered_card_sha256",
+    "opportunity_id",
+    "epoch_id",
+    "physical_time_reference",
+    "arrival_time_reference",
+    "clock_law_id",
+    "status",
+    "selection_policy_id",
+    "reporting_law_id",
+    "exposure",
+    "exposure_unit",
+    "marked_observation_sha256",
+    "reported_timestamp",
+    "censoring_code",
+    "is_oracle_truth",
+    "evidence_role"
+  ],
+  "type": "object"
+}

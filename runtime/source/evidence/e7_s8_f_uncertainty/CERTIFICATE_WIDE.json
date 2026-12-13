@@ -1,0 +1,35 @@
+{
+  "A_evidence_interval": [
+    "2345873405633151780858544097993/76293945312500000000000000000000000",
+    "54376940319283962621453480183/200000000000000000000000000000000"
+  ],
+  "B_evidence_interval": [
+    "16446034461392161493794306977139/1525878906250000000000000000000000000",
+    "5477256673634219630679904972599/51200000000000000000000000000000000"
+  ],
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_UNQUALIFIED_PARAMETER_ENVELOPE_AND_SOURCE_AUTHENTICITY",
+  "epochs": 2,
+  "equal_prior_A_conditional_posterior_interval": [
+    "964581265760841951131375482570891575235/2706809531152615207289122495974437625334",
+    "924559655100640231646358858601038320166195/995726553657077361594170306738361544860979"
+  ],
+  "input_sha256": "55e58b835a76f0629b326fcb2728532bcf642d0ae39a17223db1f7e024fe76f3",
+  "miniature_hidden_states": 2,
+  "nonclaims": {
+    "IEEE754_rounding_certified": false,
+    "full_S5_18_state_or_7_mechanism_global_envelope": false,
+    "physical_source_or_witness_authenticated": false,
+    "realworld_detection_or_E3G_qualification": false,
+    "rho_or_propensity_estimated_from_data": false
+  },
+  "number_of_subboxes": 16,
+  "pairs_per_epoch": 4,
+  "posterior_only_defined_where_total_evidence_positive": true,
+  "proof_method": "NONNEGATIVE_EXACT_FRACTION_INTERVAL_EXTENSION_OVER_EXHAUSTIVE_BOX_PARTITION",
+  "robust_evidence_order_only": "NOT_CERTIFIED",
+  "schema": "FFBBP_E7_S8_F_EXACT_RATIONAL_TWO_GAIN_PARAMETER_ENVELOPE_V1",
+  "shared_parameters_reused_across_all_four_pairs_not_assumed_multiaffine": true,
+  "status": "RIGOROUS_EXACT_RATIONAL_MINIATURE_PARAMETER_ENVELOPE",
+  "zero_total_evidence_not_excluded_by_lower_bounds": false
+}

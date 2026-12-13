@@ -1,0 +1,57 @@
+{
+  "clock_model": "EXACT_EPOCH_0",
+  "field_prior": [
+    {
+      "prob": 0.4,
+      "value": -0.6
+    },
+    {
+      "prob": 0.6,
+      "value": 0.85
+    }
+  ],
+  "model_id": "FFBBP_P1P2_R7_H_POINT_GAUSSIAN_MARKED_SET_V1",
+  "observations": {
+    "H0": [],
+    "H1": []
+  },
+  "parameters": {
+    "bernoulli_existence": 0.55,
+    "bernoulli_state_mean": 0.45,
+    "bernoulli_state_sd": 0.42,
+    "ppp_rate": 0.9,
+    "ppp_state_mean": -0.3,
+    "ppp_state_sd": 0.55,
+    "shared_nuisance_sd": 0.68
+  },
+  "physical_epochs": [
+    0
+  ],
+  "profile_id": "P1P2_R7H_POINT_PPP_BERNOULLI_SHARED_GAUSSIAN_ONE_EPOCH_SYNTHETIC",
+  "schema": "FFBBP_P1P2_R7H_SINGLE_EPOCH_CONDITIONAL_GAUSSIAN_V1",
+  "sensors": {
+    "H0": {
+      "clutter_mean": -0.6,
+      "clutter_rate": 0.25,
+      "clutter_sd": 1.05,
+      "detection_prob": 0.7,
+      "field_gain": 0.4,
+      "mark_sd": 0.26,
+      "nuisance_gain": 0.85,
+      "state_gain": 0.95,
+      "status": "ACTIVE"
+    },
+    "H1": {
+      "clutter_mean": 0.25,
+      "clutter_rate": 0.31,
+      "clutter_sd": 1.2,
+      "detection_prob": 0.53,
+      "field_gain": -0.25,
+      "mark_sd": 0.32,
+      "nuisance_gain": 1.15,
+      "state_gain": 1.08,
+      "status": "ACTIVE"
+    }
+  },
+  "source_class": "SYNTHETIC_ONLY"
+}

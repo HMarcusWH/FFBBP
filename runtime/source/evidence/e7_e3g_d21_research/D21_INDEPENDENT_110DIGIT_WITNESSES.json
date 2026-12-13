@@ -1,0 +1,72 @@
+{
+  "all_contained": true,
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_HIGH_PRECISION_NUMERIC_DIAGNOSTIC",
+  "mandatory_abstention": true,
+  "not_an_independent_proof_of_the_full_interval_or_posterior": true,
+  "population_witnesses": [
+    {
+      "contained": true,
+      "kind": "die_newborn",
+      "site": 0,
+      "value": "0.059155334312269697566098420125293481395855236930606"
+    },
+    {
+      "contained": true,
+      "kind": "survive_newborn",
+      "site": 0,
+      "value": "0.52571951261917106331362873331713528594865472360012"
+    },
+    {
+      "contained": true,
+      "kind": "die_newborn",
+      "site": 1,
+      "value": "0.027119569558729890324814017009278114953334183410364"
+    },
+    {
+      "contained": true,
+      "kind": "survive_newborn",
+      "site": 1,
+      "value": "0.56506735437014363571932679243123299256284258815453"
+    }
+  ],
+  "schema": "FFBBP_D21_INDEPENDENT_110DIGIT_MIXED_GIBBS_GAUSSIAN_WITNESSES_V1",
+  "witnesses": [
+    {
+      "contained": true,
+      "exact_mpmath_110digit": "0.013252144809179476911935931870213483823080327574818",
+      "field": 0,
+      "lower_exact": "13252144809141177706099/1000000000000000000000000",
+      "oldext": 0,
+      "oldsite": 0,
+      "upper_exact": "530085792369342461373/40000000000000000000000"
+    },
+    {
+      "contained": true,
+      "exact_mpmath_110digit": "0.0078819315383211726803417953059171604341879590195613",
+      "field": 1,
+      "lower_exact": "3940965769148201004441/500000000000000000000000",
+      "oldext": 1,
+      "oldsite": 0,
+      "upper_exact": "7881931538342264423587/1000000000000000000000000"
+    },
+    {
+      "contained": true,
+      "exact_mpmath_110digit": "0.0065500509032222215524617574026080545619011069451272",
+      "field": 1,
+      "lower_exact": "6550050903208618530423/1000000000000000000000000",
+      "oldext": 0,
+      "oldsite": 1,
+      "upper_exact": "1637512725808704683509/250000000000000000000000"
+    },
+    {
+      "contained": true,
+      "exact_mpmath_110digit": "0.0058761987404804535748500076611712984094427537025063",
+      "field": 0,
+      "lower_exact": "2938099370227804534167/500000000000000000000000",
+      "oldext": 1,
+      "oldsite": 1,
+      "upper_exact": "1469049685125258670473/250000000000000000000000"
+    }
+  ]
+}

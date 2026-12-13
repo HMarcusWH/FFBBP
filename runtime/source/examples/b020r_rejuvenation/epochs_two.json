@@ -1,0 +1,76 @@
+[
+  {
+    "epoch": 0,
+    "epoch_id": "physical_epoch:0",
+    "event_time": 0.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "A-epoch-0",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          0
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "b37c29b764c22f66377d99faa145e051ae0c6ba8cc9d30cc9232036334493cf0",
+        "status": "ACTIVE"
+      },
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "B-epoch-0",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "B",
+        "source_sha256": "3ca66e22e071f7921e0771eeb0fabecde5f2e20854cc9547fa789a7fb4103cdd",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "epoch": 1,
+    "epoch_id": "physical_epoch:1",
+    "event_time": 1.0,
+    "opportunities": [
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "A-epoch-1",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          1
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "A",
+        "source_sha256": "1c4f7ff4c34e36cd90714ce481183883e6b8bee8aae98c42d775e1a54a1ead45",
+        "status": "ACTIVE"
+      },
+      {
+        "calibration_id": "synthetic-research-v1",
+        "clock_uncertainty": 0.0,
+        "event_id": "B-epoch-1",
+        "independence": "CONDITIONAL_INDEPENDENT",
+        "marks": [
+          0
+        ],
+        "raw_evidence_id": null,
+        "reference_measure": "CATEGORICAL_COUNT_POISSON_V1",
+        "revision": 0,
+        "source_id": "B",
+        "source_sha256": "1f35dfa00aa7f773efd31144de7d559baae8f2ae9b63236e160aabd97ffe748b",
+        "status": "ACTIVE"
+      }
+    ]
+  }
+]

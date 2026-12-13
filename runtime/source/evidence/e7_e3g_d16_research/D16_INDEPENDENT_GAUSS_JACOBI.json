@@ -1,0 +1,24 @@
+{
+  "claim": "SOFT_ONLY",
+  "continuous_W_bias_or_posterior_certified": false,
+  "decision": "ABSTAIN_DIAGNOSTIC_NOT_PROOF",
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "orders": {
+    "3": {
+      "restricted_two": 1.2605654062192133e-05,
+      "single": 0.00037609781419088023
+    },
+    "5": {
+      "restricted_two": 1.2605654049713507e-05,
+      "single": 0.0003760978136098405
+    },
+    "8": {
+      "restricted_two": 1.2605654049713508e-05,
+      "single": 0.0003760978136098393
+    }
+  },
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "schema": "FFBBP_D16_INDEPENDENT_GAUSS_JACOBI_SOURCE_FORMULAS_V1",
+  "uses_finite_quadrature_numerical_estimates_only": true
+}

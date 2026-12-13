@@ -1,0 +1,85 @@
+{
+  "epochs": [
+    {
+      "epoch": 0,
+      "pairs": [
+        {
+          "nominal": 0,
+          "reference": 0,
+          "sensor": "physical_probe",
+          "witness": 0
+        },
+        {
+          "nominal": 1,
+          "reference": 1,
+          "sensor": "physical_probe",
+          "witness": 1
+        },
+        {
+          "nominal": 0,
+          "reference": 0,
+          "sensor": "environment_probe",
+          "witness": 0
+        },
+        {
+          "nominal": 1,
+          "reference": 1,
+          "sensor": "environment_probe",
+          "witness": 1
+        }
+      ]
+    },
+    {
+      "epoch": 1,
+      "pairs": [
+        {
+          "nominal": 0,
+          "reference": 0,
+          "sensor": "physical_probe",
+          "witness": 0
+        },
+        {
+          "nominal": 1,
+          "reference": 1,
+          "sensor": "physical_probe",
+          "witness": 1
+        },
+        {
+          "nominal": 0,
+          "reference": 0,
+          "sensor": "environment_probe",
+          "witness": 0
+        },
+        {
+          "nominal": 1,
+          "reference": 1,
+          "sensor": "environment_probe",
+          "witness": 1
+        }
+      ]
+    }
+  ],
+  "max_leaves": 16,
+  "parameter_box": {
+    "reference_report_if_correct": [
+      "84/100",
+      "86/100"
+    ],
+    "reference_report_if_wrong": [
+      "24/100",
+      "26/100"
+    ],
+    "rho": [
+      "49/100",
+      "51/100"
+    ],
+    "witness_report_if_correct": [
+      "89/100",
+      "91/100"
+    ],
+    "witness_report_if_wrong": [
+      "19/100",
+      "21/100"
+    ]
+  }
+}

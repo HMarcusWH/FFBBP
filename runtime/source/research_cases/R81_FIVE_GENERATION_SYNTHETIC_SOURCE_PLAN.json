@@ -1,0 +1,12 @@
+{
+ "schema":"FFBBP_R81_FIVE_GENERATION_SOURCE_PLAN_V1",
+ "baseline_fixture":"R80_CASE_01_JOINT_GCO_TWO_H_MARKS.json",
+ "events":[
+   {"event_id":"r81-c-count-correction","slot":"E1_C","action":"CORRECT","payload":{"status":"ACTIVE","count":1}},
+   {"event_id":"r81-g-relational-correction","slot":"E1_G","action":"CORRECT","payload":{"status":"ACTIVE","marks":[0.18]}},
+   {"event_id":"r81-h-source-withdraw","slot":"E0_H1","action":"WITHDRAW","payload":null},
+   {"event_id":"r81-h-active-empty-return","slot":"E0_H1","action":"RETURN","payload":{"status":"ACTIVE","marks":[]}}
+ ],
+ "source_class":"SYNTHETIC_ONLY",
+ "programme_release":"DENY_FULL_RELEASE"
+}

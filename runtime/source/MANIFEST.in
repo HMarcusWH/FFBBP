@@ -1,0 +1,3 @@
+include wheel_build.py
+exclude tests/*
+global-exclude *.pyc

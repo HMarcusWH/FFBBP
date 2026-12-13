@@ -1,0 +1,74 @@
+{
+  "b060_exited": false,
+  "budget": {
+    "charged_draws": 2,
+    "composed_epsilon": "2 ln(2)",
+    "delta": 0,
+    "lost_reply_recovered": true,
+    "raw_inputs_or_draws_in_report": false,
+    "third_draw_refused": true
+  },
+  "ckks": "UNQUALIFIED_NO_EXECUTION",
+  "entity_count": {
+    "cap": 16,
+    "delta": 0,
+    "denominator": 196608,
+    "directed_atom_checks": 544,
+    "epsilon": "ln(2)",
+    "max_expected_absolute_noise_numerator": 261120,
+    "max_ratio": 2,
+    "mechanism": "FFBBP_CAPPED_ENTITY_COUNT_Q_HALF_V1",
+    "metric_target": "capped contributing-entity count"
+  },
+  "full_release_authorized": false,
+  "intake": {
+    "checkpoint_sha256": "353e6bb89c521b69929fe7a0641bc3943f23ff54bc3dbbb037d0d709fde25796",
+    "full_release_authorized": false,
+    "host_admitted": false,
+    "independence_established": false,
+    "programme": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+    "protected_evaluation_accepted": false,
+    "real_sources_authorized": false,
+    "requirements_sha256": "d373acc0eea0095b7c3256ad9aca9f168b11313ca597ed9e687209fdb25cc2ab",
+    "schema": "FFBBP_R97_REDACTED_INTAKE_V1",
+    "status": "BLOCKED_EXTERNAL_DEPENDENCIES",
+    "tracks": {
+      "custodians": {
+        "required_slots": 6,
+        "status": "NOT_SUPPLIED"
+      },
+      "host": {
+        "required_slots": 5,
+        "status": "NOT_SUPPLIED"
+      },
+      "publisher": {
+        "required_slots": 6,
+        "status": "NOT_SUPPLIED"
+      },
+      "science": {
+        "required_slots": 7,
+        "status": "NOT_SUPPLIED"
+      }
+    }
+  },
+  "paillier": {
+    "check": "keep shortlist and subsequent accesses private",
+    "checked_distance_values": 8,
+    "independent_review": false,
+    "query_replays_denied": 4,
+    "response_replays_denied": 4,
+    "scope": "one ephemeral local key, plaintext two-prototype bank, no key export",
+    "server_computation_authenticated": false,
+    "signs_recoverable_from_disclosed_top1": 4,
+    "synthetic_queries": 4
+  },
+  "preflight": {
+    "host_admitted": false,
+    "local_mount": "NO_VERIFIED_CGROUP2_MOUNT",
+    "off_host_custody_proven": false,
+    "r93_policy_sha256": "724397a7c138d814c45f2556f1d69458d8137b6b358f63ece9ceb6e82c5e7553",
+    "signer_threshold": 2,
+    "write_probe_performed": false
+  },
+  "schema": "FFBBP_LOCAL_PRIVACY_REVIEW_V1"
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "SOFT_ONLY",
+  "decision": "ABSTAIN_DIAGNOSTIC_ONLY",
+  "independent_of_D18_integral_module": true,
+  "not_a_continuous_W_error_certificate": true,
+  "quadrature_order_results": {
+    "2": 1.1238514977319075e-06,
+    "3": 1.1238521215676895e-06,
+    "4": 1.1238521208824456e-06
+  },
+  "schema": "FFBBP_D18_SOURCE_FREE_GAUSS_JACOBI_INITIAL_PAIR_EXTINCT_DIAGNOSTIC_V1"
+}

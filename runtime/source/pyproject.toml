@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ffbbp-runtime"
+version = "2.0.0.post2.dev52+build20261212"
+description = "FFBBP synthetic research reference runtime"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26", "scipy>=1.12", "cryptography>=42", "fastapi>=0.110",
+  "uvicorn>=0.27", "mpmath>=1.3", "sympy>=1.12", "jsonschema>=4",
+  "psutil>=5.9", "pillow>=10", "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+verify = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+ffbbp = "ffbbp.cli:main"
+ffbbp-journal = "ffbbp._commands.advance_runtime:main"
+
+[tool.setuptools]
+# Frozen legacy interfaces require sibling release/, tools/ and scripts/ paths.
+# These are explicit namespace entries without top-level __init__.py files.
+include-package-data = false
+packages = [
+  "ffbbp", "ffbbp_research_reference", "tools", "scripts", "release",
+  "ffbbp._commands", "ffbbp._assets.frozen", "ffbbp._assets.records",
+]
+
+[tool.setuptools.package-dir]
+"ffbbp._commands" = "scripts"
+"ffbbp._assets.frozen" = "frozen"
+"ffbbp._assets.records" = "runtime_fixtures"
+
+[tool.setuptools.cmdclass]
+build_py = "wheel_build.RuntimeBuild"
+
+[tool.setuptools.package-data]
+ffbbp = ["r90_native_contract.json"]
+"ffbbp._assets.frozen" = ["FFBBP_B16_JANOSSY_MPFR256_LOCAL_VERIFIED_2026-10-11.zip"]
+"ffbbp._assets.records" = ["science_r83_fixture.json", "R88_FROZEN_PROTOCOL.json"]
+release = [
+  "FULL_BACKLOG_CANONICAL.json", "P1_REFERENCE_PROFILE_REGISTRY.json",
+  "P1_C1_API_CONTRACT.json", "P1_C1_CAPABILITY_MATRIX.json",
+  "P1_C1_CAPABILITY_MATRIX_R91_V2.json", "P1_C2_PORTFOLIO_CONTRACT.json",
+  "P1_C4B_HOST_POLICY_V1.json", "P1_C4_LOCAL_HOST_PROFILE.json",
+  "P1_R92_AUTHENTICATED_SYNTHETIC_SERVICE_POLICY_V1.json",
+  "P1_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1.json",
+]

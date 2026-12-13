@@ -1,0 +1,55 @@
+{
+  "claim": "SOFT_ONLY",
+  "continuum_proof_not_derived_from_three_points": true,
+  "epochs": 2,
+  "full_history_T2_parity": 21,
+  "no_FFBBP_package_imports": true,
+  "nuisance_mode": "SHARED",
+  "precision_digits": 65,
+  "real_physical_source_calibration": false,
+  "realworld_E3G_transfer": false,
+  "samples": [
+    {
+      "family_likelihoods": {
+        "equiv_field": "3.8805228828083655685724653e-10",
+        "equiv_sensor": "3.8805228828083655685724653e-10",
+        "field_plus_interaction": "3.4205534448690949229705819e-10",
+        "independent": "5.1682927273129613636115827e-10",
+        "interaction_only": "2.1321580884946343448532422e-10",
+        "physical_field": "4.1989438084883986451764699e-10",
+        "sensor_nuisance": "7.9869426322524608116531227e-10"
+      },
+      "field_class_probability": "0.248451579438606130706670339241190834082",
+      "vector": "low"
+    },
+    {
+      "family_likelihoods": {
+        "equiv_field": "3.634494915116823298472454e-10",
+        "equiv_sensor": "3.634494915116823298472454e-10",
+        "field_plus_interaction": "3.2171847645943279487358062e-10",
+        "independent": "4.8578682408075943158427632e-10",
+        "interaction_only": "2.0149239831081341363085176e-10",
+        "physical_field": "3.9465254695537687311743345e-10",
+        "sensor_nuisance": "7.4680995364565839469670568e-10"
+      },
+      "field_class_probability": "0.2489682302362099696950047940665405059717",
+      "vector": "mid"
+    },
+    {
+      "family_likelihoods": {
+        "equiv_field": "3.352308334025246615619525e-10",
+        "equiv_sensor": "3.352308334025246615619525e-10",
+        "field_plus_interaction": "2.9800571100220025889589685e-10",
+        "independent": "4.4979340080112898601452677e-10",
+        "interaction_only": "1.8759020440573434702999148e-10",
+        "physical_field": "3.6531388105269241950454066e-10",
+        "sensor_nuisance": "6.8766168482819716787454558e-10"
+      },
+      "field_class_probability": "0.2494783243121164118283452684040060359795",
+      "vector": "high"
+    }
+  ],
+  "schema": "FFBBP_E7_S8_H_INDEPENDENT_SOURCE_MP65_V1",
+  "source_family_interval_containments": 21,
+  "source_posterior_interval_containments": 3
+}

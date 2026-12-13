@@ -1,0 +1,29 @@
+{
+  "B017_source_model_normalization_and_mathematical_likelihood_assumed": true,
+  "claim": "SOFT_ONLY",
+  "continuous_W_quadrature_error_conditional_posterior": false,
+  "decision": "ABSTAIN_NUMERIC_ONLY_NOT_CERTIFIED",
+  "epochs": 2,
+  "first_event_density_binary64": 0.12263029024899637,
+  "first_world_count": 1058,
+  "full_transition_arcs": 1153156,
+  "general_G_or_operational_mechanism_detection": false,
+  "joint_T2_event_density_binary64": 0.0015698908229420097,
+  "largest_T2_row": 1090,
+  "max_source_numeric_transition_row_mass_discrepancy": 2.220446049250313e-16,
+  "model_sha256": "cdc86bdf9b1bf449050088790c6f054f8a7be5d5113a3a8049f6eaf3952bddb6",
+  "no_path_pruning_or_partial_result": true,
+  "observations_sha256": "23fdc4240640fc8d626ee1533a9d7e0bf42d5c809f5993f80586e00ed66365e6",
+  "posterior_W_first_live_means_binary64": [
+    0.5021735358761965,
+    0.5574728914664012
+  ],
+  "posterior_field1_binary64": 0.4399693993013947,
+  "posterior_grouped_binary64": 0.11767139643671075,
+  "posterior_live_binary64": 0.9141336031008884,
+  "posterior_two_binary64": 0.3599541492307783,
+  "profile_sha256": "4058cc1eff6195b4766744fb9af5c590b21250f9a18cedfecee9d798dafeba32",
+  "q": 2,
+  "schema": "FFBBP_E7_E3G_D4_TWO_EPOCH_STREAMED_Q1_Q2_RESEARCH_V1",
+  "source_float_error_enclosure": false
+}
