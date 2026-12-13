@@ -1,0 +1,71 @@
+EEEEE...................                                                 [100%]
+==================================== ERRORS ====================================
+______________ ERROR at setup of test_producer_output_byte_replay ______________
+tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py
+_______________ ERROR at setup of test_independent_review_passed _______________
+tests/test_b017_native_beta_gamma_n17.py:17: in reviewed
+    def reviewed():return run(ROOT,CERT)
+                          ^^^^^^^^^^^^^^
+tools/verify_b017_n17_independent.py:124: in run
+    if review_n16(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 CDF not verified')
+       ^^^^^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py
+________ ERROR at setup of test_verified_certificates_have_typed_scope _________
+tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py
+____________ ERROR at setup of test_20_expected_scalar_cases_proved ____________
+tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py
+__________ ERROR at setup of test_source_poisson_bounded_three_values __________
+tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py
+=========================== short test summary info ============================
+ERROR tests/test_b017_native_beta_gamma_n17.py::test_producer_output_byte_replay
+ERROR tests/test_b017_native_beta_gamma_n17.py::test_independent_review_passed
+ERROR tests/test_b017_native_beta_gamma_n17.py::test_verified_certificates_have_typed_scope
+ERROR tests/test_b017_native_beta_gamma_n17.py::test_20_expected_scalar_cases_proved
+ERROR tests/test_b017_native_beta_gamma_n17.py::test_source_poisson_bounded_three_values
+19 passed, 5 errors in 0.56s

@@ -130,6 +130,7 @@ jobs:
           python3 examples/finite_evidence_checks.py
           python3 -I -B examples/residual_finite_checks.py
           python3 -I -B verification/extensions/check.py
+          python3 -I -B verification/diagnostics/check_dev56_partition.py
 
   lean:
     name: Lean bootstrap
@@ -173,6 +174,10 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
+      - name: Check the standalone conditional partition certificates
+        run: |
+          set -euo pipefail
+          python3 -I -B verification/diagnostics/check_dev56_partition.py --lean | tee partition56.log
       - name: Report fixed-event definition dependencies (diagnostic)
         run: |
           set -o pipefail
@@ -202,6 +207,10 @@ jobs:
         run: |
           set -o pipefail
           python3 -I -B verification/diagnostics/optimize51.py --lean | tee sampling51.json
+      - name: Rebuild the sampling candidate and compare downstream declarations
+        run: |
+          set -euo pipefail
+          lake env python3 -I -B verification/diagnostics/dev56_downstream.py | tee downstream56.json
       - name: Retain generated manifest and compiler output
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -211,6 +220,7 @@ jobs:
             lake-manifest.json
             lean-smoke.log
             lean-build.log
+            partition56.log
             int-primitive-audit.log
             fixed-event-primitive-audit.log
             environment-audit.log
@@ -219,5 +229,6 @@ jobs:
             integrated-extension-report.txt
             extensions.log
             sampling51.json
+            downstream56.json
           if-no-files-found: error
           retention-days: 30

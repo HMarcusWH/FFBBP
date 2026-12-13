@@ -1629,7 +1629,7 @@
     "source/tests/test_n28_independent_probe.py": "4e8d721af99805593b95d7a7c89cd910902b1817c789bda850fa8d30066c3d9f",
     "source/tests/test_n29_variable_hgco.py": "d16775a183ff30e3947db562e2317cebc8f7009016de1bc1ba378c8145aaf11d",
     "source/tests/test_n30_durable_replay.py": "bc52d3bdd7d9bd37ad240e59819029a3fbb9042b6435391e94046124b3a37f84",
-    "source/tests/test_n31_governed_worker.py": "0b782ebd69858b975ba7388445d3f011f45018b165d9abe1af423439f7caa126",
+    "source/tests/test_n31_governed_worker.py": "58b220ae94471caecd5594d0cf4ab9d7d1d09d6ce8e882a888f5421fe289c387",
     "source/tests/test_n32_local_boundary.py": "2896e583414ebb8d4b7750b5d1da790121a2c6242256de32c8d8524bbd57ee21",
     "source/tests/test_n33_namespace_broker.py": "0af48bfc63b50f288ade2409018ebd4e33f98770a9cb8d5673b942e2ca433fe2",
     "source/tests/test_n34_atomic_commit.py": "7b77ddb4fd93722051193e119884d8a3fa1a502b69355f6e952c17cde618ba81",

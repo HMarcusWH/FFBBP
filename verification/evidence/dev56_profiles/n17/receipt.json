@@ -1,0 +1,30 @@
+{
+  "files": {
+    "tests.test_b017_native_beta_gamma_n17.collection.json": "a6c9f4fca69ec479dc3e4f27c6cc6914297347c495a1e8ff7abe7cffb2cff08f",
+    "tests.test_b017_native_beta_gamma_n17.log": "c6a55d9c0e0800ef73229339cb99191ab0d398256dba0fd07fc7f154ca24fd58",
+    "tests.test_b017_native_beta_gamma_n17.xml": "ce6eb10f8be95ddf271aeefa03e1ddbc64d0f448ab146959897f5ea3ef960290"
+  },
+  "module": "tests/test_b017_native_beta_gamma_n17.py",
+  "profile": {
+    "AVX512_SKX": true,
+    "libc": "glibc 2.41",
+    "machine": "x86_64",
+    "mpfr": "4.2.2",
+    "numpy": "2.3.5",
+    "openblas": {
+      "numpy": "SkylakeX",
+      "scipy": "SkylakeX"
+    },
+    "pytest": "9.0.2",
+    "python": "3.13.5",
+    "scipy": "1.17.0"
+  },
+  "returncode": 1,
+  "runner_sha256": "6dfc9df904bbdafce8fa1fad28c036ba4266dff7d876206f1e3c61af7e74d2b8",
+  "source_inventory_sha256": "cf02ebd5177b86277ca54ad7b6cd33a23d0d3f5b47e87ca74254d92d04da6416",
+  "source_unchanged": true,
+  "sweep_sha256": "c8d54c327fcc5ffb8d1136052391b735219410da0e477a531155a1f587ac896b",
+  "timed_out": false,
+  "u08b_installed_file_comparison": null,
+  "warnings_as_errors": true
+}

@@ -1,0 +1,44 @@
+{
+  "dev54_source_sha256": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c",
+  "host_qualified": false,
+  "modules": {
+    "n17": {
+      "counts": {
+        "error": 5,
+        "passed": 19
+      },
+      "owner_blocked_sha256": [
+        "bc71bcc4fd680a898315fbc5467c4b6f57ec6954d75ddeee42aacd21c1eef7c7"
+      ],
+      "passed_sha256": [],
+      "receipt_sha256": "f43a59f7393246aa6015dc7b3483ae82e42fc019afc90b9ac16069d5714a44cb"
+    },
+    "u06": {
+      "counts": {
+        "passed": 23
+      },
+      "owner_blocked_sha256": [],
+      "passed_sha256": [
+        "3502c279961bf7cdb87849c3a622adca017efa9c2133c39cbc9d0b44e6fdca4e",
+        "bf14665b05423138d1be971e698304e891cd7da5d719c1137ddd24878e78cc9d"
+      ],
+      "receipt_sha256": "4cb8d4be82fc2c1bcc14033c9dc75b87f89bd3fcfc39869e6fc60649e113fe32"
+    }
+  },
+  "owner_blocked_sha256": [
+    "bc71bcc4fd680a898315fbc5467c4b6f57ec6954d75ddeee42aacd21c1eef7c7"
+  ],
+  "passed_sha256": [
+    "3502c279961bf7cdb87849c3a622adca017efa9c2133c39cbc9d0b44e6fdca4e",
+    "bf14665b05423138d1be971e698304e891cd7da5d719c1137ddd24878e78cc9d"
+  ],
+  "release_authorized": false,
+  "remaining_profile_counts": {
+    "BYTETRACK_PROCESS_PROFILE": 38,
+    "HOST_QUALIFICATION": 10,
+    "TORCH_PROFILE": 14
+  },
+  "schema": "FFBBP_DEV56_PROFILE_REPLAY_V1",
+  "source_inventory_sha256": "cf02ebd5177b86277ca54ad7b6cd33a23d0d3f5b47e87ca74254d92d04da6416",
+  "sweep_ledger_sha256": "016a17a390f8e492ac3dfc02740ab8a2124d020eb076a4823f43d14471995f18"
+}

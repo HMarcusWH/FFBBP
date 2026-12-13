@@ -52,6 +52,12 @@ jobs:
           python -I -B runtime/tests/test_dev54_finite_bounds.py -v
           python -I -B verification/diagnostics/test_dev54_math_replay.py -v
           python -I -B verification/diagnostics/test_dev55_closeout.py -v
+          python -I -B verification/diagnostics/test_dev56_bounds.py -v
+          python -I -B verification/diagnostics/dev56_quadrature.py > "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
+          cat "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
+          python -I -B verification/diagnostics/test_dev56_profiles.py -v
+          python -I -B verification/diagnostics/test_dev56_reconcile.py -v
+          python -I -B verification/diagnostics/dev56_reconcile.py --check
           python -I -B verification/diagnostics/dev54_math.py --check verification/evidence/DEV54_MATH.json
           python -I -B verification/diagnostics/dev54_math_recover_shards.py
       - name: Check publication and evidence controls
@@ -62,6 +68,8 @@ jobs:
           python -I -B verification/diagnostics/test_dev54_distribution.py -v
           GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
             python -I -B verification/diagnostics/dev54_programme.py
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
+            python -I -B verification/diagnostics/dev56_owner.py --check
           python -I -B verification/diagnostics/dev54_regression.py > "$RUNNER_TEMP/dev54-engineering/source-census.json"
           python -I -B verification/diagnostics/dev54_custody.py --out "$RUNNER_TEMP/dev54-engineering/custody40"
       - name: Rebuild wheels and source archives through independent routes
@@ -86,7 +94,7 @@ jobs:
           python -I -B runtime/ffbbp_build.py check
       - name: Require every completed evidence record
         run: |
-          for record in distribution/build-check.json distribution/source-files.json sbom/sbom.cdx.json sbom/schema-validation.json sbom/dependency-files.json installed-wheel/wheel-smoke.json source-census.json custody40/report.json custody40/tests.xml; do
+          for record in quadrature56.txt distribution/build-check.json distribution/source-files.json sbom/sbom.cdx.json sbom/schema-validation.json sbom/dependency-files.json installed-wheel/wheel-smoke.json source-census.json custody40/report.json custody40/tests.xml; do
             test -s "$RUNNER_TEMP/dev54-engineering/$record"
           done
       - name: Preserve distribution evidence
@@ -131,10 +139,12 @@ jobs:
             runtime/source/tests/test_u06b_u05_native_bridge.py \
             runtime/source/tests/test_u06c_multiepoch_proposals.py \
             --junitxml="$RUNNER_TEMP/dev54-native/native-tests.xml"
+          python -I -B verification/diagnostics/dev56_profiles.py --u06 --out "$RUNNER_TEMP/dev54-native/u06"
           python -I -B verification/diagnostics/dev54_backends.py --out "$RUNNER_TEMP/dev54-native/native-backends.json"
           python -I -B runtime/ffbbp_build.py check
       - name: Require the native tests and numerical receipt
         run: |
+          test -s "$RUNNER_TEMP/dev54-native/u06/receipt.json"
           test -s "$RUNNER_TEMP/dev54-native/native-tests.xml"
           test -s "$RUNNER_TEMP/dev54-native/native-backends.json"
       - name: Preserve optional profile evidence

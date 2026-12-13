@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="5" failures="0" skipped="0" tests="24" time="0.562" timestamp="2026-12-13T21:21:23.813697+01:00" hostname="80207a975d13"><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_producer_output_byte_replay" time="0.001"><error message="failed on setup with &quot;ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py&quot;">tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py</error></testcase><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_independent_review_passed" time="0.002"><error message="failed on setup with &quot;ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py&quot;">tests/test_b017_native_beta_gamma_n17.py:17: in reviewed
+    def reviewed():return run(ROOT,CERT)
+                          ^^^^^^^^^^^^^^
+tools/verify_b017_n17_independent.py:124: in run
+    if review_n16(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 CDF not verified')
+       ^^^^^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py</error></testcase><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_verified_certificates_have_typed_scope" time="0.000"><error message="failed on setup with &quot;ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py&quot;">tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py</error></testcase><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_20_expected_scalar_cases_proved" time="0.000"><error message="failed on setup with &quot;ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py&quot;">tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py</error></testcase><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_source_poisson_bounded_three_values" time="0.000"><error message="failed on setup with &quot;ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py&quot;">tests/test_b017_native_beta_gamma_n17.py:14: in proof
+    def proof():return produce(ROOT)
+                       ^^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:154: in produce
+    root=Path(root);m,n16=freeze(root)
+                          ^^^^^^^^^^^^
+ffbbp/b017_native_beta_gamma_n17.py:65: in freeze
+    if review(root,n16)['result']!='PASS_SCOPED_ONLY':raise Refusal('N16 independent source-CDF proof invalid')
+       ^^^^^^^^^^^^^^^^
+tools/verify_b017_n16_independent.py:44: in review
+    raise Refusal('N16 independent original-source lock mismatch '+name)
+E   ffbbp.common.Refusal: N16 independent original-source lock mismatch ffbbp/common.py</error></testcase><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_direct_MPFR_and_rational_beta_overlap" time="0.003" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_direct_MPFR_and_rational_poisson_overlap" time="0.007" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_rational_log_exact_one" time="0.001" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_rational_log2_strict_enclosure" time="0.000" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_rational_beta_shape_22_special_case" time="0.005" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad0]" time="0.002" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad1]" time="0.001" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad2]" time="0.001" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad3]" time="0.001" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad4]" time="0.003" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad5]" time="0.002" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad6]" time="0.001" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_mutation_fails_closed[bad7]" time="0.001" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_tampered_math_or_source_refused[missing_beta]" time="0.002" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_tampered_math_or_source_refused[corrupt_source_beta]" time="0.002" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_tampered_math_or_source_refused[corrupt_poisson_rate]" time="0.002" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_tampered_math_or_source_refused[source_lock]" time="0.002" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_reject_duplicate_or_noncanonical_json" time="0.001" /><testcase classname="tests.test_b017_native_beta_gamma_n17" name="test_refuse_unproved_domain" time="0.000" /></testsuite></testsuites>
