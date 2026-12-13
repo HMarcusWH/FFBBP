@@ -13,7 +13,7 @@ python3 -I -B runtime/ffbbp_build.py check
 python3 -I -B runtime/evidence/r8/check.py
 ```
 
-[Runtime checks on GitHub](https://github.com/HMarcusWH/FFBBP/actions/workflows/runtime.yml) exercise 192 focused tests, synthetic replay, 25 repair checks, the 695-case expanded selection and [18 strict numerical cases](ci18/README.md). Consult the run for the commit being reviewed. The [historical snapshot](runtime/evidence/r8/README.md) preserves the two R6 source mismatches, the separate results on the original R93 source and the 18 cases pending at capture time.
+[Runtime checks on GitHub](https://github.com/HMarcusWH/FFBBP/actions/workflows/runtime.yml) exercise 192 focused tests, synthetic replay, 28 repair checks, the 695-case expanded selection and [18 strict numerical cases](ci18/README.md). Consult the run for the commit being reviewed. The [historical snapshot](runtime/evidence/r8/README.md) preserves the two R6 source mismatches, the separate results on the original R93 source and the 18 cases pending at capture time.
 
 The [PR #56 verification record](verification/PR56_RUNTIME.md) identifies the tested revisions, the fresh two-backend precision calculation and the evidence needed to close each numerical case. The [research status](RESEARCH_STATUS.md) separates these results from scientific qualification.
 

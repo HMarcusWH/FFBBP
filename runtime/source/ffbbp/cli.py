@@ -40,6 +40,29 @@ def _require_empty_output(out):
         raise Refusal('--out must be a new or empty directory')
 
 
+def _publish_in_cwd(stage, out):
+    """Keep the caller's working directory attached and publish run.json last."""
+    _require_empty_output(out)
+    # Every run claims the same first file. Hard links expose complete files
+    # without overwriting a destination another process has already claimed.
+    names = sorted(p.name for p in stage.iterdir()
+                   if p.name not in ('posterior.json', 'run.json'))
+    published = []
+    try:
+        for name in ('posterior.json', *names, 'run.json'):
+            os.link(stage / name, out / name)
+            published.append(name)
+    except BaseException:
+        for name in reversed(published):
+            target = out / name
+            try:
+                if target.samefile(stage / name):
+                    target.unlink()
+            except FileNotFoundError:
+                pass
+        raise
+
+
 def save_run(out, run, *, demo=None):
     """Publish all inputs and results together, after successful analysis."""
     from .common import write_json
@@ -48,6 +71,7 @@ def save_run(out, run, *, demo=None):
     _require_empty_output(out)
     summary = json.dumps({'output': str(out), 'status': run['result']['status'],
                           'decision': run['decision']['status'], 'log_evidence': run['result']['log_evidence']})
+    out = out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=out.parent, prefix='.ffbbp-run-') as temp:
         stage = Path(temp)
@@ -65,7 +89,9 @@ def save_run(out, run, *, demo=None):
         write_json(stage / 'run.json', metadata)
         # A same-filesystem directory rename cannot overwrite a nonempty run.
         # Windows requires removing an existing empty directory first.
-        if os.name == 'nt' and out.is_dir():
+        if out.exists() and out.samefile('.'):
+            _publish_in_cwd(stage, out)
+        elif os.name == 'nt' and out.is_dir():
             out.rmdir()
             try:
                 stage.rename(out)

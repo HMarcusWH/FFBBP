@@ -1,7 +1,8 @@
 """CLI regression checks for the public runtime, separate from the frozen test sets."""
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import chdir, redirect_stderr, redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -64,6 +65,54 @@ class CliOutputs(unittest.TestCase):
                 for name in ("posterior.json", "decision.json", "checkpoint.json"):
                     self.assertEqual((demo / name).read_bytes(), (replay / name).read_bytes())
                 self.assertEqual(set(parent.iterdir()), {demo, replay})
+
+    def test_demo_and_infer_preserve_working_directory(self):
+        demo, replay = self.work / "demo", self.work / "infer"
+        for target, args in ((demo, DEMO), (replay, replay_from(demo))):
+            target.mkdir()
+            before = target.stat()
+            with chdir(target):
+                summary = self.invoke(*args, *FINITE, out=".")
+                self.assertEqual(summary["output"], ".")
+                self.assertEqual(Path.cwd(), target.resolve())
+                self.assertTrue(os.path.samestat(before, Path(".").stat()))
+                saved = snapshot(Path("."))
+                self.assertEqual(set(saved), RESULTS | {"checkpoint.json"} |
+                                 (INPUTS if target == demo else set()))
+                self.invoke(*args, *FINITE, out=".", refuse=True)
+                self.assertEqual(snapshot(Path(".")), saved)
+        for name in ("posterior.json", "decision.json", "checkpoint.json"):
+            self.assertEqual((demo / name).read_bytes(), (replay / name).read_bytes())
+        self.assertEqual(set(self.work.iterdir()), {demo, replay})
+
+    def test_absolute_cwd_publication_preserves_competing_file_and_rolls_back(self):
+        target = self.work / "working"
+        target.mkdir()
+        link = os.link
+        calls = []
+
+        def conflict_at_commit(source, destination):
+            calls.append(destination.name)
+            if destination.name == "run.json":
+                self.assertEqual(set(snapshot(target)), INPUTS | {"posterior.json", "decision.json", "checkpoint.json"})
+                destination.write_bytes(b"claimed")
+            link(source, destination)
+
+        with chdir(target), patch.object(os, "link", conflict_at_commit):
+            self.invoke(*DEMO, *FINITE, out=target, refuse=True)
+            self.assertEqual(Path.cwd(), target.resolve())
+            self.assertEqual(snapshot(Path(".")), {"run.json": b"claimed"})
+        self.assertEqual((calls[0], calls[-1]), ("posterior.json", "run.json"))
+        self.assertEqual(list(self.work.iterdir()), [target])
+
+    def test_symlink_to_an_empty_working_directory_is_refused(self):
+        target, alias = self.work / "working", self.work / "alias"
+        target.mkdir()
+        alias.symlink_to(target, target_is_directory=True)
+        with chdir(target):
+            self.invoke(*DEMO, *FINITE, out=alias, refuse=True)
+        self.assertTrue(alias.is_symlink())
+        self.assertEqual(snapshot(target), {})
 
     def test_nonempty_refused_before_simulation_or_reading_inputs(self):
         out = self.work / "run"

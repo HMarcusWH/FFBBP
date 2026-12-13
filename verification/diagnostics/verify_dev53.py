@@ -20,7 +20,7 @@ def regressions():
     sys.path.insert(0, str(HERE))
     suite = unittest.TestSuite()
     for name, minimum in [('test_owner_repairs', 9), ('test_probability_edges', 7),
-                          ('test_cli_outputs', 9)]:
+                          ('test_cli_outputs', 12)]:
         tests = unittest.defaultTestLoader.loadTestsFromName(name)
         if tests.countTestCases() < minimum:
             raise ValueError('incomplete regression selection ' + name)

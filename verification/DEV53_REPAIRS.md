@@ -10,7 +10,7 @@ The baseline is [cfbc8f1](https://github.com/HMarcusWH/FFBBP/commit/cfbc8f1d97af
 | H2 · Narrow Student-t intervals | Integrate the local density with two Gauss–Legendre nodes on short intervals. Keep the existing survival or CDF difference on wider intervals. | Student-t₅ and Cauchy laws, both sides of the mode and the 80-digit reference |
 | H3 · Cox moments | Check all principal minors of the represented input and output covariance matrices exactly with rational arithmetic. Dimension is limited to three. | Invalid scalar, asymmetric and indefinite matrices, singular inputs and zero effort |
 | H4 · Weight overflow | Scale by the maximum before a potentially overflowing sum and verify the returned mass. | Equal and unequal large weights, subnormal, invalid and multidimensional inputs |
-| H5 · Mixed CLI runs | Require new or empty destinations and publish the staged directory after computation succeeds. | Reuse, refusal, interrupted writes, optional files and a concurrent nonempty destination |
+| H5 · Mixed CLI runs | Require new or empty destinations. Preserve the working directory for `--out .` and link `run.json` last. Publish other runs by directory rename. | Both commands in an empty working directory, reuse, symlink refusal, interrupted writes, optional files and concurrent publication |
 | M1 · Theorem changes | Skip local let assignments when locating the proof boundary. Treat ambiguous spans conservatively. | Seven strict and two analytical proposition edits, proof edits and a local match |
 | M2 · Revision identity | Check the proposed model digest before computing or committing an in-memory correction. | Reject exposure 1 in place of 1.0 with no state change and allow an ordinary revision |
 | M3 · Recovery | Initialize a neutral staging branch before fetching the two trusted bundle tips. | Restore with both `accepted` and `analytical` as the Git default |
@@ -41,7 +41,7 @@ The [historical replay](diagnostics/replay_dev52.py) reads the exact prior runti
 | Selection | Result |
 | --- | --- |
 | Public runtime | 192 passes across 19 modules, plus 13 runner and eight entry point controls |
-| Repair checks | 25 passes across three new modules |
+| Repair checks | 28 passes across three new modules |
 | Expanded pytest run | 695 passes, zero skips and all 695 original identity hashes matched |
 | Fresh B16 | Each of MPFR 256 and Decimal 48 recomputed 5,832 cells. The saved output matched the frozen fresh record byte for byte. The historical B15 failure remains. |
 | Distribution | The direct wheel and the wheel built through a source distribution had 408 identical members. Installed demo and inference agreed, reuse preserved all prior files, and the installed journal matched the checkout. |

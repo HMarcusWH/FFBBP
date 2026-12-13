@@ -1,7 +1,7 @@
 {
   "scope": "Local synthetic research checks",
   "baseline": "cfbc8f1d97afbcebbee5d27aaf399d2922f793f0",
-  "source_sha256": "9d5166b55849a50132ee67e001dd10c7f8f1bbf01f0ace0d6d7448e7273c51b6",
+  "source_sha256": "e18a6b1804206c814f979662e484d12fd6a78ea6919daead36d6cb963b57f9d1",
   "profile": {
     "float64": {
       "exp": "AVX2",
@@ -22,7 +22,7 @@
   "test": {
     "scope": "public research subset",
     "package_files": 1788,
-    "manifest_sha256": "eddb8c0f8162f888679e3135d30195249c1c5a47430e273fdaf1fd42bd99e453",
+    "manifest_sha256": "c7d861474815628ab15a41666aeb4f5d4e13b66b4faedd0fb2325bb1e9b9aa86",
     "release_authorized": false,
     "modules": [
       "adaptive",
@@ -50,7 +50,7 @@
   "replay": {
     "scope": "public research subset",
     "package_files": 1788,
-    "manifest_sha256": "eddb8c0f8162f888679e3135d30195249c1c5a47430e273fdaf1fd42bd99e453",
+    "manifest_sha256": "c7d861474815628ab15a41666aeb4f5d4e13b66b4faedd0fb2325bb1e9b9aa86",
     "release_authorized": false,
     "recomputed": [
       "hermite",
@@ -87,7 +87,7 @@
   "privacy": {
     "scope": "public research subset",
     "package_files": 1788,
-    "manifest_sha256": "eddb8c0f8162f888679e3135d30195249c1c5a47430e273fdaf1fd42bd99e453",
+    "manifest_sha256": "c7d861474815628ab15a41666aeb4f5d4e13b66b4faedd0fb2325bb1e9b9aa86",
     "release_authorized": false,
     "observed_mount": "NO_VERIFIED_CGROUP2_MOUNT",
     "recorded_mount": "NO_VERIFIED_CGROUP2_MOUNT",
@@ -113,7 +113,7 @@
     "automatic_migration": false,
     "release_authorized": false
   },
-  "repair_test_count": 25,
+  "repair_test_count": 28,
   "extended": {
     "passed": 695,
     "skipped": 0,
@@ -147,9 +147,11 @@
   "fresh_precision_sha256": "e5c0e2959f63e0eb71fbcbc8649bd87c8301403e484d610c4cde7f39fe5af2a9",
   "wheel": {
     "name": "ffbbp_runtime-2.0.0.post2.dev53+build20261213-py3-none-any.whl",
-    "sha256": "1a168eee257537cc8d718450040d6a03e329c5043a12e5cfbe302ae15f75fd00",
+    "sha256": "9ed16579219d3d85fe720eda5f45b47224d83746e3a33d7dd3a10792fc2ecf65",
     "sdist_matching_members": 408,
-    "installed_journal_match": true
+    "installed_journal_match": true,
+    "empty_cwd_demo_and_inference_match": true,
+    "reuse_preserved_previous_run": true
   },
   "proof_tools": {
     "verifier": 33,
