@@ -2,7 +2,7 @@
 BB=/bin/busybox
 export PATH=/usr/bin:/usr/sbin:/bin:/sbin
 # A setup failure powers the guest off without a completion marker.
-trap '/bin/busybox poweroff -f' EXIT
+trap '/bin/busybox sleep 1; /bin/busybox poweroff -f' EXIT
 set -eu
 $BB mount -t devtmpfs devtmpfs /dev
 $BB mount -t proc proc /proc
@@ -27,5 +27,8 @@ if test -s /tmp/tests.xml; then
     $BB base64 /tmp/tests.xml
     echo "END strict tests.xml"
     echo FINISHED
+    # A completed write only queues bytes. Power-off can otherwise interleave
+    # the kernel's final line with XML that is still in the serial driver.
+    /usr/bin/python3 -I -B -S -c 'import termios; termios.tcdrain(1)'
 fi
 exit "$status"

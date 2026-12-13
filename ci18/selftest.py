@@ -126,6 +126,21 @@ class ReaderControls(unittest.TestCase):
         with self.assertRaisesRegex(v.VerificationError, 'group a: missing boot.exit'):
             v.verify('a', folder, True)
 
+    def test_power_down_in_payload_after_success(self):
+        # The original hosted run had status 0 and normal ACPI shutdown, but
+        # the final kernel message split the queued base64 before FINISHED.
+        folder = self.simulate('c')
+        serial = folder / 'serial.log'
+        start = b'START strict tests.xml\r\n'
+        before, payload = serial.read_bytes().split(start)
+        self.assertIn(b'STATUS strict 0', before)
+        serial.write_bytes(before + start + payload[:100] +
+                           b'[   30.043345] reboot: Power down\r\nIi')
+        with self.assertRaisesRegex(v.VerificationError, 'guest power down'):
+            v.verify('c', folder, True)
+        self.assertFalse((folder / 'tests.xml').exists())
+        self.assertFalse((folder / 'result.json').exists())
+
     def test_cli_diagnostic(self):
         folder = self.simulate('c')
         serial = folder / 'serial.log'

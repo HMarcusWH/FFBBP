@@ -44,6 +44,8 @@ For `verify.py --group` and `--all`, exit 0 means all selected tests passed. Exi
 
 The non-root container starts one Bochs process with a read-only boot CD and no guest host shares. Only the guest runs its own init process as root. The runner clears inherited environment variables before guest assembly. It emits progress counters to CI and keeps the raw records in the output mount. These records may contain test names, tracebacks and input values. Keep them within the intended visibility of the test bundle.
 
+After sending the XML and final marker, the guest waits for the serial driver to drain before powering off. A successful pytest status followed by truncated data is an incomplete run. Never splice the kernel line out of the payload or infer missing bytes. The original raw stream and a fresh run are both needed to diagnose and recheck that failure.
+
 - `build.json` records source and selector digests, the exact identities, kernel, CD and readback inventory. The packer compares all archive members, their modes and device numbers to the boot image.
 - `serial.log`, `console.log`, `shutdown.log`, `boot.exit` and `bochsrc` preserve the evidence used to check completion. Debian Bochs 3.0 exits with code 1 on normal ACPI soft power-off. A code of 1 alone never passes verification. The checker also requires the exact console and ACPI shutdown records, guest power-down, test status, profile and XML.
 - `tests.xml` contains the unmodified decoded JUnit payload. `result.json` records outcomes and evidence hashes. The verifier regenerates both from the raw records and compares their bytes. The aggregate check rejects mixed source trees, extra or missing test identities, or inconsistent groups.
