@@ -21,14 +21,19 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
-      - run: |
+      - name: Check inventory, programme and negative controls
+        run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
           python3 -I -B runtime/ffbbp_build.py check
           python3 -I -B runtime/ffbbp_build.py status
           python3 -I -B runtime/evidence/r8/check.py
           python3 -I -B ci18/selftest.py
+          python3 -I -B verification/diagnostics/test_runtime_public.py -v
           status=0
-          python3 -I -B runtime/ffbbp_build.py require-release || status=$?
+          denial=$(python3 -I -B runtime/ffbbp_build.py require-release 2>&1) || status=$?
+          printf '%s\n' "$denial"
           test "$status" -eq 2
+          [[ "$denial" == DENY_FULL_RELEASE.* ]]
 
   public:
     name: 192 research tests and synthetic replay
@@ -74,6 +79,7 @@ jobs:
           persist-credentials: false
       - name: Check source inventory and build the pinned guest tools
         run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
           python3 -I -B runtime/ffbbp_build.py check
           docker build --platform linux/amd64 -t ffbbp-ci18 ci18
       - name: Run the original tests in an offline guest
@@ -112,6 +118,7 @@ jobs:
           path: ${{ runner.temp }}/joined
       - name: Reconstruct receipts from the raw records
         run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
           python3 -I -B runtime/ffbbp_build.py check
           python3 -I -B ci18/verify.py --all "$RUNNER_TEMP/joined" --source runtime/source
           test "${{ needs.strict.result }}" = success

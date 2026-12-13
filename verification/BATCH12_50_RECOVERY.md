@@ -17,7 +17,9 @@ python3 -I -B verification/diagnostics/archive49.py preserve "$work/record" --ar
 python3 -I -B verification/diagnostics/archive49.py restore "$work/record" "$reviewed_commit" "$work/proofs"
 ```
 
-Preserve the record directory and the full trusted commit ID separately. The bundle contains only two named public tips and their ancestors. The ZIP files are copied unchanged under `ci/`. The restoration runs Git integrity checks, verifies the exact two tips, checks for a standalone repository, executes the pinned example suites and rechecks the compiler evidence. It requires no network or Lean installation. The restored checkout is detached and has no remote. Run tests only for a trusted checkout and trusted commit selected independently of the payload.
+Preserve the record directory and the full trusted commit ID separately. The bundle contains both named public tips and their full histories. When the selected revision includes the public runtime, the bundle includes it too. The recovery checks cover the mathematics. Use the [runtime guide](../runtime/README.md) to verify that part of the checkout separately.
+
+The ZIP files are copied unchanged under `ci/`. Restoration runs Git integrity checks, verifies both tips, checks for a standalone repository, executes the pinned example suites and rechecks the compiler evidence. It requires no network or Lean installation. The restored checkout is detached and has no remote. Run tests only for a trusted checkout and trusted commit selected independently of the payload.
 
 Restoration recovers the committed verification program, so uncommitted changes are outside its scope. The inventory includes SHA-256 values for the bundle and the six files. Git pack compression may change the bundle hash even if the commits are identical. A trusted bundle checksum detects such changes in an archived copy.
 

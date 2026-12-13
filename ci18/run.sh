@@ -75,8 +75,23 @@ reader=$!
 while kill -0 "$job" 2>/dev/null; do
     stamp=$(date -u '+%FT%TZ')
     count=0
-    if [[ -f "$OUT/serial.log" ]]; then count=$(wc -c < "$OUT/serial.log"); fi
-    echo "$stamp group $GROUP serial bytes $count" | tee -a "$OUT/progress.log"
+    phase=boot
+    if [[ -f "$OUT/serial.log" ]]; then
+        count=$(wc -c < "$OUT/serial.log")
+        # panic=0 leaves a failed kernel halted for the full emulator timeout.
+        # Only act on the terminal kernel marker before the guest starts pytest.
+        if grep -q '^STATUS strict ' "$OUT/serial.log"; then
+            phase=shutdown
+        elif grep -q '^ARITHMETIC ' "$OUT/serial.log"; then
+            phase=pytest
+        elif grep -q '^START STRICT' "$OUT/serial.log"; then
+            phase=imports
+        elif grep -qE '^\[ *[0-9]+\.[0-9]+\] ---\[ end Kernel panic - not syncing:' "$OUT/serial.log"; then
+            echo "Group $GROUP halted during kernel boot before pytest" >&2
+            exit 2
+        fi
+    fi
+    echo "$stamp group $GROUP phase $phase serial bytes $count" | tee -a "$OUT/progress.log"
     ps -C bochs-bin -o pid,stat,rss,pcpu,time,etime,wchan >> "$OUT/progress.log" || true
     sleep 30
 done
@@ -84,6 +99,7 @@ rc=0
 wait "$job" || rc=$?
 job=
 echo "$rc" > "$OUT/boot.exit"
+echo "Group $GROUP Bochs exit $rc. Verifying shutdown and guest results."
 kill "$reader" 2>/dev/null || true
 wait "$reader" 2>/dev/null || true
 reader=

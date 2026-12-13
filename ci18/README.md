@@ -12,11 +12,12 @@ The selector order comes from the strict list in [plan.json](plan.json). Its dig
 
 ## Run on a Linux x86-64 runner
 
-These commands start from the parent of `ci18` on a Docker-equipped runner such as `ubuntu-latest`. Use a normal user whose UID can read the source and write the output. The Docker build context contains the runner alone. It uses Debian trixie, verifies the nine Debian payloads against [debian.sha256](debian.sha256), and verifies the eight Python wheels against [requirements.txt](requirements.txt). The archive URLs cover both ordinary Debian mirrors and the December 2026 snapshot. The build stops if no mirror supplies the recorded bytes.
+These commands start from the parent of `ci18` on a Docker-equipped runner such as `ubuntu-latest`. Use a normal user whose UID can read the source and write the output. The Docker build context contains the runner alone. It uses Debian trixie, verifies the nine Debian payloads against [debian.sha256](debian.sha256), and verifies the eight Python wheels against [requirements.txt](requirements.txt). The installer tries the live Debian mirror and the 11 December 2026 snapshot. For the kernel it also tries the live Debian security archive and its snapshot from the same date. The build stops if no mirror supplies the recorded bytes.
 
 ```bash
 set -euo pipefail
 python3 -I -B runtime/ffbbp_build.py check
+python3 -I -B runtime/evidence/r8/check.py
 export SOURCE="$(realpath runtime/source)"
 receipts="$(mktemp -d)"
 python3 -I -B ci18/selftest.py
@@ -33,7 +34,11 @@ done
 python3 -I -B ci18/verify.py --all "$receipts" --source "$SOURCE"
 ```
 
-For GitHub Actions use one matrix job per group with `fail-fast: false`. Use the same source bundle and commit for every job. Keep each group in an empty, separate directory. Allow up to 350 minutes per job. The emulator timeout is 300 minutes. Save each receipt directory even after a failure. Download the three directories as `a/`, `b/` and `c/` under one parent and run the aggregate verifier against that parent. The host checks use only the Python standard library. The parser self-tests use temporary simulated records and never execute project code.
+For GitHub Actions use one matrix job per group with `fail-fast: false`. Use the same source bundle and commit for every job. Keep each group in an empty, separate directory. Allow up to 350 minutes per job. The emulator timeout is 300 minutes. Save each receipt directory even after a failure. Download the three directories as `a/`, `b/` and `c/` under one parent and run the aggregate verifier against that parent.
+
+The host checks use only the Python standard library. The offline self-tests compare the exact selector digests with the 18 pending rows in the [R8 snapshot](../runtime/evidence/r8/README.md) in order. They also simulate package downloads and guest receipts. They do not run the numerical tests.
+
+For `verify.py --group` and `--all`, exit 0 means all selected tests passed. Exit 1 means the receipt contains a failure, error or skip. Exit 2 means verification could not establish a consistent result. For a missing or rejected receipt, start with the named group and check its build, boot and serial records.
 
 ## Evidence and limits
 

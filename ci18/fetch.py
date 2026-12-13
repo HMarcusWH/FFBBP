@@ -15,7 +15,9 @@ SOURCES = {
     'busybox-static': 'busybox', 'vgabios': 'vgabios',
     'linux-image-6.12.117+deb13-cloud-amd64': 'linux-signed-amd64',
 }
-ARCHIVE = 'https://snapshot.debian.org/archive/debian/20261211T020000Z/'
+SNAPSHOT = '20261211T020000Z'
+ARCHIVE = f'https://snapshot.debian.org/archive/debian/{SNAPSHOT}/'
+SECURITY_ARCHIVE = f'https://snapshot.debian.org/archive/debian-security/{SNAPSHOT}/'
 
 
 def obtain(path, digest):
@@ -25,8 +27,9 @@ def obtain(path, digest):
     piece = f'pool/main/{source[0]}/{source}/{filename}'
     mirrors = ['https://deb.debian.org/debian/' + piece, ARCHIVE + piece]
     if source == 'linux-signed-amd64':
-        mirrors += ['https://security.debian.org/debian-security/' +
-                    piece.replace('pool/main/', 'pool/updates/main/')]
+        security_piece = piece.replace('pool/main/', 'pool/updates/main/')
+        mirrors += ['https://security.debian.org/debian-security/' + security_piece,
+                    SECURITY_ARCHIVE + security_piece]
     for attempt in range(3):
         for url in mirrors:
             try:

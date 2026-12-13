@@ -1,14 +1,53 @@
-"""Ephemeral parser controls only. Does not launch a guest or import project code."""
+"""Offline runner controls. Does not launch a guest or import solver code."""
 import base64
+import contextlib
+import csv
+import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fetch
 import verify as v
+
+
+class InputControls(unittest.TestCase):
+    def test_r8_pending_identities(self):
+        # R8 display names replace parameters with one-based ordinals. Compare
+        # the underlying identity digests, including the original parameters.
+        snapshot = v.HERE.parent / 'runtime/evidence/r8/identities.csv'
+        with snapshot.open(encoding='ascii', newline='') as f:
+            rows = [row for row in csv.DictReader(f) if row['selection'] == 'strict']
+        self.assertEqual([row['frozen_identity_sha256'] for row in rows],
+                         [v.sha(key.encode()) for key in v.check_plan()])
+        for row in rows:
+            self.assertEqual(row['selected_outcome'], 'pending')
+            self.assertEqual(row['r6_outcome'], 'pending')
+
+    def test_kernel_security_snapshot(self):
+        name, = [line.split('/')[-1] for line in (v.HERE / 'debian.sha256').read_text().splitlines()
+                 if 'pkgs/linux-image-' in line]
+        payload = b'simulated kernel'
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
+            path = Path(directory) / name
+            with patch.object(fetch.urllib.request, 'urlopen', side_effect=[
+                    OSError(), OSError(), io.BytesIO(b'wrong hash'), io.BytesIO(payload)]) as read:
+                fetch.obtain(path, v.sha(payload))
+            self.assertEqual(path.read_bytes(), payload)
+            piece = 'pool/main/l/linux-signed-amd64/' + name
+            security = 'pool/updates/main/l/linux-signed-amd64/' + name
+            self.assertEqual([call.args[0] for call in read.call_args_list], [
+                'https://deb.debian.org/debian/' + piece,
+                'https://snapshot.debian.org/archive/debian/20261211T020000Z/' + piece,
+                'https://security.debian.org/debian-security/' + security,
+                'https://snapshot.debian.org/archive/debian-security/20261211T020000Z/' + security,
+            ])
 
 
 class ReaderControls(unittest.TestCase):
@@ -17,7 +56,7 @@ class ReaderControls(unittest.TestCase):
         self.addCleanup(area.cleanup)
         self.root = Path(area.name)
 
-    def simulate(self, group, *, skip=False, repeat=False, wrong=False, changed_source=False):
+    def simulate(self, group, *, mark=None, repeat=False, wrong=False, changed_source=False):
         folder = self.root / group
         folder.mkdir()
         meta = v.identity(group, 'b' * 64 if changed_source else 'a' * 64)
@@ -38,18 +77,21 @@ class ReaderControls(unittest.TestCase):
         if wrong:
             tests[1] = v.selection('c')[0][0]
         root = ET.Element('testsuites')
-        suite = ET.SubElement(root, 'testsuite', tests=str(len(tests)), failures='0',
-                              errors='0', skipped=str(int(skip)))
+        suite = ET.SubElement(root, 'testsuite', tests=str(len(tests)),
+                              failures=str(int(mark == 'failure')),
+                              errors=str(int(mark == 'error')),
+                              skipped=str(int(mark == 'skipped')))
         for key in tests:
             cls, name = key.split('::')
             child = ET.SubElement(suite, 'testcase', classname=cls, name=name)
-        if skip:
-            ET.SubElement(child, 'skipped')
+        if mark:
+            ET.SubElement(child, mark)
+        status = int(mark in ('error', 'failure'))
         encoded = base64.b64encode(ET.tostring(root)).decode()
         profile = dict(machine='x86_64', simd=['AVX512_SKX'], python='3.13.5 (reader control)',
                        scipy='1.17.0', pytest='9.0.2', numpy='2.3.5', blas=v.BLAS)
         lines = ['START STRICT', 'IDENTITY ' + v.sha(v.canonical(meta)),
-                 'ARITHMETIC ' + json.dumps(profile), 'STATUS strict 0',
+                 'ARITHMETIC ' + json.dumps(profile), f'STATUS strict {status}',
                  'START strict tests.xml', encoded, 'END strict tests.xml', 'FINISHED',
                  '[   1.0] reboot: Power down']
         (folder / 'serial.log').write_bytes(('\r\n'.join(lines)+'\r\n').encode())
@@ -63,13 +105,38 @@ class ReaderControls(unittest.TestCase):
     def test_foreign_checkout(self):
         for group in v.GROUPS:
             v.verify(group, self.simulate(group), True)
-        from unittest.mock import patch
         with patch.object(v, 'sources', return_value={'another.py': '0' * 64}):
             with self.assertRaisesRegex(ValueError, 'checkout differs'):
                 v.aggregate(self.root, self.root)
 
     def test_nonpass(self):
-        self.assertFalse(v.verify('b', self.simulate('b', skip=True), True)['passed'])
+        for group, mark, outcome in [('a', 'failure', 'failed'), ('b', 'skipped', 'skipped'),
+                                     ('c', 'error', 'error')]:
+            with self.subTest(mark=mark):
+                result = v.verify(group, self.simulate(group, mark=mark), True)
+                self.assertFalse(result['passed'])
+                self.assertEqual(result['counts'][outcome], 1)
+        joined = v.aggregate(self.root)
+        self.assertFalse(joined['passed'])
+        self.assertEqual(joined['counts'], {'passed': 15, 'failed': 1, 'skipped': 1, 'error': 1})
+
+    def test_missing_record(self):
+        folder = self.simulate('a')
+        (folder / 'boot.exit').unlink()
+        with self.assertRaisesRegex(v.VerificationError, 'group a: missing boot.exit'):
+            v.verify('a', folder, True)
+
+    def test_cli_diagnostic(self):
+        folder = self.simulate('c')
+        serial = folder / 'serial.log'
+        serial.write_bytes(serial.read_bytes().replace(b'1.17.0', b'untrusted input'))
+        result = subprocess.run([sys.executable, '-I', '-B', v.HERE / 'verify.py',
+                                 '--group', 'c', folder, '--export'],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('group c: guest requires scipy 1.17.0', result.stderr)
+        self.assertNotIn('untrusted input', result.stderr)
+        self.assertFalse((folder / 'result.json').exists())
 
     def test_repeated_case(self):
         with self.assertRaises(ValueError):

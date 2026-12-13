@@ -77,7 +77,7 @@ A payload check is available for an unprefixed local Git ZIP of the pinned stric
 
 ```bash
 out="$(mktemp -d)"
-git archive --format=zip -o "$out/strict.zip" 5bc31d47b95be6350804ead655ca6bb9ccb3dc5f
+git -c core.autocrlf=false archive --format=zip -o "$out/strict.zip" 5bc31d47b95be6350804ead655ca6bb9ccb3dc5f
 python3 -I -B verification/diagnostics/check_batch12_47.py --source-zip "$out/strict.zip"
 ```
 

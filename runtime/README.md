@@ -20,6 +20,8 @@ python3 -I -B ffbbp_build.py status
 
 The [R8 evidence table](evidence/r8/README.md) records 8,028 historical identities. Check its internal consistency with `python3 -I -B evidence/r8/check.py`. The two byte-identity failures on the changed candidate are preserved even though both checks passed against the historical parent.
 
+The [PR #56 verification record](../verification/PR56_RUNTIME.md) gives results by revision and environment. Run `python3 -I -B ../verification/diagnostics/test_runtime_public.py -v` from this directory for separate checks of the manifest schema, programme dispositions, release refusal and host-specific privacy comparison. These controls are outside the 192 research tests.
+
 ### What changed for public review
 
 The public copy removes private storage identifiers from four release records and updates the linked checksums, including the conformance record. The [precision input](docs/precision.md) retains the source text and original model fingerprints. Its compiled executable is omitted. Earlier internal status labels remain in the historical records and source contracts. Keep the public manifest separate from the original R6 and R93 identities.
@@ -108,4 +110,6 @@ Check the outcomes for all three jobs at the same revision. A compatible process
 
 The first command produces a blank checklist covering 74 programme requirements and four external evidence areas. The latter concern model provenance, independent custody, host qualification and prospective scientific evaluation. All dispositions remain open. The second command deliberately exits **2** with `DENY_FULL_RELEASE`. File checks, test results and a public research release cannot grant those approvals.
 
-The [historical R6 entry point](historical/R6/ffbbp_build.py) documents the original sealed package. Its `parent`, `previous` and `r2` restoration commands require the complete original materials. The public entry point checks this directory independently. It does not reconstruct the sealed package, rebuild the original programme from restricted documents or convert historical results into passes for the published tree.
+Use the source checkout for the full public replay. The wheel supports the synthetic journal, while the science study also reads files by their paths in the checkout.
+
+The [historical R6 entry point](historical/R6/ffbbp_build.py) documents the original sealed package. Its `parent`, `previous` and `r2` restoration commands require the complete original materials. The historical `qualify.py` cold run expects the sealed manifest and an in-memory programme rebuild. The standalone `regression/portability.py` report needs `programme_r93.json`. Use the public `ffbbp_build.py` commands above for this distribution. Keep the original missing inputs and historical dispositions explicit when reviewing earlier results.

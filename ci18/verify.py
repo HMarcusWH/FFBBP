@@ -25,11 +25,16 @@ BLAS = {
     '/usr/lib/python3/dist-packages/numpy.libs/libscipy_openblas64_-fdde5778.so': 'SkylakeX',
     '/usr/lib/python3/dist-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so': 'SkylakeX',
 }
+RAW_RECORDS = ('boot.exit', 'serial.log', 'console.log', 'shutdown.log', 'bochsrc', 'build.json')
+
+
+class VerificationError(ValueError):
+    """A failed check whose diagnostic contains no untrusted receipt content."""
 
 
 def require(ok, reason):
     if not ok:
-        raise ValueError(reason)
+        raise VerificationError(reason)
 
 
 def sha(data):
@@ -112,12 +117,17 @@ def driver(folder, serial):
 
 def profile(raw):
     cpu = json.loads(raw, object_pairs_hook=unique)
-    simd = cpu['simd']
+    require(type(cpu) is dict, 'guest profile')
+    simd = cpu.get('simd')
     require(type(simd) is list and all(type(x) is str for x in simd) and
-            'AVX512_SKX' in simd and cpu['machine'] == 'x86_64', 'instruction set')
-    require(cpu['blas'] == BLAS, 'OpenBLAS dispatch')
-    require(cpu['python'].split()[0] == '3.13.5' and cpu['numpy'] == '2.3.5' and
-            cpu['scipy'] == '1.17.0' and cpu['pytest'] == '9.0.2', 'guest packages')
+            'AVX512_SKX' in simd and cpu.get('machine') == 'x86_64', 'instruction set')
+    require(cpu.get('blas') == BLAS, 'OpenBLAS dispatch')
+    for key, expected in [('python', '3.13.5'), ('numpy', '2.3.5'),
+                          ('scipy', '1.17.0'), ('pytest', '9.0.2')]:
+        value = cpu.get(key)
+        if key == 'python' and isinstance(value, str) and value.strip():
+            value = value.split()[0]
+        require(value == expected, f'guest requires {key} {expected}')
     return cpu
 
 
@@ -175,8 +185,7 @@ def decode(group, folder):
     status = int(lines[result][-1])
     raw = base64.b64decode(''.join(lines[begin + 1:end]), validate=True)
     rows, counts = junit(raw, meta['identities'], status)
-    hashes = {name: sha((folder / name).read_bytes()) for name in
-              ['boot.exit', 'serial.log', 'console.log', 'shutdown.log', 'bochsrc', 'build.json']}
+    hashes = {name: sha((folder / name).read_bytes()) for name in RAW_RECORDS}
     return raw, dict(schema='FFBBP_CI18_RECEIPT_V1', group=group, identity=meta,
                      passed=status == 0 and counts == {'passed': len(rows)},
                      test_xml_sha256=sha(raw), serial_sha256=hashes['serial.log'],
@@ -186,6 +195,19 @@ def decode(group, folder):
 
 
 def verify(group, folder, export=False):
+    try:
+        return _verify(group, folder, export)
+    except VerificationError as err:
+        raise VerificationError(f'group {group}: {err}') from err
+    except FileNotFoundError as err:
+        name = Path(err.filename).name
+        label = name if name in RAW_RECORDS + ('tests.xml', 'result.json') else 'runner input'
+        raise VerificationError(f'group {group}: missing {label}') from err
+    except (ValueError, KeyError, TypeError, ET.ParseError, IndexError) as err:
+        raise VerificationError(f'group {group}: malformed receipt ({type(err).__name__})') from err
+
+
+def _verify(group, folder, export):
     raw, result = decode(group, folder)
     for name, payload in [('tests.xml', raw), ('result.json', (json.dumps(
             result, sort_keys=True, indent=2) + '\n').encode())]:
@@ -247,6 +269,9 @@ def main():
 if __name__ == '__main__':
     try:
         sys.exit(main())
+    except VerificationError as err:
+        print(f'Rejected incomplete or inconsistent evidence ({err})', file=sys.stderr)
+        sys.exit(2)
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, IndexError) as err:
         print('Rejected incomplete or inconsistent evidence (' + type(err).__name__ + ')', file=sys.stderr)
         sys.exit(2)

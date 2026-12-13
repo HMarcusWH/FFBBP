@@ -67,7 +67,11 @@ def check():
     if not stat.S_ISREG(MANIFEST.lstat().st_mode):
         raise ValueError("the public manifest must be a regular file")
     raw = MANIFEST.read_bytes()
-    expected = json.loads(raw, object_pairs_hook=unique)["files"]
+    manifest = json.loads(raw, object_pairs_hook=unique)
+    if (not isinstance(manifest, dict) or set(manifest) != {"schema", "files"}
+            or manifest["schema"] != "FFBBP_PUBLIC_RUNTIME_SHA256_V1"):
+        raise ValueError("unexpected public manifest schema")
+    expected = manifest["files"]
     if not isinstance(expected, dict) or not expected or "ffbbp_build.py" not in expected:
         raise ValueError("missing public file inventory")
     found = inventory(ROOT)
@@ -82,13 +86,29 @@ def check():
 def status():
     plan = read("programme")
     tasks = plan["tasks"]
-    if (len(tasks) != plan["task_count"] or len(tasks) != 74
-            or len({t["id"] for t in tasks}) != 74
-            or set(plan["remaining"]) != {t["id"] for t in tasks}
+    remaining = plan["remaining"]
+    required = {f"B{i:03}" for i in range(1, 69)} | {f"F{i:03}" for i in range(1, 7)}
+    open_gate = {"status": "OPEN_UNQUALIFIED", "evidence": []}
+    if (plan["schema"] != "FFBBP_RESEARCH_EXIT_REVIEW_1"
+            or plan["policy"] != "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE"
+            or type(plan["task_count"]) is not int or plan["task_count"] != len(required)
+            or type(tasks) is not list or len(tasks) != len(required)
+            or {t["id"] for t in tasks} != required
+            or type(remaining) is not list or len(remaining) != len(required)
+            or set(remaining) != required
+            or type(plan["independent_acceptances"]) is not int
             or plan["independent_acceptances"] != 0
+            or plan["gates"] != {f"E{i}": open_gate for i in range(10)}
+            or plan["math"] != {f"M{i:02}": open_gate for i in range(1, 15)}
             or any(t["status"] != "OPEN_UNQUALIFIED" or t["independent_acceptance"] is not False
                    for t in tasks)):
         raise ValueError("unexpected programme disposition")
+    if (type(plan["subtask_count"]) is not int or plan["subtask_count"] != 5 * len(required)
+            or any(type(t["subtasks"]) is not list or len(t["subtasks"]) != 5
+                   or any(type(s["sequence"]) is not int or s["sequence"] != i
+                          or s["id"] != f"{t['id']}.{i}"
+                          for i, s in enumerate(t["subtasks"], 1)) for t in tasks)):
+        raise ValueError("unexpected programme subtask inventory")
     return dict(historical_policy=plan["policy"], open_requirements=len(tasks),
                 independent_acceptances=0, public_test_count=sum(TESTS.values()),
                 replay_stages=STAGES, full_private_build_verified=False)
