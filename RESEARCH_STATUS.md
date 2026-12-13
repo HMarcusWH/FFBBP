@@ -1,5 +1,9 @@
 # Research status
 
+## DEV55 recovery and mathematical diagnostics · 13 December 2026
+
+[DEV54 merged as 010bb7e](https://github.com/HMarcusWH/FFBBP/commit/010bb7e5e43f23f637b4f5745ad1ce1e9166e1e4); its post-merge [engineering](https://github.com/HMarcusWH/FFBBP/actions/runs/49131109469) and [mathematics](https://github.com/HMarcusWH/FFBBP/actions/runs/49131109473) workflows passed. The [DEV55 recovery record](verification/DEV55_RECOVERY.md) locates the first prerequisites for 418 of 458 missing-input identities in the verified private R6 archive. The exact R93 owner replay passed all 109 original legacy identities separately; these are not new current-source passes. The conditional rational partition bounds and recovery controls do not promote any scientific claim. All historical dispositions and release restrictions remain intact.
+
 ## Development build 54 · 13 December 2026
 
 The [candidate verification record](verification/DEV54_VERIFICATION.md) binds the final local source sweep, reproducible packages, installed execution and fresh dual-backend precision calculation. The sweep accounts for all 8,028 historical identities: 7,413 passed, 227 failed, 191 errors, 22 skipped, 26 unobserved and 149 historical-overlay input obligations. The [classified ledger](verification/DEV54_SWEEP.md) preserves these incomplete outcomes. Selected passing suites, historical-owner results and optional native environments are reported separately.

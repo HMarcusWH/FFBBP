@@ -51,6 +51,7 @@ jobs:
         run: |
           python -I -B runtime/tests/test_dev54_finite_bounds.py -v
           python -I -B verification/diagnostics/test_dev54_math_replay.py -v
+          python -I -B verification/diagnostics/test_dev55_closeout.py -v
           python -I -B verification/diagnostics/dev54_math.py --check verification/evidence/DEV54_MATH.json
           python -I -B verification/diagnostics/dev54_math_recover_shards.py
       - name: Check publication and evidence controls

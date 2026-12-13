@@ -1,5 +1,9 @@
 # Remaining build roadmap
 
+## DEV55 · evidence recovery and mathematical diagnostics
+
+See the [new recovery and partition-bounds record](DEV55_RECOVERY.md). The recovered R6 archive identifies first prerequisites for 418 historical slots; 40 still lack a complete first-prerequisite set. The exact original R93 owner is fully recoverable and passed the 109-case original-owner replay. The remaining current-source executions, environment obligations and broader continuous certification are separate. No final release is authorized.
+
 ## Current engineering and qualification · 13 December 2026
 
 The [DEV54 candidate record](DEV54_VERIFICATION.md) contains the verified implementation and distribution results, the complete incomplete-outcome ledger, and the engineering merge versus final-release recommendation. Use its [source-sweep classification](DEV54_SWEEP.md) to identify the original inputs and numerical profiles still needed; the historical 8,028-case count is not a current full pass.
