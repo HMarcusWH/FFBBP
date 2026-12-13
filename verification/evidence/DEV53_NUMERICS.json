@@ -1,0 +1,37 @@
+{
+  "reference_digits": 80,
+  "scalar_inputs": 112,
+  "maximum_absolute_relative_error_scalar": 7.148723198753238e-15,
+  "integrated": [
+    {
+      "law": "NB",
+      "input": 3e-16,
+      "estimate": "6.75001350001344216955063e-32",
+      "reference": "6.7500135000134970268068e-32",
+      "relative_error": -8.126984659732096e-15
+    },
+    {
+      "law": "NB",
+      "input": 1e-08,
+      "estimate": "7.50001490001452300816694e-17",
+      "reference": "7.50001490001455126033335e-17",
+      "relative_error": -3.766948037773507e-15
+    },
+    {
+      "law": "t5",
+      "input": 1e-16,
+      "estimate": "3.79606689822492651951692e-17",
+      "reference": "3.79606689822494423252987e-17",
+      "relative_error": -4.6661487859080465e-15
+    },
+    {
+      "law": "t5",
+      "input": 1e-08,
+      "estimate": "3.79606689822494659812439e-9",
+      "reference": "3.79606689822494431537817e-9",
+      "relative_error": 6.013450974921495e-16
+    }
+  ],
+  "certified_total_error": false,
+  "release_authorized": false
+}

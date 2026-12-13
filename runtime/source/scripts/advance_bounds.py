@@ -14,7 +14,7 @@ from ffbbp.u07_joint_reference import solve
 from scripts.u07_campaign import cases
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTIFACT = ROOT/'records/bounds.json'
+ARTIFACT = ROOT/'records/dev53/bounds.json'
 
 
 def run():

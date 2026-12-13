@@ -1,7 +1,7 @@
 """FFBBP private local research runtime. No operational authorization."""
 from importlib import import_module
 
-__version__ = "2.0.0.post2.dev52+build20261212"
+__version__ = "2.0.0.post2.dev53+build20261213"
 
 # Preserve the package API while allowing help and argument validation to run
 # without loading NumPy, SciPy, the inference stack or optional workers.

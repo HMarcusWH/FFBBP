@@ -1,4 +1,4 @@
-"""Small, disposable parser fixtures also run when historical ZIPs are offline."""
+"""Disposable Git and parser fixtures also run when historical ZIPs are offline."""
 import importlib.util
 import io
 import json
@@ -47,6 +47,33 @@ class Archives(unittest.TestCase):
                         {**self.files, 'ci2.zip': b'x'*len(self.payload)}):
             with self.assertRaises(ValueError):
                 archive.unpack_rotated(zipped(changed), self.records)
+
+    def test_restore_with_colliding_default_branches(self):
+        # A local two-tip bundle exercises the real Git fetch without hosted data.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive.command(root, 'init', '-q', '--initial-branch=fixture')
+            commit = ('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                      'commit', '--no-gpg-sign', '-qm')
+            archive.command(root, *commit, 'analytical fixture', '--allow-empty')
+            analytical = archive.command(root, 'rev-parse', 'HEAD')
+            verifier = root/'verification/diagnostics/verify_mathematics.sh'
+            verifier.parent.mkdir(parents=True)
+            verifier.write_text('git rev-parse HEAD > verified-head\n')
+            archive.command(root, 'add', '--', str(verifier))
+            archive.command(root, *commit, 'accepted fixture')
+            with patch.object(archive, 'ROOT', root), patch.object(kit, 'ANALYTICAL', analytical):
+                head = archive.create_bundle(root/archive.BUNDLE)
+                for default in ('accepted', 'analytical'):
+                    with self.subTest(default=default), patch.dict(
+                            'os.environ', GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='init.defaultBranch',
+                            GIT_CONFIG_VALUE_0=default):
+                        output = root/default
+                        archive.exercise(root, head, output)
+                        self.assertEqual((output/'verified-head').read_text().strip(), head)
+                        self.assertEqual(archive.command(output, 'branch', '--show-current'), '')
+                        self.assertEqual(archive.command(output, 'rev-parse', 'accepted'), head)
+                        self.assertEqual(archive.command(output, 'rev-parse', 'analytical'), analytical)
 
     def test_corrupt_rotated_copy_falls_back_to_intact_copy(self):
         rows = [dict(id=k, name=archive.ROTATION, expired=False, size_in_bytes=9999,

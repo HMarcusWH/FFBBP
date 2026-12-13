@@ -93,7 +93,8 @@ def exercise(directory, head, output):
     if not kit.re.fullmatch('[a-f0-9]{40}', head):
         raise ValueError('supply the complete trusted commit ID')
     output.mkdir()
-    command(output, 'init', '-q')
+    # Keep the unborn HEAD off both fetched tips regardless of init.defaultBranch.
+    command(output, 'init', '-q', '--initial-branch=restore-staging')
     command(output, 'bundle', 'verify', str(bundle))
     if sorted(command(output, 'bundle', 'list-heads', str(bundle)).splitlines()) != sorted([
             head+' refs/heads/accepted', kit.ANALYTICAL+' refs/heads/analytical']):

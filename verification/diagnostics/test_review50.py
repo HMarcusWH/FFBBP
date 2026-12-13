@@ -161,6 +161,62 @@ end Example
         with self.assertRaisesRegex(ValueError, "ambiguous declaration"):
             review.source_spans("X.lean", (text + text).encode())
 
+    def test_pinned_let_propositions(self):
+        # Independently locate the proof delimiters in the two frozen source trees.
+        # Mutate the conclusion after all local bindings, leaving each proof intact.
+        for scope, path, first, last in [
+            ("strict", "FFBBP.lean", 314, 323),
+            ("strict", "FFBBP.lean", 339, 345),
+            ("strict", "FFBBP.lean", 422, 428),
+            ("strict", "FFBBP.lean", 611, 622),
+            ("strict", "FFBBP.lean", 2465, 2470),
+            ("strict", "FFBBP/Foundations/BinaryDecisionBounds.lean", 124, 130),
+            ("strict", "FFBBP/Foundations/FiniteProbability.lean", 363, 368),
+            ("analytical", "verification/analytical-residual/Batch12_45E.lean", 169, 179),
+            ("analytical", "verification/analytical/CommonLimit.lean", 360, 365),
+        ]:
+            with self.subTest(scope=scope, path=path, first=first):
+                original = self.inputs[2][scope][path]
+                lines = original.decode().splitlines(keepends=True)
+                header, marker, suffix = "".join(lines[first - 1:last]).rpartition(" :=")
+                self.assertEqual(marker, " :=")
+                self.assertIn("let ", header)
+                changed = header + " ∧ True"
+                lines[first - 1:last] = [changed + marker + suffix]
+                edit, = review.compare_file(path, original, "".join(lines).encode())
+                self.assertEqual(edit["before"]["line"], first)
+                self.assertEqual(edit["before"]["source_header"], header)
+                self.assertEqual(edit["after"]["source_header"], changed)
+                self.assertEqual(edit["changes"], ["header_or_hypotheses"])
+                self.assertEqual(edit["before"]["body_sha256"], edit["after"]["body_sha256"])
+
+    def test_let_statement_and_proof_edits(self):
+        text = """theorem test (f : (x : Nat) → Nat) (n : Nat) :
+    let a := (let b := n; b)
+    let c := f (x := a) /- let fake := -/
+    c = c := by rfl
+"""
+        for before, after, expected in [
+            ("b := n", "b := 0", "header_or_hypotheses"),
+            ("x := a", "x := n", "header_or_hypotheses"),
+            ("c = c", "c = n", "header_or_hypotheses"),
+            ("by rfl", "rfl", "proof"),
+        ]:
+            with self.subTest(edit=before):
+                edit, = review.compare_file("X.lean", text.encode(), text.replace(before, after).encode())
+                self.assertEqual(edit["changes"], [expected])
+
+    def test_ambiguous_local_match_keeps_whole_statement(self):
+        text = """theorem test (n : Nat) :
+    let a := match n with
+      | 0 => 1
+      | _ => 2
+    a = a := by rfl
+"""
+        edit, = review.compare_file("X.lean", text.encode(), text.replace("a = a", "a = n").encode())
+        self.assertEqual(edit["before"]["source_header"], text.rstrip())
+        self.assertEqual(edit["changes"], ["header_or_hypotheses"])
+
     def test_candidate_pin(self):
         diff = review.candidate_diff("strict", kit.REVIEW, self.inputs[2]["strict"])
         self.assertEqual(diff["candidate_axioms"], "REQUIRES_FRESH_NATIVE_REPORTS")

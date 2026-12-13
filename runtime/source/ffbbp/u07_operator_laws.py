@@ -6,6 +6,7 @@ An output unit is part of the operator identity. There is no synthetic time axis
 from __future__ import annotations
 from dataclasses import dataclass
 import math
+from sys import float_info
 import numpy as np
 from scipy.stats import t
 from ffbbp.common import Refusal,NumericInconclusive
@@ -23,9 +24,34 @@ def student_logpdf(y: float, location: float, scale: float, df: float) -> float:
 
 
 def _logdiff(a,b):
+    if a < math.log(float_info.min):
+        raise NumericInconclusive('operator tail below resolved range')
     if b==-math.inf:return a
     if a<=b:raise NumericInconclusive('unresolved positive interval mass')
     return a+math.log(-math.expm1(b-a))
+
+
+def _finite_log_interval(lo, hi, location, scale, df):
+    width = hi - lo
+    distance = max(lo - location, location - hi, 0.)
+    radius = math.hypot(distance, math.sqrt(df) * scale)
+    if not math.isfinite(radius) or radius == 0:
+        raise NumericInconclusive('operator interval scale unresolved')
+    # Avoid cancellation between CDFs on short intervals. Factoring the
+    # Student density into its two complex powers gives |f^(k)|/f at most
+    # (df+1)...(df+k)/radius**k. Thus two-point Gauss-Legendre has relative
+    # truncation error <= exp(u)*u**4/4320, u=(df+4)*width/radius. This
+    # bounds the integration error only, before binary64 rounding.
+    if (df + 4) * (width / radius) <= .005:
+        offset = lo - location
+        a = student_logpdf(offset + width * (.5 - math.sqrt(3)/6), 0., scale, df)
+        b = student_logpdf(offset + width * (.5 + math.sqrt(3)/6), 0., scale, df)
+        return math.log(width) + float(np.logaddexp(a, b)) - math.log(2.)
+    if lo >= location:
+        return _logdiff(float(t.logsf(lo,df,loc=location,scale=scale)),
+                        float(t.logsf(hi,df,loc=location,scale=scale)))
+    return _logdiff(float(t.logcdf(hi,df,loc=location,scale=scale)),
+                    float(t.logcdf(lo,df,loc=location,scale=scale)))
 
 
 def student_log_interval(lo: float | None, hi: float | None, location: float, scale: float, df: float) -> float:
@@ -36,8 +62,7 @@ def student_log_interval(lo: float | None, hi: float | None, location: float, sc
     if lo is None and hi is None:return 0.
     if lo is None:ans=float(t.logcdf(hi,df,loc=location,scale=scale))
     elif hi is None:ans=float(t.logsf(lo,df,loc=location,scale=scale))
-    elif lo>=location:ans=_logdiff(float(t.logsf(lo,df,loc=location,scale=scale)),float(t.logsf(hi,df,loc=location,scale=scale)))
-    else:ans=_logdiff(float(t.logcdf(hi,df,loc=location,scale=scale)),float(t.logcdf(lo,df,loc=location,scale=scale)))
+    else:ans=_finite_log_interval(lo,hi,location,scale,df)
     if not math.isfinite(ans):raise NumericInconclusive('operator interval probability unresolved')
     return min(ans,0.)
 

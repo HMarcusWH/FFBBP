@@ -1,5 +1,11 @@
 # Research status
 
+## Development build 53 · 13 December 2026
+
+The [post-merge repairs](verification/DEV53_REPAIRS.md) preserve the original numerical records and isolate the previous journal implementation. All 695 expanded test identities were already present in the historical register. The new checks cover selected synthetic models and failure cases. The 74 requirements remain open.
+
+[PR #56](https://github.com/HMarcusWH/FFBBP/pull/56) merged as [cfbc8f1](https://github.com/HMarcusWH/FFBBP/commit/cfbc8f1d97afbcebbee5d27aaf399d2922f793f0). Its [runtime jobs](https://github.com/HMarcusWH/FFBBP/actions/runs/49047628873) passed all 18 original strict comparisons with reconciliation. The [PR mathematics](https://github.com/HMarcusWH/FFBBP/actions/runs/49047628825) and all five [post-merge checks](https://github.com/HMarcusWH/FFBBP/actions/runs/49057607791) passed. Each new source revision needs fresh guest receipts.
+
 ## Runtime evidence · 13 December 2026
 
 The [PR #56 verification record](verification/PR56_RUNTIME.md) gives results by source revision. On [c9b76d5](https://github.com/HMarcusWH/FFBBP/commit/c9b76d51655e989bd71d663bcbd87acdb669708c), all 192 selected tests passed locally and all eight records matched, including the privacy audit. Both proof histories and six captures restored offline. The [local results](verification/evidence/PR56_LOCAL.json) include the original test hashes and replay digests.

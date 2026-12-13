@@ -2,6 +2,7 @@
 from __future__ import annotations
 import dataclasses, hashlib, json, math, time
 from pathlib import Path
+from sys import float_info
 from typing import Any
 import numpy as np
 
@@ -48,7 +49,10 @@ class Budget:
         for n in ('max_hypotheses','history_lag'):
             v=getattr(self,n)
             if v is not None and (type(v) is not int or v<1): raise Refusal(n)
-        if not math.isfinite(self.timeout_seconds) or self.timeout_seconds<=0:raise Refusal('timeout_seconds')
+        # bool is an int subclass. A flag must never select a one-second budget.
+        if (type(self.timeout_seconds) not in (int, float)
+                or not 0 < self.timeout_seconds <= float_info.max):
+            raise Refusal('timeout_seconds')
 
 class WorkMeter:
     def __init__(self,maximum:int,seconds:float):
@@ -59,9 +63,21 @@ class WorkMeter:
         if time.monotonic()>self.deadline:raise BudgetExceeded('wall-clock budget exceeded')
 
 def normalized(a,name='probability'):
-    a=np.asarray(a,float);s=float(a.sum())
-    if not np.all(np.isfinite(a)) or np.any(a<0) or s<=0:raise NumericInconclusive(name)
-    return a/s
+    a = np.asarray(a, float)
+    if not a.size or not np.all(np.isfinite(a)) or np.any(a < 0):
+        raise NumericInconclusive(name)
+    largest = float(a.max())
+    if largest == 0:
+        raise NumericInconclusive(name)
+    # Retain the original rounding for ordinary inputs. Scale before the
+    # reduction whenever the sum of finite weights could overflow.
+    with np.errstate(under='ignore'):
+        if largest >= float_info.max / a.size:
+            a = a / largest
+        probabilities = a / float(a.sum())
+    if not math.isclose(float(probabilities.sum()), 1.0, rel_tol=0, abs_tol=1e-12):
+        raise NumericInconclusive(name)
+    return probabilities
 
 def check_rows(a,name):
     if not np.all(np.isfinite(a)) or np.any(a<0) or not np.allclose(np.sum(a,axis=-1),1,atol=1e-12,rtol=0):

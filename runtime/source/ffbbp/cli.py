@@ -3,14 +3,25 @@ from __future__ import annotations
 import argparse,json,os,sys,hashlib,subprocess,platform
 from pathlib import Path
 from dataclasses import asdict
+from tempfile import TemporaryDirectory
 
 
-
-def load_model(path):
+def load_model(path, factory=None):
+    """Validate the JSON envelope before dispatching to a model constructor."""
+    from .common import Refusal
     from .gaussian_model import GaussianModel
     from .model import Model
-    s=json.loads(Path(path).read_text())
-    return GaussianModel(s) if s.get('model_family')=='continuous_gaussian' else Model(s)
+    spec = json.loads(Path(path).read_text(encoding='utf-8'))
+    if not isinstance(spec, dict):
+        raise Refusal('model must be a JSON object')
+    if factory is None:
+        factory = GaussianModel if spec.get('model_family') == 'continuous_gaussian' else Model
+    try:
+        return factory(spec)
+    except (AttributeError, TypeError, LookupError, OverflowError) as exc:
+        # Nested JSON fields can have the wrong structure or numeric range.
+        # Keep this conversion confined to parsing the model, outside inference.
+        raise Refusal(f'invalid model fields: {exc}') from exc
 
 
 def config(args):
@@ -23,14 +34,73 @@ def budget(args):
     return Budget(max_hypotheses=None if args.hypotheses==0 else args.hypotheses,history_lag=None if args.lag==0 else args.lag,timeout_seconds=args.timeout)
 
 
-def save_run(out,run):
+def _require_empty_output(out):
+    from .common import Refusal
+    if out.is_symlink() or (out.exists() and (not out.is_dir() or any(out.iterdir()))):
+        raise Refusal('--out must be a new or empty directory')
+
+
+def _publish_in_cwd(stage, out):
+    """Keep the caller's working directory attached and publish run.json last."""
+    _require_empty_output(out)
+    # Every run claims the same first file. Hard links expose complete files
+    # without overwriting a destination another process has already claimed.
+    names = sorted(p.name for p in stage.iterdir()
+                   if p.name not in ('posterior.json', 'run.json'))
+    published = []
+    try:
+        for name in ('posterior.json', *names, 'run.json'):
+            os.link(stage / name, out / name)
+            published.append(name)
+    except BaseException:
+        for name in reversed(published):
+            target = out / name
+            try:
+                if target.samefile(stage / name):
+                    target.unlink()
+            except FileNotFoundError:
+                pass
+        raise
+
+
+def save_run(out, run, *, demo=None):
+    """Publish all inputs and results together, after successful analysis."""
     from .common import write_json
-    out=Path(out);out.mkdir(parents=True,exist_ok=True)
-    write_json(out/'posterior.json',run['result']);write_json(out/'decision.json',run['decision'])
-    if run.get('comparison'):write_json(out/'comparison.json',run['comparison'])
-    if run.get('checkpoint'):write_json(out/'checkpoint.json',run['checkpoint'])
-    metadata={k:v for k,v in run.items() if k not in ('result','decision','comparison','checkpoint')};write_json(out/'run.json',metadata)
-    print(json.dumps({'output':str(out),'status':run['result']['status'],'decision':run['decision']['status'],'log_evidence':run['result']['log_evidence']}))
+    from .observations import write_jsonl
+    out = Path(out)
+    _require_empty_output(out)
+    summary = json.dumps({'output': str(out), 'status': run['result']['status'],
+                          'decision': run['decision']['status'], 'log_evidence': run['result']['log_evidence']})
+    out = out.resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent, prefix='.ffbbp-run-') as temp:
+        stage = Path(temp)
+        if demo is not None:
+            model, scans, truth = demo
+            write_json(stage / 'model.json', model.to_dict())
+            write_jsonl(stage / 'observations.jsonl', scans)
+            write_json(stage / 'oracle_only_truth.json', truth)
+        write_json(stage / 'posterior.json', run['result'])
+        write_json(stage / 'decision.json', run['decision'])
+        for name in ('comparison', 'checkpoint'):
+            if run.get(name):
+                write_json(stage / f'{name}.json', run[name])
+        metadata = {k: v for k, v in run.items() if k not in ('result', 'decision', 'comparison', 'checkpoint')}
+        write_json(stage / 'run.json', metadata)
+        # A same-filesystem directory rename cannot overwrite a nonempty run.
+        # Windows requires removing an existing empty directory first.
+        if out.exists() and out.samefile('.'):
+            _publish_in_cwd(stage, out)
+        elif os.name == 'nt' and out.is_dir():
+            out.rmdir()
+            try:
+                stage.rename(out)
+            except OSError:
+                out.mkdir(exist_ok=True)
+                raise
+        else:
+            stage.replace(out)
+    print(summary)
 
 
 def main(argv=None):
@@ -39,7 +109,9 @@ def main(argv=None):
     def inferopts(p):
         p.add_argument('--engine',choices=['rbpf','finite'],default='rbpf');p.add_argument('--particles',type=int,default=32);p.add_argument('--seed',type=int,default=17)
         p.add_argument('--hypotheses',type=int,default=32,help='0 = no global hypothesis truncation');p.add_argument('--lag',type=int,default=4,help='0 = full trajectory history');p.add_argument('--timeout',type=float,default=120.)
-        p.add_argument('--adaptive',action='store_true');p.add_argument('--rejuvenation',type=int,default=0);p.add_argument('--out',required=True);p.add_argument('--compare',action='store_true')
+        p.add_argument('--adaptive',action='store_true');p.add_argument('--rejuvenation',type=int,default=0)
+        p.add_argument('--out',required=True,help='new or empty directory for this run')
+        p.add_argument('--compare',action='store_true')
     p=sub.add_parser('demo');p.add_argument('--family',choices=['finite-state','continuous'],default='continuous');p.add_argument('--steps',type=int,default=8);inferopts(p)
     p=sub.add_parser('infer');p.add_argument('--model',required=True);p.add_argument('--observations',required=True);inferopts(p)
     p=sub.add_parser('reference');p.add_argument('--model',required=True);p.add_argument('--observations',required=True);p.add_argument('--algorithm',choices=['A','B'],default='A');p.add_argument('--field-path');p.add_argument('--out',required=True)
@@ -538,7 +610,7 @@ def main(argv=None):
             from .interacting_group import InteractingGroupModel,ExactInteractingGroupFilter
             from .interacting_group_reference import independent_forward
             from .multisensor_group import PhysicalEpoch
-            model=InteractingGroupModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, InteractingGroupModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:raise Refusal('E4 needs nonempty epoch list')
             epochs=[PhysicalEpoch.from_dict(x) for x in raw]
@@ -561,7 +633,7 @@ def main(argv=None):
             from .interacting_group_smc import ScalableInteractingGroupModel,JointGParticleFilter
             from .interacting_group_reference import independent_forward
             from .multisensor_group import PhysicalEpoch
-            model=ScalableInteractingGroupModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, ScalableInteractingGroupModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:raise Refusal('B019 requires nonempty physical epochs')
             epochs=[PhysicalEpoch.from_dict(x) for x in raw]
@@ -588,7 +660,7 @@ def main(argv=None):
             from .interacting_group_smc import ScalableInteractingGroupModel
             from .interacting_group_smoothing import JointGHistorySmoother
             from .multisensor_group import PhysicalEpoch
-            model=ScalableInteractingGroupModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, ScalableInteractingGroupModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:
                 raise Refusal('B020 requires at least one physical epoch')
@@ -609,7 +681,7 @@ def main(argv=None):
             from .interacting_group_smc import ScalableInteractingGroupModel
             from .interacting_group_rejuvenated import JointGResampleMoveFilter
             from .multisensor_group import PhysicalEpoch
-            model=ScalableInteractingGroupModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, ScalableInteractingGroupModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:
                 raise Refusal('B020R requires nonempty physical epoch list')
@@ -630,7 +702,7 @@ def main(argv=None):
             from .variable_group_smc import VariableGParticleFilter
             from .variable_group_reference import full_history_oracle,tv_distance
             from .multisensor_group import PhysicalEpoch
-            model=VariableCardinalityGroupModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, VariableCardinalityGroupModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:raise Refusal('B016 nonempty physical epochs required')
             epochs=tuple(PhysicalEpoch.from_dict(x) for x in raw)
@@ -660,7 +732,7 @@ def main(argv=None):
             from .gaussian_group_bridge_reference import one_epoch_quadrature,two_entity_one_epoch_quadrature
             from .gaussian_group_bridge_temporal_reference import two_epoch_one_ordinal_reference
             from .gaussian_multisensor_reference import GaussianPhysicalEpoch
-            model=GaussianGroupBridgeModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, GaussianGroupBridgeModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:raise Refusal('bridge requires nonempty physical epochs')
             epochs=[GaussianPhysicalEpoch.from_dict(ep) for ep in raw]
@@ -705,7 +777,7 @@ def main(argv=None):
             from .gaussian_multisensor_reference import GaussianPhysicalEpoch
             from .gaussian_group_bridge_history_smoothing import GaussianGroupBridgeHistorySmoother
             from .gaussian_group_bridge_two_entity_temporal_reference import two_entity_two_epoch_reference
-            model=GaussianGroupBridgeModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, GaussianGroupBridgeModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:
                 raise Refusal('E3/G smoothing requires nonempty physical epochs')
@@ -774,7 +846,7 @@ def main(argv=None):
             from .gaussian_group_bridge import GaussianGroupBridgeModel
             from .gaussian_multisensor_reference import GaussianSensorOpportunity
             from .gaussian_group_bridge_durable_smoothing import DurableGaussianGroupSmoothedSession
-            model=GaussianGroupBridgeModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, GaussianGroupBridgeModel.from_dict)
             windows=json.loads(Path(args.windows_json).read_text())
             operations=json.loads(Path(args.arrivals_json).read_text())
             if not isinstance(operations,list) or not operations:
@@ -806,7 +878,7 @@ def main(argv=None):
             from .gaussian_group_bridge import GaussianGroupBridgeModel
             from .gaussian_multisensor_reference import GaussianSensorOpportunity
             from .gaussian_group_bridge_durable import DurableGaussianGroupSession
-            model=GaussianGroupBridgeModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, GaussianGroupBridgeModel.from_dict)
             windows=json.loads(Path(args.windows_json).read_text())
             operations=json.loads(Path(args.arrivals_json).read_text())
             if not isinstance(operations,list) or not operations:
@@ -834,7 +906,7 @@ def main(argv=None):
             from .continuous_influence_smc import ContinuousInfluenceParticleFilter
             from .continuous_influence_reference import quadrature_reference
             from .multisensor_group import PhysicalEpoch
-            model=ContinuousInfluenceGroupModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, ContinuousInfluenceGroupModel.from_dict)
             raw=json.loads(Path(args.epochs_json).read_text())
             if not isinstance(raw,list) or not raw:raise Refusal('B017 nonempty epochs required')
             epochs=[PhysicalEpoch.from_dict(x) for x in raw]
@@ -865,7 +937,7 @@ def main(argv=None):
             from .gaussian_multisensor_reference import GaussianPhysicalEpoch
             if args.hypotheses<0 or args.history_lag<0:
                 raise Refusal('negative finite extent hypothesis or history budget')
-            model=FiniteExtentModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, FiniteExtentModel.from_dict)
             epochs=tuple(GaussianPhysicalEpoch.from_dict(x) for x in json.loads(Path(args.epochs_json).read_text()))
             b=Budget(max_hypotheses=None if args.hypotheses==0 else args.hypotheses,
                      history_lag=None if args.history_lag==0 else args.history_lag,
@@ -1044,7 +1116,7 @@ def main(argv=None):
         if args.command in ('epoch-ledger-infer','epoch-ledger-verify'):
             from .multisensor_group import FiniteGroupFieldModel,FiniteSharedSensorNuisance,PhysicalEpoch
             from .durable_epoch import DurableEpochSession
-            model=FiniteGroupFieldModel.from_dict(json.loads(Path(args.model).read_text()))
+            model = load_model(args.model, FiniteGroupFieldModel.from_dict)
             nuisance=(FiniteSharedSensorNuisance.from_dict(json.loads(Path(args.nuisance_profile).read_text()))
                       if args.nuisance_profile else None)
             with DurableEpochSession(args.database,model,algorithm=args.algorithm,nuisance_profile=nuisance) as session:
@@ -1078,7 +1150,7 @@ def main(argv=None):
                          ObservationOpportunity('camera_b',f'B{i}','ACTIVE',(1-i%2,),source_sha256=digest(['B',i])))
                     epochs.append(PhysicalEpoch(i,float(i),ops))
             else:
-                model=FiniteGroupFieldModel.from_dict(json.loads(Path(args.model).read_text()))
+                model = load_model(args.model, FiniteGroupFieldModel.from_dict)
                 raw=json.loads(Path(args.epochs_json).read_text())
                 if not isinstance(raw,list) or not raw:raise Refusal('physical epochs JSON must be a nonempty list')
                 epochs=[PhysicalEpoch.from_dict(x) for x in raw]
@@ -1104,16 +1176,25 @@ def main(argv=None):
             if args.host not in ('127.0.0.1','localhost','::1') and not (args.tls_cert and args.tls_key):raise Refusal('non-loopback binding requires TLS certificate and key')
             from .api import create_app
             import uvicorn
-            auth=json.loads(Path(args.auth_config).read_text());keys=CustodyKeys.load(args.keys);store=EventStore(args.database,keys);model=load_model(args.model)
+            model=load_model(args.model)
+            auth=json.loads(Path(args.auth_config).read_text());keys=CustodyKeys.load(args.keys);store=EventStore(args.database,keys)
             runtime=LocalRuntime(model,store,InferenceConfig(particles=args.particles));app=create_app(runtime,auth['credentials'],{k:unb64(v) for k,v in auth['source_public_keys'].items()})
             uvicorn.run(app,host=args.host,port=args.port,ssl_certfile=args.tls_cert,ssl_keyfile=args.tls_key);return 0
-        if args.command=='demo':
-            model=gaussian_example(finite=args.engine=='finite') if args.family=='continuous' else example_model(finite=args.engine=='finite')
-            scans,truth=simulate(model,args.steps,args.seed,partition='EXPERIMENT');out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
-            write_json(out/'model.json',model.to_dict());write_jsonl(out/'observations.jsonl',scans);write_json(out/'oracle_only_truth.json',truth)
-            save_run(out,analyze(model,scans,config(args),budget(args),args.compare,adaptive=args.adaptive));return 0
-        if args.command=='infer':
-            save_run(args.out,analyze(load_model(args.model),load_jsonl(args.observations),config(args),budget(args),args.compare,adaptive=args.adaptive));return 0
+        if args.command in ('demo', 'infer'):
+            out = Path(args.out)
+            _require_empty_output(out)
+            demo = None
+            if args.command == 'demo':
+                example = gaussian_example if args.family == 'continuous' else example_model
+                model = example(finite=args.engine == 'finite')
+                scans, truth = simulate(model, args.steps, args.seed, partition='EXPERIMENT')
+                demo = (model, scans, truth)
+            else:
+                model = load_model(args.model)
+                scans = load_jsonl(args.observations)
+            run = analyze(model, scans, config(args), budget(args), args.compare, adaptive=args.adaptive)
+            save_run(out, run, demo=demo)
+            return 0
         if args.command=='reference':
             model=load_model(args.model);scans=load_jsonl(args.observations);b=Budget(max_hypotheses=None,history_lag=None)
             if args.field_path:

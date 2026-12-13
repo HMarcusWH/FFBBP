@@ -25,7 +25,7 @@ The Hermite node and factor counts describe the smooth estimates only. The `posi
 
 ## Replay
 
-Reproduce the comparison from the package root.
+Reproduce the [current comparison](../records/dev53/bounds.json) from the runtime directory. The [previous comparison](../records/bounds.json) retains the old source digests. All eleven numerical payloads are identical across these versions.
 
 ~~~sh
 export PYTHONPATH="$PWD/source"

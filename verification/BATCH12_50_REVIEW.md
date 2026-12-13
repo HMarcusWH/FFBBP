@@ -20,6 +20,10 @@ Search `views.strict.declarations` or `views.analytical.declarations` for the fu
 
 An empty `reported_axioms` array means a named report recorded no dependencies on axioms. A JSON `null` means the index has no named axiom report for this declaration. Analytical reports remain under separate review even when the list is empty. Source headers can refer to section variables and imported definitions. Read the surrounding Lean source and the actual elaborated declaration to check the full hypotheses. The [native inventory](BATCH12_48_LIVE_VERIFICATION.md) also covers compiler-generated constants.
 
+### Reading earlier indexes
+
+The scanner at `cfbc8f1` ended nine theorem headers at a local `let` assignment. Regenerate the index and any candidate comparison before relying on a proof-only label from that version. The corrected split changes `source_header` and `body_sha256` for seven strict and two analytical declarations. The complete source hashes, axiom reports and pins are unchanged. If a local equation or match arm makes the split ambiguous, the scanner keeps the full declaration in the header for review.
+
 ## Compare a proposed change without replacing the accepted evidence
 
 Use a separate branch or worktree for the proposed change. Return to the accepted checkout and read the complete candidate commit by its 40-character ID. The candidate must descend from the selected proof revision. The comparison reads Git blobs without checking out or running the candidate.

@@ -24,7 +24,7 @@ from .u08_co_journal import (MAX_GENERATIONS, _initial_database, _journal_direct
                              new_target, owner_identity, private_file,
                              require_private_dir, valid_key)
 
-SCHEMA = 'FFBBP_SHARED_NB_NONLINEAR_O_JOURNAL_V2'
+SCHEMA = 'FFBBP_SHARED_NB_NONLINEAR_O_JOURNAL_V3'
 DATABASE = 'bounded_co.sqlite'
 POLICY = QuadraturePolicy(48, 72, 1000, 2e-5)
 TOLERANCE = Fraction(1, 50_000)
