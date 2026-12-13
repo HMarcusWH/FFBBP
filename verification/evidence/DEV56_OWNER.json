@@ -1,0 +1,276 @@
+{
+  "audit_sha256": "b0c03346cd5a2b11fa32e128a4c22761518c0c8dadfa641f82c7b8a4985506aa",
+  "baseline": "cfbc8f1d97afbcebbee5d27aaf399d2922f793f0",
+  "common_sha256": [
+    "743bb3c251324041042b3d057fade5d1685fd98066322a988e3b8401829fda84",
+    "41ab8395e307f9fc8516688d7aec99e1bf6408ba168b0f1656c43d08780988f3"
+  ],
+  "current_owner_certificates_issued": false,
+  "current_source_manifest_sha256": "cf02ebd5177b86277ca54ad7b6cd33a23d0d3f5b47e87ca74254d92d04da6416",
+  "historical_assertions_modified": false,
+  "historical_evidence_sha256": "c0ec49c155dbb5049e28cb80487401894821adf203fbbced49b69207b9c886a8",
+  "historical_profile": {
+    "budget_repr": [
+      "Budget(max_hypotheses=48, max_associations=100000, max_paths=100000, max_field_paths=10000, max_tracks=256, max_reference_terms=2000000, timeout_seconds=120.0, history_lag=4)"
+    ],
+    "current": {
+      "observed_common_entries": {
+        "<module>": 1,
+        "Budget": 1,
+        "Budget.__post_init__": 10,
+        "BudgetExceeded": 1,
+        "NumericInconclusive": 1,
+        "Refusal": 1,
+        "WorkMeter": 1,
+        "ZeroLikelihood": 1,
+        "canonical": 66,
+        "check_rows": 12,
+        "digest": 66,
+        "plain": 7758
+      },
+      "outcomes": {
+        "error": 27,
+        "failure": 8,
+        "passed": 140
+      },
+      "passed_with_owner_refusal_during_call": [
+        "tests/test_b017_n23_issued_ideal.py::test_dropping_event_refused",
+        "tests/test_b017_n23_issued_ideal.py::test_forged_evidence_floor_rejected",
+        "tests/test_b017_n23_issued_ideal.py::test_forged_first_live_W_bound_rejected",
+        "tests/test_b017_n23_issued_ideal.py::test_forged_numeric_bound_rejected",
+        "tests/test_b017_n23_issued_ideal.py::test_observation_identity_swap_rejected",
+        "tests/test_b017_n23_issued_ideal.py::test_wrong_node_radius_rejected",
+        "tests/test_b017_native_beta_gamma_n17.py::test_mutation_fails_closed[bad4]",
+        "tests/test_b017_native_beta_gamma_n17.py::test_tampered_math_or_source_refused[corrupt_poisson_rate]",
+        "tests/test_b017_native_beta_gamma_n17.py::test_tampered_math_or_source_refused[corrupt_source_beta]",
+        "tests/test_b017_native_beta_gamma_n17.py::test_tampered_math_or_source_refused[missing_beta]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[cdf_claim]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[fake_margin]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[missing_parent_dependent_shapes]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[node_hex]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[reordered_rows]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[row_duplicated]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[row_removed]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[source_sha]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[source_shape_hex]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[strengthened_claim]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[survivor_parent_hex]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[uniform_node_hex]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[upper_radius]",
+        "tests/test_b017_native_beta_n16.py::test_mutated_certificate_refused[wrong_observation]",
+        "tests/test_b017_native_emission_n20.py::test_review_missing_case_refused",
+        "tests/test_b017_native_emission_n20.py::test_review_source_hash_forgery_refused",
+        "tests/test_b017_native_exp15.py::test_artificial_beta_node_refused",
+        "tests/test_b017_native_exp15.py::test_duplicate_record_refused",
+        "tests/test_b017_native_exp15.py::test_forged_small_error_bound_refused",
+        "tests/test_b017_native_exp15.py::test_invalid_claim_refused",
+        "tests/test_b017_native_exp15.py::test_omitted_source_rate_refused",
+        "tests/test_b017_native_exp15.py::test_unsupported_promotion_flag_refused",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[delete_branch]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[delete_parent]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[extra_parent]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[fake_zero_mass_defect]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[false_error]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[false_gibbs_denominator]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[false_total]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[source_hex]",
+        "tests/test_b017_native_population_n18.py::test_mathematical_forgery_refused[wrong_primitive]",
+        "tests/test_b017_native_transition_n19.py::test_error_budget_forgery_refused",
+        "tests/test_b017_native_transition_n19.py::test_extent_component_mutation_refused",
+        "tests/test_b017_native_transition_n19.py::test_field_marginal_mutation_refused",
+        "tests/test_b017_native_transition_n19.py::test_group_defect_concealment_refused",
+        "tests/test_b017_native_transition_n19.py::test_group_event_relabel_refused",
+        "tests/test_b017_native_transition_n19.py::test_model_digest_switch_refused",
+        "tests/test_b017_native_transition_n19.py::test_spatial_evidence_removal_refused",
+        "tests/test_b017_native_transition_n19.py::test_spatial_interval_narrowing_refused",
+        "tests/test_b017_native_transition_n19.py::test_spatial_issued_probability_mutation_refused"
+      ],
+      "refused": [
+        "tests.test_b017_n23_issued_ideal::test_frozen_cert_reproduces",
+        "tests.test_b017_n23_issued_ideal::test_independent_different_algorithm",
+        "tests.test_b017_native_beta_gamma_n17::test_20_expected_scalar_cases_proved",
+        "tests.test_b017_native_beta_gamma_n17::test_independent_review_passed",
+        "tests.test_b017_native_beta_gamma_n17::test_producer_output_byte_replay",
+        "tests.test_b017_native_beta_gamma_n17::test_source_poisson_bounded_three_values",
+        "tests.test_b017_native_beta_gamma_n17::test_verified_certificates_have_typed_scope",
+        "tests.test_b017_native_beta_n16::test_all_axis_node_counts",
+        "tests.test_b017_native_beta_n16::test_canonical_evidence_reproduces",
+        "tests.test_b017_native_beta_n16::test_independent_20_node_reviewer_passes",
+        "tests.test_b017_native_beta_n16::test_parent_propagation_and_shape_rounding",
+        "tests.test_b017_native_emission_n20::test_case_sha_and_source_root_locked",
+        "tests.test_b017_native_emission_n20::test_common_epoch0_and_opportunity_nonalias",
+        "tests.test_b017_native_emission_n20::test_complete_q2_weight_closure",
+        "tests.test_b017_native_emission_n20::test_frozen_native_emission_inside_new_scoped_ceiling[C06_EPOCH1]",
+        "tests.test_b017_native_emission_n20::test_frozen_native_emission_inside_new_scoped_ceiling[C08_EPOCH1]",
+        "tests.test_b017_native_emission_n20::test_frozen_native_emission_inside_new_scoped_ceiling[EPOCH0]",
+        "tests.test_b017_native_emission_n20::test_full_N15_rate_table_locked",
+        "tests.test_b017_native_emission_n20::test_independent_proved_pi_and_gaussian_catalog",
+        "tests.test_b017_native_exp15::test_all_rows_have_proved_rational_rate_enclosure",
+        "tests.test_b017_native_exp15::test_bound_magnitude_and_no_continuum_promotion",
+        "tests.test_b017_native_exp15::test_independent_MPFR_reviewer_recomputes_finite_universe",
+        "tests.test_b017_native_exp15::test_parent_source_lock_and_both_cases",
+        "tests.test_b017_native_exp15::test_replay_byte_identical_to_frozen_release",
+        "tests.test_b017_native_population_n18::test_all_original_pop_rows_positive_and_defects_visible",
+        "tests.test_b017_native_population_n18::test_expected_complete_source_support",
+        "tests.test_b017_native_population_n18::test_independent_review",
+        "tests.test_b017_native_population_n18::test_math_scope_gates",
+        "tests.test_b017_native_population_n18::test_no_survival_birth_support_mislabeled",
+        "tests.test_b017_native_population_n18::test_not_represented_as_group_kernel_or_observation",
+        "tests.test_b017_native_population_n18::test_source_certificate_byte_replay",
+        "tests.test_b017_native_population_n18::test_source_parent_universe_matches_independent",
+        "tests.test_b017_native_transition_n19::test_exact_producer_replay_byte_identity",
+        "tests.test_b017_native_transition_n19::test_independent_review_complete_byte_identity",
+        "tests.test_b017_native_transition_n19::test_source_parent_is_still_frozen"
+      ]
+    },
+    "historical": {
+      "observed_common_entries": {
+        "<module>": 1,
+        "Budget": 1,
+        "Budget.__post_init__": 10,
+        "BudgetExceeded": 1,
+        "NumericInconclusive": 1,
+        "Refusal": 1,
+        "WorkMeter": 1,
+        "ZeroLikelihood": 1,
+        "canonical": 789,
+        "check_rows": 156,
+        "digest": 789,
+        "plain": 82919
+      },
+      "outcomes": {
+        "passed": 175
+      },
+      "passed_with_owner_refusal_during_call": [],
+      "refused": []
+    },
+    "identical_import_budgets": [
+      "ffbbp.finite_extent_reference",
+      "ffbbp.finite_extent_reference",
+      "ffbbp.gaussian_multisensor_reference",
+      "ffbbp.gaussian_multisensor_reference",
+      "ffbbp.gaussian_multisensor_reference",
+      "ffbbp.gaussian_multisensor_reference",
+      "ffbbp.reference",
+      "ffbbp.reference",
+      "ffbbp.reference",
+      "ffbbp.reference"
+    ],
+    "matching_transcripts": {
+      "N15_rates": {
+        "rows": 320,
+        "sha256": "4fde935da019f035989eba348b3f03f2a7408e860520620133a41181fad0a837"
+      },
+      "N16_N17_quantile_logpdf": {
+        "rows": 20,
+        "sha256": "33cc8e90f5ac148a197b5c60b5f2b2b6cd593f580bfe35e7ef4dfd17908b4274"
+      },
+      "N17_poisson": {
+        "rows": 3,
+        "sha256": "75e7f46182f0fac9d6a27684bfeae89e4aaf511ea13cc78f3cbe4f3096950cee"
+      },
+      "N18_population": {
+        "rows": 23,
+        "sha256": "e88157dbe4d905e7c8361cdd2682f7824590325bb3543627d040e444a58f15c2"
+      },
+      "N19_groups": {
+        "rows": 89,
+        "sha256": "641b421ccd41b473a76362841ab10a41b8100cf810be70105c546a76724b41e6"
+      },
+      "N19_spatial": {
+        "rows": 5030,
+        "sha256": "2cc1abbf7a1bab1885426bb3442fbe9fa404c825d551d991a74555c47d0287c2"
+      },
+      "N20_C06": {
+        "rows": 12962,
+        "sha256": "fc706e1fa827848223c49241819c63e8d928f0bf53f74b36ca7388e283700ac4"
+      },
+      "N20_C08": {
+        "rows": 12962,
+        "sha256": "026441f6a7980c7e5f8a0df7d38b37d32ee2d6f9800008c65a69d997835a7975"
+      },
+      "N20_initial": {
+        "rows": 546,
+        "sha256": "1e5a09da051acb182e31c66aafca7b5a20a28910fd6f52b75b06d4fcfca6c1fc"
+      },
+      "N23_perturbed_singleton_worlds": {
+        "rows": 320,
+        "sha256": "37d39105ced425ba9f18db220343bbf0f9774f9b3ac6c3c91f50ee95418af781"
+      },
+      "first_worlds": {
+        "rows": 1058,
+        "sha256": "ff3c9aa2a3ad00b1de53c4b5ac4f38e0cbc92ee7812cdfe4dbed5ab5caf4adcd"
+      }
+    },
+    "profile": {
+      "AVX512_SKX": true,
+      "libc": "glibc 2.41",
+      "machine": "x86_64",
+      "mpfr": "4.2.2",
+      "numpy": "2.3.5",
+      "openblas": {
+        "numpy": "SkylakeX",
+        "scipy": "SkylakeX"
+      },
+      "pytest": "9.0.2",
+      "python": "3.13.5",
+      "scipy": "1.17.0"
+    }
+  },
+  "new_credit_for_owner_refusals": 0,
+  "public": {
+    "matching_transcripts": {
+      "N15_rates": {
+        "rows": 320,
+        "sha256": "4fde935da019f035989eba348b3f03f2a7408e860520620133a41181fad0a837"
+      },
+      "N16_N17_quantile_logpdf": {
+        "rows": 20,
+        "sha256": "33cc8e90f5ac148a197b5c60b5f2b2b6cd593f580bfe35e7ef4dfd17908b4274"
+      },
+      "N17_poisson": {
+        "rows": 3,
+        "sha256": "75e7f46182f0fac9d6a27684bfeae89e4aaf511ea13cc78f3cbe4f3096950cee"
+      },
+      "N18_population": {
+        "rows": 23,
+        "sha256": "e88157dbe4d905e7c8361cdd2682f7824590325bb3543627d040e444a58f15c2"
+      },
+      "N19_groups": {
+        "rows": 89,
+        "sha256": "641b421ccd41b473a76362841ab10a41b8100cf810be70105c546a76724b41e6"
+      },
+      "N19_spatial": {
+        "rows": 5030,
+        "sha256": "2cc1abbf7a1bab1885426bb3442fbe9fa404c825d551d991a74555c47d0287c2"
+      },
+      "N20_C06": {
+        "rows": 12962,
+        "sha256": "fc706e1fa827848223c49241819c63e8d928f0bf53f74b36ca7388e283700ac4"
+      },
+      "N20_C08": {
+        "rows": 12962,
+        "sha256": "026441f6a7980c7e5f8a0df7d38b37d32ee2d6f9800008c65a69d997835a7975"
+      },
+      "N20_initial": {
+        "rows": 546,
+        "sha256": "1e5a09da051acb182e31c66aafca7b5a20a28910fd6f52b75b06d4fcfca6c1fc"
+      },
+      "N23_perturbed_singleton_worlds": {
+        "rows": 320,
+        "sha256": "37d39105ced425ba9f18db220343bbf0f9774f9b3ac6c3c91f50ee95418af781"
+      },
+      "first_worlds": {
+        "rows": 1058,
+        "sha256": "ff3c9aa2a3ad00b1de53c4b5ac4f38e0cbc92ee7812cdfe4dbed5ab5caf4adcd"
+      }
+    },
+    "profile": [
+      "3.12.16",
+      "2.3.5",
+      "1.17.0"
+    ]
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_DEV56_NUMERICAL_OWNER_COMPARISON_V1"
+}

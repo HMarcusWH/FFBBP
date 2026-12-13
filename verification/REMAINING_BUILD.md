@@ -1,5 +1,9 @@
 # Remaining build roadmap
 
+## DEV56 · next qualification work
+
+Use [DEV56](DEV56_VERIFICATION.md) and the candidate runtime artifact for current counts. Preserve 39 historical source comparisons, issue separately reviewed current-source evidence, exercise the 11 Linux checks on a suitable host and resolve the 45 strict-warning outcomes. Recheck the exact reasons for the [50 expected-error passes](DEV56_OWNER.md). Follow the [edition review](DEV56_EDITION_REVIEW.md) before adopting proof changes. Earlier milestones below retain their original counts.
+
 ## DEV55 · evidence recovery and mathematical diagnostics
 
 See the [new recovery and partition-bounds record](DEV55_RECOVERY.md). The recovered R6 archive identifies first prerequisites for 418 historical slots; 40 still lack a complete first-prerequisite set. The exact original R93 owner is fully recoverable and passed the 109-case original-owner replay. The remaining current-source executions, environment obligations and broader continuous certification are separate. No final release is authorized.

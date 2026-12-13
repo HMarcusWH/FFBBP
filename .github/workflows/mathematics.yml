@@ -130,6 +130,7 @@ jobs:
           python3 examples/finite_evidence_checks.py
           python3 -I -B examples/residual_finite_checks.py
           python3 -I -B verification/extensions/check.py
+          python3 -I -B verification/diagnostics/check_dev56_partition.py
 
   lean:
     name: Lean bootstrap
@@ -173,6 +174,10 @@ jobs:
         run: |
           set -o pipefail
           lake build FFBBP 2>&1 | tee lean-build.log
+      - name: Check the standalone conditional partition certificates
+        run: |
+          set -euo pipefail
+          python3 -I -B verification/diagnostics/check_dev56_partition.py --lean | tee partition56.log
       - name: Report fixed-event definition dependencies (diagnostic)
         run: |
           set -o pipefail
@@ -211,6 +216,7 @@ jobs:
             lake-manifest.json
             lean-smoke.log
             lean-build.log
+            partition56.log
             int-primitive-audit.log
             fixed-event-primitive-audit.log
             environment-audit.log

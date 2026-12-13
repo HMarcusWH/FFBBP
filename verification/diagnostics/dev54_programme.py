@@ -86,7 +86,12 @@ def assessment():
             or any(t['status'] != 'OPEN_UNQUALIFIED' or t['independent_acceptance'] is not False
                    for t in plan['tasks'])):
         raise ValueError('historical qualification boundary changed')
-    table, availability = programme_paths.reconcile(plan)
+    table, availability = programme_paths.reconcile(plan, dev54=True)
+    if table != (ROOT / 'verification/register/PROGRAMME_PUBLIC_PATHS_DEV54.csv').read_bytes():
+        raise ValueError('historical DEV54 paths changed')
+    live, _ = programme_paths.reconcile(plan)
+    if live != programme_paths.TABLE.read_bytes():
+        raise ValueError('current programme paths changed')
     rows = {r['runtime_path']: r for r in csv.DictReader(io.StringIO(table.decode()))}
     changes = []
     for key, ids, description, paths in CHANGES:

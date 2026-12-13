@@ -1,5 +1,9 @@
 # Research status
 
+## DEV56 integrated verification · 13 December 2026
+
+[DEV56](verification/DEV56_VERIFICATION.md) exercised all 458 previously input-blocked cases. The local ledger records 7,960 distinct passes, including 45 that require the ordinary warning policy. The 18 guest cases require the run for this revision. The [source audit](verification/DEV56_OWNER.md) identifies 35 current refusals and a separate group of 50 passing controls with uncertain rejection reasons. The [partition results](verification/DEV56_LEAN.md) remain conditional. Scientific acceptance and release remain open.
+
 ## DEV55 recovery and mathematical diagnostics · 13 December 2026
 
 [DEV54 merged as 010bb7e](https://github.com/HMarcusWH/FFBBP/commit/010bb7e5e43f23f637b4f5745ad1ce1e9166e1e4); its post-merge [engineering](https://github.com/HMarcusWH/FFBBP/actions/runs/49131109469) and [mathematics](https://github.com/HMarcusWH/FFBBP/actions/runs/49131109473) workflows passed. The [DEV55 recovery record](verification/DEV55_RECOVERY.md) locates the first prerequisites for 418 of 458 missing-input identities in the verified private R6 archive. The exact R93 owner replay passed all 109 original legacy identities separately; these are not new current-source passes. The conditional rational partition bounds and recovery controls do not promote any scientific claim. All historical dispositions and release restrictions remain intact.

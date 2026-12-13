@@ -1,0 +1,80 @@
+{
+  "files": {
+    "tests.test_u06_gp_graph_contract.collection.json": "3f536fb187a7967efb1734b95146599893c94241a1aaccb94d62e4d82aa79559",
+    "tests.test_u06_gp_graph_contract.log": "7882410aca0bbf54b12f8ae64a20774d9ef6beb317e6719bce947c937c3e1276",
+    "tests.test_u06_gp_graph_contract.xml": "a543a2d83d6ac5ce20c1359272759405894067dd0fd1e2c84f06409e8b6b969a"
+  },
+  "module": "tests/test_u06_gp_graph_contract.py",
+  "profile": {
+    "distributions": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "attrs": "26.1.0",
+      "certifi": "2026.10.19",
+      "charset-normalizer": "3.5.3",
+      "filelock": "4.2.4",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "gpytorch": "1.15.2",
+      "idna": "3.18",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.5.3",
+      "linear-operator": "0.6.1",
+      "markupsafe": "3.0.3",
+      "mpmath": "1.3.0",
+      "multidict": "7.2.1",
+      "networkx": "3.7",
+      "numpy": "2.3.5",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "psutil": "7.2.2",
+      "pygments": "2.21.0",
+      "pyparsing": "3.3.2",
+      "pytest": "8.4.2",
+      "requests": "2.34.2",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.6.0",
+      "torch": "2.15.0+cpu",
+      "torch-geometric": "2.8.1",
+      "tqdm": "4.70.1",
+      "typing-extensions": "4.16.0",
+      "urllib3": "2.8.0",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1"
+    },
+    "independently_administered": false,
+    "machine": "x86_64",
+    "operating_system": "linux",
+    "python": "3.12.16",
+    "requirements_sha256": "bd03b22b7c6b3d4ce2afdc4d248c8d8c9a3451166f570b6796b6648989219c52",
+    "wheel_hashes_must_be_checked_at_install": true,
+    "wheels_sha256": "6e648b9551cefbcb940cb63e2852dfc5c8feef4ca300b0409e93e9d0fa2766d6"
+  },
+  "returncode": 0,
+  "runner_sha256": "6dfc9df904bbdafce8fa1fad28c036ba4266dff7d876206f1e3c61af7e74d2b8",
+  "source_inventory_sha256": "cf02ebd5177b86277ca54ad7b6cd33a23d0d3f5b47e87ca74254d92d04da6416",
+  "source_unchanged": true,
+  "sweep_sha256": "c8d54c327fcc5ffb8d1136052391b735219410da0e477a531155a1f587ac896b",
+  "timed_out": false,
+  "u08b_installed_file_comparison": {
+    "torch_geometric": {
+      "changed": 6,
+      "extra": 0,
+      "matched": 654,
+      "missing": 1
+    },
+    "xxhash": {
+      "changed": 0,
+      "extra": 1,
+      "matched": 4,
+      "missing": 1
+    }
+  },
+  "warnings_as_errors": true
+}

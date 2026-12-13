@@ -4,6 +4,8 @@ FFBBP is a research runtime for Bayesian inference over physical histories, grou
 
 ## Research runtime and validation
 
+[DEV56 verification](verification/DEV56_VERIFICATION.md) accounts for all 8,028 historical cases across the public sweep, restored inputs, native profiles and numerical guests. The local runs recorded 7,960 distinct passes. See the [owner audit](verification/DEV56_OWNER.md) for 50 passing tests that may stop at an earlier source check and the [bounded event study](verification/DEV56_BOUNDS.md) for the four conditional quadrature comparisons.
+
 Development build 54 adds [exact finite error transport](verification/DEV54_MATHEMATICS.md), [verified native GP and graph repairs](verification/DEV54_BACKENDS.md), [reproducible distribution checks](verification/DEV54_DISTRIBUTION.md) and [runtime integration repairs](verification/DEV54_RUNTIME.md). The [candidate verification record](verification/DEV54_VERIFICATION.md) reports the complete source sweep, fresh precision calculation, installed package and remaining qualifications. The [integrated plan](verification/DEV54_PLAN.md) and [current assessment of all 74 requirements](verification/DEV54_PROGRAMME.md) retain the distinction between implementation, measured results and scientific qualification.
 
 The [development build 53 repair record](verification/DEV53_REPAIRS.md) covers the numerical edge cases, journal compatibility, command-line output handling and mathematical review tools. It includes instructions for repeating the checks and a [map of 258 historical references](verification/register/PROGRAMME_PUBLIC_PATHS.csv).

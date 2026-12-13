@@ -1,0 +1,290 @@
+import FFBBP.Foundations.FiniteArithmetic
+
+/-!
+Conditional certificates for finite partitions. Use one positive common
+denominator per quantity. Translate the observable and both thresholds by
+the same constant to make them nonnegative. A separate constant k shifts
+each signed objective. No subtraction or rounded division is used.
+
+A mass, evidence and observable moment are supplied for each cell. They
+need not factor through a single representative point in the cell.
+-/
+
+namespace FFBBP.Dev56Partition
+
+open FiniteLaw FiniteLaw.Arithmetic
+
+universe u
+variable {X : Type u}
+
+def total (f : X → Nat) : List X → Nat
+  | [] => 0
+  | x :: xs => f x + total f xs
+
+def cost (xs : List X) (w c : X → Nat) : Nat :=
+  total (fun i => w i * c i) xs
+
+theorem cancel {a b k : Nat} (h : a + k ≤ b + k) : a ≤ b := by
+  induction k with
+  | zero => exact h
+  | succ k ih => exact ih (Nat.le_of_succ_le_succ h)
+
+theorem totalScale (xs : List X) (f : X → Nat) (t : Nat) :
+    total (fun i => f i * t) xs = total f xs * t := by
+  induction xs with
+  | nil => exact (Nat.zero_mul t).symm
+  | cons i xs ih =>
+    exact (repairAddCongr (rfl : f i * t = f i * t) ih).trans (addMul _ _ _).symm
+
+theorem totalMono (xs : List X) (f g : X → Nat) (h : ∀ i ∈ xs, f i ≤ g i) :
+    total f xs ≤ total g xs := by
+  induction xs with
+  | nil => exact Nat.le_refl 0
+  | cons i xs ih =>
+    exact Nat.add_le_add (h i (.head _)) (ih (fun j hj => h j (.tail i hj)))
+
+theorem totalPairs (xs : List X) (a b c d : X → Nat)
+    (h : ∀ i ∈ xs, a i + b i ≤ c i + d i) :
+    total a xs + total b xs ≤ total c xs + total d xs := by
+  induction xs with
+  | nil => exact Nat.le_refl 0
+  | cons i xs ih =>
+    exact Nat.le_trans (Nat.le_of_eq (addFour (a i) (total a xs) (b i) (total b xs)))
+      (Nat.le_trans (Nat.add_le_add (h i (.head _)) (ih (fun j hj => h j (.tail i hj))))
+        (Nat.le_of_eq (addFour (c i) (d i) (total c xs) (total d xs))))
+
+/-- Transport a linear inequality from the worse endpoint of its interval. -/
+theorem transport {A B v w t g : Nat} (h : A + v * t ≤ B + v * g)
+    (order : (v ≤ w ∧ t ≤ g) ∨ (w ≤ v ∧ g ≤ t)) :
+    A + w * t ≤ B + w * g := by
+  cases order with
+  | inl up =>
+    obtain ⟨k, hk⟩ := Nat.le.dest up.1
+    rw [← hk, addMul, addMul, ← Nat.add_assoc, ← Nat.add_assoc]
+    exact Nat.add_le_add h (repairMulLeLeft up.2 k)
+  | inr down =>
+    obtain ⟨k, hk⟩ := Nat.le.dest down.1
+    rw [← hk, addMul, addMul, ← Nat.add_assoc, ← Nat.add_assoc] at h
+    exact cancel (Nat.le_trans
+      (Nat.add_le_add_left (repairMulLeLeft down.2 k) (A + w * t)) h)
+
+/-- The two endpoint checks imply the bound at every admissible evidence
+    mass, including the case of zero mass. -/
+theorem cell {p a b e c k t g : Nat} (lo : p * a ≤ e) (hi : e ≤ p * b)
+    (left : c + a * t ≤ k + a * g) (right : c + b * t ≤ k + b * g) :
+    p * c + e * t ≤ p * k + e * g := by
+  cases Nat.le_total t g with
+  | inl up =>
+    have h := repairMulLeLeft left p
+    rw [repairMulAdd, repairMulAdd, ← repairMulAssoc, ← repairMulAssoc] at h
+    exact transport h (Or.inl ⟨lo, up⟩)
+  | inr down =>
+    have h := repairMulLeLeft right p
+    rw [repairMulAdd, repairMulAdd, ← repairMulAssoc, ← repairMulAssoc] at h
+    exact transport h (Or.inr ⟨hi, down⟩)
+
+/-- The cheaper allocation holds at least as much mass below the pivot
+    and at most as much above it. Tied cells need no ordering. -/
+def Pivot (xs : List X) (q p c : X → Nat) (r : Nat) : Prop :=
+  total q xs = total p xs ∧
+    ∀ i ∈ xs, (q i ≤ p i ∧ r ≤ c i) ∨ (p i ≤ q i ∧ c i ≤ r) ∨ c i = r
+
+theorem optimal {xs : List X} {q p c : X → Nat} {r : Nat} (h : Pivot xs q p c r) :
+    cost xs q c ≤ cost xs p c := by
+  have each : ∀ i ∈ xs, q i * c i + p i * r ≤ p i * c i + q i * r := by
+    intro i hi
+    rw [Nat.add_comm (p i * c i)]
+    apply transport (Nat.le_of_eq (Nat.add_comm (q i * c i) (q i * r)))
+    cases h.2 i hi with
+    | inl l => exact Or.inl l
+    | inr rest =>
+      cases rest with
+      | inl u => exact Or.inr u
+      | inr tie =>
+        cases Nat.le_total (q i) (p i) with
+        | inl lt => exact Or.inl ⟨lt, Nat.le_of_eq tie.symm⟩
+        | inr gt => exact Or.inr ⟨gt, Nat.le_of_eq tie⟩
+  have sum := totalPairs xs (fun i => q i * c i) (fun i => p i * r)
+    (fun i => p i * c i) (fun i => q i * r) each
+  rw [totalScale, totalScale, h.1] at sum
+  exact cancel sum
+
+/-- A probability box after clearing the common mass denominator M. -/
+def Feasible (xs : List X) (l u : X → Nat) (M : Nat) (p : X → Nat) : Prop :=
+  total p xs = M ∧ ∀ i ∈ xs, l i ≤ p i ∧ p i ≤ u i
+
+/-- At coefficients above the pivot use the first supplied endpoint,
+    below it the second. Pass (l,u) for a minimum and (u,l) for a maximum. -/
+def Saturated (xs : List X) (first second q c : X → Nat) (r : Nat) : Prop :=
+  ∀ i ∈ xs, (q i = first i ∧ r ≤ c i) ∨ (q i = second i ∧ c i ≤ r) ∨ c i = r
+
+def Minimum (xs : List X) (l u : X → Nat) (M : Nat) (c : X → Nat) (z : Nat) : Prop :=
+  ∃ q r, Feasible xs l u M q ∧ Saturated xs l u q c r ∧ cost xs q c = z
+
+def Maximum (xs : List X) (l u : X → Nat) (M : Nat) (c : X → Nat) (z : Nat) : Prop :=
+  ∃ q r, Feasible xs l u M q ∧ Saturated xs u l q c r ∧ cost xs q c = z
+
+variable {xs : List X} {l u p a b e g h n c : X → Nat} {M z : Nat}
+
+theorem minimumCost (box : Feasible xs l u M p) (cert : Minimum xs l u M c z) :
+    z ≤ cost xs p c := by
+  obtain ⟨q, r, valid, sat, eq⟩ := cert
+  rw [← eq]
+  refine optimal (r := r) ⟨valid.1.trans box.1.symm, ?_⟩
+  intro i hi
+  cases sat i hi with
+  | inl left =>
+    exact Or.inl ⟨Nat.le_trans (Nat.le_of_eq left.1) (box.2 i hi).1, left.2⟩
+  | inr rest =>
+    cases rest with
+    | inl right =>
+      exact Or.inr (Or.inl ⟨Nat.le_trans (box.2 i hi).2 (Nat.le_of_eq right.1.symm), right.2⟩)
+    | inr tie => exact Or.inr (Or.inr tie)
+
+theorem maximumCost (box : Feasible xs l u M p) (cert : Maximum xs l u M c z) :
+    cost xs p c ≤ z := by
+  obtain ⟨q, r, valid, sat, eq⟩ := cert
+  rw [← eq]
+  refine optimal (r := r) ⟨box.1.trans valid.1.symm, ?_⟩
+  intro i hi
+  cases sat i hi with
+  | inl left =>
+    exact Or.inl ⟨Nat.le_trans (box.2 i hi).2 (Nat.le_of_eq left.1.symm), left.2⟩
+  | inr rest =>
+    cases rest with
+    | inl right =>
+      exact Or.inr (Or.inl ⟨Nat.le_trans (Nat.le_of_eq right.1) (box.2 i hi).1, right.2⟩)
+    | inr tie => exact Or.inr (Or.inr tie)
+
+/-- Bounds on the sum of arbitrary cell integrals e enclosed by mass
+    times the cell endpoints. Applied below with e the likelihood mass. -/
+theorem integralBounds {L U : Nat} (box : Feasible xs l u M p)
+    (localBounds : ∀ i ∈ xs, p i * a i ≤ e i ∧ e i ≤ p i * b i)
+    (lo : Minimum xs l u M a L) (hi : Maximum xs l u M b U) :
+    L ≤ total e xs ∧ total e xs ≤ U := by
+  exact ⟨Nat.le_trans (minimumCost box lo)
+    (totalMono xs (fun i => p i * a i) e (fun i hi => (localBounds i hi).1)),
+    Nat.le_trans (totalMono xs e (fun i => p i * b i) (fun i hi => (localBounds i hi).2))
+      (maximumCost box hi)⟩
+
+/-- Each c i - k is at most both likelihood endpoints times (g i - t).
+    The minimum of the shifted objective must be at least M * k. -/
+def LowerSign (xs : List X) (l u : X → Nat) (M : Nat) (a b g : X → Nat) (t : Nat) : Prop :=
+  ∃ c k z, Minimum xs l u M c z ∧ M * k ≤ z ∧
+    ∀ i ∈ xs, c i + a i * t ≤ k + a i * g i ∧ c i + b i * t ≤ k + b i * g i
+
+/-- The upper threshold uses its own allocation, pivot and shift. -/
+def UpperSign (xs : List X) (l u : X → Nat) (M : Nat) (a b h : X → Nat) (t : Nat) : Prop :=
+  ∃ c k z, Maximum xs l u M c z ∧ z ≤ M * k ∧
+    ∀ i ∈ xs, k + a i * h i ≤ c i + a i * t ∧ k + b i * h i ≤ c i + b i * t
+
+theorem lowerMoment {t : Nat} (box : Feasible xs l u M p)
+    (mass : ∀ i ∈ xs, p i * a i ≤ e i ∧ e i ≤ p i * b i)
+    (moment : ∀ i ∈ xs, e i * g i ≤ n i)
+    (cert : LowerSign xs l u M a b g t) :
+    total e xs * t ≤ total n xs := by
+  obtain ⟨d, k, v, extreme, sign, endpoints⟩ := cert
+  have bound := Nat.le_trans sign (minimumCost box extreme)
+  have sum := totalPairs xs (fun i => p i * d i) (fun i => e i * t)
+    (fun i => p i * k) n (fun i hi => Nat.le_trans
+      (cell (mass i hi).1 (mass i hi).2 (endpoints i hi).1 (endpoints i hi).2)
+      (Nat.add_le_add_left (moment i hi) _))
+  rw [totalScale xs e t, totalScale xs p k, box.1] at sum
+  have both := Nat.le_trans (Nat.add_le_add_right bound (total e xs * t)) sum
+  rw [Nat.add_comm (M * k), Nat.add_comm (M * k)] at both
+  exact cancel both
+
+theorem upperMoment {t : Nat} (box : Feasible xs l u M p)
+    (mass : ∀ i ∈ xs, p i * a i ≤ e i ∧ e i ≤ p i * b i)
+    (moment : ∀ i ∈ xs, n i ≤ e i * h i)
+    (cert : UpperSign xs l u M a b h t) :
+    total n xs ≤ total e xs * t := by
+  obtain ⟨d, k, v, extreme, sign, endpoints⟩ := cert
+  have bound := Nat.le_trans (maximumCost box extreme) sign
+  have sum := totalPairs xs (fun i => p i * k) n
+    (fun i => p i * d i) (fun i => e i * t) (fun i hi => Nat.le_trans
+      (Nat.add_le_add_left (moment i hi) _)
+      (cell (mass i hi).1 (mass i hi).2 (endpoints i hi).1 (endpoints i hi).2))
+  rw [totalScale xs e t, totalScale xs p k, box.1] at sum
+  have both := Nat.le_trans sum (Nat.add_le_add_right bound (total e xs * t))
+  rw [Nat.add_comm (M * k), Nat.add_comm (M * k)] at both
+  exact cancel both
+
+/-- D is the positive common observable denominator. The returned
+    conditional moment is represented on the existing FFBBP ratio type. -/
+theorem posteriorBounds {L U low high D : Nat} (scale : 0 < D)
+    (box : Feasible xs l u M p)
+    (mass : ∀ i ∈ xs, p i * a i ≤ e i ∧ e i ≤ p i * b i)
+    (moment : ∀ i ∈ xs, e i * g i ≤ n i ∧ n i ≤ e i * h i)
+    (lo : Minimum xs l u M a L) (hi : Maximum xs l u M b U) (floor : 0 < L)
+    (lower : LowerSign xs l u M a b g low) (upper : UpperSign xs l u M a b h high) :
+    (L ≤ total e xs ∧ total e xs ≤ U) ∧
+      ∃ pos : 0 < total e xs,
+        RatioLE ⟨low, D, scale⟩ ⟨total n xs, total e xs * D, Nat.mul_pos pos scale⟩ ∧
+        RatioLE ⟨total n xs, total e xs * D, Nat.mul_pos pos scale⟩ ⟨high, D, scale⟩ := by
+  have evidence := integralBounds box mass lo hi
+  have bottom := lowerMoment box mass (fun i hi => (moment i hi).1) lower
+  have top := upperMoment box mass (fun i hi => (moment i hi).2) upper
+  refine ⟨evidence, Nat.lt_of_lt_of_le floor evidence.1, ?_, ?_⟩
+  · change low * (total e xs * D) ≤ total n xs * D
+    rw [← repairMulAssoc, Nat.mul_comm low]
+    exact repairMulLeRight bottom D
+  · change total n xs * D ≤ high * (total e xs * D)
+    rw [← repairMulAssoc, Nat.mul_comm high]
+    exact repairMulLeRight top D
+
+def two (x y : Nat) (i : Bool) : Nat := if i then y else x
+
+/-- Two cells with masses in [1/4,3/4], likelihood intervals [1,2] and
+    [2,3], and observable values 0 and 1. Both sign checks attain zero.
+    The certificate applies to every feasible pair of cell contributions. -/
+theorem twoCell {m w v : Bool → Nat}
+    (box : Feasible [false, true] (two 1 1) (two 3 3) 4 m)
+    (mass : ∀ i ∈ [false, true], m i * two 1 2 i ≤ w i ∧ w i ≤ m i * two 2 3 i)
+    (moment : ∀ i ∈ [false, true], v i = w i * two 0 20 i) :
+    (5 ≤ total w [false, true] ∧ total w [false, true] ≤ 11) ∧
+      ∃ pos : 0 < total w [false, true],
+        RatioLE ⟨5, 20, by decide⟩
+          ⟨total v [false, true], total w [false, true] * 20, Nat.mul_pos pos (by decide)⟩ ∧
+        RatioLE ⟨total v [false, true], total w [false, true] * 20, Nat.mul_pos pos (by decide)⟩
+          ⟨18, 20, by decide⟩ := by
+  have left : Feasible [false, true] (two 1 1) (two 3 3) 4 (two 3 1) :=
+    ⟨rfl, by intro i _; cases i <;> decide⟩
+  have right : Feasible [false, true] (two 1 1) (two 3 3) 4 (two 1 3) :=
+    ⟨rfl, by intro i _; cases i <;> decide⟩
+  apply posteriorBounds (g := two 0 20) (h := two 0 20) (by decide) box mass
+  · exact fun i hi => ⟨Nat.le_of_eq (moment i hi).symm, Nat.le_of_eq (moment i hi)⟩
+  · exact ⟨two 3 1, 1, left, by intro i _; cases i <;> decide, rfl⟩
+  · exact ⟨two 1 3, 2, right, by intro i _; cases i <;> decide, rfl⟩
+  · decide
+  · exact ⟨two 0 40, 10, 40, ⟨two 3 1, 20, left, by intro i _; cases i <;> decide, rfl⟩,
+      by decide, by intro i _; cases i <;> decide⟩
+  · exact ⟨two 0 24, 18, 72, ⟨two 1 3, 12, right, by intro i _; cases i <;> decide, rfl⟩,
+      by decide, by intro i _; cases i <;> decide⟩
+
+end FFBBP.Dev56Partition
+
+#print axioms FFBBP.Dev56Partition.total
+#print axioms FFBBP.Dev56Partition.cost
+#print axioms FFBBP.Dev56Partition.cancel
+#print axioms FFBBP.Dev56Partition.totalScale
+#print axioms FFBBP.Dev56Partition.totalMono
+#print axioms FFBBP.Dev56Partition.totalPairs
+#print axioms FFBBP.Dev56Partition.transport
+#print axioms FFBBP.Dev56Partition.cell
+#print axioms FFBBP.Dev56Partition.Pivot
+#print axioms FFBBP.Dev56Partition.optimal
+#print axioms FFBBP.Dev56Partition.Feasible
+#print axioms FFBBP.Dev56Partition.Saturated
+#print axioms FFBBP.Dev56Partition.Minimum
+#print axioms FFBBP.Dev56Partition.Maximum
+#print axioms FFBBP.Dev56Partition.minimumCost
+#print axioms FFBBP.Dev56Partition.maximumCost
+#print axioms FFBBP.Dev56Partition.integralBounds
+#print axioms FFBBP.Dev56Partition.LowerSign
+#print axioms FFBBP.Dev56Partition.UpperSign
+#print axioms FFBBP.Dev56Partition.lowerMoment
+#print axioms FFBBP.Dev56Partition.upperMoment
+#print axioms FFBBP.Dev56Partition.posteriorBounds
+#print axioms FFBBP.Dev56Partition.two
+#print axioms FFBBP.Dev56Partition.twoCell

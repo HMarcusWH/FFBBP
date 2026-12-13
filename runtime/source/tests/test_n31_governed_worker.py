@@ -236,12 +236,15 @@ def test_source_signature_rehash_attack_refused(governed):
 def test_wal_uncommitted_process_kill_keeps_previous_head(governed):
     old=governed.anchor()
     code='import sqlite3,sys,time; c=sqlite3.connect(sys.argv[1],isolation_level=None); c.execute("PRAGMA journal_mode=WAL"); c.execute("BEGIN IMMEDIATE"); c.execute("UPDATE n31_governance_meta SET head=? WHERE id=1",("0"*64,)); print("UNCOMMITTED",flush=True);time.sleep(30)'
-    child=subprocess.Popen([sys.executable,'-c',code,str(governed.journal.path)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
-    try:
-        assert child.stdout.readline().strip()=='UNCOMMITTED'
-        child.kill();child.wait(timeout=10)
-    finally:
-        if child.poll() is None:child.kill()
+    # Always reap the WAL writer and close both pipes, including on a failed handshake.
+    with subprocess.Popen([sys.executable, '-c', code, str(governed.journal.path)],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as child:
+        try:
+            assert child.stdout.readline().strip()=='UNCOMMITTED'
+        finally:
+            if child.poll() is None:
+                child.kill()
+            child.wait(timeout=10)
     assert governed.anchor()==old
     reopen=g.GovernedJournal(governed.journal.path,sample.root(),old)
     reopen.close()
