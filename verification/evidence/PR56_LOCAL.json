@@ -1,0 +1,156 @@
+{
+  "controls": {
+    "archive": 4,
+    "entry_point": 8,
+    "math_verifier": 33,
+    "review": 10,
+    "strict_runner": 12
+  },
+  "file_audit": {
+    "b16_text_members": 47,
+    "compiled_python_sources": 1145,
+    "json_files": 608,
+    "jsonl_files": 2,
+    "jsonl_rows": 8,
+    "q2_files": 2,
+    "q2_rows": 2306312
+  },
+  "fresh_precision": {
+    "equals_record": "runtime/records/precision_fresh.json",
+    "per_backend_cells": 5832,
+    "summary_sha256": "e5c0e2959f63e0eb71fbcbc8649bd87c8301403e484d610c4cde7f39fe5af2a9",
+    "tested_commit": "d68ef7ed24f83a82d873644db40a7c7e0bd82f24"
+  },
+  "interpreter": "3.12.16",
+  "inventory": {
+    "manifest_sha256": "d93262755f1227bd79d25fa66a611be19a84c5b8b3f1455e11ad71a706a36cec",
+    "package_files": 1785,
+    "release_authorized": false,
+    "scope": "public research subset"
+  },
+  "journal": {
+    "head": "c91fae151d1bd84a254dd6db17d42c99bbef734422cb6dcc3be26147fc77a4bf",
+    "verified_generations": 6
+  },
+  "offline_mathematics": {
+    "additional_extension_examples": 11,
+    "archives": {
+      "ci48303592451.zip": "637c4b3f346355c5e096f0f9f73fa79422d4812103d5136d74e3c08a4556db57",
+      "ci48352097314.zip": "a2aab5a66d5c4d440700fafc1936f9bb44881a6bd427566aeaa3239921e77cd4",
+      "ci48408543760.zip": "aecdf8698d6fd4d2a405b456ba7ef8a06cf7b0b78a8d313802ed260ab541d9ed",
+      "ci48408543848.zip": "311d165c5a241cdbc7814f263a5edb09738b93689034ff4826448656e898d56c",
+      "ci48408543870.zip": "b2e955b48cbea4b66a0a0deee752f4e30ee36735927caaf8106094fa7f9de818",
+      "ci48409212708.zip": "617143b537b95904c5a582ac7b7baf5b9d77f97a7995efd8c7a720a00f3f56a6"
+    },
+    "bundle_restored": true,
+    "examples": {
+      "abstract_counterexamples": 126,
+      "finite_evidence_checks": 5,
+      "measure_residual_checks": 2,
+      "real_residual_checks": 3,
+      "residual_finite_checks": 3,
+      "strong_law_residual_checks": 3,
+      "structural_correspondence_checks": 3
+    },
+    "local_native_build": false,
+    "pins": {
+      "analytical": "266e63fba4c32ea33d66b65f38299153a802cd54",
+      "strict": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f"
+    }
+  },
+  "original_source_commit": "d68ef7ed24f83a82d873644db40a7c7e0bd82f24",
+  "privacy": {
+    "exact_privacy_replay": true,
+    "observed_mount": "NO_VERIFIED_CGROUP2_MOUNT",
+    "recorded_mount": "NO_VERIFIED_CGROUP2_MOUNT"
+  },
+  "public_profile_recheck": {
+    "all_eight_replay_digests_match": true,
+    "commit": "60806e20bb77e0fbed9102f7430668e8dc655b52",
+    "controls_strict_runner": 13,
+    "exact_privacy_replay": true,
+    "journal_matches": true,
+    "manifest_sha256": "17baa7d8ebc942af68e363daef947b0c22aae89b802c87fb7834a1d55e236030",
+    "profile": {
+      "float64": {
+        "exp": "AVX2",
+        "log": "AVX2"
+      },
+      "interpreter": "cpython",
+      "libc": [
+        "glibc",
+        "2.41"
+      ],
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "numpy_blas": "Haswell",
+      "python": "3.12.16",
+      "scipy": "1.17.0",
+      "scipy_blas": "Haswell"
+    },
+    "public_tests_passed": 192
+  },
+  "public_tests": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 192,
+    "per_module": {
+      "adaptive": 8,
+      "batch": 4,
+      "boundary_repairs": 5,
+      "bounds": 23,
+      "conformance": 9,
+      "contention": 8,
+      "distribution": 4,
+      "dynamic": 19,
+      "dynamic_memory": 4,
+      "hermite": 6,
+      "incremental": 8,
+      "numerical_portability": 3,
+      "precision": 7,
+      "privacy": 22,
+      "runtime_journal": 14,
+      "runtime_repair": 10,
+      "science": 17,
+      "selection": 11,
+      "service_retries": 10
+    },
+    "skipped": 0
+  },
+  "qualification": {
+    "independent_acceptances": 0,
+    "require_release_exit": 2,
+    "requirements": 74,
+    "verdict": "DENY_FULL_RELEASE"
+  },
+  "r8_pending_identities_matched": 18,
+  "release_authorized": false,
+  "replay_sha256": {
+    "bounds": "688f3470ff568518ca3ab4f6da6dc05d16a3773a2fa1bbdeb246fb31498b5382",
+    "conformance": "bbcd4374bf1a010d23b7fa23bd7fb1bb196f62a7c57dbb05bf04bfbc8aa0577a",
+    "dynamic": "f3fa4e89749b27825b0e5984f812d5d7dba33acd0b4232c4ab03f0c2dc491727",
+    "hermite": "33490804f0efab1ec321a7f27cbe31fe38db0d4dcf2e174187795ce2bb6e0fd2",
+    "precision": "c3be519e8f6d86c4c5b2a38a2008535d50d793982ebcd5398b9beaa9ab42b983",
+    "privacy_audit": "dabfa1190dc0eaae1e947fdc499e7ace2000b75b962724c4e4b29f98c8e7ed85",
+    "runtime_demo": "3e73e748951f317dd0cd5c2fce9445e44766b3475435d716d19691a5b7dc1b2f",
+    "science_receipt": "d7b376b7a366fc3ba4d98367ad5f467f8a961d647a7e912152cd4a5da3602a81"
+  },
+  "scope": "Local public checkout verification",
+  "source_files": 1678,
+  "source_sha256": "eb1ac7f4b1009045042009b3682c88b81c5517d7d2337ab604ecd9419ce44678",
+  "strict_plan_sha256": "f1e9f21ea922dd0ae300b92fdf668785703b8f79da63f5ce6642e921b1a37fde",
+  "strict_test_module_sha256": {
+    "tests/test_e7_e3g_d18_initial_pair_extinct.py": "646c35eaa37d44e7e380b6d730340721e42c97e7465ea6fcc6219a72f193a457",
+    "tests/test_e7_s8_e_frozen_study.py": "188e47d3ed6516bf5d44d5b62051e7fd4d1a3b6c0eb45985613c7d5f1d73e182",
+    "tests/test_p1p2_r83_scalar_interval.py": "07765cd4ba35bcf4412e37544e24dcfe17489c9e0df22d343319ab1e58a7a077"
+  },
+  "tested_commit": "c9b76d51655e989bd71d663bcbd87acdb669708c",
+  "tree": "6eb98142c7665d95b130cd6a11e87a7d18665d29",
+  "unchanged_trees": {
+    "FFBBP": "a8cedd2654c4223eaf6c98b172815dd0d989e76a",
+    "runtime/evidence/r8": "21894100eb610602044d271d69221d54bf96233c",
+    "runtime/records": "a8fd0f8f2c23027b7ed79dec4aa043cb1f1bcb23",
+    "runtime/source": "935344b0a584ea915db1e525388a2ea77a17af5d",
+    "runtime/tests": "ce2107684b6ae9387109156cbde4734179e44c6c"
+  }
+}

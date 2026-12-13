@@ -13,6 +13,8 @@ python3 -I -B runtime/evidence/r8/check.py
 
 [Runtime checks on GitHub](https://github.com/HMarcusWH/FFBBP/actions/workflows/runtime.yml) exercise 192 focused tests, synthetic replay and [18 strict numerical cases](ci18/README.md). Consult the run for the commit being reviewed. The [historical snapshot](runtime/evidence/r8/README.md) preserves the two R6 source mismatches, the separate results on the original R93 source and the 18 cases pending at capture time.
 
+The [PR #56 verification record](verification/PR56_RUNTIME.md) identifies the tested revisions, the fresh two-backend precision calculation and the evidence needed to close each numerical case. The [research status](RESEARCH_STATUS.md) separates these results from scientific qualification.
+
 The [publication scope](governance/PUBLICATION_SCOPE.md) covers the selected source, tests and synthetic research records. Scientific review, deployment approval and a final release remain open.
 
 ## Public mathematics · 12 December 2026
@@ -57,7 +59,7 @@ python3 -I -B verification/diagnostics/optimize51.py
 
 ### Scope and licensing
 
-The [publication scope](governance/PUBLICATION_SCOPE.md) limits this repository to public mathematical material. Independent review remains open. The [frozen candidate edition](editions/ABSTRACT_MATH_0.1.0_RC1.md) is unchanged. No project-wide redistribution license has been selected.
+The [publication scope](governance/PUBLICATION_SCOPE.md) covers the public mathematics, research runtime, tests and selected project-owned synthetic evidence. Independent review remains open. The [frozen mathematical edition](editions/ABSTRACT_MATH_0.1.0_RC1.md) is unchanged. No project-wide redistribution license has been selected.
 
 ## Historical records
 

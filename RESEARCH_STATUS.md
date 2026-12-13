@@ -2,7 +2,9 @@
 
 ## Runtime evidence · 13 December 2026
 
-The [R8 snapshot](runtime/evidence/r8/README.md) accounts for 8,028 frozen identities. Of the 92 historical cases that required follow-up, 63 passed natively and 11 passed in a guest. The remaining 18 need complete receipts from the [three numerical jobs](ci18/README.md). Interrupted runs receive no credit.
+The [PR #56 verification record](verification/PR56_RUNTIME.md) gives results by source revision. On [c9b76d5](https://github.com/HMarcusWH/FFBBP/commit/c9b76d51655e989bd71d663bcbd87acdb669708c), all 192 selected tests passed locally and all eight records matched, including the privacy audit. Both proof histories and six captures restored offline. The [local results](verification/evidence/PR56_LOCAL.json) include the original test hashes and replay digests.
+
+The [R8 snapshot](runtime/evidence/r8/README.md) accounts for 8,028 frozen identities. Of the 92 historical cases that required follow-up, 63 passed natively and 11 passed in a guest. R8 recorded the other 18 as pending. Use the [three numerical jobs and reconciliation](ci18/README.md) on the same revision to assess that selection separately. Interrupted runs receive no credit.
 
 | Historical check | Candidate source | Preserved parent |
 | --- | --- | --- |

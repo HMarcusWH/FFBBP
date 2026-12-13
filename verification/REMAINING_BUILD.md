@@ -1,5 +1,11 @@
 # Remaining build roadmap
 
+## Research runtime · 13 December 2026
+
+Use the [PR #56 verification record](PR56_RUNTIME.md) for the public checkout. Check the exact numerical receipts on the revision under review, preserve the separate R6 and R93 results, and track release approval independently. All 74 programme decisions remain open. Model provenance, independent custody, host qualification and prospective scientific evaluation require external evidence.
+
+Two edge cases in the frozen `ffbbp/common.py` helpers need a versioned repair. Reject a nonfinite normalization total and require a numeric, non-boolean timeout. The journal hashes this module as part of its owner identity. Keep the old journal and its replay available when introducing a new owner.
+
 ## Public mathematics · 12 December 2026
 
 [PR #55](https://github.com/HMarcusWH/FFBBP/pull/55) completed the [hosted checks and offline recovery](https://github.com/HMarcusWH/FFBBP/actions/runs/49026457745). The [current inventory](../RESEARCH_STATUS.md) and [recovery procedure](BATCH12_50_RECOVERY.md) cover both proof histories and six original captures.

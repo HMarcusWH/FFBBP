@@ -102,7 +102,7 @@ The [runtime workflow](../.github/workflows/runtime.yml) uses the [ci18 runner](
 | `b` | 12–14 | R83 moments 2–4 |
 | `c` | 15–17 | R83 moments 5–7 |
 
-Check the outcomes for all three jobs at the same revision. A compatible processor, a small numerical error or a partial run cannot establish an exact pass. The 18 comparisons are one part of a larger historical campaign. Its other 63 native cases and 11 host cases require separate environments and inputs. Model weights, vendor installations and original external data must be obtained separately by authorized researchers.
+Check the outcomes for all three jobs and reconciliation at the same revision. The [PR #56 verification record](../verification/PR56_RUNTIME.md) explains how to distinguish a complete receipt from an interrupted run. A compatible processor, a small numerical error or a partial run cannot establish an exact pass. The [earlier campaign](evidence/r8/README.md) recorded 63 native passes and 11 guest passes separately. Model weights, vendor installations and original external data must be obtained separately by authorized researchers.
 
 ## Qualification and historical records
 
