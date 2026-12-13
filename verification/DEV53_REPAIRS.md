@@ -49,6 +49,12 @@ The [historical replay](diagnostics/replay_dev52.py) reads the exact prior runti
 
 All eight current records, including the local privacy mount, matched exactly. The [local verification record](evidence/DEV53_LOCAL.json) gives hashes, original owner digests and the two cross-version refusal outcomes. The expanded selection already occurs among the R6 passes. The [PR #56 history](PR56_RUNTIME.md) records earlier results. Read the CI results for the exact PR revision to assess the three strict groups, reconciliation and fresh Lean jobs. The local runs above do not count PR #56 guest receipts as a pass on changed source.
 
+## PR verification history
+
+On [20b5ce3](https://github.com/HMarcusWH/FFBBP/commit/20b5ce3bd557f37e22f21d0b3a31621cb828beb1), staging a run with `--out .` failed in an empty working directory on Linux. The follow-up resolved the parent before staging. Tests now cover directory identity, refusal on reuse, symlinks and an interrupted publication with a competing file.
+
+On [0be268f](https://github.com/HMarcusWH/FFBBP/actions/runs/49067089050/job/150932401280), the hosted job passed 192 checks and seven record comparisons. It reported a read-only cgroup mount and then stopped before the historical replay because Git rejected the mounted checkout's ownership. The two history commands now set `safe.directory` for the exact job workspace during each command only. A local reproduction using Git 2.47.3 with different ownership simulated passed both commands, reproduced the historical digests and confirmed Git refused the checkout again outside those commands.
+
 ## Repeat the verification
 
 Use a full Git clone with both mathematical histories, the [public runtime environment](../runtime/README.md) and the specified arithmetic profile. Run the following commands from the repository root in that environment. Install the extended client only after the public replay.

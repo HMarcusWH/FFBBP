@@ -74,10 +74,16 @@ jobs:
       - name: Check privacy results and report the job container mount separately
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: python -I -B ffbbp_build.py privacy-host
+      # Container steps run under a different UID from the mounted checkout.
+      # Allow just this workspace for the two commands that read its history.
       - name: Reproduce the previous journal and bounds with the original implementation
-        run: python -I -B ../verification/diagnostics/replay_dev52.py
+        run: |
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
+            python -I -B ../verification/diagnostics/replay_dev52.py
       - name: Verify the historical evidence map
-        run: python -I -B ../verification/diagnostics/programme_paths.py
+        run: |
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
+            python -I -B ../verification/diagnostics/programme_paths.py
       - name: Compare small probabilities with 80-digit numerical references
         run: python -I -B ../verification/diagnostics/probability_reference.py
       - name: Check the repairs and all 695 original expanded identities
