@@ -137,6 +137,17 @@ Linux/Windows CLI verification. Its optional full sweep deliberately retains
 incomplete outcomes. The [mathematics workflow](../.github/workflows/mathematics.yml)
 retains the accepted and analytical verification categories.
 
+Downloading the first hosted engineering artifacts revealed an evidence-delivery
+defect despite successful computations: container path translation retained only
+the first item in each multiline upload input. The original artifact hashes,
+members and omissions are preserved in the
+[initial delivery record](evidence/DEV54_INITIAL_ARTIFACT_DELIVERY.json).
+Each repaired job now stages its outputs under one directory, requires all
+completed receipts to exist, and uploads that single directory. Missing evidence
+is an error. Verify the corrected archives after the new run; a green job alone
+does not establish that every intended receipt was delivered. This repair changes
+no runtime source, numerical assertion or historical result.
+
 **Engineering merge recommendation:** review this as one research-runtime and
 verification PR after every required candidate-head check succeeds and review
 findings are resolved. A green selected check suite does not erase the incomplete

@@ -42,6 +42,7 @@ jobs:
           persist-credentials: false
       - name: Install the pinned research build environment
         run: |
+          mkdir "$RUNNER_TEMP/dev54-engineering"
           python -m venv "$RUNNER_TEMP/engineering-env"
           echo "$RUNNER_TEMP/engineering-env/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/engineering-env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-build.txt -r runtime/requirements-extended.txt
@@ -60,12 +61,12 @@ jobs:
           python -I -B verification/diagnostics/test_dev54_distribution.py -v
           GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
             python -I -B verification/diagnostics/dev54_programme.py
-          python -I -B verification/diagnostics/dev54_regression.py > "$RUNNER_TEMP/source-census.json"
-          python -I -B verification/diagnostics/dev54_custody.py --out "$RUNNER_TEMP/custody40"
+          python -I -B verification/diagnostics/dev54_regression.py > "$RUNNER_TEMP/dev54-engineering/source-census.json"
+          python -I -B verification/diagnostics/dev54_custody.py --out "$RUNNER_TEMP/dev54-engineering/custody40"
       - name: Rebuild wheels and source archives through independent routes
         run: |
-          python -I -B verification/diagnostics/dev54_distribution.py check-build --out "$RUNNER_TEMP/distribution"
-          wheels=("$RUNNER_TEMP"/distribution/0/*.whl)
+          python -I -B verification/diagnostics/dev54_distribution.py check-build --out "$RUNNER_TEMP/dev54-engineering/distribution"
+          wheels=("$RUNNER_TEMP"/dev54-engineering/distribution/0/*.whl)
           test "${#wheels[@]}" -eq 1
           test -f "${wheels[0]}"
           python - "$RUNNER_TEMP/cyclonedx-schema" <<'PY'
@@ -79,21 +80,21 @@ jobs:
               with urlopen(base + name, timeout=30) as response:
                   (destination / name).write_bytes(response.read())
           PY
-          python -I -B verification/diagnostics/dev54_distribution.py sbom --wheel "${wheels[0]}" --lock runtime/requirements-replay.txt --lock runtime/requirements-build.txt --lock runtime/requirements-extended.txt --project-extra verify --schema-dir "$RUNNER_TEMP/cyclonedx-schema" --out "$RUNNER_TEMP/sbom"
-          python -I -B runtime/source/scripts/check_wheel.py "$RUNNER_TEMP/installed-wheel"
+          python -I -B verification/diagnostics/dev54_distribution.py sbom --wheel "${wheels[0]}" --lock runtime/requirements-replay.txt --lock runtime/requirements-build.txt --lock runtime/requirements-extended.txt --project-extra verify --schema-dir "$RUNNER_TEMP/cyclonedx-schema" --out "$RUNNER_TEMP/dev54-engineering/sbom"
+          python -I -B runtime/source/scripts/check_wheel.py "$RUNNER_TEMP/dev54-engineering/installed-wheel"
           python -I -B runtime/ffbbp_build.py check
+      - name: Require every completed evidence record
+        run: |
+          for record in distribution/build-check.json distribution/source-files.json sbom/sbom.cdx.json sbom/schema-validation.json sbom/dependency-files.json installed-wheel/wheel-smoke.json source-census.json custody40/report.json custody40/tests.xml; do
+            test -s "$RUNNER_TEMP/dev54-engineering/$record"
+          done
       - name: Preserve distribution evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dev54-distribution
-          path: |
-            ${{ runner.temp }}/distribution
-            ${{ runner.temp }}/sbom
-            ${{ runner.temp }}/installed-wheel
-            ${{ runner.temp }}/source-census.json
-            ${{ runner.temp }}/custody40
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/dev54-engineering
+          if-no-files-found: error
           retention-days: 30
 
   native-backends:
@@ -116,6 +117,7 @@ jobs:
           persist-credentials: false
       - name: Install the separate hash-pinned CPU profile
         run: |
+          mkdir "$RUNNER_TEMP/dev54-native"
           python -m venv "$RUNNER_TEMP/native-env"
           echo "$RUNNER_TEMP/native-env/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/native-env/bin/python" -m pip install --only-binary=:all: --require-hashes -r runtime/requirements-native-dev54.txt
@@ -127,18 +129,20 @@ jobs:
             runtime/source/tests/test_u06_gp_graph_contract.py \
             runtime/source/tests/test_u06b_u05_native_bridge.py \
             runtime/source/tests/test_u06c_multiepoch_proposals.py \
-            --junitxml="$RUNNER_TEMP/native-tests.xml"
-          python -I -B verification/diagnostics/dev54_backends.py --out "$RUNNER_TEMP/native-backends.json"
+            --junitxml="$RUNNER_TEMP/dev54-native/native-tests.xml"
+          python -I -B verification/diagnostics/dev54_backends.py --out "$RUNNER_TEMP/dev54-native/native-backends.json"
           python -I -B runtime/ffbbp_build.py check
+      - name: Require the native tests and numerical receipt
+        run: |
+          test -s "$RUNNER_TEMP/dev54-native/native-tests.xml"
+          test -s "$RUNNER_TEMP/dev54-native/native-backends.json"
       - name: Preserve optional profile evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dev54-native-backends
-          path: |
-            ${{ runner.temp }}/native-tests.xml
-            ${{ runner.temp }}/native-backends.json
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/dev54-native
+          if-no-files-found: error
           retention-days: 30
 
   cli-portability:
@@ -195,12 +199,12 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-extended.txt
       - name: Run every available module and retain incomplete results
-        run: python -I -B verification/diagnostics/dev54_regression.py --run --jobs 2 --timeout 1200 --out "${{ runner.temp }}/source-sweep"
+        run: python -I -B verification/diagnostics/dev54_regression.py --run --jobs 2 --timeout 1200 --out "$RUNNER_TEMP/source-sweep"
       - name: Preserve the full coverage ledger and raw outcomes
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dev54-source-sweep
           path: ${{ runner.temp }}/source-sweep
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30

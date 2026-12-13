@@ -1,0 +1,98 @@
+{
+  "artifact_download_sha256_checked": true,
+  "artifacts": [
+    {
+      "file": "pr58-native-backends.zip",
+      "id": 16680776561,
+      "intended_but_omitted": [
+        "native-backends.json"
+      ],
+      "members": {
+        "__w/_temp/native-tests.xml": {
+          "bytes": 19338,
+          "sha256": "51da496f9b04f01b9eb1db3e217a69ec2ee4d4fb7c5a7da6d29427fd877bf45d"
+        }
+      },
+      "sha256": "a9817a98242df124594ddbc572e1e8dcd5b20c2f9007c8b434085147af39217d"
+    },
+    {
+      "file": "pr58-distribution.zip",
+      "id": 16680668035,
+      "intended_but_omitted": [
+        "sbom/sbom.cdx.json",
+        "sbom/schema-validation.json",
+        "installed-wheel/wheel-smoke.json",
+        "source-census.json",
+        "custody40/report.json"
+      ],
+      "members": {
+        "__w/_temp/distribution/0/ffbbp_runtime-2.0.0.post2.dev54+build20261213-py3-none-any.whl": {
+          "bytes": 1733727,
+          "sha256": "9ce5f4e796cd7235d9c0d1333be07922e975311d5d18ffab7a7a56167e4c157c"
+        },
+        "__w/_temp/distribution/0/ffbbp_runtime-2.0.0.post2.dev54+build20261213.tar.gz": {
+          "bytes": 1338174,
+          "sha256": "f8e6b1209c1ccf13e8bc47d338ecc39be72fcf0a78308a61c6898644ac098a11"
+        },
+        "__w/_temp/distribution/1/ffbbp_runtime-2.0.0.post2.dev54+build20261213-py3-none-any.whl": {
+          "bytes": 1733727,
+          "sha256": "9ce5f4e796cd7235d9c0d1333be07922e975311d5d18ffab7a7a56167e4c157c"
+        },
+        "__w/_temp/distribution/1/ffbbp_runtime-2.0.0.post2.dev54+build20261213.tar.gz": {
+          "bytes": 1338174,
+          "sha256": "f8e6b1209c1ccf13e8bc47d338ecc39be72fcf0a78308a61c6898644ac098a11"
+        },
+        "__w/_temp/distribution/build-0.log": {
+          "bytes": 127575,
+          "sha256": "fc60eab60b3a1fb6b5ab8262479d905c66ee369f34e7f4f0bed161b99db6041c"
+        },
+        "__w/_temp/distribution/build-1.log": {
+          "bytes": 127575,
+          "sha256": "89574dfc4de6244bed19e7b9f9102bbf8a6d4dee65f3643fa36b0573ccdbf7ae"
+        },
+        "__w/_temp/distribution/build-check.json": {
+          "bytes": 45746,
+          "sha256": "7ec6bcc3a14c7ee4cc9ed063e6dd3bf6380f3828169deaf597e5a630650f5bba"
+        },
+        "__w/_temp/distribution/build-from-sdist.log": {
+          "bytes": 127619,
+          "sha256": "47ec0afbc1b6982e92a6a9ccc2701268ee96859b91258e2bb8f624c73863613f"
+        },
+        "__w/_temp/distribution/from-sdist/ffbbp_runtime-2.0.0.post2.dev54+build20261213-py3-none-any.whl": {
+          "bytes": 1733727,
+          "sha256": "9ce5f4e796cd7235d9c0d1333be07922e975311d5d18ffab7a7a56167e4c157c"
+        },
+        "__w/_temp/distribution/from-sdist/ffbbp_runtime-2.0.0.post2.dev54+build20261213.tar.gz": {
+          "bytes": 1338174,
+          "sha256": "f8e6b1209c1ccf13e8bc47d338ecc39be72fcf0a78308a61c6898644ac098a11"
+        },
+        "__w/_temp/distribution/source-files.json": {
+          "bytes": 196337,
+          "sha256": "f5588a1f23e77f02dc4f63edf3e12bae2b250401db161346d5f316e755595c0c"
+        }
+      },
+      "sha256": "8e108c05a8bade23fa0c394420a882d51508e5b62d1d9175afa622997103bb4b"
+    }
+  ],
+  "commit": "82cd41708a08224a33c3d02f8f4ddadaa8f0cd14",
+  "correction": "Stage each job's evidence under one dedicated directory, require each completed output before upload, and pass one directory path to upload-artifact with if-no-files-found=error.",
+  "date": "2026-12-13",
+  "engineering_jobs": "Five computational jobs passed; downloading their artifacts revealed omitted output paths. The optional source-sweep job was not selected.",
+  "hosted_native_detailed_metrics_available": false,
+  "native_junit_counts": {
+    "error": 0,
+    "failed": 0,
+    "passed": 136,
+    "skipped": 2
+  },
+  "numerical_assertions_changed": false,
+  "observation": "Container programs wrote to /__w/_temp. Multiline upload inputs supplied /home/runner/work/_temp paths; only the first requested path was included. Both upload logs reported least common ancestor /.",
+  "original_artifacts_preserved": true,
+  "release_authorized": false,
+  "run_id": 49125093485,
+  "run_url": "https://github.com/HMarcusWH/FFBBP/actions/runs/49125093485",
+  "runtime_source_changed_by_repair": false,
+  "schema": "FFBBP_DEV54_INITIAL_ARTIFACT_DELIVERY_V1",
+  "status": "INCOMPLETE_HOSTED_ARTIFACT_DELIVERY",
+  "zip_crc_checked": true
+}
