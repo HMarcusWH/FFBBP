@@ -39,29 +39,37 @@ jobs:
     name: 192 research tests and synthetic replay
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Match the public 3.12 reference. The separate ci18 guests use SkylakeX.
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
     defaults:
       run:
+        shell: bash
         working-directory: runtime
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
       - id: install
         name: Isolate the replay environment
         run: |
+          echo "Run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT, checkout $GITHUB_SHA"
           python -m venv "$RUNNER_TEMP/env"
           echo "$RUNNER_TEMP/env/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/env/bin/python" -m pip install --only-binary=:all: -r requirements-replay.txt
           "$RUNNER_TEMP/env/bin/python" -m pip check
+      - name: Verify the public arithmetic profile
+        run: python -I -B ../verification/diagnostics/public_profile.py
       - name: Run all 19 selected modules
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: python -I -B ffbbp_build.py test
       - name: Recompute seven frozen records including the six-generation journal
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: python -I -B ffbbp_build.py replay --only hermite precision runtime_demo bounds science_receipt dynamic conformance
-      - name: Check privacy results and report the current host mount separately
+      - name: Check privacy results and report the job container mount separately
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: python -I -B ffbbp_build.py privacy-host
 

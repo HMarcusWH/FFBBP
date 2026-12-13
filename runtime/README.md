@@ -30,7 +30,7 @@ The S8-E replay uses generated labels for 56 synthetic examples. These labels ca
 
 ## Run the synthetic journal
 
-For the closest match to the recorded research examples use Linux x86-64 and CPython 3.12.16 with the [replay dependencies](requirements-replay.txt). Keep virtual environments, generated output and local data outside the checked tree.
+The public CI profile uses Linux x86-64, Debian trixie (glibc 2.41), CPython 3.12.16 and the [replay dependencies](requirements-replay.txt). It selects AVX2 for NumPy's binary64 exponential and logarithm functions and Haswell for both OpenBLAS libraries. Keep virtual environments, generated output and local data outside the checked tree.
 
 ```bash
 work="$(mktemp -d)"
@@ -38,6 +38,9 @@ python3.12 -m venv "$work/env"
 py="$work/env/bin/python"
 "$py" -m pip install -r requirements-replay.txt
 "$py" -m pip check
+export OPENBLAS_CORETYPE=Haswell OPENBLAS_NUM_THREADS=1
+export NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+"$py" -I -B ../verification/diagnostics/public_profile.py
 "$py" -I -B ffbbp_build.py demo > "$work/demo.json"
 "$py" -I -B - "$work/demo.json" <<'PY'
 import json
@@ -80,7 +83,7 @@ The replay command computes each selected record and compares canonical JSON byt
 
 A replay stops at the first discrepancy. Use `replay --only` with one or more stage names to investigate. The comparison includes environment fields. For example, installing additional numerical packages can change the dynamic record. A different cgroup mount can change the privacy record. Processor dispatch and numerical libraries can affect floating-point results even when the source files match. Keep the original records intact when reporting differences.
 
-The [GitHub workflow](../.github/workflows/runtime.yml) compares seven records exactly. It runs `python -I -B ffbbp_build.py privacy-host` separately to report the runner's cgroup mount. This command checks all other privacy fields against the recorded audit and reports `exact_privacy_replay` explicitly. The ordinary `replay` command still requires all eight records to match exactly, including the mount.
+The [GitHub workflow](../.github/workflows/runtime.yml) compares seven records exactly. It runs `python -I -B ffbbp_build.py privacy-host` separately to report the cgroup mount visible in the job container. This command checks all other privacy fields against the recorded audit and reports `exact_privacy_replay` explicitly. The ordinary `replay` command still requires all eight records to match exactly, including the mount.
 
 The normal precision replay audits saved endpoints. To recompute both 5,832-cell integrations from the B16 sources, use g++ with C++17 support, the MPFR shared library (`libmpfr.so.6`) and the replay environment. This separate calculation takes longer.
 
@@ -91,7 +94,7 @@ PYTHONPATH="$PWD/source" "$py" -B source/scripts/advance_precision.py \
 
 ## Historical comparison jobs
 
-The [runtime workflow](../.github/workflows/runtime.yml) uses the [ci18 runner](../ci18/) for 18 historical comparisons. Their original assertions are stricter than the numerical portability diagnostics. Three jobs split the selection by zero-based index.
+The [runtime workflow](../.github/workflows/runtime.yml) uses the [ci18 runner](../ci18/) for 18 historical comparisons. Each guest starts with a clean environment and its own CPython 3.13.5, AVX512_SKX and SkylakeX profile. The public replay settings above apply only to the 3.12 environment. The original assertions are stricter than the numerical portability diagnostics. Three jobs split the selection by zero-based index.
 
 | Group | Indices | Comparisons |
 | --- | --- | --- |
