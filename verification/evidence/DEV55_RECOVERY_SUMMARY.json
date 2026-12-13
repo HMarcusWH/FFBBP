@@ -1,0 +1,60 @@
+{
+  "schema": "FFBBP_DEV55_RECOVERY_SUMMARY_1",
+  "baseline": "010bb7e5e43f23f637b4f5745ad1ce1e9166e1e4",
+  "private_manifest_verification": [
+    {
+      "variant": "original",
+      "files": 3048,
+      "mismatches": 0
+    },
+    {
+      "variant": "R2",
+      "files": 3094,
+      "mismatches": 0
+    },
+    {
+      "variant": "R6",
+      "files": 3138,
+      "mismatches": 0
+    }
+  ],
+  "r6_archive_sha256": "ef15278a8c3b4d48d69a6184c99418599973874f355fe6da6601d35adc0a1d29",
+  "r6_manifest_sha256": "3b80e0d71c3badb44482062c8f63ec92696dc0fac722c9f6a5d732f66d37f89a",
+  "normalized_plan_sha256": "92c9a260972cd2272e837799b2e90ef5e1c85fd1715c53ad56706191c4d97732",
+  "public_inventory": {
+    "files": 1690,
+    "matching_r6": 1654,
+    "different_or_absent": 36
+  },
+  "recovery": {
+    "missing_input_identities": 458,
+    "first_prerequisites_located": 418,
+    "first_prerequisites_not_fully_located": 40
+  },
+  "original_owner": {
+    "paths": 2918,
+    "unchanged_source": 2902,
+    "separate_parent": 16
+  },
+  "legacy_parent_replay": {
+    "variant": "R93_EXACT_2918",
+    "python": "3.13.5",
+    "passed": 109,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "returncode": 0,
+    "prior_timeout_excluded": true,
+    "source_differences_before": 0,
+    "source_differences_after": 0,
+    "receipt_sha256": "4849d60ddc2f54b5c6b71f5c12a9907ca201687e282342d3327cdb7e6216c5a9"
+  },
+  "new_controls": {
+    "passed": 7,
+    "linear_grid_comparisons": 5922,
+    "ratio_comparisons": 972
+  },
+  "current_source_additional_passes": 0,
+  "independent_acceptance": false,
+  "release_authorized": false
+}
