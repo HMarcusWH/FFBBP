@@ -1,0 +1,3932 @@
+{
+  "baseline_commit": "891fd00b48b9e2fcade398e4be4b1e5f7effff4b",
+  "baseline_tree": "20b036e98ffcdfc4f1f08cf29b849675ea7a3019",
+  "builder_sha256": "b901932f2bd74eab08af3cb3a5efd55a22bd3840a20e42756ef20dcd2ea5165d",
+  "current_reference_table_sha256": "fc8704b55c6c779c5c35c0dcee111ae3164aab38bb718115dfa5d2d9be6f59ea",
+  "date": "2026-12-14",
+  "default_edition_adopted": false,
+  "default_runtime_admission_changed": false,
+  "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+  "evidence_records": {
+    "baseline_artifacts": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_BASELINE_ARTIFACTS.json",
+      "recorded_scope": {
+        "dedicated_checker_remains_required": true,
+        "kind": "BOUND_SUPPORTING_RECORD",
+        "schema": "FFBBP_DEV59_BASELINE_ARTIFACTS_V1",
+        "status": null
+      },
+      "required": true,
+      "sha256": "f24434bdfa7bb5ecee8509afaffd1418e8f7dcdbab4925bed8ec7b1f4166ddbe"
+    },
+    "benchmark": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_BENCHMARK.json",
+      "recorded_scope": {
+        "dynamic_status_counts": {
+          "OK": 178,
+          "TIME_LIMIT": 2
+        },
+        "independently_administered_study": false,
+        "kind": "FROZEN_PROTOCOL_LOCAL_BENCHMARK",
+        "measurement_environment": {
+          "cpu_count": 9,
+          "dedicated_idle_host": false,
+          "load_average_end": [
+            8.39697265625,
+            9.462890625,
+            7.83935546875
+          ],
+          "load_average_start": [
+            9.14013671875,
+            8.36767578125,
+            6.7294921875
+          ],
+          "other_workloads_excluded": false,
+          "resource_isolation": false,
+          "stable_deployment_performance_claimed": false
+        },
+        "polynomial_comparisons": {
+          "equal": 9,
+          "narrower": 3
+        },
+        "protocol_sha256": "8505d3b43c38b12b6e4894fd00bf4e957a9e09fd1d650009acf2a2665049c580",
+        "sections": [
+          "cache",
+          "dynamic",
+          "polynomial",
+          "portfolio"
+        ]
+      },
+      "required": true,
+      "sha256": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+    },
+    "correspondence": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_CORRESPONDENCE.json",
+      "recorded_scope": {
+        "candidate_source_map_sha256": "3108765d6df7376ef65424d81f8e502ebe3e090b9c74b52e347ff34cda0f41e7",
+        "counts": {
+          "likelihood_floor_refusals": 81,
+          "likelihood_target_cases": 3159,
+          "normalizer_scale_cases": 3,
+          "outward_rounding_cases": 2240,
+          "rectangular_transition_cases": 256,
+          "square_transition_cases": 4096
+        },
+        "formal_python_equivalence": false,
+        "kind": "EXACT_EXECUTABLE_CORRESPONDENCE_WITNESSES"
+      },
+      "required": true,
+      "sha256": "d150650ef7afa479bd111fb01a5f9c9203247bf63eaa3ec1459143ffa0323a61"
+    },
+    "current_campaigns": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_CAMPAIGNS.json",
+      "recorded_scope": {
+        "guest_host_contexts": "CONSULT_SOURCE_BOUND_CAMPAIGN_RECORD_AND_EXACT_PR_CHECKS",
+        "historical_union_reused_as_current_passes": false,
+        "kind": "CURRENT_SOURCE_CAMPAIGN_EXPORT",
+        "reported_summary": {
+          "all_original_suites_passed": false,
+          "current_distinct_original_passes": 7958,
+          "disjoint_contributions": {
+            "custody": 40,
+            "legacy_individual": 107,
+            "native_original_dependencies": 69,
+            "public_sweep": 7413,
+            "restored_modules": 329
+          },
+          "fresh_gp_profile_supplied": false,
+          "fresh_guests_supplied": false,
+          "fresh_host_supplied": false,
+          "frozen_identities": 8028,
+          "historical_passes_promoted_to_current": 0,
+          "independent_acceptance": false,
+          "legacy_counts": {
+            "failed": 1,
+            "passed": 107,
+            "skipped": 1
+          },
+          "legacy_suite_passed": false,
+          "native": {
+            "default_runtime_admission": false,
+            "explicit_profile_admitted": true,
+            "fresh_execution_in_check": false,
+            "ordinary_passed": 272,
+            "release_authorized": false,
+            "strict_passed": 272
+          },
+          "new_tests_counted_as_original_passes": 0,
+          "preserved_incomplete_collections": [
+            "tests/test_u01_branch_integration.py"
+          ],
+          "public_historical_counts": {
+            "error": 191,
+            "failed": 227,
+            "historical_overlay_inputs_required": 149,
+            "passed": 7413,
+            "skipped": 22,
+            "unobserved": 26
+          },
+          "public_modules_attempted": 244,
+          "public_source_all_passed": false,
+          "release_authorized": false,
+          "remaining_counts": {
+            "common_owner": 35,
+            "gp_profile": 2,
+            "linux_host": 11,
+            "numerical_guests": 18,
+            "other_owner": 4
+          },
+          "restored_counts": {
+            "failed": 3,
+            "passed": 957,
+            "skipped": 10
+          },
+          "restored_modules": 31
+        },
+        "schema": "FFBBP_DEV59_CAMPAIGNS_EXPORT_V1",
+        "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6"
+      },
+      "required": true,
+      "sha256": "a013245570dd23ca99ada7fd80c472131e21734761a4d36538008b0d235fe54e"
+    },
+    "current_campaigns_archive": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_CAMPAIGNS.zip",
+      "required": true,
+      "sha256": "3dba689c1fbb6a9c10f2536ee1c7acab4995e645d112b60f7315a1701aca0519"
+    },
+    "distribution": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_DISTRIBUTION.json",
+      "recorded_scope": {
+        "kind": "REPRODUCIBLE_CURRENT_SOURCE_PACKAGE",
+        "rights_granted": false,
+        "sdist_sha256": "d102c91263621d474ff02fa1652b325f6b9b2f555aa957b06f7183d81b895cf1",
+        "source_files": 1693,
+        "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6",
+        "wheel_members": 413,
+        "wheel_sha256": "2bb1248190d328fe44197b091f20a3eb21564fd41509af48eca84df625aff49b"
+      },
+      "required": true,
+      "sha256": "67f4e350c7ea6b7043afda8619cabc766c081fc3e20c4c66b5b3922603c02608"
+    },
+    "historical_identity_union": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_REGRESSION.json",
+      "recorded_scope": {
+        "counts": {
+          "cumulative_distinct_passes": 7989,
+          "frozen_identities": 8028,
+          "new_derived_tests_counted_as_original_passes": 0,
+          "remaining_common_owner": 35,
+          "remaining_other_owner": 4
+        },
+        "current_candidate_execution": false,
+        "kind": "DATED_DISTINCT_IDENTITY_UNION"
+      },
+      "required": true,
+      "sha256": "737dcbc9cf373e7c02c353051a6dd7d8116470d4320c530ab8ea4e3750cd0789"
+    },
+    "mathematics": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_MATHEMATICS.json",
+      "recorded_scope": {
+        "candidate_modules": 58,
+        "candidate_source_map_sha256": "3108765d6df7376ef65424d81f8e502ebe3e090b9c74b52e347ff34cda0f41e7",
+        "default_edition_adopted": false,
+        "inherited_native_constants": 2515,
+        "kind": "NATIVE_REVIEW_EDITION",
+        "native_constants": 2650,
+        "new_native_constants": 135,
+        "strict_native_constants": 2435
+      },
+      "required": true,
+      "sha256": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434"
+    },
+    "mathematics_archive": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_MATHEMATICS.zip",
+      "required": true,
+      "sha256": "7ab2c5c207414945e950a9d966998ab5c99a1eb3df02c8d4945eda9fedc5da7c"
+    },
+    "native": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_NATIVE.json",
+      "recorded_scope": {
+        "default_runtime_admission": false,
+        "exact_numerical_match": true,
+        "kind": "EXPLICIT_NATIVE_RESEARCH_PROFILE",
+        "profile": "FFBBP_DEV59_NATIVE_RESEARCH_V1",
+        "python": "3.13.5",
+        "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6"
+      },
+      "required": true,
+      "sha256": "2a7f4a4edd6e8b5a13027de8abc55420ad8c923529d809781482c884d1751c91"
+    },
+    "numerical": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_NUMERICAL.json",
+      "recorded_scope": {
+        "kind": "SOURCE_BOUND_SYNTHETIC_CERTIFICATES",
+        "reported_summary": {
+          "adaptive_runs": 12,
+          "certified_adaptive_runs": 12,
+          "continuous_cell_history_runs": 1,
+          "continuous_cell_marginals": 7,
+          "derived_transition_entries": 18,
+          "event_projections": 768,
+          "finite_history_runs": 1,
+          "intermediate_marginals": 896,
+          "target_histories": 128,
+          "tolerance_met_runs": 7
+        }
+      },
+      "required": true,
+      "sha256": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+    },
+    "portability": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_PORTABILITY.json",
+      "recorded_scope": {
+        "cold_install_status": "PASS",
+        "fresh_process_comparison": {
+          "environments_equal": true,
+          "exact_core_equal": true,
+          "historical_acceptance_changed": false,
+          "independent_administration": false,
+          "native": {
+            "reason": "one or both native profiles unexecuted",
+            "status": "NOT_COMPARABLE"
+          },
+          "numerical": {
+            "contract": "FFBBP_DEV59_NUMERIC_REPLAY_V1",
+            "exact_hash_equal": true,
+            "maximum_inverse_abs_difference": 0.0,
+            "maximum_solution_abs_difference": 0.0,
+            "original_exact_verdict_preserved": true,
+            "status": "PASS",
+            "tolerance_contract": {
+              "native_gp_mean_covariance_max_abs": 1e-07,
+              "native_graph_logits_max_abs": 1e-06,
+              "rational_inverse_max_abs": 1e-11,
+              "rational_solve_max_abs": 1e-12
+            }
+          },
+          "release_authorized": false,
+          "source_equal": true
+        },
+        "independent_administration": false,
+        "kind": "ACTUALLY_OBSERVED_PROFILE",
+        "profiles": [
+          {
+            "byteorder": "little",
+            "compiler": "Clang 23.1.3 ",
+            "implementation": "CPython",
+            "libc": [
+              "glibc",
+              "2.41"
+            ],
+            "machine": "x86_64",
+            "packages": {
+              "gpytorch": null,
+              "linear-operator": null,
+              "numpy": "2.3.5",
+              "psutil": "7.2.2",
+              "scipy": "1.17.0",
+              "threadpoolctl": null,
+              "torch": null,
+              "torch-geometric": null
+            },
+            "platform": "Linux",
+            "platform_tag": "linux-x86_64",
+            "pointer_bits": 64,
+            "python": "3.12.16",
+            "requested_blas_core": null,
+            "thread_requests": {
+              "MKL_NUM_THREADS": null,
+              "OMP_NUM_THREADS": null,
+              "OPENBLAS_NUM_THREADS": null
+            }
+          },
+          {
+            "byteorder": "little",
+            "compiler": "Clang 23.1.3 ",
+            "implementation": "CPython",
+            "libc": [
+              "glibc",
+              "2.41"
+            ],
+            "machine": "x86_64",
+            "packages": {
+              "gpytorch": null,
+              "linear-operator": null,
+              "numpy": "2.3.5",
+              "psutil": "7.2.2",
+              "scipy": "1.17.0",
+              "threadpoolctl": null,
+              "torch": null,
+              "torch-geometric": null
+            },
+            "platform": "Linux",
+            "platform_tag": "linux-x86_64",
+            "pointer_bits": 64,
+            "python": "3.12.16",
+            "requested_blas_core": null,
+            "thread_requests": {
+              "MKL_NUM_THREADS": null,
+              "OMP_NUM_THREADS": null,
+              "OPENBLAS_NUM_THREADS": null
+            }
+          }
+        ],
+        "required_profiles": {
+          "native": false,
+          "numpy": true
+        }
+      },
+      "required": true,
+      "sha256": "014d32772151ceab598d6be9afa27bf97c38ac2b7fc730cd889efb0559ffdcfa"
+    },
+    "portability_python313": {
+      "availability": "PRESENT",
+      "path": "verification/evidence/DEV59_PORTABILITY_PY313.json",
+      "recorded_scope": {
+        "cold_install_status": "NOT_EXECUTED",
+        "fresh_process_comparison": {
+          "environments_equal": true,
+          "exact_core_equal": true,
+          "historical_acceptance_changed": false,
+          "independent_administration": false,
+          "native": {
+            "reason": "one or both native profiles unexecuted",
+            "status": "NOT_COMPARABLE"
+          },
+          "numerical": {
+            "contract": "FFBBP_DEV59_NUMERIC_REPLAY_V1",
+            "exact_hash_equal": true,
+            "maximum_inverse_abs_difference": 0.0,
+            "maximum_solution_abs_difference": 0.0,
+            "original_exact_verdict_preserved": true,
+            "status": "PASS",
+            "tolerance_contract": {
+              "native_gp_mean_covariance_max_abs": 1e-07,
+              "native_graph_logits_max_abs": 1e-06,
+              "rational_inverse_max_abs": 1e-11,
+              "rational_solve_max_abs": 1e-12
+            }
+          },
+          "release_authorized": false,
+          "source_equal": true
+        },
+        "independent_administration": false,
+        "kind": "ACTUALLY_OBSERVED_PROFILE",
+        "profiles": [
+          {
+            "byteorder": "little",
+            "compiler": "GCC 14.2.0",
+            "implementation": "CPython",
+            "libc": [
+              "glibc",
+              "2.41"
+            ],
+            "machine": "x86_64",
+            "packages": {
+              "gpytorch": null,
+              "linear-operator": null,
+              "numpy": "2.3.5",
+              "psutil": "7.2.2",
+              "scipy": "1.17.0",
+              "threadpoolctl": null,
+              "torch": "2.10.0+cpu",
+              "torch-geometric": null
+            },
+            "platform": "Linux",
+            "platform_tag": "linux-x86_64",
+            "pointer_bits": 64,
+            "python": "3.13.5",
+            "requested_blas_core": null,
+            "thread_requests": {
+              "MKL_NUM_THREADS": null,
+              "OMP_NUM_THREADS": null,
+              "OPENBLAS_NUM_THREADS": null
+            }
+          },
+          {
+            "byteorder": "little",
+            "compiler": "GCC 14.2.0",
+            "implementation": "CPython",
+            "libc": [
+              "glibc",
+              "2.41"
+            ],
+            "machine": "x86_64",
+            "packages": {
+              "gpytorch": null,
+              "linear-operator": null,
+              "numpy": "2.3.5",
+              "psutil": "7.2.2",
+              "scipy": "1.17.0",
+              "threadpoolctl": null,
+              "torch": "2.10.0+cpu",
+              "torch-geometric": null
+            },
+            "platform": "Linux",
+            "platform_tag": "linux-x86_64",
+            "pointer_bits": 64,
+            "python": "3.13.5",
+            "requested_blas_core": null,
+            "thread_requests": {
+              "MKL_NUM_THREADS": null,
+              "OMP_NUM_THREADS": null,
+              "OPENBLAS_NUM_THREADS": null
+            }
+          }
+        ],
+        "required_profiles": {
+          "native": false,
+          "numpy": true
+        }
+      },
+      "required": false,
+      "sha256": "14b698150e3d8613b3c6daae47dc794b67b1af846b292b26231a30f808c5f390"
+    }
+  },
+  "exact_pr_ci_decision": "CONSULT_CURRENT_HEAD_CHECKS; NOT_ISSUED_BY_THIS_ASSESSMENT",
+  "historical_inputs": {
+    "runtime/records/programme.json": {
+      "availability": "PRESENT",
+      "path": "runtime/records/programme.json",
+      "required": true,
+      "sha256": "0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620"
+    },
+    "verification/register/DEV54_PROGRAMME_ASSESSMENT.json": {
+      "availability": "PRESENT",
+      "path": "verification/register/DEV54_PROGRAMME_ASSESSMENT.json",
+      "required": true,
+      "sha256": "c47c850270b32f57227f80ba28f477cdcb6e190b0adb7b5615143df055526614"
+    },
+    "verification/register/PROGRAMME_PUBLIC_PATHS_DEV57.csv": {
+      "availability": "PRESENT",
+      "path": "verification/register/PROGRAMME_PUBLIC_PATHS_DEV57.csv",
+      "required": true,
+      "sha256": "fc8704b55c6c779c5c35c0dcee111ae3164aab38bb718115dfa5d2d9be6f59ea"
+    }
+  },
+  "historical_programme_as_of": "2026-12-12",
+  "historical_reference_summary": {
+    "cited_paths": 252,
+    "independent_acceptances": 0,
+    "paths": {
+      "absent": 33,
+      "changed": 23,
+      "match": 202
+    },
+    "release_authorized": false,
+    "tasks_matching_across_both_trees": 42,
+    "tasks_matching_now": 30,
+    "tasks_no_public_files": [
+      "B039",
+      "B063",
+      "B065",
+      "B066"
+    ]
+  },
+  "independent_acceptance": false,
+  "meaning": "Source-bound engineering mapping. Dedicated receipt validators retain execution authority. No independent programme acceptance, merge decision or release authority is granted.",
+  "missing_required_inputs": [],
+  "packages": [
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "historical_identity_union",
+        "baseline_artifacts"
+      ],
+      "id": "W01",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "verification/diagnostics/dev59_artifacts.py": "c6ccae7a0933e09027476d077e1f6ba27651d72dc0d81a0faf582fb5de3d2a36",
+        "verification/diagnostics/dev59_reconcile.py": "493aec0d6c24640d329467e5b4ae7154c926e25db9037553a0fa8ec07e4cf8d5",
+        "verification/evidence/DEV59_BASELINE_ARTIFACTS.json": "f24434bdfa7bb5ecee8509afaffd1418e8f7dcdbab4925bed8ec7b1f4166ddbe",
+        "verification/evidence/DEV59_REGRESSION.json": "737dcbc9cf373e7c02c353051a6dd7d8116470d4320c530ab8ea4e3750cd0789"
+      },
+      "requirements": [
+        "B001",
+        "B064",
+        "F001",
+        "F003",
+        "F005"
+      ],
+      "scope": "Reconstruct the dated 8,028-identity census and the 7,989 distinct observed-pass union; retain 39 original nonpasses and the exact source/profile of each observation.",
+      "source_paths": [
+        "verification/diagnostics/dev59_artifacts.py",
+        "verification/diagnostics/dev59_reconcile.py"
+      ],
+      "title": "Evidence consolidation",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "mathematics",
+        "mathematics_archive"
+      ],
+      "id": "W02",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "verification/DEV59_MATHEMATICS.md": "08c1378200149283095e3bd47fcbaf6d7c3eea42aa22bf8fa5ad971fb332fd7d",
+        "verification/diagnostics/Dev59Contraction.lean.in": "d5a2ebbb448ae40385ed891dcb4a87bcdba18adcb2b7422eac3b2a0730550c61",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434",
+        "verification/evidence/DEV59_MATHEMATICS.zip": "7ab2c5c207414945e950a9d966998ab5c99a1eb3df02c8d4945eda9fedc5da7c"
+      },
+      "requirements": [
+        "B015",
+        "B028",
+        "B063"
+      ],
+      "scope": "Kernel-check actual finite-law contraction with the computed row-TV coefficient and an approximate-law-weighted kernel perturbation.",
+      "source_paths": [
+        "verification/diagnostics/Dev59Contraction.lean.in",
+        "verification/DEV59_MATHEMATICS.md"
+      ],
+      "title": "Sharp Dobrushin contraction",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "mathematics",
+        "mathematics_archive"
+      ],
+      "id": "W03",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "verification/DEV59_MATHEMATICS.md": "08c1378200149283095e3bd47fcbaf6d7c3eea42aa22bf8fa5ad971fb332fd7d",
+        "verification/diagnostics/Dev59Normalization.lean.in": "d81ac7824117daf4147e4b45767229d88965b21dc9136b2cec0e34aaa5441e71",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434",
+        "verification/evidence/DEV59_MATHEMATICS.zip": "7ab2c5c207414945e950a9d966998ab5c99a1eb3df02c8d4945eda9fedc5da7c"
+      },
+      "requirements": [
+        "B028",
+        "B063"
+      ],
+      "scope": "Kernel-check signed-surplus normalization with unequal positive evidence, explicit evidence bounds and the larger-normalizer denominator.",
+      "source_paths": [
+        "verification/diagnostics/Dev59Normalization.lean.in",
+        "verification/DEV59_MATHEMATICS.md"
+      ],
+      "title": "Perturbed likelihood normalization",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "mathematics",
+        "mathematics_archive"
+      ],
+      "id": "W04",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "verification/DEV59_MATHEMATICS.md": "08c1378200149283095e3bd47fcbaf6d7c3eea42aa22bf8fa5ad971fb332fd7d",
+        "verification/diagnostics/Dev59Composition.lean.in": "82a2e04cf781087a1fa48b9735ffed4c4941a3338a2481eb18ef3a88de2328ff",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434",
+        "verification/evidence/DEV59_MATHEMATICS.zip": "7ab2c5c207414945e950a9d966998ab5c99a1eb3df02c8d4945eda9fedc5da7c"
+      },
+      "requirements": [
+        "B015",
+        "B016",
+        "B028",
+        "B063"
+      ],
+      "scope": "Compose finite transition, likelihood and approximate-only pruning inequalities for current marginals with all hypotheses retained.",
+      "source_paths": [
+        "verification/diagnostics/Dev59Composition.lean.in",
+        "verification/DEV59_MATHEMATICS.md"
+      ],
+      "title": "Finite operation composition",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "correspondence",
+        "numerical"
+      ],
+      "id": "W05",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "runtime/tests/test_dev59_certified_inference.py": "8c6eb641f7038adac15246573a3fe5c6a38f5e9d002399b313f04b20101e28b6",
+        "verification/DEV59_CORRESPONDENCE.md": "1ba8a7444638993aee7339b1b8d3efaa7d9748b07cebe42502e62fed7eaaddc8",
+        "verification/DEV59_IMPLEMENTATION.md": "91fc96842132f2596c467e2b344192783c6f10b3b46fa38cd17f53338ef4044b",
+        "verification/diagnostics/dev59_math_correspondence.py": "9236d81b72d2f31e94af51cc932b9f2f6d8dde46080d208c8cd7f6cf89520d0c",
+        "verification/evidence/DEV59_CORRESPONDENCE.json": "d150650ef7afa479bd111fb01a5f9c9203247bf63eaa3ec1459143ffa0323a61",
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+      },
+      "requirements": [
+        "B001",
+        "B028",
+        "B063",
+        "F006"
+      ],
+      "scope": "Map rational representations, formulas, outward rounding and refusal contracts to checked witnesses; do not identify differential testing with a formal Python proof.",
+      "source_paths": [
+        "verification/DEV59_IMPLEMENTATION.md",
+        "verification/DEV59_CORRESPONDENCE.md",
+        "verification/diagnostics/dev59_math_correspondence.py",
+        "runtime/tests/test_dev59_certified_inference.py"
+      ],
+      "title": "Implementation correspondence",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "numerical"
+      ],
+      "id": "W06",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "runtime/source/ffbbp/dev59_certified_inference.py": "6882601fc7cadc980ac1d403f942192e3baa9a78b7aaa6228fe94ffeaab8a97e",
+        "verification/DEV59_NUMERICAL.md": "c25811369dab476253aa91d43dfdcdcd9e78958aed0dd06f890c979afba25a69",
+        "verification/diagnostics/dev59_numerical.py": "68b38a7fe395d5c65edccb1198146c7c9ae77a4448abdd3fd73a65a45cfe62ac",
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+      },
+      "requirements": [
+        "B028",
+        "B063",
+        "B064"
+      ],
+      "scope": "Compute rational Bernstein cell bounds for supported compact polynomial models; adapt cells and precision with deterministic accounting and explicit unresolved outcomes.",
+      "source_paths": [
+        "runtime/source/ffbbp/dev59_certified_inference.py",
+        "verification/DEV59_NUMERICAL.md",
+        "verification/diagnostics/dev59_numerical.py"
+      ],
+      "title": "Adaptive certified integration",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "numerical"
+      ],
+      "id": "W07",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "runtime/source/ffbbp/dev59_certified_inference.py": "6882601fc7cadc980ac1d403f942192e3baa9a78b7aaa6228fe94ffeaab8a97e",
+        "verification/DEV59_NUMERICAL.md": "c25811369dab476253aa91d43dfdcdcd9e78958aed0dd06f890c979afba25a69",
+        "verification/diagnostics/dev59_numerical.py": "68b38a7fe395d5c65edccb1198146c7c9ae77a4448abdd3fd73a65a45cfe62ac",
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+      },
+      "requirements": [
+        "B016",
+        "B018",
+        "B028",
+        "B063"
+      ],
+      "scope": "Check finite rectangular transitions, uncertain likelihoods, missing observations, pruning and low evidence; independently derive cell semantics for a constructed continuous reset model.",
+      "source_paths": [
+        "runtime/source/ffbbp/dev59_certified_inference.py",
+        "verification/DEV59_NUMERICAL.md",
+        "verification/diagnostics/dev59_numerical.py"
+      ],
+      "title": "Multi-epoch conditional certification",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "benchmark"
+      ],
+      "id": "W08",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "runtime/source/ffbbp/dev59_budget.py": "22ee5fa07bb033788b08d7a3aeda84340124edea7c67a0dc8829417613f9667f",
+        "verification/DEV59_PERFORMANCE.md": "e074fb9147ca6517898a97c052564cb547eb021dab7e56d304ae680f6b4e49fc",
+        "verification/diagnostics/dev59_benchmark.py": "ac0be6a53677de37b13dc97ab7a12a3d0cd21e9523c06fb6fcb518ab224bdf59",
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      },
+      "requirements": [
+        "B026",
+        "B027",
+        "B048",
+        "B051"
+      ],
+      "scope": "Measure actual costs and add a bounded exact-input cache; preserve checked results, startup costs and physical/logical evaluation accounting.",
+      "source_paths": [
+        "runtime/source/ffbbp/dev59_budget.py",
+        "verification/diagnostics/dev59_benchmark.py",
+        "verification/DEV59_PERFORMANCE.md"
+      ],
+      "title": "Profiling and optimization",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "benchmark"
+      ],
+      "id": "W09",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "verification/DEV59_PERFORMANCE.md": "e074fb9147ca6517898a97c052564cb547eb021dab7e56d304ae680f6b4e49fc",
+        "verification/diagnostics/dev59_benchmark.py": "ac0be6a53677de37b13dc97ab7a12a3d0cd21e9523c06fb6fcb518ab224bdf59",
+        "verification/diagnostics/dev59_benchmark_protocol.json": "8505d3b43c38b12b6e4894fd00bf4e957a9e09fd1d650009acf2a2665049c580",
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      },
+      "requirements": [
+        "B026",
+        "B027",
+        "B048",
+        "B051",
+        "B052",
+        "B058",
+        "B064"
+      ],
+      "scope": "Compare separately declared evaluation, wall-deadline and observed RSS ceilings under a frozen synthetic protocol; retain every timeout, refusal and failed trial.",
+      "source_paths": [
+        "verification/diagnostics/dev59_benchmark_protocol.json",
+        "verification/diagnostics/dev59_benchmark.py",
+        "verification/DEV59_PERFORMANCE.md"
+      ],
+      "title": "Resource-matched comparison",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "benchmark"
+      ],
+      "id": "W10",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "runtime/source/ffbbp/dev59_budget.py": "22ee5fa07bb033788b08d7a3aeda84340124edea7c67a0dc8829417613f9667f",
+        "runtime/tests/test_dev59_budget.py": "ca159476128e5709a4ba9297d56c6130598bbb8d603eb05c364b051b4b3404f4",
+        "verification/DEV59_PERFORMANCE.md": "e074fb9147ca6517898a97c052564cb547eb021dab7e56d304ae680f6b4e49fc",
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      },
+      "requirements": [
+        "B047",
+        "B051",
+        "B058"
+      ],
+      "scope": "Allocate fixed logical budgets to finite queries and verify the full selection/observation transcript without changing the target or awarding scientific authority.",
+      "source_paths": [
+        "runtime/source/ffbbp/dev59_budget.py",
+        "runtime/tests/test_dev59_budget.py",
+        "verification/DEV59_PERFORMANCE.md"
+      ],
+      "title": "Adaptive computational allocation",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "portability",
+        "native",
+        "distribution"
+      ],
+      "id": "W11",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "verification/DEV59_PORTABILITY.md": "ffa58124c6f59fa6416408e68a1f54be00ca1487022c151808e125b906db7770",
+        "verification/diagnostics/dev59_native.py": "e715ace259403c90db8ad7ff87c31cdc1ce0493f8370e90d70c3557266af52fd",
+        "verification/diagnostics/dev59_portability.py": "5b32b0b0f1f724806317e69e255f5a60aa6ab22687efdda21711310487682e23",
+        "verification/evidence/DEV59_DISTRIBUTION.json": "67f4e350c7ea6b7043afda8619cabc766c081fc3e20c4c66b5b3922603c02608",
+        "verification/evidence/DEV59_NATIVE.json": "2a7f4a4edd6e8b5a13027de8abc55420ad8c923529d809781482c884d1751c91",
+        "verification/evidence/DEV59_PORTABILITY.json": "014d32772151ceab598d6be9afa27bf97c38ac2b7fc730cd889efb0559ffdcfa"
+      },
+      "requirements": [
+        "B003",
+        "B025",
+        "B026",
+        "B027",
+        "B040",
+        "B061",
+        "B067"
+      ],
+      "scope": "Record actual native and Python/platform profiles, fresh-process replay and offline wheel probes; keep numerical equivalence separate from historical exact admission.",
+      "source_paths": [
+        "verification/diagnostics/dev59_portability.py",
+        "verification/diagnostics/dev59_native.py",
+        "verification/DEV59_PORTABILITY.md"
+      ],
+      "title": "Native and portability observations",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "mathematics",
+        "mathematics_archive"
+      ],
+      "id": "W12",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "verification/DEV59_EDITION.md": "d97d3769b3178c9302a7337d3fff5a157034485944f643ea0eda9bbcfd6956e2",
+        "verification/diagnostics/dev59_mathematics.py": "7b34e8798416e7da3dd5ac2a9d6f19398e7d5383664d24e012f5d8bf475bc90d",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434",
+        "verification/evidence/DEV59_MATHEMATICS.zip": "7ab2c5c207414945e950a9d966998ab5c99a1eb3df02c8d4945eda9fedc5da7c"
+      },
+      "requirements": [
+        "B028",
+        "B063",
+        "F001"
+      ],
+      "scope": "Assemble the explicit review edition and compare every inherited constant, type, owner, direct dependency and axiom record; default edition adoption remains separate.",
+      "source_paths": [
+        "verification/diagnostics/dev59_mathematics.py",
+        "verification/DEV59_EDITION.md"
+      ],
+      "title": "Mathematical edition consolidation",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "current_campaigns",
+        "current_campaigns_archive",
+        "native",
+        "distribution"
+      ],
+      "id": "W13",
+      "independent_acceptance": false,
+      "input_sha256": {
+        ".github/workflows/engineering.yml": "755ebbca086ae6d486e62069d1bd8ad60b56f8d3b59799b2bbde0d369d819e80",
+        ".github/workflows/host.yml": "1d9fd5e556fb4d00efccdde5f55bc25e7f1c0e5520a2d8a11a2a2b1ff9cd52da",
+        ".github/workflows/runtime.yml": "d3b6fa142769ef093c829261fa8b4586b9d3cf5ad38337a78e891b38ad7d28c1",
+        "verification/diagnostics/dev59_campaigns.py": "ed998366ce8195f474a2052c9d918369dde84c1009f3ad4f32edbcbd2a3f43a1",
+        "verification/diagnostics/dev59_full_regression.py": "f17b5010cfbc739ad608e6587e791ca38153bf2f931b02911c03b4c46b7bc4f6",
+        "verification/diagnostics/dev59_replay.py": "3857418a17070634b26dc12477079bc9786ec0501327fdb3c7eccc66b809c031",
+        "verification/evidence/DEV59_CAMPAIGNS.json": "a013245570dd23ca99ada7fd80c472131e21734761a4d36538008b0d235fe54e",
+        "verification/evidence/DEV59_CAMPAIGNS.zip": "3dba689c1fbb6a9c10f2536ee1c7acab4995e645d112b60f7315a1701aca0519",
+        "verification/evidence/DEV59_DISTRIBUTION.json": "67f4e350c7ea6b7043afda8619cabc766c081fc3e20c4c66b5b3922603c02608",
+        "verification/evidence/DEV59_NATIVE.json": "2a7f4a4edd6e8b5a13027de8abc55420ad8c923529d809781482c884d1751c91"
+      },
+      "requirements": [
+        "B001",
+        "B003",
+        "B058",
+        "B067",
+        "F003",
+        "F005",
+        "F006"
+      ],
+      "scope": "Attempt the complete public source census and restored/native contexts, retain every disposition and bind current observations separately from the historical union.",
+      "source_paths": [
+        "verification/diagnostics/dev59_full_regression.py",
+        "verification/diagnostics/dev59_replay.py",
+        "verification/diagnostics/dev59_campaigns.py",
+        ".github/workflows/engineering.yml",
+        ".github/workflows/runtime.yml",
+        ".github/workflows/host.yml"
+      ],
+      "title": "Full integration and regression accounting",
+      "unrecorded_inputs": []
+    },
+    {
+      "evidence_inventory_status": "SOURCE_BOUND_INPUTS_PRESENT",
+      "evidence_records": [
+        "historical_identity_union",
+        "mathematics",
+        "correspondence",
+        "numerical",
+        "benchmark",
+        "portability",
+        "current_campaigns"
+      ],
+      "id": "W14",
+      "independent_acceptance": false,
+      "input_sha256": {
+        "governance/PUBLICATION_SCOPE.md": "a8fc95cd21d2a6694cf23decd0b2577749bd88f91b4f5440cc8d64db14c7910d",
+        "verification/DEV59_PLAN.md": "765ecd217223f769bfd9b88c246bd2e111d59d46f986c3b3a813e669753631ab",
+        "verification/DEV60_PUBLICATION_INPUTS.md": "1c10f0499bd263d943e3b5aa8e3e7b7c09e64eef47183b44d892a6c5da4dfd7f",
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df",
+        "verification/evidence/DEV59_CAMPAIGNS.json": "a013245570dd23ca99ada7fd80c472131e21734761a4d36538008b0d235fe54e",
+        "verification/evidence/DEV59_CORRESPONDENCE.json": "d150650ef7afa479bd111fb01a5f9c9203247bf63eaa3ec1459143ffa0323a61",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434",
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62",
+        "verification/evidence/DEV59_PORTABILITY.json": "014d32772151ceab598d6be9afa27bf97c38ac2b7fc730cd889efb0559ffdcfa",
+        "verification/evidence/DEV59_REGRESSION.json": "737dcbc9cf373e7c02c353051a6dd7d8116470d4320c530ab8ea4e3750cd0789"
+      },
+      "requirements": [
+        "B001",
+        "B061",
+        "B062",
+        "B063",
+        "B064",
+        "B065",
+        "B066",
+        "B068",
+        "F001",
+        "F005"
+      ],
+      "scope": "Account for all 74 original requirements and prepare receipt-derived manuscript inputs while preserving rights, independent study, editorial and release gates.",
+      "source_paths": [
+        "verification/DEV59_PLAN.md",
+        "verification/DEV60_PUBLICATION_INPUTS.md",
+        "governance/PUBLICATION_SCOPE.md"
+      ],
+      "title": "Programme reconciliation and publication preparation",
+      "unrecorded_inputs": []
+    }
+  ],
+  "release_authorized": false,
+  "schema": "FFBBP_DEV59_PROGRAMME_ASSESSMENT_V1",
+  "source_context": {
+    "added_runtime_files": [
+      "ffbbp/dev59_budget.py",
+      "ffbbp/dev59_certified_inference.py"
+    ],
+    "default_runtime_route_changed": false,
+    "existing_runtime_files_unchanged": true,
+    "independent_acceptance": false,
+    "parent_commit": "891fd00b48b9e2fcade398e4be4b1e5f7effff4b",
+    "parent_source_sha256": "3da3d28e34d8c3c9b80915146608d7e7487033fa7ab7e7fbbf7ffba037ba8851",
+    "parent_tree": "20b036e98ffcdfc4f1f08cf29b849675ea7a3019",
+    "release_authorized": false,
+    "source_files": 1693,
+    "source_hash_encoding": "sha256(json-sort-keys-indent2-newline)",
+    "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6"
+  },
+  "summary": {
+    "independent_acceptances": 0,
+    "open_qualification_requirements": 74,
+    "packages_with_all_inputs": 14,
+    "requirements": 74,
+    "requirements_with_dev59_mapping": 27,
+    "work_packages": 14
+  },
+  "tasks": [
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "epoch_publication",
+        "distribution",
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "baseline_artifacts",
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "current_campaigns_archive",
+        "distribution",
+        "historical_identity_union",
+        "mathematics",
+        "native",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W01",
+        "W05",
+        "W13",
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "records/programme_r93.json": "absent",
+        "source/_frozen_dev39_metadata/BACKLOG_ROLL_FORWARD.json": "absent",
+        "source/ffbbp/n34_atomic_commit.py": "match",
+        "source/release/CURRENT_BRANCH_DISPOSITION.json": "absent",
+        "source/release/R01_BRANCH_DISPOSITIONS.json": "changed",
+        "source/requirements-tested.txt": "match",
+        "source/tools/p0_release_coverage_guard.py": "changed"
+      },
+      "historical_scope_and_gap": "The selected R93 source map is reproducible. Freeze rights and final candidate provenance for every included component.",
+      "historical_task_sha256": "3b5a8c1f6e79b79c4da78b43673109bccbd608586b1a2abebc589a151f50c306",
+      "id": "B001",
+      "independent_acceptance": false,
+      "original_dependencies": [],
+      "original_exit": "Exact digests, source/license/weight roles, preserved original mathematical evidence",
+      "original_gates": [
+        "E0"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Release and provenance lead",
+      "remaining": "DEV59 binds the unchanged runtime baseline, its two opt-in additions and named evidence. Final rights, complete historical payload reconstruction and independent final-candidate provenance remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Freeze canonical source, source rights, evidence and software baselines"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/release/R02_DETECTOR_LOCK.json": "match"
+      },
+      "historical_scope_and_gap": "The retained checkpoint lock identifies bytes. Obtain publisher lineage, training exposure, permissions and partition decisions by role.",
+      "historical_task_sha256": "141c3728fae4fb265b21d50be2cb943e2f2e4d880a1f31eacb401d0a0a783bb1",
+      "id": "B002",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B001"
+      ],
+      "original_exit": "Every source/weight has verified bytes, permission, partition and accepted format",
+      "original_gates": [
+        "E0"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Data and model rights lead",
+      "remaining": "The retained checkpoint lock identifies bytes. Obtain publisher lineage, training exposure, permissions and partition decisions by role.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Admit dataset sources and pretrained weights by rights/calibration role"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "worker_integration",
+        "native_backends",
+        "distribution"
+      ],
+      "dev59_evidence_records": [
+        "current_campaigns",
+        "current_campaigns_archive",
+        "distribution",
+        "native",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W11",
+        "W13"
+      ],
+      "historical_reference_availability": {
+        "source/pyproject.toml": "changed",
+        "source/release/U08B_NATIVE_GRAPH_LOCK.json": "match",
+        "source/release/U08_NATIVE_SOURCE_LOCKS.json": "match",
+        "source/requirements-tested.txt": "match"
+      },
+      "historical_scope_and_gap": "The native locks describe selected environments. Prove cold installation and ABI parity for every declared worker and accelerator.",
+      "historical_task_sha256": "939793ae32a84f760864d61f66809de73230d68a47d9d50e7165c1c5736083e4",
+      "id": "B003",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B001"
+      ],
+      "original_exit": "Clean install, native library inference, compatible ABI, locked OS/Torch/CPU/GPU",
+      "original_gates": [
+        "E0"
+      ],
+      "original_math_obligations": [
+        "M08"
+      ],
+      "owner": "Worker platform engineer",
+      "remaining": "The records qualify only their explicitly executed Python/native profiles and scoped offline wheel probe. Full dependency-complete cold installation, every advertised ABI/accelerator and independent worker qualification remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Pin independent worker environments and source-native APIs"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/r90_native_owner.py": "match",
+        "parent/ffbbp/r92_synthetic_service_v1.py": "match",
+        "source/ffbbp/gaussian_multisensor_reference.py": "match",
+        "source/ffbbp/multisensor_group.py": "match",
+        "source/ffbbp/p1_c2_migrations.py": "match",
+        "source/ffbbp/r90_native_contract.json": "match",
+        "source/ffbbp/r90_native_owner.py": "match",
+        "source/ffbbp/r92_synthetic_service_v1.py": "match",
+        "source/ffbbp/w2w3_selected_case_pilot.py": "match"
+      },
+      "historical_scope_and_gap": "R90 models availability at three fixed epochs. Reconcile sensor clocks and selection across all real acquisition profiles.",
+      "historical_task_sha256": "a3ac5bec0449cbc9634595748e078be9242cb69253e67a95ae353c72af3ecc89",
+      "id": "B004",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B001"
+      ],
+      "original_exit": "Correct multiple same-time sensors, source availability/empty/unknown, selection and clock semantics",
+      "original_gates": [
+        "E1"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M03"
+      ],
+      "owner": "Physical contracts engineer",
+      "remaining": "R90 models availability at three fixed epochs. Reconcile sensor clocks and selection across all real acquisition profiles.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Specify immutable physical epochs and sensor opportunities"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/gaussian_model.py": "match",
+        "source/ffbbp/model.py": "match",
+        "source/ffbbp/n29_variable_hgco.py": "match",
+        "source/ffbbp/p1p2_r80_contract.py": "match",
+        "source/ffbbp/p1p2_r81_dispatch.py": "match",
+        "source/ffbbp/p1p2_r81_transaction.py": "match",
+        "source/ffbbp/runtime.py": "match",
+        "source/ffbbp_research_reference/n29_independent_variable_oracle.py": "match",
+        "source/ffbbp_research_reference/w4_count_family.py": "match",
+        "source/ffbbp_research_reference/w4_operator_family.py": "match",
+        "source/release/P1_C1_CAPABILITY_MATRIX_R91_V2.json": "match"
+      },
+      "historical_scope_and_gap": "Six registered profiles have separate owners. Resolve clocks and joint measures before sharing evidence across them.",
+      "historical_task_sha256": "c734b93c45055d13079eefb44f8fc6668955ac2988493dede6b656188053a545",
+      "id": "B005",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B004"
+      ],
+      "original_exit": "Every admitted profile has prior, transition, observation measure, nuisances and digest",
+      "original_gates": [
+        "E1"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M04"
+      ],
+      "owner": "Probabilistic architecture lead",
+      "remaining": "Six registered profiles have separate owners. Resolve clocks and joint measures before sharing evidence across them.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Unify H/G/C/O model, posterior and claim schema"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/docs/D24BH_SOURCE_FACTOR_SUBDAG_MATH_AND_LIMITS.md": "absent",
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/advance_runtime.py": "changed",
+        "source/ffbbp/evidence_graph.py": "match",
+        "source/ffbbp/w2w3_selected_case_pilot.py": "match",
+        "tests/test_incremental.py": "match"
+      },
+      "historical_scope_and_gap": "The evidence graph and local revision protocol constrain duplicate factors. Verify all derived transformations and retry paths under one source graph.",
+      "historical_task_sha256": "6415615c38e616b4c36bc82edc0c740a94a2e7d0f675a8316bf6cf6746cf937c",
+      "id": "B006",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B004",
+        "B005"
+      ],
+      "original_exit": "Duplicate/retried/derived data never creates an unjustified independent likelihood",
+      "original_gates": [
+        "E1"
+      ],
+      "original_math_obligations": [
+        "M03"
+      ],
+      "owner": "Evidence provenance engineer",
+      "remaining": "The evidence graph and local revision protocol constrain duplicate factors. Verify all derived transformations and retry paths under one source graph.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement source and derived-evidence factor dependency DAG"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/r90_native_owner.py": "match",
+        "parent/ffbbp/r92_synthetic_service_v1.py": "match",
+        "parent/ffbbp/u08_co_journal.py": "match",
+        "parent/ffbbp/u08_co_wsgi.py": "match",
+        "parent/scripts/u08_co_cli.py": "match",
+        "records/runtime_demo.json": "match",
+        "source/ffbbp/advance_runtime.py": "changed",
+        "source/ffbbp/durable_epoch.py": "match",
+        "source/ffbbp/gaussian_cluster_durable.py": "match",
+        "source/ffbbp/gaussian_group_bridge_durable.py": "match",
+        "source/ffbbp/gaussian_group_bridge_durable_smoothing.py": "match",
+        "source/ffbbp/n30_durable_replay.py": "match",
+        "source/ffbbp/n34_atomic_commit.py": "match",
+        "source/ffbbp/p1_c3_store.py": "match",
+        "source/ffbbp/p1p2_r81_transaction.py": "match",
+        "source/ffbbp/r90_native_owner.py": "match",
+        "source/ffbbp/r92_synthetic_service_v1.py": "match",
+        "source/ffbbp/store.py": "match",
+        "source/ffbbp/u08_co_journal.py": "changed",
+        "source/ffbbp/u08_co_wsgi.py": "match",
+        "source/ffbbp_research_reference/n30_independent_offline.py": "match",
+        "source/ffbbp_research_reference/n34_independent_commit_review.py": "match",
+        "source/scripts/u08_co_cli.py": "match"
+      },
+      "historical_scope_and_gap": "Atomic publication, coherent reads and verified retries protect the scoped journals. Qualify delayed events and recovery for the remaining posterior families.",
+      "historical_task_sha256": "eafe4e0654b8a24b67d730d423bd99c3207a52abff4d1f720d0549680aa7be40",
+      "id": "B007",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B006"
+      ],
+      "original_exit": "Crash/restart/rollback and delayed correction equal an independent offline recomputation",
+      "original_gates": [
+        "E1"
+      ],
+      "original_math_obligations": [
+        "M11"
+      ],
+      "owner": "Durable inference engineer",
+      "remaining": "Atomic publication, coherent reads and verified retries protect the scoped journals. Qualify delayed events and recovery for the remaining posterior families.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Make source corrections and posterior checkpoint commits durable"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "worker_integration"
+      ],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/controlled_epoch.py": "match",
+        "source/ffbbp/evidence_graph.py": "match",
+        "source/ffbbp/n33_broker_boundary.py": "match",
+        "source/ffbbp/p1_c4_supervisor.py": "match",
+        "source/ffbbp/r92_synthetic_service_v1.py": "match",
+        "source/ffbbp/u08b_profile_broker.py": "match",
+        "source/ffbbp/work_control.py": "match",
+        "source/scripts/n33_isolated_payload.py": "match"
+      },
+      "historical_scope_and_gap": "The local broker and R92 enforce typed roles. Establish host isolation and independent access tests for every worker.",
+      "historical_task_sha256": "3f1b3516d8994886bc62b57594b19b3888213cacc24a925eee8fa5667c94a781",
+      "id": "B008",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B003",
+        "B004",
+        "B006"
+      ],
+      "original_exit": "Strict serialization, no unauthorized oracle/worker IO, revision and model identity bound",
+      "original_gates": [
+        "E1"
+      ],
+      "original_math_obligations": [
+        "M08",
+        "M13"
+      ],
+      "owner": "Worker interface engineer",
+      "remaining": "The local broker and R92 enforce typed roles. Establish host isolation and independent access tests for every worker.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement typed isolated worker request/result and data roles"
+    },
+    {
+      "additional_dependencies": [
+        "F001"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/docs/E3_GAUSSIAN_MULTISENSOR_JANOSSY_AND_CLOCK_MILESTONE.md": "absent",
+        "source/ffbbp/gaussian_event_replay.py": "match",
+        "source/ffbbp/gaussian_multisensor_reference.py": "match",
+        "source/ffbbp/p1_d24bb_clock_owner.py": "match",
+        "source/ffbbp/p1_d24bc_continuous_owner.py": "match"
+      },
+      "historical_scope_and_gap": "Discrete and continuous shared clock owners cover selected cases. Bind real calibration, out-of-order limits and refusals to each profile.",
+      "historical_task_sha256": "4d74663f155a8c13e07d9726adc5d206b582a9913a143f4b80237360dd2daba3",
+      "id": "B009",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B004",
+        "B007"
+      ],
+      "original_exit": "Clock uncertainty marginalized under an admitted law or explicitly refused; bounded replay tested",
+      "original_gates": [
+        "E1"
+      ],
+      "original_math_obligations": [
+        "M03",
+        "M13"
+      ],
+      "owner": "Timing and sensor modeling engineer",
+      "remaining": "Discrete and continuous shared clock owners cover selected cases. Bind real calibration, out-of-order limits and refusals to each profile.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Integrate clock error, acquisition and out-of-sequence semantics"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/b017_independent_conditional_reference.py": "match",
+        "source/ffbbp/interacting_group_reference.py": "match",
+        "source/ffbbp/simulate.py": "match",
+        "source/ffbbp_research_reference/n29_independent_generator.py": "match",
+        "source/ffbbp_research_reference/w3_independent_oracle.py": "match"
+      },
+      "historical_scope_and_gap": "Alternative generators exist. Independently administer held-out generator seeds and exclude truth from every inference route.",
+      "historical_task_sha256": "18e9d2a44b9a17e315a43fc34efeadd77e6e064e6b92667cb8bd632925669cb0",
+      "id": "B010",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B004",
+        "B005"
+      ],
+      "original_exit": "Generators use different law decomposition; inference workers cannot access synthetic truth",
+      "original_gates": [
+        "E3"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "owner": "Independent simulation scientist",
+      "remaining": "Alternative generators exist. Independently administer held-out generator seeds and exclude truth from every inference route.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Produce independent small-world physical and sensor simulation harness"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/b017_independent_conditional_reference.py": "match",
+        "source/ffbbp/gaussian_multisensor_reference.py": "match",
+        "source/ffbbp/multireturn_count_pgf.py": "match",
+        "source/ffbbp/reference.py": "match"
+      },
+      "historical_scope_and_gap": "Finite Janossy and Gaussian references supply constrained comparisons. Verify normalization and void probabilities across the complete admitted sensor set.",
+      "historical_task_sha256": "b63921d03f67e0fd6aa00ab8e29fefbf85b559b851ec163f91db2df11fb325f5",
+      "id": "B011",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B004",
+        "B006",
+        "B010"
+      ],
+      "original_exit": "Legal sensor-indexed blocks, void terms, exact A/B reference and positive/negative parity",
+      "original_gates": [
+        "E3"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "owner": "Finite-set probability engineer",
+      "remaining": "Finite Janossy and Gaussian references supply constrained comparisons. Verify normalization and void probabilities across the complete admitted sensor set.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Generalize finite multi-sensor H Janossy A/B and normalization"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/gaussian_event_replay.py": "match",
+        "source/ffbbp/gaussian_multisensor_pmbm.py": "match",
+        "source/ffbbp/gaussian_multisensor_reference.py": "match",
+        "source/tests/test_e3_continuous_multisensor_and_clock.py": "match"
+      },
+      "historical_scope_and_gap": "Gaussian trajectory and event code is present. Audit clutter, misses, simultaneous sensors and smoothing at the promised lag and scale.",
+      "historical_task_sha256": "ef5d0ba0409cd5a8f71147ad1d9bfd6c572372ca0c49ff15168f85a004a12f1e",
+      "id": "B012",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B011"
+      ],
+      "original_exit": "Same-time sensors, one prediction, proper clutter/miss and origin posterior, bounded smoothing",
+      "original_gates": [
+        "E3"
+      ],
+      "original_math_obligations": [
+        "M03",
+        "M04"
+      ],
+      "owner": "Trajectory PMBM engineer",
+      "remaining": "Gaussian trajectory and event code is present. Audit clutter, misses, simultaneous sensors and smoothing at the promised lag and scale.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Build conditional continuous-Gaussian multi-sensor trajectory PMBM"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/e7_e3g_selected_gaussian.py": "match",
+        "source/ffbbp/e7_s8_e_joint_observation.py": "match",
+        "source/ffbbp/p1p2_r74_contract.py": "match",
+        "source/ffbbp/temporal_sensor_nuisance.py": "match"
+      },
+      "historical_scope_and_gap": "The correlated residual law is a specific family. Establish joint nuisance calibration or explicitly reject every unsupported dependence structure.",
+      "historical_task_sha256": "9f705dd539daf4419fcfc0acfdfc0cb1f47ab39f10b3a90fab149ae8918e25e0",
+      "id": "B013",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B011",
+        "B005"
+      ],
+      "original_exit": "Valid joint sensor likelihood or explicit out-of-scope refusal for dependence",
+      "original_gates": [
+        "E3"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M03"
+      ],
+      "owner": "Observation dependence scientist",
+      "remaining": "The correlated residual law is a specific family. Establish joint nuisance calibration or explicitly reject every unsupported dependence structure.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Build correlated sensor and common-nuisance observation law"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/finite_extent_pmbm.py": "match",
+        "source/ffbbp/finite_extent_reference.py": "match",
+        "source/ffbbp/gaussian_multireturn_pmbm.py": "match",
+        "source/ffbbp/gaussian_multireturn_reference.py": "match"
+      },
+      "historical_scope_and_gap": "Finite extent and multi-return references are present. Check full normalization and void mass on the intended real sensor model.",
+      "historical_task_sha256": "60d9184ca85ff740b346a3aff5d206a5af78aa0f91e3aae3a179cc9b845732a6",
+      "id": "B014",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B011"
+      ],
+      "original_exit": "Normalized object-produced finite-set likelihood, set-measure parity and void factor",
+      "original_gates": [
+        "E3"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M03"
+      ],
+      "owner": "Extended-target inference engineer",
+      "remaining": "Finite extent and multi-return references are present. Check full normalization and void mass on the intended real sensor model.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement multi-return extended-target observation family"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "finite_error_transport"
+      ],
+      "dev59_evidence_records": [
+        "mathematics",
+        "mathematics_archive"
+      ],
+      "dev59_work_packages": [
+        "W02",
+        "W04"
+      ],
+      "historical_reference_availability": {
+        "source/ffbbp/assignment.py": "match",
+        "source/ffbbp/certificates.py": "match",
+        "source/ffbbp/gaussian_group_bridge_marginal_smoothing.py": "match",
+        "source/ffbbp/pmbm.py": "match"
+      },
+      "historical_scope_and_gap": "Assignment and smoothing components exist. Propagate truncation loss into branch and global guarantees under the frozen compute limit.",
+      "historical_task_sha256": "effb0d870e1970042144250be785eb2c7cc6fe800205ee880cf9e01076b1ba2d",
+      "id": "B015",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B011",
+        "B012"
+      ],
+      "original_exit": "Correct represented normalizer, declared lag, local-vs-global uncertainty and hard budget refusal",
+      "original_gates": [
+        "E3"
+      ],
+      "original_math_obligations": [
+        "M04",
+        "M10"
+      ],
+      "owner": "Approximation and diagnostics scientist",
+      "remaining": "Finite current-marginal bounds and Q-only pruning do not supply general association-branch/global loss or full-smoother guarantees. Upstream truncation bounds and the intended compute envelope still require separate evidence.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Qualify association truncation, smoothing and posterior diagnostic scope"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [
+        "mathematics",
+        "mathematics_archive",
+        "numerical"
+      ],
+      "dev59_work_packages": [
+        "W04",
+        "W07"
+      ],
+      "historical_reference_availability": {
+        "parent/ffbbp/continuous_influence_smc.py": "match",
+        "source/docs/B016_BOUNDED_VARIABLE_CARDINALITY_INTERACTING_G_MATH_AND_LIMITS.md": "absent",
+        "source/ffbbp/continuous_influence_smc.py": "match",
+        "source/ffbbp/interacting_group.py": "match",
+        "source/ffbbp/u05_joint.py": "match",
+        "source/ffbbp/variable_group.py": "match",
+        "source/ffbbp/variable_group_reference.py": "match"
+      },
+      "historical_scope_and_gap": "The U05 population kernel provides a finite transition law. Verify birth, death and split-merge behavior across the advertised domain.",
+      "historical_task_sha256": "17e0ec825734f78d6d08a2acaff8e6c8e1bca5f3a5bb4697785eda6a7014026c",
+      "id": "B016",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B005",
+        "B011"
+      ],
+      "original_exit": "Joint group births/deaths/interactions/splits/merges normalize for admitted populations",
+      "original_gates": [
+        "E4"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M04",
+        "M05"
+      ],
+      "owner": "Population dynamics scientist",
+      "remaining": "Finite changing-state and cardinality examples exercise normalized rectangular transitions. Full advertised interacting-group birth/death/split-merge behavior and external domain qualification remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement normalized variable-cardinality interacting group transitions"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/continuous_influence.py": "match",
+        "source/ffbbp/continuous_influence_reference.py": "match",
+        "source/ffbbp/continuous_influence_smc.py": "match",
+        "source/ffbbp/e7_e3g_population_quadrature.py": "match"
+      },
+      "historical_scope_and_gap": "Continuous responses and discrete groups are distinct. Verify gauge, background convention and posterior recovery at the selected scale.",
+      "historical_task_sha256": "8b3e913b9947d78534cf5cb2cf821b7fcf1b553f9a8c8faf9d6d4c4857083e8c",
+      "id": "B017",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B016"
+      ],
+      "original_exit": "Posterior of W distinct from partition C, with gauge and background conventions",
+      "original_gates": [
+        "E4"
+      ],
+      "original_math_obligations": [
+        "M05",
+        "M09"
+      ],
+      "owner": "Latent influence and identifiability scientist",
+      "remaining": "Continuous responses and discrete groups are distinct. Verify gauge, background convention and posterior recovery at the selected scale.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Infer time-varying nonexclusive field-response membership weights"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [
+        "numerical"
+      ],
+      "dev59_work_packages": [
+        "W07"
+      ],
+      "historical_reference_availability": {
+        "records/dynamic.json": "match",
+        "source/ffbbp/advance_batch.py": "match",
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/b017_independent_conditional_reference.py": "match",
+        "source/ffbbp/w3_b017_c06_backward_audit.py": "match",
+        "source/ffbbp/w3_b017_c06_joint_q2.py": "match",
+        "source/ffbbp_research_reference/n29_independent_variable_oracle.py": "match",
+        "source/ffbbp_research_reference/u05_joint_reference.py": "match",
+        "source/ffbbp_research_reference/w3_independent_oracle.py": "match",
+        "source/ffbbp_research_reference/w3_joint_tiny.py": "match",
+        "tests/test_batch.py": "match"
+      },
+      "historical_scope_and_gap": "A discrete small-world comparison is available for the temporal extension. Extend independent parity to continuous responses and all joint marginals.",
+      "historical_task_sha256": "d3fadf9954ebb54d37602dd020916a4a637d59179fd52bdae00f4949d15c47db",
+      "id": "B018",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B010",
+        "B016",
+        "B017"
+      ],
+      "original_exit": "Independent enumeration and normalized co-membership and field/association marginals",
+      "original_gates": [
+        "E4"
+      ],
+      "original_math_obligations": [
+        "M05",
+        "M06"
+      ],
+      "owner": "Independent joint reference scientist",
+      "remaining": "Exact finite histories and a continuous polynomial reset reference check selected cell marginals. They do not establish every entity/group/field joint marginal or general continuous-response oracle parity.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Build independent exact joint entity/group/field tiny-world oracle"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/continuous_influence_smc.py": "match",
+        "records/dynamic.json": "match",
+        "records/selection.json": "match",
+        "source/docs/B019_JOINT_G_SMC_MATH_AND_ASSURANCE.md": "absent",
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/advance_selection.py": "match",
+        "source/ffbbp/continuous_influence_smc.py": "match",
+        "source/ffbbp/interacting_group_smc.py": "match",
+        "source/ffbbp/variable_group_smc.py": "match",
+        "source/scripts/advance_selection_study.py": "match"
+      },
+      "historical_scope_and_gap": "The new filter compares corrected proposals against finite path sums. Demonstrate scaling and rejuvenation across changing populations.",
+      "historical_task_sha256": "2a184de10c6a08dffb9436a4941092d4992fb142bc6e807ddd591c88da88a378",
+      "id": "B019",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B018",
+        "B007"
+      ],
+      "original_exit": "Support/correction, split-merge reversibility, gauge-invariant group marginals and budget refusal",
+      "original_gates": [
+        "E4"
+      ],
+      "original_math_obligations": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "owner": "Sequential Monte Carlo engineer",
+      "remaining": "The new filter compares corrected proposals against finite path sums. Demonstrate scaling and rejuvenation across changing populations.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Build scalable group/population SMC or structured inference"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/dynamic.json": "match",
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/gaussian_group_bridge_durable_smoothing.py": "match",
+        "source/ffbbp/gaussian_group_bridge_history_smoothing.py": "match",
+        "source/ffbbp/interacting_group_backward.py": "match",
+        "source/ffbbp/interacting_group_smoothing.py": "match"
+      },
+      "historical_scope_and_gap": "Path-dependent measurements preserve history in the bounded experiment. Audit association, group and trajectory uncertainty in the full smoother.",
+      "historical_task_sha256": "1398ba4288b242eb02ad45c7abfbabc02a5d87528265c38e397876f648075cb2",
+      "id": "B020",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B019"
+      ],
+      "original_exit": "Conditional dependence retained across time and across branches; no hard-track substitution",
+      "original_gates": [
+        "E4"
+      ],
+      "original_math_obligations": [
+        "M05",
+        "M06"
+      ],
+      "owner": "Joint smoothing engineer",
+      "remaining": "Path-dependent measurements preserve history in the bounded experiment. Audit association, group and trajectory uncertainty in the full smoother.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Provide joint smoothing for associations, entities, groups and fields"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/u07_count_laws.py": "changed",
+        "source/ffbbp_research_reference/u07_independent_oracle.py": "match",
+        "source/ffbbp_research_reference/w4_count_family.py": "match",
+        "source/tests_subset/test_w4_references.py": "match"
+      },
+      "historical_scope_and_gap": "Exposure, missingness and conditional multinomial marks have explicit laws. Validate acquisition units and marked-event calibration independently.",
+      "historical_task_sha256": "9d4e9cf3cc49816dc62cae7a08642f8bf1c60af245849e97807a67d242d87832",
+      "id": "B021",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B005",
+        "B006"
+      ],
+      "original_exit": "Poisson/exposure law, missing vs zero exposure, independent PMF/mark integral checks",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M01"
+      ],
+      "owner": "Count and event modeling engineer",
+      "remaining": "Exposure, missingness and conditional multinomial marks have explicit laws. Validate acquisition units and marked-event calibration independently.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement exposure-aware count and marked-event C profile"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/bounds.json": "match",
+        "source/ffbbp/advance_bounds.py": "match",
+        "source/ffbbp/advance_bounds_pair.py": "match",
+        "source/ffbbp/u07_count_laws.py": "changed"
+      },
+      "historical_scope_and_gap": "Scalar negative-binomial and two-cell Cox enclosures are available. General space-time integration and mesh error remain open.",
+      "historical_task_sha256": "98785c9ef9af0e8c2b3918c750e1344d03192cb6fdce4e72edf72a3a0839b49e",
+      "id": "B022",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B021"
+      ],
+      "original_exit": "Separate normalized laws, explicit time/space quadrature and inference assumptions",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M07"
+      ],
+      "owner": "Count process research engineer",
+      "remaining": "Scalar negative-binomial and two-cell Cox enclosures are available. General space-time integration and mesh error remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement optional overdispersed and log-Gaussian Cox C profiles"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp_research_reference/w4_operator_family.py": "match",
+        "source/tests_subset/test_w4_references.py": "match"
+      },
+      "historical_scope_and_gap": "The linear Gaussian reference carries a known operator. Demonstrate full-covariance evidence and unit calibration for the actual device.",
+      "historical_task_sha256": "2068ac5d486465cc678eb7ed13e3677dcc5feb6a01d11313761d2af8270e2586",
+      "id": "B023",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B005",
+        "B006"
+      ],
+      "original_exit": "Full covariance and explicit forward operator, exact Gaussian posterior and evidence parity",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M08"
+      ],
+      "owner": "Inverse observation modeling engineer",
+      "remaining": "The linear Gaussian reference carries a known operator. Demonstrate full-covariance evidence and unit calibration for the actual device.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement linear-Gaussian O inverse-operator reference"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/u07_joint_reference.py": "match",
+        "parent/tests/test_u07_count_operator.py": "match",
+        "records/runtime_demo.json": "match",
+        "source/ffbbp/advance_bounds.py": "match",
+        "source/ffbbp/u07_joint_reference.py": "changed",
+        "source/ffbbp/u07_operator_laws.py": "changed",
+        "source/tests/test_u07_count_operator.py": "match"
+      },
+      "historical_scope_and_gap": "Quadratic Student-t cases have selected scalar and paired enclosures. Extend error and refusal coverage beyond those frozen cases.",
+      "historical_task_sha256": "519104f03b515029969b9adef1dcbb82b61bbc55154a7a450911fe63e1e5d0dd",
+      "id": "B024",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B023"
+      ],
+      "original_exit": "Approximated observation operators with explicit likelihood, error and failure states",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M10"
+      ],
+      "owner": "Nonlinear inverse inference scientist",
+      "remaining": "Quadratic Student-t cases have selected scalar and paired enclosures. Extend error and refusal coverage beyond those frozen cases.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Add separately admitted nonlinear/non-Gaussian O operators"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "native_backends"
+      ],
+      "dev59_evidence_records": [
+        "distribution",
+        "native",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W11"
+      ],
+      "historical_reference_availability": {
+        "parent/ffbbp/u06b_native_adapters.py": "match",
+        "parent/ffbbp/u06c_proposals.py": "match",
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/field.py": "match",
+        "source/ffbbp/gaussian_group_bridge.py": "match",
+        "source/ffbbp/u06_exact_gp_contract.py": "changed",
+        "source/ffbbp/u06b_native_adapters.py": "changed",
+        "source/ffbbp/u06c_proposals.py": "match"
+      },
+      "historical_scope_and_gap": "The temporal residual is coupled to a path. The GP path validates the training role before dependency refusal. Qualify backend, objective and production range.",
+      "historical_task_sha256": "512e0d8ccdf74c409ab3a7e471cc87d581ceea181f0faaea8d468fec33c5e26f",
+      "id": "B025",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B003",
+        "B019"
+      ],
+      "original_exit": "Correct covariance/PSD, temporal objective, posterior coupling, no ELBO-evidence conflation",
+      "original_gates": [
+        "E5"
+      ],
+      "original_math_obligations": [
+        "M07",
+        "M08"
+      ],
+      "owner": "Temporal GP inference engineer",
+      "remaining": "Native GP observations are restricted to their recorded synthetic CPU environment. The intended temporal objective, calibrated production range, real data and independent scientific qualification remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Integrate GPyTorch time-dependent spatial fields"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "native_backends"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "distribution",
+        "native",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W08",
+        "W09",
+        "W11"
+      ],
+      "historical_reference_availability": {
+        "parent/ffbbp/u06b_native_adapters.py": "match",
+        "parent/ffbbp/u06c_proposals.py": "match",
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/u06_graph_proposal_contract.py": "match",
+        "source/ffbbp/u06b_native_adapters.py": "changed",
+        "source/ffbbp/u06c_proposals.py": "match",
+        "source/ffbbp/u08b_native_graph.py": "match",
+        "tests/test_dynamic_memory.py": "match"
+      },
+      "historical_scope_and_gap": "Graph proposals compete with bootstrap at matched logical work. Revisions bind all sampler settings. Both native paths refuse missing dependencies. PyG memory, reset and support qualification remain open.",
+      "historical_task_sha256": "8d5226c8b9f3444ee486d6be50f1df76b207e9fe792393602824cea6ba240aad",
+      "id": "B026",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B003",
+        "B018",
+        "B008"
+      ],
+      "original_exit": "Temporal memory reset, source dependency, normalized q support when used for SMC",
+      "original_gates": [
+        "E5"
+      ],
+      "original_math_obligations": [
+        "M05",
+        "M06"
+      ],
+      "owner": "Temporal graph proposal engineer",
+      "remaining": "DEV59 records finite graph/bootstrap comparisons, observed RSS, setup costs and native parity. General reset/support behavior, accelerator/ABI coverage and independently measured workload gains remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Integrate PyG temporal graph as a proposal worker"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "native_backends"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "distribution",
+        "native",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W08",
+        "W09",
+        "W11"
+      ],
+      "historical_reference_availability": {
+        "parent/ffbbp/continuous_influence_smc.py": "match",
+        "records/dynamic.json": "match",
+        "source/docs/B020R_FORWARD_JOINT_PROPOSALS_RESAMPLE_MOVE_MATH_AND_LIMITS.md": "absent",
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/continuous_influence_smc.py": "match",
+        "source/ffbbp/interacting_group_backward.py": "match",
+        "source/ffbbp/interacting_group_rejuvenated.py": "match",
+        "source/ffbbp/u06c_filter.py": "match"
+      },
+      "historical_scope_and_gap": "Common-law proposal tests exercise corrected weights. Qualify ancestry and rejuvenation under the entire joint target and workload.",
+      "historical_task_sha256": "d8ee158bc20d1a8c8efbd7f0935ac62ec5493e128ea9f4315e607c9fbd1021d8",
+      "id": "B027",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B019",
+        "B025",
+        "B026"
+      ],
+      "original_exit": "Tiny-world full target parity, corrected weights, acceptance support, replay and ESS diagnostics",
+      "original_gates": [
+        "E5"
+      ],
+      "original_math_obligations": [
+        "M06",
+        "M07"
+      ],
+      "owner": "Monte Carlo methods scientist",
+      "remaining": "Corrected finite proposals and resource comparisons do not close full joint-target ancestry, rejuvenation or large-population qualification. Preserve failures and target-specific limitations in every comparison.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Qualify SMC proposals, ancestor weights and rejuvenation"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "finite_error_transport"
+      ],
+      "dev59_evidence_records": [
+        "correspondence",
+        "mathematics",
+        "mathematics_archive",
+        "numerical"
+      ],
+      "dev59_work_packages": [
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W12"
+      ],
+      "historical_reference_availability": {
+        "parent/ffbbp/u07_joint_reference.py": "match",
+        "parent/tests/test_u07_count_operator.py": "match",
+        "records/adaptive.json": "match",
+        "records/bounds.json": "match",
+        "records/hermite.json": "match",
+        "records/precision.json": "match",
+        "records/precision_b15.json": "match",
+        "records/precision_contract.json": "match",
+        "records/precision_decimal.json": "match",
+        "records/precision_mpfr.json": "match",
+        "records/programme_parent.json": "absent",
+        "records/runtime_demo.json": "match",
+        "source/evidence/b017_build3h_stage/BUILD3H_COMMON_INDEX_LAW.json": "match",
+        "source/ffbbp/advance_adaptive.py": "match",
+        "source/ffbbp/advance_bounds.py": "match",
+        "source/ffbbp/advance_bounds_pair.py": "match",
+        "source/ffbbp/advance_hermite.py": "match",
+        "source/ffbbp/advance_precision.py": "changed",
+        "source/ffbbp/b017_build3h_common_law.py": "match",
+        "source/ffbbp/e7_e3g_d4_two_epoch_reference.py": "match",
+        "source/ffbbp/u07_joint_reference.py": "changed",
+        "source/ffbbp_research_reference/p1p2_r83_interval_count.py": "match",
+        "source/ffbbp_research_reference/p1p2_r84_mixture_bounds.py": "match",
+        "source/scripts/advance_precision.py": "match",
+        "source/tests/test_u07_count_operator.py": "match",
+        "source/tools/verify_b017_build3h_independent.py": "match"
+      },
+      "historical_scope_and_gap": "All 11 U07 cases have selected enclosures. V2 returns split intervals or unavailability for sign probabilities. B15 failed. Both B16 integrations on the frozen three-scan target met the numerical limits conditionally. General upstream TV, discretisation, formal implementation proof and external review remain open.",
+      "historical_task_sha256": "0dbd882ab7edf42615d0674354876e287e681656c7f1325075353891add460e0",
+      "id": "B028",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B011",
+        "B018",
+        "B027"
+      ],
+      "original_exit": "Compatible upstream intervals/TV and positive normalization floors; refuse wider unknown bounds",
+      "original_gates": [
+        "E5"
+      ],
+      "original_math_obligations": [
+        "M10"
+      ],
+      "owner": "Numerical assurance scientist",
+      "remaining": "The mathematical candidate, rational finite histories and compact polynomial enclosures have explicit scope. General upstream TV, unrestricted discretization, formal Python/implementation equivalence and external review remain open; the historical B15 failure is retained.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement valid numerical error transport and inference budgets"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/advance_dynamic.py": "match",
+        "source/ffbbp/geometry.py": "match",
+        "source/ffbbp/u06_exact_gp_contract.py": "changed",
+        "source/tests/test_geometry_assignment.py": "match"
+      },
+      "historical_scope_and_gap": "The temporal kernel has a finite synthetic implementation. Verify actual geometry, positive semidefiniteness and conditioning across calibrated inputs.",
+      "historical_task_sha256": "d20cb0ea81e332eefe70bbef76ef6c5eb117eb25941d9f1a4672884f298327e6",
+      "id": "B029",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B025"
+      ],
+      "original_exit": "PSD proof applicable to actual parameter regime, finite precision and geometry calibration",
+      "original_gates": [
+        "E5"
+      ],
+      "original_math_obligations": [
+        "M08"
+      ],
+      "owner": "Geometry and covariance scientist",
+      "remaining": "The temporal kernel has a finite synthetic implementation. Verify actual geometry, positive semidefiniteness and conditioning across calibrated inputs.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Audit response similarity and GP covariance representations"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/science_design.json": "match",
+        "records/science_r83_fixture.json": "match",
+        "records/science_receipt.json": "match",
+        "source/ffbbp/advance_science.py": "match",
+        "source/ffbbp/advance_science_design.py": "match",
+        "source/ffbbp/comparison.py": "match",
+        "source/ffbbp/e7_mechanism_reference.py": "match",
+        "source/ffbbp/finite_model_bank.py": "match",
+        "source/ffbbp/w5_d24r_mechanism_q2_bank.py": "match"
+      },
+      "historical_scope_and_gap": "Six finite rivals have explicit prior masses. Obtain prospective priors and verify adequacy of the bank against the scientific domain.",
+      "historical_task_sha256": "7ff7bed73461bae2ead81dfa7959a47cc7fec29c683f3bef5400d48272540d56",
+      "id": "B030",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B016",
+        "B021",
+        "B023"
+      ],
+      "original_exit": "Separate independent, field, interaction, common-nuisance, sensor artifact and hybrid laws",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M09",
+        "M14"
+      ],
+      "owner": "Mechanism study lead",
+      "remaining": "Six finite rivals have explicit prior masses. Obtain prospective priors and verify adequacy of the bank against the scientific domain.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Freeze full rival-mechanism bank and prior allocation"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/advance_science.py": "match",
+        "source/ffbbp/e7_s7_identifiability.py": "match",
+        "source/ffbbp/e7_s8_d_selection_identifiability.py": "match",
+        "source/ffbbp_research_reference/w5_selection_equivalence.py": "match"
+      },
+      "historical_scope_and_gap": "Finite controls distinguish aliases from distinguishable observational laws. Qualify near-equivalence, abstention and reporting for the intended sources.",
+      "historical_task_sha256": "51b4392827b56b8cf5bc438f4e71df0546c306d7699e8f78868b2ce1a13c49f7",
+      "id": "B031",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B030"
+      ],
+      "original_exit": "Exact counterexample/aliases abstain; structural classes never confused with one ID",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M09",
+        "M12"
+      ],
+      "owner": "Scientific claims and identifiability scientist",
+      "remaining": "Finite controls distinguish aliases from distinguishable observational laws. Qualify near-equivalence, abstention and reporting for the intended sources.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement equivalence classes and claim-specific outputs"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/docs/PERMANSSON_LEAN_BRIDGE.md": "absent",
+        "source/ffbbp/advance_science.py": "match",
+        "source/ffbbp/finite_quotient.py": "match"
+      },
+      "historical_scope_and_gap": "The finite checker tests observation and next-block behavior. Independent Lean correspondence for the actual controlled model remains open.",
+      "historical_task_sha256": "90a411492a3831bf6a2255d1cbe126a5b98b8d0ae66ef75a703380fb0e89d5f8",
+      "id": "B032",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B005",
+        "B018"
+      ],
+      "original_exit": "Exact observation-plus-transition intertwining and FFBBP-specific Lean theorem checks where claimed",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M11",
+        "M12"
+      ],
+      "owner": "Probability and formal methods lead",
+      "remaining": "The finite checker tests observation and next-block behavior. Independent Lean correspondence for the actual controlled model remains open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Map FFBBP finite quotient to Permansson kernel hypotheses"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/docs/PERMANSSON_LEAN_BRIDGE.md": "absent",
+        "source/ffbbp/finite_quotient.py": "match"
+      },
+      "historical_scope_and_gap": "The quotient and bridge distinguish actions. Bind each field-removal and sensor intervention to a verified changed-world law. Causal interpretation remains excluded.",
+      "historical_task_sha256": "874d3e46b0083bcaf786cf28df03ef9e398b067c64aa52129c86e3f495d1cf29",
+      "id": "B033",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B032",
+        "B030"
+      ],
+      "original_exit": "Changed world primitive recognized; causal claims excluded absent independent support",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M12"
+      ],
+      "owner": "Intervention semantics scientist",
+      "remaining": "The quotient and bridge distinguish actions. Bind each field-removal and sensor intervention to a verified changed-world law. Causal interpretation remains excluded.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Type field-removal, group and measurement interventions"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/advance_science.py": "match",
+        "source/ffbbp/comparison.py": "match",
+        "source/ffbbp/e7_mechanism_reference.py": "match",
+        "source/ffbbp/metrics.py": "match",
+        "source/ffbbp/w5_d24r_mechanism_q2_bank.py": "match"
+      },
+      "historical_scope_and_gap": "Exact comparisons now separate base rates, observation availability, marks and prior shift. Verify joint predictive comparability across every admitted experiment.",
+      "historical_task_sha256": "40bd93f08bead2a48ff00f0c083073832bbbc6d57e973922aa05f0d851e5f8c6",
+      "id": "B034",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B030",
+        "B031"
+      ],
+      "original_exit": "Predeclared comparable base measures and predictive scores; no Bayes/ELBO mixing",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M09",
+        "M14"
+      ],
+      "owner": "Predictive evaluation statistician",
+      "remaining": "Exact comparisons now separate base rates, observation availability, marks and prior shift. Verify joint predictive comparability across every admitted experiment.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement proper predictive and scientific claim score semantics"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/r04_video_pipeline.py": "match",
+        "parent/scripts/r04_campaign.py": "match",
+        "records/privacy_r97_requirements.json": "match",
+        "source/docs/R02_DETECTOR_CORE_SCOPE.md": "absent",
+        "source/ffbbp/r04_video_pipeline.py": "match",
+        "source/release/R02_DETECTOR_LOCK.json": "match",
+        "source/scripts/r04_campaign.py": "match"
+      },
+      "historical_scope_and_gap": "The RF-DETR Small core has a source and checkpoint lock. Obtain training exposure, rights and independent preprocessing and interface parity.",
+      "historical_task_sha256": "ba94365ed7313009482efceedd3cd362aa876c51784fe244f7990d165f43db0c",
+      "id": "B035",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B002",
+        "B003",
+        "B008"
+      ],
+      "original_exit": "Native image-model output parity, taxonomy/preprocessing lock and score meaning",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M08"
+      ],
+      "owner": "RF-DETR perception engineer",
+      "remaining": "The RF-DETR Small core has a source and checkpoint lock. Obtain training exposure, rights and independent preprocessing and interface parity.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "RF-DETR genuine licensed checkpoint and candidate port"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/conformance.json": "changed",
+        "source/ffbbp/advance_conformance.py": "changed",
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed"
+      },
+      "historical_scope_and_gap": "The synthetic interface was exercised. MMDetection qualification is absent. Prove native data and mask pipeline parity with the exact installed ABI and rights.",
+      "historical_task_sha256": "118eb43e101db7d7ced195ee20efd4880caafec5d06e99f00ad37b68082de64e",
+      "id": "B036",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B002",
+        "B003",
+        "B008"
+      ],
+      "original_exit": "Native DetDataSample/pipeline parity, installed ABI and rights confirmation",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M08"
+      ],
+      "owner": "MMDetection perception engineer",
+      "remaining": "The synthetic interface was exercised. MMDetection qualification is absent. Prove native data and mask pipeline parity with the exact installed ABI and rights.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "MMDetection independent detector/mask worker"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/conformance.json": "changed",
+        "source/ffbbp/advance_conformance.py": "changed",
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed"
+      },
+      "historical_scope_and_gap": "The synthetic interface was exercised. Verify FastReID crops, colour handling, features and dependence on detector evidence using a licensed native checkpoint.",
+      "historical_task_sha256": "1ecc52ec8b62e20a64dd54ad16f531f13862dd6fcc3b9dec30514cb28daa0614",
+      "id": "B037",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "Crop/BGR-RGB/embedding native parity, dependent evidence no identity certainty",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M08"
+      ],
+      "owner": "Appearance evidence engineer",
+      "remaining": "The synthetic interface was exercised. Verify FastReID crops, colour handling, features and dependence on detector evidence using a licensed native checkpoint.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "FastReID crop/appearance evidence worker"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/conformance.json": "changed",
+        "source/ffbbp/advance_conformance.py": "changed",
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed"
+      },
+      "historical_scope_and_gap": "The synthetic interface was exercised. Verify MMPose empty-input, joint visibility and covariance behavior against the native skeleton convention.",
+      "historical_task_sha256": "8a7c7a423d705d65aa80db4508634f344ec5f7edb0be17a8154974ea90b612b9",
+      "id": "B038",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "Empty boxes remain empty, skeleton/visibility/covariance and native parity",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M08"
+      ],
+      "owner": "Pose evidence engineer",
+      "remaining": "The synthetic interface was exercised. Verify MMPose empty-input, joint visibility and covariance behavior against the native skeleton convention.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "MMPose dependent keypoint worker"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/programme_20261125.json": "absent",
+        "source/docs/R04_NATIVE_DEVELOPMENT_VIDEO_AND_LIMITS.md": "absent"
+      },
+      "historical_scope_and_gap": "Development video provides an input route. Obtain independent pose and time metrology and propagate calibration uncertainty into the likelihood.",
+      "historical_task_sha256": "aaa6432023cd32ca0fe2a79ad7ea10ff91f9d60a5fe6d0da2dbb203edad890fe",
+      "id": "B039",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B004",
+        "B035"
+      ],
+      "original_exit": "Image/world coordinate transforms, camera motion shared nuisance, propagation/refusals",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M08"
+      ],
+      "owner": "Camera geometry and calibration engineer",
+      "remaining": "Development video provides an input route. Obtain independent pose and time metrology and propagate calibration uncertainty into the likelihood.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Camera geometry and uncertainty calibration port"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [
+        "distribution",
+        "native",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W11"
+      ],
+      "historical_reference_availability": {
+        "source/ffbbp/u08c_bytetrack.py": "match",
+        "source/release/U08C_BYTETRACK_NATIVE_LOCK.json": "match"
+      },
+      "historical_scope_and_gap": "The native ByteTrack contract is retained. Qualify reset, score handling and immutable inputs on the final worker and platform.",
+      "historical_task_sha256": "d8f257fb580bedbc87e3af969edc2e8befe32eb69d219aa7f89b431bd4b3bd78",
+      "id": "B040",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "Native score/low-confidence update, no mutation, every-frame clock and reset",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Tracking comparator engineer",
+      "remaining": "Current-source native tracker observations retain the admitted synthetic cases and immutable inputs. Independently qualify final-worker reset, score handling, real sequence coverage and every advertised platform.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "ByteTrack comparator with immutable detections"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/conformance.json": "changed",
+        "source/ffbbp/advance_conformance.py": "changed",
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed"
+      },
+      "historical_scope_and_gap": "The synthetic interface was exercised. BoT-SORT requires native camera compensation, optional ReID parity, source permissions and measured isolated cost.",
+      "historical_task_sha256": "9052a719ba47cee374f7680e1076266da3dc63be52553c54d81b40449cec1ca4",
+      "id": "B041",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B035",
+        "B037",
+        "B008"
+      ],
+      "original_exit": "Source-license and native GMC/ReID parity, real cost and source isolation",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Tracking comparator engineer",
+      "remaining": "The synthetic interface was exercised. BoT-SORT requires native camera compensation, optional ReID parity, source permissions and measured isolated cost.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "BoT-SORT comparator with GMC and optional ReID"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/conformance.json": "changed",
+        "source/ffbbp/advance_conformance.py": "changed",
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed"
+      },
+      "historical_scope_and_gap": "The synthetic interface was exercised. OC-SORT needs an independent native every-frame test with empty detections, source immutability and sequence reset.",
+      "historical_task_sha256": "302342b3f665188fd9f132f7453c0a2a220839c630d98335185fe48c7c3d2d34",
+      "id": "B042",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "np.empty frame updates, immutable boxes and reset/native parity",
+      "original_gates": [
+        "E2"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Tracking comparator engineer",
+      "remaining": "The synthetic interface was exercised. OC-SORT needs an independent native every-frame test with empty detections, source immutability and sequence reset.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "OC-SORT comparator with correct empty-frame semantics"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/u08_native_eval.py": "match",
+        "source/release/U08_TRACKEVAL_SOURCE_LOCK.json": "match"
+      },
+      "historical_scope_and_gap": "TrackEval has a source lock and development runner. Require hermetic native metric parity and separate label custody on the final study.",
+      "historical_task_sha256": "a0dc26b89062c1cac6b41d219be1ee215877a350a16c5f288db1ec9c4fcb54ae",
+      "id": "B043",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B040",
+        "B041",
+        "B042"
+      ],
+      "original_exit": "Native HOTA/IDF1/CLEAR parity, exact scene/ignore/GT access controls",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Independent tracking evaluator",
+      "remaining": "TrackEval has a source lock and development runner. Require hermetic native metric parity and separate label custody on the final study.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Hermetic TrackEval standard tracking metric runner"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed"
+      },
+      "historical_scope_and_gap": "Obtain raw JRDB scene permission and physical separation of observations, labels and source partitions.",
+      "historical_task_sha256": "17b51274351d921d5222a765591dd1641673fead5fed905b02e0dd2d326be580",
+      "id": "B044",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B002"
+      ],
+      "original_exit": "Approved raw-scene access, no answer-bearing group crops, split partition",
+      "original_gates": [
+        "E0"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "JRDB data steward",
+      "remaining": "Obtain raw JRDB scene permission and physical separation of observations, labels and source partitions.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Acquire authorized raw JRDB scenes and separate labels"
+    },
+    {
+      "additional_dependencies": [
+        "B039"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed"
+      },
+      "historical_scope_and_gap": "Group evaluation needs independent raw-scene labels and unbiased partition and lineage metrics after B044.",
+      "historical_task_sha256": "e3b8a2910d45c21e6e42f892a5bbb94aaa526d99b3720def7f6220cf1946201e",
+      "id": "B045",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B044",
+        "B018"
+      ],
+      "original_exit": "Identity-free input, independent group labels, unbiased partition/lineage metrics",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M05",
+        "M14"
+      ],
+      "owner": "Group-discovery evaluation scientist",
+      "remaining": "Group evaluation needs independent raw-scene labels and unbiased partition and lineage metrics after B044.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement raw-scene JRDB group-discovery evaluation"
+    },
+    {
+      "additional_dependencies": [
+        "F001"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/r01_mot_intake_bridge.py": "match",
+        "source/release/R04_DEVELOPMENT_VIDEO_PROTOCOL.json": "match"
+      },
+      "historical_scope_and_gap": "The MOT intake is source-specific. Admit each additional domain with its own roles, time and space conventions and alignment evidence.",
+      "historical_task_sha256": "cdb7d509d5d0547c87319cd0f3616397124c923057536f986f4da6311182f87d",
+      "id": "B046",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B002"
+      ],
+      "original_exit": "MOT17/NOAA/USGS/NYC/pageviews/GDELT roles, rights and no fictitious aligned event",
+      "original_gates": [
+        "E0"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Domain data and alignment engineer",
+      "remaining": "The MOT intake is source-specific. Admit each additional domain with its own roles, time and space conventions and alignment evidence.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Admit other actual domain sources and alignment protocols"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [
+        "benchmark"
+      ],
+      "dev59_work_packages": [
+        "W10"
+      ],
+      "historical_reference_availability": {
+        "source/ffbbp/controlled_epoch.py": "match",
+        "source/ffbbp/n31_governed_worker.py": "match",
+        "source/ffbbp/n33_broker_boundary.py": "match",
+        "source/ffbbp/p1_c4_supervisor.py": "match",
+        "source/ffbbp/work_control.py": "match"
+      },
+      "historical_scope_and_gap": "The supervisor has typed local work controls. Generalize grants and prevent budget authority from promoting scientific conclusions.",
+      "historical_task_sha256": "ae0a0bc1683f8c6505fdbf31f040fd31b8ac5e4a42cddde98a3445e128009a83",
+      "id": "B047",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B008",
+        "B005"
+      ],
+      "original_exit": "Immutable proposal/grant/result schemas and resource-vs-scientific authority",
+      "original_gates": [
+        "E6"
+      ],
+      "original_math_obligations": [
+        "M13"
+      ],
+      "owner": "Resource protocol engineer",
+      "remaining": "The finite-query budget router preserves target identity and explicit costs. It is not a general work-grant or scientific-acceptance authority; wider supervisor, worker and domain integration remains open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Generalize FFBBP-native Allfather-inspired work grants"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "worker_integration"
+      ],
+      "dev59_evidence_records": [
+        "benchmark"
+      ],
+      "dev59_work_packages": [
+        "W08",
+        "W09"
+      ],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/common.py": "changed",
+        "source/ffbbp/fidelity.py": "match",
+        "source/ffbbp/n32_os_worker.py": "match",
+        "source/ffbbp/n33_broker_boundary.py": "match",
+        "source/ffbbp/p1_c4b_cgroup.py": "match",
+        "source/ffbbp/work_control.py": "match"
+      },
+      "historical_scope_and_gap": "The local host policy and cgroup adapter need measured CPU, memory, GPU, deadline and concurrency enforcement on a delegated host.",
+      "historical_task_sha256": "a95ebdfabe63cffbd93d342cff83051ec6087e7068a8bf8ad59ec21ea98c590f",
+      "id": "B048",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B047"
+      ],
+      "original_exit": "CPU/GPU/memory/deadlines, controller overhead, measured/fallback sources, concurrency caps",
+      "original_gates": [
+        "E6"
+      ],
+      "original_math_obligations": [
+        "M13"
+      ],
+      "owner": "Resource measurement and enforcement engineer",
+      "remaining": "Logical ceilings, observed whole-process RSS and measured solver deadlines are recorded separately. They do not establish hard delegated-host CPU/GPU/memory reservation, concurrent enforcement or production latency guarantees.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Add full host/profile/resource budget and measurement"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "worker_integration"
+      ],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/n32_os_worker.py": "match",
+        "source/ffbbp/n33_broker_boundary.py": "match",
+        "source/ffbbp/p1_c4b_supervisor.py": "changed",
+        "source/ffbbp/work_control.py": "match",
+        "source/tests/test_n33_namespace_broker.py": "match"
+      },
+      "historical_scope_and_gap": "Worker supervision is available. Verify cancellation, hard termination, source identity and failure recovery under independent host administration.",
+      "historical_task_sha256": "9179f85e2905f0a5c28a48c57139b0310e810e8590a8918d183b158c21c05dde",
+      "id": "B049",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B047",
+        "B048"
+      ],
+      "original_exit": "Process isolation, source lock, hard stop/kill, no over-budget work",
+      "original_gates": [
+        "E6"
+      ],
+      "original_math_obligations": [
+        "M13"
+      ],
+      "owner": "Worker lifecycle and isolation engineer",
+      "remaining": "Worker supervision is available. Verify cancellation, hard termination, source identity and failure recovery under independent host administration.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement isolated concurrent worker lifecycle and cancellation"
+    },
+    {
+      "additional_dependencies": [
+        "F002"
+      ],
+      "dated_dev54_changes": [
+        "worker_integration"
+      ],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/r90_native_owner.py": "match",
+        "parent/ffbbp/r92_synthetic_service_v1.py": "match",
+        "parent/ffbbp/u08_co_journal.py": "match",
+        "parent/ffbbp/u08_co_wsgi.py": "match",
+        "parent/scripts/u08_co_cli.py": "match",
+        "records/runtime_demo.json": "match",
+        "source/ffbbp/advance_runtime.py": "changed",
+        "source/ffbbp/durable_epoch.py": "match",
+        "source/ffbbp/gaussian_group_bridge_durable.py": "match",
+        "source/ffbbp/n30_durable_replay.py": "match",
+        "source/ffbbp/n31_governed_worker.py": "match",
+        "source/ffbbp/r90_native_owner.py": "match",
+        "source/ffbbp/r92_synthetic_service_v1.py": "match",
+        "source/ffbbp/store.py": "match",
+        "source/ffbbp/u08_co_journal.py": "changed",
+        "source/ffbbp/u08_co_wsgi.py": "match",
+        "source/ffbbp/work_control.py": "match",
+        "source/scripts/u08_co_cli.py": "match",
+        "tests/test_contention.py": "match"
+      },
+      "historical_scope_and_gap": "The C/O journal has a bounded replay route. Test multi-worker restart, fault recovery and full posterior identity across every owner.",
+      "historical_task_sha256": "4f2d4640aa1831651cb985b89a22b9add6fc6f2e03dc68f84f7edf46ce6366f5",
+      "id": "B050",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B007",
+        "B048",
+        "B049"
+      ],
+      "original_exit": "After fault/restart same factor and posterior state; tampering and stale output denied",
+      "original_gates": [
+        "E6"
+      ],
+      "original_math_obligations": [
+        "M11",
+        "M13"
+      ],
+      "owner": "Orchestration and replay engineer",
+      "remaining": "The C/O journal has a bounded replay route. Test multi-worker restart, fault recovery and full posterior identity across every owner.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Implement durable independent orchestration and posterior replay"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "native_backends"
+      ],
+      "dev59_evidence_records": [
+        "benchmark"
+      ],
+      "dev59_work_packages": [
+        "W08",
+        "W09",
+        "W10"
+      ],
+      "historical_reference_availability": {
+        "source/ffbbp/advance_selection.py": "match",
+        "source/ffbbp/fidelity.py": "match",
+        "source/ffbbp/u08b_profile_broker.py": "match",
+        "tests/test_selection.py": "match"
+      },
+      "historical_scope_and_gap": "The broker routes declared profiles. Evaluate resource-matched adaptive decisions, task utility and out-of-distribution refusal in each domain.",
+      "historical_task_sha256": "b54d3f43c914960fe6638da80090c456925a385915cd35d5098cb9513b1ac653",
+      "id": "B051",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B048",
+        "B050",
+        "B027"
+      ],
+      "original_exit": "Matched-resource shadow/adaptive comparisons, calibrated OOD refusal",
+      "original_gates": [
+        "E6"
+      ],
+      "original_math_obligations": [
+        "M13"
+      ],
+      "owner": "Value-of-computation scientist",
+      "remaining": "The finite portfolio compares fixed and adaptive allocation under frozen logical budgets. Optimal allocation, calibrated domain utility, broad OOD behavior and independently administered workload gains remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Qualify domain-specific value-of-computation routing"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "regression_accounting"
+      ],
+      "dev59_evidence_records": [
+        "benchmark"
+      ],
+      "dev59_work_packages": [
+        "W09"
+      ],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/e7_complete_history_oracle.py": "match",
+        "source/ffbbp/e7_mechanism_reference.py": "match",
+        "source/ffbbp/e7_s8_independent_calibration.py": "match",
+        "source/ffbbp/simulate.py": "match",
+        "source/ffbbp_research_reference/n29_independent_generator.py": "match"
+      },
+      "historical_scope_and_gap": "Synthetic generators are available. Independent operators must freeze unseen alternatives, blind seeds and record the study before outcomes.",
+      "historical_task_sha256": "3f36038085e7ba381b9b675466fbb46f95b1bcefdb3df9e71f945de3e3594820",
+      "id": "B052",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B010",
+        "B018",
+        "B030"
+      ],
+      "original_exit": "New model structures, oracle separated, nuisance/interaction alternatives, preregistration",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M09",
+        "M14"
+      ],
+      "owner": "Independent blinded simulation team",
+      "remaining": "The frozen DEV59 synthetic benchmark protocol separates pilot configuration from measured fixtures. Independent operators, unseen alternatives, blinded external seeds and prospective scientific study administration remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Develop independent, blinded synthetic generators and nulls"
+    },
+    {
+      "additional_dependencies": [
+        "F006",
+        "B012",
+        "B015",
+        "B039"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/r04_video_pipeline.py": "match",
+        "parent/scripts/r04_campaign.py": "match",
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/r04_video_pipeline.py": "match",
+        "source/scripts/r04_campaign.py": "match"
+      },
+      "historical_scope_and_gap": "The video pipeline is development evidence. Require untouched licensed tracking scenes, isolated scoring and a matched compute protocol.",
+      "historical_task_sha256": "e0984fd35e38b4413713ed4ef952af656c9a7a86262fd0af30d156526b749ca4",
+      "id": "B053",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B043",
+        "B046",
+        "B034"
+      ],
+      "original_exit": "MOT17 tracking/uncertainty and matched compute with frozen scene partitions",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Independent tracking science team",
+      "remaining": "The video pipeline is development evidence. Require untouched licensed tracking scenes, isolated scoring and a matched compute protocol.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Run fully independent tracking science campaign"
+    },
+    {
+      "additional_dependencies": [
+        "B017",
+        "B019",
+        "B020",
+        "B029"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/u05_joint.py": "match"
+      },
+      "historical_scope_and_gap": "Use protected independent groups, memberships and lineage truth. Predeclare split and merge scores, nulls and calibration.",
+      "historical_task_sha256": "d144f8035ed88621e0f2263301a8f31d67d2156eac85594a0bbd7ed68cd8d764",
+      "id": "B054",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B045",
+        "B052",
+        "B034"
+      ],
+      "original_exit": "Pair/partition/lineage calibration, null controls and raw-scene integrity",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Independent group science team",
+      "remaining": "Use protected independent groups, memberships and lineage truth. Predeclare split and merge scores, nulls and calibration.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Run independent group and split/merge campaign"
+    },
+    {
+      "additional_dependencies": [
+        "B013",
+        "B028"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/advance_science.py": "match",
+        "source/ffbbp/e7_s7_d_temporal.py": "match",
+        "source/ffbbp/e7_s8_e_joint_observation.py": "match",
+        "source/ffbbp/w5_d24r_mechanism_q2_bank.py": "match"
+      },
+      "historical_scope_and_gap": "A finite control study cannot replace untouched world families. Freeze discrimination power, comparator bank and abstention criteria prospectively.",
+      "historical_task_sha256": "1987044de0814f6cfbf0123e1a7b71b895417e0c6e49b615a5c2345c79c0820b",
+      "id": "B055",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B031",
+        "B034",
+        "B052"
+      ],
+      "original_exit": "Untouched shared-field/null/equivalent worlds, predictive scores/power/abstention",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M09",
+        "M14"
+      ],
+      "owner": "Independent mechanism science team",
+      "remaining": "A finite control study cannot replace untouched world families. Freeze discrimination power, comparator bank and abstention criteria prospectively.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Run prospective mechanism-discrimination study"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/u07_joint_reference.py": "changed",
+        "source/ffbbp_research_reference/w4_count_family.py": "match",
+        "source/ffbbp_research_reference/w4_operator_family.py": "match"
+      },
+      "historical_scope_and_gap": "The synthetic C/O reference needs a separate external study with calibrated exposure, operator and independent data.",
+      "historical_task_sha256": "9adcef65ec4cbb1d2d787e35b6fa25bf0f628c9cbaa7f3469bc7f677e70715dd",
+      "id": "B056",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B021",
+        "B023",
+        "B046",
+        "B034"
+      ],
+      "original_exit": "Real exposure/operator calibration and independent test worlds/data",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Independent count/operator science team",
+      "remaining": "The synthetic C/O reference needs a separate external study with calibrated exposure, operator and independent data.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Run independent count/observation-operator studies"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "source/ffbbp/advance_science.py": "match",
+        "source/ffbbp/calibration.py": "match",
+        "source/ffbbp/e7_s6_selective_risk.py": "match",
+        "source/ffbbp/e7_s8_f_parameter_envelope.py": "match"
+      },
+      "historical_scope_and_gap": "Synthetic score checks specify a bounded design. Real coverage, calibration and false-alarm guarantees still depend on four separate studies.",
+      "historical_task_sha256": "0fbc19086b9039c07ddaef703e068e2c72de5238f37b9138dabec77dd5596fd8",
+      "id": "B057",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B053",
+        "B054",
+        "B055",
+        "B056"
+      ],
+      "original_exit": "Simulation-based calibration, coverage/sensitivity/false alarm with justified design",
+      "original_gates": [
+        "E7"
+      ],
+      "original_math_obligations": [
+        "M10",
+        "M14"
+      ],
+      "owner": "Independent calibration statistician",
+      "remaining": "Synthetic score checks specify a bounded design. Real coverage, calibration and false-alarm guarantees still depend on four separate studies.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Calibrate posterior and scientific error guarantees"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "regression_accounting"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "current_campaigns",
+        "current_campaigns_archive",
+        "distribution",
+        "native"
+      ],
+      "dev59_work_packages": [
+        "W09",
+        "W10",
+        "W13"
+      ],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/docs/P1_C4B_CGROUP_V2_HOST_BUDGETS_AND_QUALIFICATION.md": "absent",
+        "source/ffbbp/gaussian_group_bridge_durable.py": "match",
+        "source/ffbbp/store.py": "match",
+        "source/ffbbp/work_control.py": "match"
+      },
+      "historical_scope_and_gap": "Obtain delegated-host fault injection and stress receipts for concurrent budgets, stale results and unsupported workload refusal.",
+      "historical_task_sha256": "f12996312f2c03ada068293ceb1f63a931cf8b9f481ed9b35a6456e82ddb1526",
+      "id": "B058",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B050",
+        "B051"
+      ],
+      "original_exit": "Crash/disk/network/GPU cancellation, replay, budget, stale factor and uncertainty escalation",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M13",
+        "M14"
+      ],
+      "owner": "Reliability qualification engineer",
+      "remaining": "Current source, guest/host and resource observations keep their actual environment and incomplete dispositions. Independent delegated-host concurrency, fault injection, deadline enforcement, replay and broad OOD stress remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Qualify resource, fault, replay and OOD stress campaign"
+    },
+    {
+      "additional_dependencies": [
+        "F002"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/privacy_audit.json": "match",
+        "source/ffbbp/advance_privacy_r97.py": "match",
+        "source/ffbbp/api.py": "match",
+        "source/ffbbp/n32_trust_boundary.py": "match",
+        "source/ffbbp/n33_broker_boundary.py": "match",
+        "source/ffbbp/r93_external_custody_v1.py": "match",
+        "source/ffbbp/security.py": "match",
+        "source/ffbbp/store.py": "match",
+        "source/ffbbp_research_reference/n33_independent_broker_review.py": "match"
+      },
+      "historical_scope_and_gap": "Offline signatures and return prechecks exist. Require independent administrators, tenant isolation, anti-rollback and off-host custody evidence.",
+      "historical_task_sha256": "63000653c28e5c6e46d551bd5fa81e78e483ed68c5d1183fdf612451920a10f3",
+      "id": "B059",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B007",
+        "B008",
+        "B049"
+      ],
+      "original_exit": "Threat model, signed source roles, retention/replay, secrets and supported tenant isolation",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Security and custody engineer",
+      "remaining": "Offline signatures and return prechecks exist. Require independent administrators, tenant isolation, anti-rollback and off-host custody evidence.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Harden source custody, API access and worker isolation"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "parent/ffbbp/privacy.py": "match",
+        "records/privacy_audit.json": "match",
+        "source/ffbbp/advance_privacy.py": "match",
+        "source/ffbbp/privacy.py": "match",
+        "source/tests/test_security.py": "match"
+      },
+      "historical_scope_and_gap": "Finite capped counts have an output-specific privacy protocol. Resolve shortlist leakage, CKKS and independent cryptographic review separately.",
+      "historical_task_sha256": "ca20a248268cbaba22833a7493751ae9441300172cef88a49297dc3372014b9f",
+      "id": "B060",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B059"
+      ],
+      "original_exit": "Separate scheme threat/adjacency/accounting and negative leakage evidence",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Independent privacy and cryptography reviewer",
+      "remaining": "Finite capped counts have an output-specific privacy protocol. Resolve shortlist leakage, CKKS and independent cryptographic review separately.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Audit Paillier, optional CKKS and DP privacy claims independently"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "distribution"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "distribution",
+        "historical_identity_union",
+        "mathematics",
+        "native",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W11",
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "records/environment.json": "match",
+        "requirements-replay.txt": "match",
+        "source/pyproject.toml": "changed",
+        "source/release/R02_DETECTOR_LOCK.json": "match",
+        "source/release/U08_NATIVE_SOURCE_LOCKS.json": "match",
+        "source/requirements-tested.txt": "match"
+      },
+      "historical_scope_and_gap": "The replay environment and selected worker locks are recorded. Review transitive rights, binary provenance and final environment separately.",
+      "historical_task_sha256": "cb65afcd0ff26fcfa09bc85847e3ddf404c30e412410325409eb081e9bb85a84",
+      "id": "B061",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B002",
+        "B003",
+        "B035",
+        "B036",
+        "B037",
+        "B038"
+      ],
+      "original_exit": "No illegal vendoring, pinned transitive source/model, clean-worker security scan",
+      "original_gates": [
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Release compliance and supply-chain engineer",
+      "remaining": "The inventories and wheel observations identify actual payloads. Project licensing, transitive redistribution rights, independently attested binaries and complete final dependency rights remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Resolve all release rights, binary dependencies and SBOM"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "historical_identity_union",
+        "mathematics",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "docs/supplement.tex": "absent",
+        "records/precision.json": "match",
+        "records/programme_parent.json": "absent",
+        "source/docs/BUILD_REPORT.md": "absent",
+        "source/docs/COMPLETENESS.md": "absent"
+      },
+      "historical_scope_and_gap": "The supplement distinguishes the historical B15 failure from the conditional B16 success on the same target. Complete the claim-by-claim mapping for the final paper.",
+      "historical_task_sha256": "48c1353050c89a8e524aa7e7ff4803e8df6b6041ebcba39fe4f4fcf201287f55",
+      "id": "B062",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B011",
+        "B018",
+        "B021",
+        "B023",
+        "B027",
+        "B034"
+      ],
+      "original_exit": "Every implemented/specified/scoped claim matches frozen source/evidence",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Scientific manuscript integration lead",
+      "remaining": "DEV60 publication inputs map the new mathematical, numerical and performance scope to named receipts. Final abstract/paper claims still need exact source pins, scientific study qualification and external review.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Reconcile paper/abstract/appendices with executable scope"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "finite_error_transport",
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "historical_identity_union",
+        "mathematics",
+        "mathematics_archive",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06",
+        "W07",
+        "W12",
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "docs/supplement.tex": "absent",
+        "source/docs/B017_BUILD3H_TYPED_COMMON_LAW_CHAIN_AND_LIMITS.md": "absent",
+        "source/docs/PERMANSSON_LEAN_BRIDGE.md": "absent"
+      },
+      "historical_scope_and_gap": "Selected new derivations are documented. Supply complete H/G/C/O algorithms, figures and finite-group proof at final source pins.",
+      "historical_task_sha256": "a6e7a30e4e974046bb0539f4f13edc0ad4deb0d2532784377390daac122d6d89",
+      "id": "B063",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B062"
+      ],
+      "original_exit": "All derivations conditional, new finite-group proof and H/G/C/O descriptions with source pins",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "owner": "Mathematics and algorithms author",
+      "remaining": "DEV59 supplies an explicit mathematical candidate, finite composition and executable correspondence record. Complete H/G/C/O algorithms, the full finite-group correspondence and final publication figures remain separate obligations.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Write complete new mathematics, diagrams and algorithms"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "epoch_publication",
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "baseline_artifacts",
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "historical_identity_union",
+        "mathematics",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W01",
+        "W06",
+        "W09",
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "docs/supplement_tables.tex": "absent",
+        "records/precision.json": "match",
+        "records/privacy_audit.json": "match",
+        "records/runtime_demo.json": "match",
+        "source/evidence/b017_build3h_stage/BUILD3H_COMMON_INDEX_LAW.json": "match"
+      },
+      "historical_scope_and_gap": "Supplement rows derive from local receipts. Regenerate the full result set from independently sealed study evidence including failures.",
+      "historical_task_sha256": "b1e1ee8112f3b4845b0b127fe0c12b5dfe1403ce4ac8547c7b8cfb208a0bcbd9",
+      "id": "B064",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B053",
+        "B054",
+        "B055",
+        "B056",
+        "B058"
+      ],
+      "original_exit": "New tables generated deterministically and all unfavorable cases retained",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Reproducible results engineer",
+      "remaining": "Tables can be regenerated from the named source-bound receipts, retaining budget failures and historical nonpasses. Independently sealed scientific study evidence and the complete final publication result set remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Regenerate all result tables solely from sealed receipts"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "historical_identity_union",
+        "mathematics",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "docs/supplement.tex": "absent",
+        "records/programme_parent.json": "absent",
+        "source/docs/REFERENCES.md": "absent"
+      },
+      "historical_scope_and_gap": "The 16-section historical manuscript and nine appendices differ from the planned 31-section edition. Complete primary references and editorial checks.",
+      "historical_task_sha256": "db7a7e0883c7f7c4539c0ce47a529a73d6fc78ecb610b2d8e0eb4aee74394896",
+      "id": "B065",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B062",
+        "B063",
+        "B064"
+      ],
+      "original_exit": "Self-contained text, referenced primary sources, no unsupported promotion",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Technical editor and citation reviewer",
+      "remaining": "The publication-input map is prepared. The planned 31-section manuscript, complete primary bibliography, cross-references, terminology and final editorial audit remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Edit bibliography, crossrefs and 31-section manuscript"
+    },
+    {
+      "additional_dependencies": [],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "historical_identity_union",
+        "mathematics",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "docs/supplement_standalone.tex": "absent",
+        "records/programme_parent.json": "absent"
+      },
+      "historical_scope_and_gap": "The historical paper and supplement have modular and one-file checks. The final edition still requires its canonical LuaLaTeX and Biber workflow.",
+      "historical_task_sha256": "ebd0630e21cc7e26925dfe0623b8227df0aa379e695ec13b4387da478abc7924",
+      "id": "B066",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B065"
+      ],
+      "original_exit": "LuaLaTeX/Biber, render/text parity, single canonical PDF hash, clean source build",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "LaTeX and publication build engineer",
+      "remaining": "DEV59 prepares inputs for the next manuscript. A complete canonical modular/standalone LuaLaTeX+Biber source, clean PDF build and page-by-page visual audit remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Build modular and standalone LaTeX and canonical PDF"
+    },
+    {
+      "additional_dependencies": [
+        "F003"
+      ],
+      "dated_dev54_changes": [
+        "worker_integration",
+        "epoch_publication",
+        "distribution"
+      ],
+      "dev59_evidence_records": [
+        "current_campaigns",
+        "current_campaigns_archive",
+        "distribution",
+        "native",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W11",
+        "W13"
+      ],
+      "historical_reference_availability": {
+        "parent/ffbbp/__init__.py": "match",
+        "parent/ffbbp/cli.py": "match",
+        "parent/pyproject.toml": "absent",
+        "qualify.py": "match",
+        "records/r3_results.json": "absent",
+        "records/wheel-smoke.json": "absent",
+        "regression/r3/compatibility.py": "match",
+        "regression/r3/numerical.py": "match",
+        "regression/r3/plan.json": "match",
+        "requirements-replay.txt": "match",
+        "source/ffbbp/__init__.py": "changed",
+        "source/ffbbp/cli.py": "changed",
+        "source/pyproject.toml": "changed",
+        "source/release/U08_NATIVE_SOURCE_LOCKS.json": "match",
+        "source/requirements-tested.txt": "match",
+        "source/scripts/check_wheel.py": "changed",
+        "source/wheel_build.py": "changed"
+      },
+      "historical_scope_and_gap": "An offline wheel smoke test covers the local research profile. Qualify the final dependencies and worker environments independently.",
+      "historical_task_sha256": "891c6de7b40be07d311bcee9284ecefd0f1cf219af82d41fe7b9b4ac77ec571e",
+      "id": "B067",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B058",
+        "B059",
+        "B061"
+      ],
+      "original_exit": "Cold install, exact wheel/model/source/worker SBOM and scoped CLI/API tests",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Release runtime engineer",
+      "remaining": "Current reproducible-package and scoped offline wheel evidence does not establish a dependency-complete final worker installation on every advertised environment. Independent final installation qualification remains open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Pin final installable runtime/wheels/worker dependencies"
+    },
+    {
+      "additional_dependencies": [
+        "F004",
+        "F005"
+      ],
+      "dated_dev54_changes": [
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "historical_identity_union",
+        "mathematics",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed",
+        "source/scripts/advance_programme.py": "changed",
+        "source/tests/test_p0_release_guard.py": "match",
+        "source/tools/p0_release_coverage_guard.py": "changed"
+      },
+      "historical_scope_and_gap": "All tasks remain open under the P0 acceptance register. Independent evidence and final archive confirmation must precede any release.",
+      "historical_task_sha256": "39c462e1e21d0db7276510623ed652540b3a6453fb8dcc271edd3f24468774db",
+      "id": "B068",
+      "independent_acceptance": false,
+      "original_dependencies": [
+        "B066",
+        "B067",
+        "B057"
+      ],
+      "original_exit": "Reproduce from clean archive, manifest, hostile tamper and unsupported claim refusal",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Independent release qualification authority",
+      "remaining": "All 74 programme requirements retain OPEN_UNQUALIFIED and zero independent acceptances. A final release needs the original acceptance decisions, explicit profile scope, rights and independently confirmed archive.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Seal full release package and independently verify all claims"
+    },
+    {
+      "additional_dependencies": [
+        "B001"
+      ],
+      "dated_dev54_changes": [
+        "distribution",
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "baseline_artifacts",
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "historical_identity_union",
+        "mathematics",
+        "mathematics_archive",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W01",
+        "W12",
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "records/programme_r93.json": "absent",
+        "source/ffbbp/n33_broker_boundary.py": "match",
+        "source/release/CURRENT_BRANCH_DISPOSITION.json": "absent"
+      },
+      "historical_scope_and_gap": "The R93 ancestry is hash-checked. Retain the distinct research additions and require third-party reconstruction of the final scope.",
+      "historical_task_sha256": "87049895f0088e8da09cad5bd06907731f3360bcdde1bc268abd891d14d6f777",
+      "id": "F001",
+      "independent_acceptance": false,
+      "original_dependencies": [],
+      "original_exit": "Independent manifest reconstruction reproduces all selected source paths/hashes and flags every absent parallel capability.; The current register can answer which exact source/model/receipt supports each claim and which evidence has actually been rerun.",
+      "original_gates": [
+        "E0",
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M14"
+      ],
+      "owner": "Release provenance lead",
+      "remaining": "The new work preserves the dated source lineage and explicit parallel candidate profiles. Independent reconstruction of the complete final scope and source rights remains open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Freeze current N33 lineage and reconcile all parallel capability branches"
+    },
+    {
+      "additional_dependencies": [
+        "F001",
+        "B005",
+        "B007"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/runtime_demo.json": "match",
+        "source/ffbbp/advance_runtime.py": "changed",
+        "source/ffbbp/n33_broker_boundary.py": "match",
+        "source/ffbbp/n34_atomic_commit.py": "match",
+        "source/ffbbp_research_reference/n30_independent_offline.py": "match",
+        "source/ffbbp_research_reference/n31_independent_audit.py": "match",
+        "source/ffbbp_research_reference/n33_independent_broker_review.py": "match",
+        "source/ffbbp_research_reference/n34_independent_commit_review.py": "match",
+        "source/ffbbp_research_reference/p0_independent_binding.py": "match",
+        "source/ffbbp_research_reference/p1p2_r81_offline.py": "match"
+      },
+      "historical_scope_and_gap": "Verified scalar journal replay is a specific contract. Compare every coordinate and prepared-state field for the full integrated posterior independently.",
+      "historical_task_sha256": "0c4b982b0ac4f6c2c4e0e2e6e942cff6e82b489cf345af8418b3e1ea7dfcba71",
+      "id": "F002",
+      "independent_acceptance": false,
+      "original_dependencies": [],
+      "original_exit": "Offline verification fails when any retained joint coordinate or prepared-state field changes outside its allowed numerical/semantic contract, even if producer self-reports are internally coherent.; Valid independent recomputation passes tolerance-based full-coordinate comparison; hashing independently rounded floating arrays is not used as a false parity oracle.",
+      "original_gates": [
+        "E1",
+        "E6",
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M11",
+        "M13",
+        "M14"
+      ],
+      "owner": "Independent replay and commitment engineer",
+      "remaining": "Verified scalar journal replay is a specific contract. Compare every coordinate and prepared-state field for the full integrated posterior independently.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Bind retained full posterior and complete prepared state in independent offline verification"
+    },
+    {
+      "additional_dependencies": [
+        "F001",
+        "F002",
+        "F004",
+        "F006",
+        "B015",
+        "B020",
+        "B022",
+        "B024",
+        "B027",
+        "B028",
+        "B029",
+        "B039",
+        "B057",
+        "B058",
+        "B060",
+        "B061"
+      ],
+      "dated_dev54_changes": [
+        "worker_integration",
+        "epoch_publication",
+        "regression_accounting"
+      ],
+      "dev59_evidence_records": [
+        "baseline_artifacts",
+        "current_campaigns",
+        "current_campaigns_archive",
+        "distribution",
+        "historical_identity_union",
+        "native"
+      ],
+      "dev59_work_packages": [
+        "W01",
+        "W13"
+      ],
+      "historical_reference_availability": {
+        "docs/regression.md": "absent",
+        "records/legacy109.json": "absent",
+        "records/portability.json": "absent",
+        "records/programme_20261125.json": "absent",
+        "records/regression.csv": "absent",
+        "records/regression.json": "absent",
+        "regression/receipts.zip": "absent",
+        "regression/run.py": "match",
+        "regression/verify.py": "match",
+        "source/tests/test_n29_variable_hgco.py": "match",
+        "source/tests/test_n30_durable_replay.py": "match",
+        "source/tests/test_n31_governed_worker.py": "changed",
+        "source/tests/test_n32_local_boundary.py": "match",
+        "source/tests/test_n33_namespace_broker.py": "match"
+      },
+      "historical_scope_and_gap": "Across 8,028 identities, development runs recorded 7,922 passes, 71 failures, 24 errors and 11 skips. Resolve discrepancies and rerun the entire final candidate independently.",
+      "historical_task_sha256": "92f271b72cb5379fc0176e6388f69a6353c712be68a48f67585a6e23a035d27b",
+      "id": "F003",
+      "independent_acceptance": false,
+      "original_dependencies": [],
+      "original_exit": "Every required test is executed or has a justified explicit non-admission disposition; there is no unexplained shrinkage from historical suites or adopted branches.; An independently prepared environment reproduces accepted outputs and complete offline commitments for the exact candidate hash.",
+      "original_gates": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "owner": "Independent integration qualification engineer",
+      "remaining": "The 7,989/8,028 historical union is dated cumulative coverage, with 39 retained original nonpasses. Current DEV59 sweep/restored/native/guest/host records have separate source bindings and may contain explicit incomplete contexts. Final independent cold reproduction and disposition of every required test remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Run the complete integrated regression and independent cold reproduction on the selected final candidate"
+    },
+    {
+      "additional_dependencies": [
+        "B002",
+        "B009",
+        "B059"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [],
+      "dev59_work_packages": [],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "source/ffbbp/advance_privacy_r97.py": "match",
+        "source/ffbbp/n32_trust_boundary.py": "match",
+        "source/ffbbp_research_reference/n32_independent_security_review.py": "match"
+      },
+      "historical_scope_and_gap": "The R97 intake precheck cannot supply independent enrollment. Obtain externally anchored roles, clocks, decisions and authenticated anti-rollback records.",
+      "historical_task_sha256": "4e0a7af6af07c5f296e06f0e0fe026802c0c0856a3195441eec75acb8bbe9968",
+      "id": "F004",
+      "independent_acceptance": false,
+      "original_dependencies": [],
+      "original_exit": "An independently controlled verifier obtains authenticated checkpoints and rejects rollback/equivocation/stale authority under the declared policy.; Source rights, calibration and clock enrollment can be traced to real authority evidence, not merely self-generated signatures.",
+      "original_gates": [
+        "E0",
+        "E1",
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M03",
+        "M14"
+      ],
+      "owner": "Independent trust and source enrollment authority",
+      "remaining": "The R97 intake precheck cannot supply independent enrollment. Obtain externally anchored roles, clocks, decisions and authenticated anti-rollback records.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Enroll independent trust checkpoints, real source identities and clock/calibration authorities"
+    },
+    {
+      "additional_dependencies": [
+        "B001",
+        "B002",
+        "B003",
+        "B004",
+        "B005",
+        "B006",
+        "B007",
+        "B008",
+        "B009",
+        "B010",
+        "B011",
+        "B012",
+        "B013",
+        "B014",
+        "B015",
+        "B016",
+        "B017",
+        "B018",
+        "B019",
+        "B020",
+        "B021",
+        "B022",
+        "B023",
+        "B024",
+        "B025",
+        "B026",
+        "B027",
+        "B028",
+        "B029",
+        "B030",
+        "B031",
+        "B032",
+        "B033",
+        "B034",
+        "B035",
+        "B036",
+        "B037",
+        "B038",
+        "B039",
+        "B040",
+        "B041",
+        "B042",
+        "B043",
+        "B044",
+        "B045",
+        "B046",
+        "B047",
+        "B048",
+        "B049",
+        "B050",
+        "B051",
+        "B052",
+        "B053",
+        "B054",
+        "B055",
+        "B056",
+        "B057",
+        "B058",
+        "B059",
+        "B060",
+        "B061",
+        "B062",
+        "B063",
+        "B064",
+        "B065",
+        "B066",
+        "B067",
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F006"
+      ],
+      "dated_dev54_changes": [
+        "current_documentation"
+      ],
+      "dev59_evidence_records": [
+        "baseline_artifacts",
+        "benchmark",
+        "correspondence",
+        "current_campaigns",
+        "current_campaigns_archive",
+        "distribution",
+        "historical_identity_union",
+        "mathematics",
+        "native",
+        "numerical",
+        "portability"
+      ],
+      "dev59_work_packages": [
+        "W01",
+        "W13",
+        "W14"
+      ],
+      "historical_reference_availability": {
+        "source/release/P0_ACCEPTANCE_REGISTER.json": "changed",
+        "source/scripts/advance_programme.py": "changed",
+        "source/tests/test_p0_release_guard.py": "match",
+        "source/tools/p0_release_coverage_guard.py": "changed"
+      },
+      "historical_scope_and_gap": "This checker enforces the full task and dependency structure. All independent acceptances and explicit profile decisions are still required.",
+      "historical_task_sha256": "04b442af2fd064954d5f4d9326c7ef89438f829ed244f6a531b520e9012dfbfd",
+      "id": "F005",
+      "independent_acceptance": false,
+      "original_dependencies": [],
+      "original_exit": "The closure checker fails if any B001–B068 ID, original dependency/exit, required A/E/M obligation or evidence identity is missing or altered.; Every mandatory task is accepted on independent evidence and every included extension is qualified; a narrower release is labeled as such and leaves the full programme open.",
+      "original_gates": [
+        "E9"
+      ],
+      "original_math_obligations": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "owner": "Release acceptance coordinator and independent reviewer",
+      "remaining": "The original 68 build requirements and six closure requirements, exits, dependencies and statuses remain immutable. Engineering evidence does not self-grant the mandatory independent acceptances or full-release permission.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Enforce all-68 release closure and explicit optional-profile programme decisions"
+    },
+    {
+      "additional_dependencies": [
+        "B002",
+        "B003"
+      ],
+      "dated_dev54_changes": [],
+      "dev59_evidence_records": [
+        "correspondence",
+        "current_campaigns",
+        "current_campaigns_archive",
+        "distribution",
+        "native",
+        "numerical"
+      ],
+      "dev59_work_packages": [
+        "W05",
+        "W13"
+      ],
+      "historical_reference_availability": {
+        "records/privacy_r97_requirements.json": "match",
+        "records/programme_20261125.json": "absent"
+      },
+      "historical_scope_and_gap": "Static custody records leave critical source-body reviews, raw-scene coverage and measurement quality unresolved.",
+      "historical_task_sha256": "5ecf6026b8c8a046671fa2f9487100e720e6f07f43fa6ceb69d0901cac4aa3c5",
+      "id": "F006",
+      "independent_acceptance": false,
+      "original_dependencies": [],
+      "original_exit": "Required scientific campaigns can read complete admitted raw observations whose hashes and scene coverage match source records.; Every critical implementation component has a substantive source-body review receipt; the coverage ledger never claims all vendor code was semantically audited.",
+      "original_gates": [
+        "E0",
+        "E2",
+        "E7",
+        "E8"
+      ],
+      "original_math_obligations": [
+        "M08",
+        "M14"
+      ],
+      "owner": "Source review and data acquisition lead",
+      "remaining": "New source-body reviews and explicit test coverage are local engineering evidence. Complete critical vendor/component semantic review, authorized raw-scene acquisition and independent measurement-quality coverage remain open.",
+      "status": "OPEN_UNQUALIFIED",
+      "title": "Close blocking source-body review and actual raw-data acquisition coverage gaps"
+    }
+  ]
+}

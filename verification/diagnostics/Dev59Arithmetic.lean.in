@@ -1,0 +1,383 @@
+import FFBBPDev58.Transport
+
+/-! Constructive arithmetic used by the DEV59 finite inference results.
+All scalar representations have positive denominators; record equality is
+never substituted for cross-multiplied rational equality. -/
+namespace FFBBP.Dev59Arithmetic
+
+open FiniteLaw FiniteLaw.Arithmetic FiniteSupport FiniteVariation
+open VariationProperties FiniteChannels
+open ConditionalMoments (ratioByComponents)
+
+universe u
+
+theorem addCancelLeft {a b c : Nat} (h : a + b ≤ a + c) : b ≤ c := by
+  cases Nat.lt_or_ge c b with
+  | inl hh => exact False.elim ((Nat.not_le_of_lt (Nat.add_lt_add_left hh a)) h)
+  | inr hh => exact hh
+
+theorem addCancelRight {a b c : Nat} (h : b + a ≤ c + a) : b ≤ c := by
+  rw [Nat.add_comm b a, Nat.add_comm c a] at h
+  exact addCancelLeft h
+
+theorem differenceLE {a b c : Nat} (h : a ≤ b + c) : a - b ≤ c := by
+  cases Nat.le_total b a with
+  | inl hab =>
+    have he := repairAddSubOfLe hab
+    exact addCancelLeft (Nat.le_trans (Nat.le_of_eq he) h)
+  | inr hab =>
+    rw [repairSubZeroOfLe hab]
+    exact Nat.zero_le _
+
+def nmax (a b : Nat) : Nat := if a ≤ b then b else a
+
+def nmin (a b : Nat) : Nat := if a ≤ b then a else b
+
+theorem nmaxLeft (a b : Nat) : a ≤ nmax a b := by
+  unfold nmax
+  split
+  · exact ‹a ≤ b›
+  · exact Nat.le_refl _
+
+theorem nmaxRight (a b : Nat) : b ≤ nmax a b := by
+  unfold nmax
+  split
+  · exact Nat.le_refl _
+  · exact Nat.le_of_lt (Nat.lt_of_not_ge ‹¬a ≤ b›)
+
+theorem nmaxLE {a b c : Nat} (h : a ≤ c) (k : b ≤ c) : nmax a b ≤ c := by
+  unfold nmax
+  split
+  · exact k
+  · exact h
+
+theorem nminLeft (a b : Nat) : nmin a b ≤ a := by
+  unfold nmin
+  split
+  · exact Nat.le_refl _
+  · exact Nat.le_of_lt (Nat.lt_of_not_ge ‹¬a ≤ b›)
+
+theorem nminRight (a b : Nat) : nmin a b ≤ b := by
+  unfold nmin
+  split
+  · exact ‹a ≤ b›
+  · exact Nat.le_refl _
+
+theorem leNmin {a b c : Nat} (h : a ≤ b) (k : a ≤ c) : a ≤ nmin b c := by
+  unfold nmin
+  split
+  · exact h
+  · exact k
+
+def ratioMin (a b : Ratio) : Ratio :=
+  if a.num * b.den ≤ b.num * a.den then a else b
+
+def ratioMax (a b : Ratio) : Ratio :=
+  if a.num * b.den ≤ b.num * a.den then b else a
+
+theorem minLELeft (a b : Ratio) : RatioLE (ratioMin a b) a := by
+  unfold ratioMin
+  split
+  · exact ratioLeRefl a
+  · exact Nat.le_of_lt (Nat.lt_of_not_ge ‹¬a.num * b.den ≤ b.num * a.den›)
+
+theorem minLERight (a b : Ratio) : RatioLE (ratioMin a b) b := by
+  unfold ratioMin
+  split
+  · exact ‹a.num * b.den ≤ b.num * a.den›
+  · exact ratioLeRefl b
+
+theorem leMin {a b c : Ratio} (hab : RatioLE a b) (hac : RatioLE a c) :
+    RatioLE a (ratioMin b c) := by
+  unfold ratioMin
+  split
+  · exact hab
+  · exact hac
+
+theorem leMaxLeft (a b : Ratio) : RatioLE a (ratioMax a b) := by
+  unfold ratioMax
+  split
+  · exact ‹a.num * b.den ≤ b.num * a.den›
+  · exact ratioLeRefl a
+
+theorem leMaxRight (a b : Ratio) : RatioLE b (ratioMax a b) := by
+  unfold ratioMax
+  split
+  · exact ratioLeRefl b
+  · exact Nat.le_of_lt (Nat.lt_of_not_ge ‹¬a.num * b.den ≤ b.num * a.den›)
+
+theorem maxLE {a b c : Ratio} (hac : RatioLE a c) (hbc : RatioLE b c) :
+    RatioLE (ratioMax a b) c := by
+  unfold ratioMax
+  split
+  · exact hbc
+  · exact hac
+
+def maximumOn {X : Type u} (ks : List X) (f : X → Ratio) : Ratio :=
+  match ks with
+  | [] => zeroRatio
+  | x :: xs => ratioMax (f x) (maximumOn xs f)
+
+theorem maximumNonnegative {X : Type u} (ks : List X) (f : X → Ratio) :
+    RatioLE zeroRatio (maximumOn ks f) := by
+  change 0 * (maximumOn ks f).den ≤ (maximumOn ks f).num * 1
+  rw [Nat.zero_mul]
+  exact Nat.zero_le _
+
+theorem leMaximum {X : Type u} (ks : List X) (f : X → Ratio)
+    (x : X) (hx : occurs x ks) : RatioLE (f x) (maximumOn ks f) := by
+  induction ks with
+  | nil => exact False.elim hx
+  | cons y ys ih =>
+    cases hx with
+    | inl h => cases h; exact leMaxLeft (f x) (maximumOn ys f)
+    | inr h => exact ratioLeTrans (ih h) (leMaxRight (f y) (maximumOn ys f))
+
+theorem maximumLE {X : Type u} (ks : List X) (f : X → Ratio) (r : Ratio)
+    (h : ∀ x, occurs x ks → RatioLE (f x) r) : RatioLE (maximumOn ks f) r := by
+  induction ks with
+  | nil =>
+    change 0 * r.den ≤ r.num * 1
+    rw [Nat.zero_mul]
+    exact Nat.zero_le _
+  | cons x xs ih => exact maxLE (h x (Or.inl rfl)) (ih (fun y hy => h y (Or.inr hy)))
+
+theorem minimumExists {X : Type u} (ks : List X) (nonempty : ks ≠ []) (f : X → Nat) :
+    ∃ x, occurs x ks ∧ ∀ y, occurs y ks → f x ≤ f y := by
+  induction ks with
+  | nil => exact False.elim (nonempty rfl)
+  | cons x xs ih =>
+    cases xs with
+    | nil =>
+      refine ⟨x, Or.inl rfl, ?_⟩
+      intro y hy
+      cases hy with
+      | inl h => cases h; exact Nat.le_refl _
+      | inr h => exact False.elim h
+    | cons y ys =>
+      obtain ⟨z, hz, hm⟩ := ih (by intro h; cases h)
+      cases Nat.le_total (f x) (f z) with
+      | inl h =>
+        refine ⟨x, Or.inl rfl, ?_⟩
+        intro a ha
+        cases ha with
+        | inl he => cases he; exact Nat.le_refl _
+        | inr he => exact Nat.le_trans h (hm a he)
+      | inr h =>
+        refine ⟨z, Or.inr hz, ?_⟩
+        intro a ha
+        cases ha with
+        | inl he => cases he; exact h
+        | inr he => exact hm a he
+
+theorem shiftedSum {X : Type u} (ks : List X) (p f : X → Nat) (m : Nat)
+    (lower : ∀ x, occurs x ks → m ≤ f x) :
+    sumOn ks (fun x => p x * f x) =
+      sumOn ks (fun x => p x * (f x - m)) + sumOn ks p * m := by
+  calc
+    _ = sumOn ks (fun x => p x * ((f x - m) + m)) :=
+      sumOnCongr ks _ _ (fun x hx => congrArg (fun z => p x * z)
+        ((Nat.add_comm _ _).trans (repairAddSubOfLe (lower x hx))).symm)
+    _ = sumOn ks (fun x => p x * (f x - m) + p x * m) :=
+      sumOnCongr ks _ _ (fun x _ => repairMulAdd _ _ _)
+    _ = sumOn ks (fun x => p x * (f x - m)) + sumOn ks (fun x => p x * m) :=
+      sumOnAdd ks _ _
+    _ = _ := congrArg (fun z => sumOn ks (fun x => p x * (f x - m)) + z)
+      (sumOnMulRight ks p m)
+
+/-- The factor is the range, not an absolute upper bound. -/
+theorem rangeWeighted {X : Type u} (ks : List X) (p q f : X → Nat) (m c : Nat)
+    (balanced : sumOn ks p = sumOn ks q)
+    (lower : ∀ x, occurs x ks → m ≤ f x)
+    (upper : ∀ x, occurs x ks → f x ≤ m + c) :
+    sumOn ks (fun x => p x * f x) ≤
+      sumOn ks (fun x => q x * f x) + excess ks p q * c := by
+  have h := weightedExcessBound ks p q (fun x => f x - m) c (fun x hx =>
+    differenceLE (upper x hx))
+  rw [shiftedSum ks p f m lower, shiftedSum ks q f m lower, balanced]
+  calc
+    _ ≤ (sumOn ks (fun x => q x * (f x - m)) + excess ks p q * c) + sumOn ks q * m :=
+      Nat.add_le_add_right h _
+    _ = _ := by
+      rw [Nat.add_assoc, Nat.add_comm (excess ks p q * c) (sumOn ks q * m), ← Nat.add_assoc]
+
+theorem sumProductScale {X : Type u} (ks : List X) (p f : X → Nat) (c : Nat) :
+    sumOn ks (fun x => p x * (f x * c)) = sumOn ks (fun x => p x * f x) * c :=
+  (sumOnCongr ks _ _ (fun _ _ => (repairMulAssoc _ _ _).symm)).trans
+    (sumOnMulRight ks _ c)
+
+theorem oscillationWeighted {X : Type u} (ks : List X) (p q f : X → Nat)
+    (nonempty : ks ≠ []) (balanced : sumOn ks p = sumOn ks q) (b c : Nat)
+    (oscillation : ∀ x, occurs x ks → ∀ y, occurs y ks → f x * c ≤ f y * c + b) :
+    sumOn ks (fun x => p x * f x) * c ≤
+      sumOn ks (fun x => q x * f x) * c + excess ks p q * b := by
+  obtain ⟨z, hz, hm⟩ := minimumExists ks nonempty (fun x => f x * c)
+  have h := rangeWeighted ks p q (fun x => f x * c) (f z * c) b balanced hm
+    (fun x hx => oscillation x hx z hz)
+  rw [sumProductScale, sumProductScale] at h
+  exact h
+
+/-- Common-denominator conversion used by the event proofs. -/
+theorem addBoundCommon {a b e d : Nat} (hd : 0 < d) (h : a ≤ b + e) :
+    RatioLE (⟨a, d, hd⟩ : Ratio) (ratioAdd ⟨b, d, hd⟩ ⟨e, d, hd⟩) := by
+  exact (ratioLeCongr (ratioEqRefl _) (ratioAddCommon b e d hd)).mpr
+    (repairMulLeRight h d)
+
+theorem cancelCommon {a b d : Nat} (hd : 0 < d)
+    (h : RatioLE (⟨a, d, hd⟩ : Ratio) ⟨b, d, hd⟩) : a ≤ b :=
+  cancelMulRight hd h
+
+/-- Finite coordinate weights form actual laws, retaining zero weights and
+    duplicate labels. Distinctness is required separately for exact TV identities. -/
+def vectorAtoms {X : Type u} (ks : List X) (p : X → Nat) : List (X × Nat) :=
+  ks.map (fun x => (x, p x))
+
+theorem vectorMass {X : Type u} (ks : List X) (p : X → Nat) :
+    totalMass (vectorAtoms ks p) = sumOn ks p := by
+  induction ks with
+  | nil => rfl
+  | cons x xs ih => exact congrArg (fun z => p x + z) ih
+
+theorem vectorEvent {X : Type u} (ks : List X) (p : X → Nat) (E : X → Bool) :
+    eventCount (vectorAtoms ks p) E = sumOn ks (fun x => selected (E x) (p x)) := by
+  induction ks with
+  | nil => rfl
+  | cons x xs ih => exact congrArg (fun z => selected (E x) (p x) + z) ih
+
+def vectorLaw {X : Type u} (ks : List X) (p : X → Nat) (positive : 0 < sumOn ks p) : Law X :=
+  ⟨vectorAtoms ks p, (vectorMass ks p).symm ▸ positive⟩
+
+theorem vectorProbability {X : Type u} (ks : List X) (p : X → Nat)
+    (positive : 0 < sumOn ks p) (E : X → Bool) :
+    RatioEq (probability (vectorLaw ks p positive) E)
+      ⟨sumOn ks (fun x => selected (E x) (p x)), sumOn ks p, positive⟩ :=
+  ratioByComponents _ _ (vectorEvent ks p E) (vectorMass ks p)
+
+theorem eventExcess {X : Type u} (ks : List X) (p q : X → Nat) (E : X → Bool) :
+    sumOn ks (fun x => selected (E x) (p x)) ≤
+      sumOn ks (fun x => selected (E x) (q x)) + excess ks p q := by
+  calc
+    _ ≤ sumOn ks (fun x => selected (E x) (q x) + (p x - q x)) := by
+      apply sumOnLe
+      intro x _
+      cases E x with
+      | false => exact Nat.zero_le _
+      | true => exact pointUpper _ _
+    _ = _ := sumOnAdd ks _ _
+
+theorem vectorCovers {X : Type u} (ks : List X) (p : X → Nat) : covers ks (vectorAtoms ks p) := by
+  intro x hx
+  induction ks with
+  | nil => exact False.elim hx
+  | cons y ys ih =>
+    cases hx with
+    | inl h => exact Or.inl h
+    | inr h => exact Or.inr (ih h)
+
+theorem vectorAtomCount {X : Type u} [DecidableEq X] (ks : List X) (p : X → Nat)
+    (hd : distinct ks) (x : X) (hx : occurs x ks) : atomCount (vectorAtoms ks p) x = p x := by
+  induction ks with
+  | nil => exact False.elim hx
+  | cons y ys ih =>
+    cases hx with
+    | inl h =>
+      cases h
+      have hz := absentAtomCount x (vectorAtoms ys p)
+        (fun hh => hd.1 (vectorCovers ys p x hh))
+      change selected (decide (x = x)) (p x) + atomCount (vectorAtoms ys p) x = p x
+      rw [decide_eq_true rfl]
+      change p x + atomCount (vectorAtoms ys p) x = p x
+      rw [hz, Nat.add_zero]
+    | inr h =>
+      have hn : y ≠ x := fun hh => hd.1 (hh.symm ▸ h)
+      change selected (decide (y = x)) (p y) + atomCount (vectorAtoms ys p) x = p x
+      rw [decide_eq_false hn]
+      change 0 + atomCount (vectorAtoms ys p) x = p x
+      rw [Nat.zero_add]
+      exact ih hd.2 h
+
+theorem differenceMul (p q c : Nat) : p * c - q * c = (p - q) * c := by
+  cases Nat.le_total p q with
+  | inl h =>
+    rw [repairSubZeroOfLe h, repairSubZeroOfLe (repairMulLeRight h c), Nat.zero_mul]
+  | inr h =>
+    apply SamplingArithmetic.exactDifference
+    exact (congrArg (fun z => z * c) (repairAddSubOfLe h)).symm.trans (addMul _ _ _)
+
+/-- Exact identity on a distinct common coordinate set. Balanced weights
+    share one positive denominator. Zero weights are retained. -/
+theorem vectorVariation {X : Type u} [DecidableEq X]
+    (ks : List X) (p q : X → Nat) (hd : distinct ks)
+    (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q)
+    (balanced : sumOn ks p = sumOn ks q) :
+    RatioEq (totalVariation (vectorLaw ks p hp) (vectorLaw ks q hq))
+      ⟨excess ks p q, sumOn ks p, hp⟩ := by
+  let P := vectorLaw ks p hp
+  let Q := vectorLaw ks q hq
+  let D := sumOn ks p
+  have hmP : totalMass P.atoms = D := vectorMass ks p
+  have hmQ : totalMass Q.atoms = D := (vectorMass ks q).trans balanced.symm
+  have hn : excess ks (commonCount P Q) (commonCount Q P) = excess ks p q * D := by
+    calc
+      _ = sumOn ks (fun x => (p x * D - q x * D)) :=
+        sumOnCongr ks _ _ (fun x hx => by
+          change atomCount P.atoms x * totalMass Q.atoms -
+            atomCount Q.atoms x * totalMass P.atoms = _
+          have hpx : atomCount P.atoms x = p x := vectorAtomCount ks p hd x hx
+          have hqx : atomCount Q.atoms x = q x := vectorAtomCount ks q hd x hx
+          rw [hpx, hqx, hmP, hmQ])
+      _ = sumOn ks (fun x => (p x - q x) * D) :=
+        sumOnCongr ks _ _ (fun x _ => differenceMul (p x) (q x) D)
+      _ = _ := sumOnMulRight ks _ D
+  have e : RatioEq (totalVariationOn P Q ks)
+      (scaleRatio ⟨excess ks p q, D, hp⟩ D hp) :=
+    ratioByComponents _ _ hn (mulCongr hmP hmQ)
+  exact ratioEqTrans
+    (variationOnIndependent P Q (commonSupport P Q) ks
+      (commonSupportDistinct P Q) (commonSupportCoversLeft P Q)
+      (commonSupportCoversRight P Q) hd (vectorCovers ks p) (vectorCovers ks q))
+    (ratioEqTrans e (ratioScaleEq _ D hp))
+
+
+end FFBBP.Dev59Arithmetic
+
+#print axioms FFBBP.Dev59Arithmetic.addCancelLeft
+#print axioms FFBBP.Dev59Arithmetic.addCancelRight
+#print axioms FFBBP.Dev59Arithmetic.differenceLE
+#print axioms FFBBP.Dev59Arithmetic.nmax
+#print axioms FFBBP.Dev59Arithmetic.nmin
+#print axioms FFBBP.Dev59Arithmetic.nmaxLeft
+#print axioms FFBBP.Dev59Arithmetic.nmaxRight
+#print axioms FFBBP.Dev59Arithmetic.nmaxLE
+#print axioms FFBBP.Dev59Arithmetic.nminLeft
+#print axioms FFBBP.Dev59Arithmetic.nminRight
+#print axioms FFBBP.Dev59Arithmetic.leNmin
+#print axioms FFBBP.Dev59Arithmetic.ratioMin
+#print axioms FFBBP.Dev59Arithmetic.ratioMax
+#print axioms FFBBP.Dev59Arithmetic.minLELeft
+#print axioms FFBBP.Dev59Arithmetic.minLERight
+#print axioms FFBBP.Dev59Arithmetic.leMin
+#print axioms FFBBP.Dev59Arithmetic.leMaxLeft
+#print axioms FFBBP.Dev59Arithmetic.leMaxRight
+#print axioms FFBBP.Dev59Arithmetic.maxLE
+#print axioms FFBBP.Dev59Arithmetic.maximumOn
+#print axioms FFBBP.Dev59Arithmetic.maximumNonnegative
+#print axioms FFBBP.Dev59Arithmetic.leMaximum
+#print axioms FFBBP.Dev59Arithmetic.maximumLE
+#print axioms FFBBP.Dev59Arithmetic.minimumExists
+#print axioms FFBBP.Dev59Arithmetic.shiftedSum
+#print axioms FFBBP.Dev59Arithmetic.rangeWeighted
+#print axioms FFBBP.Dev59Arithmetic.sumProductScale
+#print axioms FFBBP.Dev59Arithmetic.oscillationWeighted
+#print axioms FFBBP.Dev59Arithmetic.addBoundCommon
+#print axioms FFBBP.Dev59Arithmetic.cancelCommon
+#print axioms FFBBP.Dev59Arithmetic.vectorAtoms
+#print axioms FFBBP.Dev59Arithmetic.vectorMass
+#print axioms FFBBP.Dev59Arithmetic.vectorEvent
+#print axioms FFBBP.Dev59Arithmetic.vectorLaw
+#print axioms FFBBP.Dev59Arithmetic.vectorProbability
+#print axioms FFBBP.Dev59Arithmetic.eventExcess
+#print axioms FFBBP.Dev59Arithmetic.vectorCovers
+#print axioms FFBBP.Dev59Arithmetic.vectorAtomCount
+#print axioms FFBBP.Dev59Arithmetic.differenceMul
+#print axioms FFBBP.Dev59Arithmetic.vectorVariation

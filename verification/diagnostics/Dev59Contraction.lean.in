@@ -1,0 +1,255 @@
+import FFBBPDev59.Arithmetic
+
+/-! Dobrushin contraction for actual finite weighted laws and canonical
+stochastic channels. The coefficient is a computed finite maximum of row TVs. -/
+namespace FFBBP.Dev59Contraction
+
+open FiniteLaw FiniteLaw.Arithmetic FiniteSupport FiniteVariation
+open VariationProperties FiniteChannels ChannelVariation Dev59Arithmetic
+open ConditionalMoments (ratioByComponents)
+
+universe u v
+
+def coefficient {X : Type u} {Y : Type v} [DecidableEq Y]
+    (K : X → Law Y) (ks : List X) : Ratio :=
+  maximumOn ks (fun x => maximumOn ks (fun y => totalVariation (K x) (K y)))
+
+theorem rowLECoefficient {X : Type u} {Y : Type v} [DecidableEq Y]
+    (K : X → Law Y) (ks : List X) (x y : X)
+    (hx : occurs x ks) (hy : occurs y ks) :
+    RatioLE (totalVariation (K x) (K y)) (coefficient K ks) :=
+  ratioLeTrans (leMaximum ks (fun z => totalVariation (K x) (K z)) y hy)
+    (leMaximum ks (fun z => maximumOn ks (fun w => totalVariation (K z) (K w))) x hx)
+
+theorem coefficientLEOne {X : Type u} {Y : Type v} [DecidableEq Y]
+    (K : X → Law Y) (ks : List X) : RatioLE (coefficient K ks) oneRatio :=
+  maximumLE ks _ oneRatio (fun x _ =>
+    maximumLE ks _ oneRatio (fun y _ => variationUnitBound (K x) (K y)))
+
+theorem coefficientLeast {X : Type u} {Y : Type v} [DecidableEq Y]
+    (K : X → Law Y) (ks : List X) (a : Ratio)
+    (rows : ∀ x, occurs x ks → ∀ y, occurs y ks →
+      RatioLE (totalVariation (K x) (K y)) a) : RatioLE (coefficient K ks) a :=
+  maximumLE ks _ a (fun x hx => maximumLE ks _ a (rows x hx))
+
+theorem identicalRowsZero {X : Type u} {Y : Type v} [DecidableEq Y]
+    (K : X → Law Y) (ks : List X)
+    (rows : ∀ x, occurs x ks → ∀ y, occurs y ks → LawAgree (K x) (K y)) :
+    RatioEq (coefficient K ks) zeroRatio := by
+  apply ratioLeAntisymm
+  · exact coefficientLeast K ks zeroRatio (fun x hx y hy =>
+      Nat.le_of_eq (variationZeroOfAgreement (K x) (K y) (rows x hx y hy)))
+  · exact maximumNonnegative ks _
+
+/-- Turn an actual row TV allowance into the event oscillation required
+    by the constructive range-weighted inequality. -/
+theorem rowEventOscillation {X : Type u} {Y : Type v}
+    [DecidableEq X] [DecidableEq Y]
+    (K : X → Law Y) (ks : List X) (x y : X)
+    (hx : occurs x ks) (hy : occurs y ks) (a : Ratio) (E : Y → Bool)
+    (row : RatioLE (totalVariation (K x) (K y)) a) :
+    eventCount (scaledRow K ks x).atoms E * a.den ≤
+      eventCount (scaledRow K ks y).atoms E * a.den + a.num * channelScale K ks := by
+  let c := channelScale K ks
+  have hc := channelScalePositive K ks
+  let f := fun z => eventCount (scaledRow K ks z).atoms E
+  have ep : RatioEq (probability (K x) E) ⟨f x, c, hc⟩ :=
+    ratioEqTrans (ratioEqSymm (scaledRowAgreement K ks x E))
+      (ratioByComponents _ _ rfl (scaledRowMass K ks x hx))
+  have eq : RatioEq (probability (K y) E) ⟨f y, c, hc⟩ :=
+    ratioEqTrans (ratioEqSymm (scaledRowAgreement K ks y E))
+      (ratioByComponents _ _ rfl (scaledRowMass K ks y hy))
+  have h := (ratioLeCongr ep (ratioAddCongr eq (ratioEqRefl a))).mp
+    (ratioLeTrans (eventUpper (K x) (K y) E) (ratioAddLE (ratioLeRefl _) row))
+  change f x * (c * a.den) ≤ (f y * a.den + c * a.num) * c at h
+  apply cancelMulRight (k := c) hc
+  calc
+    (f x * a.den) * c = f x * (c * a.den) :=
+      (repairMulAssoc _ _ _).trans (congrArg (fun z => f x * z) (Nat.mul_comm _ _))
+    _ ≤ (f y * a.den + c * a.num) * c := h
+    _ = _ := congrArg (fun z => (f y * a.den + z) * c) (Nat.mul_comm _ _)
+
+/-- A coefficient can be zero; no division by the coefficient or prior
+    distance occurs. Only actual law masses and rational denominators are positive. -/
+theorem expectationOscillation {X : Type u} [DecidableEq X]
+    (P Q : Law X) (ks : List X) (distinctKeys : distinct ks)
+    (hp : covers ks P.atoms) (hq : covers ks Q.atoms)
+    (f : X → Nat) (c : Nat) (hc : 0 < c) (a : Ratio)
+    (oscillation : ∀ x, occurs x ks → ∀ y, occurs y ks →
+      f x * a.den ≤ f y * a.den + a.num * c) :
+    RatioLE (scaledExpectation P f c hc)
+      (ratioAdd (scaledExpectation Q f c hc) (ratioMul (totalVariationOn P Q ks) a)) := by
+  let D := commonDen P Q
+  let hD := commonDenPositive P Q
+  let A := excess ks (commonCount P Q) (commonCount Q P)
+  let U := sumOn ks (fun x => commonCount P Q x * f x)
+  let V := sumOn ks (fun x => commonCount Q P x * f x)
+  let z := D * c * a.den
+  have hz : 0 < z := Nat.mul_pos (Nat.mul_pos hD hc) a.positive
+  have he := oscillationWeighted ks (commonCount P Q) (commonCount Q P) f
+    (by intro h; cases h; exact channelCoverNonempty P hp)
+    (commonCountsBalanced P Q ks distinctKeys hp hq) (a.num * c) a.den oscillation
+  have ep : RatioEq (scaledExpectation P f c hc) ⟨U * a.den, z, hz⟩ :=
+    ratioEqTrans (scoreOnAgreement P Q ks f c hc distinctKeys hp)
+      (ratioEqSymm (ratioScaleEq (scoreOn P Q ks f c hc) a.den a.positive))
+  have eq0 : RatioEq (scaledExpectation Q f c hc)
+      ⟨V, D * c, Nat.mul_pos hD hc⟩ :=
+    ratioEqTrans (scoreOnAgreement Q P ks f c hc distinctKeys hq)
+      (ratioByComponents _ _ rfl (congrArg (fun n => n * c) (Nat.mul_comm _ _)))
+  have eq : RatioEq (scaledExpectation Q f c hc) ⟨V * a.den, z, hz⟩ :=
+    ratioEqTrans eq0 (ratioEqSymm (ratioScaleEq ⟨V, D * c, Nat.mul_pos hD hc⟩ a.den a.positive))
+  have et : RatioEq (ratioMul (totalVariationOn P Q ks) a)
+      ⟨A * (a.num * c), z, hz⟩ :=
+    ratioEqTrans (ratioEqSymm (ratioScaleEq _ c hc))
+      (ratioByComponents _ _ (repairMulAssoc _ _ _) (mulRightSwap _ _ _))
+  exact (ratioLeCongr ep (ratioAddCongr eq et)).mpr (addBoundCommon hz he)
+
+/-- General row-diameter allowance on a finite covering input set. -/
+theorem channelContractionGiven {X : Type u} {Y : Type v}
+    [DecidableEq X] [DecidableEq Y]
+    (P Q : Law X) (K : X → Law Y) (ks : List X) (distinctKeys : distinct ks)
+    (hp : covers ks P.atoms) (hq : covers ks Q.atoms) (a : Ratio)
+    (rows : ∀ x, occurs x ks → ∀ y, occurs y ks →
+      RatioLE (totalVariation (K x) (K y)) a) :
+    RatioLE (totalVariation (channelLaw P K) (channelLaw Q K))
+      (ratioMul (totalVariation P Q) a) := by
+  have ht : RatioEq (totalVariation P Q) (totalVariationOn P Q ks) :=
+    variationOnIndependent P Q (commonSupport P Q) ks
+      (commonSupportDistinct P Q) (commonSupportCoversLeft P Q)
+      (commonSupportCoversRight P Q) distinctKeys hp hq
+  have bound : RatioLE (totalVariation (channelOn P K ks hp) (channelOn Q K ks hq))
+      (ratioMul (totalVariationOn P Q ks) a) := by
+    apply variationLeast
+    intro E
+    have h := expectationOscillation P Q ks distinctKeys hp hq
+      (fun x => eventCount (scaledRow K ks x).atoms E)
+      (channelScale K ks) (channelScalePositive K ks) a
+      (fun x hx y hy => rowEventOscillation K ks x y hx hy a E (rows x hx y hy))
+    exact (ratioLeCongr (channelOnEvent P K ks hp E)
+      (ratioAddCongr (channelOnEvent Q K ks hq E) (ratioEqRefl _))).mpr h
+  exact (ratioLeCongr
+    (variationCongr _ _ _ _ (channelOnCanonical P K ks hp) (channelOnCanonical Q K ks hq))
+    (ratioMulCongr (ratioEqSymm ht) (ratioEqRefl a))).mp bound
+
+/-- Sharp Dobrushin coefficient computed from actual row laws. -/
+theorem dobrushin {X : Type u} {Y : Type v} [DecidableEq X] [DecidableEq Y]
+    (P Q : Law X) (K : X → Law Y) (ks : List X) (distinctKeys : distinct ks)
+    (hp : covers ks P.atoms) (hq : covers ks Q.atoms) :
+    RatioLE (totalVariation (channelLaw P K) (channelLaw Q K))
+      (ratioMul (totalVariation P Q) (coefficient K ks)) :=
+  channelContractionGiven P Q K ks distinctKeys hp hq (coefficient K ks)
+    (fun x hx y hy => rowLECoefficient K ks x y hx hy)
+
+/-- Changed rows are averaged under the current approximate input law.
+    Inputs and outputs may be different types; a finite support may change size. -/
+theorem perturbedTransition {X : Type u} {Y : Type v}
+    [DecidableEq X] [DecidableEq Y]
+    (P Q : Law X) (K R : X → Law Y) (ks : List X) (distinctKeys : distinct ks)
+    (hp : covers ks P.atoms) (hq : covers ks Q.atoms) (d : Ratio)
+    (prior : RatioLE (totalVariation P Q) d)
+    (c : Nat) (hc : 0 < c) (e : X → Nat)
+    (kmass : ∀ x, inputOccurs x Q.atoms → kernelMass K x = c)
+    (rmass : ∀ x, inputOccurs x Q.atoms → kernelMass R x = c)
+    (rowError : ∀ x, inputOccurs x Q.atoms →
+      RatioLE (totalVariation (K x) (R x)) ⟨e x, c, hc⟩) :
+    RatioLE (totalVariation (channelLaw P K) (channelLaw Q R))
+      (ratioMin oneRatio
+        (ratioAdd (ratioMul d (coefficient K ks)) (scaledExpectation Q e c hc))) := by
+  apply leMin (variationUnitBound _ _)
+  exact ratioLeTrans (variationTriangle (channelLaw P K) (channelLaw Q K) (channelLaw Q R))
+    (ratioAddLE (ratioLeTrans (dobrushin P Q K ks distinctKeys hp hq)
+      (Dev58Transport.ratioMulLE prior (ratioLeRefl _)))
+      (Dev58Transport.kernelPerturbation Q K R c hc e kmass rmass rowError))
+
+
+/-- A deterministic input selects its actual kernel row. -/
+theorem pointChannelAgreement {X : Type u} {Y : Type v} [DecidableEq X]
+    (K : X → Law Y) (x : X) :
+    LawAgree (channelLaw (BernoulliVariation.pointLaw x) K) (K x) := by
+  let P := BernoulliVariation.pointLaw x
+  let c := kernelMass K x
+  have hc : 0 < c := (K x).positive
+  have hm : ∀ z, inputOccurs z P.atoms → kernelMass K z = c := by
+    intro z hz
+    cases hz with
+    | inl h => cases h; rfl
+    | inr h => exact False.elim h
+  apply lawAgreeTrans (lawAgreeSymm (Dev58Transport.commonCanonical P K c hc hm))
+  intro E
+  apply ratioEqTrans (commonMassEvent P K c hc hm E)
+  apply ratioByComponents
+  · change 1 * eventCount (K x).atoms E + 0 = eventCount (K x).atoms E
+    rw [Nat.one_mul, Nat.add_zero]
+  · change 1 * c = c
+    exact Nat.one_mul c
+
+/-- Any contraction factor that works on the declared finite input set
+    must dominate the computed row diameter. Together with `dobrushin`,
+    this proves that the coefficient is optimal on that set. -/
+theorem coefficientNecessary {X : Type u} {Y : Type v}
+    [DecidableEq X] [DecidableEq Y]
+    (K : X → Law Y) (ks : List X) (a : Ratio)
+    (contraction : ∀ P Q : Law X, covers ks P.atoms → covers ks Q.atoms →
+      RatioLE (totalVariation (channelLaw P K) (channelLaw Q K))
+        (ratioMul (totalVariation P Q) a)) :
+    RatioLE (coefficient K ks) a := by
+  apply coefficientLeast K ks a
+  intro x hx y hy
+  let P := BernoulliVariation.pointLaw x
+  let Q := BernoulliVariation.pointLaw y
+  have hp : covers ks P.atoms := by
+    intro z hz
+    cases hz with
+    | inl h => exact h ▸ hx
+    | inr h => exact False.elim h
+  have hq : covers ks Q.atoms := by
+    intro z hz
+    cases hz with
+    | inl h => exact h ▸ hy
+    | inr h => exact False.elim h
+  have h := ratioLeTrans (contraction P Q hp hq)
+    (Dev58Transport.ratioMulLE (variationUnitBound P Q) (ratioLeRefl a))
+  have unit : RatioEq (ratioMul oneRatio a) a :=
+    ratioByComponents _ _ (Nat.one_mul _) (Nat.one_mul _)
+  exact (ratioLeCongr
+    (variationCongr _ _ _ _ (pointChannelAgreement K x) (pointChannelAgreement K y)) unit).mp h
+
+/-- Exact rational witnesses exercise zero, partial and maximal contraction.
+    They supplement, rather than replace, the arbitrary-law theorem. -/
+def witnessKernel (x : Bool) : Law Bool :=
+  if x then ⟨[(true, 4), (false, 1)], by decide⟩
+  else ⟨[(true, 1), (false, 4)], by decide⟩
+
+theorem witnessCoefficient : RatioEq (coefficient witnessKernel [true, false])
+    ⟨3, 5, by decide⟩ := by unfold RatioEq; decide
+
+theorem witnessAttainment : RatioEq
+    (totalVariation (channelLaw (BernoulliVariation.pointLaw true) witnessKernel)
+      (channelLaw (BernoulliVariation.pointLaw false) witnessKernel))
+    (coefficient witnessKernel [true, false]) := by unfold RatioEq; decide
+
+theorem identityCoefficient : RatioEq
+    (coefficient (deterministicRow (fun x : Bool => x)) [true, false]) oneRatio := by unfold RatioEq; decide
+
+theorem constantCoefficient : RatioEq
+    (coefficient (fun _ : Bool => witnessKernel true) [true, false]) zeroRatio := by unfold RatioEq; decide
+
+end FFBBP.Dev59Contraction
+
+#print axioms FFBBP.Dev59Contraction.coefficient
+#print axioms FFBBP.Dev59Contraction.rowLECoefficient
+#print axioms FFBBP.Dev59Contraction.coefficientLEOne
+#print axioms FFBBP.Dev59Contraction.coefficientLeast
+#print axioms FFBBP.Dev59Contraction.identicalRowsZero
+#print axioms FFBBP.Dev59Contraction.rowEventOscillation
+#print axioms FFBBP.Dev59Contraction.expectationOscillation
+#print axioms FFBBP.Dev59Contraction.channelContractionGiven
+#print axioms FFBBP.Dev59Contraction.dobrushin
+#print axioms FFBBP.Dev59Contraction.perturbedTransition
+#print axioms FFBBP.Dev59Contraction.pointChannelAgreement
+#print axioms FFBBP.Dev59Contraction.coefficientNecessary
+#print axioms FFBBP.Dev59Contraction.witnessKernel
+#print axioms FFBBP.Dev59Contraction.witnessCoefficient
+#print axioms FFBBP.Dev59Contraction.witnessAttainment
+#print axioms FFBBP.Dev59Contraction.identityCoefficient
+#print axioms FFBBP.Dev59Contraction.constantCoefficient

@@ -1,6 +1,16 @@
 # Current research architecture
 
-This document describes the executable research system at development build 54. The original October architecture is a design reference; the modules and records linked here determine the implemented scope. The historical programme is preserved in [programme.json](../runtime/records/programme.json). A development test does not grant one of its independent acceptances.
+This document describes the executable research system at development build 59. The original October architecture is a design reference; the modules and records linked here determine the implemented scope. The historical programme is preserved in [programme.json](../runtime/records/programme.json). A development test does not grant one of its independent acceptances.
+
+## DEV59 certified calculations and work allocation
+
+The [DEV59 numerical interface](../verification/DEV59_NUMERICAL.md) supplies two explicit entry points. `adaptive_polynomial_inference` computes rational Bernstein cell ranges and exact prior cell masses for compact univariate polynomial models, then refines cells and outward precision within declared limits. `finite_history_inference` transports a finite current-marginal error certificate through rectangular kernels, uncertain likelihoods, missing observations and approximation-only pruning. A separate exact polynomial transition example derives its cell premises; arbitrary upstream models must supply their own justified premises.
+
+The [implementation crosswalk](../verification/DEV59_IMPLEMENTATION.md) identifies every finite-law, positive-evidence, rounding and event premise. The [58-module mathematical candidate](../verification/DEV59_EDITION.md) proves the sharpened finite bounds and typed composition while preserving inherited declarations. Candidate compilation is distinct from adoption into the accepted library and from proving executable Python correct.
+
+The [budget module](../runtime/source/ffbbp/dev59_budget.py) caches exact immutable inputs under entry/serialized-byte limits and allocates logical work among typed targets using fixed or width-per-cost selection. The checker validates targets, consumed costs, refusal decisions and the full selection transcript. Its cache-byte bound is not a process-RSS guarantee. [Benchmarks](../verification/DEV59_PERFORMANCE.md) compare logical, wall-time and observed-memory ceilings separately and retain every nonpass.
+
+[Portability](../verification/DEV59_PORTABILITY.md), [fresh regression](../verification/DEV59_VERIFICATION.md) and the [all-74 assessment](../verification/DEV59_PROGRAMME.md) identify the actual executed profiles and remaining qualifications. The existing runtime routes and immutable historical admission locks retain their previous behavior.
 
 ## DEV58 optional conditional inference
 

@@ -1,4 +1,4 @@
-name: DEV58 host observations and qualification
+name: Host observations and qualification
 
 on:
   pull_request:

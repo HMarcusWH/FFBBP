@@ -1,0 +1,15 @@
+'FFBBP.Dev59Normalization.weighted' does not depend on any axioms
+'FFBBP.Dev59Normalization.plusAllowance' does not depend on any axioms
+'FFBBP.Dev59Normalization.minusAllowance' does not depend on any axioms
+'FFBBP.Dev59Normalization.evidenceFloor' does not depend on any axioms
+'FFBBP.Dev59Normalization.evidenceCeiling' does not depend on any axioms
+'FFBBP.Dev59Normalization.differenceAnti' does not depend on any axioms
+'FFBBP.Dev59Normalization.largerNormalizer' does not depend on any axioms
+'FFBBP.Dev59Normalization.normalizationBound' does not depend on any axioms
+'FFBBP.Dev59Normalization.positiveProductSurplus' does not depend on any axioms
+'FFBBP.Dev59Normalization.negativeProductSurplus' does not depend on any axioms
+'FFBBP.Dev59Normalization.likelihoodSurplus' does not depend on any axioms
+'FFBBP.Dev59Normalization.floorBound' does not depend on any axioms
+'FFBBP.Dev59Normalization.ceilingBound' does not depend on any axioms
+'FFBBP.Dev59Normalization.normalizationWithFloor' does not depend on any axioms
+'FFBBP.Dev59Normalization.likelihoodTransport' does not depend on any axioms

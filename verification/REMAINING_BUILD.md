@@ -1,5 +1,11 @@
 # Remaining build roadmap
 
+## DEV59 implementation and DEV60 inputs
+
+The [fourteen-package DEV59 plan](DEV59_PLAN.md) is implemented as an integrated candidate. Use its [verification record](DEV59_VERIFICATION.md) for completed and pending executions, [candidate edition](DEV59_EDITION.md) for the finite theorem inventory, and [current programme assessment](DEV59_PROGRAMME.md) for all 74 original exit criteria. Historical results below remain dated records.
+
+Next manuscript work is specified in [DEV60 publication inputs](DEV60_PUBLICATION_INPUTS.md): export claim-to-theorem mappings and reproducible result tables, explain finite cell-model assumptions, publish the complete resource outcome distributions, and assemble the manuscript against those source-bound inputs. Independently administered studies, external scientific review, general upstream enclosures, supported native/deployment profiles, rights and final editorial acceptance remain substantive obligations. No package is closed merely because a development test passed.
+
 ## DEV58 · scoped integration and next decisions
 
 The [DEV58 plan](DEV58_PLAN.md) and [verification record](DEV58_VERIFICATION.md) cover the optional partition API, fresh certificate chain, broader quadrature evaluation, explicit native profile and assembled mathematical review edition. The default quadrature is retained because the broader suite contains counterexamples and ineligible node placements. Use the exact candidate host run to decide which of the 11 original obligations have a passing observation; local skips do not close them.

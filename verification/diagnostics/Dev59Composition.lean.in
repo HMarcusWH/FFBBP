@@ -1,0 +1,164 @@
+import FFBBPDev59.Normalization
+
+/-! Typed finite sequences of supported inference operations. Each step
+carries model/enclosure premises, never the desired posterior TV conclusion.
+Missing observations are identities; outward rounding is monotone enlargement.
+The theorem concerns the current marginal at every finite prefix. -/
+namespace FFBBP.Dev59Composition
+
+open FiniteLaw FiniteLaw.Arithmetic FiniteSupport FiniteVariation
+open VariationProperties FiniteChannels Dev59Arithmetic Dev59Normalization
+
+universe u
+
+-- The unused propositional-equality injectivity helper is not generated.
+-- All operational proofs below use projections and the native recursors.
+set_option genInjectivity false in
+structure State (X : Type u) where
+  target : Law X
+  approximation : Law X
+  error : Ratio
+
+def Sound {X : Type u} [DecidableEq X] (s : State X) : Prop :=
+  RatioLE (totalVariation s.target s.approximation) s.error
+
+/-- The state type stays fixed, while finite supports may change cardinality. -/
+inductive Step {X : Type u} [DecidableEq X] : State X → State X → Prop
+  | transition (P Q : Law X) (K R : X → Law X)
+      (ks : List X) (hd : distinct ks) (hp : covers ks P.atoms) (hq : covers ks Q.atoms)
+      (d : Ratio) (c : Nat) (hc : 0 < c) (e : X → Nat)
+      (kmass : ∀ x, inputOccurs x Q.atoms → kernelMass K x = c)
+      (rmass : ∀ x, inputOccurs x Q.atoms → kernelMass R x = c)
+      (rows : ∀ x, inputOccurs x Q.atoms →
+        RatioLE (totalVariation (K x) (R x)) ⟨e x, c, hc⟩) :
+      Step ⟨P, Q, d⟩
+        ⟨channelLaw P K, channelLaw Q R, ratioMin oneRatio
+          (ratioAdd (ratioMul d (Dev59Contraction.coefficient K ks)) (scaledExpectation Q e c hc))⟩
+  | likelihood (ks : List X) (p q f g l u : X → Nat) (hd : distinct ks)
+      (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q)
+      (balanced : sumOn ks p = sumOn ks q)
+      (t m L M : Nat) (hmL : m ≤ L)
+      (lower : ∀ x, occurs x ks → l x ≤ f x)
+      (upper : ∀ x, occurs x ks → f x ≤ u x)
+      (lowerMin : ∀ x, occurs x ks → m ≤ l x)
+      (lowerMax : ∀ x, occurs x ks → l x ≤ L)
+      (upperMax : ∀ x, occurs x ks → u x ≤ M)
+      (hU : 0 < weighted ks p f) (hV : 0 < weighted ks q g)
+      (hz : 0 < evidenceFloor ks p q l m L t) :
+      Step ⟨vectorLaw ks p hp, vectorLaw ks q hq, ⟨t, sumOn ks p, hp⟩⟩
+        ⟨vectorLaw ks (fun x => p x * f x) hU, vectorLaw ks (fun x => q x * g x) hV,
+          ratioMin oneRatio
+            ⟨M * t + nmax (plusAllowance ks q u g) (minusAllowance ks q g l),
+              nmax (evidenceFloor ks p q l m L t) (weighted ks q g),
+              Nat.lt_of_lt_of_le hz (nmaxLeft _ _)⟩⟩
+  | prune (P Q : Law X) (d : Ratio) (B : X → Bool) (hb : 0 < eventCount Q.atoms B) :
+      Step ⟨P, Q, d⟩ ⟨P, condition Q B hb,
+        ratioMin oneRatio (ratioAdd d (probability Q (fun x => !(B x))))⟩
+  | enclose (P Q : Law X) (d next : Ratio) (outward : RatioLE d next) :
+      Step ⟨P, Q, d⟩ ⟨P, Q, next⟩
+  | represent (P Q P' Q' : Law X) (d : Ratio)
+      (targetAgreement : LawAgree P P') (approximationAgreement : LawAgree Q Q') :
+      Step ⟨P, Q, d⟩ ⟨P', Q', d⟩
+  | missing (s : State X) : Step s s
+
+/-- Soundness is derived separately for every supported operation. -/
+theorem stepSound {X : Type u} [DecidableEq X] {before after : State X}
+    (step : Step before after) (prior : Sound before) : Sound after := by
+  cases step with
+  | transition P Q K R ks hd hp hq d c hc e kmass rmass rows =>
+    exact Dev59Contraction.perturbedTransition P Q K R ks hd hp hq d prior c hc e kmass rmass rows
+  | likelihood ks p q f g l u hd hp hq balanced t m L M hmL lower upper lowerMin lowerMax upperMax hU hV hz =>
+    exact likelihoodTransport ks p q f g l u hd hp hq balanced t m L M hmL prior
+      lower upper lowerMin lowerMax upperMax hU hV hz
+  | prune P Q d B hb =>
+    exact leMin (variationUnitBound _ _) (Dev58Transport.pruneTransport P Q B hb d prior)
+  | enclose P Q d next outward => exact ratioLeTrans prior outward
+  | represent P Q P' Q' d targetAgreement approximationAgreement =>
+    exact (ratioLeCongr (variationCongr P Q P' Q' targetAgreement approximationAgreement)
+      (ratioEqRefl d)).mp prior
+  | missing _ => exact prior
+
+inductive Run {X : Type u} [DecidableEq X] : State X → State X → Nat → Prop
+  | nil (s : State X) : Run s s 0
+  | append {start current next : State X} {n : Nat}
+      (history : Run start current n) (step : Step current next) : Run start next (n + 1)
+
+/-- All arbitrary finite mixtures of the supported operations. There is no
+    restriction to transition-only histories and no infinite-horizon premise. -/
+theorem historySound {X : Type u} [DecidableEq X] {start finish : State X} {n : Nat}
+    (history : Run start finish n) (initial : Sound start) : Sound finish := by
+  induction history with
+  | nil => exact initial
+  | append _ step ih => exact stepSound step ih
+
+/-- The event bounds are equivalent to clipping Q(A) plus or minus d to [0,1]. -/
+theorem historyEvents {X : Type u} [DecidableEq X] {start finish : State X} {n : Nat}
+    (history : Run start finish n) (initial : Sound start) (A : X → Bool) :
+    RatioLE (probability finish.target A) (ratioAdd (probability finish.approximation A) finish.error) ∧
+    RatioLE (probability finish.approximation A) (ratioAdd (probability finish.target A) finish.error) :=
+  Dev58Transport.eventTransport _ _ _ (historySound history initial) A
+
+theorem exactInitialization {X : Type u} [DecidableEq X] (P : Law X) :
+    Sound (⟨P, P, zeroRatio⟩ : State X) := Nat.le_of_eq (variationReflexive P)
+
+theorem unknownInitialization {X : Type u} [DecidableEq X] (P Q : Law X) :
+    Sound (⟨P, Q, oneRatio⟩ : State X) := variationUnitBound P Q
+
+/-- Conservative normalization of a nonnegative weight rectangle. This
+    initializer does not claim DEV54's exhaustive tight-TV allocator. -/
+theorem rectangleInitialization {X : Type u} [DecidableEq X]
+    (ks : List X) (p q l u : X → Nat)
+    (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q) (hl : 0 < sumOn ks l)
+    (lower : ∀ x, occurs x ks → l x ≤ p x)
+    (upper : ∀ x, occurs x ks → p x ≤ u x) :
+    Sound (⟨vectorLaw ks p hp, vectorLaw ks q hq,
+      ratioMin oneRatio
+        ⟨nmax (excess ks u q) (excess ks q l), nmax (sumOn ks l) (sumOn ks q),
+          Nat.lt_of_lt_of_le hl (nmaxLeft _ _)⟩⟩ : State X) := by
+  apply normalizationWithFloor ks p q hp hq _ _ hl
+  · exact sumOnLe ks l p lower
+  · exact Nat.le_trans
+      (sumOnLe ks _ _ (fun x hx => Nat.sub_le_sub_right (upper x hx) (q x))) (nmaxLeft _ _)
+  · exact Nat.le_trans
+      (sumOnLe ks _ _ (fun x hx => differenceAnti (lower x hx))) (nmaxRight _ _)
+
+/-- Missing-data and outward-enclosure operations can be interleaved at
+    any finite prefix without inventing a likelihood or decreasing its budget. -/
+theorem extendMissingAndEnclose {X : Type u} [DecidableEq X]
+    {start current : State X} {n : Nat} (history : Run start current n)
+    (next : Ratio) (outward : RatioLE current.error next) :
+    Run start ⟨current.target, current.approximation, next⟩ (n + 2) :=
+  Run.append (Run.append history (Step.missing current))
+    (Step.enclose current.target current.approximation current.error next outward)
+
+/-- Exact witness: a normalized update can amplify TV five hundredfold. -/
+def amplificationPrior : Law Nat := ⟨[(0, 1), (1, 1), (2, 998)], by decide⟩
+def amplificationApproximation : Law Nat := ⟨[(0, 0), (1, 1), (2, 999)], by decide⟩
+def amplificationTarget : Law Nat := ⟨[(0, 1), (1, 1), (2, 0)], by decide⟩
+def amplificationUpdated : Law Nat := ⟨[(0, 0), (1, 1), (2, 0)], by decide⟩
+
+theorem amplificationBefore : RatioEq (totalVariation amplificationPrior amplificationApproximation)
+    ⟨1, 1000, by decide⟩ := by unfold RatioEq; decide
+
+theorem amplificationAfter : RatioEq (totalVariation amplificationTarget amplificationUpdated)
+    ⟨1, 2, by decide⟩ := by unfold RatioEq; decide
+
+end FFBBP.Dev59Composition
+
+#print axioms FFBBP.Dev59Composition.State
+#print axioms FFBBP.Dev59Composition.Sound
+#print axioms FFBBP.Dev59Composition.Step
+#print axioms FFBBP.Dev59Composition.stepSound
+#print axioms FFBBP.Dev59Composition.Run
+#print axioms FFBBP.Dev59Composition.historySound
+#print axioms FFBBP.Dev59Composition.historyEvents
+#print axioms FFBBP.Dev59Composition.exactInitialization
+#print axioms FFBBP.Dev59Composition.unknownInitialization
+#print axioms FFBBP.Dev59Composition.rectangleInitialization
+#print axioms FFBBP.Dev59Composition.extendMissingAndEnclose
+#print axioms FFBBP.Dev59Composition.amplificationPrior
+#print axioms FFBBP.Dev59Composition.amplificationApproximation
+#print axioms FFBBP.Dev59Composition.amplificationTarget
+#print axioms FFBBP.Dev59Composition.amplificationUpdated
+#print axioms FFBBP.Dev59Composition.amplificationBefore
+#print axioms FFBBP.Dev59Composition.amplificationAfter

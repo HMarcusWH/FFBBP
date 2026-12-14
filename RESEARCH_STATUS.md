@@ -1,5 +1,15 @@
 # Research status
 
+## DEV59 integrated candidate · 14 December 2026
+
+The [verification record](verification/DEV59_VERIFICATION.md) distinguishes new source, executed calculations, kernel-checked mathematics, historical observations and independent acceptance. All 1,691 DEV58 runtime paths retain their bytes. Two opt-in modules add adaptive polynomial enclosures, finite current-marginal history certificates, bounded exact-input caching and a verifiable fixed/adaptive budget scheduler.
+
+The [mathematical candidate](verification/DEV59_EDITION.md) compiles 58 modules and preserves all 2,515 DEV58 constants, including direct dependencies. Its 135 added native constants have empty axiom reports. The proofs cover actual finite weighted laws, perturbed likelihood normalization and supported finite composition. They do not constitute a formal verification of Python or a general continuous-model guarantee.
+
+The [numerical campaign](verification/DEV59_NUMERICAL.md) checks 128 exact target histories, 896 intermediate marginals and 768 events, plus a separate polynomial cell-model reference. Twelve adaptive integration runs return certified intervals; seven meet their declared width and five retain valid budget-exhausted intervals. The [resource study](verification/DEV59_PERFORMANCE.md) retains all evaluation rows and time/memory nonpasses. Shared-host timings are observations under the recorded load.
+
+[Current regression](verification/evidence/DEV59_CAMPAIGNS.json) is separate from the [7,989-pass historical union](verification/evidence/DEV59_REGRESSION.json). Incomplete collection, owner comparisons, native profiles, hosted guest/host evidence and additional tests keep their own identities and source bindings. The [programme assessment](verification/DEV59_PROGRAMME.md) preserves all 74 original qualification decisions and their remaining criteria. Independent acceptance and a final release remain open.
+
 ## DEV58 conditional integration · 14 December 2026
 
 The [DEV58 verification record](verification/DEV58_VERIFICATION.md) binds the optional runtime partition API, current B017 adapter, renewed N21/N22/N23 witnesses, explicit native profile and assembled mathematical review edition. All 1,690 previous runtime-source paths retain their bytes; one opt-in module is added. Direct partition intervals remain exact, while a separately recorded outward dyadic relaxation keeps the finite bridge within its arithmetic budget.
