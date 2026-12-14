@@ -1,0 +1,14 @@
+'FFBBP.Dev58Transport.rectangleUpper' does not depend on any axioms
+'FFBBP.Dev58Transport.rectangleLower' does not depend on any axioms
+'FFBBP.Dev58Transport.eventRectangle' does not depend on any axioms
+'FFBBP.Dev58Transport.ratioMulLE' does not depend on any axioms
+'FFBBP.Dev58Transport.weightedSumMono' does not depend on any axioms
+'FFBBP.Dev58Transport.commonCanonical' does not depend on any axioms
+'FFBBP.Dev58Transport.kernelPerturbation' does not depend on any axioms
+'FFBBP.Dev58Transport.kernelTransport' does not depend on any axioms
+'FFBBP.Dev58Transport.pruneTransport' does not depend on any axioms
+'FFBBP.Dev58Transport.eventTransport' does not depend on any axioms
+'FFBBP.Dev58Transport.iterate' does not depend on any axioms
+'FFBBP.Dev58Transport.budget' does not depend on any axioms
+'FFBBP.Dev58Transport.historyTransport' does not depend on any axioms
+'FFBBP.Dev58Transport.historyEvents' does not depend on any axioms

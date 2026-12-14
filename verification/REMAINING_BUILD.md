@@ -1,5 +1,11 @@
 # Remaining build roadmap
 
+## DEV58 · scoped integration and next decisions
+
+The [DEV58 plan](DEV58_PLAN.md) and [verification record](DEV58_VERIFICATION.md) cover the optional partition API, fresh certificate chain, broader quadrature evaluation, explicit native profile and assembled mathematical review edition. The default quadrature is retained because the broader suite contains counterexamples and ineligible node placements. Use the exact candidate host run to decide which of the 11 original obligations have a passing observation; local skips do not close them.
+
+Next: review hosted host outcomes; formalize the sharper Dobrushin and perturbed-likelihood normalization results; decide whether to adopt the assembled mathematical edition through a complete versioned inventory update; then measure performance/portability under matched budgets and consolidate the final manuscript. General upstream enclosures, independently administered reproduction, rights and scientific acceptance remain explicit programme obligations. The older milestone sections below retain their original state and counts.
+
 ## DEV57 · renewed counterparts and current-source replay
 
 The [DEV57 verification record](DEV57_VERIFICATION.md) reports seven regenerated witnesses with separate arithmetic review, 175 passing renewed counterparts, all 50 intended refusal reasons, and a distinct native compatibility profile with 272 strict-warning passes. The source inventory, original-campaign census and new programme reference table are separately bound. N31's restored module passed all 35 tests after its bounded-handshake repair. The original owner-bound tests and earlier receipts remain unchanged.

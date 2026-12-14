@@ -2,6 +2,10 @@
 
 This document describes the executable research system at development build 54. The original October architecture is a design reference; the modules and records linked here determine the implemented scope. The historical programme is preserved in [programme.json](../runtime/records/programme.json). A development test does not grant one of its independent acceptances.
 
+## DEV58 optional conditional inference
+
+The [DEV58 interface](../verification/DEV58_INFERENCE.md) connects supplied normalized partition enclosures to the existing finite-cell budget engine. It reports direct initial event bounds separately from an outward-rounded rectangle used for finite transport. The target alphabet is the named partition cells; no continuous-to-atomic TV or automatic cell-kernel semantics is asserted. The historical solver routes, source files and default profiles remain unchanged. The [explicit native research profile](../verification/DEV58_NATIVE.md) and [mathematical review edition](../verification/DEV58_EDITION.md) have separate admission boundaries.
+
 ## The inferred object
 
 FFBBP represents uncertainty over physical histories, group structure, shared fields, nuisance variables and observation origins. Different model families use different state spaces and measures. A tracked object's position, a group interaction, an aggregate arrival rate and a static inverse problem are not interchangeable state coordinates.
