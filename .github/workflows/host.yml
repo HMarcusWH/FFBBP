@@ -86,7 +86,8 @@ jobs:
 
   evidence-and-qualification:
     name: Require all eleven host identities to pass
-    if: always()
+    # Inspect ordinary nonpasses, but stop when this whole run is cancelled.
+    if: ${{ !cancelled() }}
     needs: [uid-and-namespaces, cgroup-refusal]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
