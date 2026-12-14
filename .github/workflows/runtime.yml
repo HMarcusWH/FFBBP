@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: runtime-${{ github.event.pull_request.number || github.run_id }}
+  # Migrate away from superseded runs whose always() aggregation resisted cancellation.
+  group: runtime-v2-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

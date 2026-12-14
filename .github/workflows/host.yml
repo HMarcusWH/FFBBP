@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: dev58-host-${{ github.event.pull_request.number || github.run_id }}
+  # Preserve one active run per PR without the obsolete always() aggregation group.
+  group: dev58-host-v2-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

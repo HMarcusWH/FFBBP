@@ -91,13 +91,34 @@ python3 -I -B verification/diagnostics/check_dev58_math.py
 
 The nine test methods include source/report mutation refusals, changes to native types and axiom lists, unreviewed direct proof dependencies, finite rectangle extrema, weighted three-state kernel errors, **9,375 direct rational transition/history comparisons**, and the distinction between pruning and conditioning amplification. The synthetic native-record fixtures test only the comparator's refusal behavior; they are never counted as Lean execution.
 
-After the pinned stock library has built, run the isolated native edition check:
+After the pinned stock library has built, set `RUNNER_TEMP` to a writable temporary directory and run the isolated native edition check. Select the existing directories from Lake's search path explicitly: a minimal import cache can leave unused package library directories unbuilt.
 
 ```bash
-lake env python3 -I -B verification/diagnostics/check_dev58_math.py \
-  --native --output "$RUNNER_TEMP/dev58-mathematics"
+lake env python3 -I -B - "$RUNNER_TEMP/dev58-mathematics" <<'PY'
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+dev58_paths = [
+    str(Path(value).resolve())
+    for value in os.environ["LEAN_PATH"].split(os.pathsep)
+    if value and Path(value).is_dir()
+]
+if not dev58_paths:
+    raise SystemExit("DEV58: no existing Lean library directories")
+dev58_command = [
+    sys.executable, "-I", "-B",
+    "verification/diagnostics/check_dev58_math.py",
+    "--native", "--output", sys.argv[1],
+]
+for dev58_path in dev58_paths:
+    dev58_command.extend(["--dependency", dev58_path])
+print("DEV58 existing Lean library directories: " + str(len(dev58_paths)), flush=True)
+subprocess.run(dev58_command, check=True)
+PY
 ```
 
-The output directory must be unused. Preserve `result.json`, `strict-named.log`, both native inventories and the module logs. The command refuses changed candidate source/report identities and unexpected compiler output. The strict library remains at its existing pin.
+The output directory must be unused. Preserve `result.json`, `strict-named.log`, both native inventories and the module logs. The wrapper refuses an empty directory selection; the native checker still requires exactly one built stock FFBBP library, and Lean still rejects any missing required import. The command refuses changed candidate source/report identities and unexpected compiler output. The strict library remains at its existing pin.
 
 The new candidate is a finite mathematical result, not a proof of the Python implementation, continuous-to-atomic approximation, upstream enclosure provenance, scientific qualification or release authorization. Those fields remain false in the edition record.
