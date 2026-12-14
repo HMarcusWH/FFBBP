@@ -29,7 +29,7 @@ jobs:
           python3 -I -B runtime/evidence/r8/check.py
           python3 -I -B ci18/selftest.py
           python3 -I -B verification/diagnostics/test_runtime_public.py -v
-          python3 -I -B verification/diagnostics/dev57_source.py --check
+          python3 -I -B verification/diagnostics/dev58_source.py --check
           status=0
           denial=$(python3 -I -B runtime/ffbbp_build.py require-release 2>&1) || status=$?
           printf '%s\n' "$denial"
