@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: runtime-${{ github.event.pull_request.number || github.run_id }}
+  # Migrate away from superseded runs whose always() aggregation resisted cancellation.
+  group: runtime-v2-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -29,7 +30,7 @@ jobs:
           python3 -I -B runtime/evidence/r8/check.py
           python3 -I -B ci18/selftest.py
           python3 -I -B verification/diagnostics/test_runtime_public.py -v
-          python3 -I -B verification/diagnostics/dev57_source.py --check
+          python3 -I -B verification/diagnostics/dev58_source.py --check
           status=0
           denial=$(python3 -I -B runtime/ffbbp_build.py require-release 2>&1) || status=$?
           printf '%s\n' "$denial"
@@ -155,7 +156,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: strict
-    if: always()
+    # Reconstruct ordinary failures without keeping superseded runs alive.
+    if: ${{ !cancelled() }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -169,15 +171,15 @@ jobs:
           python3 -I -B runtime/ffbbp_build.py check
           python3 -I -B ci18/verify.py --all "$RUNNER_TEMP/joined" --source runtime/source
           test "${{ needs.strict.result }}" = success
-      - name: Reconcile current DEV57 observations with the three guest receipts
+      - name: Reconcile DEV58 scope with the three current guest receipts
         run: |
-          python3 -I -B verification/diagnostics/dev57_reconcile.py --guests "$RUNNER_TEMP/joined" > "$RUNNER_TEMP/dev57.json"
-          cat "$RUNNER_TEMP/dev57.json"
+          python3 -I -B verification/diagnostics/dev58_reconcile.py --guests "$RUNNER_TEMP/joined" > "$RUNNER_TEMP/dev58.json"
+          cat "$RUNNER_TEMP/dev58.json"
       - name: Retain the candidate-specific coverage summary
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dev57-reconciled
-          path: ${{ runner.temp }}/dev57.json
+          name: dev58-reconciled
+          path: ${{ runner.temp }}/dev58.json
           if-no-files-found: error
           retention-days: 30
           overwrite: true

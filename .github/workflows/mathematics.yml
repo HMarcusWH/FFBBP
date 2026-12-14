@@ -131,11 +131,13 @@ jobs:
           python3 -I -B examples/residual_finite_checks.py
           python3 -I -B verification/extensions/check.py
           python3 -I -B verification/diagnostics/check_dev56_partition.py
+          python3 -I -B verification/diagnostics/test_dev58_math.py -v
+          python3 -I -B verification/diagnostics/check_dev58_math.py
 
   lean:
     name: Lean bootstrap
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -211,6 +213,40 @@ jobs:
         run: |
           set -euo pipefail
           lake env python3 -I -B verification/diagnostics/dev56_downstream.py | tee downstream56.json
+      - name: Assemble and compare the DEV58 mathematical review edition
+        run: |
+          set -euo pipefail
+          lake env python3 -I -B - "$RUNNER_TEMP/dev58-mathematics" <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          dev58_paths = [
+              str(Path(value).resolve())
+              for value in os.environ["LEAN_PATH"].split(os.pathsep)
+              if value and Path(value).is_dir()
+          ]
+          if not dev58_paths:
+              raise SystemExit("DEV58: no existing Lean library directories")
+          dev58_command = [
+              sys.executable, "-I", "-B",
+              "verification/diagnostics/check_dev58_math.py",
+              "--native", "--output", sys.argv[1],
+          ]
+          for dev58_path in dev58_paths:
+              dev58_command.extend(["--dependency", dev58_path])
+          print("DEV58 existing Lean library directories: " + str(len(dev58_paths)), flush=True)
+          subprocess.run(dev58_command, check=True)
+          PY
+      - name: Retain the DEV58 native edition and full kernel inventories
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev58-mathematics
+          path: ${{ runner.temp }}/dev58-mathematics
+          if-no-files-found: warn
+          retention-days: 30
       - name: Retain generated manifest and compiler output
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

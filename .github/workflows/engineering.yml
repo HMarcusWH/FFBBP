@@ -56,16 +56,22 @@ jobs:
           python -I -B verification/diagnostics/dev56_quadrature.py > "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
           cat "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
           python -I -B verification/diagnostics/dev57_source.py --historical-controls
-          python -I -B verification/diagnostics/test_dev57_source.py -v
-          python -I -B verification/diagnostics/test_dev57_review.py -v
-          python -I -B verification/diagnostics/test_dev57_certificates.py -v
-          python -I -B verification/diagnostics/test_dev57_native.py -v
-          python -I -B verification/diagnostics/test_dev57_reconcile.py -v
-          python -I -B verification/diagnostics/dev57_certificates.py --check
-          python -I -B verification/diagnostics/dev57_native.py --check
-          python -I -B verification/diagnostics/dev57_review.py --check-exports verification/evidence/dev57_public_junit --check-owners verification/evidence/DEV57_OTHER_OWNERS.json
-          python -I -B verification/diagnostics/dev57_reconcile.py --check > "$RUNNER_TEMP/dev54-engineering/dev57-census.json"
-          cat "$RUNNER_TEMP/dev54-engineering/dev57-census.json"
+          python -I -B verification/diagnostics/dev58_source.py --historical-controls > "$RUNNER_TEMP/dev54-engineering/dev57-historical-controls.txt"
+          python -I -B runtime/tests/test_dev58_certified_inference.py -v
+          python -I -B verification/diagnostics/test_dev58_source.py -v
+          python -I -B verification/diagnostics/test_dev58_b017.py -v
+          python -I -B verification/diagnostics/test_dev58_host.py -v
+          python -I -B verification/diagnostics/test_dev58_certificates.py -v
+          python -I -B verification/diagnostics/test_dev58_tape_replay.py -v
+          python -I -B verification/diagnostics/test_dev58_native.py -v
+          python -I -B verification/diagnostics/test_dev58_math_receipt.py -v
+          python -I -B verification/diagnostics/check_dev58_math_receipt.py
+          python -I -B verification/diagnostics/dev58_certificates.py --check
+          python -I -B verification/diagnostics/dev58_tape_replay.py --check
+          python -I -B verification/diagnostics/dev58_native.py --check
+          python -I -B verification/diagnostics/dev58_quadrature.py --check > "$RUNNER_TEMP/dev54-engineering/dev58-quadrature.txt"
+          python -I -B verification/diagnostics/dev58_b017.py --check > "$RUNNER_TEMP/dev54-engineering/dev58-b017.txt"
+          python -I -B verification/diagnostics/dev58_source.py --check > "$RUNNER_TEMP/dev54-engineering/dev58-source.json"
           python -I -B verification/diagnostics/dev54_math.py --check verification/evidence/DEV54_MATH.json
           python -I -B verification/diagnostics/dev54_math_recover_shards.py
       - name: Check publication and evidence controls
@@ -102,7 +108,7 @@ jobs:
           python -I -B runtime/ffbbp_build.py check
       - name: Require every completed evidence record
         run: |
-          for record in quadrature56.txt dev57-census.json distribution/build-check.json distribution/source-files.json sbom/sbom.cdx.json sbom/schema-validation.json sbom/dependency-files.json installed-wheel/wheel-smoke.json source-census.json custody40/report.json custody40/tests.xml; do
+          for record in quadrature56.txt dev57-historical-controls.txt dev58-source.json dev58-quadrature.txt dev58-b017.txt distribution/build-check.json distribution/source-files.json sbom/sbom.cdx.json sbom/schema-validation.json sbom/dependency-files.json installed-wheel/wheel-smoke.json source-census.json custody40/report.json custody40/tests.xml; do
             test -s "$RUNNER_TEMP/dev54-engineering/$record"
           done
       - name: Preserve distribution evidence
@@ -147,7 +153,7 @@ jobs:
             runtime/source/tests/test_u06b_u05_native_bridge.py \
             runtime/source/tests/test_u06c_multiepoch_proposals.py \
             --junitxml="$RUNNER_TEMP/dev54-native/native-tests.xml"
-          python -I -B verification/diagnostics/dev57_source.py --u06 "$RUNNER_TEMP/dev54-native/u06"
+          python -I -B verification/diagnostics/dev58_source.py --u06 "$RUNNER_TEMP/dev54-native/u06"
           python -I -B verification/diagnostics/dev54_backends.py --out "$RUNNER_TEMP/dev54-native/native-backends.json"
           python -I -B runtime/ffbbp_build.py check
       - name: Require the native tests and numerical receipt

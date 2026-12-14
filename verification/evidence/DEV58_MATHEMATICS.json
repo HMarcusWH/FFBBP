@@ -1,0 +1,551 @@
+{
+  "admitted": false,
+  "candidate_modules": 54,
+  "candidate_native_sha256": "93cb9fdd1b495da1a990657fb8e6fae103192ef0376f441e32444bc4f1773035",
+  "candidate_source_map": {
+    "FFBBP.lean": "c1c590cfee03bf718e03ad3617800d00008058ed3e804b60c33e8c9e9780f269",
+    "FFBBP/Foundations/BernoulliVariation.lean": "2dc7ed3d9e52c14882ac0475112d80bfdc9f7f86dfc68b2a24373db5ea469684",
+    "FFBBP/Foundations/BinaryDecisionBounds.lean": "fac852760073a787585f7299557c5f81316c73074f8a4b5bc3ec473caf69041a",
+    "FFBBP/Foundations/ChannelVariation.lean": "7927e3ea69b0c144a683be1a6ab94b72ca52c190316abb473a33fa55d1a01cf2",
+    "FFBBP/Foundations/CommonReferenceBounds.lean": "6a908262e2cdafa77a2cba81ce58c2216e4e9148998d3bfee07f818abb02bf3f",
+    "FFBBP/Foundations/ConditionalGroups.lean": "d1c9e29b93469023ff62d87fa7aaa556ea513c4733122e81fde73dcbaa1a9874",
+    "FFBBP/Foundations/ConditionalHistory.lean": "41234cec87188a7cbd0947d8c0481a0b541e4298d10bbea905824a255ea753fd",
+    "FFBBP/Foundations/ConditionalMoments.lean": "f9d6009b51940a09403cd5486955df04f64b95d4b5750fbd6e5f7cf3a5a9de77",
+    "FFBBP/Foundations/ConditionalScales.lean": "3427138255f03f4534013e029321337d791b5e30c9e6bdcb1023bf81c0ef79c9",
+    "FFBBP/Foundations/CountChannelBridge.lean": "8a9f4cc7f3eaaa2190a0a6ccb822505f51ffbb1adfa3c4aca0bd72785ef47fe8",
+    "FFBBP/Foundations/DoubledGridSquaredDistance.lean": "3bbb3e01ac21d2a45cd997601a2a7bf111a180bb386431d9705ae3e3560620c5",
+    "FFBBP/Foundations/FiniteArithmetic.lean": "29379f6cc3e7827afac7aff7df3fb6b6e56993f7de99d8083f0e22049f52a9f5",
+    "FFBBP/Foundations/FiniteChannels.lean": "f3a7dba3dbe6729bb1ede6047ebd7f48b99c476571329d6e4bf81ec471f4146d",
+    "FFBBP/Foundations/FiniteConditioning.lean": "b51960109e9f9ae33f45e82b9ea3aa5b12a538b50302bc8206f8f6c6c8b99b94",
+    "FFBBP/Foundations/FiniteConfidenceDiameter.lean": "06919b1de51b842297151241cd90b4ddc6681004ecb1af63e063bb277b4a1960",
+    "FFBBP/Foundations/FiniteDecisionExamples.lean": "8abc7d660511a9a166f18a9456fa899fed6da721288b54360edc66917afde6ba",
+    "FFBBP/Foundations/FiniteDecisionLaws.lean": "18b0f5a532f1179d4211f9ecacbff91c498dffaec1b0e24dce4fd4ef9e5948f6",
+    "FFBBP/Foundations/FiniteEventBounds.lean": "72eadd1ea728d8aadf723b0240b4b7fd70377f1ccd0c637f66ac84cc5f9d75b8",
+    "FFBBP/Foundations/FiniteLaw.lean": "ce584a3da24c4f8994c216b0c44b1413d60d58469a8626f17c2a0f2c47856f84",
+    "FFBBP/Foundations/FiniteMidpointSharpness.lean": "8b520e8b9917f2cf6cf5b2eb0775435f73f3b12e9209c68556e1c5582c0c11ed",
+    "FFBBP/Foundations/FiniteMoments.lean": "5fd16c6f65bd9f44c906d549f9ddbe47e471fd13cefc2fb2376c1c9e1ba0472c",
+    "FFBBP/Foundations/FiniteProbability.lean": "fa3436cacd9994900beb2052b491d6676c63902dc008db2a5f00e01e0b9b4256",
+    "FFBBP/Foundations/FiniteProducts.lean": "3f861efdd12feda9bd9b55010271db8cac53833f57e7d661b097d82bbbbab31c",
+    "FFBBP/Foundations/FiniteRareOutlier.lean": "2b71c52b233741f4f89eec271ba63d6f49c9058ba0e8653ffe95c77270bf0ab4",
+    "FFBBP/Foundations/FiniteSquaredDistance.lean": "de59377bea98e028faa58e4173878c39c8f9f55bee02e864f8f09a894b9c88b4",
+    "FFBBP/Foundations/FiniteSupport.lean": "94c1eee4aa0e62abf4a20da88308e09b0512bec33016c01bde28cdaf77c12d93",
+    "FFBBP/Foundations/FiniteTwoWeightNormalization.lean": "fcd65b230d1eea37bc34071509b7973684b68aa682ff80a8439540e588cee13e",
+    "FFBBP/Foundations/FiniteVariation.lean": "bea0f745d18b8e24866fc0b50c390e8003f7eb679faf231accaeb7b43d373f84",
+    "FFBBP/Foundations/FixedBivariateExamples.lean": "5214a6c5b03eaa50a9d32dc5be10736d16ae17923ad04f7cce39ce254ac42529",
+    "FFBBP/Foundations/FixedEventCounterexamples.lean": "1b3ae90dcb8abbd968536f506f41c77b1a905d9b740182ca1f9c89ea6b30f5f9",
+    "FFBBP/Foundations/FixedMetricConditioningExamples.lean": "4dfded384fa86d959b5bf16b707ff13cf6cbd1d08b7bf348ecdcb29481bf291b",
+    "FFBBP/Foundations/FixedParityExamples.lean": "be209c1ad00a3a4b50b3fc660ffeaa9bc9c9b30ef3155064d08125e7926cebc4",
+    "FFBBP/Foundations/FixedProbabilityExamples.lean": "2457bafccfb15f8c3fd0e987497af0a605fc2b7a225904f0632a17c7946daac3",
+    "FFBBP/Foundations/FixedSignedCovarianceExamples.lean": "19a54df35b465205f883ea3145a67b5626e6439954221341481d1817ae3ece61",
+    "FFBBP/Foundations/IndexedCountLaws.lean": "a0169275c34eb6f4f7af5d14f72c8b7a500fda1f9878e400686f28639f3f64bb",
+    "FFBBP/Foundations/ObservationEvidence.lean": "ffdfad03cfddb261d0b94be7dc1030ffa5babb37b2df8abdbf1fa01a08cb98d3",
+    "FFBBP/Foundations/PrefixLaws.lean": "aa06c67eac0bc87b0666cb24285b5ff981b855753414d0b6146e58f04f87678f",
+    "FFBBP/Foundations/ProductVariation.lean": "4e56e526d3dd342d4b34e538adb788897671670e3660cbc996626d54143c3fc9",
+    "FFBBP/Foundations/SamplingArithmetic.lean": "94ef703f84e9b25d8d40856c27aac7041a311d21687000521a92cd6db438816f",
+    "FFBBP/Foundations/SamplingMoments.lean": "5ba1e9ada074aa5516cc9aab0f459119c2d41b60abca44264e73730b60dc5dbd",
+    "FFBBP/Foundations/ScoreCountArithmetic.lean": "b622b904535ba201070d3d2cb40eeb761c6f64dc6fa75e351384db03df985766",
+    "FFBBP/Foundations/ScoreCountCorrespondence.lean": "7514d6e1429f9de410a9c91f477f2a6da719f58f02a3a43a502c41c415b8bd6e",
+    "FFBBP/Foundations/SharedAbsoluteDistance.lean": "c0ab2ee0c9cd024094fb8b0b962fdbfdff345066bb7d77d9b977c438900ce7f7",
+    "FFBBP/Foundations/SignedMidpoint.lean": "7ae5ab277368f39534be1d6fd0d0427285b3ed041f84f88196e8b6cfabdb77f6",
+    "FFBBP/Foundations/SignedScalarIntervals.lean": "1177493a8ec33dad31a4a6c208d6a254b52095302aeb0de8354b80c356413a51",
+    "FFBBP/Foundations/StatisticalLimits.lean": "461f379f9fac3d50b771f85ce18a6fa5b1eb8816133560459fe365baa5c1e12e",
+    "FFBBP/Foundations/StrictIntArithmetic.lean": "34da6a3fdedcc87d3aea95710a5971065baa40344b8e18e378071565a350bd19",
+    "FFBBP/Foundations/Structural.lean": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43",
+    "FFBBP/Foundations/TwoLawAbsoluteDistance.lean": "278ee797049b95832a8217838d7b26f35c3d23df2a4baa8c4f5d8a3ab793ade6",
+    "FFBBP/Foundations/VariationProperties.lean": "f5320ba04ad54bfb9c19fbb31cbc8fa4ab6d6bbe0c2863527d127a1adff2e63b",
+    "FFBBP/Foundations/WordVariation.lean": "5f7ab419cff5e31b4357e2df30c40ac856128360f12f16830d1a6eea234148b6",
+    "FFBBPDev58/Extensions.lean": "c12c251622c84254dd582722edc6b9821330bf3bb5aea896f599dde5f5089717",
+    "FFBBPDev58/Partition.lean": "dd9ab7bdc8acd786d8ec5b7836f4d62142b57d528662a6d51e96e7dde50c73ac",
+    "FFBBPDev58/Transport.lean": "5ddbd0fad39860fc4eb25e2528cc0ce7a3372dbdbb1ac275b010c92e5596e602"
+  },
+  "candidate_source_map_sha256": "8842a849609552e2a305940129cac36dbfd2217227d9f8c1d06475dd9090311b",
+  "compiled_modules": [
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteLaw.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "ce584a3da24c4f8994c216b0c44b1413d60d58469a8626f17c2a0f2c47856f84"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteProbability.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "fa3436cacd9994900beb2052b491d6676c63902dc008db2a5f00e01e0b9b4256"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/Structural.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "30d0642b56a90a27b6fa008864b2bf0c61f88a105c224f3ccc131ea1464a6a43"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteArithmetic.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "29379f6cc3e7827afac7aff7df3fb6b6e56993f7de99d8083f0e22049f52a9f5"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteTwoWeightNormalization.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "fcd65b230d1eea37bc34071509b7973684b68aa682ff80a8439540e588cee13e"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/StatisticalLimits.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "461f379f9fac3d50b771f85ce18a6fa5b1eb8816133560459fe365baa5c1e12e"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/PrefixLaws.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "aa06c67eac0bc87b0666cb24285b5ff981b855753414d0b6146e58f04f87678f"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/StrictIntArithmetic.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "34da6a3fdedcc87d3aea95710a5971065baa40344b8e18e378071565a350bd19"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/SamplingArithmetic.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "94ef703f84e9b25d8d40856c27aac7041a311d21687000521a92cd6db438816f"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteEventBounds.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "72eadd1ea728d8aadf723b0240b4b7fd70377f1ccd0c637f66ac84cc5f9d75b8"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteProducts.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "3f861efdd12feda9bd9b55010271db8cac53833f57e7d661b097d82bbbbab31c"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBPDev58/Partition.lean",
+      "output_sha256": "1a466f73779feaf3ab6474b064ff9fbf3a9af1d6e4dee76c08eebe7d299ebb9a",
+      "source_sha256": "dd9ab7bdc8acd786d8ec5b7836f4d62142b57d528662a6d51e96e7dde50c73ac"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/SignedScalarIntervals.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "1177493a8ec33dad31a4a6c208d6a254b52095302aeb0de8354b80c356413a51"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteConditioning.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "b51960109e9f9ae33f45e82b9ea3aa5b12a538b50302bc8206f8f6c6c8b99b94"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/SignedMidpoint.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "7ae5ab277368f39534be1d6fd0d0427285b3ed041f84f88196e8b6cfabdb77f6"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteMoments.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "5fd16c6f65bd9f44c906d549f9ddbe47e471fd13cefc2fb2376c1c9e1ba0472c"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ObservationEvidence.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "ffdfad03cfddb261d0b94be7dc1030ffa5babb37b2df8abdbf1fa01a08cb98d3"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ConditionalGroups.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "d1c9e29b93469023ff62d87fa7aaa556ea513c4733122e81fde73dcbaa1a9874"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteConfidenceDiameter.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "06919b1de51b842297151241cd90b4ddc6681004ecb1af63e063bb277b4a1960"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/SamplingMoments.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "5ba1e9ada074aa5516cc9aab0f459119c2d41b60abca44264e73730b60dc5dbd"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteMidpointSharpness.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "8b520e8b9917f2cf6cf5b2eb0775435f73f3b12e9209c68556e1c5582c0c11ed"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FixedEventCounterexamples.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "1b3ae90dcb8abbd968536f506f41c77b1a905d9b740182ca1f9c89ea6b30f5f9"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteSquaredDistance.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "de59377bea98e028faa58e4173878c39c8f9f55bee02e864f8f09a894b9c88b4"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/SharedAbsoluteDistance.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "c0ab2ee0c9cd024094fb8b0b962fdbfdff345066bb7d77d9b977c438900ce7f7"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ConditionalScales.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "3427138255f03f4534013e029321337d791b5e30c9e6bdcb1023bf81c0ef79c9"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ConditionalMoments.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "f9d6009b51940a09403cd5486955df04f64b95d4b5750fbd6e5f7cf3a5a9de77"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ConditionalHistory.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "41234cec87188a7cbd0947d8c0481a0b541e4298d10bbea905824a255ea753fd"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteSupport.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "94c1eee4aa0e62abf4a20da88308e09b0512bec33016c01bde28cdaf77c12d93"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteVariation.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "bea0f745d18b8e24866fc0b50c390e8003f7eb679faf231accaeb7b43d373f84"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/VariationProperties.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "f5320ba04ad54bfb9c19fbb31cbc8fa4ab6d6bbe0c2863527d127a1adff2e63b"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteChannels.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "f3a7dba3dbe6729bb1ede6047ebd7f48b99c476571329d6e4bf81ec471f4146d"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ProductVariation.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "4e56e526d3dd342d4b34e538adb788897671670e3660cbc996626d54143c3fc9"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/TwoLawAbsoluteDistance.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "278ee797049b95832a8217838d7b26f35c3d23df2a4baa8c4f5d8a3ab793ade6"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/WordVariation.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "5f7ab419cff5e31b4357e2df30c40ac856128360f12f16830d1a6eea234148b6"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/BernoulliVariation.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "2dc7ed3d9e52c14882ac0475112d80bfdc9f7f86dfc68b2a24373db5ea469684"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/DoubledGridSquaredDistance.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "3bbb3e01ac21d2a45cd997601a2a7bf111a180bb386431d9705ae3e3560620c5"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FixedProbabilityExamples.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "2457bafccfb15f8c3fd0e987497af0a605fc2b7a225904f0632a17c7946daac3"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteRareOutlier.lean",
+      "output_sha256": "c271e8c96aa463ba2ac5e08d4e1f74844fe3beefc10079bb067c7a0a4133c488",
+      "source_sha256": "2b71c52b233741f4f89eec271ba63d6f49c9058ba0e8653ffe95c77270bf0ab4"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ChannelVariation.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "7927e3ea69b0c144a683be1a6ab94b72ca52c190316abb473a33fa55d1a01cf2"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FixedParityExamples.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "be209c1ad00a3a4b50b3fc660ffeaa9bc9c9b30ef3155064d08125e7926cebc4"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBPDev58/Extensions.lean",
+      "output_sha256": "f914993921b8aa1dfad21990d7a7c5d7c8f2308b60ec85aa2dbdc11c5b7a5d8b",
+      "source_sha256": "c12c251622c84254dd582722edc6b9821330bf3bb5aea896f599dde5f5089717"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteDecisionLaws.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "18b0f5a532f1179d4211f9ecacbff91c498dffaec1b0e24dce4fd4ef9e5948f6"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/IndexedCountLaws.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "a0169275c34eb6f4f7af5d14f72c8b7a500fda1f9878e400686f28639f3f64bb"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FixedMetricConditioningExamples.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "4dfded384fa86d959b5bf16b707ff13cf6cbd1d08b7bf348ecdcb29481bf291b"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBPDev58/Transport.lean",
+      "output_sha256": "8f6d575dd285bb9293163178b3839fa89e94ba1657a996939ebfa60743d8afe5",
+      "source_sha256": "5ddbd0fad39860fc4eb25e2528cc0ce7a3372dbdbb1ac275b010c92e5596e602"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/BinaryDecisionBounds.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "fac852760073a787585f7299557c5f81316c73074f8a4b5bc3ec473caf69041a"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/CountChannelBridge.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "8a9f4cc7f3eaaa2190a0a6ccb822505f51ffbb1adfa3c4aca0bd72785ef47fe8"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FixedBivariateExamples.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "5214a6c5b03eaa50a9d32dc5be10736d16ae17923ad04f7cce39ce254ac42529"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/CommonReferenceBounds.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "6a908262e2cdafa77a2cba81ce58c2216e4e9148998d3bfee07f818abb02bf3f"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FixedSignedCovarianceExamples.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "19a54df35b465205f883ea3145a67b5626e6439954221341481d1817ae3ece61"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ScoreCountArithmetic.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "b622b904535ba201070d3d2cb40eeb761c6f64dc6fa75e351384db03df985766"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/ScoreCountCorrespondence.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "7514d6e1429f9de410a9c91f477f2a6da719f58f02a3a43a502c41c415b8bd6e"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP/Foundations/FiniteDecisionExamples.lean",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "8abc7d660511a9a166f18a9456fa899fed6da721288b54360edc66917afde6ba"
+    },
+    {
+      "exit_code": 0,
+      "module": "FFBBP.lean",
+      "output_sha256": "8fc3f7bf17722ee7963a7338e017b361a31a1f9a045bdae3890b2ad612b6e6d1",
+      "source_sha256": "c1c590cfee03bf718e03ad3617800d00008058ed3e804b60c33e8c9e9780f269"
+    }
+  ],
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "continuous_model_certified": false,
+  "dependency_changes": [
+    {
+      "added": [],
+      "name": "FFBBP.SamplingArithmetic.empiricalMeanCollect",
+      "removed": [
+        "Eq.symm",
+        "Eq.trans",
+        "FFBBP.FiniteLaw.Arithmetic.repairMulAssoc"
+      ]
+    },
+    {
+      "added": [],
+      "name": "FFBBP.SamplingArithmetic.empiricalVarianceCollect",
+      "removed": [
+        "Eq.symm",
+        "Eq.trans"
+      ]
+    },
+    {
+      "added": [],
+      "name": "FFBBP.SamplingArithmetic.empiricalVarianceRegroup",
+      "removed": [
+        "Eq.trans"
+      ]
+    },
+    {
+      "added": [
+        "FFBBP.FiniteLaw.Arithmetic.mulCongr",
+        "FFBBP.FiniteLaw.Arithmetic.mulFour",
+        "FFBBP.FiniteLaw.Arithmetic.repairAddCongr",
+        "Nat.mul_one"
+      ],
+      "name": "FFBBP.SamplingArithmetic.fairVarianceCross",
+      "removed": [
+        "FFBBP.FiniteLaw.Arithmetic.addMul",
+        "FFBBP.FiniteLaw.Arithmetic.mulSwap",
+        "Nat.add_assoc",
+        "rfl"
+      ]
+    },
+    {
+      "added": [
+        "FFBBP.FiniteLaw.Arithmetic.repairAddCongr"
+      ],
+      "name": "FFBBP.SamplingArithmetic.firstStepCollect",
+      "removed": [
+        "FFBBP.FiniteLaw.Arithmetic.mulSwap"
+      ]
+    },
+    {
+      "added": [
+        "FFBBP.FiniteLaw.Arithmetic.repairAddCongr"
+      ],
+      "name": "FFBBP.SamplingArithmetic.firstStepExpand",
+      "removed": [
+        "Eq",
+        "Nat.mul_comm",
+        "Trans.trans",
+        "congrArg",
+        "instTransEq"
+      ]
+    },
+    {
+      "added": [
+        "FFBBP.FiniteLaw.Arithmetic.mulFour",
+        "FFBBP.FiniteLaw.Arithmetic.repairAddCongr"
+      ],
+      "name": "FFBBP.SamplingArithmetic.rawSumExpansion",
+      "removed": [
+        "Eq.symm",
+        "FFBBP.FiniteLaw.Arithmetic.mulSwap",
+        "FFBBP.FiniteLaw.Arithmetic.repairMulAssoc",
+        "Nat.add_assoc",
+        "Nat.add_comm",
+        "_private.FFBBP.Foundations.SamplingArithmetic.0.FFBBP.SamplingArithmetic.addSwap"
+      ]
+    },
+    {
+      "added": [
+        "FFBBP.FiniteLaw.Arithmetic.mulFour",
+        "FFBBP.FiniteLaw.Arithmetic.repairAddCongr",
+        "FFBBP.SamplingArithmetic.firstStepCollect"
+      ],
+      "name": "FFBBP.SamplingArithmetic.varianceStepCollect",
+      "removed": [
+        "FFBBP.FiniteLaw.Arithmetic.addMul",
+        "FFBBP.FiniteLaw.Arithmetic.mulSwap",
+        "Nat.one_mul"
+      ]
+    },
+    {
+      "added": [
+        "FFBBP.FiniteLaw.Arithmetic.mulFour",
+        "FFBBP.FiniteLaw.Arithmetic.repairAddCongr"
+      ],
+      "name": "FFBBP.SamplingArithmetic.varianceStepExpand",
+      "removed": [
+        "FFBBP.FiniteLaw.Arithmetic.mulSwap"
+      ]
+    },
+    {
+      "added": [
+        "FFBBP.FiniteLaw.Arithmetic.addFour",
+        "FFBBP.FiniteLaw.Arithmetic.mulFour",
+        "FFBBP.FiniteLaw.Arithmetic.repairAddCongr",
+        "FFBBP.SamplingArithmetic.squareSum",
+        "rfl"
+      ],
+      "name": "FFBBP.SamplingArithmetic.varianceSumExpansion",
+      "removed": [
+        "FFBBP.FiniteLaw.Arithmetic.mulSwap",
+        "FFBBP.FiniteLaw.Arithmetic.repairMulAssoc"
+      ]
+    }
+  ],
+  "edition": "FFBBP_ABSTRACT_MATH_DEV58_REVIEW_1",
+  "extra_explicit_declarations": {
+    "FFBBPDev58/Extensions.lean": 26,
+    "FFBBPDev58/Partition.lean": 24,
+    "FFBBPDev58/Transport.lean": 14
+  },
+  "extra_explicit_declarations_total": 64,
+  "extra_named_reports": {
+    "FFBBPDev58/Extensions.lean": 20,
+    "FFBBPDev58/Partition.lean": 24,
+    "FFBBPDev58/Transport.lean": 14
+  },
+  "extra_native_constants": 80,
+  "extra_native_empty_axioms": 80,
+  "independent_acceptance": false,
+  "native": true,
+  "native_constants": 2515,
+  "native_exit_code": 0,
+  "python_implementation_proved": false,
+  "release_authorized": false,
+  "sampling_public_headers": 13,
+  "sampling_replacement_bodies": [
+    "empiricalMeanCollect",
+    "empiricalVarianceCollect",
+    "empiricalVarianceRegroup",
+    "fairVarianceCross",
+    "firstStepCollect",
+    "firstStepExpand",
+    "rawSumExpansion",
+    "varianceStepCollect",
+    "varianceStepExpand",
+    "varianceSumExpansion"
+  ],
+  "sampling_replacement_sha256": "94ef703f84e9b25d8d40856c27aac7041a311d21687000521a92cd6db438816f",
+  "schema": "FFBBP_DEV58_MATHEMATICAL_EDITION_V1",
+  "status": "REVIEW_CANDIDATE",
+  "strict_baseline_commit": "5bc31d47b95be6350804ead655ca6bb9ccb3dc5f",
+  "strict_default_replaced": false,
+  "strict_empty_axioms": 2420,
+  "strict_modules": 51,
+  "strict_named_reports": 1102,
+  "strict_native_constants": 2435,
+  "strict_native_sha256": "3e26d6f9ff99f03f551ca4997c9ed6bf29ed531c42872aca9e910b1344eda937",
+  "strict_source_map_sha256": "c949916b7540ee9cc6c4fb11d32aac4ef855acda8b984f8ce9a88bb23cbc7fcd",
+  "strict_types_owners_kinds_axioms_equal": true
+}

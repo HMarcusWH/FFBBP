@@ -1,5 +1,13 @@
 # Research status
 
+## DEV58 conditional integration · 14 December 2026
+
+The [DEV58 verification record](verification/DEV58_VERIFICATION.md) binds the optional runtime partition API, current B017 adapter, renewed N21/N22/N23 witnesses, explicit native profile and assembled mathematical review edition. All 1,690 previous runtime-source paths retain their bytes; one opt-in module is added. Direct partition intervals remain exact, while a separately recorded outward dyadic relaxation keeps the finite bridge within its arithmetic budget.
+
+The [broader quadrature study](verification/DEV58_QUADRATURE.md) records 336 improvements, 40 regressions, 200 identical computed intervals and 720 ineligible comparisons. The default rule is unchanged. The [host workflow](verification/DEV58_HOST.md) retains exact failure/skip outcomes and has a separate all-eleven-pass gate. The [review edition](verification/DEV58_EDITION.md) remains outside the accepted default, and its finite transport proof does not certify the Python implementation or a continuous model.
+
+DEV58 does not recast the previous 8,028-case census as a complete new sweep. Original-owner failures, derived counterpart successes, optional-profile observations and current hosted results retain their own source bindings. All 74 independent qualification decisions remain open. Earlier sections below are dated development records.
+
 ## DEV57 current-source renewal and regression integrity
 
 [DEV57](verification/DEV57_VERIFICATION.md) generated seven new finite numerical witnesses and separately recomputed their arithmetic checks. All 175 unchanged test bodies passed on the derived witness tree. All 50 previously intercepted expected-error cases reached their predeclared intended rejection reason; all 35 original common-owner refusals have separately passing renewed counterparts. These results add zero passes to the unchanged historical campaign. N23 retains its historical N21/N22 premises.

@@ -1,0 +1,154 @@
+name: DEV58 host observations and qualification
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Preserve one active run per PR without the obsolete always() aggregation group.
+  group: dev58-host-v2-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  uid-and-namespaces:
+    name: Record ten unchanged host tests on Ubuntu 22.04
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - name: Install pinned public research dependencies in a dedicated environment
+        run: |
+          set -euo pipefail
+          umask 022
+          host_env=/opt/ffbbp-dev58-host-env
+          test ! -e "$host_env"
+          test ! -L "$host_env"
+          sudo -n install -d -m 0755 -o "$(id -u)" -g "$(id -g)" "$host_env"
+          python -m venv --copies "$host_env"
+          "$host_env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+          "$host_env/bin/python" -m pip check
+          # Freeze only the dedicated public dependency environment.
+          # Do not change access to runner home, workspace, test data or host policy.
+          sudo -n chown -R root:root "$host_env"
+          sudo -n chmod -R go-w "$host_env"
+      - name: Preflight the public interpreter as the intended worker identity
+        run: |
+          set -euo pipefail
+          cd /
+          sudo -n -u '#65534' -g '#65534' -- /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B - <<'PY'
+          import os
+          import sys
+          import numpy
+          import scipy
+          import pytest
+
+          prefix = "/opt/ffbbp-dev58-host-env"
+          if (os.geteuid(), os.getegid()) != (65534, 65534):
+              raise SystemExit("unexpected preflight identity")
+          if sys.prefix != prefix or sys.version_info[:3] != (3, 12, 16):
+              raise SystemExit("unexpected public interpreter")
+          for path in (prefix, sys.executable, os.path.dirname(sys.executable)):
+              if os.access(path, os.W_OK):
+                  raise SystemExit("worker can modify the public interpreter environment")
+          print("PASS_INTERPRETER_PREFLIGHT: public Python and required libraries are usable")
+          PY
+      - name: Execute the original tests and preserve every disposition
+        # A complete observation ledger can contain failures or skips. This
+        # step does not claim qualification; the final job enforces all passes.
+        # Default AppArmor, namespace and cgroup policies remain untouched.
+        run: |
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            ImageOS="${ImageOS:-}" ImageVersion="${ImageVersion:-}" \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B \
+            verification/diagnostics/dev58_host.py --measure public \
+            --out "$RUNNER_TEMP/dev58-host-public"
+      - name: Make public evidence readable by the artifact uploader
+        if: always()
+        run: |
+          if sudo -n test -d "$RUNNER_TEMP/dev58-host-public"; then
+            sudo -n chown -R -- "$(id -u):$(id -g)" "$RUNNER_TEMP/dev58-host-public"
+          fi
+      - name: Preserve complete public-source host evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev58-host-public
+          path: ${{ runner.temp }}/dev58-host-public
+          if-no-files-found: error
+          retention-days: 30
+
+  cgroup-refusal:
+    name: Record the original negative cgroup-admission test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Ordinary container isolation: no privileged option, extra capabilities,
+    # cgroup delegation, bind remount, policy override or positive admission.
+    container: python:3.12.16-trixie
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install pinned public research dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/dev58-cgroup-env"
+          "$RUNNER_TEMP/dev58-cgroup-env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+          "$RUNNER_TEMP/dev58-cgroup-env/bin/python" -m pip check
+      - name: Execute unchanged negative admission assertion
+        run: |
+          "$RUNNER_TEMP/dev58-cgroup-env/bin/python" -I -B \
+            verification/diagnostics/dev58_host.py --measure legacy \
+            --out "$RUNNER_TEMP/dev58-host-legacy"
+      - name: Preserve the raw cgroup-refusal evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev58-host-legacy
+          path: ${{ runner.temp }}/dev58-host-legacy
+          if-no-files-found: error
+          retention-days: 30
+
+  evidence-and-qualification:
+    name: Require all eleven host identities to pass
+    # Inspect ordinary nonpasses, but stop when this whole run is cancelled.
+    if: ${{ !cancelled() }}
+    needs: [uid-and-namespaces, cgroup-refusal]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: dev58-host-*
+          path: ${{ runner.temp }}/dev58-host-records
+      - name: Verify raw evidence completeness without promoting nonpasses
+        run: |
+          python3 -I -B verification/diagnostics/dev58_host.py --check-reports \
+            "$RUNNER_TEMP/dev58-host-records/dev58-host-public/report.json" \
+            "$RUNNER_TEMP/dev58-host-records/dev58-host-legacy/report.json" \
+            > "$RUNNER_TEMP/dev58-host-records/reconciliation.json"
+          cat "$RUNNER_TEMP/dev58-host-records/reconciliation.json"
+      - name: Enforce every selected test passed
+        run: |
+          python3 -I -B verification/diagnostics/dev58_host.py --require-all-passed --check-reports \
+            "$RUNNER_TEMP/dev58-host-records/dev58-host-public/report.json" \
+            "$RUNNER_TEMP/dev58-host-records/dev58-host-legacy/report.json"
+      - name: Preserve the reconciled host result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev58-host-reconciliation
+          path: ${{ runner.temp }}/dev58-host-records/reconciliation.json
+          if-no-files-found: error
+          retention-days: 30

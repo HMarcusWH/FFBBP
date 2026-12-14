@@ -1,0 +1,321 @@
+{
+  "comparison": "disjoint absolute-error intervals; overlap is unresolved, never forced into a win",
+  "continuous_partition_cells": 4,
+  "default_rule_admission": false,
+  "domain": "independent integer-Beta priors, positive polynomial likelihood, half-cell indicator events",
+  "eligibility": "certified node bracket strictly contained in its distinct half",
+  "events": [
+    "x_upper",
+    "y_upper",
+    "both_upper"
+  ],
+  "external_preregistration": false,
+  "likelihoods": [
+    {
+      "id": "flat",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "x_up",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          9,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "y_up",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          9,
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "x_down",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          9,
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "y_down",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          9,
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "joint_up",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          20,
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "x_quartic",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          20,
+          [
+            4,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "y_quartic",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          20,
+          [
+            0,
+            0,
+            4,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "joint_quartic_up",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          20,
+          [
+            4,
+            0,
+            4,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "joint_quartic_down",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          20,
+          [
+            0,
+            4,
+            0,
+            4
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "opposite_corners",
+      "terms": [
+        [
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          20,
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          20,
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "rare_corner",
+      "terms": [
+        [
+          "1/1000000",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1000,
+          [
+            4,
+            0,
+            4,
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "node_bisections": 48,
+  "posterior_bisections": 48,
+  "rule": "four original ideal-Q2 nodes; replace weights only when one node occupies each axis half",
+  "schema": "FFBBP_DEV58_POLYNOMIAL_SUITE_V1",
+  "shapes": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      5,
+      2
+    ]
+  ]
+}

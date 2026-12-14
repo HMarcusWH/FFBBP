@@ -1,0 +1,222 @@
+import FFBBP.Foundations.ChannelVariation
+import FFBBPDev58.Extensions
+
+/-!
+Finite, rational error transport on actual weighted laws. This module is a
+candidate edition input. It does not import Python, an upstream enclosure
+claim, or a continuous-to-atomic total-variation premise.
+-/
+
+namespace FFBBP.Dev58Transport
+
+open FiniteLaw FiniteLaw.Arithmetic FiniteVariation VariationProperties
+open FiniteChannels ChannelVariation FiniteSupport
+open ConditionalMoments (ratioByComponents)
+
+universe u v
+
+/-- Cross multiplication proves the upper endpoint of a normalized
+    two-component rectangle, including a zero event numerator. -/
+theorem rectangleUpper {a b hi lo : Nat}
+    (ha : a ≤ hi) (hb : lo ≤ b) :
+    a * (hi + lo) ≤ hi * (a + b) := by
+  rw [repairMulAdd, repairMulAdd, Nat.mul_comm a hi]
+  exact Nat.add_le_add_left
+    (Nat.le_trans (repairMulLeRight ha lo) (repairMulLeLeft hb hi)) _
+
+theorem rectangleLower {a b lo hi : Nat}
+    (ha : lo ≤ a) (hb : b ≤ hi) :
+    lo * (a + b) ≤ a * (lo + hi) := by
+  rw [repairMulAdd, repairMulAdd, Nat.mul_comm lo a]
+  exact Nat.add_le_add_left
+    (Nat.le_trans (repairMulLeRight ha b) (repairMulLeLeft hb a)) _
+
+/-- The two rectangle inequalities apply to an actual law and event.
+    The positive mixed endpoint denominators are explicit obligations. -/
+theorem eventRectangle {X : Type u} (P : Law X) (A : X → Bool)
+    (la ua lb ub : Nat)
+    (event : la ≤ eventCount P.atoms A ∧ eventCount P.atoms A ≤ ua)
+    (complement : lb ≤ eventCount P.atoms (fun x => !(A x)) ∧
+      eventCount P.atoms (fun x => !(A x)) ≤ ub)
+    (lowPositive : 0 < la + ub) (highPositive : 0 < ua + lb) :
+    RatioLE ⟨la, la + ub, lowPositive⟩ (probability P A) ∧
+    RatioLE (probability P A) ⟨ua, ua + lb, highPositive⟩ := by
+  have account := eventCountComplement P.atoms A
+  constructor
+  · change la * totalMass P.atoms ≤ eventCount P.atoms A * (la + ub)
+    rw [← account]
+    exact rectangleLower event.1 complement.2
+  · change eventCount P.atoms A * (ua + lb) ≤ ua * totalMass P.atoms
+    rw [← account]
+    exact rectangleUpper event.2 complement.1
+
+theorem ratioMulLE {a b c d : Ratio} (hab : RatioLE a b) (hcd : RatioLE c d) :
+    RatioLE (ratioMul a c) (ratioMul b d) := by
+  change (a.num * c.num) * (b.den * d.den) ≤ (b.num * d.num) * (a.den * c.den)
+  calc
+    _ = (a.num * b.den) * (c.num * d.den) := mulFour _ _ _ _
+    _ ≤ (b.num * a.den) * (d.num * c.den) :=
+      Nat.le_trans (repairMulLeRight hab _) (repairMulLeLeft hcd _)
+    _ = _ := (mulFour _ _ _ _).symm
+
+/-- Integer-scaled row error budgets are averaged using the actual
+    input weights. No maximum-row replacement is necessary. -/
+theorem weightedSumMono {X : Type u} (xs : List (X × Nat)) (f g : X → Nat)
+    (h : ∀ x, inputOccurs x xs → f x ≤ g x) :
+    weightedSum xs f ≤ weightedSum xs g := by
+  induction xs with
+  | nil => exact Nat.le_refl 0
+  | cons r rs ih =>
+    exact Nat.add_le_add (repairMulLeLeft (h r.1 (Or.inl rfl)) r.2)
+      (ih (fun x hx => h x (Or.inr hx)))
+
+/-- Link common-mass rows to the existing canonical finite channel. -/
+theorem commonCanonical {X : Type u} {Y : Type v} [DecidableEq X]
+    (Q : Law X) (K : X → Law Y) (c : Nat) (hc : 0 < c)
+    (mass : ∀ x, inputOccurs x Q.atoms → kernelMass K x = c) :
+    LawAgree (commonMassLaw Q K c hc mass) (channelLaw Q K) := by
+  let ks := support Q.atoms
+  exact commonMassAgreement Q K (scaledRow K ks) c (channelScale K ks) hc
+    (channelScalePositive K ks) mass (coveringRowMass Q K ks (ownSupportCovers Q))
+    (fun x _ => lawAgreeSymm (scaledRowAgreement K ks x))
+
+/-- Pointwise row-TV budgets imply an actual mixture-TV bound. Rows
+    have a common positive integer mass c; the budget is e(x)/c.
+    A finite rational kernel can be represented at a common denominator.
+    The theorem does not prove that a supplied external matrix is such
+    a representation. Duplicate labels and zero input weights are legal. -/
+theorem kernelPerturbation {X : Type u} {Y : Type v}
+    [DecidableEq X] [DecidableEq Y]
+    (Q : Law X) (K R : X → Law Y) (c : Nat) (hc : 0 < c) (e : X → Nat)
+    (kmass : ∀ x, inputOccurs x Q.atoms → kernelMass K x = c)
+    (rmass : ∀ x, inputOccurs x Q.atoms → kernelMass R x = c)
+    (rows : ∀ x, inputOccurs x Q.atoms →
+      RatioLE (totalVariation (K x) (R x)) ⟨e x, c, hc⟩) :
+    RatioLE (totalVariation (channelLaw Q K) (channelLaw Q R))
+      (scaledExpectation Q e c hc) := by
+  let PK := commonMassLaw Q K c hc kmass
+  let PR := commonMassLaw Q R c hc rmass
+  have localBound : ∀ E : Y → Bool, ∀ x, inputOccurs x Q.atoms →
+      eventCount (K x).atoms E ≤ eventCount (R x).atoms E + e x := by
+    intro E x hx
+    have h := ratioLeTrans (eventUpper (K x) (R x) E)
+      (ratioAddLE (ratioLeRefl _) (rows x hx))
+    have hk : RatioEq (probability (K x) E) ⟨eventCount (K x).atoms E, c, hc⟩ :=
+      ratioByComponents _ _ rfl (kmass x hx)
+    have hr : RatioEq (probability (R x) E) ⟨eventCount (R x).atoms E, c, hc⟩ :=
+      ratioByComponents _ _ rfl (rmass x hx)
+    have sum := ratioEqTrans (ratioAddCongr hr (ratioEqRefl ⟨e x, c, hc⟩))
+      (ratioAddCommon (eventCount (R x).atoms E) (e x) c hc)
+    exact cancelMulRight hc ((ratioLeCongr hk sum).mp h)
+  have bound : RatioLE (totalVariation PK PR) (scaledExpectation Q e c hc) := by
+    apply variationLeast PK PR
+    intro E
+    let f := fun x => eventCount (K x).atoms E
+    let g := fun x => eventCount (R x).atoms E
+    let d := totalMass Q.atoms * c
+    have hd : 0 < d := Nat.mul_pos Q.positive hc
+    have hb : weightedSum Q.atoms f ≤ weightedSum Q.atoms g + weightedSum Q.atoms e :=
+      Nat.le_trans (weightedSumMono Q.atoms f (fun x => g x + e x) (localBound E))
+        (Nat.le_of_eq (weightedSumAdd Q.atoms g e))
+    have sum := ratioAddCommon (weightedSum Q.atoms g) (weightedSum Q.atoms e) d hd
+    have he := ratioEqTrans
+      (ratioAddCongr (commonMassEvent Q R c hc rmass E) (ratioEqRefl (scaledExpectation Q e c hc))) sum
+    exact (ratioLeCongr (commonMassEvent Q K c hc kmass E) he).mpr
+      (repairMulLeRight hb d)
+  exact (ratioLeCongr
+    (variationCongr PK PR (channelLaw Q K) (channelLaw Q R)
+      (commonCanonical Q K c hc kmass) (commonCanonical Q R c hc rmass))
+    (ratioEqRefl _)).mp bound
+
+/-- A conservative transition transport bound with contraction one.
+    DEV54's sharper Dobrushin coefficient is a separate proof obligation. -/
+theorem kernelTransport {X : Type u} [DecidableEq X]
+    (P Q : Law X) (K R : X → Law X) (d : Ratio)
+    (prior : RatioLE (totalVariation P Q) d)
+    (c : Nat) (hc : 0 < c) (e : X → Nat)
+    (kmass : ∀ x, inputOccurs x Q.atoms → kernelMass K x = c)
+    (rmass : ∀ x, inputOccurs x Q.atoms → kernelMass R x = c)
+    (rows : ∀ x, inputOccurs x Q.atoms →
+      RatioLE (totalVariation (K x) (R x)) ⟨e x, c, hc⟩) :
+    RatioLE (totalVariation (channelLaw P K) (channelLaw Q R))
+      (ratioAdd d (scaledExpectation Q e c hc)) :=
+  ratioLeTrans (variationTriangle (channelLaw P K) (channelLaw Q K) (channelLaw Q R))
+    (ratioAddLE (ratioLeTrans (channelVariationBound P Q K) prior)
+      (kernelPerturbation Q K R c hc e kmass rmass rows))
+
+/-- The target remains fixed while only the approximation is pruned. -/
+theorem pruneTransport {X : Type u} [DecidableEq X]
+    (P Q : Law X) (B : X → Bool) (hb : 0 < eventCount Q.atoms B) (d : Ratio)
+    (prior : RatioLE (totalVariation P Q) d) :
+    RatioLE (totalVariation P (condition Q B hb))
+      (ratioAdd d (probability Q (fun x => !(B x)))) :=
+  ratioLeTrans (variationTriangle P Q (condition Q B hb))
+    (ratioAddLE prior (Nat.le_of_eq (Extensions.discardCost Q B hb)))
+
+/-- Reporting event intervals in subtraction-free form: both errors
+    are bounded by the same budget, including at the endpoints 0 and 1. -/
+theorem eventTransport {X : Type u} [DecidableEq X]
+    (P Q : Law X) (d : Ratio) (prior : RatioLE (totalVariation P Q) d) (A : X → Bool) :
+    RatioLE (probability P A) (ratioAdd (probability Q A) d) ∧
+    RatioLE (probability Q A) (ratioAdd (probability P A) d) :=
+  ⟨ratioLeTrans (eventUpper P Q A) (ratioAddLE (ratioLeRefl _) prior),
+    ratioLeTrans (eventLower P Q A) (ratioAddLE (ratioLeRefl _) prior)⟩
+
+def iterate {X : Type u} [DecidableEq X] (P : Law X) (K : Nat → X → Law X) : Nat → Law X
+  | 0 => P
+  | n + 1 => channelLaw (iterate P K n) (K n)
+
+def budget (d : Ratio) (e : Nat → Ratio) : Nat → Ratio
+  | 0 => d
+  | n + 1 => ratioAdd (budget d e n) (e n)
+
+/-- A finite sequence of actual stochastic channels. The per-step
+    perturbation concerns the current approximate marginal Q_n.
+    This proves all finite horizons; it is not a path-law TV theorem. -/
+theorem historyTransport {X : Type u} [DecidableEq X]
+    (P Q : Law X) (K R : Nat → X → Law X) (d : Ratio) (e : Nat → Ratio)
+    (prior : RatioLE (totalVariation P Q) d)
+    (step : ∀ n, RatioLE
+      (totalVariation (channelLaw (iterate Q R n) (K n))
+        (channelLaw (iterate Q R n) (R n))) (e n)) :
+    ∀ n, RatioLE (totalVariation (iterate P K n) (iterate Q R n)) (budget d e n) := by
+  intro n
+  induction n with
+  | zero => exact prior
+  | succ n ih =>
+    exact ratioLeTrans (variationTriangle
+      (channelLaw (iterate P K n) (K n))
+      (channelLaw (iterate Q R n) (K n))
+      (channelLaw (iterate Q R n) (R n)))
+      (ratioAddLE (ratioLeTrans (channelVariationBound (iterate P K n) (iterate Q R n) (K n)) ih)
+        (step n))
+
+theorem historyEvents {X : Type u} [DecidableEq X]
+    (P Q : Law X) (K R : Nat → X → Law X) (d : Ratio) (e : Nat → Ratio)
+    (prior : RatioLE (totalVariation P Q) d)
+    (step : ∀ n, RatioLE
+      (totalVariation (channelLaw (iterate Q R n) (K n))
+        (channelLaw (iterate Q R n) (R n))) (e n))
+    (n : Nat) (A : X → Bool) :
+    RatioLE (probability (iterate P K n) A)
+      (ratioAdd (probability (iterate Q R n) A) (budget d e n)) ∧
+    RatioLE (probability (iterate Q R n) A)
+      (ratioAdd (probability (iterate P K n) A) (budget d e n)) :=
+  eventTransport _ _ _ (historyTransport P Q K R d e prior step n) A
+
+end FFBBP.Dev58Transport
+
+#print axioms FFBBP.Dev58Transport.rectangleUpper
+#print axioms FFBBP.Dev58Transport.rectangleLower
+#print axioms FFBBP.Dev58Transport.eventRectangle
+#print axioms FFBBP.Dev58Transport.ratioMulLE
+#print axioms FFBBP.Dev58Transport.weightedSumMono
+#print axioms FFBBP.Dev58Transport.commonCanonical
+#print axioms FFBBP.Dev58Transport.kernelPerturbation
+#print axioms FFBBP.Dev58Transport.kernelTransport
+#print axioms FFBBP.Dev58Transport.pruneTransport
+#print axioms FFBBP.Dev58Transport.eventTransport
+#print axioms FFBBP.Dev58Transport.iterate
+#print axioms FFBBP.Dev58Transport.budget
+#print axioms FFBBP.Dev58Transport.historyTransport
+#print axioms FFBBP.Dev58Transport.historyEvents
