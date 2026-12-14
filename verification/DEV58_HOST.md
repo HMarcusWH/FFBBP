@@ -75,7 +75,17 @@ The ten public cases use an explicit **`ubuntu-22.04` standard VM** and a root
 test coordinator launched with the runner's ordinary passwordless `sudo`.
 The existing worker itself drops to UID/GID 65534. Python 3.12.16 and the existing
 `runtime/requirements-replay.txt` dependency versions are installed in a new
-environment. The host's image version, kernel, effective UID/GID, capability
+environment. The coordinator uses a dedicated root-owned public dependency environment under
+`/opt/ffbbp-dev58-host-env`, rather than the runner's private temporary
+directory. Its pinned interpreter and libraries are installed before testing,
+then the environment is made non-writable by the worker. A clean-environment
+preflight runs as UID/GID 65534, imports the required libraries and checks that
+the interpreter is not writable by that identity. Failure stops qualification;
+it is not a host-test pass. The original host tests and isolation policy are
+unchanged. No permission is granted on the runner home, test secrets, journals
+or private fixtures.
+
+The host's image version, kernel, effective UID/GID, capability
 mask, no-new-privileges/seccomp state, namespace policy values, cgroup mounts
 and required package versions are recorded.
 

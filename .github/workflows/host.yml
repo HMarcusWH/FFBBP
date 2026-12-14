@@ -25,11 +25,43 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12.16'
-      - name: Install pinned public research dependencies
+      - name: Install pinned public research dependencies in a dedicated environment
         run: |
-          python -m venv "$RUNNER_TEMP/dev58-host-env"
-          "$RUNNER_TEMP/dev58-host-env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
-          "$RUNNER_TEMP/dev58-host-env/bin/python" -m pip check
+          set -euo pipefail
+          umask 022
+          host_env=/opt/ffbbp-dev58-host-env
+          test ! -e "$host_env"
+          test ! -L "$host_env"
+          sudo -n install -d -m 0755 -o "$(id -u)" -g "$(id -g)" "$host_env"
+          python -m venv --copies "$host_env"
+          "$host_env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+          "$host_env/bin/python" -m pip check
+          # Freeze only the dedicated public dependency environment.
+          # Do not change access to runner home, workspace, test data or host policy.
+          sudo -n chown -R root:root "$host_env"
+          sudo -n chmod -R go-w "$host_env"
+      - name: Preflight the public interpreter as the intended worker identity
+        run: |
+          set -euo pipefail
+          cd /
+          sudo -n -u '#65534' -g '#65534' -- /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B - <<'PY'
+          import os
+          import sys
+          import numpy
+          import scipy
+          import pytest
+
+          prefix = "/opt/ffbbp-dev58-host-env"
+          if (os.geteuid(), os.getegid()) != (65534, 65534):
+              raise SystemExit("unexpected preflight identity")
+          if sys.prefix != prefix or sys.version_info[:3] != (3, 12, 16):
+              raise SystemExit("unexpected public interpreter")
+          for path in (prefix, sys.executable, os.path.dirname(sys.executable)):
+              if os.access(path, os.W_OK):
+                  raise SystemExit("worker can modify the public interpreter environment")
+          print("PASS_INTERPRETER_PREFLIGHT: public Python and required libraries are usable")
+          PY
       - name: Execute the original tests and preserve every disposition
         # A complete observation ledger can contain failures or skips. This
         # step does not claim qualification; the final job enforces all passes.
@@ -37,7 +69,7 @@ jobs:
         run: |
           sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
             ImageOS="${ImageOS:-}" ImageVersion="${ImageVersion:-}" \
-            "$RUNNER_TEMP/dev58-host-env/bin/python" -I -B \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B \
             verification/diagnostics/dev58_host.py --measure public \
             --out "$RUNNER_TEMP/dev58-host-public"
       - name: Make public evidence readable by the artifact uploader

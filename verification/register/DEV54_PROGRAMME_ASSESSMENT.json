@@ -110,7 +110,7 @@
     {
       "description": "Current architecture and all 74 requirements are separated from dated results and independent acceptance.",
       "evidence_sha256": {
-        "docs/CURRENT_ARCHITECTURE.md": "06b1068af363f41402fada38d441a310762d6e3a3b1784417814c57aab22a4ed",
+        "docs/CURRENT_ARCHITECTURE.md": "3d2ae4adb84d5ed823b72fa45240a7df426ff8e72ab2398003ac2e411e3a76c2",
         "verification/DEV54_PLAN.md": "9c219e95814dc91bd4ccbaf93083b711eadef0723f3e0c4cd2129c8938114dad",
         "verification/DEV54_VERIFICATION.md": "f80d1cc860b50c7edf40068f0dc46a64aa5c55779a0320927d7caf54596afb98"
       },
