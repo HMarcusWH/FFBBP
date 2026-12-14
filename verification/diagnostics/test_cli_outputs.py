@@ -74,13 +74,15 @@ class CliOutputs(unittest.TestCase):
             with chdir(target):
                 summary = self.invoke(*args, *FINITE, out=".")
                 self.assertEqual(summary["output"], ".")
-                self.assertEqual(Path.cwd(), target.resolve())
+                self.assertTrue(Path.cwd().samefile(target))
                 self.assertTrue(os.path.samestat(before, Path(".").stat()))
                 saved = snapshot(Path("."))
                 self.assertEqual(set(saved), RESULTS | {"checkpoint.json"} |
                                  (INPUTS if target == demo else set()))
                 self.invoke(*args, *FINITE, out=".", refuse=True)
                 self.assertEqual(snapshot(Path(".")), saved)
+                self.assertTrue(Path.cwd().samefile(target))
+                self.assertTrue(os.path.samestat(before, Path(".").stat()))
         for name in ("posterior.json", "decision.json", "checkpoint.json"):
             self.assertEqual((demo / name).read_bytes(), (replay / name).read_bytes())
         self.assertEqual(set(self.work.iterdir()), {demo, replay})
@@ -88,6 +90,7 @@ class CliOutputs(unittest.TestCase):
     def test_absolute_cwd_publication_preserves_competing_file_and_rolls_back(self):
         target = self.work / "working"
         target.mkdir()
+        before = target.stat()
         link = os.link
         calls = []
 
@@ -100,10 +103,22 @@ class CliOutputs(unittest.TestCase):
 
         with chdir(target), patch.object(os, "link", conflict_at_commit):
             self.invoke(*DEMO, *FINITE, out=target, refuse=True)
-            self.assertEqual(Path.cwd(), target.resolve())
+            self.assertTrue(Path.cwd().samefile(target))
+            self.assertTrue(os.path.samestat(before, Path(".").stat()))
             self.assertEqual(snapshot(Path(".")), {"run.json": b"claimed"})
         self.assertEqual((calls[0], calls[-1]), ("posterior.json", "run.json"))
         self.assertEqual(list(self.work.iterdir()), [target])
+
+    def test_directory_identity_accepts_alias_but_not_different_directory(self):
+        target, other = self.work / "working", self.work / "different"
+        target.mkdir()
+        other.mkdir()
+        alias = target / ".." / target.name
+        self.assertNotEqual(alias, target)
+        with chdir(target):
+            self.assertTrue(Path.cwd().samefile(alias))
+            self.assertFalse(Path.cwd().samefile(other))
+            self.assertFalse(os.path.samestat(target.stat(), other.stat()))
 
     def test_symlink_to_an_empty_working_directory_is_refused(self):
         target, alias = self.work / "working", self.work / "alias"
