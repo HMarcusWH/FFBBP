@@ -1,5 +1,11 @@
 # Changelog
 
+## DEV62 paper and reader guides · 15 December 2026
+
+- Added the [preprint](paper/FFBBP_2_0_MASTER_PAPER.pdf), a [section guide](paper/README.md) and [offline tools](paper/exhibits/README.md) for all 14 tables and five plots. The software version is unchanged.
+- Added a [tutorial on changing an observation](docs/OWN_DATA.md) and executable checks of the printed examples, including a fresh install with the package index disabled.
+- Clarified when observation absence is informative, how a likelihood rescaling affects evidence and which history bounds require an exact retained conditional distribution.
+
 ## DEV62-rc.1 · Research candidate · Unreleased
 
 - Added a tested installation path, two-sensor example, API exercises, model-selection guide and replay instructions.

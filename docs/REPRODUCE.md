@@ -1,10 +1,31 @@
 # Reproduce an FFBBP result
 
-Choose the comparison before running it. Installing a wheel tests delivery. Reconstructing a finite posterior checks an algorithm on a specified law. Recomputing a benchmark table checks the reduction of recorded results. A fresh timing run is another experiment.
+Choose the result you want to check. Each route below answers a different question. Start in the repository root and keep generated files in a new directory outside the checkout.
+
+| My goal | Start here | Evidence to compare |
+|---|---|---|
+| Run the software | [Install](INSTALL.md), [run the demo](QUICKSTART.md) and [vary a report](OWN_DATA.md) | The four run files, the conditioning event and the numerical status |
+| Check a table or plot | [Reconstruct the paper exhibits](#reconstruct-the-paper-exhibits) | Underlying numbers, units, edition and display rounding |
+| Check a result from the installed API | [Reference environment](#reference-environment) and [installed behavior](#installed-behavior) | Exact test selections and numerical tolerances |
+| Investigate a scientific claim | [Claims](../verification/dev62/CLAIMS.md), [recorded evidence](#review-evidence-and-limits) and [mathematical checks](#review-mathematical-evidence) | Assumptions, code, tests, proof statements and remaining limits |
+| Run a fresh benchmark | [Measurement protocol](../verification/dev60/performance/README.md) | Workload, hardware, raw outputs, timeouts and scored pairs |
+
+## Reconstruct the paper exhibits
+
+Find the identifier in the [paper companion](../paper/README.md), then use the [exhibit guide](../paper/exhibits/README.md) to locate its inputs. These commands use the Python standard library. The first checks the recorded results. The second writes the reconstructed display data into a new directory.
+
+```bash
+python -I -B paper/exhibits/reproduce.py --check
+saved=$(mktemp -d)
+python -I -B paper/exhibits/reproduce.py --out "$saved/exhibits"
+printf 'Display data in %s\n' "$saved/exhibits"
+```
+
+This procedure reuses the recorded observations. A new measurement needs its own run identifier and host description. See the [results index](../verification/dev62/results/README.md) for the repeated comparisons and their limitations.
 
 ## Reference environment
 
-Use the [root installation](INSTALL.md) and a full Git checkout for historical review. Start each command block at the repository root. Keep output directories outside Git and use fresh destinations. The following settings reproduce the [DEV61 numerical profile](../.github/workflows/dev61.yml) on Linux x86-64 with CPython 3.12.16 and a Haswell-compatible CPU. Record differing hardware and library settings as a separate profile.
+Activate the [root installation](INSTALL.md). Use a full Git checkout for historical review. Keep the same Bash session for the remaining commands. The following settings reproduce the [DEV61 numerical profile](../.github/workflows/dev61.yml) on Linux x86-64 with CPython 3.12.16 and a Haswell-compatible CPU. Record differing hardware and library settings as a separate profile.
 
 ```bash
 set -euo pipefail
@@ -29,15 +50,28 @@ Keep `FFBBP_DEV61_SOURCE` unset for the first two runtime test modules. The boun
 ```bash
 unset FFBBP_DEV61_SOURCE
 python -I -B docs/examples/verify.py -v
+python -I -B docs/examples/check_inputs.py -v
 python -I -B verification/dev61/tests/test_tails.py -v
 python -I -B verification/dev61/tests/test_posterior.py -v
 site=$(python -I -B -c "import sysconfig; print(sysconfig.get_path('purelib'))")
 FFBBP_DEV61_SOURCE="$site" python -I -B verification/dev61/tests/test_bounds.py -v
 ```
 
-Expect six documentation exercises and separately 12 count checks, eight posterior checks and eight bounds checks. The [CLI example](QUICKSTART.md) requires exact file agreement within a run environment. For different numerical profiles compare the same states, origin labels, support, claims and status first. Record the numeric tolerances and their justification before comparing probabilities. Keep both records when their digests differ.
+The first two commands run six installed examples and four input exercises. The three runtime suites run 12 count checks, eight posterior checks and eight bounds checks. The [CLI example](QUICKSTART.md) requires exact file agreement within a run environment. For different numerical profiles compare the same states, origin labels, support, claims and status first. Record the numeric tolerances and their justification before comparing probabilities. Keep both records when their digests differ.
+
+## Verify the published commands
+
+To test the reader instructions themselves, run the following command on a trusted checkout. This exercise needs Git, Bash, package index access and space for a temporary clone and wheels.
+
+```bash
+python -I -B verification/dev62/tools/reader.py
+```
+
+The [runner](../verification/dev62/tools/reader.py) executes the command blocks in the README, installation, quickstart and API guides. The clone command resolves locally to the revision under test. Fresh environments exercise installation from the checkout and from the local wheel bundle. A successful run prints the Git revision. A separate public download check is needed to verify external access.
 
 ## Review evidence and limits
+
+The checks below select recorded examples, validate the historical comparisons and rebuild the public summary. Follow the [requirements register](../verification/dev62/REQUIREMENTS.md) to see which independent decisions remain open.
 
 ```bash
 python -I -B verification/dev62/register.py --check
@@ -50,7 +84,7 @@ python -I -B verification/dev60/performance/campaign.py --check \
 python -I -B verification/dev62/tools/results.py --check
 ```
 
-The [register](../verification/dev62/README.md) binds the 74 decisions and their examples. The replay selects 109 test functions on a temporary stage, including two parameterized functions, for a total of 113 cases. A reference to a separate procedure earns no execution credit. The [archive checker](../verification/dev61/archives/README.md) compares recorded historical identities without the private archives. The benchmark checks reconstruct recorded quantities. Follow the [DEV60 measurement instructions](../verification/dev60/performance/README.md) for a new paired run with its own raw outputs, hardware description and pilot. The [results index](../verification/dev62/results/README.md) links the publication numbers to their sources.
+The [replay](../verification/dev62/README.md) selects 109 test functions on a temporary build. Two functions use multiple parameter sets, giving 113 cases. The [archive checker](../verification/dev61/archives/README.md) compares recorded historical identities without the private archives. A link to a separate procedure does not count as a run.
 
 ### Seven arithmetic certificates
 
@@ -89,11 +123,11 @@ PY
 | Local DEV61 source sweep | 7,357 passes, 230 failures, 220 errors, 22 skips, 50 unobserved, 149 requiring separate inputs. This includes 82 passes recovered by serial retries. |
 | Reviewed evidence by identity | 7,807 direct or restored results on DEV61, 217 separate DEV61 verifications, four historical-source-only comparisons. |
 
-The two rows cannot be added. In particular, the four comparisons check the precise bytes of prior sources. A single run with 8,028 passing cases would misrepresent this evidence. The [engineering procedure](../verification/DEV61_ENGINEERING.md) explains how to execute and join separate sweeps. A public checkout reproduces the aggregate arithmetic and public checks. Recreating the complete ledger requires the original restricted inputs and environments. A missing input, timeout, collection error or skip must stay visible.
+Each row covers the same identities. Adding the rows would double-count them. In particular, the four comparisons check the precise bytes of prior sources. No single run passed all 8,028 cases. The [engineering procedure](../verification/DEV61_ENGINEERING.md) explains how to execute and join separate sweeps. A public checkout reproduces the aggregate arithmetic and public checks. Recreating the complete ledger requires the original restricted inputs and environments. A missing input, timeout, collection error or skip must stay visible.
 
 ## Review mathematical evidence
 
-Use a full clone for both histories. If your clone is shallow, unshallow it first. The pinned analytical commit must be available locally. Run the two Python checks before installing Lean.
+Use a full clone for both histories. For a shallow clone, run `git fetch --unshallow origin` first. The pinned analytical commit must be available locally. Run the two Python checks before installing Lean.
 
 ```bash
 git fetch origin main review/analytical-evidence
@@ -115,15 +149,18 @@ The [proof map](specification/proof-map.md) distinguishes theorem statements, ax
 
 ## Complete verification matrix
 
-Use the workflow files for software versions, exact commands, job dependencies and retained reports. Preserve failed attempts separately from retries.
+Seven workflows run on pull requests targeting `main`. Five also run on pushes to `main`. Use the linked files for exact versions, command lines, dependencies and retained reports. Preserve failures and retries separately.
 
-| Workflow | Scope |
-|---|---|
-| [Research runtime](../.github/workflows/runtime.yml) | Historical inventory, public tests and 18 strict numerical identities split across three offline guest groups |
-| [Host observations](../.github/workflows/host.yml) | Dedicated Linux checks and full public source sweep on pull requests |
-| [Engineering qualification](../.github/workflows/engineering.yml) | Finite checks, distribution, optional CPU backends and portability |
-| [DEV60 integration](../.github/workflows/dev60.yml) | Previous package and cross-platform checks |
-| [DEV61 engineering](../.github/workflows/dev61.yml) | Current source assembly, certificates, 667 consumer cases, journals, installed and cold checks |
-| [Mathematics](../.github/workflows/mathematics.yml) | Strict library, separate analytical material, historical evidence and mathematical extensions |
+| Workflow | PR | Push to main | Checks |
+|---|---|---|---|
+| [DEV62 publication](../.github/workflows/publication.yml) | Yes | Yes | Paper, public inventory, links, reader commands, examples, requirements replay, exhibit data and distribution checks |
+| [Mathematics](../.github/workflows/mathematics.yml) | Yes | Yes | Strict library, separate analytical material, historical evidence and mathematical extensions |
+| [DEV61 engineering](../.github/workflows/dev61.yml) | Yes | Yes | Source assembly, certificates, 667 consumer cases, journals and both installation paths |
+| [Engineering qualification](../.github/workflows/engineering.yml) | Yes | Yes | Finite checks, distribution, optional CPU backends and portability |
+| [DEV60 integration](../.github/workflows/dev60.yml) | Yes | Yes | Previous package and cross-platform checks |
+| [Research runtime](../.github/workflows/runtime.yml) | Yes | No | Historical inventory, public tests and 18 strict numerical cases across three offline environments |
+| [Host observations](../.github/workflows/host.yml) | Yes | No | Dedicated Linux checks and an accounting of the complete public source sweep |
 
 The [native campaigns](../verification/dev61/native/README.md) and private replay procedures require separately authorized originals. Preserve their receipts separately. For packaging, compare the checkout wheel to the wheel rebuilt from the source distribution and verify the [release inventory](../release/README.md). Consult [scientific validation](SCIENTIFIC_VALIDATION.md) before generalizing any result.
+
+[Documentation index](README.md) · [Paper companion](../paper/README.md) · [Research status](../RESEARCH_STATUS.md)

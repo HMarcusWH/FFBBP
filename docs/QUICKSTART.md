@@ -1,6 +1,10 @@
 # Two epochs and one question about groups
 
-Suppose two sensors report on the same pair of possible entities, `a` and `b`. How likely are they to form a group? The answer depends on whether we condition on both existing. This example computes both probabilities from four synthetic reports and verifies the reconstruction from disk.
+[Install](INSTALL.md) · [Change a report](OWN_DATA.md) · [Python API](API.md#finite-group-filter) · [All guides](README.md)
+
+Two cameras return categorical readings at two times. Either of two entities, `a` and `b`, could be absent. A return could also be clutter. How likely is it that both entities exist and form one group? How does the answer change if we already know they both exist?
+
+An **epoch** is one physical observation time. The cameras share the same underlying state at each epoch. This example uses four generated reports and reconstructs the answer from disk.
 
 ## Run the experiment
 
@@ -16,13 +20,15 @@ ffbbp epoch-infer --model epoch/model.json --epochs-json epoch/epochs.json \
 diff -rq epoch replay
 ```
 
-A successful comparison prints nothing. The two commands wrote equivalent runs from independently loaded inputs in the same environment.
+Each `ffbbp` command prints a JSON summary. The final `diff` prints nothing when both runs agree byte for byte. The first run generated the observations. The second loaded them from disk.
+
+If `ffbbp` is missing, [check the active environment](INSTALL.md#check-the-active-environment). If the output directory already contains a run, start the block again with a fresh `demo` directory. Keep both sets of files if a comparison fails.
 
 | File in each directory | What to inspect |
 |---|---|
 | `model.json` | `finite-HG-multisensor-demo-v1`, two entity slots, two field values and two sensors |
 | `epochs.json` | At epoch 0 the marks from cameras A and B are 0 and 1. At epoch 1 the marks are 1 and 0. Both sensors are active at each epoch. |
-| `posterior.json` | Current-state probabilities, factor lineage, per-epoch trace, numerical status and limitations |
+| `posterior.json` | Probabilities of existence and grouping, source history, per-epoch trace and numerical status |
 | `run.json` | Algorithm, claim and three digests of canonical JSON values. This file is written last. |
 
 ## Read the probabilities
@@ -63,10 +69,12 @@ SOFT_ONLY FINITE_JOINT_ENUMERATION_BINARY64 NOT_INTERVAL_CERTIFIED
 
 The model gives a probability of about **18.9%** that both entities exist and belong to the same group. Restrict attention to worlds where both exist, about **48.5%** of total probability, and the same-group proportion rises to **38.9%**. Divide the unrounded joint probability by the unrounded existence probability to obtain the conditional result.
 
-The 26 states describe current possibilities across two field values. Within each field there is one empty state, four one-entity states and eight two-entity states. Each physical epoch advances the population once, even though it contains two opportunities. The [specification](specification/README.md) defines the law and the [model guide](MODEL_FAMILIES.md) explains when to choose another one.
+The 26 states describe the population and field **at the second epoch**. For each of two field values there is one empty state, four ways to place a single entity and eight ways to place two entities and choose their grouping. That gives `2 × (1 + 4 + 8) = 26`. Many histories can lead to the same current state. The [state law](specification/model.md#m3) describes the transition between epochs.
 
 ## Understand the evidence
 
 `SOFT_ONLY` means the output is a model-based probability statement. The finite state space is enumerated with binary64 arithmetic. The run carries no interval certificate, empirical calibration or operational authorization. The digest check binds the three saved values to the run record within this exercise. Authenticating the source of a run requires independent provenance.
 
-For a second experiment, compare [an empty report with no report](API.md#empty-scan-example). For a late correction and exact access to the saved posterior coordinates, see [revision replay](API.md#revision-replay). Return to the repository root before using the paths in those guides.
+## Next experiment
+
+[Change one report in Python](OWN_DATA.md). Keep this model and see what happens when camera B observes nothing or switches off. You can start that guide from your current directory. For other tasks, [choose a model](MODEL_FAMILIES.md) or [reproduce the research](REPRODUCE.md) from the repository root.

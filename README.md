@@ -1,14 +1,16 @@
 # FFBBP
 
-**Bayesian inference when the origin of an observation is uncertain.**
+**Bayesian inference for groups, uncertain observations and shared latent fields**
 
-Two sensors observe what could be the same group. Some entities may be absent, some reports may be clutter and the sensors can share a latent field. FFBBP lets you specify a probability model for those alternatives, infer a distribution over them and inspect how the answer changes when you correct an observation.
+Two cameras report detections. How likely is it that both entities exist and form one group? Some reports might be clutter. An entity might have left, or a sensor might have missed it. FFBBP assigns probabilities to these alternatives and lets you inspect how the answer changes with the evidence.
 
-[Install](docs/INSTALL.md) · [Worked example](docs/QUICKSTART.md) · [API](docs/API.md) · [Mathematics](docs/specification/README.md) · [Results](verification/dev62/results/README.md) · [Research status](RESEARCH_STATUS.md)
+[Install](docs/INSTALL.md) · [First example](docs/QUICKSTART.md) · [Bring your own data](docs/OWN_DATA.md) · [Python API](docs/API.md) · [Read the paper](paper/FFBBP_2_0_MASTER_PAPER.pdf) · [All guides](docs/README.md)
 
-## Reproduce a result
+FFBBP stands for **Field-Flocking Bandit Birds Problem**. The research software includes finite reference models, sampling methods, and tools for studying how much probability is lost when an algorithm discards possible histories. You supply an observation model and measurements. The first example uses synthetic reports and runs on a CPU.
 
-Start at the root of a clean checkout with Bash and CPython 3.12.16 on Linux x86-64. The first run downloads pinned dependencies. The experiment itself uses generated observations and runs on a CPU. See the [installation guide](docs/INSTALL.md) for cloning, offline use and other profiles.
+## Try the two-camera example
+
+From a clean checkout, run this block in Bash at the repository root. The tested environment is **Linux x86-64 with CPython 3.12.16**. Installation downloads pinned packages. The experiment needs no camera, dataset, model weights or Lean installation. [Start here for cloning, environment setup or offline use](docs/INSTALL.md).
 
 ```bash
 set -eu
@@ -31,25 +33,34 @@ python -m pip check
 )
 ```
 
-Expect an empty diff and **`26 0.389189`**. The first number counts possible current states after two epochs and four sensor opportunities. The second is the posterior probability of a shared group **given that both entities exist**. The probability that both exist *and* share a group is 0.188884. [Derive the two answers](docs/QUICKSTART.md) and check every saved digest.
+The comparison should print no differences. The last line should be **`26 0.389189`**. The model has 26 possible current states after two observation times. The probability that the two entities form one group **given that both exist** is 38.9%. The probability that both exist *and* form one group is 18.9%.
 
-The example enumerates a finite model in binary64 arithmetic. Its labels are `SOFT_ONLY` and `NOT_INTERVAL_CERTIFIED`. The [finite-history bounds](docs/specification/bounds.md) require additional assumptions about the factors, evidence and retained support.
+[Inspect the four output files](docs/QUICKSTART.md) to see how those probabilities relate. This example enumerates the finite model in binary64 arithmetic. Its output carries no interval certificate or real-world calibration.
 
-## Explore the project
+## Change one report
 
-| Question | Where to start |
-| --- | --- |
-| What changes if a sensor reports nothing? | [Model families](docs/MODEL_FAMILIES.md) and [input rules](docs/SOURCE_ADMISSION.md) |
-| How do I reconstruct a result after a late correction? | [Architecture](docs/architecture.md), [Python examples](docs/examples/verify.py) and [API](docs/API.md) |
-| Which claims follow from proofs? | [Mathematical specification](docs/specification/README.md), [proof map](docs/specification/proof-map.md) and [Lean entry point](FFBBP.lean) |
-| What was measured? | [Reproduction guide](docs/REPRODUCE.md), [benchmarks](verification/dev62/results/README.md) and [claim register](verification/dev62/CLAIMS.md) |
-| Which obligations are still open? | [Original requirements](verification/dev62/REQUIREMENTS.md), [validation](docs/SCIENTIFIC_VALIDATION.md) and [security profile](docs/SECURITY_PROFILE.md) |
-| How did this implementation evolve? | [History and earlier editions](docs/history/README.md) and [changelog](CHANGELOG.md) |
+What if the second camera returned an empty list? The answer depends on what that list means.
+
+| Second report from camera B | Probability that both entities exist |
+|---|---:|
+| One detection marked category zero | 48.5% |
+| Camera active, no detections | 29.1% |
+| Camera inactive | 54.2% |
+
+An active camera that sees nothing provides evidence. A switched-off camera contributes none. Unknown availability causes the program to refuse the update. [Run all four cases in Python](docs/OWN_DATA.md), then map your own observations to the [input fields](docs/OWN_DATA.md#map-a-record-to-an-opportunity).
+
+## Where to go next
+
+| I want to… | Start here |
+|---|---|
+| Choose a model or correct a report | [Model families](docs/MODEL_FAMILIES.md) · [Observation rules](docs/SOURCE_ADMISSION.md) · [API](docs/API.md) |
+| Understand the inference algorithms | [Architecture](docs/architecture.md) · [Mathematical specification](docs/specification/README.md) |
+| Reproduce a paper result | [Paper and citation](paper/README.md) · [Tables and figures](paper/exhibits/README.md) · [Reproduction guide](docs/REPRODUCE.md) |
+| Check a claim or a proof | [Claim register](verification/dev62/CLAIMS.md) · [Proof map](docs/specification/proof-map.md) · [Open requirements](verification/dev62/REQUIREMENTS.md) |
+| Find earlier work | [Research history](docs/history/README.md) · [Changelog](CHANGELOG.md) |
 
 ## Scope and citation
 
-DEV62 is a research candidate built around the [verified DEV61 runtime](verification/DEV61_ENGINEERING.md). Use the root package. Earlier code, evidence and historical failures remain available at their recorded paths. Independent scientific acceptance, external calibration and operational authorization remain open.
+DEV62 is a research edition built around the [DEV61 runtime](verification/DEV61_ENGINEERING.md). Install the root package. [Research status](RESEARCH_STATUS.md) describes the evidence, missing external studies and independent decisions that remain open.
 
-For a reproducible citation, use [CITATION.cff](CITATION.cff) and include the exact Git revision from `git rev-parse HEAD`. The [paper companion](paper/README.md) identifies the mathematical and numerical sources. See the [candidate contents](release/README.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [publication scope](governance/PUBLICATION_SCOPE.md). The owner has yet to select a project-wide license.
-
-[Browse all documentation](docs/README.md) · [Inspect verification records](verification/dev62/README.md)
+Cite the [preprint](paper/README.md#citation) for the mathematics. For software, use [CITATION.cff](CITATION.cff) and include the revision from `git rev-parse HEAD`. A project-wide license remains undecided. See [publication scope](governance/PUBLICATION_SCOPE.md), [dependency notices](THIRD_PARTY_NOTICES.md) and [distribution records](release/README.md).

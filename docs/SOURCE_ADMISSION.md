@@ -1,5 +1,7 @@
 # Admit observations and corrections
 
+[Map a sensor record](OWN_DATA.md#map-a-record-to-an-opportunity) · [Correct a report](API.md#correcting-a-report) · [Model choices](MODEL_FAMILIES.md)
+
 **Decide what was actually observed before computing a likelihood.** Two features extracted from one return share a physical source. Two sensors can share calibration error. A late report can refer to an earlier state. Each case changes how the joint law should be constructed.
 
 ## Check the experiment
@@ -7,7 +9,7 @@
 1. Select the [model family](MODEL_FAMILIES.md), prior, observation measure, units, physical clock and source profile. Verify permission to use the observations and keep evaluation labels separate. The examples below accept generated data.
 2. Identify the physical source, event, acquisition time, available exposure, revision, calibration and observation status. Distinguish the arrival time from the physical epoch. Preserve the observed bytes and their provenance outside the calculation.
 3. List shared nuisance variables and derived views. Use a joint factor for dependent observations or explicitly condition on the common variables. Admit a derived proposal only in the role the model allows. A digest identifies a representation. Establishing statistical independence needs evidence about the experiment.
-4. Commit a correction once to its owning journal. Invalidate stale results and recompute every affected epoch. Inspect the new and prior posterior separately. Reusing the prior result as an additional measurement would count its information twice.
+4. Replace a corrected observation once using the [in-memory filter](API.md#correcting-a-report) or the [journal](API.md#revision-replay) for the corresponding model. Invalidate stale results and recompute every affected epoch. Inspect the new and prior posterior separately. Reusing the prior result as an additional measurement would count its information twice.
 
 See [M2, opportunities and clocks](specification/model.md#m2) for the corresponding mathematical assumptions.
 
@@ -21,7 +23,7 @@ See [M2, opportunities and clocks](specification/model.md#m2) for the correspond
 | One observed mark | `ACTIVE` with one category (0 or 1) | `ACTIVE` with `SINGLE` and one numeric mark | One ordered mark in the declared alphabet |
 | Two or more returns | An unordered multiset of observed categories | Censored as `OVERFLOW_2PLUS` without marks | An ordered list, up to 24 marks |
 
-The CLI [epoch model](../runtime/source/ffbbp/multisensor_group.py) requires exactly one explicit opportunity for each configured source at each epoch. It refuses `UNKNOWN` availability during inference, nonzero clock uncertainty and undeclared dependence. The active observation with mark `0` is a return in category zero. It has a different likelihood from an empty list.
+The CLI [epoch model](../runtime/source/ffbbp/multisensor_group.py) requires exactly one explicit opportunity for each configured source at each epoch. It refuses `UNKNOWN` availability during inference, nonzero clock uncertainty and declarations that violate its conditional independence assumption. Dependencies omitted from the input may go undetected. A mark of `0` is a return in category zero. [Try both cases](OWN_DATA.md) to see how its likelihood differs from an empty list.
 
 ## The two-epoch synthetic profile
 

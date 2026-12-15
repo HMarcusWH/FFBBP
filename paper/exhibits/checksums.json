@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "verification/dev60/performance/DEV60_PERFORMANCE.json": "8cfa6413a68aaddc29d67e95e01732a819108b8e86b7dc269c79fdfc8a58a6be",
+    "verification/dev62/results/DEV61_CENSUS.json": "d2d13aefb6a7d4f723220001745199a93f5da945946f45b88cc0c6e0fa0bd1b1",
+    "verification/dev62/results/DEV62_REPETITION.json": "8d882ded0fa173a48573768e761c2f72d6c92cfead48b3dd21f7499046635961",
+    "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df",
+    "verification/evidence/DEV59_CAMPAIGNS.json": "a013245570dd23ca99ada7fd80c472131e21734761a4d36538008b0d235fe54e",
+    "verification/evidence/DEV59_CORRESPONDENCE.json": "d150650ef7afa479bd111fb01a5f9c9203247bf63eaa3ec1459143ffa0323a61",
+    "verification/evidence/DEV59_DISTRIBUTION.json": "67f4e350c7ea6b7043afda8619cabc766c081fc3e20c4c66b5b3922603c02608",
+    "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434",
+    "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62",
+    "verification/evidence/DEV59_PORTABILITY.json": "014d32772151ceab598d6be9afa27bf97c38ac2b7fc730cd889efb0559ffdcfa",
+    "verification/evidence/DEV59_PORTABILITY_PY313.json": "14b698150e3d8613b3c6daae47dc794b67b1af846b292b26231a30f808c5f390",
+    "verification/evidence/DEV59_REGRESSION.json": "737dcbc9cf373e7c02c353051a6dd7d8116470d4320c530ab8ea4e3750cd0789",
+    "verification/register/DEV59_PROGRAMME_ASSESSMENT.json": "ed86aeba505ebb7475de3d5d6605e3d1fd5c7195c8568748e7d340ba616f4a30"
+  },
+  "original_programme_sha256": "b1c0738f516d6377a60a4a0c7f33d97eebd17096cda6c09991cabc04471a1be3",
+  "outputs": {
+    "f01_polynomial_precision.csv": "1c3a52ab85ae1bd940ffa5bf3eb19b8f6495ab83c31b09dc08d94ad13d3a9751",
+    "f01_polynomial_width.csv": "a16e7aed3e57f6b614bfc177556afce41ab8e11c824c89f3596c96580facc534",
+    "f02_continuous_cell_tv.csv": "e4e36f51d5ee2bb00d411436bbd8656dd6f04ed13634ddb1aad295ab51756852",
+    "f03_resource_tradeoffs.csv": "470229377ef27be1ce5254455cb74051ec12d6b745ca4178009b55b844474722",
+    "f04_allocation.csv": "035138e5e6c2b03bf581e1be518ff6c126dda01bfd7e8cf29eefed3e8f189d58",
+    "t01_formal.csv": "63bd986148c37cb543095a8b727de75176ccff27bb97919b1d5298f7d62951f3",
+    "t02_correspondence.csv": "29cf7acb2301c75e79e0af63ae9611c538bbccc115eb029dded73cdc63e0c415",
+    "t03_polynomial.csv": "5e877a5e82f821aadfe80a12a96a5e0856b00c55805b5e8eff58ca7e89e94208",
+    "t04_finite_history.csv": "a18623f9341bf070ba9c0ebc4d452ee344f5acdd18894eab04c7286bd9a0da9c",
+    "t05_cache.csv": "568d954b26680cc19ad3211ce53b4044a3a82349991b191434741429c9993ad5",
+    "t06_resource.csv": "88d02daa7bfcca77b5400aacca8281bd534cf27d941266d1695a4e59843686da",
+    "t06_slice.csv": "22544c91ad162ba901f2e943a1ee8597854f65f7f138082ddc2999796df5e435",
+    "t07_allocation.csv": "fcb5c4cf15cdeb9c76ea454e1f2070ca00b619a1f02b8d0b9259dea6718492c9",
+    "t07_polynomial.csv": "bf0d59f0dfa0b9d570bc9e991952732847c43cf5355a3bf97494ae1de995c693",
+    "t08_environments.csv": "1e3cff4b25695c776f3dcfcf1db763038cb2ed28d80610b79cbd6b9ff2fd0ab8",
+    "t09_regression.csv": "9e245483b55af1cbbb9c2c8eafef6d4d4f8d34e4b61531a9329be670f2a0d7ec",
+    "t10_distribution.csv": "85cbbc6ebbdab9a255e297e22e870a005ab6cd013dc87a2b3a8d4a9df52356c7",
+    "t11_joint.csv": "aed406b9134a1030255e621c1d99e5f7ae73a06b39ef57efd6611930cc4012a9",
+    "t12_review.csv": "8302319b9b7ad122737c39c6be85a91c4b6d07b07eff3697a57d4f304e5f9529"
+  }
+}

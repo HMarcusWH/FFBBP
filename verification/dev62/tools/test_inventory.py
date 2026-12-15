@@ -44,6 +44,18 @@ class Inventory(unittest.TestCase):
         later = {**candidate, "runtime/a.py": b, "other/features.py": b}
         self.assertEqual(inv.changes(original, later, True), {"README.md", "docs/guide.md"})
 
+    def test_reviewed_paper_only(self):
+        pdf = (inv.ROOT / inv.PAPER).read_bytes()
+        inv.reviewed_pdf(inv.PAPER, pdf)
+        changed = pdf[:20] + bytes([pdf[20] ^ 1]) + pdf[21:]
+        for path, data in [(inv.PAPER, changed), (inv.PAPER, pdf[:-24]),
+                           ("paper/second.pdf", pdf), ("paper/overleaf.zip", pdf),
+                           ("docs/FFBBP_2_0_MASTER_PAPER.pdf", pdf)]:
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                inv.reviewed_pdf(path, data)
+        with self.assertRaises(ValueError):
+            inv.public_text(inv.PAPER, pdf)
+
     def test_asset_boundary(self):
         self.assertEqual(inv.public_text("release/example.json", b"{}"), "{}")
         for path in ["paper/article.pdf", "paper/review.zip", "docs/sample.sqlite",

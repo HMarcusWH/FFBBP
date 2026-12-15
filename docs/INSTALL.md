@@ -1,20 +1,14 @@
-# Install the FFBBP research runtime
+# Install FFBBP and run the first example
 
-The DEV62 research edition uses the verified `ffbbp-runtime` distribution **2.0.0.post2.dev61+build20261215**. The first example needs a CPU and generated inputs. It uses no camera, dataset, native tracker, network service or Lean installation.
+**Start here for the two-sensor experiment.** You need Linux x86-64, a CPU, Git, Bash, CPython 3.12.16 with `venv` and access to a package index. The inputs are synthetic. You can run the demo without an external dataset, model weights, a camera or a Lean installation.
 
-## Choose a profile
+The **DEV62 research edition** uses **`ffbbp-runtime 2.0.0.post2.dev61+build20261215`**. That is the expected installed version. The paper and guides use DEV62 to identify the research edition. All commands below use the verified DEV61 runtime packaged from the repository root.
 
-| Goal | Environment |
-|---|---|
-| Run every example in this guide | Linux x86-64, CPython 3.12.16 with `venv`, Bash and the three pinned requirements files below. The reference CI image is `python:3.12.16-trixie`. |
-| Review historical results and proofs | A full Git clone including side branches, MPFR 6 ABI (`libmpfr.so.6`), and the [additional tools per workflow](REPRODUCE.md). |
-| Reproduce optional CPU backends or private workers | Separate environments and [explicit provenance checks](../verification/dev61/native/README.md). Never install the Python 3.13 worker into the Python 3.12 replay environment. |
-
-A wheel tagged `py3-none-any` describes the FFBBP archive. NumPy, SciPy and other dependencies still need platform-specific binaries. Other hosts require their own checks. Keep generated files outside the checkout in a directory you control.
+Already installed? [Check the active environment](#check-the-active-environment) or go to the [quickstart](QUICKSTART.md). For a machine without a package index, [prepare a local bundle](#repeat-with-the-package-index-disabled) on a matching system first.
 
 ## Build from the repository root
 
-Use a fresh checkout. For a particular review, check out the requested revision first and retain the output of `git rev-parse HEAD`. A full clone allows later comparisons to archived Git objects.
+**1. Get the code.** In a new Bash session, choose a directory where you want the checkout. Skip the clone if you already have the intended revision. Record the printed Git hash with your results.
 
 ```bash
 git clone https://github.com/HMarcusWH/FFBBP.git
@@ -22,7 +16,7 @@ cd FFBBP
 git rev-parse HEAD
 ```
 
-With CPython 3.12.16 selected as `python`, start a Bash session at this root. These commands create a private working directory and activate the environment. The process mask reproduces the reference archive metadata inside that directory.
+**2. Install and test.** Check that `python --version` prints `Python 3.12.16`. Start in the directory containing the root `pyproject.toml`. Keep this session open for the next steps.
 
 ```bash
 set -euo pipefail
@@ -38,11 +32,13 @@ python -m pip check
 python -I -B docs/examples/verify.py -v
 ```
 
-The [root backend](../verification/dev61/ffbbp_backend.py) assembles the checked source in temporary storage. The replay file pins the base environment, the build file pins the tools and the extended file adds the client for the local service exercise. The [source lock](../verification/dev61/source.json) binds the build inputs. Building directly from `runtime/source/` selects an older edition. Editable installations and manual additions to the Python search path can mix editions.
+Expect `No broken requirements found.` and **six tests ending in `OK`**. The [examples](examples/verify.py) run the CLI outside the checkout and check that Python loaded the installed files listed in the wheel’s installation record. The example runs use separate temporary directories.
 
-Expect **six examples** to pass. The [example code](examples/verify.py) checks loaded package files against their installed `RECORD`, rejects a different release and runs the CLI in a fresh directory. This check compares local bytes to their installation record. Independent authentication of acquired wheels is a separate release decision.
+The [build backend](../verification/dev61/ffbbp_backend.py) checks the [source manifest](../verification/dev61/source.json) and assembles the selected edition. Installing directly from `runtime/source/` selects an earlier version. The three requirements files pin the replay environment, the build tools and the extra client used in the local service exercise. The `umask` matches the archive metadata used for comparison.
 
 ## Check the active environment
+
+**3. Verify the executable and package.**
 
 ```bash
 command -v ffbbp
@@ -50,11 +46,13 @@ python -I -B -c "import ffbbp; print(ffbbp.__version__, ffbbp.__file__)"
 ffbbp doctor
 ```
 
-The command and import paths should be inside the same environment. `doctor` reports interpreter and package versions. The inherited “FFBBP 2.0 private integrated research runtime” help banner describes the research scope. Use distribution metadata and the source manifest for version identity. Continue to the [two-epoch example](QUICKSTART.md).
+Both paths should be inside `$work/env`. Look for the version above and `LOCAL_RESEARCH` in the diagnostic output. The CLI help still contains the historical phrase “private integrated research runtime”.
+
+**4. Run the [two-sensor example](QUICKSTART.md).** Then [change one report](OWN_DATA.md) and compare the probabilities. To return to this installation later, save the path printed by `echo "$work/env"`. In a new Bash session, activate that directory’s `bin/activate` script with `source`. A temporary directory can disappear after a restart. Choose a persistent private directory for `work` if you intend to keep the environment.
 
 ## Repeat with the package index disabled
 
-First prepare a **local** verification bundle using the activated build environment on a machine matching the intended CPU and interpreter. Run from the repository root. This step accesses the configured package index. The three requirement files together pin 42 distinct dependency and tool versions for this exercise. The smaller runtime closure in the [distribution audit](../verification/dev61/distribution.py) serves a different purpose.
+**On the connected machine**, use the same OS, CPU architecture and interpreter as the destination. Return to the checkout root with the installed environment active. This step downloads the wheels for all 42 pinned dependencies and tools, builds the FFBBP wheel, copies the tests and prints the bundle location.
 
 ```bash
 pack=$(mktemp -d)
@@ -68,9 +66,9 @@ cp runtime/requirements-{replay,build,extended}.txt docs/examples/verify.py "$pa
 printf 'Local bundle at %s\n' "$pack"
 ```
 
-Retain the manifest separately under trusted custody. Match the bytes to the reviewed inputs before installation. This local bundle includes third-party wheels and has no general redistribution clearance.
+Save a trusted copy of `SHA256SUMS` separately. Transfer the bundle, including the `wheels` directory, and check the manifest against that copy. The hashes detect changes to the files after collection. Authenticating the original publishers requires separate evidence. Keep these third-party wheels local to the review. The [distribution audit](../verification/dev61/distribution.py) uses a smaller set for its runtime-only checks.
 
-Open a fresh shell with CPython 3.12.16 in that bundle directory. The following commands need no package index. A disconnected machine also tests the absence of hidden network dependencies.
+**On the destination machine**, open a fresh Bash session in the bundle directory. The following installation uses only local wheels.
 
 ```bash
 set -euo pipefail
@@ -85,9 +83,14 @@ python -m pip check
 python -I -B verify.py -v
 ```
 
+Expect an `OK` next to each file, followed by a successful dependency check and the same six tests. The isolated package index test does not by itself establish network isolation.
+
 ## Resolve common setup problems
 
-- **No compatible wheel.** Compare interpreter, operating system and architecture with the chosen profile. Retain the failed package name and version. Substituting a local build changes the provenance.
-- **Source verification fails.** Check the revision and start from clean tracked inputs. Rewriting the manifest destroys the comparison.
-- **An unexpected package path appears.** Open a fresh shell and activate only the new environment. Use the isolated `-I` examples to diagnose imports.
-- **A historical object or private input is missing.** Follow the [reproduction guide](REPRODUCE.md) and report the missing prerequisite. The synthetic first run stays available.
+| Symptom | Check first |
+|---|---|
+| No compatible wheel | Check `python --version` and `uname -m`. The reference Python image is `python:3.12.16-trixie` on Linux x86-64. The FFBBP wheel is pure Python, but NumPy and SciPy require platform builds. Record any other profile separately. |
+| Source verification fails | Confirm the revision with `git rev-parse HEAD`. Check for modified build inputs with `git status --short`. Start from clean inputs before comparing results. |
+| CLI missing or package loaded from another location | Activate the fresh environment, remove manual Python search paths and repeat the [path checks](#check-the-active-environment). Editable installations can mix editions. |
+| Output directory already contains a run | Keep that result and start a new [example](QUICKSTART.md) in a fresh directory. |
+| Missing historical source, optional worker or proof tool | Follow the [reproduction guide](REPRODUCE.md) for additional prerequisites. Keep [optional workers](../verification/dev61/native/README.md) in their own environments. |

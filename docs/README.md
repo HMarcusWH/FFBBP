@@ -1,34 +1,48 @@
-# FFBBP documentation
+# Using FFBBP
 
-[Install](INSTALL.md) · [Run the example](QUICKSTART.md) · [Architecture](architecture.md) · [Specification](specification/README.md) · [Evidence](../verification/dev62/README.md) · [History](history/README.md)
+[Project home](../README.md) · [Preprint](../paper/FFBBP_2_0_MASTER_PAPER.pdf) · [Mathematical specification](specification/README.md) · [Research status](../RESEARCH_STATUS.md)
 
-**Start with the two-epoch example.** Two sensors report on the same population. You can inspect how FFBBP assigns probability to different physical states and groupings, then reconstruct the result using the saved observations. The [quickstart](QUICKSTART.md) explains what to compare. It uses synthetic data and runs without model weights. The [executable examples](examples/verify.py) include checks for this replay, late corrections, count probabilities and smoothing.
+## Start with one experiment
 
-## Choose a route
+The quickest way to learn FFBBP is to reproduce a result, change a single observation and explain the difference. Keep the same two-camera model for the first four steps.
 
-| Goal | Start here | What to check |
+| Step | Guide | You should be able to… |
 |---|---|---|
-| Run FFBBP for the first time | [Installation](INSTALL.md) and [quickstart](QUICKSTART.md) | The installed package, output files and replay agree in the same environment. |
-| Adapt an example | [Model families](MODEL_FAMILIES.md), [source admission](SOURCE_ADMISSION.md) and [API](API.md) | The model defines what an observation means, which inputs can share evidence and how to represent missing reports. |
-| Examine a mathematical claim | [Architecture](architecture.md) and [mathematical specification](specification/README.md) | Identify the target distribution, assumptions, error measure and scope of any formal result. |
-| Reproduce a result | [Reproduction guide](REPRODUCE.md) and [verification records](../verification/dev62/README.md) | Match the source revision, numerical environment, input selection and denominator. |
-| Review the research | [Manuscript guide](../paper/README.md), [scientific validation](SCIENTIFIC_VALIDATION.md) and [research status](../RESEARCH_STATUS.md) | Check which conclusions follow from the evidence and which still require an independent study. |
-| Maintain a checkout | [Build and verification](architecture.md#how-the-package-is-built), [security profile](SECURITY_PROFILE.md) and [release review](../release/README.md) | Preserve pinned inputs, reproduce installed behavior and check the permitted scope of each asset. |
+| 1 | [Install](INSTALL.md) | Build from the repository root, confirm the imported version and run six examples. |
+| 2 | [Run the first experiment](QUICKSTART.md) | Read the four JSON files, replay the measurements and explain why 18.9% and 38.9% are both correct. |
+| 3 | [Change one report](OWN_DATA.md) | Compare a detection, an observed empty scan and an inactive sensor. Resolve an unknown status. |
+| 4 | [Bring your own data](OWN_DATA.md#map-a-record-to-an-opportunity) | Map source records to physical times and sensor opportunities. Decide if the observation law fits. |
+| 5 | [Use the API](API.md) | Run the filter from Python and choose a separate method for counts, revisions or bounds on past states. |
+
+## Choose your model
+
+A count, a set of positions and a reading from an instrument can come from the same hidden process. They require different likelihoods. Start with [model families](MODEL_FAMILIES.md). Then check [how to admit observations](SOURCE_ADMISSION.md) and [how evidence moves through the runtime](architecture.md).
+
+## Read and reproduce the research
+
+- **From a paper result** · Use the [section guide](../paper/README.md) and [exhibit instructions](../paper/exhibits/README.md) to reconstruct a table or plot from the published records. [Reproduction](REPRODUCE.md) covers new runs, installed tests and proof builds.
+- **From an equation** · Read the [specification](specification/README.md), follow the [proof map](specification/proof-map.md) and check the assumptions in the [claim register](../verification/dev62/CLAIMS.md). Each guarantee has a particular target and domain.
+- **From an application** · Review [scientific validation](SCIENTIFIC_VALIDATION.md), the [security profile](SECURITY_PROFILE.md) and the [original requirements](../verification/dev62/REQUIREMENTS.md). Successful synthetic tests leave questions about field performance open.
+
+## Troubleshooting
+
+| Symptom | First check |
+|---|---|
+| The CLI says “private integrated research runtime” | This is the inherited help banner. Check the version and import path below. |
+| Imports work only from the checkout | Activate the installed environment and remove manual additions to the module search path. Install from the root. |
+| A run refuses an output directory | Select a new or empty destination. Keep the previous run for comparison. |
+| A camera’s status is unknown | Check the source log. An empty scan and a disabled sensor have different meanings. See [availability](SOURCE_ADMISSION.md). |
+| A number is absent or a bound is unresolved | Inspect the status, conditioning probability, support and work limits. See [numerical scope](specification/bounds.md#b6). |
+| An older result differs | Match the edition, data selection, comparison metric and environment using [history](history/README.md) and [verification records](../verification/dev62/README.md). |
 
 ## Which source am I running?
 
-DEV62 documents the DEV61 research runtime. Install from the **repository root**. The [build backend](../verification/dev61/ffbbp_backend.py) assembles the checked edition in a temporary directory. Installing directly from `runtime/source/` selects an earlier package. Adding it to `PYTHONPATH` can also hide the installed edition.
-
-From a directory outside the checkout, use the Python interpreter in your activated environment to check the package identity and import location.
+DEV62 documents the DEV61 research runtime. The [build backend](../verification/dev61/ffbbp_backend.py) assembles the checked edition in a temporary directory. Installing directly from `runtime/source/` selects an earlier package. Run this outside the checkout in the activated environment.
 
 ```bash
 python -I -B -c "from importlib.metadata import version; import ffbbp; print(version('ffbbp-runtime')); print(ffbbp.__file__)"
 ```
 
-The version should be `2.0.0.post2.dev61+build20261215`. The path should point into the installed environment. See the [build manifest](../verification/dev61/source.json) for the corresponding source identity.
+Expect `2.0.0.post2.dev61+build20261215` and a path inside the installed environment. See the [source manifest](../verification/dev61/source.json) and [release review](../release/README.md).
 
-## Reading earlier work
-
-The [history index](history/README.md) links to the original proof records, research editions and earlier installation instructions at their reviewed revisions. Historical records use the word “current” relative to their own date. For the selected edition and its limitations, use [research status](../RESEARCH_STATUS.md).
-
-[Back to the project](../README.md)
+[Research history](history/README.md) · [Changelog](../CHANGELOG.md) · [Back to the project](../README.md)

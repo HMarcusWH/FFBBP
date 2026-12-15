@@ -14,7 +14,7 @@ Start with `SOURCE_AND_CLAIM_SCOPE.json` in the candidate. It records the checko
 
 DEV61 preserves small positive censored-count probabilities, corrects the display of rational evidence, checks repeated journal receipts and supports finite two-epoch posterior replay and smoothing. The bounds apply under the supplied finite-law assumptions. They establish no general continuous-state guarantee or external calibration.
 
-The historical census covers 8,028 test identities. Of those, 7,807 have direct or restored DEV61 evidence, 217 have separate DEV61 verifications and four compare immutable historical source bytes. The raw suites still record failures, errors and skips. These categories span distinct inputs and environments.
+The historical census covers 8,028 test identities. Of those, 7,807 have direct or restored DEV61 evidence, 217 have separate DEV61 verifications and four compare immutable historical source bytes. The staged DEV61 run recorded 7,357 passes. The PR 66 public run recorded 7,419 passes, 231 failures, 191 errors, 12 skips and 26 unobserved identities. A further 149 needed separate inputs. No single run passed all 8,028. Section 30 of the preprint and `paper/source-sweep.json` in the checkout distinguish the two runs from the combined ledger.
 
 The DEV62 repetition completed both routes on 180 fixed synthetic requests. The cached route was faster on 165. Earlier trials include two historical timeouts and five numerical width shortfalls. The timing comparisons depend on host load, workload and computational limits. They provide no general speed guarantee.
 
@@ -22,4 +22,4 @@ The reference build uses Linux x86-64, CPython 3.12.16 and `umask 022` inside a 
 
 ## Outstanding decisions
 
-Project licensing, binary and third-party obligations, independent cold reproduction, authorized field data and external review remain open. The manuscript follows its own publication review. Reviewers should use the release verifier in the matching checkout and examine the original receipts before drawing conclusions from a candidate.
+Project licensing, binary and third-party obligations, independent cold reproduction, authorized field data and external review remain open. The DEV62 research preprint is available separately in the checkout at `paper/FFBBP_2_0_MASTER_PAPER.pdf`. Its section index and reproduction commands are in `paper/README.md`. Reviewers should use the release verifier in the matching checkout and examine the original receipts before drawing conclusions from a candidate.

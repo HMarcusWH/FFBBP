@@ -43,7 +43,9 @@ jobs:
           git cat-file -e '266e63fba4c32ea33d66b65f38299153a802cd54^{commit}'
           python -I -B verification/dev62/tools/inventory.py --base "$BASE_SHA"
           python -I -B verification/dev62/tools/test_inventory.py -v
-      - name: Install the package and verify the README example
+      - name: Follow the published shell and Python examples in a clean clone
+        run: python -I -B verification/dev62/tools/reader.py
+      - name: Install the package and check the paper against the installed code
         run: |
           set -euo pipefail
           umask 022
@@ -56,6 +58,8 @@ jobs:
           python -m pip install --no-build-isolation --no-deps .
           python -m pip check
           python -I -B docs/examples/verify.py -v
+          python -I -B docs/examples/check_inputs.py -v
+          python -I -B paper/examples.py
           python -I -B docs/specification/check.py
       - name: Verify the requirements and execute the named public examples
         run: |
@@ -72,6 +76,9 @@ jobs:
           python -I -B verification/dev60/performance/campaign.py --check --receipt verification/dev62/results/DEV62_REPETITION.json
           python -I -B verification/dev62/tools/results.py --check
           python -I -B verification/dev62/tools/test_results.py -v
+          python -I -B paper/exhibits/reproduce.py --check --historical
+          python -I -B paper/exhibits/test_reproduce.py -v
+          python -I -B paper/check_companion.py
       - name: Validate citation and distribution metadata
         run: |
           set -euo pipefail
