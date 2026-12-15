@@ -32,3 +32,13 @@ The runner verifies all five archive digests and the U01 and R91–R93 lineage v
 Only the kernel test reporting no cgroup v2 mount can skip. The two rows reuse the same 135 identities. A successful command confirms this comparison and transfers zero passes to the current source ledger. It provides no host qualification or release authorization.
 
 The published owner comparison lists matching, changed and absent path counts in that order. The R84 map has 14 changes and one missing path. Three product additions changed after accounting for the permitted import adaptation. The guard checks overlap the R84 map. The R91 parent check covers 36 changes and one absent path. The full R93 map includes one additional change beyond R91. A differing hash identifies a source change. Behavioral validation of each change remains separate.
+
+## R92 independent reader on DEV61
+
+The restored legacy run also exercises a separate R92 reader. Its archived policy references the previous capability matrix. This stops four assertions at the policy check and can mask the two tests that expect a later refusal. Keep the legacy result, then run the public successor separately.
+
+```bash
+python -I -B verification/dev61/archives/r92.py
+```
+
+The runner reconstructs the DEV61 policy from the original bytes with exactly one matrix digest replacement. It checks the complete result before updating the single policy digest in a disposable copy of the reader. All seven original tests run unchanged. The two negative cases must reach the committed journal head and model fixture checks, respectively.

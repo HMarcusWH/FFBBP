@@ -63,6 +63,7 @@ jobs:
           python -I -B "$runner/audit.py" --out "$out/programme.json"
           python -I -B "$runner/archives/test_replay.py" -v
           python -I -B "$runner/archives/replay.py" > "$out/archives.json"
+          python -I -B "$runner/archives/r92.py" > "$out/r92.json"
           python -I -B "$runner/p2/replay.py" | tee "$out/p2.log"
       - name: Recompute and independently check the seven numerical certificates
         run: |
