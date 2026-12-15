@@ -26,6 +26,8 @@ The [requirements review](verification/dev62/REQUIREMENTS.md) preserves all 370 
 
 The raw staged sweep recorded 7,357 passes, 230 failures, 220 errors, 22 skips and 50 unobserved identities. Another 149 belong to separate suites. Two interrupted modules contributed 82 passes through documented serial retries. Replays preserve that history. Of the 422 previously flagged IDs, 307 have direct or restored evidence and 115 have separate checks. The 39 source comparisons, 53 controls and 58 changed outcomes overlap these groups.
 
+The [PR 66 public sweep](paper/source-sweep.json) used a different checkout. Its 7,419 passes are a separate observation. See the [preprint companion](paper/README.md#read-the-test-counts) for the full breakdown of both sweeps and the cross-run ledger. No single run passed all 8,028.
+
 [Inspect the original engineering procedure](verification/DEV61_ENGINEERING.md) · [Rebuild the comparisons](verification/dev62/results/README.md) · [Review the scope](docs/SCIENTIFIC_VALIDATION.md)
 
 ## What remains open?

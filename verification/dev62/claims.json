@@ -125,7 +125,7 @@
       }
     },
     {
-      "claim": "A variational alternative must identify its target and report the gap between the surrogate objective and the evidence.",
+      "claim": "The proposed coupling loop targets a lower bound on log evidence. Its gap can be unknown. Report the available objective, stopping rule and unresolved errors.",
       "domain": "Variational objectives",
       "id": "C08",
       "independent_acceptance": false,
@@ -139,16 +139,17 @@
       ],
       "review": "PENDING_INDEPENDENT_REVIEW",
       "sources": {
+        "docs/CURRENT_ARCHITECTURE.md": "6ac300c200af6ce955ba289c9d1ee5a954986476fbfc9279633ae815bf084e4c",
         "runtime/records/programme.json": "0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620"
       }
     },
     {
-      "claim": "Graph-based ranking changes a proposal. A separate finite privacy example examines information exposed by a shortlist.",
+      "claim": "Response geometry can rank candidate associations. The implemented transform clips each standardized feature before projection. Encrypted approximate recall remains a proposal.",
       "domain": "Proposals and privacy",
       "id": "C09",
       "independent_acceptance": false,
       "kind": "Design",
-      "limitation": "Neither proposal quality nor a finite disclosure check proves end-to-end privacy.",
+      "limitation": "Geometric closeness provides no standalone bound on omitted posterior mass. Privacy and deployment qualification remain open.",
       "requirements": [
         "B026",
         "B029",
@@ -156,6 +157,9 @@
       ],
       "review": "PENDING_INDEPENDENT_REVIEW",
       "sources": {
+        "docs/CURRENT_ARCHITECTURE.md": "6ac300c200af6ce955ba289c9d1ee5a954986476fbfc9279633ae815bf084e4c",
+        "runtime/source/ffbbp/geometry.py": "1e25b25aea5b30d8b0e64b869716116ff64313ed893de194690d8c0047f9eb3a",
+        "runtime/source/ffbbp/privacy.py": "11e09cda78be31c623ba1fa31c6bcf1cd2b829cc529ab17482eb84cecff7ce8b",
         "runtime/source/ffbbp/u06_graph_proposal_contract.py": "83bfd28cf3edecc51047ae0882edce62f88aea59087410275f9909d73287fd7c",
         "runtime/tests/test_privacy.py": "f9a4f86d674a5940a9569fc9a922a4b41c6b32ca34e433679cca991f79e657b5"
       }
@@ -345,7 +349,7 @@
       }
     },
     {
-      "claim": "The 58-module review has 2,650 native constants, 135 new. The 89 named additions include 67 theorems.",
+      "claim": "The DEV59 58-module review has 2,650 native constants, of which 135 were new. The 89 named additions include 67 theorems.",
       "domain": "DEV59 kernel",
       "id": "C21",
       "independent_acceptance": false,
@@ -394,7 +398,7 @@
       }
     },
     {
-      "claim": "All 12 final intervals enclosed their references. Seven reached the width target and five exhausted the budget.",
+      "claim": "All twelve DEV59 polynomial enclosures contain their references. Seven reached the width target and five exhausted the budget.",
       "domain": "DEV59 polynomials",
       "id": "C24",
       "independent_acceptance": false,
@@ -410,12 +414,12 @@
       }
     },
     {
-      "claim": "128 histories supplied 896 marginal checks and 768 event projections.",
+      "claim": "The DEV59 finite example checks 128 choices of the prior and likelihood endpoints. Each choice gives seven marginal checks and six event projections, for totals of 896 and 768.",
       "domain": "Finite histories",
       "id": "C25",
       "independent_acceptance": false,
       "kind": "Record",
-      "limitation": "These repeated checks on finite histories are dependent.",
+      "limitation": "The checks share model inputs. The 128 choices describe probability laws and supply no sample of physical trajectories.",
       "requirements": [
         "B028",
         "B064"
@@ -475,7 +479,7 @@
       }
     },
     {
-      "claim": "178 of 180 dynamic requests completed. Two reached the wall deadline.",
+      "claim": "In DEV59, 178 of 180 dynamic requests completed. Two reached the wall deadline.",
       "domain": "DEV59 deadlines",
       "id": "C29",
       "independent_acceptance": false,
@@ -509,12 +513,12 @@
       }
     },
     {
-      "claim": "Within 24 matched portfolio pairs the adaptive result was narrower in 18 and tied in six.",
+      "claim": "Adaptive allocation reduced the weighted sum of interval widths in 18 of 24 matched pairs. All six full-budget pairs tied.",
       "domain": "Finite allocation",
       "id": "C31",
       "independent_acceptance": false,
       "kind": "Record",
-      "limitation": "The frozen four-query portfolio cannot establish dominance on new inputs.",
+      "limitation": "The comparison covers six synthetic portfolios of four queries each. Performance on new inputs remains open.",
       "requirements": [
         "B051",
         "B064"
@@ -575,7 +579,7 @@
       }
     },
     {
-      "claim": "The historical union counted 7,989 distinct passes among 8,028 identities.",
+      "claim": "The historical union counted 7,989 distinct passes among 8,028 identities. The DEV59 campaign recorded 7,958.",
       "domain": "Earlier census",
       "id": "C35",
       "independent_acceptance": false,
@@ -864,7 +868,7 @@
       }
     }
   ],
-  "families_sha256": "c187a42ca72840d8fe4348b50d13637e5bb961c2271fc3b99aec6b64249dadb4",
+  "families_sha256": "f49332d39a3a28b24838b60dab11082450423479d501030fd954cbf40a875928",
   "independent_acceptances": 0,
   "release_authorized": false,
   "schema": "FFBBP_DEV62_CLAIMS_V1",
