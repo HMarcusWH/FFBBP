@@ -1,0 +1,186 @@
+name: DEV61 engineering
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev61-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  consolidation:
+    name: Check the versioned runtime and both installation paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the pinned research build environment
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/dev61-checks"
+          if ! python -c "import ctypes; ctypes.CDLL('libmpfr.so.6')"; then
+            apt-get update
+            apt-get install -y --no-install-recommends libmpfr6
+          fi
+          python -m venv "$RUNNER_TEMP/engineering-env"
+          echo "$RUNNER_TEMP/engineering-env/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/engineering-env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-build.txt -r runtime/requirements-extended.txt
+          "$RUNNER_TEMP/engineering-env/bin/python" -m pip check
+      - name: Check the package, original comparisons and programme
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dev61-checks"
+          runner=verification/dev61
+          export FFBBP_DEV61_SOURCE="$RUNNER_TEMP/dev61-source"
+          python -I -B "$runner/edition.py" --stage "$FFBBP_DEV61_SOURCE" | tee "$out/source.json"
+          python -I -B "$runner/test_edition.py" -v
+          python -I -B "$runner/native/test_native.py" -v
+          python -I -B "$runner/restored.py" --custody --out "$out/custody"
+          python -I -B "$runner/journals.py" --source "$FFBBP_DEV61_SOURCE" > "$out/journals.json"
+          python -I -B "$runner/test_census.py" -v
+          python -I -B "$runner/test_audit.py" -v
+          python -I -B "$runner/audit.py" --out "$out/programme.json"
+          python -I -B "$runner/archives/test_replay.py" -v
+          python -I -B "$runner/archives/replay.py" > "$out/archives.json"
+          python -I -B "$runner/p2/replay.py" | tee "$out/p2.log"
+      - name: Recompute and independently check the seven numerical certificates
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dev61-checks/certificates"
+          runner=verification/dev61/certificates
+          python -I -B "$runner/test_replay.py" -v
+          python -I -B "$runner/replay.py" --edition --out "$out"
+          python -I -B "$runner/replay.py" --edition --check "$out"
+      - name: Replay reporting and dispatch against independently derived contract identities
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dev61-checks"
+          python -I -B verification/dev61/successors.py --source "$RUNNER_TEMP/dev61-source" \
+            --junitxml "$out/successors.xml" | tee "$out/successors.log"
+      - name: Check the unchanged consumers of the staged profiles
+        run: |
+          set -euo pipefail
+          python -I -B verification/diagnostics/dev54_regression.py --run --jobs 2 --timeout 1200 \
+            --source "$RUNNER_TEMP/dev61-source" --out "$RUNNER_TEMP/dev61-checks/consumers" \
+            --module tests/test_numeric_admission.py \
+            --module tests/test_n29_variable_hgco.py \
+            --module tests/test_p1_c1_contract_and_operator.py \
+            --module tests/test_p1_c2_cli.py \
+            --module tests/test_p1_c2_portfolio_contract.py \
+            --module tests/test_p1_f001_contracts.py \
+            --module tests/test_p1_f001_registry.py \
+            --module tests/test_p1_product_source_admission.py \
+            --module tests/test_p1p2_r3_transaction.py \
+            --module tests/test_p1p2_r4_calibration.py \
+            --module tests/test_p1p2_r71_stage1.py \
+            --module tests/test_p1p2_r72_dispatch_journal.py \
+            --module tests/test_p1p2_r75_four_profile.py
+          python -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1]))["selected_all_passed"])' \
+            "$RUNNER_TEMP/dev61-checks/consumers/report.json"
+      - name: Compare checkout and isolated builds and verify a cold installation
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/cyclonedx-schema" <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          import sys
+          destination = Path(sys.argv[1])
+          destination.mkdir()
+          base = 'https://raw.githubusercontent.com/CycloneDX/specification/c320fc0f0b46873864927d9d5684eea7ba439728/schema/'
+          for name in ('bom-1.5.schema.json', 'spdx.schema.json', 'jsf-0.82.schema.json'):
+              with urlopen(base + name, timeout=30) as response:
+                  (destination / name).write_bytes(response.read())
+          PY
+          python -I -B verification/dev61/distribution.py --out "$RUNNER_TEMP/dev61-checks/distribution" \
+            --schema-dir "$RUNNER_TEMP/cyclonedx-schema" --verify-extra --cold
+      - name: Retain DEV61 engineering results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev61-engineering
+          path: ${{ runner.temp }}/dev61-checks
+          if-no-files-found: error
+          retention-days: 30
+
+  fresh-journals:
+    name: Replay 22 tests on fresh synthetic journals
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - name: Install pinned public research dependencies in a dedicated environment
+        run: |
+          set -euo pipefail
+          umask 022
+          host_env=/opt/ffbbp-dev58-host-env
+          test ! -e "$host_env"
+          test ! -L "$host_env"
+          sudo -n install -d -m 0755 -o "$(id -u)" -g "$(id -g)" "$host_env"
+          python -m venv --copies "$host_env"
+          "$host_env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+          "$host_env/bin/python" -m pip check
+          # Freeze only the dedicated public dependency environment.
+          # Do not change access to runner home, workspace, test data or host policy.
+          sudo -n chown -R root:root "$host_env"
+          sudo -n chmod -R go-w "$host_env"
+      - name: Preflight the public interpreter as the intended worker identity
+        run: |
+          set -euo pipefail
+          cd /
+          sudo -n -u '#65534' -g '#65534' -- /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B - <<'PY'
+          import os
+          import sys
+          import numpy
+          import scipy
+          import pytest
+
+          prefix = "/opt/ffbbp-dev58-host-env"
+          if (os.geteuid(), os.getegid()) != (65534, 65534):
+              raise SystemExit("unexpected preflight identity")
+          if sys.prefix != prefix or sys.version_info[:3] != (3, 12, 16):
+              raise SystemExit("unexpected public interpreter")
+          for path in (prefix, sys.executable, os.path.dirname(sys.executable)):
+              if os.access(path, os.W_OK):
+                  raise SystemExit("worker can modify the public interpreter environment")
+          print("PASS_INTERPRETER_PREFLIGHT: public Python and required libraries are usable")
+          PY
+      - name: Rebuild governed journals and verify all historical event chains
+        run: |
+          set -euo pipefail
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B verification/dev61/journals.py --host \
+            | tee "$RUNNER_TEMP/dev61-host.json"
+      - name: Retain the public journal verification summary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev61-journal-replay
+          path: ${{ runner.temp }}/dev61-host.json
+          if-no-files-found: error
+          retention-days: 30
