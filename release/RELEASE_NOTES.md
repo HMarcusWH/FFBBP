@@ -1,0 +1,25 @@
+# FFBBP DEV62-rc.1 · Draft research edition notes
+
+**For review only.** The candidate packages the existing DEV61 research runtime with public evidence, citation metadata and reproducibility instructions. No tag, unrestricted release, deployment authority or independent scientific acceptance is implied.
+
+Start with `SOURCE_AND_CLAIM_SCOPE.json` in the candidate. It records the checkout used for packaging. From that checkout, follow `release/README.md` to verify the ZIP and original build records. References inside copied documents use repository paths. A local snapshot with `checkout_clean` set to false is suitable for development checks only.
+
+## What changed for readers
+
+- Start from the repository root for installation and synthetic examples. The package still identifies itself as `ffbbp-runtime 2.0.0.post2.dev61+build20261215`.
+- Consult the public claim register for the assumptions, tested scope and limitations of each result. The original 68 build requirements and six final decisions remain open for independent qualification.
+- Inspect the software bill of materials and compare the candidate's actual wheel, source distribution and recorded dependency hashes. The archive contains no private worker or editorial packages.
+
+## What the evidence supports
+
+DEV61 preserves small positive censored-count probabilities, corrects the display of rational evidence, checks repeated journal receipts and supports finite two-epoch posterior replay and smoothing. The bounds apply under the supplied finite-law assumptions. They establish no general continuous-state guarantee or external calibration.
+
+The historical census covers 8,028 test identities. Of those, 7,807 have direct or restored DEV61 evidence, 217 have separate DEV61 verifications and four compare immutable historical source bytes. The raw suites still record failures, errors and skips. These categories span distinct inputs and environments.
+
+The DEV62 repetition completed both routes on 180 fixed synthetic requests. The cached route was faster on 165. Earlier trials include two historical timeouts and five numerical width shortfalls. The timing comparisons depend on host load, workload and computational limits. They provide no general speed guarantee.
+
+The reference build uses Linux x86-64, CPython 3.12.16 and `umask 022` inside a private work directory. A restrictive file mask changes three intentional fixtures and two archive metadata permissions. Promoting dependency warnings to exceptions affects three optional CPU tests on both editions. The separately pinned native research worker requires its own inputs and CPython 3.13.5 environment.
+
+## Outstanding decisions
+
+Project licensing, binary and third-party obligations, independent cold reproduction, authorized field data and external review remain open. The manuscript follows its own publication review. Reviewers should use the release verifier in the matching checkout and examine the original receipts before drawing conclusions from a candidate.

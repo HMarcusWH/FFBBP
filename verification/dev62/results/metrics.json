@@ -1,0 +1,192 @@
+{
+  "census": {
+    "evidence": {
+      "DEV61 direct or original inputs": 7807,
+      "DEV61 separate replay": 217,
+      "Historical owner only": 4
+    },
+    "overlapping_subsets": {
+      "control_53": 53,
+      "discrepancy_39": 39,
+      "interrupted_then_retried": 82,
+      "prior_422": 422,
+      "raw_loss_58": 58
+    },
+    "previously_flagged": {
+      "DEV61 direct or original inputs": 307,
+      "DEV61 separate replay": 115
+    },
+    "raw": {
+      "error": 220,
+      "failed": 230,
+      "historical_overlay_inputs_required": 149,
+      "passed": 7357,
+      "skipped": 22,
+      "unobserved": 50
+    },
+    "selected": {
+      "DEV61 GP": 2,
+      "DEV61 Linux host": 11,
+      "R92 reader": 6,
+      "SkylakeX": 18,
+      "U01 or R92 exact source": 4,
+      "consumers": 24,
+      "custody": 40,
+      "fresh journals": 22,
+      "legacy": 101,
+      "native archive controls": 9,
+      "ordinary and strict native": 61,
+      "public": 7304,
+      "reissued certificates": 87,
+      "reporting and dispatch": 32,
+      "restored": 307
+    }
+  },
+  "inputs": {
+    "verification/dev60/performance/DEV60_PERFORMANCE.json": "8cfa6413a68aaddc29d67e95e01732a819108b8e86b7dc269c79fdfc8a58a6be",
+    "verification/dev62/results/DEV61_CENSUS.json": "d2d13aefb6a7d4f723220001745199a93f5da945946f45b88cc0c6e0fa0bd1b1",
+    "verification/dev62/results/DEV62_REPETITION.json": "8d882ded0fa173a48573768e761c2f72d6c92cfead48b3dd21f7499046635961",
+    "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+  },
+  "polynomials": {
+    "matched_budget": {
+      "original": {
+        "CERTIFIED_BUDGET_EXHAUSTED": 24
+      },
+      "products": 216,
+      "successor": {
+        "CERTIFIED_TOLERANCE_MET": 24
+      }
+    },
+    "numerical": {
+      "original": {
+        "CERTIFIED_BUDGET_EXHAUSTED": 5,
+        "CERTIFIED_TOLERANCE_MET": 7
+      },
+      "products": 154,
+      "successor": {
+        "CERTIFIED_TOLERANCE_MET": 12
+      }
+    }
+  },
+  "runs": {
+    "DEV60": {
+      "evaluations": {
+        "both": 108,
+        "cached": {
+          "maximum_ms": 235.26902600133326,
+          "median_ms": 25.048851501196623,
+          "outcomes": {
+            "OK": 108
+          }
+        },
+        "direct": {
+          "maximum_ms": 124.69237200275529,
+          "median_ms": 38.07876949940692,
+          "outcomes": {
+            "OK": 108
+          }
+        },
+        "faster": 95,
+        "planned": 108
+      },
+      "memory": {
+        "both": 36,
+        "cached": {
+          "maximum_ms": 276.5985440055374,
+          "median_ms": 166.1593869976059,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "direct": {
+          "maximum_ms": 505.22513299802085,
+          "median_ms": 267.51496650103945,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "faster": 34,
+        "planned": 36
+      },
+      "wall_time": {
+        "both": 36,
+        "cached": {
+          "maximum_ms": 420.16203900129767,
+          "median_ms": 237.57011750058155,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "direct": {
+          "maximum_ms": 798.8847520027775,
+          "median_ms": 427.86346199864056,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "faster": 36,
+        "planned": 36
+      }
+    },
+    "DEV62": {
+      "evaluations": {
+        "both": 108,
+        "cached": {
+          "maximum_ms": 135.59152699599508,
+          "median_ms": 23.487007994845044,
+          "outcomes": {
+            "OK": 108
+          }
+        },
+        "direct": {
+          "maximum_ms": 178.6062059982214,
+          "median_ms": 34.855610494560096,
+          "outcomes": {
+            "OK": 108
+          }
+        },
+        "faster": 97,
+        "planned": 108
+      },
+      "memory": {
+        "both": 36,
+        "cached": {
+          "maximum_ms": 285.2312280010665,
+          "median_ms": 155.99245349585544,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "direct": {
+          "maximum_ms": 452.33703299891204,
+          "median_ms": 260.0419564987533,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "faster": 33,
+        "planned": 36
+      },
+      "wall_time": {
+        "both": 36,
+        "cached": {
+          "maximum_ms": 399.30676500080153,
+          "median_ms": 237.62017500121146,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "direct": {
+          "maximum_ms": 792.6633589959238,
+          "median_ms": 438.32546200428624,
+          "outcomes": {
+            "OK": 36
+          }
+        },
+        "faster": 35,
+        "planned": 36
+      }
+    }
+  }
+}

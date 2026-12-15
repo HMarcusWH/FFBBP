@@ -1,0 +1,96 @@
+name: DEV62 publication checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publication-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  reproduce:
+    name: Reproduce the reader path and verify the research candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - name: Check publication inventory and links
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+        run: |
+          set -euo pipefail
+          git cat-file -e '266e63fba4c32ea33d66b65f38299153a802cd54^{commit}'
+          python -I -B verification/dev62/tools/inventory.py --base "$BASE_SHA"
+          python -I -B verification/dev62/tools/test_inventory.py -v
+      - name: Install the package and verify the README example
+        run: |
+          set -euo pipefail
+          umask 022
+          python -m venv "$RUNNER_TEMP/reader"
+          source "$RUNNER_TEMP/reader/bin/activate"
+          echo "$RUNNER_TEMP/reader/bin" >> "$GITHUB_PATH"
+          python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt \
+            -r runtime/requirements-build.txt -r runtime/requirements-extended.txt
+          python -I -B verification/dev61/edition.py --check
+          python -m pip install --no-build-isolation --no-deps .
+          python -m pip check
+          python -I -B docs/examples/verify.py -v
+          python -I -B docs/specification/check.py
+      - name: Verify the requirements and execute the named public examples
+        run: |
+          set -euo pipefail
+          umask 022
+          python -I -B verification/dev62/register.py --check
+          python -I -B verification/dev62/test_register.py -v
+          python -I -B verification/dev62/replay.py
+      - name: Check trial records and regenerate the public results
+        run: |
+          set -euo pipefail
+          python -I -B verification/diagnostics/dev59_numerical.py --check
+          python -I -B verification/dev60/performance/campaign.py --check
+          python -I -B verification/dev60/performance/campaign.py --check --receipt verification/dev62/results/DEV62_REPETITION.json
+          python -I -B verification/dev62/tools/results.py --check
+          python -I -B verification/dev62/tools/test_results.py -v
+      - name: Validate citation and distribution metadata
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json -o "$RUNNER_TEMP/cff.schema.json"
+          python -I -B verification/dev62/tools/citation.py "$RUNNER_TEMP/cff.schema.json"
+          python -I -B release/verify_release.py --check
+          python -I -B release/test_release.py -v
+      - name: Rebuild distributions and verify extracted candidate bytes
+        run: |
+          set -euo pipefail
+          umask 022
+          schema="$RUNNER_TEMP/schemas"
+          dist="$RUNNER_TEMP/distribution"
+          out="$RUNNER_TEMP/candidate"
+          mkdir "$schema"
+          for file in bom-1.5.schema.json spdx.schema.json jsf-0.82.schema.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/CycloneDX/specification/c320fc0f0b46873864927d9d5684eea7ba439728/schema/$file" -o "$schema/$file"
+          done
+          python -I -B verification/dev61/distribution.py --out "$dist" --schema-dir "$schema" --verify-extra --cold
+          python -I -B release/build_release.py --distribution "$dist" --out "$out"
+          python -I -B release/verify_release.py --distribution "$dist" --bundle "$out/FFBBP_DEV62_RESEARCH_CANDIDATE.zip"
+          git diff --exit-code

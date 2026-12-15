@@ -1,0 +1,50 @@
+{
+  "edition": "DEV62-rc.1",
+  "policy": "governance/PUBLICATION_SCOPE.md",
+  "project_license": null,
+  "release_authorized": false,
+  "redistribution_approved": false,
+  "independent_acceptance": false,
+  "categories": {
+    "code": {
+      "selection": "Reviewed source in the DEV61 wheel and sdist",
+      "decision": "OWNER_DECISION_REQUIRED",
+      "remaining": "Owner selects terms and reviews attribution, provenance and embedded components before redistribution."
+    },
+    "mathematics": {
+      "selection": "References to existing public exposition and proofs",
+      "decision": "OWNER_DECISION_REQUIRED",
+      "remaining": "Retain the distinction between project results and third-party Lean, Lake, Mathlib and tool sources. Review each shipped asset separately."
+    },
+    "paper": {
+      "selection": "Excluded",
+      "decision": "SEPARATE_REVIEW",
+      "remaining": "Obtain manuscript, figure and bibliography permissions and an explicit publication decision."
+    },
+    "synthetic_data": {
+      "selection": "Bundled frozen synthetic fixtures including the B16 archive",
+      "decision": "RIGHTS_REVIEW_REQUIRED",
+      "remaining": "Trace original authorship, fixture terms, archive contents and provenance. Byte matching establishes identity only."
+    },
+    "raw_data": {
+      "selection": "Excluded",
+      "decision": "EXCLUDED",
+      "remaining": "Obtain authorized observations, labels, source terms, coverage and permitted uses for any future field study."
+    },
+    "models": {
+      "selection": "Excluded. Worker and model locks are references only.",
+      "decision": "EXCLUDED",
+      "remaining": "Verify source, checkpoint, training, dataset and redistribution terms per worker and model."
+    },
+    "third_party_dependencies": {
+      "selection": "Inventory and 114 notice hashes. Dependency artifacts excluded.",
+      "decision": "RIGHTS_REVIEW_REQUIRED",
+      "remaining": "Specialist reviews declared terms, bundled and generated components, binaries, attribution and installation licenses for each selected platform."
+    },
+    "private_evidence": {
+      "selection": "Excluded",
+      "decision": "EXCLUDED",
+      "remaining": "Keep held inputs, credentials, private storage references and custody data outside the publication bundle."
+    }
+  }
+}
