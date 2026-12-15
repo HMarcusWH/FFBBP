@@ -1,0 +1,36 @@
+{
+  "cases": {
+    "S7D": {
+      "archive_observations": "7f9cdd7642c7aa0d568772367a1333e400cfefb634d1a7703fef352ce2a880eb",
+      "changed_decisions": 0,
+      "changed_predictions": 29,
+      "changed_source_files": [
+        "ffbbp/e7_mechanism_reference.py",
+        "ffbbp/e7_s2_probe.py"
+      ],
+      "current_inference": "8ebe110392021eb153efdbd2acc3b92e9fba60db7790abcd82190ad8b9dbb99c",
+      "max_field_difference": 6.8833827526759706e-15,
+      "n": 224,
+      "new_worlds": "6de9b57f2ff1130b44ace6bfe1a9d5e54c351d999b4a13512bdca8804a1890c0",
+      "numerical_pairs": 224,
+      "original_inference": "a96a19b120f6f1c39f0a5bd1bc5c0dd0f98a3c79c2c6418ae17b5d9dad22192c"
+    },
+    "S8A": {
+      "archive_observations": "e9ec6766d1bdd1916be5799a0b05f214b165455d855044ddcc5352a600487353",
+      "changed_decisions": 0,
+      "changed_predictions": 91,
+      "changed_source_files": [
+        "ffbbp/e7_mechanism_reference.py",
+        "ffbbp/e7_s2_probe.py"
+      ],
+      "current_inference": "ab72444cfd6ca668de9b6150c9acea92213f03371b4e4be73478fb77f713768a",
+      "max_field_difference": 2.4424906541753444e-15,
+      "n": 112,
+      "new_worlds": "bfa809332fefdfc25bf5541257812dfe493d17348654fc018d8f9b1a383a29b5",
+      "numerical_pairs": 112,
+      "original_inference": "1f7af858c44c6c77a7b416bd7105860a40ebbea02a47fdbecf819fbe62033e07"
+    }
+  },
+  "historical_credit": 0,
+  "source_sha256": "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338"
+}

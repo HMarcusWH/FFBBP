@@ -1,10 +1,12 @@
 # Plan for the FFBBP paper
 
+The [revised article](../../paper/current/FFBBP.pdf) and [reproduction guide](../../paper/current/README.md) supersede the planning references below. This document records the earlier audit.
+
 **Working title** — *What can shared observations tell us about a group? Identifiability and approximation in latent-field tracking*
 
 **Proposed claim.** In explicit finite models, a shared physical cause and a measurement effect can agree on the law of every observed sequence while disagreeing on physical synchrony. A specified probe can separate them. For a chosen model, a distinct analysis can bound the effects of approximating its posterior on histories. The paper should show exactly when each argument works and where it stops.
 
-The existing [preprint](../../paper/README.md) remains the version of record for this audit. Preserve it and its [exhibits](../../paper/exhibits/README.md). Draft the new manuscript against a pinned corrected build, regenerate results that depend on changed calculations, and assign each result to one build. The [audit](README.md) identifies the affected computations.
+The existing [preprint](../../paper/FFBBP_2_0_MASTER_PAPER.pdf) remains the version of record for this audit. Preserve it and its [exhibits](../../paper/exhibits/README.md). Draft the new manuscript against a pinned corrected build, regenerate results that depend on changed calculations, and assign each result to one build. The [audit](README.md) identifies the affected computations.
 
 ## The reader's route through the main paper
 

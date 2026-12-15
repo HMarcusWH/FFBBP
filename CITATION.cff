@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Hermansson
     given-names: Marcus
-version: "DEV62-rc.1"
+version: "DEV62-rc.2"
 repository-code: "https://github.com/HMarcusWH/FFBBP"
 abstract: >-
   Research software for finite Bayesian inference with uncertain associations,
@@ -22,7 +22,7 @@ references:
     authors:
       - family-names: Hermansson
         given-names: Marcus
-    title: "FFBBP: A Composite Bayesian Runtime for Latent-Field Inference Under Uncertain Association, Adversarial Deception, and Privacy Constraints"
+    title: "What can shared observations tell us about a group? Identifiability and approximation in latent-field tracking"
     year: 2026
-    version: "DEV62"
-    notes: "Research preprint, 15 December 2026. See paper/FFBBP_2_0_MASTER_PAPER.pdf in the repository."
+    version: "DEV62 revised"
+    notes: "Research preprint, 15 December 2026. See paper/current/FFBBP.pdf in the repository."

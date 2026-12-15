@@ -1,0 +1,60 @@
+{
+  "census_changes": 0,
+  "source_sha256": "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338",
+  "studies": {
+    "S7D": {
+      "fresh_artifacts": {
+        "FROZEN_PROTOCOL.json": "94d80a31e883d8f3bae4f058e3490c7f64c458fce3e91e2ab7d7220016f51698",
+        "GENERATION_RECEIPT.json": "12bce55c5ed5a18c3c344b8b000819345803aec9c74b98b49b57fad7956649b0",
+        "INFERENCE_SEAL.json": "4a49f9296e74741cc7b7d11335dd4edfd871b1559ad9a9f25126c605281b5aee",
+        "ORACLE_SCORING_ONLY.json": "d8cc436137906811ca80202cf83deea5873eebc37943fc20a7e0cc744ca4b511",
+        "PUBLIC_OBSERVATIONS.json": "6de9b57f2ff1130b44ace6bfe1a9d5e54c351d999b4a13512bdca8804a1890c0",
+        "SEALED_INFERENCE.json": "c41036bb0211b274588f5537baed380313b3e1fc76e4bea81890365a301a4b1c",
+        "SEALED_SYNTHETIC_HORIZON_SCORE.json": "776ac39a2c83473c10d50f84e5eb95dab1a88a28f4ce9730d85fac15fb5c31cf"
+      },
+      "pytest_exit": 1,
+      "strict_new_study_results": {
+        "failure": 1,
+        "passed": 10
+      }
+    },
+    "S8A": {
+      "fresh_artifacts": {
+        "ACQUISITION_RECEIPT.json": "7567c494e1c8442182dff6af1770d6b3db3b4c6cba2a458187a306c7081e722d",
+        "FROZEN_PROTOCOL.json": "09c1c19e474e5dca4ed41fc8127dc1617b16a08606709fb96d3d5eb324fc3d66",
+        "INFERENCE_SEAL.json": "e0cd66f4b32643b3f8f5aa9f659472cc86bf180b12f785d4645ee4f3c032b983",
+        "ORACLE_ONLY_FOR_SCORING.json": "374fa04de1be1a578edcc13d5b2c914afaedb9719662a88957e3d777cef2165d",
+        "PUBLIC_CALIBRATION_COUNTS.json": "bd13822f54af093f36e359df88842a548628b86cd8b2ffc06bd278f8fceaa155",
+        "PUBLIC_OBSERVATIONS.json": "bfa809332fefdfc25bf5541257812dfe493d17348654fc018d8f9b1a383a29b5",
+        "SEALED_INFERENCE.json": "87d153b262329d51aee7bfa06c3eb5652414800158cb9b484e5d4e1a2a0e73fc",
+        "SEALED_S8_STUDY_SCORES.json": "5fa1ba871fb7b7717128e88fabb8e64e2dba81c15ecd3afc1b7c09e3be6f1a34"
+      },
+      "pytest_exit": 1,
+      "strict_new_study_results": {
+        "failure": 1,
+        "passed": 9
+      }
+    },
+    "S8E": {
+      "changed_decisions": 0,
+      "changed_predictions": 4,
+      "decisions": {
+        "ABSTAIN_UNQUALIFIED_JOINT_SELECTION_AND_CORRELATION_LAW": 56
+      },
+      "fresh_artifacts": {
+        "FROZEN_DESCRIPTIVE_SCORE.json": "d2ced973e73f6003b500d3653b07b85b641c6daccd3151ffa91da3b86ff7c866",
+        "FROZEN_PROTOCOL.json": "62d7be78222cd10621fc458062b226db94d1a2ed77bd0ed9f86da45b2271a3ee",
+        "GENERATION_RECEIPT.json": "22dd87148a4abb57a69b814210fa9b7928bb74d9195461394c65c703b2811e54",
+        "INFERENCE_SEAL.json": "a798b4fb24fead45d8a04ae34417be58484ff6662c786b41368dffb0a512e8a0",
+        "ORACLE_SCORING_ONLY.json": "aa46d838c5b4b312dba317aa8739733acac6400d1f66f4e93cd428b8e376adb9",
+        "PUBLIC_OBSERVATIONS.json": "5339f3ca1fdd17f940b903ccf596c652ae81a43fcf67bf8f3d340b023cd009b3",
+        "SEALED_INFERENCE.json": "186b8fe09bc7f6f9b4c771707264f7ee0848bcf17a5ffa23de4d0bc2939364d2",
+        "_ORACLE_PRIVATE_GENERATED.json": "ae7e56487bf28a7dbf59ac7e784bb7d62ac8834b69647851778e1fd6ad2d383e"
+      },
+      "pytest_exit": 0,
+      "strict_new_study_results": {
+        "passed": 5
+      }
+    }
+  }
+}

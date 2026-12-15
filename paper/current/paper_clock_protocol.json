@@ -1,0 +1,24 @@
+{
+  "fixture": "verification/dev61/tests/test_bounds.py",
+  "law": "case() with all clock, acquisition, arrival, mark, object and transition settings held fixed except detection and clutter_count",
+  "detection": ["1/4", "original", "9/10"],
+  "clutter_count": {
+    "low": ["9/10","9/100","1/100"],
+    "original": ["1/2","1/3","1/6"],
+    "high": ["1/10","3/10","3/5"]
+  },
+  "association_width": [1,2,16],
+  "beam_width": [1,5,16,64,1024],
+  "comparisons": 135,
+  "reference": "oracle(request) with exact rational arithmetic",
+  "tests": [
+    "All point-law intervals collapse to exact reference values",
+    "Every returned law is the reference conditional on its support",
+    "Joint TV equals omitted target mass and is at least the omitted association mass",
+    "Errors on both early-clock probability and final pair probability are bounded by joint TV",
+    "Increasing either width weakly increases retained probability at fixed other settings",
+    "At the maximal beam, only association omission remains",
+    "At maximal widths, reference is recovered"
+  ],
+  "tsv": ["detection","clutter","origin_cap","beam_width","status","support","kept","evidence","p_early","p_pair","omitted_association","joint_tv","early_error","pair_error","work","input_sha256"]
+}

@@ -4,11 +4,11 @@
 
 Two cameras report detections. How likely is it that both entities exist and form one group? Some reports might be clutter. An entity might have left, or a sensor might have missed it. FFBBP assigns probabilities to these alternatives and lets you inspect how the answer changes with the evidence.
 
-[Install](docs/INSTALL.md) · [First example](docs/QUICKSTART.md) · [Bring your own data](docs/OWN_DATA.md) · [Python API](docs/API.md) · [Read the paper](paper/FFBBP_2_0_MASTER_PAPER.pdf) · [All guides](docs/README.md)
+[User manual](USER_MANUAL.md) · [Install](docs/INSTALL.md) · [First example](docs/QUICKSTART.md) · [Bring your own data](docs/OWN_DATA.md) · [Python API](docs/API.md) · [Read the paper](paper/current/FFBBP.pdf) · [All guides](docs/README.md)
 
 FFBBP stands for **Field-Flocking Bandit Birds Problem**. The research software includes finite reference models, sampling methods, and tools for studying how much probability is lost when an algorithm discards possible histories. You supply an observation model and measurements. The first example uses synthetic reports and runs on a CPU.
 
-**The checkout includes [mathematical corrections](docs/audit/README.md) made after the preprint.** Use the [build guide](verification/maintenance/README.md) to reproduce either edition. The [paper plan](docs/audit/PAPER_PLAN.md) separates identification of a physical mechanism from numerical error in a posterior.
+**Start with the [user manual](USER_MANUAL.md)** to run a synthetic experiment, adapt your own measurements or replay a correction. For the science, read [the revised paper](paper/current/FFBBP.pdf) and [reproduce its four figures](paper/current/README.md). The [original preprint](paper/FFBBP_2_0_MASTER_PAPER.pdf) predates the [mathematical corrections](docs/audit/README.md).
 
 ## Try the two-camera example
 
@@ -57,12 +57,12 @@ An active camera that sees nothing provides evidence. A switched-off camera cont
 |---|---|
 | Choose a model or correct a report | [Model families](docs/MODEL_FAMILIES.md) · [Observation rules](docs/SOURCE_ADMISSION.md) · [API](docs/API.md) |
 | Understand the inference algorithms | [Architecture](docs/architecture.md) · [Mathematical specification](docs/specification/README.md) |
-| Reproduce a paper result | [Paper and citation](paper/README.md) · [Tables and figures](paper/exhibits/README.md) · [Reproduction guide](docs/REPRODUCE.md) |
+| Reproduce a paper result | [Paper and citation](paper/README.md) · [Current calculations](paper/current/README.md) · [Reproduction guide](docs/REPRODUCE.md) |
 | Check a claim or a proof | [Claim register](verification/dev62/CLAIMS.md) · [Proof map](docs/specification/proof-map.md) · [Open requirements](verification/dev62/REQUIREMENTS.md) |
 | Find earlier work | [Research history](docs/history/README.md) · [Changelog](CHANGELOG.md) |
 
 ## Scope and citation
 
-DEV62 is a research edition built around the [DEV61 runtime](verification/DEV61_ENGINEERING.md). Install the root package. [Research status](RESEARCH_STATUS.md) describes the evidence, missing external studies and independent decisions that remain open.
+DEV62 is a research edition built around the [DEV61 runtime](verification/DEV61_ENGINEERING.md). Install the root package. [Historical research status](RESEARCH_STATUS.md) describes the evidence, missing external studies and independent decisions that remain open.
 
-Cite the [preprint](paper/README.md#citation) for the mathematics. For software, use [CITATION.cff](CITATION.cff) and include the revision from `git rev-parse HEAD`. A project-wide license remains undecided. See [publication scope](governance/PUBLICATION_SCOPE.md), [dependency notices](THIRD_PARTY_NOTICES.md) and [distribution records](release/README.md).
+Cite the [preprint](paper/README.md#citation) for the mathematics. For software, use [CITATION.cff](CITATION.cff) and include the revision from `git rev-parse HEAD`. Existing rights are reserved. This edition adds no project-wide license. See [publication scope](governance/PUBLICATION_SCOPE.md), [dependency notices](THIRD_PARTY_NOTICES.md) and [corrected software candidate](release/current/README.md).

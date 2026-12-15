@@ -1,0 +1,19 @@
+{
+  "schema": "FFBBP_RESEARCH_EDITION_V2",
+  "edition": "DEV62-rc.2",
+  "release_authorized": false,
+  "redistribution_approved": false,
+  "independent_acceptance": false,
+  "operational_authority": false,
+  "project_license": null,
+  "paper_sha256": "ce20c88f9b32602e9258fb2c3a88454d23c2c9e41f115093fc6176bb7b2cd387",
+  "runtime": {
+    "name": "ffbbp-runtime",
+    "version": "2.0.0.post2.dev61+build20261215.1",
+    "merged_revision": "d01280fa456ff37a2f13aa2f136cc646b94dc2a1",
+    "source_files": 1699,
+    "source_sha256": "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338",
+    "wheel_sha256": "8a097b13de441a207b7cb5fb9d189daf2cd4bb839d85b77ba814c4b5079c5597",
+    "sdist_sha256": "b11a4567b355656d66f4cfa9263c6507c2b6a42e07068ddfc3c385204106fc10"
+  }
+}

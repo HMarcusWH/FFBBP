@@ -1,4 +1,8 @@
-# DEV62 research candidate
+# Research distributions
+
+Use the [corrected candidate and build instructions](current/README.md) for the revised article and user manual. The procedure below is retained for the original preprint.
+
+## Original candidate
 
 **DEV62-rc.1** names the review bundle. Its runtime is the unchanged `ffbbp-runtime 2.0.0.post2.dev61+build20261215` from [the DEV61 merge](https://github.com/HMarcusWH/FFBBP/commit/b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433). The [draft notes](RELEASE_NOTES.md) explain the intended use. The [scope matrix](CAPABILITY_MATRIX.json) lists exclusions. All independent decisions remain open.
 

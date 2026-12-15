@@ -62,7 +62,13 @@ def reviewed_files():
                        cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     inventory = inventories()
     guard_decisions(*(get(f"release/{name}") for name in reversed(SCOPE)))
-    public = {path: read(ROOT, path) for path in PUBLIC}
+    # Preserve the original candidate's citation and changelog after the paper revision.
+    archived = {"CITATION.cff": "release/legacy/CITATION.cff",
+                "CHANGELOG.md": "release/legacy/changelog.txt"}
+    public = {path: read(ROOT, archived.get(path, path)) for path in PUBLIC}
+    require(digest(public["CITATION.cff"]) == "dc9d6003a29c38c5fac306afa6b4acedd4724432faf3b0013b3e1ac05bcfefdd"
+            and digest(public["CHANGELOG.md"]) == "06920cd35a070f56eb67e53fca1bf993739927bf19c2a2cc50e078b43193cb8b",
+            "Archived candidate metadata differs")
     for path in (*PINS, *SCOPE):
         public[path] = read(ROOT / "release", path)
     for name, raw in public.items():
