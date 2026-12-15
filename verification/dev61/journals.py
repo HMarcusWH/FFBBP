@@ -1,7 +1,8 @@
 """Reissue synthetic source histories for DEV61, retaining all original controls.
 
-Run with Python -I -B. The default profile tests the eleven P0 identities on
-signed N31 journals made with public test identities. It cannot certify a host.
+Run with Python -I -B. The default profile runs 34 N30 tests on regenerated
+observations and eleven P0 tests on journals signed with N31 test identities.
+It cannot certify a host.
 --host invokes the unchanged N32 and N33 campaigns on a privileged Linux runner
 and tests all 22 affected identities. Both profiles use only public inputs.
 All journals, new archive bindings and campaign products stay in scratch space.
@@ -163,7 +164,7 @@ def run_tests(source, private, host):
                "raise SystemExit(pytest.main(sys.argv[1:]))")
     result = subprocess.run(
         [sys.executable, "-I", "-B", "-c", program, "-q", "-p", "no:cacheprovider",
-         "--junitxml", str(xml), P0, *(HOST_TESTS if host else [])],
+         "--junitxml", str(xml), P0, *(HOST_TESTS if host else ["tests/test_n30_durable_replay.py"])],
         env=env, cwd=source, timeout=900, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if result.returncode:
         # Keep pytest output in the private workspace. Surface failed test names only.
@@ -179,6 +180,8 @@ def run_tests(source, private, host):
     expected = {"tests.test_p0_posterior_witness": 11}
     if host:
         expected.update({"tests.test_n32_local_boundary": 1, "tests.test_n33_namespace_broker": 10})
+    else:
+        expected["tests.test_n30_durable_replay"] = 34
     require(Counter(t.attrib["classname"] for t in cases) == expected
             and len(names) == len(set(names)), "journal test census changed")
     return sorted(names)

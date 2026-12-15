@@ -47,7 +47,8 @@ LINKS = {
         "p2/edition.py p2/evidence.py p2/controls.py p2/replay.py",
         "Synthetic R4 reference evidence displays and the original P2 suites."),
     "native_controls": ("B003 B026 B035 B040 F003",
-        "native/admission.py native/replay.py native/test_native.py",
+        "native/admission.py native/replay.py native/test_native.py native/requirements-pypi.txt "
+        "native/requirements-torch.txt",
         "Worker prerequisites, exact refusal controls and a separate private host procedure."),
     "package": ("B001 B003 B061 B067 F003",
         "edition.py source.json ffbbp_backend.py distribution.py",

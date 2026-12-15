@@ -84,6 +84,7 @@ jobs:
           set -euo pipefail
           python -I -B verification/diagnostics/dev54_regression.py --run --jobs 2 --timeout 1200 \
             --source "$RUNNER_TEMP/dev61-source" --out "$RUNNER_TEMP/dev61-checks/consumers" \
+            --module tests/test_security.py \
             --module tests/test_numeric_admission.py \
             --module tests/test_n29_variable_hgco.py \
             --module tests/test_p1_c1_contract_and_operator.py \

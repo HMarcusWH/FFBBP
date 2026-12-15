@@ -1,6 +1,7 @@
 """Public controls for DEV61. No private files, detector or Torch required."""
 import hashlib
 import os
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -116,6 +117,21 @@ class NativeTests(unittest.TestCase):
             args = runner.argparse.Namespace(assets_only=False, profile=name)
             with self.assertRaisesRegex(ValueError, "explicit native research profile"):
                 runner.execute(args)
+
+    def test_hashed_worker_inputs_match_both_indexes_and_original_profile(self):
+        packages = {}
+        for index in ("pypi", "torch"):
+            lines = (HERE / f"requirements-{index}.txt").read_text().splitlines()
+            for line in lines:
+                if line.startswith("#"):
+                    continue
+                pin = re.fullmatch(r"([A-Za-z0-9._-]+)==([^ ]+) --hash=sha256:[a-f0-9]{64}", line)
+                self.assertIsNotNone(pin, line)
+                name, version = pin.groups()
+                self.assertNotIn(name, packages)
+                self.assertEqual(name in {"torch", "torchvision"}, index == "torch")
+                packages[name] = version
+        self.assertEqual(packages, runner.prior.parent()["packages"])
 
     def test_native_identity_sets_and_version_pins(self):
         receipt = runner.prior.parent()

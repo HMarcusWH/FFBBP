@@ -24,16 +24,32 @@ python -I -B "$runner" --assets-only --u08b "$U08B" --r01 "$R01" --r02 "$R02" \
 
 ## Full research profile
 
-Use Linux x86-64, CPython 3.13.5, and an independently verified local wheel directory `WHEELS` with the exact 43 packages from the [DEV57 receipt](../../evidence/DEV57_NATIVE.json). These are version pins. Verify wheel provenance separately. Use an external management interpreter with pip and packaging. The worker environment excludes pip and other extra packages.
+Use Linux x86-64 and CPython 3.13.5. The 43 versions come from the [DEV57 receipt](../../evidence/DEV57_NATIVE.json). The two requirement files pin the exact wheel hashes for this platform. Use a management interpreter with pip and packaging. Keep pip and extra packages out of the worker.
+
+To prepare a fresh wheel directory, run the following commands on a Linux x86-64 machine. Skip the download step if the same files are already available offline. The installation checks their hashes in either case.
 
 ```bash
 set -eu
-runner=verification/dev61/native/replay.py
-python -I -B "$runner" --requirements > "$PRIVATE/native-versions.txt"
+native=verification/dev61/native
+WHEELS="$PRIVATE/wheels"
+mkdir -p "$WHEELS"
+python -m pip download --only-binary=:all: --no-deps --python-version 3.13 --require-hashes \
+    --index-url https://pypi.org/simple --dest "$WHEELS" -r "$native/requirements-pypi.txt"
+python -m pip download --only-binary=:all: --no-deps --python-version 3.13 --require-hashes \
+    --index-url https://download.pytorch.org/whl/cpu --dest "$WHEELS" -r "$native/requirements-torch.txt"
+```
+
+Install without network access, verify the host and execute both campaigns.
+
+```bash
+set -eu
+native=verification/dev61/native
+runner="$native/replay.py"
 python3.13 -m venv --without-pip "$PRIVATE/worker"
 worker="$PRIVATE/worker/bin/python"
-python -m pip --python "$worker" install --no-index --only-binary=:all: --no-deps \
-    --find-links "$WHEELS" -r "$PRIVATE/native-versions.txt"
+python -m pip --python "$worker" install --no-index --only-binary=:all: --no-deps --require-hashes \
+    --find-links "$WHEELS" -r "$native/requirements-pypi.txt" -r "$native/requirements-torch.txt"
+python -m pip --python "$worker" check
 "$worker" -I -B "$runner" --check-host
 "$worker" -I -B "$runner" --profile FFBBP_DEV61_NATIVE_RESEARCH_V1 \
     --u08b "$U08B" --r01 "$R01" --r02 "$R02" --out "$PRIVATE/native-observations"

@@ -113,12 +113,33 @@ def source_lock():
                        '''    if source_sha!=N29_MODULE_SHA:
         raise JournalCorrupt("different N29 executable, replay with the matching historical edition")
     if schema!=SCHEMA or type(gen)!=int or gen<0 or model_sha!=n29.model_digest():''')
-    journal = _replace(journal, "        lock_source()\n        self.snapshot()",
-                       '''        try:
+    # A bad database can fail during the very first setup PRAGMAs.
+    journal = _replace(journal, '''        self.db.execute('PRAGMA busy_timeout=20000')
+        self.db.execute('PRAGMA synchronous=FULL')
+        self.db.execute('PRAGMA foreign_keys=ON')
+        self.db.execute('PRAGMA journal_mode=WAL')
+        lock_source()
+        self.snapshot()''', '''        try:
+            self.db.execute('PRAGMA busy_timeout=20000')
+            self.db.execute('PRAGMA synchronous=FULL')
+            self.db.execute('PRAGMA foreign_keys=ON')
+            self.db.execute('PRAGMA journal_mode=WAL')
             self.snapshot()
         except BaseException:
             self.db.close()
             raise''')
+    # A repeat commit is idempotent only when the complete stored record
+    # agrees with the fresh reconstruction under the same write transaction.
+    journal = _replace(journal, '''            present=self.db.execute('SELECT receipt_sha FROM verified_receipts WHERE generation=?',(tok['generation'],)).fetchone()
+            if present:
+                if present[0]!=receipt_sha:raise JournalCorrupt('receipt generation conflicts')''',
+                       '''            present = self.db.execute(
+                'SELECT head,case_sha,report_json,oracle_json,joint_sha,receipt_sha '
+                'FROM verified_receipts WHERE generation=?', (tok['generation'],)).fetchone()
+            if present is not None:
+                if present != (tok['head'], tok['case_sha256'], report_json, oracle_json,
+                               prepared['joint_sha'], receipt_sha):
+                    raise JournalCorrupt('receipt generation conflicts')''')
     journal = _replace(journal, "        report,joint=n29.run(case)", '''        try:
             report,joint=n29.run(case)
         except n29.Refusal as exc:

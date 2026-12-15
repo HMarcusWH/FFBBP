@@ -25,7 +25,7 @@
       "before": "538ed3f74f24c8a3bca1beb9afe75b4511ecdd50fca4363035422515cfb14daf"
     },
     "ffbbp/n30_durable_replay.py": {
-      "after": "975d6b4c11b7db04a6ff158c24338b0b597d868baac1cc0451e7dc07b5b12041",
+      "after": "f199deb7a3007e88d5b8e4e1b55687c71de3921d77b2bca058d898a1faf3047d",
       "before": "0448dbb2f9aaceef140dd8917a138fe46f416a3500e51dad0582c9f159581591"
     },
     "ffbbp/p1_c2_contracts.py": {
@@ -173,11 +173,11 @@
     "verification/dev61/edition.py": "d34e2f40e4a834916a0d9949009eb4c5209350b7f32f1f825bf9d91b3645194d",
     "verification/dev61/ffbbp_backend.py": "492609aa2b8dd7c1fd542a2a1b9da0119628ce566009a1b71cd8e64ff1af1b13",
     "verification/dev61/native/admission.py": "896d02dfec266a00a76492bf9142b25d8d7fff18a5f243c42d8f53d88c5909ca",
-    "verification/dev61/tails.py": "0e70c7eb871046d85ee05705b84ecddb1fe08fa37aa9f8cccbc4cff513c2af4c"
+    "verification/dev61/tails.py": "ef3a34fcc102fb06b7c53909bc3251118b440deba16a94c802076dafb18cdba2"
   },
   "release_authorized": false,
   "schema": "FFBBP_DEV61_EDITION_V1",
   "source_files": 1699,
-  "source_sha256": "3e94e744d235ba463aca449f971c8dc51bcc8ad60b1139006ed36bc22958ef13",
+  "source_sha256": "09a66bb40e3a20af664df2dba83f8af742554df2b7585a0153879539804a78c8",
   "version": "2.0.0.post2.dev61+build20261215"
 }

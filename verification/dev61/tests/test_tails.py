@@ -160,6 +160,39 @@ class Overflow(unittest.TestCase):
                     checkpoint.commit_checkpoint(journal, token)
                 self.assertIsNone(journal.latest_receipt())
 
+    def test_repeat_commit_requires_complete_stored_receipt(self):
+        with closing(db.RevisionJournal.initialize(self.path, case_with(opportunity(.65)))) as journal:
+            work = journal.prepare_verified(journal.snapshot()[1])
+            original = journal.commit_verified(work)
+            self.assertEqual(journal.commit_verified(work), original)
+            report = dict(work["report"], evidence_density=2 * work["report"]["evidence_density"])
+            # Preserve the original checksum and both valid version fields.
+            journal.db.execute("UPDATE verified_receipts SET report_json=?", (db.canonical(report),))
+            changes = journal.db.total_changes
+            with self.assertRaisesRegex(db.JournalCorrupt, "receipt generation conflicts"):
+                journal.commit_verified(work)
+            self.assertFalse(journal.db.in_transaction)
+            self.assertEqual(journal.db.total_changes, changes)
+            with self.assertRaisesRegex(db.JournalCorrupt, "stored receipt corrupted"):
+                journal.latest_receipt()
+
+    def test_failed_sqlite_setup_closes_connection(self):
+        self.path.write_bytes(b"not a database" * 100)
+        connect = sqlite3.connect
+        opened = []
+
+        def tracked(*args, **kwargs):
+            handle = connect(*args, **kwargs)
+            self.addCleanup(handle.close)
+            opened.append(handle)
+            return handle
+
+        with patch.object(sqlite3, "connect", tracked), self.assertRaises(sqlite3.DatabaseError):
+            db.RevisionJournal(self.path)
+        self.assertEqual(len(opened), 1)
+        with self.assertRaisesRegex(sqlite3.ProgrammingError, "closed"):
+            opened[0].execute("SELECT 1")
+
     def test_reject_legacy_source_identity_and_kernel_substitution(self):
         with closing(db.RevisionJournal.initialize(self.path, case_with(opportunity(.65)))) as journal:
             with patch.object(law.dev61_count, "__file__", str(Path(law.__file__))):
