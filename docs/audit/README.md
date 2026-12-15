@@ -51,11 +51,11 @@ The [boundary tests](../../verification/maintenance/tests/test_covariance_bounda
 
 The [admission check](../../verification/maintenance/patches/tracking.patch) scales the matrix by its largest absolute entry for the numerical screen. Near zero or on solver failure it uses exact rational Schur complements of the original binary64 values. A zero pivot requires a zero residual row. This checks the matrix as supplied, without projecting it onto the positive semidefinite cone. The Kalman update still needs a nonsingular innovation covariance. [Feature transformations](../../verification/maintenance/patches/scores.patch) use the same input rule.
 
-The installed package check also compares all six profile cards to the code they identify. The [registry correction](../../verification/maintenance/patches/clocks.patch) updates the tiny joint model's stale implementation digest while preserving the original research scope.
+The installed package check also compares all six profile cards to the code they identify. The [registry correction](../../verification/maintenance/patches/clocks.patch) updates the tiny joint model's stale implementation digest while preserving the original research scope. A second check opens the registry through the model bridge and rebuilds the parent matrix. It verifies the complete portfolio, acceptance protocol and interface from the installed wheel and requires the release decision to remain denied.
 
 ## Results from the corrected build
 
-The [reproduction guide](../../verification/maintenance/README.md) runs 137 maintenance cases and 555 selected existing tests. The 113 selected programme cases passed separately on the original and corrected stages. None of these counts should be added together. The same underlying example may occur in multiple selections.
+The [reproduction guide](../../verification/maintenance/README.md) runs 138 maintenance cases and 555 selected existing tests. The 113 selected programme cases passed separately on the original and corrected stages. None of these counts should be added together. The same underlying example may occur in multiple selections.
 
 The [worked two-origin example](bridge.py) is new. Run `python -I -B docs/audit/bridge.py` after installation. The existing Bernstein moment solver and exact Beta integrals agree on all four history masses. The full evidence is $13/48$, discarding the two-clutter history gives TV $1/13$, and a simple bound available before integrating that history gives $1/5$. The [paper plan](PAPER_PLAN.md) specifies the law and follow-up experiment.
 

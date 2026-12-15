@@ -126,7 +126,7 @@
       "before": "9bced884a59232495db94c6912e7c4f9ebc832191423772b4a66819d053a9d87"
     },
     "ffbbp/p1_c2_contracts.py": {
-      "after": "2ab6acfd422d7b48f125a8cdbd53be9678e4b523b8a7659131a60a7d683d235f",
+      "after": "5127ca524045cc2b4a2418813f82c381eee09697cd10ff6aa249a1970497cd92",
       "before": "374f16159bf75935f049538e6c7c24fb732a9afeb955000535a38c7013785063"
     },
     "ffbbp/p1_d24bb_clock_owner.py": {
@@ -142,7 +142,7 @@
       "before": "f7d3bfab2ada4a99371e7b87fad5822b13ab88463a06068f4bd76b0fee7cecaf"
     },
     "ffbbp/p1_n29_contract_bridge.py": {
-      "after": "5be162cb0a670f3605d05eff7e5a1ca13243e548817f9a4abfc338e4c7a6a748",
+      "after": "bd8179a000af0cd711ab5dbbb49e9b6c305b1d3f96e3510fb0eaada05ea9cbad",
       "before": "6f23c713bb152aad27a6a0cb3493ec6c67ec80aac134d0d114ace6f2e75fc9b0"
     },
     "ffbbp/p1p2_r5_dispatch.py": {
@@ -166,11 +166,11 @@
       "before": "11e09cda78be31c623ba1fa31c6bcf1cd2b829cc529ab17482eb84cecff7ce8b"
     },
     "ffbbp/r92_synthetic_service_v1.py": {
-      "after": "3d929a42f572defbaa578bdd93f615a25525712b0e63959556da22a369893151",
+      "after": "5ec4d8287d64aeccbf149c4b2754546f1576e78af546cb7f79828440afb2f6ed",
       "before": "5b494acf7522e75dd71ad7618805aa52a22777aec22a2afee45d19c9644a39d8"
     },
     "ffbbp/r93_external_custody_v1.py": {
-      "after": "e4c97ebe3cca8d74a2ffb27cbde6c4103db828d15822ffa3daee3ccea10cdcbb",
+      "after": "4eb37559cb679793fa8254082a739c704d24c4e90f481b576e117df7c8fb54d4",
       "before": "fe8da09cb43275c95a065b2530d3db71bf20d08ca4fb2be73e07b39df860dee5"
     },
     "ffbbp/reference.py": {
@@ -238,31 +238,31 @@
       "before": "a4d905f61a7491b071bfd849fda00df7a7825fd59721fb2468338b26ef9e52d0"
     },
     "pyproject.toml": {
-      "after": "571236763a5244a118880c1ff7029013791f15285fba8856bb82d7009b7fbfd5",
+      "after": "7d6fa7ebcc750ad0063bee0018d016a03f3e4df83cf0265a84dd1e4be7790e3e",
       "before": "237611ec5086ffd39131165cfb2463964e24e246c01a03956c8391f954ec5a59"
     },
     "release/P1_C1_CAPABILITY_MATRIX.json": {
-      "after": "27030dc0660f19167555a9d4cfea9f90f00207190318a6c39ce93a990281da89",
+      "after": "589643474a3acbe6b4ad3540fef81296c3b04c27d1bede2ec9d3480c24648896",
       "before": "e53f6c6c13ce0620cb1640572bda53fffd1c9a3c746333c6d50b0b80099f3950"
     },
     "release/P1_C1_CAPABILITY_MATRIX_R91_V2.json": {
-      "after": "9ed393b19be4902ed6fa83f9533fe06ba35b54672665c674fd2d56474f236181",
+      "after": "e79302d77f9975e39ceb8f5cf18c784a197b22722173fa7adb572a66635b6973",
       "before": "c518112c7a5e525b18923b82356c972c2595ce422cb8fa16c56088326cbdcd59"
     },
     "release/P1_C2_ACCEPTANCE_PROTOCOL.json": {
-      "after": "c925ed1a2a135f7a62eb3b6ccb788616c419c3bad327af69454a216da5d2d529",
+      "after": "2a628be490f80a85c14dedc99a3e0a7e8ee98163d7d2b3bc5f4a32b60dc3b06a",
       "before": "b79e307fef7921c4ba5fdd653036614777eda41a63d47143385f203abaa413b2"
     },
     "release/P1_C2_MIGRATION_REGISTRY.json": {
-      "after": "260d707515424be18f62758b4516acbdab41c34d27355b5fb7cfcffcb193f46e",
+      "after": "13ebb4fd81f7a08a03cdffb360e939c68c00b24162615f2a90ce81e119f467ca",
       "before": "d608a73bc6de8d7e5d502983ebda833f8525bc9950eecbcdffacc2ffe7601bb2"
     },
     "release/P1_C2_PORTFOLIO_CONTRACT.json": {
-      "after": "0b80cbf92001e49e5d04e6de0c5fab9a977048054a90018ef5db3de80896a173",
+      "after": "109bdb213501366e779f9010be2df6a74d5aafdf8a66e7a3f0946725b5d44256",
       "before": "ef9a6c8d384f2dc72e86db3d281254578d74791c4214045788aa2b64ec5a2a81"
     },
     "release/P1_C2_PRODUCT_INTERFACE.json": {
-      "after": "961676df38804b0369d709a8a5f807a1075795ea60d9561f2a8e0d66d50d97bf",
+      "after": "ba0864d428cd0caaa596e146a49109fd94ab531fb426b28cb3be82ed7f9d538b",
       "before": "86f8d38db3f924bbfac47646f3f8becd16ac00f5ffcbc7baf67f62482ce1e446"
     },
     "release/P1_C2_SYNTHETIC_OPPORTUNITY_EXAMPLES.json": {
@@ -270,11 +270,11 @@
       "before": "10de86eb4b8d4c8abd381fc5f7402f276019f6ce10e23ca49092d413d5724eb1"
     },
     "release/P1_R92_AUTHENTICATED_SYNTHETIC_SERVICE_POLICY_V1.json": {
-      "after": "a04278751cdadca552a311e23b75032507023012efdeb09ec45c1d76ce0887bd",
+      "after": "62b52f60d3fc9a4a4e0780a60e9c32328e4abc6a89a580f02fd1333ed32b243c",
       "before": "33c758c682d8d7e35c8c2b8c423ce71ca65e4e5c5a8d2882a1fab7ae45c75fb4"
     },
     "release/P1_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1.json": {
-      "after": "ea6f3d209ba3bd5de19e2b7452cb4585f839bad7f4d8f16e04199525af96c1ff",
+      "after": "8f88e2b6480cd567c292ea38cec2d9643d3c64458f19b2412832c9f338790fc0",
       "before": "dde15d2303efe379bdacc03d2a624b0bddff5840387f08c61a9f96ca8c5f47cd"
     },
     "release/P1_REFERENCE_PROFILE_REGISTRY.json": {
@@ -282,7 +282,7 @@
       "before": "d2a14c4e812648e3deb377586337be10f1452b681fa6b4c37cf230e5497eefda"
     },
     "schemas/p1_c2_portfolio_v1.schema.json": {
-      "after": "bc114559383f8454a45280b660e09e2a1669360140a4edbe626624cf10305c0c",
+      "after": "cc9eafa4de7ccc9c514b28f4b0b9a142b6a470779923dfacf79870840d890a39",
       "before": "4d7c25d93a3687d0716d59f714fa66362ece5e212469032963abd4f6d21d6d08"
     },
     "schemas/p1_c3_local_request_v1.schema.json": {
@@ -309,7 +309,7 @@
   "independent_acceptance": false,
   "patches": {
     "allocation.patch": "99a984806e66b5385156b4d6db232767f96964e505a51a37ee60fecc159eea4c",
-    "clocks.patch": "7b19fc54cfae123e012e65bb386bae4d448188b1bfa57702dbc90438f351f823",
+    "clocks.patch": "e1464ede9ed495a6939a1fc9367f4deb3ef0c3e386afd274b9b660fb5ba42080",
     "generator.patch": "a2c5a7c198729f0e16c0ac24f9dd3f7bc96f9fa0c9ee6d127989c81ff6f95826",
     "joint-review.patch": "be7182fabbcaff2c0e8ce0943aa161c58f096536a51b796bb38b5a79749ddf8b",
     "pilot.patch": "0baac346d1ff3b7605b3d1fc450ed556146c973b7da81b76c8527ce5a7997095",
@@ -328,6 +328,6 @@
   "release_authorized": false,
   "schema": "FFBBP_DEV62_MAINTENANCE_V1",
   "source_files": 1699,
-  "source_sha256": "1460d107889434ecbb8440f389dfa5db17f170748158a10dc526b690cb5df1c3",
+  "source_sha256": "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338",
   "version": "2.0.0.post2.dev61+build20261215.1"
 }

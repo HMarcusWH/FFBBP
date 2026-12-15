@@ -80,7 +80,7 @@
  API_SCHEMA = 'FFBBP_P1_C2_API_TARGET_V1'
  CLAIM = 'PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE'
 -C1_SHA = 'c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f'
-+C1_SHA = '7c7f88846e3e59e247fe1439adbcbc02d2c82e1ec81eff1b33944fde550b7248'
++C1_SHA = 'bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07'
  PARENT_SOURCE = ('ffbbp/p1_c1_contracts.py', 'ffbbp/p1_c1_operator.py',
                   'release/P1_C1_CAPABILITY_MATRIX.json',
                   'release/P1_C1_API_CONTRACT.json',
@@ -124,7 +124,7 @@
  ACTIVATION='FFBBP_P1_N29_SIGNED_CONTRACT_ACTIVATION_V1'
  REGISTRY='FFBBP_F001_P1_REFERENCE_PROFILE_REGISTRY_V1'
 -REGISTRY_SHA='d2a14c4e812648e3deb377586337be10f1452b681fa6b4c37cf230e5497eefda'
-+REGISTRY_SHA='74d90185c53f73eecfa0a23375bcb22087e3fe6b7301962680440475bb853075'
++REGISTRY_SHA='3c66ec77c25ed553249297b39febeed45c94923f65f789de6e478f0643082cd9'
  PROFILE_KEY='N29_TWO_EPOCH'
  N29_SOURCE_SHA=n30.N29_MODULE_SHA
  CLOCK_LAW='TWO_PHYSICAL_EPOCHS_EXACT'
@@ -135,7 +135,7 @@
  SCHEMA='FFBBP_R92_LOCAL_SYNTHETIC_SERVICE_V1'
  MUTATION='FFBBP_R92_SOURCE_REVISION_REQUEST_V1'
 -POLICY_SHA='33c758c682d8d7e35c8c2b8c423ce71ca65e4e5c5a8d2882a1fab7ae45c75fb4'
-+POLICY_SHA='a04278751cdadca552a311e23b75032507023012efdeb09ec45c1d76ce0887bd'
++POLICY_SHA='62b52f60d3fc9a4a4e0780a60e9c32328e4abc6a89a580f02fd1333ed32b243c'
  MATRIX_SHA='PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE'
  MAX_BODY=16384
  TOKEN=re.compile(r'[A-Za-z0-9_\-]{40,160}\Z')
@@ -146,10 +146,18 @@
  MODEL_CONTRACT = '7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a'
  PARENT_MAP_SHA = '34fc7cf99594ccca5a45d32f8ad51690d813d4db47f15f1292249bcaa2eb14b3'
 -POLICY_SHA = 'dde15d2303efe379bdacc03d2a624b0bddff5840387f08c61a9f96ca8c5f47cd'
-+POLICY_SHA = 'ea6f3d209ba3bd5de19e2b7452cb4585f839bad7f4d8f16e04199525af96c1ff'
++POLICY_SHA = '8f88e2b6480cd567c292ea38cec2d9643d3c64458f19b2412832c9f338790fc0'
  GENESIS = '0'*64
  HEX = re.compile(r'[0-9a-f]{64}\Z')
  KEY_ID = re.compile(r'[A-Za-z0-9_.-]{3,50}\Z')
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -49,4 +49,5 @@
+   "P1_C1_API_CONTRACT.json", "P1_C1_CAPABILITY_MATRIX.json",
+   "P1_C1_CAPABILITY_MATRIX_R91_V2.json", "P1_C2_PORTFOLIO_CONTRACT.json",
++  "P1_C2_ACCEPTANCE_PROTOCOL.json", "P1_C2_PRODUCT_INTERFACE.json",
+   "P1_C4B_HOST_POLICY_V1.json", "P1_C4_LOCAL_HOST_PROFILE.json",
+   "P1_R92_AUTHENTICATED_SYNTHETIC_SERVICE_POLICY_V1.json",
 --- a/release/P1_C1_CAPABILITY_MATRIX.json
 +++ b/release/P1_C1_CAPABILITY_MATRIX.json
 @@ -23,12 +23,12 @@
@@ -165,7 +173,7 @@
      "ffbbp/p1_external_enrollment_v1.py": "00d0d6b86ea9569306d70b4744434f01200bd0fb8cb6d5ee28788990267c5f46",
      "ffbbp/p1_f001_contracts.py": "f8e4bac67a462053a70c7e81f07de78122ffd261330c3e118da8efd01a2f55c1",
 -    "ffbbp/p1_n29_contract_bridge.py": "6f23c713bb152aad27a6a0cb3493ec6c67ec80aac134d0d114ace6f2e75fc9b0",
-+    "ffbbp/p1_n29_contract_bridge.py": "5be162cb0a670f3605d05eff7e5a1ca13243e548817f9a4abfc338e4c7a6a748",
++    "ffbbp/p1_n29_contract_bridge.py": "bd8179a000af0cd711ab5dbbb49e9b6c305b1d3f96e3510fb0eaada05ea9cbad",
      "ffbbp/p1_product_admission_v1.py": "a45f0cdb57ba2d05865bd0abd609923d618f6e9d2bc1bd9be323724bf5283f9d",
      "ffbbp/p1_product_admitted_owner.py": "239f69dae6a5bc966cf64c100a6612741e2a4a755c33604521eeff9d62c4997f",
      "ffbbp/p1_product_gateway_v4.py": "bbc627f6f46fdceaaee32da191907f861cd458a8d28ad94e73fce2b830a54ad2",
@@ -246,7 +254,7 @@
    "original_task_exits_preserved": true,
 -  "parent_C1_matrix_sha256": "e53f6c6c13ce0620cb1640572bda53fffd1c9a3c746333c6d50b0b80099f3950",
 -  "parent_C1_registered_cards_sha256": "0366bf255ef72d398d0e8d140960da16bb922cdbb8135139a5c8d78180ea3ce3",
-+  "parent_C1_matrix_sha256": "27030dc0660f19167555a9d4cfea9f90f00207190318a6c39ce93a990281da89",
++  "parent_C1_matrix_sha256": "589643474a3acbe6b4ad3540fef81296c3b04c27d1bede2ec9d3480c24648896",
 +  "parent_C1_registered_cards_sha256": "f8e9142a1708157724a76beed1cf922f0a6b0ff04bcb45015dc3116c242c2929",
    "real_source_accepted": false,
    "registered_profile_count": 6,
@@ -318,7 +326,7 @@
    "independent_calculation_and_administration_distinct": true,
    "permission_to_change_thresholds_after_results": false,
 -  "portfolio_sha256": "ee1e28c000614e9b69877ecd488b9ca5fbf4845dd83543a0af87ffea13acf53c",
-+  "portfolio_sha256": "1ba45c18546d5af9c6229a3a70fe63f28ba3375596ce21736a2ce30c25dabd36",
++  "portfolio_sha256": "14e6b8af3f67b14a7aebf73bf81fa8142c240560053b0a597da64bf0f75048a0",
    "profile_acceptance": [
      {
        "evidence_record_sha256": null,
@@ -328,7 +336,7 @@
  {
    "adapter_state": "STRUCTURAL_OPPORTUNITY_EXAMPLE_ONLY",
 -  "destination_portfolio_sha256": "ee1e28c000614e9b69877ecd488b9ca5fbf4845dd83543a0af87ffea13acf53c",
-+  "destination_portfolio_sha256": "1ba45c18546d5af9c6229a3a70fe63f28ba3375596ce21736a2ce30c25dabd36",
++  "destination_portfolio_sha256": "14e6b8af3f67b14a7aebf73bf81fa8142c240560053b0a597da64bf0f75048a0",
    "no_direct_cross_profile_posterior_conversion": true,
    "real_source_migration_authorized": false,
    "reference_only_migration_plans": [
@@ -364,7 +372,7 @@
    ],
    "schema": "FFBBP_P1_C2_MIGRATION_PLANS_V1",
 -  "source_matrix_sha256": "c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f",
-+  "source_matrix_sha256": "7c7f88846e3e59e247fe1439adbcbc02d2c82e1ec81eff1b33944fde550b7248",
++  "source_matrix_sha256": "bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07",
    "status": "PLANNED_PORTS_NOT_EXECUTABLE"
  }
 --- a/release/P1_C2_PORTFOLIO_CONTRACT.json
@@ -374,7 +382,7 @@
    "no_inference_or_authorization_by_contract_validation": true,
    "original_requirements_may_not_be_waived_by_scope_label": true,
 -  "parent_c1_capability_sha256": "c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f",
-+  "parent_c1_capability_sha256": "7c7f88846e3e59e247fe1439adbcbc02d2c82e1ec81eff1b33944fde550b7248",
++  "parent_c1_capability_sha256": "bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07",
    "parent_c1_registered_profile_sha256": {
      "D24BB_SHARED_DISCRETE_CLOCK_HGCO_V1": "a60e3c240302bba05abc111e8d72dad234d7fc9a752b30bd117078331fe32a7d",
 -    "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
@@ -392,7 +400,7 @@
      "ffbbp/p1_product_gateway_v4.py": "bbc627f6f46fdceaaee32da191907f861cd458a8d28ad94e73fce2b830a54ad2",
      "release/P1_C1_API_CONTRACT.json": "e46448d83d23acb520b99587a1fd91ba1208d6fbd99a1de551289c38e7ec1831",
 -    "release/P1_C1_CAPABILITY_MATRIX.json": "e53f6c6c13ce0620cb1640572bda53fffd1c9a3c746333c6d50b0b80099f3950"
-+    "release/P1_C1_CAPABILITY_MATRIX.json": "27030dc0660f19167555a9d4cfea9f90f00207190318a6c39ce93a990281da89"
++    "release/P1_C1_CAPABILITY_MATRIX.json": "589643474a3acbe6b4ad3540fef81296c3b04c27d1bede2ec9d3480c24648896"
    },
    "programme": "FFBBP-FULL-PLAN-20261028-R1",
    "real_source_permissions": 0,
@@ -403,7 +411,7 @@
      "idempotency_key"
    ],
 -  "portfolio_sha256": "ee1e28c000614e9b69877ecd488b9ca5fbf4845dd83543a0af87ffea13acf53c",
-+  "portfolio_sha256": "1ba45c18546d5af9c6229a3a70fe63f28ba3375596ce21736a2ce30c25dabd36",
++  "portfolio_sha256": "14e6b8af3f67b14a7aebf73bf81fa8142c240560053b0a597da64bf0f75048a0",
    "response_required": [
      "schema",
      "job_id",
@@ -479,7 +487,7 @@
    "independent_source_custody": false,
    "max_committed_revision_rows": 12,
 -  "parent_R91_matrix_raw_sha256": "c518112c7a5e525b18923b82356c972c2595ce422cb8fa16c56088326cbdcd59",
-+  "parent_R91_matrix_raw_sha256": "9ed393b19be4902ed6fa83f9533fe06ba35b54672665c674fd2d56474f236181",
++  "parent_R91_matrix_raw_sha256": "e79302d77f9975e39ceb8f5cf18c784a197b22722173fa7adb572a66635b6973",
    "parent_R91_source_count": 2911,
    "parent_R91_tree_map_sha256": "649b9a124c308f6045dee3eed0ab184a9a681fb5423b12d2399b2d4ac6178b54",
    "partition": "RESEARCH_ONLY",
@@ -490,7 +498,7 @@
    "programme": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
    "r90_model_contract_sha256": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a",
 -  "r92_service_policy_sha256": "33c758c682d8d7e35c8c2b8c423ce71ca65e4e5c5a8d2882a1fab7ae45c75fb4",
-+  "r92_service_policy_sha256": "a04278751cdadca552a311e23b75032507023012efdeb09ec45c1d76ce0887bd",
++  "r92_service_policy_sha256": "62b52f60d3fc9a4a4e0780a60e9c32328e4abc6a89a580f02fd1333ed32b243c",
    "real_source_admitted": false,
    "roster_identity": "OUT_OF_BAND_SHA256_REQUIRED",
    "schema": "FFBBP_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1",
@@ -530,7 +538,7 @@
      },
      "parent_c1_capability_sha256": {
 -      "const": "c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f"
-+      "const": "7c7f88846e3e59e247fe1439adbcbc02d2c82e1ec81eff1b33944fde550b7248"
++      "const": "bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07"
      },
      "parent_c1_registered_profile_sha256": {
        "additionalProperties": {

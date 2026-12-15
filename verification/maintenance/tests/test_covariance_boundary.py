@@ -86,3 +86,14 @@ def test_installed_profile_cards_match_all_six_implementations():
     for row in profiles:
         source = package.locate_file(row['implementation_file'])
         assert hashlib.sha256(source.read_bytes()).hexdigest() == row['implementation_sha256']
+
+
+def test_installed_registry_consumers_and_contract_bundle():
+    from ffbbp import p1_n29_contract_bridge as bridge, p1_c2_contracts as contracts
+    from ffbbp import p1_c1_six_profile_v2 as parent
+    assert bridge._model_profile().model_source_sha256 == bridge.N29_SOURCE_SHA
+    file = distribution('ffbbp-runtime').locate_file('release/P1_C1_CAPABILITY_MATRIX_R91_V2.json')
+    assert parent.build_matrix() == json.loads(file.read_text(encoding='utf-8'))
+    result = contracts.verify_bundle(*contracts.load_frozen_bundle())
+    assert result['contract_valid'] and not result['runtime_execution_authorized']
+    assert result['decision'] == 'CONTRACT_VALID_RELEASE_DENIED'
