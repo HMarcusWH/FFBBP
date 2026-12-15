@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full_source_sweep:
+        description: Run every available historical source module and retain incomplete outcomes
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -150,5 +155,46 @@ jobs:
         with:
           name: dev58-host-reconciliation
           path: ${{ runner.temp }}/dev58-host-records/reconciliation.json
+          if-no-files-found: error
+          retention-days: 30
+
+  source-sweep:
+    name: Complete public source sweep with all historical dispositions
+    needs: evidence-and-qualification
+    if: (github.event_name == 'pull_request' && startsWith(github.head_ref, 'feat/dev59-')) || (github.event_name == 'workflow_dispatch' && inputs.full_source_sweep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Download the same-run validated host evidence
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: dev58-host-*
+          path: ${{ runner.temp }}/dev58-host-records
+      - name: Install the expanded regression environment
+        run: |
+          python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-extended.txt
+      - name: Run every available module and retain incomplete results
+        run: |
+          python -I -B verification/diagnostics/dev59_hosted_regression.py \
+            --run --jobs 2 --timeout 1200 --out "$RUNNER_TEMP/source-sweep" \
+            --hosts "$RUNNER_TEMP/dev58-host-records/dev58-host-public/report.json" \
+                    "$RUNNER_TEMP/dev58-host-records/dev58-host-legacy/report.json"
+      - name: Preserve the full coverage ledger and raw outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev54-source-sweep
+          path: ${{ runner.temp }}/source-sweep
           if-no-files-found: error
           retention-days: 30
