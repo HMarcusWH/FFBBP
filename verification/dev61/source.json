@@ -1,0 +1,183 @@
+{
+  "additions": {
+    "ffbbp/dev60_hgco.py": "efbedc9117f1b8fb7fb326c0b4087fb840f668330480aaa38cba14792f0ce151",
+    "ffbbp/dev60_joint.py": "30121985183b89d6b8bf2f8bcffc7f9b515f9bc8d38911c286a17b00fb6c4211",
+    "ffbbp/dev60_performance.py": "69caddc724ed9dd314dbd4783e23d98faab7ea8ed2f6ef2d82a08e99e64f626d",
+    "ffbbp/dev61_bounds.py": "eebb89e8781c47e685fe6a2f7f615c7abc760947e884a1fc9264ba91c830d4d5",
+    "ffbbp/dev61_count.py": "b6a1d32a3dc952b6ef5ec0fd36df869a94cdbc5257fe9de804ac627770151f1e",
+    "ffbbp/dev61_posterior.py": "5b8e18ef1228767abf5712ae7983b5caf20de0786956a642500b27ffe9107e69"
+  },
+  "changed": {
+    "ffbbp/__init__.py": {
+      "after": "f8792d6a543d298593afdb10438ec6888dd0abd43a2b8c6ba9b2f78ec6c84613",
+      "before": "fb4092cf8b41a2da36b9f0a04c6d341bc002fdd1f7703cb48837e48ef32319b1"
+    },
+    "ffbbp/advance_conformance.py": {
+      "after": "1f7f3c19dd6c238e58e21d471a3b1edc01aaf8a8cc371153bf22d67a48fe2086",
+      "before": "540df5301cbc6d7adf623ab773e27bfaeec71f3ddd01e874c3f5148778ba93aa"
+    },
+    "ffbbp/dev60_hgco.py": {
+      "after": "efbedc9117f1b8fb7fb326c0b4087fb840f668330480aaa38cba14792f0ce151",
+      "before": "36d9a9b5a0a1ceb78c74c6b4ea1527619dd1cf0b74e1579b83f030305c9f804f"
+    },
+    "ffbbp/n29_variable_hgco.py": {
+      "after": "16a4d8e41d8fe4b553a70547217a80edc1e8c14aec2a901998168ec9ee7f04c4",
+      "before": "538ed3f74f24c8a3bca1beb9afe75b4511ecdd50fca4363035422515cfb14daf"
+    },
+    "ffbbp/n30_durable_replay.py": {
+      "after": "f199deb7a3007e88d5b8e4e1b55687c71de3921d77b2bca058d898a1faf3047d",
+      "before": "0448dbb2f9aaceef140dd8917a138fe46f416a3500e51dad0582c9f159581591"
+    },
+    "ffbbp/p1_c2_contracts.py": {
+      "after": "374f16159bf75935f049538e6c7c24fb732a9afeb955000535a38c7013785063",
+      "before": "3faacccbcff96dc88bba2115a3df8ab7bd64f0a7dc8fe5688bfa194b35a738c0"
+    },
+    "ffbbp/p1_n29_contract_bridge.py": {
+      "after": "6f23c713bb152aad27a6a0cb3493ec6c67ec80aac134d0d114ace6f2e75fc9b0",
+      "before": "c0ace1ba0b55fc04cf959fcee8007999be60f392065ed5b1db3d84602a267d34"
+    },
+    "ffbbp/p1p2_r1_shared_reporting.py": {
+      "after": "69b56d5df8d1a7243a05386c138e9f4df0539a2f5df251632e5a8dc49ddc60e5",
+      "before": "4422c4a08ffeab5f04212e5fc48200731be4ad71c390802942342e44659bb599"
+    },
+    "ffbbp/p1p2_r4_calibration.py": {
+      "after": "aa082f1fdfe124da31b845e383d1143af1b0e9d67f3e1ea0d914cb8565d0e90f",
+      "before": "ed9706f507ae99bfc02c74501da429cfebca18af6f636a50109f929c6032babe"
+    },
+    "ffbbp/p1p2_r5_dispatch.py": {
+      "after": "90d0d266645493ef519e93c65dd48a9c45854560df72bb52e0e3cac33f3aa55b",
+      "before": "a5b414fd99c4c25c33b8a2b6bf0408f39abb1f3a23ebf1963c30b6be2c530193"
+    },
+    "ffbbp/r92_synthetic_service_v1.py": {
+      "after": "5b494acf7522e75dd71ad7618805aa52a22777aec22a2afee45d19c9644a39d8",
+      "before": "d58a7cf9871f4e508d45c12dca7264dd3c8b98610f1d6b2a2f8d4755848c4b98"
+    },
+    "ffbbp/r93_external_custody_v1.py": {
+      "after": "fe8da09cb43275c95a065b2530d3db71bf20d08ca4fb2be73e07b39df860dee5",
+      "before": "cefed29cfbebcb9922a61b3a337342dda22168c795939b67eec44489c4069afc"
+    },
+    "ffbbp/u08c_bytetrack.py": {
+      "after": "d74c341b2fe0fb34c0089b6d663de6d67767fa5d8ec4afbf07a78a20b0012b7d",
+      "before": "336e68db129138c397d12c4e6c0cd9ade22559ddbb084233be5bff5271865bea"
+    },
+    "ffbbp_research_reference/n29_independent_variable_oracle.py": {
+      "after": "3649fb4a78c57967ee5134363aaf82c30ee8a55f066225ccd1fc74a893267b42",
+      "before": "69c4a2bcb453bb6cfe8c7883860ce4f5651adb81193ef994809c21e38b423939"
+    },
+    "ffbbp_research_reference/n30_independent_offline.py": {
+      "after": "5fa2f0764044d766976ead9cc3d8f65945b31d7667a0446f0b62fbf65f3b0af6",
+      "before": "377cd74ffea2562a270a0c1502ed728e441dd2d036ef04b4d704d8e9c552bf30"
+    },
+    "ffbbp_research_reference/n31_independent_audit.py": {
+      "after": "50f0e239a855239262fc0c5781d6524a8201dc3e58a92f93b74927df4517efaf",
+      "before": "0f725077d50976937a8ee617e54f3bba2cdd668a28787abce79f869948fb1e4b"
+    },
+    "ffbbp_research_reference/n34_independent_commit_review.py": {
+      "after": "ceabaf9d7c0b84715fb4a7f13b355ada1399c27fbba15d30002a1cba8e00dc21",
+      "before": "388192a0ee268a47fec178059238ada24340d1713695c4d5206c3e1eef11f711"
+    },
+    "ffbbp_research_reference/p1p2_r1_independent_oracle.py": {
+      "after": "f0a47a8d56950598b85c6d68ea583ad3ac8c0107d616d10ab2cd5dfe9e2d284c",
+      "before": "9eecd1e05dc4b8f2882bb7d6fa628adba67ad06d29b3ccd63e0e66308aebd333"
+    },
+    "ffbbp_research_reference/p1p2_r3_offline.py": {
+      "after": "43eb5eab12a329cea45af3991ba7f2db7d89cff5a4d6fb6637952c27356e4202",
+      "before": "f97283c0b2719208141afa69db4d2808df1e429387fb9da214e4885bd0bae4b5"
+    },
+    "ffbbp_research_reference/p1p2_r4_calibration_oracle.py": {
+      "after": "6d3f46e8bd65ac8e88664886ce679ab9159760365cde8ae6e94c1f9fce03645d",
+      "before": "5abf014ada8abd490fc267dcf7e64d7b3abdd67b8db1506483c6d8811e3a2cac"
+    },
+    "ffbbp_research_reference/p1p2_r4_offline.py": {
+      "after": "a17444531837b959da9d04a67cddc9ba5b604543df681d859cbff8c88fc32b97",
+      "before": "ea865a66332b82e9d78560fcad2cd0e45de92d0e3dec42c9e431d7570ad7dbea"
+    },
+    "ffbbp_research_reference/p1p2_r5_offline_router.py": {
+      "after": "ad74db7163b815bf50c65175b97db6b4673a0ca91d1995d10b73a01159e39ecd",
+      "before": "672c9b19dcb9a36d4d9dcae4c1fae8e37fd4674e5dcc5c2bd21614a8f1be6630"
+    },
+    "pyproject.toml": {
+      "after": "237611ec5086ffd39131165cfb2463964e24e246c01a03956c8391f954ec5a59",
+      "before": "b40075675676ad74ff8c2db1077491bc94caa35fbfa632ab986fda46ab407f14"
+    },
+    "release/P1_C1_CAPABILITY_MATRIX.json": {
+      "after": "e53f6c6c13ce0620cb1640572bda53fffd1c9a3c746333c6d50b0b80099f3950",
+      "before": "4f6bb96beb2ea67c2efe0af05f17ecbd8ec7aefb5bd38bb9a9899c4776a7eec9"
+    },
+    "release/P1_C1_CAPABILITY_MATRIX_R91_V2.json": {
+      "after": "c518112c7a5e525b18923b82356c972c2595ce422cb8fa16c56088326cbdcd59",
+      "before": "355f8afc8feb81bef6109ee3234ff035a06733fe0c3f48791a612e6257756fc8"
+    },
+    "release/P1_C2_ACCEPTANCE_PROTOCOL.json": {
+      "after": "b79e307fef7921c4ba5fdd653036614777eda41a63d47143385f203abaa413b2",
+      "before": "a96f9a9f62016516a831728982189d79e8af30b9b4cd6598b9ab711c90838f3c"
+    },
+    "release/P1_C2_MIGRATION_REGISTRY.json": {
+      "after": "d608a73bc6de8d7e5d502983ebda833f8525bc9950eecbcdffacc2ffe7601bb2",
+      "before": "28adab735893d11f5c3f111118dc0eb42d3b38303ecc20dc1c95b8fa891a90dc"
+    },
+    "release/P1_C2_PORTFOLIO_CONTRACT.json": {
+      "after": "ef9a6c8d384f2dc72e86db3d281254578d74791c4214045788aa2b64ec5a2a81",
+      "before": "89222ee1f7b7677f1ad93c538ae546e5fe1cb0603d9ee28e122bee3c271ba7de"
+    },
+    "release/P1_C2_PRODUCT_INTERFACE.json": {
+      "after": "86f8d38db3f924bbfac47646f3f8becd16ac00f5ffcbc7baf67f62482ce1e446",
+      "before": "42d23f65fe8fa8d2733ccb85016f0e8763e479684eab609f97b4a990791a3911"
+    },
+    "release/P1_R92_AUTHENTICATED_SYNTHETIC_SERVICE_POLICY_V1.json": {
+      "after": "33c758c682d8d7e35c8c2b8c423ce71ca65e4e5c5a8d2882a1fab7ae45c75fb4",
+      "before": "9e36f8b5ffb3beadd5d52cae7b7e2be821c5eb27b373aa1241c353e45cc4e175"
+    },
+    "release/P1_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1.json": {
+      "after": "dde15d2303efe379bdacc03d2a624b0bddff5840387f08c61a9f96ca8c5f47cd",
+      "before": "724397a7c138d814c45f2556f1d69458d8137b6b358f63ece9ceb6e82c5e7553"
+    },
+    "release/P1_REFERENCE_PROFILE_REGISTRY.json": {
+      "after": "d2a14c4e812648e3deb377586337be10f1452b681fa6b4c37cf230e5497eefda",
+      "before": "ad1926f52b9eb41e62546610b63ac249536f71ac5076c0c7ba5b3d3fe3d744a1"
+    },
+    "research_cases/CASE_A.json": {
+      "after": "ae5a99d64b7b6bdc9735fbba38d72e97470c0b2cbb42095ecf8e0c4ddd5c1aad",
+      "before": "a5bb5bf9014100d91690e3d33d491d80c015c353b8690936c75cdab6694ff373"
+    },
+    "research_cases/CASE_B.json": {
+      "after": "a793fe84ec5522ce72123caa54209b6f690e985d3d3a7e6f17b8d1be42657657",
+      "before": "d87033ed29bd528d72aaa14756b8edc1d56d7cf954031067bf25f9d68aa29646"
+    },
+    "research_cases/R4_CASE_A.json": {
+      "after": "30c9893c98128f827c40096490349ac00e94cd9afcfd595568dccfe7f7a9b468",
+      "before": "8f6ec3f43fb292b315b0c58bd43f43b52f2ceeb6d66c7c65720a691bd62e23df"
+    },
+    "research_cases/R4_CASE_B.json": {
+      "after": "01ca5f3b1edc955cd2c32b66993156561424431517935117abcb164889fe2300",
+      "before": "cb2284f077074d944e84ba895e3970f444c9b71b492dc9faea9ebc64a5dcae02"
+    },
+    "schemas/p1_c2_portfolio_v1.schema.json": {
+      "after": "4d7c25d93a3687d0716d59f714fa66362ece5e212469032963abd4f6d21d6d08",
+      "before": "c93aafb4f328c3f39053fb6953bd168f93cb3c4de04344adcf87f9fdc86c0fcd"
+    }
+  },
+  "dependency_locks": {
+    "requirements-build.txt": "57b08ab95bc83e9a811d6abe53c85b967e3a944a0f37fa8cd0f7565312608ad3",
+    "requirements-extended.txt": "3f295c102ea86fc0f175e90d5dd9463c398e4bc77ee9c76fabaaf535409c67ba",
+    "requirements-native-dev54.txt": "bd03b22b7c6b3d4ce2afdc4d248c8d8c9a3451166f570b6796b6648989219c52",
+    "requirements-replay.txt": "13c3be096d88d150c2eb9415a2996709326caac00a89966e0225661f6d6149be"
+  },
+  "independent_acceptance": false,
+  "parent_commit": "475a120e0609b611e92270bda625ea375f036099",
+  "parent_source_sha256": "c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963",
+  "preparation": {
+    "pyproject.toml": "16c3b81203901885093e73949f42ba7982393a9ef32c19c949b7f7a2b88de9ab",
+    "verification/dev60/distribution/source.json": "444076702e284950987a947ce1ddca9cb741e4868408ae11a281337cf864e7ce",
+    "verification/dev61/closing.py": "827fe071d281aad1f1d9dbf90bac2f5fd6aebb61cce55f4ffa9656277c96d2dc",
+    "verification/dev61/edition.py": "d34e2f40e4a834916a0d9949009eb4c5209350b7f32f1f825bf9d91b3645194d",
+    "verification/dev61/ffbbp_backend.py": "492609aa2b8dd7c1fd542a2a1b9da0119628ce566009a1b71cd8e64ff1af1b13",
+    "verification/dev61/native/admission.py": "896d02dfec266a00a76492bf9142b25d8d7fff18a5f243c42d8f53d88c5909ca",
+    "verification/dev61/tails.py": "ef3a34fcc102fb06b7c53909bc3251118b440deba16a94c802076dafb18cdba2"
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_DEV61_EDITION_V1",
+  "source_files": 1699,
+  "source_sha256": "09a66bb40e3a20af664df2dba83f8af742554df2b7585a0153879539804a78c8",
+  "version": "2.0.0.post2.dev61+build20261215"
+}

@@ -1,0 +1,3 @@
+# Linux x86-64, CPython 3.13.5. Private DEV61 research worker only.
+torch==2.10.0+cpu --hash=sha256:8d316e5bf121f1eab1147e49ad0511a9d92e4c45cc357d1ab0bee440da71a095
+torchvision==0.25.0+cpu --hash=sha256:90eec299e1f82cfaf080ccb789df3838cb9a54b57e2ebe33852cd392c692de5c

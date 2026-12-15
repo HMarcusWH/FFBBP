@@ -2,9 +2,13 @@
 
 FFBBP is a research runtime for Bayesian inference over physical histories, group structure, shared fields, aggregate counts and observation operators. It combines executable synthetic reference models with a separate mathematical library studying identifiability and the limits of inference. Start with the [current architecture](docs/CURRENT_ARCHITECTURE.md), [mathematical foundations](mathematics/FOUNDATIONS.md) and [51 statement records](verification/register/BATCH12_46_STATEMENT_RECONCILIATION.json).
 
-## DEV60 engineering candidate
+## DEV61 engineering candidate
 
-Use the [second DEV60 build](verification/DEV60_INTEGRATION.md#checkpoint-accuracy) for H/G/C/O checkpoints. It refuses unresolved count tails and lost path mass before committing a result.
+[Build the research runtime from the repository root](verification/DEV61_ENGINEERING.md). DEV61 repairs rare count probabilities and rational evidence displays, reconstructs the joint posterior and adds [finite association and smoothing bounds](verification/dev61/BOUNDS.md). Earlier snapshots remain available for reproducing historical results. Independent review and release are open.
+
+### Earlier DEV60 candidate
+
+The [second DEV60 build](verification/DEV60_INTEGRATION.md#checkpoint-accuracy) refuses unresolved count tails and lost path mass before committing a result.
 
 [Review the integrated evidence](verification/DEV60_INTEGRATION.md) or [build the opt-in package](verification/dev60/distribution/README.md). DEV60 adds joint path and smoothing bounds, replayable H/G/C/O projections and exact polynomial moments. It recovers two synthetic H reference suites, checks a native OC-SORT comparator and prepares four independent studies. The [74-requirement matrix](verification/dev60/programme.json) keeps engineering observations separate from qualification. All independent decisions remain open.
 

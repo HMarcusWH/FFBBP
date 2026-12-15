@@ -161,7 +161,7 @@ jobs:
   source-sweep:
     name: Complete public source sweep with all historical dispositions
     needs: evidence-and-qualification
-    if: (github.event_name == 'pull_request' && startsWith(github.head_ref, 'feat/dev59-')) || (github.event_name == 'workflow_dispatch' && inputs.full_source_sweep)
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.full_source_sweep)
     runs-on: ubuntu-latest
     timeout-minutes: 350
     container: python:3.12.16-trixie

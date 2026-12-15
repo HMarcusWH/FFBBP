@@ -92,7 +92,7 @@ jobs:
           python -I -B verification/diagnostics/test_dev54_regression.py -v
           python -I -B verification/diagnostics/test_dev54_distribution.py -v
           GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
-            python -I -B verification/diagnostics/dev59_programme.py
+            python -I -B verification/dev61/lineage.py
           GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
             python -I -B verification/diagnostics/dev57_source.py --historical-owner
           python -I -B verification/diagnostics/dev54_regression.py > "$RUNNER_TEMP/dev54-engineering/source-census.json"
