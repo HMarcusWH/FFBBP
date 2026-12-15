@@ -106,7 +106,7 @@
       "before": "746a0f5e4f139fc887c3fc11a265e80e214ca8c103b7eaf7b63a9abf9ed565e9"
     },
     "ffbbp/geometry.py": {
-      "after": "2e15669853e80a1952382f0d913869a5de70615f29e60edbc72dc6a65c2c866d",
+      "after": "108e6255123939bd267e8ce6dc88f607267df2d2764eb17a83bc5a26e1f403fb",
       "before": "1e25b25aea5b30d8b0e64b869716116ff64313ed893de194690d8c0047f9eb3a"
     },
     "ffbbp/kalman.py": {
@@ -122,7 +122,7 @@
       "before": "f199deb7a3007e88d5b8e4e1b55687c71de3921d77b2bca058d898a1faf3047d"
     },
     "ffbbp/observations.py": {
-      "after": "2b4addcc3b148ee1e66ee4854210d9546b258f844244ad02c60fb08eede344ca",
+      "after": "dc7a82ffca74be244792967ade86f78c90a083683d6befaf214f94ba75af1328",
       "before": "9bced884a59232495db94c6912e7c4f9ebc832191423772b4a66819d053a9d87"
     },
     "ffbbp/p1_c2_contracts.py": {
@@ -278,7 +278,7 @@
       "before": "dde15d2303efe379bdacc03d2a624b0bddff5840387f08c61a9f96ca8c5f47cd"
     },
     "release/P1_REFERENCE_PROFILE_REGISTRY.json": {
-      "after": "74d90185c53f73eecfa0a23375bcb22087e3fe6b7301962680440475bb853075",
+      "after": "3c66ec77c25ed553249297b39febeed45c94923f65f789de6e478f0643082cd9",
       "before": "d2a14c4e812648e3deb377586337be10f1452b681fa6b4c37cf230e5497eefda"
     },
     "schemas/p1_c2_portfolio_v1.schema.json": {
@@ -309,7 +309,7 @@
   "independent_acceptance": false,
   "patches": {
     "allocation.patch": "99a984806e66b5385156b4d6db232767f96964e505a51a37ee60fecc159eea4c",
-    "clocks.patch": "1e6409e07cf253c05380141931d1834a258d154ffba1de352ee7da9d59e9076b",
+    "clocks.patch": "7b19fc54cfae123e012e65bb386bae4d448188b1bfa57702dbc90438f351f823",
     "generator.patch": "a2c5a7c198729f0e16c0ac24f9dd3f7bc96f9fa0c9ee6d127989c81ff6f95826",
     "joint-review.patch": "be7182fabbcaff2c0e8ce0943aa161c58f096536a51b796bb38b5a79749ddf8b",
     "pilot.patch": "0baac346d1ff3b7605b3d1fc450ed556146c973b7da81b76c8527ce5a7997095",
@@ -317,8 +317,8 @@
     "quotient.patch": "81acc0482b9b2573aaecbe87f6a9c70388848f59b43abefa6b64ad08d83f0237",
     "reference.patch": "c61e6c46eda0da271b8cd59b323f681d7a6cae5ac073909ee6491148a9f15817",
     "reviewers.patch": "7d2d3c65e59340ddb3b33fab13a47737ba2c0fee0abd529235e8e063bbf082b5",
-    "scores.patch": "b29bdbff9b827da0da4ab75ac280944d2fd08604a50aa61d32988d097117baea",
-    "tracking.patch": "eab3d7896dc992ef74f08da34664b7dd8502d0cf8072215d2fae350d69270dba"
+    "scores.patch": "b7bce56d7eec72c163d5a560cf476b5e06ee1a3d5861ff0b4f02fbd4033c5655",
+    "tracking.patch": "1330814d9e0ddaa16e6f3c5c0acd401473613dc1a0501fa372fa51444e578c84"
   },
   "preparation": {
     "pyproject.toml": "f96801bb8cbdf16ef5c2e2b7c6826c576062db4684616b9ec04028c9d047d6a6",
@@ -328,6 +328,6 @@
   "release_authorized": false,
   "schema": "FFBBP_DEV62_MAINTENANCE_V1",
   "source_files": 1699,
-  "source_sha256": "c4906c2f32b38a1aa40119bf25f3231601a2871a2d3ba96be160b79ddf9b340f",
+  "source_sha256": "1460d107889434ecbb8440f389dfa5db17f170748158a10dc526b690cb5df1c3",
   "version": "2.0.0.post2.dev61+build20261215.1"
 }

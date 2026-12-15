@@ -556,29 +556,62 @@
      return {'mean':sm,'covariance':sc,'filtered_mean':np.asarray(filtered),'log_evidence':float(ll)}
 --- a/ffbbp/observations.py
 +++ b/ffbbp/observations.py
-@@ -10,6 +10,21 @@
+@@ -10,6 +10,54 @@
  from pathlib import Path
  import numpy as np
  from .common import Refusal,digest
 +
++def _exact_psd(a):
++    """Decide the sign at the boundary for the supplied binary64 entries."""
++    from fractions import Fraction
++    rows = [[Fraction.from_float(float(x)) for x in row] for row in a]
++    # A positive pivot reduces PSD to PSD of its Schur complement. A zero
++    # pivot requires an entire zero row by the 2-by-2 principal minors.
++    for i, row in enumerate(rows):
++        pivot = row[i]
++        if pivot < 0:
++            return False
++        if not pivot:
++            if any(row[i+1:]):
++                return False
++            continue
++        for j in range(i+1, len(rows)):
++            if row[j]:
++                factor = row[j] / pivot
++                for k in range(j, len(rows)):
++                    rows[j][k] -= factor * row[k]
++    return True
++
++
 +def checked_psd(matrix, name):
-+    """Validate a covariance on its own scale, including exact zero noise."""
++    """Check finite symmetric covariance without clipping any eigenvalues."""
 +    a = np.asarray(matrix, float)
 +    if (a.ndim != 2 or not a.shape[0] or a.shape[0] != a.shape[1]
 +            or not np.all(np.isfinite(a)) or not np.array_equal(a, a.T)):
 +        raise Refusal(name + ' must be a finite symmetric matrix')
++    scale = np.max(np.abs(a))
++    if scale == 0:
++        return a
++    # Normalize before computing a roundoff screen. The band selects a
++    # slower decision procedure, never a permitted amount of negative noise.
 +    try:
-+        smallest = np.linalg.eigvalsh(a)[0]
-+    except np.linalg.LinAlgError as error:
-+        raise Refusal(name + ' eigensystem unresolved') from error
-+    if not np.isfinite(smallest) or smallest < 0:
++        with np.errstate(under='ignore'):
++            smallest = np.linalg.eigvalsh(a / scale)[0]
++    except np.linalg.LinAlgError:
++        smallest = np.nan
++    band = 32 * len(a) * np.finfo(float).eps
++    if not np.isfinite(smallest) or abs(smallest) <= band:
++        valid = _exact_psd(a)
++    else:
++        valid = smallest > 0
++    if not valid:
 +        raise Refusal(name + ' must be positive semidefinite')
 +    return a
 +
 
  @dataclass(frozen=True)
  class Scan:
-@@ -41,8 +56,7 @@
+@@ -41,8 +89,7 @@
          # Coincident numeric marks can be separate events; no identity is inferred.
          object.__setattr__(self,'marks',tuple(sorted(rows)))
          if self.extra_covariance is not None:
@@ -588,7 +621,7 @@
              if rows and a.shape[0]!=len(rows[0]):raise Refusal('covariance dimension')
              object.__setattr__(self,'extra_covariance',tuple(map(tuple,a)))
      @property
-@@ -96,9 +110,13 @@
+@@ -96,9 +143,13 @@
      import hashlib
      raw=Path(path).read_bytes()
      if hashlib.sha256(raw).hexdigest()!=calibration['source_sha256']:raise Refusal('CSV source hash mismatch')
@@ -604,7 +637,7 @@
      result=[]
      for row in csv.DictReader(raw.decode().splitlines()):
          if row['units']!=calibration['input_units']:raise Refusal('input units')
-@@ -108,5 +126,5 @@
+@@ -108,5 +159,5 @@
              y=np.asarray(y,float)
              if y.shape!=(A.shape[1],):raise Refusal('raw mark dimension')
              output.append(tuple(A@y+b))

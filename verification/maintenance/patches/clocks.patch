@@ -496,6 +496,15 @@
    "schema": "FFBBP_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1",
 --- a/release/P1_REFERENCE_PROFILE_REGISTRY.json
 +++ b/release/P1_REFERENCE_PROFILE_REGISTRY.json
+@@ -53,7 +53,7 @@
+     {
+       "profile_key": "D24AY_TINY",
+       "implementation_file": "ffbbp/d24ay_hgco_typed_pilot.py",
+-      "implementation_sha256": "e3563c5edc42ca2a534c3918a841dd48f5a4fc59bac168526a3258b17c11804c",
++      "implementation_sha256": "45b0e380966637f617c0f7e560ddb3f6fd4293a297b9b9b8f2b9f3f1edd958bf",
+       "source_model_id": "FFBBP_D24AY_TINY_HGCO_CONTRACT_DEMONSTRATOR_V1",
+       "family": "JOINT_HGCO",
+       "admission_status": "RESEARCH_ONLY",
 @@ -141,7 +141,7 @@
      {
        "profile_key": "D24BB_REGISTERED_CLOCK",

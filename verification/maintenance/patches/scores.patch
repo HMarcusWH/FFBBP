@@ -273,17 +273,26 @@
      if completed is None:raise NumericInconclusive('no fidelity attempt completed')
 --- a/ffbbp/geometry.py
 +++ b/ffbbp/geometry.py
-@@ -24,11 +24,15 @@
+@@ -11,6 +11,7 @@
+ from scipy.special import expit
+ from .common import Refusal,digest,plain
+ from .model import Model
++from .observations import checked_psd
+
+ @dataclass(frozen=True)
+ class SignatureMap:
+@@ -24,11 +25,15 @@
          x=np.asarray(x,float);center=np.asarray(self.center);scale=np.asarray(self.scale);P=np.asarray(self.projection);ell=np.asarray(self.lengthscales)
          if x.shape!=center.shape or not np.all(np.isfinite(x)):raise Refusal('signature input')
          u=(x-center)/scale;z=self.clip*np.tanh(u/self.clip);out=P@(z/ell)
 +        if not np.all(np.isfinite(out)):raise Refusal('signature output')
          cov=None
          if covariance is not None:
-             C=np.asarray(covariance,float)
+-            C=np.asarray(covariance,float)
 -            if C.shape!=(len(x),len(x)) or not np.allclose(C,C.T) or np.linalg.eigvalsh(C).min()<-1e-12:raise Refusal('signature covariance')
 -            J=P@np.diag((1-np.tanh(u/self.clip)**2)/(scale*ell));cov=J@C@J.T
-+            if C.shape!=(len(x),len(x)) or not np.all(np.isfinite(C)) or not np.allclose(C,C.T) or np.linalg.eigvalsh(C).min()<-1e-12:raise Refusal('signature covariance')
++            C=checked_psd(covariance,'signature covariance')
++            if C.shape!=(len(x),len(x)):raise Refusal('signature covariance')
 +            J=P@np.diag((1-np.tanh(u/self.clip)**2)/(scale*ell))
 +            with np.errstate(over='ignore',invalid='ignore'):
 +                cov=J@C@J.T
@@ -291,7 +300,7 @@
          return out,cov
      @property
      def digest(self):return digest(asdict(self))
-@@ -38,10 +42,12 @@
+@@ -38,10 +43,12 @@
      train=[r for r in records if r.get('partition')=='TRAIN']
      if len(train)<3 or len({r['record_id'] for r in train})!=len(train):raise Refusal('at least three unique TRAIN records')
      train=sorted(train,key=lambda r:r['record_id']);X=np.asarray([r['features'] for r in train],float)
@@ -305,7 +314,7 @@
      Z=clip*np.tanh((X-center)/scale/clip);ell=np.ones(p)
      if pairs:
          index={r['record_id']:i for i,r in enumerate(train)};dif=[];labels=[]
-@@ -81,6 +87,9 @@
+@@ -81,6 +88,9 @@
  """
      X=np.asarray(coordinates,float);U=np.asarray(inducing,float)
      if X.ndim!=2 or U.ndim!=2 or len(X)!=base.D or X.shape[1]!=U.shape[1] or not len(U) or lengthscale<=0 or variance<=0 or not 0<=temporal_rho<1:raise Refusal('spatial GP basis')
