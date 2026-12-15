@@ -1,5 +1,9 @@
 # Research status
 
+## DEV60 review · 15 December 2026
+
+The [integration record](verification/DEV60_INTEGRATION.md) separates the 7,989 observed passes on the inherited runtime from new mathematical, package and experiment checks. All 39 historical comparisons remain visible. The 59-module review candidate preserves the inherited 2,650 constants and adds 24. [Study protocols](verification/dev60/science/README.md) still require independent administration.
+
 ## DEV59 integrated candidate · 14 December 2026
 
 The [verification record](verification/DEV59_VERIFICATION.md) distinguishes new source, executed calculations, kernel-checked mathematics, historical observations and independent acceptance. All 1,691 DEV58 runtime paths retain their bytes. Two opt-in modules add adaptive polynomial enclosures, finite current-marginal history certificates, bounded exact-input caching and a verifiable fixed/adaptive budget scheduler.

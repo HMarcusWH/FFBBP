@@ -1,5 +1,11 @@
 # Current research architecture
 
+## DEV60 opt-in integration
+
+The [staging contract](../verification/dev60/distribution/source.json) adds three modules to a disposable packaging copy. The finite path solver uses all target trajectories in its messages. Pruning applies to the approximating law only. The separate H/G/C/O bridge projects the existing N29 joint posterior and compares it with an exhaustive oracle. N30 retains sole authority over correction commits. No projected statistic is admitted as new evidence. The polynomial and cache APIs preserve the target model and expose their own work counts. See the [integration tests and limits](../verification/DEV60_INTEGRATION.md).
+
+## Inherited architecture
+
 This document describes the executable research system at development build 59. The original October architecture is a design reference; the modules and records linked here determine the implemented scope. The historical programme is preserved in [programme.json](../runtime/records/programme.json). A development test does not grant one of its independent acceptances.
 
 ## DEV59 certified calculations and work allocation
