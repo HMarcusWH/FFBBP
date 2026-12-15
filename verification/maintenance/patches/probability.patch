@@ -1,0 +1,211 @@
+--- a/ffbbp/certificates.py
++++ b/ffbbp/certificates.py
+@@ -23,16 +23,58 @@
+     return {'lower':lb,'upper':ub,'premise':'provided unnormalized weight intervals contain true weights','arithmetic':'binary64, not independently outward-rounded'}
+
+
++def _upper_binary64(q):
++    """Round a nonnegative rational in [0,1] toward positive infinity."""
++    q = min(Fraction(1), q)
++    out = float(q)
++    return math.nextafter(out, math.inf) if Fraction(out) < q else out
++
++
++def _path_upper(epsilon, steps):
++    """Bound 1-(1-epsilon)**steps with downward-rounded binary powering."""
++    if not steps or not epsilon:
++        return 0.
++    # Retain all binary64 place values plus 78 guard bits. Truncating
++    # nonnegative factors can only decrease the shared path mass.
++    unit = 1 << 1152
++    overlap = unit
++    base = int((1 - epsilon) * unit)
++    while steps:
++        if not base:
++            return 1.
++        if steps & 1:
++            overlap = overlap * base // unit
++        steps >>= 1
++        base = base * base // unit
++    return _upper_binary64(Fraction(unit - overlap, unit))
++
++
+ def prior_pruning_tv(prior_discarded_mass,likelihood_upper,evidence_lower):
+     if not 0<=prior_discarded_mass<=1 or likelihood_upper<0 or evidence_lower<=0 or not all(math.isfinite(x) for x in (prior_discarded_mass,likelihood_upper,evidence_lower)):raise Refusal('pruning bound premises')
+-    return min(1.,prior_discarded_mass*likelihood_upper/evidence_lower)
++    return _upper_binary64(Fraction(prior_discarded_mass) * Fraction(likelihood_upper)
++                           / Fraction(evidence_lower))
+
+
+ def finite_kernel_path_tv(K,L,steps):
+     K=np.asarray(K,float);L=np.asarray(L,float)
+     if K.ndim!=2 or K.shape!=L.shape or K.shape[0]!=K.shape[1] or type(steps) is not int or steps<0:raise Refusal('finite kernel shapes/horizon')
+-    check_rows(K,'K');check_rows(L,'L');epsilon=float(np.max(np.sum(abs(K-L),axis=1)/2))
+-    return {'one_step_uniform_tv':epsilon,'path_tv_upper':min(1.,1-(1-epsilon)**steps),'same_initial_law_required':True}
++    if not len(K):
++        raise Refusal('empty kernel')
++    check_rows(K,'K')
++    check_rows(L,'L')
++    # check_rows permits small row-sum errors. Define a stochastic row
++    # explicitly by normalizing the supplied binary64 values as rationals.
++    def normalized(row):
++        weights = tuple(Fraction(float(x)) for x in row)
++        mass = sum(weights)
++        return tuple(v / mass for v in weights)
++
++    epsilon = max(sum(abs(x-y) for x,y in zip(normalized(a),normalized(b))) / 2
++                  for a,b in zip(K,L))
++    return {'one_step_uniform_tv': _upper_binary64(epsilon),
++            'path_tv_upper': _path_upper(epsilon, steps),
++            'same_initial_law_required': True,
++            'row_interpretation': 'NORMALIZED_BINARY64_WEIGHTS_EXACT_RATIONAL'}
+
+
+ def exact_joint_quotient(joint,decision_partition):
+--- a/ffbbp/u07_operator_laws.py
++++ b/ffbbp/u07_operator_laws.py
+@@ -31,6 +31,23 @@
+     return a+math.log(-math.expm1(b-a))
+
+
++def _logsf(y, location, scale, df):
++    """Preserve Student tails when squaring the standardized input overflows."""
++    z = (y-location)/scale
++    if not math.isfinite(z):
++        raise NumericInconclusive('standardized interval endpoint overflow')
++    if z >= 1e140:
++        if not .5 <= df <= 1000:
++            raise NumericInconclusive('extreme Student tail outside factor profile')
++        # With h=(df+1)/2 and density c*(1+t*t/df)**(-h), the integral
++        # from z to infinity lies between A*(1+df/z**2)**(-h) and A,
++        # A=c*df**h*z**(-df)/df. The log gap is at most h*df/z**2.
++        h = (df+1)*.5
++        log_c = math.lgamma(h)-math.lgamma(df*.5)-.5*math.log(df*math.pi)
++        return log_c + (h-1)*math.log(df) - df*math.log(z)
++    return float(t.logsf(y,df,loc=location,scale=scale))
++
++
+ def _finite_log_interval(lo, hi, location, scale, df):
+     width = hi - lo
+     distance = max(lo - location, location - hi, 0.)
+@@ -48,10 +65,10 @@
+         b = student_logpdf(offset + width * (.5 + math.sqrt(3)/6), 0., scale, df)
+         return math.log(width) + float(np.logaddexp(a, b)) - math.log(2.)
+     if lo >= location:
+-        return _logdiff(float(t.logsf(lo,df,loc=location,scale=scale)),
+-                        float(t.logsf(hi,df,loc=location,scale=scale)))
+-    return _logdiff(float(t.logcdf(hi,df,loc=location,scale=scale)),
+-                    float(t.logcdf(lo,df,loc=location,scale=scale)))
++        return _logdiff(_logsf(lo,location,scale,df),
++                        _logsf(hi,location,scale,df))
++    return _logdiff(_logsf(-hi,-location,scale,df),
++                    _logsf(-lo,-location,scale,df))
+
+
+ def student_log_interval(lo: float | None, hi: float | None, location: float, scale: float, df: float) -> float:
+@@ -60,8 +77,8 @@
+     if lo is not None and hi is not None and not lo<hi:raise Refusal('operator censoring interval must have positive width')
+     real(location,'location');real(scale,'scale',minimum=0,strict_min=True);real(df,'df',minimum=0,strict_min=True)
+     if lo is None and hi is None:return 0.
+-    if lo is None:ans=float(t.logcdf(hi,df,loc=location,scale=scale))
+-    elif hi is None:ans=float(t.logsf(lo,df,loc=location,scale=scale))
++    if lo is None:ans=_logsf(-hi,-location,scale,df)
++    elif hi is None:ans=_logsf(lo,location,scale,df)
+     else:ans=_finite_log_interval(lo,hi,location,scale,df)
+     if not math.isfinite(ans):raise NumericInconclusive('operator interval probability unresolved')
+     return min(ans,0.)
+--- a/ffbbp/u07_count_laws.py
++++ b/ffbbp/u07_count_laws.py
+@@ -42,6 +42,16 @@
+         if hi < lo: raise Refusal('reversed count interval')
+
+
++def _nb_logs(mu, r):
++    """Return log(1+mu/r) and log(mu/(mu+r)) for positive inputs."""
++    ratio = mu / r
++    if not math.isfinite(ratio):
++        correction = math.log1p(r / mu)
++        return math.log(mu) - math.log(r) + correction, -correction
++    normalizer = math.log1p(ratio)
++    return normalizer, math.log(mu) - math.log(r) - normalizer
++
++
+ def logpmf(n: int, mu: float, dispersion: float | None) -> float:
+     """Closed normalized PMF: r=dispersion, Var(N)=mu+mu**2/r."""
+     count_int(n); real(mu, 'mean', minimum=0)
+@@ -50,8 +60,9 @@
+     if dispersion is None:
+         return n*math.log(mu)-mu-math.lgamma(n+1)
+     r=dispersion
++    normalizer, log_q = _nb_logs(mu, r)
+     return (math.lgamma(n+r)-math.lgamma(r)-math.lgamma(n+1)
+-            -r*math.log1p(mu/r)+n*(math.log(mu)-math.log(r)-math.log1p(mu/r)))
++            -r*normalizer+n*log_q)
+
+
+ def logpmf_relative_zero(n: int, mu: float, dispersion: float | None) -> float:
+@@ -65,8 +76,8 @@
+     if mu==0:return 0. if n==0 else -math.inf
+     if dispersion is None:return n*math.log(mu)-math.lgamma(n+1)
+     r=dispersion
+-    return (math.lgamma(n+r)-math.lgamma(r)-math.lgamma(n+1)
+-            +n*(math.log(mu)-math.log(r)-math.log1p(mu/r)))
++    _, log_q = _nb_logs(mu, r)
++    return math.lgamma(n+r)-math.lgamma(r)-math.lgamma(n+1)+n*log_q
+
+
+ def log_count_interval(lo: int, hi: int | None, mu: float, dispersion: float | None) -> float:
+@@ -97,8 +108,12 @@
+             raise NumericInconclusive('negative binomial tail below resolved range')
+         result = math.log(tail)
+     else:
+-        result=float(poisson.logsf(lo-1,mu) if dispersion is None
+-                     else nbinom.logsf(lo-1,dispersion,1/(1+mu/dispersion)))
++        if dispersion is None:
++            result = float(poisson.logsf(lo-1,mu))
++        else:
++            ratio = mu / dispersion
++            p = 1 / (1 + ratio) if math.isfinite(ratio) else (dispersion / mu) / (1 + dispersion / mu)
++            result = float(nbinom.logsf(lo-1, dispersion, p))
+     if not math.isfinite(result) or (lo > 1 and result < math.log(float_info.min)):
+         raise NumericInconclusive('positive count-tail probability not resolved; no zero substitution')
+     return result
+@@ -242,8 +257,36 @@
+     if d<1 or d>3 or K.shape!=(d,d) or e.shape!=(d,) or not np.all(np.isfinite(m)) or not np.all(np.isfinite(K)) or not np.all(np.isfinite(e)) or np.any(e<0):raise Refusal('Cox moment dimensions/values')
+     if not _cox_psd(K):raise Refusal('Cox covariance must be symmetric and PSD')
+     with np.errstate(over='ignore',under='ignore',invalid='ignore'):
+-        avg=e*np.exp(m+.5*np.diag(K));cov=np.outer(avg,avg)*np.expm1(K)+np.diag(avg)
+-    if np.any((e>0)&(avg==0)):raise NumericInconclusive('positive Cox mean underflow')
++        exponent = m + .5*np.diag(K)
++        intensity = np.exp(exponent)
++        avg = e * intensity
++        # Scale effort before exponentiating when intensity alone is
++        # subnormal or overflows. A zero effort is an exact structural zero.
++        for i in range(d):
++            if not e[i]:
++                avg[i] = 0.
++            elif intensity[i] < float_info.min or not math.isfinite(intensity[i]):
++                avg[i] = np.exp(math.log(e[i]) + exponent[i])
++        if np.any((e > 0) & (avg < float_info.min)):
++            raise NumericInconclusive('positive Cox mean underflow')
++        products = np.outer(avg, avg)
++        mixed = products * np.expm1(K)
++        for i in range(d):
++            for j in range(i+1):
++                k = K[i,j]
++                if not avg[i] or not avg[j] or not k:
++                    value = 0.
++                elif (products[i,j] < float_info.min or not math.isfinite(products[i,j])
++                      or not math.isfinite(mixed[i,j])):
++                    log_factor = k + math.log1p(-math.exp(-k)) if k > 1 else math.log(abs(math.expm1(k)))
++                    log_abs = math.fsum((math.log(avg[i]), math.log(avg[j]), log_factor))
++                    value = math.copysign(float(np.exp(log_abs)), k)
++                else:
++                    value = mixed[i,j]
++                if i != j and avg[i] and avg[j] and k and abs(value) < float_info.min:
++                    raise NumericInconclusive('Cox cross-covariance underflow')
++                mixed[i,j] = mixed[j,i] = value
++        cov = mixed + np.diag(avg)
+     if not np.all(np.isfinite(avg)) or not np.all(np.isfinite(cov)):raise NumericInconclusive('Cox moment overflow')
+     if not _cox_psd(cov):raise NumericInconclusive('invalid computed Cox count covariance')
+     return avg,cov

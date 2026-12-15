@@ -1,4 +1,4 @@
-"""Reproduce the default checkout wheel, compare three builds and test the installed runtime."""
+"""Reproduce the DEV61 baseline wheel, compare three builds and test the installed runtime."""
 from __future__ import annotations
 
 import argparse
@@ -20,14 +20,14 @@ require = parent.require
 
 
 def checkout_build(out, wheel, sdist):
-    """Compare pip's repository entry point and the project sdist to the clean builds."""
+    """Compare the historical entry point and the project sdist to the clean builds."""
     checkout = out / "checkout"
     checkout.mkdir()
     env = dict(os.environ, PIP_DISABLE_PIP_VERSION_CHECK="1", PYTHONDONTWRITEBYTECODE="1")
     env.pop("SOURCE_DATE_EPOCH", None)
     commands = [
         ["-m", "pip", "wheel", "--no-cache-dir", "--no-index", "--no-build-isolation",
-         "--no-deps", "--wheel-dir", str(checkout), "."],
+         "--no-deps", "--wheel-dir", str(checkout), str(HERE)],
         ["-c", "import sys; sys.path.insert(0, 'verification/dev61'); "
          "import ffbbp_backend as b; b.build_sdist(sys.argv[1])", str(checkout)],
     ]

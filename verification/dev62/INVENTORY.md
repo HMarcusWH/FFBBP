@@ -21,7 +21,7 @@ The tab-separated [inventory](inventory.tsv) is sorted by Git path. Each row des
 
 A dash means no other matching reference was found. Identical bytes can occur at several paths. A digest match is a lead for inspection. A path can also matter through an import, aggregate tree hash, hardcoded filename or workflow. The candidate check therefore preserves every retained row, even where all three reference columns are empty.
 
-For example, find `pyproject.toml`, then follow its `sha256_refs` entry. It leads to the [DEV61 source manifest](../dev61/source.json). Editing the root build metadata would invalidate that contract. The [edition builder](../dev61/edition.py) independently verifies the staged runtime.
+For example, find `pyproject.toml`, then follow its `sha256_refs` entry. It leads to the [DEV61 source manifest](../dev61/source.json). That historical build metadata now lives in a [dedicated project file](../dev61/pyproject.toml). The current root builds the [corrected package](../maintenance/README.md). The [edition builder](../dev61/edition.py) independently verifies the staged runtime.
 
 ## Run the checks
 

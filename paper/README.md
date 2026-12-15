@@ -4,6 +4,8 @@ Marcus Hermansson · Research preprint · DEV62 · 15 December 2026 · 47 pages
 
 [Read the paper](FFBBP_2_0_MASTER_PAPER.pdf) · [Download the PDF](FFBBP_2_0_MASTER_PAPER.pdf?raw=1) · [Find a section in the code](SECTIONS.md) · [Rebuild the exhibits](exhibits/README.md) · [Citation](#citation)
 
+**Post-publication audit.** The PDF describes the original runtime. Read the [mathematical corrections](../docs/audit/README.md) before interpreting the simulation, pruning and verification results. The [rewrite plan](../docs/audit/PAPER_PLAN.md) identifies the results to retain, repeat and qualify. Both [builds](../verification/maintenance/README.md) are available from the checkout.
+
 Can two trackers agree on every position distribution and still disagree about the trajectory? Yes. Imagine that an object is equally likely to be on the left or the right at both observations. In one model it always stays where it started. In another it always switches sides. The snapshots agree, yet the models give opposite answers to the question of whether the object moved.
 
 FFBBP keeps the observation times, possible origins of each report and physical states together in a history. The paper asks how much the answer can change when a computation keeps only some histories.

@@ -1,0 +1,852 @@
+--- a/ffbbp/assignment.py
++++ b/ffbbp/assignment.py
+@@ -10,7 +10,7 @@
+ from functools import lru_cache
+ import heapq,itertools,math
+ from scipy.special import logsumexp
+-from .common import WorkMeter
++from .common import WorkMeter, NumericInconclusive, Refusal
+
+
+ def ranked_assignments(options,new_likelihoods,limit,meter:WorkMeter):
+@@ -45,3 +45,44 @@
+             u=used|(1<<j) if j>=0 else used;newprefix=prefix+math.log(L);bound=newprefix+tail(i+1,u)[1]
+             if math.isfinite(bound):heapq.heappush(heap,(-bound,next(counter),i+1,u,newprefix,choices+(choice,)))
+     return partition,out
++
++def existence_pair(present, absent):
++    """Normalise independent nonnegative masses without taking a complement.
++
++    The absent mass of a first detection can be positive even when the
++    rounded probability of existence is one. Later observations can make
++    that small mass the only surviving explanation of an earlier mark.
++    """
++    total = present + absent
++    if not math.isfinite(total) or min(present, absent) < 0:
++        raise NumericInconclusive('Bernoulli mass out of range')
++    if total == 0:
++        return 0., 0., 0.  # a genuinely unsupported assignment
++    p, q = present / total, absent / total
++    if (p == 0 < present) or (q == 0 < absent):
++        raise NumericInconclusive('Bernoulli probability underflow')
++    return total, p, q
++
++
++def restore_absence(record):
++    """Older point-target checkpoints require replay from the source scans."""
++    p, q = record.get('r'), record.get('absence')
++    if (type(p) not in (int, float) or type(q) not in (int, float)
++            or not 0 <= p <= 1 or not 0 <= q <= 1
++            or not math.isclose(p + q, 1., rel_tol=0, abs_tol=1e-14)):
++        raise Refusal('checkpoint lacks valid Bernoulli masses, replay the source scans')
++    return q
++
++def positive_product(left, right):
++    """Distinguish a structural zero from a lost positive PMBM branch."""
++    result = float(left) * float(right)
++    if not math.isfinite(result) or (result == 0 and left > 0 and right > 0):
++        raise NumericInconclusive('PMBM mass product outside binary64 range')
++    return result
++
++
++def checked_clutter(rate, density):
++    # Every Gaussian clutter component has full support for a finite mark.
++    if not math.isfinite(density) or (rate > 0 and density == 0):
++        raise NumericInconclusive('Gaussian clutter mass outside binary64 range')
++    return density
+--- a/ffbbp/finite_extent_pmbm.py
++++ b/ffbbp/finite_extent_pmbm.py
+@@ -86,7 +86,7 @@
+         factors=[parts['g'][j] for j,_,_,_ in offset_marks]
+         labels=[label for _,_,_,label in offset_marks]
+         active=[parts['records'][k]['op'].event_id for k in parts['by_epoch'][t]]
+-        mass_positive=math.fsum(w*(1-float(q[key[2][-1]])) for key,w in ppp.items())
++        mass_positive=math.fsum(w*float(parts['hit'][t,key[2][-1]]) for key,w in ppp.items())
+         retained_ppp={key:w*float(q[key[2][-1]]) for key,w in ppp.items() if w*q[key[2][-1]]>0}
+         meter=WorkMeter(self.budget.max_associations,self.budget.timeout_seconds)
+         masks=range(1,full+1)
+--- a/ffbbp/finite_extent_reference.py
++++ b/ffbbp/finite_extent_reference.py
+@@ -187,9 +187,13 @@
+     # Zero active opportunities is a legitimate period of sensor unavailability.
+     # It contributes no observation factor, not an active-empty factor.
+     meter=WorkMeter(budget.max_reference_terms,budget.timeout_seconds)
+-    q=np.ones((len(epochs),model.L))
++    rates=np.zeros((len(epochs),model.L))
+     for t,ks in enumerate(by_epoch):
+-        for k in ks:q[t,:]*=np.exp(-records[k]['sensor']['rates'])
++        for k in ks:rates[t,:]+=records[k]['sensor']['rates']
++    q=np.exp(-rates)
++    # Compute the rare positive event directly instead of subtracting
++    # a no-return probability that may have rounded to one.
++    hit=-np.expm1(-rates)
+     g=np.zeros((len(marks),model.L))
+     for i,(k,row,_) in enumerate(marks):
+         sensor=records[k]['sensor']
+@@ -200,7 +204,7 @@
+         raise NumericInconclusive('nonfinite finite-extent Gaussian factors')
+     clutter_void=math.fsum(item['sensor']['clutter_rate'] for item in records)
+     return {'epochs':tuple(epochs),'records':records,'by_epoch':by_epoch,'marks':marks,'clutter':clutter,
+-            'q':q,'g':g,'clutter_void':clutter_void,'meter':meter,'budget':budget}
++            'q':q,'g':g,'rates':rates,'hit':hit,'clutter_void':clutter_void,'meter':meter,'budget':budget}
+
+
+ def _finish(model,parts,blocks,positive,label):
+@@ -223,7 +227,7 @@
+     for t in range(T):
+         meter.tick()
+         und=model.birth.copy() if t==0 else model.birth+(und*model.survival)@model.transition
+-        positive+=float(und@(1.-q[t]))
++        positive+=float(und@parts['hit'][t])
+         und*=q[t]
+     blocks={}
+     for mask in range(1,1<<len(marks)):
+@@ -271,7 +275,8 @@
+     for b,path,rho in _physical_histories(model,T,meter):
+         meter.tick();physical_total+=rho
+         qpath=math.prod(float(q[b+i,z]) for i,z in enumerate(path))
+-        positive+=rho*(1.-qpath)
++        rate=math.fsum(float(parts['rates'][b+i,z]) for i,z in enumerate(path))
++        positive+=rho*(-math.expm1(-rate))
+         for mask in blocks:
+             meter.tick();v=rho*qpath
+             for j,(k,_,_) in enumerate(marks):
+--- a/ffbbp/gaussian_multireturn_pmbm.py
++++ b/ffbbp/gaussian_multireturn_pmbm.py
+@@ -144,8 +144,9 @@
+         if any(len(h.tracks)+n>self.budget.max_tracks for h in hypotheses):
+             raise BudgetExceeded('multi-return represented track budget')
+         full=(1<<n)-1
+-        q0 = math.exp(-math.fsum(v['return_lambda'] for v in items))
+-        positive = (1.-q0)*math.fsum(c.weight for c in pp)
++        rate = math.fsum(v['return_lambda'] for v in items)
++        q0 = math.exp(-rate)
++        positive = -math.expm1(-rate)*math.fsum(c.weight for c in pp)
+         post_ppp = [Component(c.birth,c.start,c.end,c.alive,c.weight*q0,c.mean,c.covariance)
+                     for c in pp if c.weight*q0>0]
+         clutter = []
+@@ -287,7 +288,7 @@
+         prefix_slopes={k:values for k,values in self.returns.field_log_slopes_by_event.items()
+                        if k in prefix_keys}
+         local_profile=PoissonReturnProfile(prefix_rates,prefix_slopes)
+-        prepared=_prep(self.model,trial_epochs,np.asarray(trial_fields),local_profile,self.budget)
++        prepared=_prep(self.model,trial_epochs,np.asarray(trial_fields),local_profile,self.budget,_prefix=True)
+         p,opps,by_time,allmarks,_,_=prepared
+         if len(allmarks)>6:
+             raise BudgetExceeded('multi-return horizon mark cap')
+@@ -318,6 +319,8 @@
+             raise Refusal('bounded Poisson-cluster PMBM requires one to four physical epochs')
+         if len(epochs)!=len(fields):
+             raise Refusal('field path and physical epoch length mismatch')
++        if len(self.model.birth)>1 and len(self.model.birth)!=len(epochs):
++            raise Refusal('birth schedule must cover full horizon')
+         keys={o.event_id for ep in epochs for o in ep.opportunities if o.status=='ACTIVE'}
+         if set(self.returns.mean_returns_by_event)!=keys:
+             raise Refusal('multi-return full-profile registry must equal admitted active events')
+--- a/ffbbp/gaussian_multireturn_reference.py
++++ b/ffbbp/gaussian_multireturn_reference.py
+@@ -109,10 +109,10 @@
+     def digest(self):return digest(self.to_dict())
+
+
+-def _prep(model, epochs, fields, profile:PoissonReturnProfile, budget, *, clock_mode='FIXED'):
++def _prep(model, epochs, fields, profile:PoissonReturnProfile, budget, *, clock_mode='FIXED', _prefix=False):
+     if not isinstance(profile,PoissonReturnProfile):
+         raise Refusal('explicit PoissonReturnProfile is required')
+-    p,opps,by_time,marks,clutter,meter=prepared(model,epochs,fields,budget,clock_mode=clock_mode)
++    p,opps,by_time,marks,clutter,meter=prepared(model,epochs,fields,budget,clock_mode=clock_mode,_prefix=_prefix)
+     seen=set()
+     for item in opps:
+         op=item['op']
+@@ -229,8 +229,9 @@
+                     mean=np.concatenate([mean,A@mean[-X:]+p[end]['u']])
+                     living_intensity*=p[end]['survival']
+                 physical= living_intensity*(1-p[end+1]['survival'] if end<T-1 else 1.)
+-                q0=math.exp(-math.fsum(opps[k]['return_lambda'] for t in range(b,end+1) for k in by_t[t]))
+-                positive+=physical*(1-q0)
++                rate=math.fsum(opps[k]['return_lambda'] for t in range(b,end+1) for k in by_t[t])
++                q0=math.exp(-rate)
++                positive+=physical*(-math.expm1(-rate))
+                 for mask,idx in masks:
+                     meter.tick()
+                     if any(opps[marks[j][0]]['t']<b or opps[marks[j][0]]['t']>end for j in idx):
+--- a/ffbbp/gaussian_multisensor_pmbm.py
++++ b/ffbbp/gaussian_multisensor_pmbm.py
+@@ -11,7 +11,7 @@
+ import numpy as np
+ from scipy.special import logsumexp
+ from .common import Budget, WorkMeter, Refusal, BudgetExceeded, ZeroLikelihood, NumericInconclusive
+-from .assignment import ranked_assignments
++from .assignment import ranked_assignments, existence_pair, positive_product, checked_clutter
+ from .gaussian_pmbm import (GaussianPMBM, GaussianBernoulli, GaussianHypothesis,
+                              Component, predict_component, normalize_components)
+ from .gaussian_multisensor_reference import validate_epochs
+@@ -53,8 +53,14 @@
+             raise Refusal('duplicate physical sensor in one epoch')
+         if len({o.source_sha256 if o.raw_origin_sha256 is None else o.raw_origin_sha256 for o in batch.opportunities})!=len(batch.opportunities):
+             raise Refusal('duplicate raw observation source in one epoch')
++        if len({o.event_id for o in batch.opportunities}) != len(batch.opportunities):
++            raise Refusal('duplicate event identity in Gaussian physical epoch')
+         seen_ids={r['event_id'] for r in self.ledger if r.get('stage')=='POINT_SENSOR_UPDATE_NO_PREDICTION'}
+         seen_digests={r['raw_origin_sha256'] for r in self.ledger if r.get('stage')=='POINT_SENSOR_UPDATE_NO_PREDICTION'}
++        for record in self.ledger:
++            for event_id,root in record.get('unavailable_origins',()):
++                seen_ids.add(event_id)
++                seen_digests.add(root)
+         for o in batch.opportunities:
+             if o.event_id in seen_ids or (o.source_sha256 if o.raw_origin_sha256 is None else o.raw_origin_sha256) in seen_digests:
+                 raise Refusal('duplicate cross-epoch sensor evidence')
+@@ -65,16 +71,20 @@
+         candidate._current_batch_time_start=batch.time_start
+         candidate._current_batch_time_end=batch.time_end
+         candidate._predict_one_physical_epoch(batch.epoch,field)
++        unavailable=[(op.event_id,op.raw_origin_sha256 or op.source_sha256)
++                     for op in batch.opportunities if op.status=='UNAVAILABLE']
++        if unavailable:
++            candidate.ledger[-1]['unavailable_origins']=unavailable
+         base=candidate.model.parameters(batch.epoch,field,True,1.,1.)
+         for op in batch.opportunities:
+             if op.status=='UNKNOWN':raise Refusal('unknown sensor availability requires likelihood model')
+             if not(batch.time_start<=op.clock_lower<=op.clock_upper<batch.time_end):
+                 raise Refusal('physical epoch/clock mismatch')
+-            if op.status=='UNAVAILABLE':continue
+             if any(len(row)!=candidate.model.M for row in op.marks):raise Refusal('mark dimension')
+             if op.measurement_matrix is not None and np.shape(op.measurement_matrix)!=(candidate.model.M,candidate.model.X):raise Refusal('H dimension')
+             if op.measurement_bias is not None and np.shape(op.measurement_bias)!=(candidate.model.M,):raise Refusal('bias dimension')
+             if op.extra_covariance is not None and np.shape(op.extra_covariance)!=(candidate.model.M,candidate.model.M):raise Refusal('covariance dimension')
++            if op.status=='UNAVAILABLE':continue
+             X=candidate.model
+             extra=np.zeros((X.M,X.M)) if op.extra_covariance is None else np.asarray(op.extra_covariance,float)
+             H=X.observation_matrix if op.measurement_matrix is None else np.asarray(op.measurement_matrix,float)
+@@ -97,7 +107,7 @@
+         new_ppp=[]
+         for c in self.ppp:
+             x=predict_component(c,model,par,t,self.budget.history_lag)
+-            x.weight*=ps
++            x.weight=positive_product(x.weight,ps)
+             if x.weight>0:new_ppp.append(x)
+         for i,b in enumerate(par['beta']):
+             if b>0:new_ppp.append(Component(t,t,t,True,float(b),par['birth_means'][i].copy(),model.birth_covariances[i].copy()))
+@@ -109,15 +119,15 @@
+                 comps=[]
+                 for c in tr.components:
+                     if c.alive:
+-                        if ps<1:comps.append(Component(c.birth,c.start,c.end,False,c.weight*(1-ps),c.mean,c.covariance))
++                        if ps<1:comps.append(Component(c.birth,c.start,c.end,False,positive_product(c.weight,1-ps),c.mean,c.covariance))
+                         if ps>0:
+                             d=predict_component(c,model,par,t,self.budget.history_lag)
+-                            d.weight*=ps
++                            d.weight=positive_product(d.weight,ps)
+                             comps.append(d)
+                     else:comps.append(c)
+                 if len(comps)>self.budget.max_paths:raise BudgetExceeded('Gaussian predicted Bernoulli component budget')
+                 _,comps=normalize_components(comps)
+-                tracks.append(GaussianBernoulli(tr.label,tr.existence,comps,tr.detections))
++                tracks.append(GaussianBernoulli(tr.label,tr.existence,comps,tr.detections,tr.absence))
+             new_h.append(GaussianHypothesis(hyp.weight,tuple(tracks)))
+         self.ppp=new_ppp
+         self.hypotheses=new_h
+@@ -132,40 +142,41 @@
+         raw_ppp=self.ppp
+         detected_mass=pd*math.fsum(c.weight for c in raw_ppp)
+         after_ppp=[Component(c.birth,c.start,c.end,c.alive,c.weight*(1-pd),c.mean,c.covariance)
+-                   for c in raw_ppp if c.weight*(1-pd)>0]
++                   for c in raw_ppp if positive_product(c.weight,1-pd)>0]
+         newcomer=[]
+         for j,y in enumerate(op.marks):
+             components=[]
+             for c in raw_ppp:
+                 L,d=conditioned_component(c,y,model,sensor)
+-                d.weight*=pd*L
++                d.weight=positive_product(d.weight,positive_product(pd,L))
+                 if d.weight>0:components.append(d)
+             e,components=normalize_components(components)
+             cl=model.clutter_density(np.asarray(y)-sensor['bias'],sensor['clutter'],sensor['extra'])
+-            total=e+cl
+-            newcomer.append((total,GaussianBernoulli(f'{op.event_id}:{j}',e/total if total>0 else 0.,components,(f'{op.event_id}:{j}',))))
++            total,r,absent=existence_pair(e,checked_clutter(sensor['clutter'],cl))
++            newcomer.append((total,GaussianBernoulli(f'{op.event_id}:{j}',r,components,(f'{op.event_id}:{j}',),absent)))
+         candidate=[];totals=[]
+         for hyp in self.hypotheses:
+             options=[]
+             for tr in hyp.tracks:
+                 # This sensor is at exactly the *same physical epoch* as other
+                 # sensors; no transition, survival/death or birth is applied.
+-                missed=[Component(c.birth,c.start,c.end,c.alive,c.weight*(1-pd if c.alive else 1),c.mean,c.covariance)
++                missed=[Component(c.birth,c.start,c.end,c.alive,positive_product(c.weight,1-pd if c.alive else 1),c.mean,c.covariance)
+                         for c in tr.components]
+                 q,missed=normalize_components(missed)
+-                L0=1-tr.existence+tr.existence*q
++                L0,r0,absent=existence_pair(positive_product(tr.existence,q),tr.absence)
+                 opts=[]
+-                if L0>0:opts.append((-1,L0,GaussianBernoulli(tr.label,tr.existence*q/L0,missed,tr.detections)))
++                if L0>0:opts.append((-1,L0,GaussianBernoulli(tr.label,r0,missed,tr.detections,absent)))
+                 for j,y in enumerate(op.marks):
+                     detections=[]
+                     for c in tr.components:
+                         if c.alive:
+                             L,d=conditioned_component(c,y,model,sensor)
+-                            d.weight*=pd*L
++                            d.weight=positive_product(d.weight,positive_product(pd,L))
+                             if d.weight>0:detections.append(d)
+                     e,detections=normalize_components(detections)
+-                    if e*tr.existence>0:
+-                        opts.append((j,e*tr.existence,GaussianBernoulli(tr.label,1.,detections,tr.detections+(f'{op.event_id}:{j}',))))
++                    mass=positive_product(e,tr.existence)
++                    if mass>0:
++                        opts.append((j,mass,GaussianBernoulli(tr.label,1.,detections,tr.detections+(f'{op.event_id}:{j}',),0.)))
+                 options.append(opts)
+             lp,ranked=ranked_assignments(options,[q for q,_ in newcomer],self.budget.max_hypotheses,meter)
+             totals.append(math.log(hyp.weight)+lp)
+--- a/ffbbp/gaussian_multisensor_reference.py
++++ b/ffbbp/gaussian_multisensor_reference.py
+@@ -20,7 +20,8 @@
+ from scipy.linalg import block_diag
+
+ from .common import Budget, WorkMeter, Refusal, BudgetExceeded, digest
+-from .reference import assemble
++from .reference import any_detection, assemble
++from .observations import checked_psd
+
+
+ def _id(s: str, name: str):
+@@ -103,10 +104,8 @@
+                     raise Refusal('measurement_matrix rank')
+                 if k == 'measurement_bias' and a.ndim != 1:
+                     raise Refusal('measurement_bias rank')
+-                if k == 'extra_covariance' and (a.ndim != 2 or a.shape[0] != a.shape[1]
+-                        or not np.allclose(a, a.T, atol=1e-13, rtol=0)
+-                        or np.linalg.eigvalsh(a).min() < -1e-12):
+-                    raise Refusal('extra covariance must be PSD')
++                if k == 'extra_covariance':
++                    checked_psd(a,'extra covariance')
+                 object.__setattr__(self, k, tuple(tuple(float(z) for z in row) for row in a) if a.ndim == 2 else tuple(map(float, a)))
+
+     @property
+@@ -155,14 +154,14 @@
+         return asdict(self)
+
+
+-def validate_epochs(model, epochs, fields, *, clock_mode='FIXED'):
++def validate_epochs(model, epochs, fields, *, clock_mode='FIXED', _prefix=False):
+     if clock_mode not in ('FIXED', 'EXPLICIT_HYPOTHESIS'):
+         raise Refusal('clock_mode not supported')
+     if not isinstance(epochs, (tuple, list)) or not 1 <= len(epochs) <= 4:
+         raise Refusal('bounded Gaussian epoch count 1..4 required')
+     if np.shape(fields) != (len(epochs), model.K) or not np.all(np.isfinite(fields)):
+         raise Refusal('field path shape/nonfinite')
+-    if len(model.birth) > 1 and len(model.birth) != len(epochs):
++    if len(model.birth) > 1 and (len(epochs) > len(model.birth) or (not _prefix and len(epochs) != len(model.birth))):
+         raise Refusal('birth schedule must cover full horizon')
+     event_ids, raw_hashes = set(), set()
+     mark_count = 0
+@@ -199,8 +198,8 @@
+         raise BudgetExceeded('reference oracle requires <=6 marks and <=6 opportunities per epoch')
+
+
+-def prepared(model, epochs, fields, budget, *, clock_mode='FIXED'):
+-    validate_epochs(model, epochs, fields, clock_mode=clock_mode)
++def prepared(model, epochs, fields, budget, *, clock_mode='FIXED', _prefix=False):
++    validate_epochs(model, epochs, fields, clock_mode=clock_mode, _prefix=_prefix)
+     params = [model.parameters(t, np.asarray(fields[t]), True, 1., 1.) for t in range(len(epochs))]
+     opps = []
+     by_time = [[] for _ in epochs]
+@@ -251,8 +250,11 @@
+     never = 0.; positive = 0.
+     for t in range(T):
+         never = never*p[t]['survival'] + sum(p[t]['beta']) if t else float(sum(p[t]['beta']))
+-        positive += never*(1-allmiss[t])
+-        never *= allmiss[t]
++        # Add first detections directly. A rounded all-miss probability
++        # can be one even when the expected number of hits is substantial.
++        for k in by_time[t]:
++            positive += never*opps[k]['pd']
++            never *= 1-opps[k]['pd']
+     tail = [1.] * T
+     for t in range(T-2, -1, -1):
+         tail[t] = 1-p[t+1]['survival'] + p[t+1]['survival']*allmiss[t+1]*tail[t+1]
+@@ -322,8 +324,7 @@
+                     mu=np.concatenate([mu,A@mu[-X:]+p[end]['u']])
+                     intensity *= p[end]['survival']
+                 physical=intensity*(1-p[end+1]['survival'] if end<T-1 else 1.)
+-                q0 = math.prod(1-opps[k]['pd'] for t in range(b,end+1) for k in by_time[t])
+-                positive += physical*(1-q0)
++                positive += physical*any_detection(opps[k]['pd'] for t in range(b,end+1) for k in by_time[t])
+                 for mask,idx in masks:
+                     meter.tick()
+                     selected = {pts[i][0]:np.asarray(pts[i][1],float) for i in idx}
+--- a/ffbbp/gaussian_pmbm.py
++++ b/ffbbp/gaussian_pmbm.py
+@@ -12,7 +12,7 @@
+ from scipy.special import logsumexp
+ from scipy.stats import poisson
+ from .common import Budget,WorkMeter,Refusal,BudgetExceeded,NumericInconclusive,ZeroLikelihood,plain
+-from .assignment import ranked_assignments
++from .assignment import ranked_assignments, existence_pair, positive_product, checked_clutter, restore_absence
+
+ @dataclass
+ class Component:
+@@ -29,6 +29,8 @@
+     existence:float
+     components:list[Component]
+     detections:tuple[str,...]
++    # Cluster hypotheses already separate clutter and always have certain origins.
++    absence:float|None=None
+ @dataclass
+ class GaussianHypothesis:
+     weight:float
+@@ -71,21 +73,22 @@
+         meter=WorkMeter(self.budget.max_associations,self.budget.timeout_seconds)
+         predicted=[]
+         for c in self.ppp:
+-            d=predict_component(c,model,par,t,self.budget.history_lag);d.weight*=ps
++            d=predict_component(c,model,par,t,self.budget.history_lag);d.weight=positive_product(d.weight,ps)
+             if d.weight>0:predicted.append(d)
+         for i,b in enumerate(par['beta']):
+             if b>0:predicted.append(Component(t,t,t,True,float(b),par['birth_means'][i].copy(),model.birth_covariances[i].copy()))
+         if len(predicted)>self.budget.max_paths:raise BudgetExceeded('Gaussian PPP component budget')
+         detected_mass=pd*math.fsum(c.weight for c in predicted)
+-        newppp=[Component(c.birth,c.start,c.end,c.alive,c.weight*(1-pd),c.mean,c.covariance) for c in predicted if c.weight*(1-pd)>0]
++        newppp=[Component(c.birth,c.start,c.end,c.alive,c.weight*(1-pd),c.mean,c.covariance) for c in predicted if positive_product(c.weight,1-pd)>0]
+         newcomers=[]
+         for j,y in enumerate(scan.marks):
+             components=[]
+             for c in predicted:
+-                L,d=detected_component(c,y,model,par,extra);d.weight*=pd*L
++                L,d=detected_component(c,y,model,par,extra);d.weight=positive_product(d.weight,positive_product(pd,L))
+                 if d.weight>0:components.append(d)
+-            e,components=normalize_components(components);cl=model.clutter_density(y,par['clutter_rate'],extra);total=e+cl
+-            newcomers.append((total,GaussianBernoulli(f'{scan.event_id}:{j}',e/total if total>0 else 0.,components,(f'{scan.event_id}:{j}',))))
++            e,components=normalize_components(components);cl=checked_clutter(par['clutter_rate'],model.clutter_density(y,par['clutter_rate'],extra))
++            total,r,absent=existence_pair(e,cl)
++            newcomers.append((total,GaussianBernoulli(f'{scan.event_id}:{j}',r,components,(f'{scan.event_id}:{j}',),absent)))
+         candidates=[];partitions=[]
+         for hyp in self.hypotheses:
+             options=[]
+@@ -93,22 +96,25 @@
+                 predicted_components=[]
+                 for c in tr.components:
+                     if c.alive:
+-                        if ps<1:predicted_components.append(Component(c.birth,c.start,c.end,False,c.weight*(1-ps),c.mean,c.covariance))
++                        if ps<1:predicted_components.append(Component(c.birth,c.start,c.end,False,positive_product(c.weight,1-ps),c.mean,c.covariance))
+                         if ps>0:
+-                            d=predict_component(c,model,par,t,self.budget.history_lag);d.weight*=ps;predicted_components.append(d)
++                            d=predict_component(c,model,par,t,self.budget.history_lag);d.weight=positive_product(d.weight,ps);predicted_components.append(d)
+                     else:predicted_components.append(c)
+                 if len(predicted_components)>self.budget.max_paths:raise BudgetExceeded('Gaussian trajectory mixture budget')
+-                missed=[Component(c.birth,c.start,c.end,c.alive,c.weight*(1-pd if c.alive else 1.),c.mean,c.covariance) for c in predicted_components]
+-                q,missed=normalize_components(missed);L0=1-tr.existence+tr.existence*q;opts=[]
+-                if L0>0:opts.append((-1,L0,GaussianBernoulli(tr.label,tr.existence*q/L0,missed,tr.detections)))
++                missed=[Component(c.birth,c.start,c.end,c.alive,positive_product(c.weight,1-pd if c.alive else 1.),c.mean,c.covariance) for c in predicted_components]
++                q,missed=normalize_components(missed)
++                L0,r0,absent=existence_pair(positive_product(tr.existence,q),tr.absence)
++                opts=[]
++                if L0>0:opts.append((-1,L0,GaussianBernoulli(tr.label,r0,missed,tr.detections,absent)))
+                 for j,y in enumerate(scan.marks):
+                     ds=[]
+                     for c in predicted_components:
+                         if c.alive:
+-                            L,d=detected_component(c,y,model,par,extra);d.weight*=pd*L
++                            L,d=detected_component(c,y,model,par,extra);d.weight=positive_product(d.weight,positive_product(pd,L))
+                             if d.weight>0:ds.append(d)
+                     e,ds=normalize_components(ds)
+-                    if e*tr.existence>0:opts.append((j,e*tr.existence,GaussianBernoulli(tr.label,1.,ds,tr.detections+(f'{scan.event_id}:{j}',))))
++                    mass=positive_product(e,tr.existence)
++                    if mass>0:opts.append((j,mass,GaussianBernoulli(tr.label,1.,ds,tr.detections+(f'{scan.event_id}:{j}',),0.)))
+                 options.append(opts)
+             lp,ranked=ranked_assignments(options,[z for z,_ in newcomers],self.budget.max_hypotheses,meter);partitions.append(math.log(hyp.weight)+lp)
+             for logw,choices,unused in ranked:
+@@ -130,7 +136,8 @@
+         for hyp in self.hypotheses:
+             poly=np.array([1.])
+             for tr in hyp.tracks:
+-                alive=math.fsum(c.weight for c in tr.components if c.alive)*tr.existence;expected+=hyp.weight*alive;poly=np.convolve(poly,[1-alive,alive])
++                alive=math.fsum(c.weight for c in tr.components if c.alive)*tr.existence;expected+=hyp.weight*alive;dead=math.fsum(c.weight for c in tr.components if not c.alive)
++                poly=np.convolve(poly,[(tr.absence or 0.)+tr.existence*dead,alive])
+                 rec=tracks.setdefault(tr.label,{'label':tr.label,'existence_probability':0.,'alive_probability':0.,'trajectory_components':[],'association_histories':{}})
+                 rec['existence_probability']+=hyp.weight*tr.existence;rec['alive_probability']+=hyp.weight*alive
+                 det='|'.join(tr.detections);rec['association_histories'][det]=rec['association_histories'].get(det,0.)+hyp.weight*tr.existence
+@@ -143,11 +150,11 @@
+     def state_dict(self):
+         def cp(c):return {'birth':c.birth,'start':c.start,'end':c.end,'alive':c.alive,'weight':c.weight,'mean':c.mean.tolist(),'covariance':c.covariance.tolist()}
+         return {'schema':1,'kind':'continuous_gaussian','model_digest':self.model.digest,'epoch':self.epoch,'log_evidence':self.log_evidence,'ppp':[cp(c) for c in self.ppp],
+-          'hypotheses':[{'weight':h.weight,'tracks':[{'label':tr.label,'r':tr.existence,'detections':list(tr.detections),'components':[cp(c) for c in tr.components]} for tr in h.tracks]} for h in self.hypotheses],'ledger':copy.deepcopy(self.ledger)}
++          'hypotheses':[{'weight':h.weight,'tracks':[{'label':tr.label,'r':tr.existence,**({} if tr.absence is None else {'absence':float(tr.absence)}),'detections':list(tr.detections),'components':[cp(c) for c in tr.components]} for tr in h.tracks]} for h in self.hypotheses],'ledger':copy.deepcopy(self.ledger)}
+     @classmethod
+     def from_state(cls,model,state,budget=Budget()):
+         if state.get('model_digest')!=model.digest or state.get('kind')!='continuous_gaussian':raise Refusal('Gaussian checkpoint identity')
+         def cp(d):return Component(d['birth'],d['start'],d['end'],d['alive'],d['weight'],np.asarray(d['mean']),np.asarray(d['covariance']))
+         o=cls(model,budget);o.epoch=state['epoch'];o.log_evidence=state['log_evidence'];o.ledger=copy.deepcopy(state['ledger']);o.ppp=[cp(c) for c in state['ppp']]
+-        o.hypotheses=[GaussianHypothesis(h['weight'],tuple(GaussianBernoulli(tr['label'],tr['r'],[cp(c) for c in tr['components']],tuple(tr['detections'])) for tr in h['tracks'])) for h in state['hypotheses']]
++        o.hypotheses=[GaussianHypothesis(h['weight'],tuple(GaussianBernoulli(tr['label'],tr['r'],[cp(c) for c in tr['components']],tuple(tr['detections']),restore_absence(tr)) for tr in h['tracks'])) for h in state['hypotheses']]
+         return o
+--- a/ffbbp/gaussian_reference.py
++++ b/ffbbp/gaussian_reference.py
+@@ -11,7 +11,7 @@
+ from scipy.linalg import block_diag
+ from .common import Budget,WorkMeter,Refusal
+ from .observations import validate_sequence
+-from .reference import legal_masks,assemble
++from .reference import any_detection,legal_masks,assemble
+
+
+ def inputs(model,scans,fields):
+@@ -64,7 +64,7 @@
+                     C=np.block([[C,cross],[cross.T,A@C[-X:,-X:]@A.T+model.process_covariance]])
+                     mu=np.concatenate([mu,A@mu[-X:]+p[end]['u']]);intensity*=p[end]['survival']
+                 physical=intensity*(1-p[end+1]['survival'] if end<T-1 else 1.)
+-                positive+=physical*(1-math.prod(1-p[t]['detection'] for t in range(b,end+1)))
++                positive+=physical*any_detection(p[t]['detection'] for t in range(b,end+1))
+                 for mask,idx in masks:
+                     meter.tick();times=[pts[i][0] for i in idx]
+                     if min(times)<b or max(times)>end:continue
+--- a/ffbbp/kalman.py
++++ b/ffbbp/kalman.py
+@@ -1,25 +1,46 @@
+ """Independent linear-Gaussian field reference with full RTS smoothing."""
+ import math
+ import numpy as np
+-from .common import Refusal
++from .common import Refusal, NumericInconclusive
++from .observations import checked_psd
+
+
+ def filter_smooth(y,A,Q,H,R,mean0,cov0):
+     y=np.asarray(y,float);A=np.asarray(A,float);Q=np.asarray(Q,float);H=np.asarray(H,float);R=np.asarray(R,float)
+-    mu=np.asarray(mean0,float);P=np.asarray(cov0,float);T=len(y);filtered=[];covs=[];preds=[];predcovs=[];ll=0.
+-    if T<1 or A.shape!=(len(mu),len(mu)) or Q.shape!=A.shape or H.shape[1]!=len(mu) or R.shape!=(H.shape[0],H.shape[0]) or y.shape!=(T,H.shape[0]):raise Refusal('state-space shapes')
++    mu=np.asarray(mean0,float)
++    P=checked_psd(cov0,'prior covariance')
++    Q=checked_psd(Q,'process covariance')
++    R=checked_psd(R,'observation covariance')
++    if (y.ndim != 2 or not len(y) or mu.ndim != 1 or H.ndim != 2
++            or A.shape != (len(mu),len(mu)) or Q.shape != A.shape or P.shape != A.shape
++            or H.shape[1] != len(mu) or R.shape != (H.shape[0],H.shape[0])
++            or y.shape[1] != H.shape[0]):
++        raise Refusal('state-space shapes')
++    if np.isinf(y).any() or any(not np.isfinite(x).all() for x in (A,H,mu)):
++        raise Refusal('nonfinite parameter or observation, use NaN for missing observations')
++    T=len(y);filtered=[];covs=[];preds=[];predcovs=[];ll=0.
+     for t in range(T):
+         if t:mu=A@mu;P=A@P@A.T+Q
+         preds.append(mu.copy());predcovs.append(P.copy())
+         mask=np.isfinite(y[t])
+         if np.any(mask):
+             h=H[mask];r=R[np.ix_(mask,mask)];v=y[t,mask]-h@mu;S=h@P@h.T+r
+-            L=np.linalg.cholesky(S);Sinvv=np.linalg.solve(L.T,np.linalg.solve(L,v));K=np.linalg.solve(S,h@P).T
++            try:
++                L=np.linalg.cholesky(S)
++                Sinvv=np.linalg.solve(L.T,np.linalg.solve(L,v))
++                K=np.linalg.solve(S,h@P).T
++            except np.linalg.LinAlgError as error:
++                raise NumericInconclusive('singular innovation covariance') from error
+             mu=mu+K@v;I=np.eye(len(mu));P=(I-K@h)@P@(I-K@h).T+K@r@K.T;P=(P+P.T)/2
+             ll+=-.5*(len(v)*math.log(2*math.pi)+2*np.log(np.diag(L)).sum()+v@Sinvv)
+         filtered.append(mu.copy());covs.append(P.copy())
+     sm=np.asarray(filtered);sc=np.asarray(covs)
+     for t in range(T-2,-1,-1):
+-        J=np.linalg.solve(predcovs[t+1],A@covs[t]).T
++        try:
++            J=np.linalg.solve(predcovs[t+1],A@covs[t]).T
++        except np.linalg.LinAlgError as error:
++            raise NumericInconclusive('singular RTS prediction covariance') from error
+         sm[t]=filtered[t]+J@(sm[t+1]-preds[t+1]);sc[t]=covs[t]+J@(sc[t+1]-predcovs[t+1])@J.T
++    if not math.isfinite(ll) or not np.isfinite(sm).all() or not np.isfinite(sc).all():
++        raise NumericInconclusive('nonfinite Kalman result')
+     return {'mean':sm,'covariance':sc,'filtered_mean':np.asarray(filtered),'log_evidence':float(ll)}
+--- a/ffbbp/observations.py
++++ b/ffbbp/observations.py
+@@ -10,6 +10,54 @@
+ from pathlib import Path
+ import numpy as np
+ from .common import Refusal,digest
++
++def _exact_psd(a):
++    """Decide the sign at the boundary for the supplied binary64 entries."""
++    from fractions import Fraction
++    rows = [[Fraction.from_float(float(x)) for x in row] for row in a]
++    # A positive pivot reduces PSD to PSD of its Schur complement. A zero
++    # pivot requires an entire zero row by the 2-by-2 principal minors.
++    for i, row in enumerate(rows):
++        pivot = row[i]
++        if pivot < 0:
++            return False
++        if not pivot:
++            if any(row[i+1:]):
++                return False
++            continue
++        for j in range(i+1, len(rows)):
++            if row[j]:
++                factor = row[j] / pivot
++                for k in range(j, len(rows)):
++                    rows[j][k] -= factor * row[k]
++    return True
++
++
++def checked_psd(matrix, name):
++    """Check finite symmetric covariance without clipping any eigenvalues."""
++    a = np.asarray(matrix, float)
++    if (a.ndim != 2 or not a.shape[0] or a.shape[0] != a.shape[1]
++            or not np.all(np.isfinite(a)) or not np.array_equal(a, a.T)):
++        raise Refusal(name + ' must be a finite symmetric matrix')
++    scale = np.max(np.abs(a))
++    if scale == 0:
++        return a
++    # Normalize before computing a roundoff screen. The band selects a
++    # slower decision procedure, never a permitted amount of negative noise.
++    try:
++        with np.errstate(under='ignore'):
++            smallest = np.linalg.eigvalsh(a / scale)[0]
++    except np.linalg.LinAlgError:
++        smallest = np.nan
++    band = 32 * len(a) * np.finfo(float).eps
++    if not np.isfinite(smallest) or abs(smallest) <= band:
++        valid = _exact_psd(a)
++    else:
++        valid = smallest > 0
++    if not valid:
++        raise Refusal(name + ' must be positive semidefinite')
++    return a
++
+
+ @dataclass(frozen=True)
+ class Scan:
+@@ -41,8 +89,7 @@
+         # Coincident numeric marks can be separate events; no identity is inferred.
+         object.__setattr__(self,'marks',tuple(sorted(rows)))
+         if self.extra_covariance is not None:
+-            a=np.asarray(self.extra_covariance,float)
+-            if a.ndim!=2 or a.shape[0]!=a.shape[1] or not np.all(np.isfinite(a)) or not np.allclose(a,a.T) or np.linalg.eigvalsh(a).min() < -1e-12:raise Refusal('extra covariance must be PSD')
++            a=checked_psd(self.extra_covariance,'extra covariance')
+             if rows and a.shape[0]!=len(rows[0]):raise Refusal('covariance dimension')
+             object.__setattr__(self,'extra_covariance',tuple(map(tuple,a)))
+     @property
+@@ -96,9 +143,13 @@
+     import hashlib
+     raw=Path(path).read_bytes()
+     if hashlib.sha256(raw).hexdigest()!=calibration['source_sha256']:raise Refusal('CSV source hash mismatch')
+-    A=np.asarray(calibration['matrix'],float);b=np.asarray(calibration['offset'],float);C=np.asarray(calibration['covariance'],float)
+-    if A.ndim!=2 or b.shape!=(A.shape[0],) or C.shape!=(A.shape[1],A.shape[1]) or not np.all(np.isfinite(A)) or not np.all(np.isfinite(b)) or not np.allclose(C,C.T) or np.linalg.eigvalsh(C).min()<-1e-12:raise Refusal('calibration dimensions/covariance')
++    A=np.asarray(calibration['matrix'],float);b=np.asarray(calibration['offset'],float);C=checked_psd(calibration['covariance'],'calibration covariance')
++    if A.ndim!=2 or b.shape!=(A.shape[0],) or C.shape!=(A.shape[1],A.shape[1]) or not np.all(np.isfinite(A)) or not np.all(np.isfinite(b)):raise Refusal('calibration dimensions/covariance')
+     if float(calibration['clock_uncertainty'])>float(calibration['max_clock_uncertainty']):raise Refusal('clock uncertainty exceeds epoch admission')
++    transformed=A@C@A.T
++    # The exact affine propagation is symmetric. Copy the lower triangle
++    # to avoid a last-bit asymmetry from different multiplication orders.
++    transformed=np.tril(transformed)+np.tril(transformed,-1).T
+     result=[]
+     for row in csv.DictReader(raw.decode().splitlines()):
+         if row['units']!=calibration['input_units']:raise Refusal('input units')
+@@ -108,5 +159,5 @@
+             y=np.asarray(y,float)
+             if y.shape!=(A.shape[1],):raise Refusal('raw mark dimension')
+             output.append(tuple(A@y+b))
+-        result.append(Scan(int(row['epoch']),float(row['event_time'])+float(calibration['clock_offset']),calibration['source_id'],row['event_id'],tuple(output),active=row['active']=='true',partition=row['partition'],calibration_id=calibration['id'],extra_covariance=tuple(map(tuple,A@C@A.T)),clock_uncertainty=float(calibration['clock_uncertainty']),units=calibration['output_units']))
++        result.append(Scan(int(row['epoch']),float(row['event_time'])+float(calibration['clock_offset']),calibration['source_id'],row['event_id'],tuple(output),active=row['active']=='true',partition=row['partition'],calibration_id=calibration['id'],extra_covariance=tuple(map(tuple,transformed)),clock_uncertainty=float(calibration['clock_uncertainty']),units=calibration['output_units']))
+     return sorted(result,key=lambda x:(x.epoch,x.event_id))
+--- a/ffbbp/pmbm.py
++++ b/ffbbp/pmbm.py
+@@ -15,7 +15,7 @@
+ import numpy as np
+ from scipy.special import logsumexp
+ from scipy.stats import poisson
+-from .assignment import ranked_assignments
++from .assignment import ranked_assignments, existence_pair, positive_product, checked_clutter, restore_absence
+ from .common import Budget,WorkMeter,BudgetExceeded,Refusal,NumericInconclusive,ZeroLikelihood
+
+ # (physical birth epoch, retained history start epoch, state sequence); -1 = dead.
+@@ -27,6 +27,7 @@
+     existence:float
+     paths:dict[PathKey,float]
+     detections:tuple[str,...]
++    absence:float=0.
+
+ @dataclass
+ class Hypothesis:
+@@ -47,14 +48,14 @@
+         if x==-1:
+             if keep_dead:put(b,start,seq+(-1,),w)
+             continue
+-        if keep_dead:put(b,start,seq+(-1,),w*(1-survival[x]))
++        if keep_dead:put(b,start,seq+(-1,),positive_product(w,1-survival[x]))
+         for y,q in enumerate(Q[x]):
+-            if q>0:put(b,start,seq+(y,),w*survival[x]*q)
++            if q>0:put(b,start,seq+(y,),positive_product(positive_product(w,survival[x]),q))
+     return out
+
+
+ def _weighted(paths,lik):
+-    d={k:p*(lik[k[2][-1]] if k[2][-1]>=0 else 0.) for k,p in paths.items()}
++    d={k:positive_product(p,lik[k[2][-1]]) if k[2][-1]>=0 else 0. for k,p in paths.items()}
+     z=math.fsum(d.values())
+     return z,({k:p/z for k,p in d.items() if p>0} if z>0 else {})
+
+@@ -75,13 +76,16 @@
+         for x,b in enumerate(beta):_add(predicted,(t,t,(x,)),b)
+         if len(predicted)>self.budget.max_paths:raise BudgetExceeded('PPP trajectory path budget')
+         detected_mass=math.fsum(w*det[k[2][-1]] for k,w in predicted.items())
+-        new_ppp={k:w*(1-det[k[2][-1]]) for k,w in predicted.items() if w*(1-det[k[2][-1]])>0}
+-        gl=[det*self.model.emission(y,means,scan.extra_covariance) for y in scan.marks]
++        new_ppp={k:v for k,w in predicted.items() if (v:=positive_product(w,1-det[k[2][-1]]))>0}
++        gl=[]
++        for y in scan.marks:
++            likelihood=self.model.emission(y,means,scan.extra_covariance)
++            gl.append([positive_product(d,v) for d,v in zip(det,likelihood)])
+         new=[]
+         for j,y in enumerate(scan.marks):
+-            e,paths=_weighted(predicted,gl[j]);c=self.model.clutter_density(y,kappa,scan.extra_covariance)
+-            L=e+c;r=e/L if L>0 else 0.
+-            new.append((L,Bernoulli(f'{scan.event_id}:{j}',r,paths,(f'{scan.event_id}:{j}',))))
++            e,paths=_weighted(predicted,gl[j]);c=checked_clutter(kappa,self.model.clutter_density(y,kappa,scan.extra_covariance))
++            L,r,absent=existence_pair(e,c)
++            new.append((L,Bernoulli(f'{scan.event_id}:{j}',r,paths,(f'{scan.event_id}:{j}',),absent)))
+         candidates=[];partitions=[];m=len(scan.marks)
+         for hyp in self.hypotheses:
+             predicted_tracks=[];options=[]
+@@ -89,14 +93,14 @@
+                 paths=_advance(tr.paths,t,surv,Q,self.budget.history_lag,True)
+                 if len(paths)>self.budget.max_paths:raise BudgetExceeded('Bernoulli trajectory path budget')
+                 # Miss includes a dead object, which cannot emit any later mark.
+-                miss={k:p*(1-det[k[2][-1]] if k[2][-1]>=0 else 1.) for k,p in paths.items()}
+-                q=math.fsum(miss.values());L0=1-tr.existence+tr.existence*q
++                miss={k:positive_product(p,1-det[k[2][-1]] if k[2][-1]>=0 else 1.) for k,p in paths.items()}
++                q=math.fsum(miss.values())
++                L0,r0,absent=existence_pair(positive_product(tr.existence,q),tr.absence)
+                 opts=[]
+                 if L0>0:
+-                    r0=tr.existence*q/L0
+-                    opts.append((-1,L0,Bernoulli(tr.label,r0,{k:v/q for k,v in miss.items() if v>0} if q>0 else {},tr.detections)))
++                    opts.append((-1,L0,Bernoulli(tr.label,r0,{k:v/q for k,v in miss.items() if v>0} if q>0 else {},tr.detections,absent)))
+                 for j in range(m):
+-                    z,post=_weighted(paths,gl[j]);L=tr.existence*z
++                    z,post=_weighted(paths,gl[j]);L=positive_product(tr.existence,z)
+                     if L>0:opts.append((j,L,Bernoulli(tr.label,1.,post,tr.detections+(f'{scan.event_id}:{j}',))))
+                 options.append(opts)
+             local_partition, ranked=ranked_assignments(options,[x[0] for x in new],self.budget.max_hypotheses,meter)
+@@ -132,7 +136,8 @@
+             poly=np.array([1.])
+             for tr in hyp.tracks:
+                 live=math.fsum(p for k,p in tr.paths.items() if k[2][-1]>=0);r=tr.existence*live
+-                poly=np.convolve(poly,[1-r,r])
++                dead=math.fsum(p for k,p in tr.paths.items() if k[2][-1]<0)
++                poly=np.convolve(poly,[tr.absence+tr.existence*dead,r])
+                 rec=tracks.setdefault(tr.label,{'label':tr.label,'existence_probability':0.,'alive_probability':0.,'state_probability_mass':[0.]*self.model.D,'birth_probability_mass':{},'association_histories':{},'smoothed_state_probability_mass':{}})
+                 rec['existence_probability']+=hyp.weight*tr.existence;rec['alive_probability']+=hyp.weight*r
+                 key='|'.join(tr.detections);rec['association_histories'][key]=rec['association_histories'].get(key,0.)+hyp.weight*tr.existence
+@@ -153,7 +158,7 @@
+     def state_dict(self):
+         def paths(d):return [[b,s,list(x),p] for (b,s,x),p in sorted(d.items())]
+         return {'schema':1,'model_digest':self.model.digest,'epoch':self.epoch,'log_evidence':self.log_evidence,'ppp':paths(self.ppp),
+-          'hypotheses':[{'weight':h.weight,'tracks':[{'label':t.label,'r':t.existence,'paths':paths(t.paths),'detections':list(t.detections)} for t in h.tracks]} for h in self.hypotheses],'ledger':self.ledger}
++          'hypotheses':[{'weight':h.weight,'tracks':[{'label':t.label,'r':t.existence,'absence':float(t.absence),'paths':paths(t.paths),'detections':list(t.detections)} for t in h.tracks]} for h in self.hypotheses],'ledger':self.ledger}
+
+     @classmethod
+     def from_state(cls,model,state,budget=Budget()):
+@@ -161,6 +166,6 @@
+         obj=cls(model,budget)
+         def paths(a):return {(int(b),int(s),tuple(x)):float(p) for b,s,x,p in a}
+         obj.ppp=paths(state['ppp']);obj.epoch=state['epoch'];obj.log_evidence=state['log_evidence'];obj.ledger=copy.deepcopy(state['ledger'])
+-        obj.hypotheses=[Hypothesis(h['weight'],tuple(Bernoulli(t['label'],t['r'],paths(t['paths']),tuple(t['detections'])) for t in h['tracks'])) for h in state['hypotheses']]
++        obj.hypotheses=[Hypothesis(h['weight'],tuple(Bernoulli(t['label'],t['r'],paths(t['paths']),tuple(t['detections']),restore_absence(t)) for t in h['tracks'])) for h in state['hypotheses']]
+         if not math.isclose(sum(h.weight for h in obj.hypotheses),1,abs_tol=1e-10) or any(h.weight<0 for h in obj.hypotheses):raise Refusal('checkpoint weights')
+         return obj
+--- a/ffbbp/reference.py
++++ b/ffbbp/reference.py
+@@ -22,6 +22,16 @@
+     emissions=[model.emission(y,params[t][4],scans[t].extra_covariance) for t,j,y in points]
+     clutter=[model.clutter_density(y,params[t][5],scans[t].extra_covariance) for t,j,y in points]
+     return params,points,emissions,clutter
++
++
++def any_detection(probabilities):
++    """Probability of at least one independent hit, including very small p."""
++    log_miss = []
++    for p in probabilities:
++        if p == 1:
++            return 1.
++        log_miss.append(math.log1p(-p))
++    return -math.expm1(math.fsum(log_miss))
+
+
+ def legal_masks(points,meter):
+@@ -98,7 +108,7 @@
+     masks=list(legal_masks(pts,meter));weights={m:0. for m,_ in masks};positive=0.
+     for birth,path,intensity in physical_paths(p,model.D,meter):
+         d=[p[birth+i][3][x] for i,x in enumerate(path)]
+-        positive+=intensity*(1-math.prod(1-z for z in d))
++        positive+=intensity*any_detection(d)
+         for mask,idx in masks:
+             meter.tick();times={pts[i][0]:i for i in idx}
+             if any(t<birth or t>=birth+len(path) for t in times):continue
+--- a/ffbbp/u06_graph_proposal_contract.py
++++ b/ffbbp/u06_graph_proposal_contract.py
+@@ -5,7 +5,9 @@
+ """
+ from __future__ import annotations
+ import math, importlib.util
+-from .common import Refusal
++from fractions import Fraction
++from sys import float_info
++from .common import Refusal, NumericInconclusive
+
+
+ def _law(seq, kind, *, n=None):
+@@ -29,11 +31,22 @@
+     or an unbiased finite-particle posterior error bound.
+     """
+     p=_law(prior,'prior'); l=_law(likelihood,'likelihood',n=len(p));q=_law(proposal,'proposal',n=len(p))
+-    if any(a*b>0 and c<=0 for a,b,c in zip(p,l,q)):
++    if any(a>0 and b>0 and c<=0 for a,b,c in zip(p,l,q)):
+         raise Refusal('U06 graph proposal drops target support')
+-    z=math.fsum(a*b for a,b in zip(p,l))
++    # A product may round to zero despite two positive factors. Do not
++    # report such a loss as a structural zero or a normalized posterior.
++    mass=[a*b for a,b in zip(p,l)]
++    if any(a>0 and b>0 and v<float_info.min for a,b,v in zip(p,l,mass)):
++        raise NumericInconclusive('U06 positive target mass outside normal binary64 range')
++    try:
++        z=math.fsum(mass)
++    except OverflowError as error:
++        raise NumericInconclusive('U06 evidence overflow') from error
+     if z<=0:raise Refusal('U06 zero evidence')
+     ratios=[a*b/c if c else 0. for a,b,c in zip(p,l,q)]
++    posterior=[v/z for v in mass]
++    if any(not math.isfinite(w) or (v>0 and a==0) for v,w,a in zip(mass,ratios,posterior)):
++        raise NumericInconclusive('U06 importance ratio or posterior outside binary64 range')
+     expected=math.fsum(qi*wi for qi,wi in zip(q,ratios))
+     if not math.isclose(expected,z,rel_tol=1e-12,abs_tol=1e-12):
+         raise Refusal('U06 internal proposal correction inconsistency')
+@@ -41,7 +54,7 @@
+             'q':q,'target_over_q':ratios,
+             'expected_evidence_from_q':expected,
+             'exact_discrete_evidence':z,
+-            'posterior':[a*b/z for a,b in zip(p,l)],
++            'posterior':posterior,
+             'graph_proposal_only_not_likelihood':True,
+             'pyg_native_worker_qualified':False,
+             'bounded_particle_error_proved':False}
+@@ -57,7 +70,7 @@
+         raise Refusal('U06 unsupported target or error metric')
+     if not isinstance(links,(list,tuple)) or not links or len(links)>12:
+         raise Refusal('U06 invalid error-budget chain')
+-    last=None;total=0.
++    last=None;exact=Fraction(0)
+     for x in links:
+         if not isinstance(x,dict) or set(x)!={'source','destination','metric','target','upper','certified'}:
+             raise Refusal('U06 incomplete error link')
+@@ -70,8 +83,13 @@
+         u=x['upper']
+         if type(u) not in (int,float) or not math.isfinite(u) or u<0:
+             raise Refusal('U06 invalid certified upper')
+-        total+=float(u);last=x['destination']
+-    if not math.isfinite(total):raise Refusal('U06 nonfinite budget')
++        exact+=Fraction(u)
++        last=x['destination']
++    if exact>float_info.max:
++        raise Refusal('U06 nonfinite budget')
++    total=float(exact)
++    if total<exact:
++        total=math.nextafter(total,math.inf)
+     return {'schema':'U06_COMPOSABLE_ERROR_CHAIN_V1','metric':metric,'target':target,
+             'from':links[0]['source'],'to':last,'upper':total,
+             'admitted_only_as_sum_of_declared_certified_links':True,

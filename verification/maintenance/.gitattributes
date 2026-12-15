@@ -1,0 +1,2 @@
+# Preserve empty trailing context lines in unified diffs.
+patches/*.patch whitespace=-blank-at-eof

@@ -1,0 +1,446 @@
+--- a/ffbbp/e7_mechanism_reference.py
++++ b/ffbbp/e7_mechanism_reference.py
+@@ -167,7 +167,7 @@
+         raise Refusal('E7 requires 1..12 epochs')
+     normalized=[]
+     for t, record in enumerate(obs):
+-        if not isinstance(record,dict) or set(record)!={'epoch','channels'} or record['epoch']!=t:
++        if not isinstance(record,dict) or set(record)!={'epoch','channels'} or type(record['epoch']) is not int or record['epoch']!=t:
+             raise Refusal('unreconciled E7 physical epoch')
+         y=record['channels']
+         if not isinstance(y,(tuple,list)) or len(y)!=2:
+@@ -195,15 +195,36 @@
+     return logz
+
+
++def _validate_alias_pair(bank):
++    """Sufficient structural equality for both S1 and S2 alias branches.
++
++    The alias states have an equiprobable initial sign, the same transition
++    if persistence matches and the same sensor law if nuisance gains match.
++    S2 additionally uses common probe gains. A tie on one word would not
++    establish equality of the observable laws.
++    """
++    left, right = bank[5], bank[6]
++    if (left.latent_persistence != right.latent_persistence
++            or left.nuisance_strength != right.nuisance_strength):
++        raise Refusal('E7 alias transition and emission parameters must match')
++
++
++def _conditional_alias_priors(priors):
++    # The common likelihood cancels even if both posterior masses underflow.
++    total = priors[5] + priors[6]
++    return [priors[5] / total, priors[6] / total]
++
++
+ def compare_bank(observations,bank=None,priors=None,holdout_start=None):
+     """No access to generator, model labels, oracle, or future model fitting.
+
+     Exact probabilities refer to declared finite law; not to actual physical truth.
+     """
+     obs=validate_observations(observations)
+-    bank=tuple(bank or default_bank())
++    bank=tuple(default_bank() if bank is None else bank)
+     if len(bank)!=len(FAMILIES) or tuple(m.mechanism for m in bank)!=FAMILIES:
+         raise Refusal('changed or incomplete E7 hypothesis set')
++    _validate_alias_pair(bank)
+     if priors is None:priors=(1/len(bank),)*len(bank)
+     if len(priors)!=len(bank) or any(type(p) not in (int,float) or not math.isfinite(p) or p<=0 for p in priors) or abs(math.fsum(priors)-1)>1e-12:
+         raise Refusal('E7 frozen model priors required')
+@@ -228,7 +249,7 @@
+                 'independent_physical_agents':probs[0],
+                 'observational_equivalence_union':aliased,
+                 'alias_label_if_equivalence_selected':'NOT_IDENTIFIABLE',
+-                'equivalent_alias_conditional_probability':[probs[5]/aliased,probs[6]/aliased]},
++                'equivalent_alias_conditional_probability':_conditional_alias_priors(priors)},
+             'law_limits':{'two_frozen_channels':True,'binary_marks':True,'finite_hidden_states':True,
+                 'known_source_opportunities':True,'uncertain_source_association':False,
+                 'poisson_gaussian_multireturn':False,'group_partition_posterior':False,
+--- a/ffbbp/e7_s2_probe.py
++++ b/ffbbp/e7_s2_probe.py
+@@ -10,7 +10,7 @@
+ from .common import Refusal
+ from .e7_mechanism_reference import (
+     FAMILIES, MechanismModel, default_bank, hidden_states, initial_distribution,
+-    transition_matrix, emit_prob, sigmoid, sha,
++    transition_matrix, emit_prob, sigmoid, sha, _validate_alias_pair, _conditional_alias_priors,
+ )
+
+ MEASURE_S2 = 'TWO_BINARY_SENSORS_PLUS_TWO_NOISY_PHYSICAL_PROBES_COUNTING_V1'
+@@ -78,6 +78,7 @@
+     rows=validate_s2(observations)
+     bank=tuple(bank if bank is not None else default_bank())
+     if tuple(m.mechanism for m in bank)!=FAMILIES:raise Refusal('S2 model-bank identity mismatch')
++    _validate_alias_pair(bank)
+     if priors is None:priors=[1/len(FAMILIES)]*len(FAMILIES)
+     if len(priors)!=len(bank) or any(type(v) not in (float,int) or not math.isfinite(v) or v<=0 for v in priors) or abs(math.fsum(priors)-1)>1e-12:
+         raise Refusal('invalid model priors')
+@@ -98,7 +99,7 @@
+         'posterior_model_probability':dict(zip(FAMILIES,posterior)),
+         'physical_field_class_probability':pfield,
+         'equivalent_alias_union_probability':palias,
+-        'alias_conditional_probabilities':[posterior[5]/palias,posterior[6]/palias],
++        'alias_conditional_probabilities':_conditional_alias_priors(priors),
+         'causal_label_for_equivalent_pair':'NOT_IDENTIFIABLE',
+         'probes_are_noisy_measurements_not_oracle_truth':True,
+         'unqualified_E3G_and_real_domain':True,
+--- a/ffbbp/e7_s3_calibration.py
++++ b/ffbbp/e7_s3_calibration.py
+@@ -27,7 +27,8 @@
+
+
+ def calibration_grid(probe_gains=PROBE_GAINS, env_gains=ENV_GAINS,
+-                     probe_prior=PROBE_PRIOR, env_prior=ENV_PRIOR):
++                     probe_prior=PROBE_PRIOR, env_prior=ENV_PRIOR, *, log_weights=False):
++    """Validate a product grid. Compare in log space even for tiny joint priors."""
+     def validate(gains, weights, role):
+         if not isinstance(gains,(tuple,list)) or not 1<=len(gains)<=4 or len(weights)!=len(gains):
+             raise Refusal('bad S3 '+role+' calibration support')
+@@ -41,7 +42,14 @@
+             raise Refusal('S3 calibration prior not normalized')
+     validate(probe_gains,probe_prior,'physical');validate(env_gains,env_prior,'environment')
+     if len(probe_gains)*len(env_gains)>16:raise Refusal('S3 calibration integration budget exceeded')
+-    return tuple((float(pg),float(eg),float(pw*ew)) for pg,pw in zip(probe_gains,probe_prior)
++    def weight(p, q):
++        if log_weights:
++            return math.log(p) + math.log(q)
++        joint = float(p * q)
++        if joint == 0:
++            raise Refusal('S3 positive grid mass underflow, use log_weights=True')
++        return joint
++    return tuple((float(pg),float(eg),weight(pw,ew)) for pg,pw in zip(probe_gains,probe_prior)
+                  for eg,ew in zip(env_gains,env_prior))
+
+
+@@ -56,7 +64,7 @@
+         raise Refusal('invalid frozen conditional calibration gate')
+     if holdout_start is not None and (type(holdout_start) is not int or not 1<=holdout_start<len(rows)):
+         raise Refusal('S3 heldout point outside temporal source range')
+-    grid=calibration_grid(probe_gains,env_gains,probe_prior,env_prior)
++    grid=calibration_grid(probe_gains,env_gains,probe_prior,env_prior,log_weights=True)
+     bank=default_bank()
+     logs_by_model=[];all_component_logs=[]
+     per_gain_field_numer=[[] for _ in grid]
+@@ -64,16 +72,16 @@
+     prefix_component_logs=[]
+     for mi,m in enumerate(bank):
+         model_logs=[]
+-        for gi,(pg,eg,pw) in enumerate(grid):
++        for gi,(pg,eg,log_weight) in enumerate(grid):
+             evidence=model_log_evidence(m,observations,pg,eg)
+-            logjoint=math.log(pw)+evidence
++            logjoint=log_weight+evidence
+             model_logs.append(logjoint)
+             all_component_logs.append(math.log(1/len(bank))+logjoint)
+             per_gain_total[gi].append(math.log(1/len(bank))+evidence)
+             if mi in (1,4):per_gain_field_numer[gi].append(math.log(1/len(bank))+evidence)
+             if holdout_start is not None:
+                 pre=model_log_evidence(m,observations[:holdout_start],pg,eg)
+-                prefix_component_logs.append(math.log(1/len(bank))+math.log(pw)+pre)
++                prefix_component_logs.append(math.log(1/len(bank))+log_weight+pre)
+         logs_by_model.append(_logsumexp(model_logs))
+     z=_logsumexp(all_component_logs)
+     posterior=[math.exp(math.log(1/7)+logv-z) for logv in logs_by_model]
+@@ -93,8 +101,8 @@
+     else:
+         decision='ABSTAIN_INSUFFICIENT_DISCRIMINATION'
+     calibration_posterior=[]
+-    for gi,(pg,eg,pw) in enumerate(grid):
+-        logv=math.log(pw)+_logsumexp(per_gain_total[gi])
++    for gi,(pg,eg,log_weight) in enumerate(grid):
++        logv=log_weight+_logsumexp(per_gain_total[gi])
+         calibration_posterior.append({'probe_gain':pg,'environment_gain':eg,'probability':math.exp(logv-z)})
+     if abs(math.fsum(x['probability'] for x in calibration_posterior)-1)>5e-12:
+         raise Refusal('S3 global gain posterior nonnormalized')
+@@ -126,8 +134,8 @@
+         out['heldout_mixture_log_score']=z-_logsumexp(prefix_component_logs)
+         # The independent-only baseline is the SAME calibration-marginalized null law.
+         m=bank[0]
+-        null_pre=_logsumexp([math.log(pw)+model_log_evidence(m,observations[:holdout_start],pg,eg)
+-                            for pg,eg,pw in grid])
++        null_pre=_logsumexp([log_weight+model_log_evidence(m,observations[:holdout_start],pg,eg)
++                            for pg,eg,log_weight in grid])
+         out['heldout_null_log_score']=logs_by_model[0]-null_pre
+         out['holdout_start']=holdout_start
+     return out
+--- a/ffbbp/e7_s7_observable_law.py
++++ b/ffbbp/e7_s7_observable_law.py
+@@ -17,9 +17,10 @@
+
+ PARENT_S6_V2_SHA256='63f8457055a119e896399b3df80b2d1a4c1b86ad001dbc52bf0fdf56485d2abf'
+ PARENT_S5_SHA256='0d103e169851ce17fb3953455b865579bf65afe8e23769fa3e46011642569cee'
++# Live source pins. Parent digests above retain historical provenance only.
+ FROZEN_SOURCES = {
+-    'e7_mechanism_reference.py':'94419abc02680612d1e550b3b351c1da8f46a49f3c9a01ff246d6faddcdc27e2',
+-    'e7_s2_probe.py':'74ac2061e83764e31b956fcc8c5ca86242beb013b482d63f6745296feffc4fb7',
++    'e7_mechanism_reference.py':'a715e09580cfd9b4a4ca670dbb01de0ba8bc00ae89d813d89c79c27e4bc05d66',
++    'e7_s2_probe.py':'202e12f9aafd3f8353cb5fb1995f867d78d27e0def903c8f161aff4f5598956c',
+     'e7_s4_drifting_calibration.py':'afb89bb777e66bbefdcabcf6a61e9ba4d817ef3af77a57e6e7afcde02c9a693c',
+     'e7_s5_reference_integrity.py':'d8f832418cff614f0eaac851934e5a3e8db060666f53f525086a144f7d5107f4',
+     'e7_s6_selective_risk.py':'553a72850afa2025c9c12c1332fc271da5967230da89230ac337957855cb8548',
+@@ -64,7 +65,7 @@
+         if not path.is_file() or sha256(path.read_bytes()).hexdigest()!=expected:
+             mismatches.append(name)
+     if mismatches:
+-        raise Refusal('S7 frozen S5/S6 source identity changed: '+','.join(mismatches))
++        raise Refusal('S7 live S5/S6 source identity changed: '+','.join(mismatches))
+     return {'status':'PINNED_SOURCE_IDENTITY_PASS','n_files':len(FROZEN_SOURCES),
+             'parent_S6_SHA256':PARENT_S6_V2_SHA256,'parent_S5_SHA256':PARENT_S5_SHA256,
+             'authenticity_externally_certified':False}
+--- a/ffbbp/e7_s7_real_interval.py
++++ b/ffbbp/e7_s7_real_interval.py
+@@ -121,7 +121,12 @@
+     factor=10**digits
+     low=(v.low.numerator*factor)//v.low.denominator
+     high=-((-v.high.numerator*factor)//v.high.denominator)
++    def decimal(ticks):
++        # Binary64 cannot represent every 18-place decimal grid point.
++        whole, remainder = divmod(abs(ticks), factor)
++        sign = '-' if ticks < 0 else ''
++        return f'{sign}{whole}.{remainder:0{digits}d}'
+     return {'lower':f'{low}/{factor}','upper':f'{high}/{factor}',
+-            'lower_decimal':f'{low/factor:.{digits}f}',
+-            'upper_decimal':f'{high/factor:.{digits}f}',
++            'lower_decimal':decimal(low),
++            'upper_decimal':decimal(high),
+             'outward_rounded':True,'decimal_places':digits}
+--- a/ffbbp/e7_s8_g_source_envelope.py
++++ b/ffbbp/e7_s8_g_source_envelope.py
+@@ -24,9 +24,9 @@
+ from .e7_s8_f_parameter_envelope import parse_box, _split_box, PARAM_KEYS
+
+ SCHEMA='FFBBP_E7_S8_G_REAL_S5_SEVEN_FAMILY_GLOBAL_BOX_ENCLOSURE_V1'
+-# Immutable source-definition hashes from parent dev34, independently recorded.
++# Current source definitions. Reproduce historical source hashes in the DEV61 build.
+ PINNED_SOURCE_SHA256={
+-    'e7_mechanism_reference.py':'94419abc02680612d1e550b3b351c1da8f46a49f3c9a01ff246d6faddcdc27e2',
++    'e7_mechanism_reference.py':'a715e09580cfd9b4a4ca670dbb01de0ba8bc00ae89d813d89c79c27e4bc05d66',
+     'e7_s5_reference_integrity.py':'d8f832418cff614f0eaac851934e5a3e8db060666f53f525086a144f7d5107f4',
+     'e7_s7_d_temporal.py':'56854659b5366b3a6523da247f4620a7dc44f9f26cd259779ca0def719a9dc87',
+     'e7_s8_e_joint_observation.py':'10aed8bf7cdeed4d036256bf502bda205b76b4bd04a9cd4fb428d091484bf25f',
+--- a/ffbbp/e7_s8_h_temporal_envelope.py
++++ b/ffbbp/e7_s8_h_temporal_envelope.py
+@@ -1,6 +1,6 @@
+ """E7-S8-H: scoped actual-S5 source-real uncertainty across up to four epochs.
+
+-Additive to immutable post2.dev35. Nonnegative outward fixed-point inclusion
++Uses the pinned live S8G formulas. Nonnegative outward fixed-point inclusion
+ plus nested deterministic rectangle refinement. Handles either ONE nuisance vector
+ shared across all epochs, or separately bounded, exogenously supplied epochwise
+ vectors. No stochastic/drifting nuisance-parameter law is asserted, nor physical
+@@ -28,7 +28,7 @@
+ )
+
+ SCHEMA='FFBBP_E7_S8_H_SOURCE_REAL_TEMPORAL_NUISANCE_ENVELOPE_V1'
+-SOURCE_G_SHA256='4cd937ae1fec8dc6ff3529cdf461e6718d0e3a439b10ead9f133831a88e0baed'
++SOURCE_G_SHA256='e733047cc59ae522f325a6efc2e55e05820dd2345e113a5a426be9814a0285cf'
+ CAP_EPOCHS=4
+ CAP_LEAVES=32
+ FIELD=('physical_field','field_plus_interaction')
+@@ -38,7 +38,7 @@
+     check_legacy_pinned_code()
+     from . import e7_s8_g_source_envelope as ancestor
+     got=hashlib.sha256(Path(ancestor.__file__).read_bytes()).hexdigest()
+-    if got != SOURCE_G_SHA256:raise Refusal('S8H frozen dev35 source code identity changed')
++    if got != SOURCE_G_SHA256:raise Refusal('S8H pinned S8G source code identity changed')
+     check_nominal_parameters()
+     return True
+
+--- a/ffbbp/fidelity.py
++++ b/ffbbp/fidelity.py
+@@ -11,6 +11,7 @@
+
+ @dataclass(frozen=True)
+ class FidelityPlan:
++    """Caps limit escalation. An existing larger allocation is preserved."""
+     max_attempts:int=3
+     particle_multiplier:int=2
+     hypothesis_multiplier:int=4
+@@ -43,8 +44,12 @@
+         completed=run
+         if frozen!=(model.digest,digest([s.to_dict() for s in scans])):raise Refusal('fidelity replay changed the model or input')
+         if satisfied:break
+-        n=min(plan.particle_cap,cfg.particles*plan.particle_multiplier) if cfg.engine=='rbpf' else cfg.particles
+-        h=None if b.max_hypotheses is None else min(plan.hypothesis_cap,b.max_hypotheses*plan.hypothesis_multiplier)
++        n = cfg.particles
++        h = b.max_hypotheses
++        if cfg.engine == 'rbpf' and n < plan.particle_cap:
++            n = min(plan.particle_cap, n * plan.particle_multiplier)
++        if h is not None and h < plan.hypothesis_cap:
++            h = min(plan.hypothesis_cap, h * plan.hypothesis_multiplier)
+         if n==cfg.particles and h==b.max_hypotheses:break
+         cfg=replace(cfg,particles=n);b=replace(b,max_hypotheses=h)
+     if completed is None:raise NumericInconclusive('no fidelity attempt completed')
+--- a/ffbbp/geometry.py
++++ b/ffbbp/geometry.py
+@@ -11,6 +11,7 @@
+ from scipy.special import expit
+ from .common import Refusal,digest,plain
+ from .model import Model
++from .observations import checked_psd
+
+ @dataclass(frozen=True)
+ class SignatureMap:
+@@ -24,11 +25,15 @@
+         x=np.asarray(x,float);center=np.asarray(self.center);scale=np.asarray(self.scale);P=np.asarray(self.projection);ell=np.asarray(self.lengthscales)
+         if x.shape!=center.shape or not np.all(np.isfinite(x)):raise Refusal('signature input')
+         u=(x-center)/scale;z=self.clip*np.tanh(u/self.clip);out=P@(z/ell)
++        if not np.all(np.isfinite(out)):raise Refusal('signature output')
+         cov=None
+         if covariance is not None:
+-            C=np.asarray(covariance,float)
+-            if C.shape!=(len(x),len(x)) or not np.allclose(C,C.T) or np.linalg.eigvalsh(C).min()<-1e-12:raise Refusal('signature covariance')
+-            J=P@np.diag((1-np.tanh(u/self.clip)**2)/(scale*ell));cov=J@C@J.T
++            C=checked_psd(covariance,'signature covariance')
++            if C.shape!=(len(x),len(x)):raise Refusal('signature covariance')
++            J=P@np.diag((1-np.tanh(u/self.clip)**2)/(scale*ell))
++            with np.errstate(over='ignore',invalid='ignore'):
++                cov=J@C@J.T
++            if not np.all(np.isfinite(cov)):raise Refusal('signature covariance overflow')
+         return out,cov
+     @property
+     def digest(self):return digest(asdict(self))
+@@ -38,10 +43,12 @@
+     train=[r for r in records if r.get('partition')=='TRAIN']
+     if len(train)<3 or len({r['record_id'] for r in train})!=len(train):raise Refusal('at least three unique TRAIN records')
+     train=sorted(train,key=lambda r:r['record_id']);X=np.asarray([r['features'] for r in train],float)
+-    if X.ndim!=2 or not X.size or not np.all(np.isfinite(X)) or clip<=0:raise Refusal('feature training')
++    if X.ndim!=2 or not X.size or not np.all(np.isfinite(X)) or not math.isfinite(clip) or clip<=0:raise Refusal('feature training')
+     n,p=X.shape;dimension=p if dimension is None else dimension
+     if not 1<=dimension<=min(n,p):raise Refusal('projection dimension exceeds fitted rank support')
+     center=np.median(X,axis=0);scale=np.subtract(*np.percentile(X,[75,25],axis=0))/1.349;scale=np.maximum(scale,1e-6)
++    if not np.all(np.isfinite(center)) or not np.all(np.isfinite(scale)):
++        raise Refusal('feature training scale')
+     Z=clip*np.tanh((X-center)/scale/clip);ell=np.ones(p)
+     if pairs:
+         index={r['record_id']:i for i,r in enumerate(train)};dif=[];labels=[]
+@@ -81,6 +88,9 @@
+ """
+     X=np.asarray(coordinates,float);U=np.asarray(inducing,float)
+     if X.ndim!=2 or U.ndim!=2 or len(X)!=base.D or X.shape[1]!=U.shape[1] or not len(U) or lengthscale<=0 or variance<=0 or not 0<=temporal_rho<1:raise Refusal('spatial GP basis')
++    if not (np.all(np.isfinite(X)) and np.all(np.isfinite(U))
++            and math.isfinite(lengthscale) and math.isfinite(variance)):
++        raise Refusal('nonfinite spatial GP basis')
+     Phi=np.exp(-np.sum((X[:,None]-U[None,:])**2,axis=2)/(2*lengthscale**2));K=len(U)
+     H=np.repeat(Phi[:,None,:],base.M,axis=1)
+     s=base.to_dict();s['id']=base.id+'_spatial_gp';s['field_response']=H.tolist()
+--- a/ffbbp/metrics.py
++++ b/ffbbp/metrics.py
+@@ -8,19 +8,52 @@
+
+ def gospa(truth,estimate,cutoff=2.,order=2.,alpha=2.):
+     """GOSPA finite sets with Euclidean localization, 0<alpha<=2."""
+-    if cutoff<=0 or order<1 or not 0<alpha<=2:raise Refusal('GOSPA parameters')
++    if not all(math.isfinite(v) for v in (cutoff, order, alpha)) or cutoff<=0 or order<1 or not 0<alpha<=2:
++        raise Refusal('GOSPA parameters')
+     x=np.asarray(truth,float);y=np.asarray(estimate,float);n=len(x);m=len(y)
+-    if not n or not m:return (cutoff**order/alpha*(n+m))**(1/order)
+-    if x.ndim!=2 or y.ndim!=2 or x.shape[1]!=y.shape[1]:raise Refusal('GOSPA shape')
+-    cost=np.minimum(np.linalg.norm(x[:,None,:]-y[None,:,:],axis=2),cutoff)**order
+-    a,b=linear_sum_assignment(cost)
+-    return float((cost[a,b].sum()+cutoff**order/alpha*abs(n-m))**(1/order))
++    if not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):
++        raise Refusal('GOSPA coordinates')
++    matched = np.array([], float)
++    if n and m:
++        if x.ndim!=2 or y.ndim!=2 or x.shape[1]!=y.shape[1] or not x.shape[1]:
++            raise Refusal('GOSPA shape')
++        # hypot is scaled internally. Differences that overflow binary64 are
++        # necessarily larger than the finite cutoff and may be clipped.
++        with np.errstate(over='ignore'):
++            distances = np.minimum(np.hypot.reduce(x[:,None,:] - y[None,:,:], axis=2), cutoff)
++        peak = float(np.max(distances))
++        if peak > 0:
++            with np.errstate(under='ignore'):
++                costs = (distances / peak) ** order
++            # A false zero may change the optimizing permutation.
++            if np.any((distances > 0) & (costs == 0)):
++                raise Refusal('GOSPA assignment costs outside binary64 range')
++            a,b = linear_sum_assignment(costs)
++            matched = distances[a,b]
++    # Homogeneity permits a second rescaling after the assignment. The
++    # cutoff only contributes a penalty if the cardinalities differ.
++    scale = max(float(np.max(matched, initial=0.)), cutoff if n != m else 0.)
++    if not scale:
++        return 0.
++    score = scale * (math.fsum((float(v) / scale) ** order for v in matched)
++                     + abs(n - m) / alpha) ** (1 / order)
++    if not math.isfinite(score):
++        raise Refusal('GOSPA score outside binary64 range')
++    return float(score)
+
+
+ def gaussian_crps(mean,sigma,truth):
+-    if sigma<=0:return abs(truth-mean)
+-    z=(truth-mean)/sigma
+-    return float(sigma*(z*(2*norm.cdf(z)-1)+2*norm.pdf(z)-1/math.sqrt(math.pi)))
++    if not all(math.isfinite(v) for v in (mean, sigma, truth)) or sigma < 0:
++        raise Refusal('Gaussian CRPS inputs')
++    error = float(truth) - float(mean)
++    if not math.isfinite(error):
++        raise Refusal('Gaussian CRPS residual outside binary64')
++    if sigma == 0:
++        return abs(error)
++    # A finite residual divided by a tiny sigma can overflow. In that case
++    # the limiting normal CDF/PDF still give the correct finite score.
++    z = error / float(sigma)
++    return float(error * (2 * norm.cdf(z) - 1) + sigma * (2 * norm.pdf(z) - 1 / math.sqrt(math.pi)))
+
+
+ def brier(probabilities,labels):
+--- a/ffbbp/privacy.py
++++ b/ffbbp/privacy.py
+@@ -10,6 +10,7 @@
+ """
+ from __future__ import annotations
+ from dataclasses import dataclass
++from fractions import Fraction
+ import math,secrets,hashlib
+ import numpy as np
+ from cryptography.hazmat.primitives.asymmetric import rsa
+@@ -69,9 +70,36 @@
+     return bound, maximum
+
+
++def _recall_error_bound(dimension, scale, bound, maximum):
++    """Absolute squared-distance error for the V1 binary64 inputs and outputs.
++
++    Both sides use round(float(x) * scale). Account separately for integer
++    conversion of scale, multiplication, ties-to-even and score decoding.
++    The error for one coordinate difference bounds both encoders combined.
++    """
++    s = Fraction(float(scale))
++    b = Fraction(bound)
++    product_ulp = Fraction(math.ulp(bound * scale))
++    delta = (2 * b * abs(s - scale) + product_ulp + 1) / scale
++    try:
++        # The largest decoded score bounds the output spacing, even when
++        # a smaller score rounds to a subnormal or to zero.
++        decode_ulp = Fraction(math.ulp(maximum / scale**2))
++        exact = dimension * (4 * b * delta + delta**2) + decode_ulp / 2
++        upper = float(exact)
++    except OverflowError as exc:
++        raise Refusal('unrepresentable recall distance or error bound') from exc
++    if Fraction(upper) < exact:
++        upper = math.nextafter(upper, math.inf)
++    if not math.isfinite(upper):
++        raise Refusal('unrepresentable recall error bound')
++    return upper
++
++
+ class EncryptedRecallClient:
+     def __init__(self,key:PaillierPrivate,dimension:int,scale=10000,bound=20.):
+         self.bound,self.max_distance = _recall_encoding(key.public, dimension, scale, bound)
++        self._error_bound = _recall_error_bound(dimension, scale, self.bound, self.max_distance)
+         self.key=key;self.dimension=dimension;self.scale=scale;self.pending=set()
+     def query(self,vector):
+         q=np.asarray(vector,float)
+@@ -90,7 +118,7 @@
+         idx=sorted(range(len(scores)),key=lambda i:(scores[i],i))[:k]
+         self.pending.remove(response['nonce'])
+         return {'indices':idx,'squared_distances':[scores[i]/self.scale**2 for i in idx],
+-          'quantization_distance_squared_error_bound':4*self.dimension*self.bound/self.scale+self.dimension/self.scale**2,
++          'quantization_distance_squared_error_bound':self._error_bound,
+           'privacy_scope':'query content only; plaintext database; shortlist/access pattern not hidden; not DP'}
+
+

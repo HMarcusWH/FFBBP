@@ -8,6 +8,8 @@ Two cameras report detections. How likely is it that both entities exist and for
 
 FFBBP stands for **Field-Flocking Bandit Birds Problem**. The research software includes finite reference models, sampling methods, and tools for studying how much probability is lost when an algorithm discards possible histories. You supply an observation model and measurements. The first example uses synthetic reports and runs on a CPU.
 
+**The checkout includes [mathematical corrections](docs/audit/README.md) made after the preprint.** Use the [build guide](verification/maintenance/README.md) to reproduce either edition. The [paper plan](docs/audit/PAPER_PLAN.md) separates identification of a physical mechanism from numerical error in a posterior.
+
 ## Try the two-camera example
 
 From a clean checkout, run this block in Bash at the repository root. The tested environment is **Linux x86-64 with CPython 3.12.16**. Installation downloads pinned packages. The experiment needs no camera, dataset, model weights or Lean installation. [Start here for cloning, environment setup or offline use](docs/INSTALL.md).
@@ -20,7 +22,7 @@ python -m venv "$work/env"
 source "$work/env/bin/activate"
 python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt \
   -r runtime/requirements-build.txt -r runtime/requirements-extended.txt
-python -I -B verification/dev61/edition.py --check
+python -I -B verification/maintenance/ffbbp_maintenance.py --check
 python -m pip install --no-build-isolation --no-deps .
 python -m pip check
 (

@@ -1,0 +1,577 @@
+--- a/ffbbp/d24bb_registered_clock.py
++++ b/ffbbp/d24bb_registered_clock.py
+@@ -20,6 +20,7 @@
+ from fractions import Fraction
+ from typing import Any
+ import numpy as np
++import sys
+ from ffbbp_research_reference import w4_count_family as cnt
+ from . import d24ba_native_joint as base
+
+@@ -172,10 +173,18 @@
+         for k,v in terms.items():branch[k]=branch.get(k,0.)+mass*v
+     normalizer=math.fsum(weighted.values())
+     if normalizer<=0 or not math.isfinite(normalizer):raise Refusal('NUMERIC_INCONCLUSIVE: nonpositive clock normalizer')
++    # Path sums and individual clock bins can lose different amounts to
++    # underflow. The reported joint density must also retain normal precision.
++    evidence=old.report['evidence_density']*normalizer
++    if not math.isfinite(evidence) or min(evidence,normalizer)<sys.float_info.min:
++        raise Refusal('NUMERIC_INCONCLUSIVE: clock evidence outside normal float range')
++    bmass={k:v/normalizer for k,v in sorted(branch.items())}
++    if (any(not math.isfinite(v) or v<0 for v in bmass.values())
++            or abs(math.fsum(bmass.values())-1)>3e-12):
++        raise Refusal('NUMERIC_INCONCLUSIVE: clock posterior not normalized')
+     posterior={p:w/normalizer for p,w in weighted.items()}
+     total=math.fsum(posterior.values())
+     if abs(total-1)>3e-12:raise Refusal('not a normalized path posterior')
+-    evidence=old.report['evidence_density']*normalizer
+     marg={
+       'F1_HIGH':math.fsum(p for (_,s1),p in posterior.items() if s1[1]==1),
+       'GROUP1_TOGETHER':math.fsum(p for (_,s1),p in posterior.items() if s1[2]==1),
+@@ -195,7 +204,6 @@
+     mu=sum((p*g[key][1] for key,p in grp.items()),np.zeros(2))
+     cov=sum((p*(g[key][2]+np.outer(g[key][1]-mu,g[key][1]-mu)) for key,p in grp.items()),np.zeros((2,2)))
+     if min(np.linalg.eigvalsh(cov))<=0:raise Refusal('nonpositive Gaussian mixture covariance')
+-    bmass={k:v/normalizer for k,v in sorted(branch.items())}
+     report={'schema':REPORT_SCHEMA,'decision':CLAIM,'status':'PASS_SYNTHETIC_DISCRETE_CLOCK_ONLY',
+        'model_kind':kind,'model_card_sha256':CARD_SHA[kind],
+        'core_joint_model_digest':base.MODEL_DIGEST,
+--- a/ffbbp/d24bc_continuous_clock.py
++++ b/ffbbp/d24bc_continuous_clock.py
+@@ -16,6 +16,7 @@
+ import math
+ from dataclasses import dataclass
+ import numpy as np
++import sys
+ from . import d24ba_native_joint as base
+ from . import d24bc_source_authority as auth
+ from ffbbp_research_reference import w4_count_family as cnt
+@@ -104,6 +105,15 @@
+         for key,value in terms.items():branches[key]+=mass*value
+     normalizer=math.fsum(updated.values())
+     if not math.isfinite(normalizer) or normalizer<=0:raise Refusal('NUMERIC_INCONCLUSIVE: nonpositive evidence')
++    # Path sums and individual clock bins can lose different amounts to
++    # underflow. The reported joint density must also retain normal precision.
++    evidence=old.report['evidence_density']*normalizer
++    if not math.isfinite(evidence) or min(evidence,normalizer)<sys.float_info.min:
++        raise Refusal('NUMERIC_INCONCLUSIVE: clock evidence outside normal float range')
++    bmass={k:v/normalizer for k,v in sorted(branches.items())}
++    if (any(not math.isfinite(v) or v<0 for v in bmass.values())
++            or abs(math.fsum(bmass.values())-1)>5e-12):
++        raise Refusal('NUMERIC_INCONCLUSIVE: clock posterior not normalized')
+     posterior={pair:weight/normalizer for pair,weight in updated.items()}
+     mass=math.fsum(posterior.values())
+     if abs(mass-1)>5e-12:raise Refusal('posterior not normalized')
+@@ -134,8 +144,8 @@
+       'temporal_prior':'UNIFORM_0_2_SYNTHETIC','time_bins':[[0,1],[1,2]],
+       'timestamp_observation_density_integrated':True,
+       'clock_prior_weighted_bin_likelihoods':w,
+-      'clock_posterior':{key:v/normalizer for key,v in sorted(branches.items())},
+-      'evidence_density':old.report['evidence_density']*normalizer,
++      'clock_posterior':bmass,
++      'evidence_density':evidence,
+       'conditional_added_evidence_density':normalizer,
+       'posterior_marginals':marg,
+       'terminal_field_group_masses':{f'{f}:{g}':p for (f,g),p in sorted(grp.items())},
+--- a/ffbbp/p1_c2_contracts.py
++++ b/ffbbp/p1_c2_contracts.py
+@@ -18,7 +18,7 @@
+ PROTOCOL_SCHEMA = 'FFBBP_P1_C2_ACCEPTANCE_PROTOCOL_V1'
+ API_SCHEMA = 'FFBBP_P1_C2_API_TARGET_V1'
+ CLAIM = 'PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE'
+-C1_SHA = 'c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f'
++C1_SHA = 'bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07'
+ PARENT_SOURCE = ('ffbbp/p1_c1_contracts.py', 'ffbbp/p1_c1_operator.py',
+                  'release/P1_C1_CAPABILITY_MATRIX.json',
+                  'release/P1_C1_API_CONTRACT.json',
+--- a/ffbbp/p1_d24bb_clock_owner.py
++++ b/ffbbp/p1_d24bb_clock_owner.py
+@@ -29,7 +29,7 @@
+ TARGET='PRIVATE_SOFT_ONLY_SYNTHETIC_NOT_OPERATIONAL'
+ MODULE_PINS={
+     'd24ba_native_joint.py':'4f9c3627cb764bb6d93a51518088a23c50afb0c24ee2a4e5c598f43a3250d690',
+-    'd24bb_registered_clock.py':'5cb607d63b0ba34660194a24d0cba87a255d94e3c5a807f636cda9c05f32d934',
++    'd24bb_registered_clock.py':'a8e91fd4ef27f85d65cdd5a8935d11fc94a05d52d9b916373a3f8fc6b5822b13',
+     'd24bb_clock_journal.py':'15e062e1eed8f5aad8566ada16c5a07ed04aaae5a178c2403310a408ffbea960',
+     'p1_f001_contracts.py':'f8e4bac67a462053a70c7e81f07de78122ffd261330c3e118da8efd01a2f55c1',
+ }
+--- a/ffbbp/p1_d24bc_continuous_owner.py
++++ b/ffbbp/p1_d24bc_continuous_owner.py
+@@ -31,7 +31,7 @@
+ PINS={
+ 'd24ba_native_joint.py':'4f9c3627cb764bb6d93a51518088a23c50afb0c24ee2a4e5c598f43a3250d690',
+ 'd24bc_source_authority.py':'4fd2db456efb6af916d50eebf6c59de3418e90de2797ea775d6521fc7a75681f',
+-'d24bc_continuous_clock.py':'7a71d8d9134bc87a76b9b462edef982a16e1a48208b96f86d8bd6d34b8dd9444',
++'d24bc_continuous_clock.py':'de24da4ca027727c759053baac36e9165deb851241e1ea6895eceb8c6e695566',
+ 'd24bc_signed_journal.py':'52ad694d6c249e0bb6420fb8a14400ebcbdf0fe36ce84cc4168356709ebcc71d',
+ 'p1_f001_contracts.py':'f8e4bac67a462053a70c7e81f07de78122ffd261330c3e118da8efd01a2f55c1',
+ }
+--- a/ffbbp/p1_d24bd_reviewed_owner.py
++++ b/ffbbp/p1_d24bd_reviewed_owner.py
+@@ -24,7 +24,7 @@
+  'ffbbp/d24bd_admission.py':'1e56ab9b04ecc6004622c5634e9198944158cfccdc72a40d5a7ed191f9381d42',
+  'ffbbp/d24bd_worker_guard.py':'a5884459f29c9fef720c06eb33e1ef07e26f693afd3ed1b3179bf155c4add0ad',
+  'scripts/d24bd_guarded_worker.py':'75553cf3c29d77c6543ff7de76fbfa517c00aef8596b99508ad2d202301a7c0b',
+- 'ffbbp/p1_d24bc_continuous_owner.py':'363d9c9d1e2808d09e8748e94a455a182222e358ba99d661202ac7c309372cca',
++ 'ffbbp/p1_d24bc_continuous_owner.py':'dd535e4724056ae5724079b7903d433f85c7adc886aac012de70e64bd10380d8',
+ }
+ Refusal=parent.Refusal
+
+--- a/ffbbp/p1_n29_contract_bridge.py
++++ b/ffbbp/p1_n29_contract_bridge.py
+@@ -28,7 +28,7 @@
+ SCHEMA='FFBBP_P1_N29_SOURCE_FACTOR_BINDING_V1'
+ ACTIVATION='FFBBP_P1_N29_SIGNED_CONTRACT_ACTIVATION_V1'
+ REGISTRY='FFBBP_F001_P1_REFERENCE_PROFILE_REGISTRY_V1'
+-REGISTRY_SHA='d2a14c4e812648e3deb377586337be10f1452b681fa6b4c37cf230e5497eefda'
++REGISTRY_SHA='3c66ec77c25ed553249297b39febeed45c94923f65f789de6e478f0643082cd9'
+ PROFILE_KEY='N29_TWO_EPOCH'
+ N29_SOURCE_SHA=n30.N29_MODULE_SHA
+ CLOCK_LAW='TWO_PHYSICAL_EPOCHS_EXACT'
+--- a/ffbbp/r92_synthetic_service_v1.py
++++ b/ffbbp/r92_synthetic_service_v1.py
+@@ -16,7 +16,7 @@
+
+ SCHEMA='FFBBP_R92_LOCAL_SYNTHETIC_SERVICE_V1'
+ MUTATION='FFBBP_R92_SOURCE_REVISION_REQUEST_V1'
+-POLICY_SHA='33c758c682d8d7e35c8c2b8c423ce71ca65e4e5c5a8d2882a1fab7ae45c75fb4'
++POLICY_SHA='62b52f60d3fc9a4a4e0780a60e9c32328e4abc6a89a580f02fd1333ed32b243c'
+ MATRIX_SHA='PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE'
+ MAX_BODY=16384
+ TOKEN=re.compile(r'[A-Za-z0-9_\-]{40,160}\Z')
+--- a/ffbbp/r93_external_custody_v1.py
++++ b/ffbbp/r93_external_custody_v1.py
+@@ -17,7 +17,7 @@
+ PROFILE = 'R90_THREE_EPOCH_MARKED_OPPORTUNITY_SYNTHETIC_V1'
+ MODEL_CONTRACT = '7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a'
+ PARENT_MAP_SHA = '34fc7cf99594ccca5a45d32f8ad51690d813d4db47f15f1292249bcaa2eb14b3'
+-POLICY_SHA = 'dde15d2303efe379bdacc03d2a624b0bddff5840387f08c61a9f96ca8c5f47cd'
++POLICY_SHA = '8f88e2b6480cd567c292ea38cec2d9643d3c64458f19b2412832c9f338790fc0'
+ GENESIS = '0'*64
+ HEX = re.compile(r'[0-9a-f]{64}\Z')
+ KEY_ID = re.compile(r'[A-Za-z0-9_.-]{3,50}\Z')
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -49,4 +49,5 @@
+   "P1_C1_API_CONTRACT.json", "P1_C1_CAPABILITY_MATRIX.json",
+   "P1_C1_CAPABILITY_MATRIX_R91_V2.json", "P1_C2_PORTFOLIO_CONTRACT.json",
++  "P1_C2_ACCEPTANCE_PROTOCOL.json", "P1_C2_PRODUCT_INTERFACE.json",
+   "P1_C4B_HOST_POLICY_V1.json", "P1_C4_LOCAL_HOST_PROFILE.json",
+   "P1_R92_AUTHENTICATED_SYNTHETIC_SERVICE_POLICY_V1.json",
+--- a/release/P1_C1_CAPABILITY_MATRIX.json
++++ b/release/P1_C1_CAPABILITY_MATRIX.json
+@@ -23,12 +23,12 @@
+   "original_task_exits_preserved": true,
+   "partition_truth_isolation_required": true,
+   "pinned_parent_source_anchors_sha256": {
+-    "ffbbp/p1_d24bb_clock_owner.py": "17c5b3731ffb8424f57dd34a5010bacd0b8cc12ddcc38c4682af2f379761a0cb",
+-    "ffbbp/p1_d24bc_continuous_owner.py": "363d9c9d1e2808d09e8748e94a455a182222e358ba99d661202ac7c309372cca",
+-    "ffbbp/p1_d24bd_reviewed_owner.py": "f7d3bfab2ada4a99371e7b87fad5822b13ab88463a06068f4bd76b0fee7cecaf",
++    "ffbbp/p1_d24bb_clock_owner.py": "85de01a39fc51d0e5b58703bd8102c948e6329de068e6ea95c4073d1191f0e03",
++    "ffbbp/p1_d24bc_continuous_owner.py": "dd535e4724056ae5724079b7903d433f85c7adc886aac012de70e64bd10380d8",
++    "ffbbp/p1_d24bd_reviewed_owner.py": "796c7d0fd30ee7f436777873e93c29ebd1bd62ec4298f5ff86e7eb7f84e2c1d0",
+     "ffbbp/p1_external_enrollment_v1.py": "00d0d6b86ea9569306d70b4744434f01200bd0fb8cb6d5ee28788990267c5f46",
+     "ffbbp/p1_f001_contracts.py": "f8e4bac67a462053a70c7e81f07de78122ffd261330c3e118da8efd01a2f55c1",
+-    "ffbbp/p1_n29_contract_bridge.py": "6f23c713bb152aad27a6a0cb3493ec6c67ec80aac134d0d114ace6f2e75fc9b0",
++    "ffbbp/p1_n29_contract_bridge.py": "bd8179a000af0cd711ab5dbbb49e9b6c305b1d3f96e3510fb0eaada05ea9cbad",
+     "ffbbp/p1_product_admission_v1.py": "a45f0cdb57ba2d05865bd0abd609923d618f6e9d2bc1bd9be323724bf5283f9d",
+     "ffbbp/p1_product_admitted_owner.py": "239f69dae6a5bc966cf64c100a6612741e2a4a755c33604521eeff9d62c4997f",
+     "ffbbp/p1_product_gateway_v4.py": "bbc627f6f46fdceaaee32da191907f861cd458a8d28ad94e73fce2b830a54ad2",
+@@ -37,7 +37,7 @@
+     "ffbbp/p1_registered_profiles_v3.py": "805cda325eb4beab9af44292d84913a86a33d44cd5ae6574b7e8782d33a1ec58"
+   },
+   "primitive_source_factor_can_be_consumed_once": true,
+-  "product_admission_policy_sha256": "92ba996b866da90e75368f4e9f0459b9a32d0ff43d9b417e41730c81b55992cc",
++  "product_admission_policy_sha256": "a6dffb6872d684ce00cc7fa3588ccb81e0c5cb3f3edbe65275bda4812817d445",
+   "registered_profiles": [
+     {
+       "administrative_independence": "NOT_ESTABLISHED",
+@@ -129,11 +129,11 @@
+         ],
+         "real_clock_calibration_admitted": false,
+         "source_authentication": "PUBLICLY_REPRODUCIBLE_ED25519_TEST_FIXTURE_ONLY",
+-        "source_model_digest": "7183967fa3f8a511ab302330b4af686fe4a1a27df7444053969c403510bd0cba",
++        "source_model_digest": "6a5297cbd44924d4e1f3b07c2bba8c72578bb791a044c9ca985c69405394f1e7",
+         "source_model_id": "65e99cad05f40fd135242338e4ca453947587ca9614a83ee14f9195a193d2985",
+         "status": "PRIVATE_SOFT_ONLY"
+       },
+-      "registered_card_sha256": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
++      "registered_card_sha256": "21d936dd784673e133e557ef3680c746099a74b182b565d2b4083d3f4102df4d",
+       "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+       "scientific_qualification": "NOT_QUALIFIED",
+       "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+@@ -180,7 +180,7 @@
+         "inherited_source_pins": {
+           "ffbbp/d24bd_admission.py": "1e56ab9b04ecc6004622c5634e9198944158cfccdc72a40d5a7ed191f9381d42",
+           "ffbbp/d24bd_worker_guard.py": "a5884459f29c9fef720c06eb33e1ef07e26f693afd3ed1b3179bf155c4add0ad",
+-          "ffbbp/p1_d24bc_continuous_owner.py": "363d9c9d1e2808d09e8748e94a455a182222e358ba99d661202ac7c309372cca",
++          "ffbbp/p1_d24bc_continuous_owner.py": "dd535e4724056ae5724079b7903d433f85c7adc886aac012de70e64bd10380d8",
+           "scripts/d24bd_guarded_worker.py": "75553cf3c29d77c6543ff7de76fbfa517c00aef8596b99508ad2d202301a7c0b"
+         },
+         "not_a_new_likelihood": true,
+@@ -190,12 +190,12 @@
+         "real_rights_admitted": false,
+         "schema": "FFBBP_P1_D24BD_ATOMIC_DUAL_REVIEW_GUARDED_PROFILE_V1",
+         "underlying_clock_model_digest": "65e99cad05f40fd135242338e4ca453947587ca9614a83ee14f9195a193d2985",
+-        "underlying_math_profile_digest": "7183967fa3f8a511ab302330b4af686fe4a1a27df7444053969c403510bd0cba",
++        "underlying_math_profile_digest": "6a5297cbd44924d4e1f3b07c2bba8c72578bb791a044c9ca985c69405394f1e7",
+         "underlying_math_profile_id": "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1",
+         "worker_guard": "FFBBP_D24BD_PINNED_SYNTHETIC_WORKER_GUARD_V1",
+         "worker_security": "PINNED_POSTIMPORT_SECCOMP_DENYLIST_C_O_ONLY"
+       },
+-      "registered_card_sha256": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
++      "registered_card_sha256": "3260e09c5c6c1c60b1148748b06e9fc51954e1ba6c912e0732dd59605e5c883a",
+       "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+       "scientific_qualification": "NOT_QUALIFIED",
+       "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+@@ -284,7 +284,7 @@
+       "product_api": "LOCAL_BUILTIN_FIXTURE_ONLY",
+       "profile_id": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+       "registered_card": {
+-        "admission_policy_sha256": "92ba996b866da90e75368f4e9f0459b9a32d0ff43d9b417e41730c81b55992cc",
++        "admission_policy_sha256": "a6dffb6872d684ce00cc7fa3588ccb81e0c5cb3f3edbe65275bda4812817d445",
+         "empirical_clock_calibration": false,
+         "factors_not_fused_across_models": true,
+         "independently_administered_custody": false,
+@@ -294,10 +294,10 @@
+         "shared_continuous_clock": true,
+         "source_class": "SYNTHETIC_ONLY",
+         "status": "PRIVATE_SOFT_ONLY",
+-        "underlying_profile_digest": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
++        "underlying_profile_digest": "3260e09c5c6c1c60b1148748b06e9fc51954e1ba6c912e0732dd59605e5c883a",
+         "underlying_profile_id": "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1"
+       },
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "resource_envelope": "EXACT_FIXED_10000_PATH_PUBLIC_FIXTURE_ONLY",
+       "scientific_qualification": "NOT_QUALIFIED",
+       "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+--- a/release/P1_C1_CAPABILITY_MATRIX_R91_V2.json
++++ b/release/P1_C1_CAPABILITY_MATRIX_R91_V2.json
+@@ -14,8 +14,8 @@
+   "no_real_source_inference": true,
+   "original_C1_schema": "FFBBP_P1_C1_CAPABILITY_MATRIX_V1",
+   "original_task_exits_preserved": true,
+-  "parent_C1_matrix_sha256": "e53f6c6c13ce0620cb1640572bda53fffd1c9a3c746333c6d50b0b80099f3950",
+-  "parent_C1_registered_cards_sha256": "0366bf255ef72d398d0e8d140960da16bb922cdbb8135139a5c8d78180ea3ce3",
++  "parent_C1_matrix_sha256": "589643474a3acbe6b4ad3540fef81296c3b04c27d1bede2ec9d3480c24648896",
++  "parent_C1_registered_cards_sha256": "f8e9142a1708157724a76beed1cf922f0a6b0ff04bcb45015dc3116c242c2929",
+   "real_source_accepted": false,
+   "registered_profile_count": 6,
+   "registered_profiles": [
+@@ -109,11 +109,11 @@
+         ],
+         "real_clock_calibration_admitted": false,
+         "source_authentication": "PUBLICLY_REPRODUCIBLE_ED25519_TEST_FIXTURE_ONLY",
+-        "source_model_digest": "7183967fa3f8a511ab302330b4af686fe4a1a27df7444053969c403510bd0cba",
++        "source_model_digest": "6a5297cbd44924d4e1f3b07c2bba8c72578bb791a044c9ca985c69405394f1e7",
+         "source_model_id": "65e99cad05f40fd135242338e4ca453947587ca9614a83ee14f9195a193d2985",
+         "status": "PRIVATE_SOFT_ONLY"
+       },
+-      "registered_card_sha256": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
++      "registered_card_sha256": "21d936dd784673e133e557ef3680c746099a74b182b565d2b4083d3f4102df4d",
+       "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+       "scientific_qualification": "NOT_QUALIFIED",
+       "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+@@ -160,7 +160,7 @@
+         "inherited_source_pins": {
+           "ffbbp/d24bd_admission.py": "1e56ab9b04ecc6004622c5634e9198944158cfccdc72a40d5a7ed191f9381d42",
+           "ffbbp/d24bd_worker_guard.py": "a5884459f29c9fef720c06eb33e1ef07e26f693afd3ed1b3179bf155c4add0ad",
+-          "ffbbp/p1_d24bc_continuous_owner.py": "363d9c9d1e2808d09e8748e94a455a182222e358ba99d661202ac7c309372cca",
++          "ffbbp/p1_d24bc_continuous_owner.py": "dd535e4724056ae5724079b7903d433f85c7adc886aac012de70e64bd10380d8",
+           "scripts/d24bd_guarded_worker.py": "75553cf3c29d77c6543ff7de76fbfa517c00aef8596b99508ad2d202301a7c0b"
+         },
+         "not_a_new_likelihood": true,
+@@ -170,12 +170,12 @@
+         "real_rights_admitted": false,
+         "schema": "FFBBP_P1_D24BD_ATOMIC_DUAL_REVIEW_GUARDED_PROFILE_V1",
+         "underlying_clock_model_digest": "65e99cad05f40fd135242338e4ca453947587ca9614a83ee14f9195a193d2985",
+-        "underlying_math_profile_digest": "7183967fa3f8a511ab302330b4af686fe4a1a27df7444053969c403510bd0cba",
++        "underlying_math_profile_digest": "6a5297cbd44924d4e1f3b07c2bba8c72578bb791a044c9ca985c69405394f1e7",
+         "underlying_math_profile_id": "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1",
+         "worker_guard": "FFBBP_D24BD_PINNED_SYNTHETIC_WORKER_GUARD_V1",
+         "worker_security": "PINNED_POSTIMPORT_SECCOMP_DENYLIST_C_O_ONLY"
+       },
+-      "registered_card_sha256": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
++      "registered_card_sha256": "3260e09c5c6c1c60b1148748b06e9fc51954e1ba6c912e0732dd59605e5c883a",
+       "resource_envelope": "NO_GENERAL_PRODUCT_RESOURCE_ENVELOPE",
+       "scientific_qualification": "NOT_QUALIFIED",
+       "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+@@ -264,7 +264,7 @@
+       "product_api": "LOCAL_BUILTIN_FIXTURE_ONLY",
+       "profile_id": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+       "registered_card": {
+-        "admission_policy_sha256": "92ba996b866da90e75368f4e9f0459b9a32d0ff43d9b417e41730c81b55992cc",
++        "admission_policy_sha256": "a6dffb6872d684ce00cc7fa3588ccb81e0c5cb3f3edbe65275bda4812817d445",
+         "empirical_clock_calibration": false,
+         "factors_not_fused_across_models": true,
+         "independently_administered_custody": false,
+@@ -274,10 +274,10 @@
+         "shared_continuous_clock": true,
+         "source_class": "SYNTHETIC_ONLY",
+         "status": "PRIVATE_SOFT_ONLY",
+-        "underlying_profile_digest": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
++        "underlying_profile_digest": "3260e09c5c6c1c60b1148748b06e9fc51954e1ba6c912e0732dd59605e5c883a",
+         "underlying_profile_id": "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1"
+       },
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "resource_envelope": "EXACT_FIXED_10000_PATH_PUBLIC_FIXTURE_ONLY",
+       "scientific_qualification": "NOT_QUALIFIED",
+       "security_qualification": "NOT_PRODUCTION_QUALIFIED",
+--- a/release/P1_C2_ACCEPTANCE_PROTOCOL.json
++++ b/release/P1_C2_ACCEPTANCE_PROTOCOL.json
+@@ -3,7 +3,7 @@
+   "full_programme_qualification": false,
+   "independent_calculation_and_administration_distinct": true,
+   "permission_to_change_thresholds_after_results": false,
+-  "portfolio_sha256": "ee1e28c000614e9b69877ecd488b9ca5fbf4845dd83543a0af87ffea13acf53c",
++  "portfolio_sha256": "14e6b8af3f67b14a7aebf73bf81fa8142c240560053b0a597da64bf0f75048a0",
+   "profile_acceptance": [
+     {
+       "evidence_record_sha256": null,
+--- a/release/P1_C2_MIGRATION_REGISTRY.json
++++ b/release/P1_C2_MIGRATION_REGISTRY.json
+@@ -1,6 +1,6 @@
+ {
+   "adapter_state": "STRUCTURAL_OPPORTUNITY_EXAMPLE_ONLY",
+-  "destination_portfolio_sha256": "ee1e28c000614e9b69877ecd488b9ca5fbf4845dd83543a0af87ffea13acf53c",
++  "destination_portfolio_sha256": "14e6b8af3f67b14a7aebf73bf81fa8142c240560053b0a597da64bf0f75048a0",
+   "no_direct_cross_profile_posterior_conversion": true,
+   "real_source_migration_authorized": false,
+   "reference_only_migration_plans": [
+@@ -23,7 +23,7 @@
+       "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+       "direct_run_authorized": false,
+       "from_profile_id": "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1",
+-      "from_registered_card_sha256": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
++      "from_registered_card_sha256": "21d936dd784673e133e557ef3680c746099a74b182b565d2b4083d3f4102df4d",
+       "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+       "required_validation": [
+         "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+@@ -38,7 +38,7 @@
+       "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+       "direct_run_authorized": false,
+       "from_profile_id": "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1",
+-      "from_registered_card_sha256": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
++      "from_registered_card_sha256": "3260e09c5c6c1c60b1148748b06e9fc51954e1ba6c912e0732dd59605e5c883a",
+       "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+       "required_validation": [
+         "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+@@ -68,7 +68,7 @@
+       "clock_and_measure": "SOURCE_LAW_PRESERVED_NO_IMPLICIT_CONVERSION",
+       "direct_run_authorized": false,
+       "from_profile_id": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1",
+-      "from_registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "from_registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "relationship": "SCOPED_SYNTHETIC_REFERENCE_NOT_FULL_TARGET",
+       "required_validation": [
+         "EXACT_SOURCE_MODEL_MEASURE_IDENTITY",
+@@ -81,6 +81,6 @@
+     }
+   ],
+   "schema": "FFBBP_P1_C2_MIGRATION_PLANS_V1",
+-  "source_matrix_sha256": "c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f",
++  "source_matrix_sha256": "bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07",
+   "status": "PLANNED_PORTS_NOT_EXECUTABLE"
+ }
+--- a/release/P1_C2_PORTFOLIO_CONTRACT.json
++++ b/release/P1_C2_PORTFOLIO_CONTRACT.json
+@@ -116,13 +116,13 @@
+   "no_cross_model_evidence_multiplication": true,
+   "no_inference_or_authorization_by_contract_validation": true,
+   "original_requirements_may_not_be_waived_by_scope_label": true,
+-  "parent_c1_capability_sha256": "c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f",
++  "parent_c1_capability_sha256": "bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07",
+   "parent_c1_registered_profile_sha256": {
+     "D24BB_SHARED_DISCRETE_CLOCK_HGCO_V1": "a60e3c240302bba05abc111e8d72dad234d7fc9a752b30bd117078331fe32a7d",
+-    "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1": "57b28490c0c57700f83f85a4a7d9d66db338f78421bf91a67124dc9788963df3",
+-    "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1": "11ad94d3cc5d24fa768b2a73e66c302055714ce0726df0028ee5b92df5381f3d",
++    "D24BC_SHARED_CONTINUOUS_GAUSSIAN_TIME_HGCO_V1": "21d936dd784673e133e557ef3680c746099a74b182b565d2b4083d3f4102df4d",
++    "D24BD_DUAL_REVIEWED_SHARED_CONTINUOUS_HGCO_SYNTHETIC_V1": "3260e09c5c6c1c60b1148748b06e9fc51954e1ba6c912e0732dd59605e5c883a",
+     "N29_TWO_EPOCH": "26965620352a7a74eea8f2761c7724f7483f62469e5591bb5cedb121f4c5c14e",
+-    "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95"
++    "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45"
+   },
+   "parent_c1_source_anchors_sha256": {
+     "ffbbp/p1_c1_contracts.py": "fcf49924df53e412005a10999c2bbc42ba917304ab41a825491ec620081601da",
+@@ -130,7 +130,7 @@
+     "ffbbp/p1_product_admitted_owner.py": "239f69dae6a5bc966cf64c100a6612741e2a4a755c33604521eeff9d62c4997f",
+     "ffbbp/p1_product_gateway_v4.py": "bbc627f6f46fdceaaee32da191907f861cd458a8d28ad94e73fce2b830a54ad2",
+     "release/P1_C1_API_CONTRACT.json": "e46448d83d23acb520b99587a1fd91ba1208d6fbd99a1de551289c38e7ec1831",
+-    "release/P1_C1_CAPABILITY_MATRIX.json": "e53f6c6c13ce0620cb1640572bda53fffd1c9a3c746333c6d50b0b80099f3950"
++    "release/P1_C1_CAPABILITY_MATRIX.json": "589643474a3acbe6b4ad3540fef81296c3b04c27d1bede2ec9d3480c24648896"
+   },
+   "programme": "FFBBP-FULL-PLAN-20261028-R1",
+   "real_source_permissions": 0,
+--- a/release/P1_C2_PRODUCT_INTERFACE.json
++++ b/release/P1_C2_PRODUCT_INTERFACE.json
+@@ -14,7 +14,7 @@
+     "claim_scope",
+     "idempotency_key"
+   ],
+-  "portfolio_sha256": "ee1e28c000614e9b69877ecd488b9ca5fbf4845dd83543a0af87ffea13acf53c",
++  "portfolio_sha256": "14e6b8af3f67b14a7aebf73bf81fa8142c240560053b0a597da64bf0f75048a0",
+   "response_required": [
+     "schema",
+     "job_id",
+--- a/release/P1_C2_SYNTHETIC_OPPORTUNITY_EXAMPLES.json
++++ b/release/P1_C2_SYNTHETIC_OPPORTUNITY_EXAMPLES.json
+@@ -18,7 +18,7 @@
+       "opportunity_id": "SYNTH_ACTIVE_MARKED",
+       "partition": "RESEARCH",
+       "physical_time_reference": "SYNTH_EPOCH_0",
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "reported_timestamp": "SYNTH_TIME_REF_0",
+       "reporting_law_id": "SYNTH_REPORTING_LAW",
+       "schema": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1",
+@@ -42,7 +42,7 @@
+       "opportunity_id": "SYNTH_ACTIVE_EMPTY",
+       "partition": "RESEARCH",
+       "physical_time_reference": "SYNTH_EPOCH_0",
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "reported_timestamp": "SYNTH_TIME_REF_0",
+       "reporting_law_id": "SYNTH_REPORTING_LAW",
+       "schema": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1",
+@@ -66,7 +66,7 @@
+       "opportunity_id": "SYNTH_ACTIVE_CENSORED",
+       "partition": "RESEARCH",
+       "physical_time_reference": "SYNTH_EPOCH_0",
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "reported_timestamp": "SYNTH_TIME_REF_0",
+       "reporting_law_id": "SYNTH_REPORTING_LAW",
+       "schema": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1",
+@@ -90,7 +90,7 @@
+       "opportunity_id": "SYNTH_SCHEDULED_MISSING",
+       "partition": "RESEARCH",
+       "physical_time_reference": "SYNTH_EPOCH_0",
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "reported_timestamp": null,
+       "reporting_law_id": "SYNTH_REPORTING_LAW",
+       "schema": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1",
+@@ -114,7 +114,7 @@
+       "opportunity_id": "SYNTH_UNAVAILABLE",
+       "partition": "RESEARCH",
+       "physical_time_reference": "SYNTH_EPOCH_0",
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "reported_timestamp": null,
+       "reporting_law_id": "NO_MEASUREMENT",
+       "schema": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1",
+@@ -138,7 +138,7 @@
+       "opportunity_id": "SYNTH_UNKNOWN_AVAILABILITY",
+       "partition": "RESEARCH",
+       "physical_time_reference": "SYNTH_EPOCH_0",
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "reported_timestamp": null,
+       "reporting_law_id": "SYNTH_REPORTING_LAW",
+       "schema": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1",
+@@ -162,7 +162,7 @@
+       "opportunity_id": "SYNTH_NOT_SELECTED",
+       "partition": "RESEARCH",
+       "physical_time_reference": "SYNTH_EPOCH_0",
+-      "registered_card_sha256": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95",
++      "registered_card_sha256": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45",
+       "reported_timestamp": null,
+       "reporting_law_id": "SYNTH_REPORTING_LAW",
+       "schema": "FFBBP_P1_C2_OPPORTUNITY_CONTRACT_V1",
+--- a/release/P1_R92_AUTHENTICATED_SYNTHETIC_SERVICE_POLICY_V1.json
++++ b/release/P1_R92_AUTHENTICATED_SYNTHETIC_SERVICE_POLICY_V1.json
+@@ -15,7 +15,7 @@
+   "host_cgroup_enforcement": false,
+   "independent_source_custody": false,
+   "max_committed_revision_rows": 12,
+-  "parent_R91_matrix_raw_sha256": "c518112c7a5e525b18923b82356c972c2595ce422cb8fa16c56088326cbdcd59",
++  "parent_R91_matrix_raw_sha256": "e79302d77f9975e39ceb8f5cf18c784a197b22722173fa7adb572a66635b6973",
+   "parent_R91_source_count": 2911,
+   "parent_R91_tree_map_sha256": "649b9a124c308f6045dee3eed0ab184a9a681fb5423b12d2399b2d4ac6178b54",
+   "partition": "RESEARCH_ONLY",
+--- a/release/P1_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1.json
++++ b/release/P1_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1.json
+@@ -11,7 +11,7 @@
+   "profile_id": "R90_THREE_EPOCH_MARKED_OPPORTUNITY_SYNTHETIC_V1",
+   "programme": "PRIVATE / SOFT_ONLY / DENY_FULL_RELEASE",
+   "r90_model_contract_sha256": "7d8ea20dc7364658f65f332fb008d5e7fa2711bf3a9370ed382a6d3fbdaab26a",
+-  "r92_service_policy_sha256": "33c758c682d8d7e35c8c2b8c423ce71ca65e4e5c5a8d2882a1fab7ae45c75fb4",
++  "r92_service_policy_sha256": "62b52f60d3fc9a4a4e0780a60e9c32328e4abc6a89a580f02fd1333ed32b243c",
+   "real_source_admitted": false,
+   "roster_identity": "OUT_OF_BAND_SHA256_REQUIRED",
+   "schema": "FFBBP_R93_EXTERNAL_CUSTODY_WITNESS_POLICY_V1",
+--- a/release/P1_REFERENCE_PROFILE_REGISTRY.json
++++ b/release/P1_REFERENCE_PROFILE_REGISTRY.json
+@@ -53,7 +53,7 @@
+     {
+       "profile_key": "D24AY_TINY",
+       "implementation_file": "ffbbp/d24ay_hgco_typed_pilot.py",
+-      "implementation_sha256": "e3563c5edc42ca2a534c3918a841dd48f5a4fc59bac168526a3258b17c11804c",
++      "implementation_sha256": "45b0e380966637f617c0f7e560ddb3f6fd4293a297b9b9b8f2b9f3f1edd958bf",
+       "source_model_id": "FFBBP_D24AY_TINY_HGCO_CONTRACT_DEMONSTRATOR_V1",
+       "family": "JOINT_HGCO",
+       "admission_status": "RESEARCH_ONLY",
+@@ -141,7 +141,7 @@
+     {
+       "profile_key": "D24BB_REGISTERED_CLOCK",
+       "implementation_file": "ffbbp/d24bb_registered_clock.py",
+-      "implementation_sha256": "5cb607d63b0ba34660194a24d0cba87a255d94e3c5a807f636cda9c05f32d934",
++      "implementation_sha256": "a8e91fd4ef27f85d65cdd5a8935d11fc94a05d52d9b916373a3f8fc6b5822b13",
+       "source_model_id": "FFBBP_D24BB_REGISTERED_COMMON_LAW_V1",
+       "family": "JOINT_HGCO",
+       "admission_status": "RESEARCH_ONLY",
+@@ -185,7 +185,7 @@
+     {
+       "profile_key": "D24BC_CONTINUOUS_CLOCK",
+       "implementation_file": "ffbbp/d24bc_continuous_clock.py",
+-      "implementation_sha256": "7a71d8d9134bc87a76b9b462edef982a16e1a48208b96f86d8bd6d34b8dd9444",
++      "implementation_sha256": "de24da4ca027727c759053baac36e9165deb851241e1ea6895eceb8c6e695566",
+       "source_model_id": "FFBBP_D24BC_CONTINUOUS_GAUSSIAN_CLOCK_TOY",
+       "family": "JOINT_HGCO",
+       "admission_status": "RESEARCH_ONLY",
+--- a/schemas/p1_c2_portfolio_v1.schema.json
++++ b/schemas/p1_c2_portfolio_v1.schema.json
+@@ -64,7 +64,7 @@
+       "const": true
+     },
+     "parent_c1_capability_sha256": {
+-      "const": "c8c4357cd3323784a98c51fe6c0f8aa77976bb71c0c95f7e88a7a7971e83676f"
++      "const": "bdd6d1e4fac64722b91eba938d799878570104926febe3b378cc3db93928fe07"
+     },
+     "parent_c1_registered_profile_sha256": {
+       "additionalProperties": {
+--- a/schemas/p1_c3_local_request_v1.schema.json
++++ b/schemas/p1_c3_local_request_v1.schema.json
+@@ -10,7 +10,7 @@
+     "request_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"},
+     "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"},
+     "profile_id": {"const": "P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1"},
+-    "model_digest": {"const": "390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95"},
++    "model_digest": {"const": "16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45"},
+     "source_class": {"const": "SYNTHETIC"},
+     "partition": {"const": "RESEARCH"},
+     "fixture_id": {"const": "C3_PUBLIC_SYNTHETIC_SEVEN_REVISION_V1"},
+--- a/tools/verify_p1_c3_independent.py
++++ b/tools/verify_p1_c3_independent.py
+@@ -13,7 +13,7 @@
+ SCHEMA='FFBBP_P1_C3_JOB_STORE_V1'
+ CLAIM='PRIVATE_SOFT_ONLY_DENY_FULL_RELEASE'
+ STEPS=('HG_INIT','C_INIT','O_INIT','CC_INIT','CORRECT_CC','WITHDRAW_C','RETURN_C')
+-MODEL_SHA='390f1afb39c8148e3951660585e6beaf09bc860bae378791768f5650c0385d95'
++MODEL_SHA='16ea4651f354fc0504bf84969585958cf4ba8262c1baa83be5c87f653555bb45'
+ PROFILE='P1_D24BD_PRODUCT_ADMISSION_SYNTHETIC_V1'
+
+ class Refusal(ValueError):pass
+--- a/tools/verify_p1_d24bb_cold.py
++++ b/tools/verify_p1_d24bb_cold.py
+@@ -17,7 +17,7 @@
+
+ SCHEMA='FFBBP_P1_D24BB_CROSS_EPOCH_FACTOR_OWNER_V1'
+ PROFILE_ID='D24BB_SHARED_DISCRETE_CLOCK_HGCO_V1'
+-MODEL_IDENTITY='88e4a8527b4f17f0a928ce800d7c3d0d4e423e23897d93fb699582eb77908d74'
++MODEL_IDENTITY='263aa1b504209c9b4236294fd7244454e7aad66f81d8131d0c35634fcaa2b71a'
+ CARD_SHA='d2a4749942453c56b54719dec58f69d5ef88ffdda4f21ecb5b4358e34a937970'
+ FAMS=('HG','C','O','CC')
+

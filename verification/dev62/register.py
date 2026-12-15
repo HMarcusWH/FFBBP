@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parent / "dev61"))
 import audit
 
 REVISION = "b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433"
-AUDIT = "797bbad10cb8efda546688c6f5d325aec648d530b29356ce76d22b5644551cbd"
+AUDIT = "8c27c2d6378b9e5c8abad3742e787603880e603c9acdfb2da4c7fa2a1286e72b"
 OUTSIDE = "B009 B012 B013 B014 B015 B020 B022 B024 B028 B029 B032 B033 B039 B060".split()
 SCOPES = {"scoped": 42, "control": 19, "component record": 6, "no matching execution": 2, "DEV62": 5}
 # These are references to separate procedures. Running the named examples never

@@ -1,10 +1,10 @@
 # FFBBP mathematical specification
 
-**DEV62 research edition · runtime `2.0.0.post2.dev61+build20261215`**
+**DEV62 research edition · runtime `2.0.0.post2.dev61+build20261215.1`**
 
 The question that fixes a posterior is *which experiment produced this observation?* An empty scan, a scheduled report that never arrived and a sensor that was never scheduled can all serialize to a list of length zero. Their likelihoods differ. So do a count vector, a uniformly shuffled list and a set of continuous returns. Start with the experiment and its measure, then choose the computation and the guarantee.
 
-This directory is the mathematical reference for the research edition. Its [runtime manifest](../../verification/dev61/source.json) binds the installed source. It describes the selected [DEV61 merge](https://github.com/HMarcusWH/FFBBP/tree/b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433), including the [transformations](../../verification/dev61/edition.py) applied during installation. A change to a likelihood, measure, prior, acquisition law, truncation convention or target quantity requires an explicit change of scope. Archived manuscripts and earlier solver editions retain their original scope.
+This directory is the mathematical reference for the research edition. Its [runtime manifest](../../verification/maintenance/source.json) binds the installed source. It applies the [maintenance patches](../../verification/maintenance/README.md) to the [DEV61 merge](https://github.com/HMarcusWH/FFBBP/tree/b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433), including the [transformations](../../verification/maintenance/ffbbp_maintenance.py) applied during installation. A change to a likelihood, measure, prior, acquisition law, truncation convention or target quantity requires an explicit change of scope. Archived manuscripts and earlier solver editions retain their original scope.
 
 ## Reading paths
 

@@ -1,0 +1,257 @@
+--- a/ffbbp/advance_science.py
++++ b/ffbbp/advance_science.py
+@@ -21,7 +21,7 @@
+ FIXTURE = data_file('records/science_r83_fixture.json')
+ PINS = {
+     'r90_native_owner.py': '172a6469cef1bc061da2db7167683bf1c0ae0c609eb9044c6f7555958538b8fb',
+-    'finite_quotient.py': '7b2805ddf84e0738c9ea411265ba01627e3798f8c97c8739123536f0faa33eb4',
++    'finite_quotient.py': 'fa76749f7e16fce1a051b840ef0ac648940f03bd911d8f522e71e058c0ea1983',
+     'r90_native_contract.json': native.CONTRACT_SHA,
+ }
+ WORLDS = ('field', 'sensor', 'common_nuisance', 'independent', 'interaction', 'hybrid')
+--- a/ffbbp/common.py
++++ b/ffbbp/common.py
+@@ -66,6 +66,7 @@
+     a = np.asarray(a, float)
+     if not a.size or not np.all(np.isfinite(a)) or np.any(a < 0):
+         raise NumericInconclusive(name)
++    support = a > 0
+     largest = float(a.max())
+     if largest == 0:
+         raise NumericInconclusive(name)
+@@ -75,6 +76,8 @@
+         if largest >= float_info.max / a.size:
+             a = a / largest
+         probabilities = a / float(a.sum())
++    if np.any(support & (probabilities == 0)):
++        raise NumericInconclusive(name + ': positive weight lost during normalization')
+     if not math.isclose(float(probabilities.sum()), 1.0, rel_tol=0, abs_tol=1e-12):
+         raise NumericInconclusive(name)
+     return probabilities
+--- a/ffbbp/finite_quotient.py
++++ b/ffbbp/finite_quotient.py
+@@ -14,7 +14,7 @@
+ def rational(value):
+     if isinstance(value, bool):raise Refusal('boolean is not rational probability')
+     try:x=Fraction(value)
+-    except (TypeError,ValueError,OverflowError) as exc:raise Refusal('invalid rational probability') from exc
++    except (TypeError,ValueError,OverflowError,ZeroDivisionError) as exc:raise Refusal('invalid rational probability') from exc
+     if not 0<=x<=1:raise Refusal('rational probability must be within [0,1]')
+     return x
+
+@@ -26,6 +26,8 @@
+     Observation pmf must match exactly inside each quotient fiber. Every
+     declared intervention gets the same test; equivalence under baseline
+     alone is insufficient for intervention-invariant certificates.
++    Observation rows may omit zero atoms. Distinct block labels must
++    remain distinct as string keys in the returned transition table.
+     """
+     states=tuple(states)
+     if not states or len(set(states))!=len(states):raise Refusal('finite distinct states required')
+@@ -36,6 +38,22 @@
+         values={k:rational(v) for k,v in rows.items()}
+         if sum(values.values())!=1:raise Refusal(f'{label} row not normalized')
+         return values
++    groups = {}
++    emissions = {}
++    for state in states:
++        groups.setdefault(mapping[state], []).append(state)
++        row = normalized_prob(observations[state], observations[state].keys(), 'observation')
++        emissions[state] = {key: p for key, p in row.items() if p}
++    names = {label: str(label) for label in groups}
++    if len(set(names.values())) != len(groups):
++        raise Refusal('quotient labels collide as strings')
++
++    def encode(row):
++        result = {names[b]: str(row[b]) for b in groups}
++        if len(result) != len(groups) or sum(map(Fraction, result.values())) != 1:
++            raise Refusal('invalid reduced transition row')
++        return result
++
+     def evaluate(candidate):
+         if set(candidate)!=set(states):raise Refusal('intervention kernel state mismatch')
+         reduced={};witness=[]
+@@ -44,19 +62,16 @@
+             bucket=defaultdict(Fraction)
+             for t,p in row.items():bucket[mapping[t]]+=p
+             reduced[s]=dict(bucket)
+-            normalized_prob(observations[s],observations[s].keys(),'observation')
+-        groups={}
+-        for s in states:groups.setdefault(mapping[s],[]).append(s)
+         for label,items in groups.items():
+             a=items[0]
+             for b in items[1:]:
+                 if reduced[a]!=reduced[b]:
+                     witness.append({'type':'transition','fiber':str(label),'left':str(a),'right':str(b),
+-                                    'left_target':{str(k):str(v) for k,v in reduced[a].items()},
+-                                    'right_target':{str(k):str(v) for k,v in reduced[b].items()}})
+-                if {k:rational(v) for k,v in observations[a].items()} != {k:rational(v) for k,v in observations[b].items()}:
++                                    'left_target':encode(reduced[a]),
++                                    'right_target':encode(reduced[b])})
++                if emissions[a] != emissions[b]:
+                     witness.append({'type':'observation','fiber':str(label),'left':str(a),'right':str(b)})
+-        answer={str(k):{str(b):str(v) for b,v in reduced[slist[0]].items()} for k,slist in groups.items()}
++        answer = {names[k]: encode(reduced[items[0]]) for k, items in groups.items()}
+         return {'passes':not witness,'witnesses':witness,'reduced_transition_if_valid':answer if not witness else None}
+     baseline=evaluate(kernel)
+     inter={}
+--- a/ffbbp/u08b_native_graph.py
++++ b/ffbbp/u08b_native_graph.py
+@@ -88,8 +88,19 @@
+     return np.asarray(features, dtype=np.float64), normalized
+
+
++def _maximum_error(expected, observed, tolerance):
++    if (type(tolerance) not in (int, float) or not math.isfinite(tolerance)
++            or tolerance < 0 or not expected or len(expected) != len(observed)):
++        raise Refusal('U08B_NATIVE_DENSE_GCN_PARITY')
++    errors = [abs(a - b) for a, b in zip(expected, observed)]
++    if not all(math.isfinite(e) and e <= tolerance for e in errors):
++        raise Refusal('U08B_NATIVE_DENSE_GCN_PARITY')
++    return max(errors)
++
++
+ def dense_parity(model, worlds, *, seed=17, tolerance=2e-6):
+     """Compare actual GCNConv output to independent NumPy graph/dense algebra."""
++    worlds = tuple(worlds)
+     import torch
+     from torch_geometric.nn import GCNConv
+     from .u06b_native_adapters import native_pyg_logits
+@@ -105,9 +116,7 @@
+         x, a = independent_graph(model, world)
+         h = np.maximum(a @ (x @ w1.T) + b1, 0)
+         expected.append(float((a @ (h @ w2.T) + b2).mean()))
+-    error = max(abs(a - b) for a, b in zip(expected, actual['graph_logits']))
+-    if error > tolerance:
+-        raise Refusal('U08B_NATIVE_DENSE_GCN_PARITY')
++    error = _maximum_error(expected, actual['graph_logits'], tolerance)
+     return {'worlds': len(worlds), 'seed': seed, 'max_abs_logit_error': error,
+             'tolerance': tolerance, 'numpy_logits': expected, 'native_logits': actual['graph_logits'],
+             'trained_checkpoint': False, 'calibrated_measurements': False}
+--- a/ffbbp/work_control.py
++++ b/ffbbp/work_control.py
+@@ -9,6 +9,7 @@
+ from dataclasses import dataclass, asdict
+ from threading import RLock
+ from pathlib import Path
++from fractions import Fraction
+ import json
+ import math
+ import os
+@@ -108,7 +109,7 @@
+         self.memory_limit_bytes=memory_limit_bytes
+         self.source_lock_digest=_sha(source_lock_digest,'source lock')
+         self.generation=generation
+-        self._lock=RLock();self._issued=0;self._reserved={};self._spent_cpu=0.;self._spent_gpu=0.;self.journal=[]
++        self._lock=RLock();self._issued=0;self._reserved={};self._spent_cpu=Fraction(0);self._spent_gpu=Fraction(0);self.journal=[]
+         self._last_hash='0'*64
+         self._record('initialize',cpu_total_ms=self.cpu_total_ms,gpu_total_ms=self.gpu_total_ms,
+                      memory_limit_bytes=self.memory_limit_bytes)
+@@ -122,9 +123,12 @@
+         return row
+
+     def _available(self):
+-        reserved_cpu=sum(g.proposal.cpu_budget_ms for g in self._reserved.values())
+-        reserved_gpu=sum(g.proposal.gpu_budget_ms for g in self._reserved.values())
+-        return self.cpu_total_ms-self._spent_cpu-reserved_cpu,self.gpu_total_ms-self._spent_gpu-reserved_gpu
++        reserved_cpu=sum(Fraction(g.proposal.cpu_budget_ms) for g in self._reserved.values())
++        reserved_gpu=sum(Fraction(g.proposal.gpu_budget_ms) for g in self._reserved.values())
++        # Compare exactly at the input precision. A fixed tolerance can grant
++        # a positive allocation from an empty budget.
++        return (Fraction(self.cpu_total_ms) - self._spent_cpu - reserved_cpu,
++                Fraction(self.gpu_total_ms) - self._spent_gpu - reserved_gpu)
+
+     def admit(self,proposal:WorkProposal):
+         if not isinstance(proposal,WorkProposal):raise Refusal('invalid work proposal')
+@@ -132,7 +136,7 @@
+             if proposal.generation!=self.generation:raise Refusal('stale generation')
+             if proposal.memory_budget_bytes>self.memory_limit_bytes:raise BudgetExceeded('memory envelope')
+             a,b=self._available()
+-            if proposal.cpu_budget_ms>a+1e-8 or proposal.gpu_budget_ms>b+1e-8:raise BudgetExceeded('reservation exceeds shared envelope')
++            if proposal.cpu_budget_ms>a or proposal.gpu_budget_ms>b:raise BudgetExceeded('reservation exceeds shared envelope')
+             self._issued+=1
+             grant=WorkGrant(proposal,self._issued,self._issued,self.source_lock_digest)
+             self._reserved[grant.grant_id]=grant
+@@ -156,9 +160,9 @@
+             self._require_open(grant)
+             # A worker that exceeded its admitted reservation fails closed. We
+             # never convert overrun output into an inference/claim authority.
+-            overrun=cpu>grant.proposal.cpu_budget_ms+1e-8 or gpu>grant.proposal.gpu_budget_ms+1e-8
++            overrun=cpu>grant.proposal.cpu_budget_ms or gpu>grant.proposal.gpu_budget_ms
+             del self._reserved[grant.grant_id]
+-            self._spent_cpu+=cpu;self._spent_gpu+=gpu
++            self._spent_cpu+=Fraction(cpu);self._spent_gpu+=Fraction(gpu)
+             self._record('settle',grant_id=grant.grant_id,actual_cpu_ms=cpu,actual_gpu_ms=gpu,
+                          measurement_source=measurement_source,disposition='OVER_BUDGET' if overrun else disposition,
+                          output_digest=output_digest,authority='NONE')
+@@ -173,7 +177,7 @@
+
+     def snapshot(self):
+         with self._lock:
+-            return {'generation':self.generation,'spent_cpu_ms':self._spent_cpu,'spent_gpu_ms':self._spent_gpu,
++            return {'generation':self.generation,'spent_cpu_ms':float(self._spent_cpu),'spent_gpu_ms':float(self._spent_gpu),
+                     'reserved':len(self._reserved),'journal_digest':self._last_hash,'resource_only':True}
+
+     def dump_journal(self,path):
+@@ -192,7 +196,8 @@
+     authenticate the real host or validate the Bayesian result.
+     """
+     prior='0'*64;open_grants={};closed=set();errors=[]
+-    generation=None;total_cpu=total_gpu=spent_cpu=spent_gpu=0.
++    generation=None;total_cpu=total_gpu=spent_cpu=spent_gpu=Fraction(0)
++    if not rows:errors.append("missing initialization envelope")
+     for i,item in enumerate(rows):
+         if not isinstance(item,dict):errors.append(f'{i}: nonobject');continue
+         saved=item.get('entry_hash');body={k:v for k,v in item.items() if k!='entry_hash'}
+@@ -204,6 +209,10 @@
+             if event!='initialize':errors.append('missing initialization envelope')
+             generation=item.get('generation')
+             total_cpu=item.get('cpu_total_ms',0);total_gpu=item.get('gpu_total_ms',0)
++            if (any(type(v) not in (int, float) or not math.isfinite(v) or v < 0
++                    for v in (total_cpu,total_gpu)) or not (total_cpu or total_gpu)):
++                errors.append('invalid initialization envelope')
++                total_cpu = total_gpu = 0
+             continue
+         if event=='admit':
+             if item.get('generation')!=generation:errors.append(f'{i}: stale admission generation')
+@@ -211,26 +220,31 @@
+             cpu=item.get('reserve_cpu_ms',0);gpu=item.get('reserve_gpu_ms',0)
+             if any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in (cpu,gpu)):
+                 errors.append(f'{i}: invalid resource reservation');continue
+-            avail_cpu=total_cpu-spent_cpu-sum(v[0] for v in open_grants.values())
+-            avail_gpu=total_gpu-spent_gpu-sum(v[1] for v in open_grants.values())
+-            if cpu>avail_cpu+1e-8 or gpu>avail_gpu+1e-8:errors.append(f'{i}: resource oversubscription')
+-            open_grants[g]=(cpu,gpu)
++            avail_cpu=Fraction(total_cpu)-spent_cpu-sum(v[0] for v in open_grants.values())
++            avail_gpu=Fraction(total_gpu)-spent_gpu-sum(v[1] for v in open_grants.values())
++            if cpu>avail_cpu or gpu>avail_gpu:errors.append(f'{i}: resource oversubscription')
++            open_grants[g]=(Fraction(cpu),Fraction(gpu))
+         elif event=='settle':
+             if item.get('generation')!=generation:errors.append(f'{i}: stale settlement generation')
+-            if g not in open_grants:errors.append(f'{i}: settlement without open grant')
+-            else:open_grants.pop(g);closed.add(g)
++            reserved = open_grants.pop(g, None)
++            if reserved is None:errors.append(f'{i}: settlement without open grant')
++            else:closed.add(g)
+             cpu=item.get('actual_cpu_ms',0);gpu=item.get('actual_gpu_ms',0)
+             if any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in (cpu,gpu)):
+                 errors.append(f'{i}: invalid settlement')
+             else:
+-                spent_cpu+=cpu;spent_gpu+=gpu
++                if reserved is not None:
++                    over = cpu > reserved[0] or gpu > reserved[1]
++                    if (item.get('disposition') == 'OVER_BUDGET') != over:
++                        errors.append(f'{i}: settlement inconsistent with reservation')
++                spent_cpu+=Fraction(cpu);spent_gpu+=Fraction(gpu)
+         elif event=='supersede':
+             if item.get('generation')!=generation+1:errors.append(f'{i}: generation increment')
+             open_grants.clear();generation=item.get('generation')
+         else:errors.append(f'{i}: unexpected event type')
+-    if spent_cpu>total_cpu+1e-8 or spent_gpu>total_gpu+1e-8:errors.append('actual measured spend exceeds global envelope')
++    if spent_cpu>total_cpu or spent_gpu>total_gpu:errors.append('actual measured spend exceeds global envelope')
+     return {'valid':not errors,'errors':errors,'open_reservations':len(open_grants),
+-            'total_cpu_ms':total_cpu,'spent_cpu_ms':spent_cpu,
++            'total_cpu_ms':total_cpu,'spent_cpu_ms':float(spent_cpu),
+             'final_chain_digest':prior,'authority':'REPLAY_INTEGRITY_ONLY'}
+
+

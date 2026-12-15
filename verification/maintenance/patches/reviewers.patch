@@ -1,0 +1,132 @@
+--- a/ffbbp_research_reference/p1p2_r1_independent_oracle.py
++++ b/ffbbp_research_reference/p1p2_r1_independent_oracle.py
+@@ -160,8 +160,44 @@
+     return dict(p),mean,(cov+cov.T)*.5,components
+
+
++def _check_numeric_report(result, joint, tolerance):
++    """Reject invalid axes or nonfinite values before any broadcast or reduction."""
++    def scalar(x):
++        return (type(x) in (int, float) or isinstance(x, np.floating)) and math.isfinite(x)
++
++    def vector(v):
++        return type(v) is list and len(v) == 2 and all(scalar(x) for x in v)
++
++    def moments(mean, covariance):
++        if not (vector(mean) and type(covariance) is list and len(covariance) == 2
++                and all(vector(row) for row in covariance)):
++            raise ValueError('expected a finite two-vector and a finite 2x2 covariance')
++
++    if not scalar(tolerance) or tolerance < 0:
++        raise ValueError('invalid numerical tolerance')
++    if not scalar(result['evidence_density']) or result['evidence_density'] <= 0:
++        raise ValueError('nonpositive or unresolved evidence')
++    if any(not scalar(p) or p <= 0 for p in joint.values()):
++        raise ValueError('invalid joint coordinate')
++    if abs(math.fsum(joint.values()) - 1) > 2e-11:
++        raise ValueError('unnormalized joint')
++    if any(not scalar(p) for p in result['marginals'].values()):
++        raise ValueError('invalid marginal probability')
++    moments(result['operator_mean'], result['operator_covariance'])
++    components = result.get('operator_mixture_components')
++    if type(components) is not list:
++        raise ValueError('expected a mixture list')
++    for row in components:
++        if type(row) is not dict or not scalar(row.get('weight')) or row['weight'] < 0:
++            raise ValueError('invalid component weight')
++        if any(type(row.get(k)) is not int for k in ('field', 'nuisance')):
++            raise ValueError('invalid component identity')
++        moments(row.get('mean'), row.get('covariance'))
++
++
+ def review(case,result,native_joint,tolerance=2e-12):
+     """Exact full-key comparison, not just endpoint marginals."""
++    _check_numeric_report(result, native_joint, tolerance)
+     ev,ref,operators=exhaustive(case)
+     if set(native_joint)!=set(ref):raise ValueError('full discrete joint support mismatch')
+     delta=max((abs(ref[k]-native_joint[k]) for k in ref),default=0.)
+--- a/ffbbp_research_reference/p1p2_r4_calibration_oracle.py
++++ b/ffbbp_research_reference/p1p2_r4_calibration_oracle.py
+@@ -155,7 +155,43 @@
+     return dict(marg),mu,(cov+cov.T)*.5,components
+
+
++def _check_numeric_report(result, joint, tolerance):
++    """Reject invalid axes or nonfinite values before any broadcast or reduction."""
++    def scalar(x):
++        return (type(x) in (int, float) or isinstance(x, np.floating)) and math.isfinite(x)
++
++    def vector(v):
++        return type(v) is list and len(v) == 2 and all(scalar(x) for x in v)
++
++    def moments(mean, covariance):
++        if not (vector(mean) and type(covariance) is list and len(covariance) == 2
++                and all(vector(row) for row in covariance)):
++            raise ValueError('expected a finite two-vector and a finite 2x2 covariance')
++
++    if not scalar(tolerance) or tolerance < 0:
++        raise ValueError('invalid numerical tolerance')
++    if not scalar(result['evidence_density']) or result['evidence_density'] <= 0:
++        raise ValueError('nonpositive or unresolved evidence')
++    if any(not scalar(p) or p <= 0 for p in joint.values()):
++        raise ValueError('invalid joint coordinate')
++    if abs(math.fsum(joint.values()) - 1) > 2e-11:
++        raise ValueError('unnormalized joint')
++    if any(not scalar(p) for p in result['marginals'].values()):
++        raise ValueError('invalid marginal probability')
++    moments(result['operator_mean'], result['operator_covariance'])
++    components = result.get('operator_mixture_components')
++    if type(components) is not list:
++        raise ValueError('expected a mixture list')
++    for row in components:
++        if type(row) is not dict or not scalar(row.get('weight')) or row['weight'] < 0:
++            raise ValueError('invalid component weight')
++        if any(type(row.get(k)) is not int for k in ('field', 'nuisance', 'calibration_K1')):
++            raise ValueError('invalid component identity')
++        moments(row.get('mean'), row.get('covariance'))
++
++
+ def review(case,result,native_joint,tolerance=2e-12):
++    _check_numeric_report(result, native_joint, tolerance)
+     evidence,ref,operators=exhaustive(case)
+     if set(ref)!=set(native_joint):raise ValueError('R4_FULL_COORDINATE_SUPPORT_MISMATCH')
+     if len(result.get('operator_mixture_components',[]))!=8:
+--- a/ffbbp/p1p2_r5_dispatch.py
++++ b/ffbbp/p1p2_r5_dispatch.py
+@@ -92,7 +92,7 @@
+         'D_REPORTING', ('H','C'),
+         (('ffbbp/p1p2_r1_shared_reporting.py','69b56d5df8d1a7243a05386c138e9f4df0539a2f5df251632e5a8dc49ddc60e5'),
+          ('ffbbp/p1p2_r3_transaction.py','bb5a5f0dd84ee2dfedf072c92028300e07156cd2967a3c77e144b59f960c31fa'),
+-         ('ffbbp_research_reference/p1p2_r1_independent_oracle.py','f0a47a8d56950598b85c6d68ea583ad3ac8c0107d616d10ab2cd5dfe9e2d284c'),
++         ('ffbbp_research_reference/p1p2_r1_independent_oracle.py','8abd9bf4995674ecbc7a3b319c17818a785e78f441713595beb6ad2ab22034fb'),
+          ('ffbbp_research_reference/p1p2_r3_offline.py','43eb5eab12a329cea45af3991ba7f2db7d89cff5a4d6fb6637952c27356e4202')),
+         r1_model,r1_tx),
+     R4_PROFILE: Profile(
+@@ -103,7 +103,7 @@
+         'K_CALIBRATION', ('H','O'),
+         (('ffbbp/p1p2_r4_calibration.py','aa082f1fdfe124da31b845e383d1143af1b0e9d67f3e1ea0d914cb8565d0e90f'),
+          ('ffbbp/p1p2_r4_transaction.py','e1d43a10d664e33b6280b9e31ac304461450ff25ab2390a4a36dc4933067651a'),
+-         ('ffbbp_research_reference/p1p2_r4_calibration_oracle.py','6d3f46e8bd65ac8e88664886ce679ab9159760365cde8ae6e94c1f9fce03645d'),
++         ('ffbbp_research_reference/p1p2_r4_calibration_oracle.py','5f489ced7535fdcc9d352e4eb7067766c5bbe3574fd27ab99ba9fbf87ffa507a'),
+          ('ffbbp_research_reference/p1p2_r4_offline.py','a17444531837b959da9d04a67cddc9ba5b604543df681d859cbff8c88fc32b97')),
+         r4_model,r4_tx),
+ }
+--- a/ffbbp_research_reference/p1p2_r5_offline_router.py
++++ b/ffbbp_research_reference/p1p2_r5_offline_router.py
+@@ -22,14 +22,14 @@
+       'transaction_schema':'FFBBP_P1P2_R3_SYNTHETIC_TRANSACTION_V1',
+       'model_sha256':'2a11bd8e3476a9ee4f34f266c0878927c79c0bbb0b8ad58ba29b83ed09c3d7e1',
+       'native_profile_sha256':'d50947b86e6c488f11e9118c77c8820c90abe53626ab9633386e1dbfb3e34b39',
+-      'r5_registry_identity_sha256':'497013a2ded59e1e97e8138d2311c528774b8d4637789cb60a9f0ca3d88bb542',
++      'r5_registry_identity_sha256':'f6f068953e542c42372c808dc00c8fc511c9c4002daa8bb9ccc838c0ef9c251e',
+       'auditor':r1_audit,
+     },
+     'P1P2_R4_SHARED_CALIBRATION_HO_TWO_EPOCH_SYNTHETIC': {
+       'transaction_schema':'FFBBP_P1P2_R4_CALIBRATION_TRANSACTION_V1',
+       'model_sha256':'07465ae6f5b26b4ae9d9efdfe9cba337e3954bfde62c08e2e3348681831ef158',
+       'native_profile_sha256':'76bb6f655c6554887894903afc74cf02e4ae7bb30231c7bc9c9d1257be7c01a2',
+-      'r5_registry_identity_sha256':'c5156cbd37064a47586241cd0045fc99d80b19a150c734303bd0ae08bb900758',
++      'r5_registry_identity_sha256':'02423ccb1f13cd0d5c39620b2d573aed26882a8d56702248f96eabee0e549517',
+       'auditor':r4_audit,
+     },
+ }

@@ -1,0 +1,89 @@
+--- a/ffbbp/dev59_budget.py
++++ b/ffbbp/dev59_budget.py
+@@ -331,6 +331,37 @@
+     return report
+
+
++def _check_precision(masses, f, g, posterior, steps, previous=None):
++    """Check exact bisection output after intersection with the previous box.
++
++    The partition checker has already checked both signed inequalities at
++    the reported endpoints. A grid endpoint cannot be moved inwards by
++    one grid step and still satisfy the same sign condition. An endpoint
++    inherited by intersection can be off-grid. Check the first interior
++    grid point beyond that inherited value as well.
++    """
++    left, right = min(a for a, _ in g), max(b for _, b in g)
++    if left == right:
++        return
++    unit = (right - left) / (1 << steps)
++    for side, endpoint in enumerate(posterior):
++        direction = 1 if side == 0 else -1
++        grid_position = ((endpoint - left) if side == 0 else (right - endpoint)) / unit
++        if previous is None or endpoint != previous[side]:
++            _require(grid_position.denominator == 1 and grid_position < (1 << steps),
++                     "endpoint outside declared bisection grid")
++        next_index = grid_position.numerator // grid_position.denominator + 1
++        # The far end of the range is never a bisection midpoint.
++        if next_index >= 1 << steps:
++            continue
++        test = (left if side == 0 else right) + direction * next_index * unit
++        signed = F(0)
++        for mass, (low, high), interval in zip(masses, f, g):
++            gap = direction * (interval[side] - test)
++            signed += mass * min(low * gap, high * gap)
++        _require(signed < 0, "posterior is wider than declared bisection result")
++
++
+ def verify_allocation(queries, report):
+     """Check the finite transcript, budgets and every interval independently.
+
+@@ -361,6 +392,7 @@
+     bounds = [_read_bounds(v) for v in report["initial"]]
+     for q, ff, gg, value in zip(queries, f, g, bounds):
+         partition.verify_partition_result([(p, p) for p in q.masses], ff, gg, value)
++        _check_precision(q.masses, ff, gg, value["posterior"], report["steps"])
+     spent, cursor = 0, 0
+     for row in report["transcript"]:
+         _require(type(row) is dict and set(row) == {"query", "cell", "cost", "query_sha256", "target_sha256",
+@@ -393,6 +425,8 @@
+         partition.verify_partition_result([(p, p) for p in q.masses], f[j], g[j], value)
+         old, new = bounds[j]["posterior"], value["posterior"]
+         _require(old[0] <= new[0] <= new[1] <= old[1], "non-nested posterior intervals")
++        if len(seen[j]) < len(q.masses):
++            _check_precision(q.masses, f[j], g[j], new, report["steps"], old)
+         _require(row["width_before"] == str(old[1] - old[0]) and row["width_after"] == str(new[1] - new[0])
+                  and row["certified_width_reduction"] == str((old[1] - old[0]) - (new[1] - new[0])),
+                  "incorrect width reduction")
+@@ -431,7 +465,9 @@
+     status = "REFUSED" if refusal else ("COMPLETE" if complete else "BUDGET_EXHAUSTED")
+     _require(report["status"] == status and report["exact_finite_evaluation_complete"] is complete,
+              "incorrect completion status")
+-    _require(report["evaluated_cells"] == [sorted(s) for s in seen], "incorrect support accounting")
++    _require(type(report["evaluated_cells"]) is list and
++             all(type(row) is list and all(type(i) is int for i in row) for row in report["evaluated_cells"])
++             and report["evaluated_cells"] == [sorted(s) for s in seen], "incorrect support accounting")
+     _require(report["final"] == [_serial_bounds(v) for v in bounds], "final certificate differs from transcript")
+     _require(report["weighted_width"] == str(sum(q.weight * (v["posterior"][1] - v["posterior"][0])
+                                                 for q, v in zip(queries, bounds))), "incorrect objective")
+@@ -441,7 +477,8 @@
+             y = sum(q.masses[i] * f[j][i][0] * g[j][i][0] for i in range(len(q.masses))) / z
+             _require(bounds[j]["evidence"] == (z, z) and bounds[j]["posterior"] == (y, y),
+                      "complete finite posterior is not exact")
+-    _require(report["limits"] == dict(conditional_on_supplied_enclosures=True, synthetic_research_only=True,
++    _require(type(report["limits"]) is dict and all(type(x) is bool for x in report["limits"].values())
++             and report["limits"] == dict(conditional_on_supplied_enclosures=True, synthetic_research_only=True,
+               full_trajectory_tv=False, optimal_allocation_proved=False,
+               independent_acceptance=False, release_authorized=False), "scope promotion")
+     delta = report["cache_delta"]
+@@ -449,6 +486,10 @@
+              and all(type(v) is int and v >= 0 for v in delta.values())
+              and delta["logical_requests"] == delta["physical_solver_calls"] + delta["hits"],
+              "invalid partition cache accounting")
++    # Each successful insertion follows a miss. At most 256 pre-existing
++    # entries can leave, and the last insertion survives the final call.
++    misses = delta["physical_solver_calls"]
++    _require(delta["evictions"] <= (255 + misses if misses else 0), "impossible eviction count")
+     expected_requests = len(queries) + len(report["transcript"]) - sum(
+         len(s) == len(q.masses) for q, s in zip(queries, seen))
+     _require(delta["logical_requests"] == expected_requests, "wrong number of partition requests")

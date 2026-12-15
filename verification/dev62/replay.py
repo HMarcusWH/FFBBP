@@ -1,4 +1,4 @@
-"""Run only the public tests named in the requirement review on a temporary DEV61 stage."""
+"""Run only the public tests named in the requirement review on a temporary DEV61 stage or its --maintenance correction."""
 from collections import Counter
 from hashlib import sha256
 import json
@@ -54,12 +54,17 @@ def worker():
     checked_counts(plugin.passed.items(), wanted)
 
 
-def run():
+def run(maintenance=False):
     selected = register.selection(register.rows("review.tsv"))
     with tempfile.TemporaryDirectory() as work:
         base = Path(work).resolve()
         stage = base / "source"
-        lock = register.audit.edition.materialize(stage)
+        if maintenance:
+            sys.path.insert(0, str(register.ROOT / "verification/maintenance"))
+            import ffbbp_maintenance
+            lock = ffbbp_maintenance.materialize(stage)
+        else:
+            lock = register.audit.edition.materialize(stage)
         for sub in ("tests", "records"):
             shutil.copytree(register.ROOT / "runtime" / sub, base / sub)
         wanted = Counter()
@@ -100,6 +105,8 @@ def run():
 if __name__ == "__main__":
     if len(sys.argv) == 2 and sys.argv[1] == "--worker":
         worker()
+    elif sys.argv[1:] == ["--maintenance"]:
+        run(maintenance=True)
     elif len(sys.argv) == 1:
         run()
     else:

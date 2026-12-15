@@ -1,10 +1,11 @@
-"""Reproduce the installed DEV61 research examples with generated data only.
+"""Reproduce the installed FFBBP research examples with generated data only.
 
 Copy this file outside the repository and run python -I -B verify.py -v.
 Every case gets fresh local storage. No listener or download is required.
 """
 import base64
 from contextlib import closing
+from collections import defaultdict
 from fractions import Fraction
 import hashlib
 from importlib.metadata import distribution
@@ -21,7 +22,7 @@ import tempfile
 import time
 import unittest
 
-VERSION = "2.0.0.post2.dev61+build20261215"
+VERSION = "2.0.0.post2.dev61+build20261215.1"
 
 
 def check_installation():
@@ -184,6 +185,7 @@ class Examples(unittest.TestCase):
         from ffbbp import n29_variable_hgco as law
         from ffbbp import n30_durable_replay as db
         from ffbbp_research_reference.n29_independent_generator import generate
+        from ffbbp_research_reference.n29_independent_variable_oracle import exhaustive
 
         case, *_ = generate(index=0, seed=5)
         with self.assertRaisesRegex(law.Refusal, "source role or claim promotion"):
@@ -213,6 +215,18 @@ class Examples(unittest.TestCase):
                                              for p in row), 1.0, places=12)
             bound = post.association_bounds(journal, now, retain=2, factor_ppm=10_000)
             self.assertEqual(bound["origin_histories"], 3)
+            # Sum the reference paths by their *joint* origin history. The
+            # smallest history is exactly the one omitted when retaining two.
+            revised_case, _ = journal.snapshot()
+            _, paths, _ = exhaustive(revised_case)
+            self.assertEqual(len(paths), 26_800)
+            mass = defaultdict(Fraction)
+            for (_, _, a, b), probability in paths.items():
+                mass[a, b] += Fraction(probability)
+            self.assertEqual(len(mass), 3)
+            expected_tv = min(mass.values()) / sum(mass.values())
+            self.assertAlmostEqual(float(Fraction(bound["nominal_joint_tv"])),
+                                   float(expected_tv), delta=1e-12)
             self.assertLessEqual(Fraction(bound["nominal_joint_tv"]),
                                  Fraction(bound["target_joint_tv_upper"]))
             self.assertFalse(bound["upstream_radius_verified"])

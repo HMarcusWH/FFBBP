@@ -2,7 +2,7 @@
 
 **Start here for the two-sensor experiment.** You need Linux x86-64, a CPU, Git, Bash, CPython 3.12.16 with `venv` and access to a package index. The inputs are synthetic. You can run the demo without an external dataset, model weights, a camera or a Lean installation.
 
-The **DEV62 research edition** uses **`ffbbp-runtime 2.0.0.post2.dev61+build20261215`**. That is the expected installed version. The paper and guides use DEV62 to identify the research edition. All commands below use the verified DEV61 runtime packaged from the repository root.
+The **DEV62 research edition** uses **`ffbbp-runtime 2.0.0.post2.dev61+build20261215.1`**. That is the expected installed version. The paper and guides use DEV62 to identify the research edition. All commands below use a corrected build of the DEV61 runtime. For the original paper baseline, follow the [maintenance guide](../verification/maintenance/README.md).
 
 Already installed? [Check the active environment](#check-the-active-environment) or go to the [quickstart](QUICKSTART.md). For a machine without a package index, [prepare a local bundle](#repeat-with-the-package-index-disabled) on a matching system first.
 
@@ -26,7 +26,7 @@ python -m venv "$work/env"
 source "$work/env/bin/activate"
 python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt \
   -r runtime/requirements-build.txt -r runtime/requirements-extended.txt
-python -I -B verification/dev61/edition.py --check
+python -I -B verification/maintenance/ffbbp_maintenance.py --check
 python -m pip install --no-build-isolation --no-deps .
 python -m pip check
 python -I -B docs/examples/verify.py -v
@@ -34,7 +34,7 @@ python -I -B docs/examples/verify.py -v
 
 Expect `No broken requirements found.` and **six tests ending in `OK`**. The [examples](examples/verify.py) run the CLI outside the checkout and check that Python loaded the installed files listed in the wheel’s installation record. The example runs use separate temporary directories.
 
-The [build backend](../verification/dev61/ffbbp_backend.py) checks the [source manifest](../verification/dev61/source.json) and assembles the selected edition. Installing directly from `runtime/source/` selects an earlier version. The three requirements files pin the replay environment, the build tools and the extra client used in the local service exercise. The `umask` matches the archive metadata used for comparison.
+The [build backend](../verification/maintenance/ffbbp_maintenance.py) checks the [source manifest](../verification/maintenance/source.json) and assembles the selected edition. Installing directly from `runtime/source/` selects an earlier version. The three requirements files pin the replay environment, the build tools and the extra client used in the local service exercise. The `umask` matches the archive metadata used for comparison.
 
 ## Check the active environment
 
@@ -78,7 +78,7 @@ python -m venv "$cold/env"
 source "$cold/env/bin/activate"
 python -m pip install --no-compile --no-index --find-links wheels --only-binary=:all: \
   -r requirements-replay.txt -r requirements-build.txt -r requirements-extended.txt \
-  ffbbp-runtime==2.0.0.post2.dev61+build20261215
+  ffbbp-runtime==2.0.0.post2.dev61+build20261215.1
 python -m pip check
 python -I -B verify.py -v
 ```

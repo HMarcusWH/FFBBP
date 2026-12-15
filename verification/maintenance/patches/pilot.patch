@@ -1,0 +1,139 @@
+--- a/ffbbp/d24ay_hgco_typed_pilot.py
++++ b/ffbbp/d24ay_hgco_typed_pilot.py
+@@ -1,9 +1,15 @@
+ """D24AY finite synthetic H/G/C/O *contract pilot*, not integrated FFBBP.
+
+ Four correlated latent dimensions live in ONE posterior owner. Typed, source-
+-revision-bound likelihood proposals are admitted once, grouped by raw-source
++revision-bound potential tables are admitted once, grouped by raw-source
+ lineage and a co-timed nuisance block. Zero/missing/unavailable stay distinct.
+-No native W3/W4/PMBM, source permissions or real-world calibration claimed.
++V1 normalizes over the 16 latent worlds for each fixed input. Its tables
++are conditional potentials. The weights for active marks 0 and 1 already
++sum to one, and an active empty report carries additional positive weight.
++A scheduled miss also has its own weight. The resulting normalizer is a
++partition function for this input. It cannot be used as a report probability
++or to compare the prevalence of statuses. The historical field names and
++digests are retained for exact replay. No real-world calibration is claimed.
+ """
+ from __future__ import annotations
+ from dataclasses import dataclass
+@@ -18,6 +24,18 @@
+ MEASURES={'JOINT_SENSOR':'FINITE_MARK_COUNTING', 'EXPOSURE_COUNT':'COUNTING', 'INVERSE_OPERATOR':'COUNTING'}
+
+ class Refusal(ValueError): pass
++
++
++def pilot_scope():
++    """State the scope of the historical V1 computations without changing their digests."""
++    return {
++        "factor_semantics": "CONDITIONAL_POTENTIALS_FOR_FIXED_INPUT",
++        "normalization_domain": "SIXTEEN_LATENT_HGCO_WORLDS",
++        "evidence_exact_semantics": "PARTITION_FUNCTION",
++        "normalized_report_law": False,
++        "calibration_established": False,
++    }
++
+
+
+ def asq(x):
+@@ -185,6 +203,10 @@
+             raise Refusal('uncommitted proposal profile/source factor bytes')
+         return cls(model,source_case,model.prior)
+     @property
++    def inference_scope(self):
++        return pilot_scope()
++
++    @property
+     def posterior(self):
+         z=sum(self.unnormalized)
+         if z<=0:raise Refusal('NUMERIC_INCONCLUSIVE: normalization zero')
+@@ -212,8 +234,7 @@
+             result[name]={str(k):sum(p[i] for i,w in enumerate(self.model.worlds) if getattr(w,name)==k) for k in (0,1)}
+         return result
+
+-# Fully specified SYNTHETIC demonstration. These explicit conditional
+-# likelihoods DO NOT claim to implement W4's native Poisson/linear-Gaussian.
++# Fixed-input synthetic demonstration with the original V1 potential tables.
+ def example_model():
+     w=tuple(World(*p) for p in product((0,1),repeat=4))
+     un=[Q(1+2*(x.H==x.G)+3*(x.H==x.C)+4*(x.G==x.O)) for x in w]
+@@ -243,8 +264,7 @@
+         vals=[]
+         for x in model.worlds:
+             if kind=='JOINT_SENSOR':
+-                # One properly JOINT marginalized likelihood from the two
+-                # co-timed observations, NOT a product of separately averaged.
++                # Integrate the shared nuisance once for the whole co-timed block.
+                 subtotal=Q(0)
+                 for u,pi in ((0,Q(2,5)),(1,Q(3,5))):
+                     likelihood=Q(1)
+--- a/scripts/run_d24ay.py
++++ b/scripts/run_d24ay.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import argparse,hashlib,json
+ from ffbbp.d24ay_error_budget import CASES,run
+-from ffbbp.d24ay_hgco_typed_pilot import example_case,example_model,example_run
++from ffbbp.d24ay_hgco_typed_pilot import example_case,example_model,example_run,pilot_scope
+ from tools.verify_d24ay_error_budget_independent import check
+ from tools.verify_d24ay_hgco_independent import review
+
+@@ -31,6 +31,8 @@
+              'native_HGCO_integration_qualified':False,'real_source_or_actor_inference':False,
+              'new_B_task_acceptances':0,'cases':entries}
+     result=review(witness)
++    if result['hgco_inference_scope'] != pilot_scope():
++        raise ValueError('independent review and producer disagree on the V1 scope')
+     (out/'D24AY_SYNTHETIC_HGCO_JOINT_REVIEW.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+     p=out/'D24AY_SYNTHETIC_HGCO_JOINT_WITNESS.json'
+     p.write_text(json.dumps(witness,sort_keys=True,indent=2)+'\n')
+@@ -41,6 +43,7 @@
+              'claim':'SOFT_ONLY','classification':'PRIVATE',
+              'results':[{'case_id':c,'sha256':hashlib.sha256((out/(c+'.ERROR_BUDGET.json')).read_bytes()).hexdigest(),
+                          'TV_upper_exact':run(root,c)['TV_upper_exact']} for c in CASES],
++             'hgco_inference_scope':pilot_scope(),
+              'hgco_witness_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),
+              'full_backlog_acceptances':0,'source_instruction_DAG_certified':False,
+              'external_scientific_or_operational_permission':False,'github_or_lean_used':False}
+--- a/tools/verify_d24ay_hgco_independent.py
++++ b/tools/verify_d24ay_hgco_independent.py
+@@ -86,18 +86,31 @@
+          'factor_commitments':[['AB0',ordered[0]],['C1',ordered[1]],['O1',ordered[2]]],
+          'conditional_independence_declaration':'SYNTHETIC_CONDITIONAL_INDEPENDENCE_OF_BLOCKS_GIVEN_ALL_HGCO'})
+         if record['source_sha256']!=source_digest:raise Refusal('unrecognized source revision/digest')
+-        expected_m={}
+-        for pos,name in enumerate(('H','G','C','O')):
+-            actual=F(record['marginals_exact'][name]['1'])
+-            target=sum(p for j,p in enumerate(expected_p) if list(product((0,1),repeat=4))[j][pos]==1)
+-            if actual!=target:raise Refusal('marginal does not match same joint')
+-            expected_m[name]=target
++        marginals=record['marginals_exact']
++        if type(marginals) is not dict or set(marginals)!=set('HGCO'):
++            raise Refusal('incomplete H/G/C/O marginals')
++        for pos,name in enumerate('HGCO'):
++            row=marginals[name]
++            if type(row) is not dict or set(row)!={'0','1'}:
++                raise Refusal('expected both binary outcomes')
++            for bit in (0,1):
++                target=sum(p for w,p in zip(worlds,expected_p) if w[pos]==bit)
++                value=row[str(bit)]
++                if type(value) is not str or value!=str(target):
++                    raise Refusal('marginal does not match same joint')
+         evidence_by_status[mode]=expected_ev
+     if len(set(evidence_by_status.values()))!=3:
+         raise Refusal('active/scheduled-missing/unavailable collapse')
+     return {'decision':'PASS_INDEPENDENT_SYNTHETIC_HGCO_16_WORLD_REFERENCE_ONLY',
+             'cases_checked':3,'worlds_per_case':16,'model':'SYNTHETIC_TEST_ONLY',
+-            'native_HGCO_integrated':False}
++            'native_HGCO_integrated':False,
++            'hgco_inference_scope':{
++                'factor_semantics':'CONDITIONAL_POTENTIALS_FOR_FIXED_INPUT',
++                'normalization_domain':'SIXTEEN_LATENT_HGCO_WORLDS',
++                'evidence_exact_semantics':'PARTITION_FUNCTION',
++                'normalized_report_law':False,
++                'calibration_established':False,
++            }}
+
+ if __name__=='__main__':
+     v=json.loads(Path(sys.argv[1]).read_text());print(json.dumps(review(v),sort_keys=True))

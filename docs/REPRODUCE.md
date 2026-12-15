@@ -38,10 +38,10 @@ git rev-parse HEAD > "$out/revision.txt"
 git status --porcelain > "$out/working-tree.txt"
 python -m pip freeze --all > "$out/packages.txt"
 ffbbp doctor > "$out/doctor.json"
-python -I -B verification/dev61/edition.py --check | tee "$out/source.json"
+python -I -B verification/maintenance/ffbbp_maintenance.py --check | tee "$out/source.json"
 ```
 
-Record any local edits before relying on the commit identifier. The [source manifest](../verification/dev61/source.json) binds the 1,699 staged source files. The reviewed source digest is `09a66bb40e3a20af664df2dba83f8af742554df2b7585a0153879539804a78c8`. A package build under a different mask can preserve member contents while changing archive metadata and permission-sensitive fixtures.
+Record any local edits before relying on the commit identifier. The [source manifest](../verification/maintenance/source.json) binds the 1,699 staged source files. Read the corrected source digest from its `source_sha256` field. The [original paper baseline](../verification/dev61/source.json) has digest `09a66bb40e3a20af664df2dba83f8af742554df2b7585a0153879539804a78c8`. A package build under a different mask can preserve member contents while changing archive metadata and permission-sensitive fixtures.
 
 ## Installed behavior
 

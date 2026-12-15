@@ -1,0 +1,389 @@
+path	review	maintenance	direct_claims	scope
+runtime/source/ffbbp/__init__.py	read	patched		Package version and lazy exports only. The distribution overlay changes the local build identifier.
+runtime/source/ffbbp/__main__.py	read	unchanged		Dispatch to the CLI.
+runtime/source/ffbbp/_resources.py	tested	unchanged		Resolves the packaged evidence root used by run_finite and example readers.
+runtime/source/ffbbp/advance_adaptive.py	tested	unchanged		B16 split policy, accounting, interval normalization, tail and receipt guards. Fresh 12,000-evaluation build and comparison.
+runtime/source/ffbbp/advance_batch.py	tested	unchanged		Ordered independent hypotheses, budget arithmetic, worker dispatch and observation identity. Runtime batch tests.
+runtime/source/ffbbp/advance_bounds.py	tested	unchanged		Scalar Taylor enclosure, admitted factors, sign split, moment and log-evidence gates. Eleven-case U07 suite including pair module.
+runtime/source/ffbbp/advance_bounds_pair.py	tested	unchanged		Shifted Legendre isolation and weights, tensor integration, reflection of the Gaussian, covariance check and sign split. Frozen paired cases.
+runtime/source/ffbbp/advance_conformance.py	read	unchanged		Checks finite tensors, source geometry, unit feature norms and a synthetic interface transcript. No trajectory law.
+runtime/source/ffbbp/advance_dynamic.py	tested	unchanged		Gaussian innovations, origin totals, candidate sampling, move and checkpoint replay. 120 direct Gaussian calculations and 18 cache comparisons.
+runtime/source/ffbbp/advance_hermite.py	tested	unchanged		Exact moment and orthogonality witness, first deficit q!, all orders 1 through 160.
+runtime/source/ffbbp/advance_precision.py	tested	unchanged		B15/B16 saved record and fingerprint verification, compilation/staging helpers via adaptive replay. No separate fresh full 48-digit Decimal run.
+runtime/source/ffbbp/advance_privacy.py	tested	unchanged		Independent exact atom laws and ratio checks for 35 caps, ledger unit tests.
+runtime/source/ffbbp/advance_privacy_r97.py	tested	unchanged		Synthetic offline envelope controls, external review remains separate.
+runtime/source/ffbbp/advance_runtime.py	read	unchanged	C11	Versioned count and operator fixture. Recomputes sign and moment bounds under revisions to a shared scalar target.
+runtime/source/ffbbp/advance_science.py	tested	patched		Exact six-law enumeration, counterfactual transition test and regenerated receipt.
+runtime/source/ffbbp/advance_science_design.py	tested	unchanged		Three deterministic clustered controls, rational Hoeffding family bound.
+runtime/source/ffbbp/advance_selection.py	tested	unchanged		Profile-specific minimax sampler selection and refusal checks.
+runtime/source/ffbbp/api.py	read	unchanged		Transports validated local requests to the inference owner. No separate estimator.
+runtime/source/ffbbp/assignment.py	tested	patched		Subset log partition and descending completions against 250 rational enumeration systems at three caps.
+runtime/source/ffbbp/assurance.py	read	unchanged		Soft-only blockers and fidelity controller, no operational qualification.
+runtime/source/ffbbp/b017_build3_source_bounds.py	tested	unchanged		Admitted both locked case protocols through N25 preflight.
+runtime/source/ffbbp/b017_build3b_survivor_quantile.py	read	unchanged		Build3B brackets fractional powers with directed integer roots and reversed exponent bounds for a base below one. A half-domain incomplete-Beta series and monotonic shape extremes carry parent uncertainty into 16 frozen survivor-node brackets.
+runtime/source/ffbbp/b017_build3c_factor_stability.py	read	unchanged		Build3C bounds changes in normalized spatial logits and selected observation log likelihoods from the quantile radius. Scheduled missingness uses the positive minimum of the two nonreport probabilities. Binary64 arithmetic is a separate error source.
+runtime/source/ffbbp/b017_build3d_binary64_witness.py	read	unchanged		Build3D uses Taylor exp, integer square roots and a Machin arctangent bracket in scalar Gaussian references. The traced exp calls and selected parent/child witnesses cover local evaluations only.
+runtime/source/ffbbp/b017_build3e_path_accumulation.py	read	unchanged		Build3E aligns issued factor products and their rounded binary64 path masses on a common power-of-two lattice. It separates path L1, final evidence summation and the mass defect of terminal float reports from normalized TV.
+runtime/source/ffbbp/b017_build3f_row_mixture.py	read	unchanged		Build3F reweights issued per-sign A and B densities jointly before averaging, tracks exact row sums and combines ratio extrema with Build3E path error. Upstream special functions remain fixed.
+runtime/source/ffbbp/b017_build3g2_spatial_emission.py	read	unchanged		Build3G2 constructs outward rational spatial and emission intervals, including one scalar mark, scheduled missingness and the common sign. Emission signatures and selected spatial rows have different coverage.
+runtime/source/ffbbp/b017_build3g3_spatial_assembly.py	read	unchanged		Build3G3 sums exact dyadic branch masses by child. Its merged correction is exact assembly divided by issued transition, times ideal spatial divided by issued spatial, applied at both epochs. Complete parent, arc and context coverage is required.
+runtime/source/ffbbp/b017_build3g_popgroup.py	read	unchanged		Build3G enumerates survival subsets, capped Poisson births and surviving within-group pairs. It compares normalized Gibbs population and two-entity partition rows through per-entry probability ratios on the frozen support.
+runtime/source/ffbbp/b017_build3h_common_law.py	read	unchanged		B017 Build 3H: a typed, source-pinned q2 indexed-law telescoping certificate. Entry points include normalized_ratio_tv at L96, produce at L102.
+runtime/source/ffbbp/b017_independent_conditional_reference.py	read	unchanged		The conditional reference derives population, group, site and emission rows separately and accumulates the fixed 1,153,156-arc joint. It shares the inverse-Beta numerical primitive. Its average over living entities differs from the first-live conditional mean.
+runtime/source/ffbbp/b017_n23_issued_ideal.py	read	unchanged		N23: finite-q2 source-issued to ideal inverse-CDF nodes, pathwise bound. Entry points include validate_model at L63, produce at L93.
+runtime/source/ffbbp/b017_n24_count_composition.py	read	unchanged		Checked N24 algebra against seven public payloads and native hex in N21. The original archive loader was not rerun.
+runtime/source/ffbbp/b017_n25_normalized_continuum.py	tested	unchanged		Reproduced both cases and compared exact N25 object, row sums, evidence correction and displayed ceilings.
+runtime/source/ffbbp/b017_native_beta_gamma_n17.py	read	unchanged		N17 uses 256-bit directed MPFR log, log1p and log-gamma to bracket log Beta density at issued dyadics, then Poisson probabilities for counts 0–2. The check is restricted to the frozen inputs.
+runtime/source/ffbbp/b017_native_beta_n16.py	read	unchanged		N16: frozen C06/C08 q2 source-issued SciPy inverse-Beta node enclosure. Entry points include get_model at L157, produce at L167.
+runtime/source/ffbbp/b017_native_d4_n21.py	read	unchanged		N21 reconstructs twelve category masses from positive indexed parent and child values on the 2^-1200 lattice. Native four-event reduction error is added to the N19/N20 transfer with denominator Z minus delta.
+runtime/source/ffbbp/b017_native_d4_n22.py	read	unchanged		N22 uses source ordinal order and the first extant identifier. It checks the conditional denominator against N21 and uses A minus delta for the first-live W means, excluding node-to-continuum bias.
+runtime/source/ffbbp/b017_native_emission_n20.py	read	unchanged		N20: exhaustive finite-q2 conditional Gaussian/Poisson/Janossy likelihood audit. Entry points include likelihood_interval at L215, produce at L246.
+runtime/source/ffbbp/b017_native_exp15.py	read	unchanged		FFBBP private source-scoped native exponential RATE audit. Entry points include produce at L103, serialize at L177.
+runtime/source/ffbbp/b017_native_population_n18.py	read	unchanged		N18 encloses unnormalized survival, capped birth and Gibbs weights for structural parents. Crossed denominator endpoints yield entry errors, raw row L1 and a distinct normalized TV comparison.
+runtime/source/ffbbp/b017_native_transition_n19.py	read	unchanged		N19 combines field, population, group, spatial and extent row errors by multiplying one-plus-error factors and adding a floating-product and accumulation allowance. Spatial weights use directed exp at issued W.
+runtime/source/ffbbp/b16_bridge.py	tested	unchanged		Link coefficient conversion and pointwise frozen-law comparison for eight field paths.
+runtime/source/ffbbp/calibration.py	tested	unchanged		Training-only affine calibration and bounded model scale fitting.
+runtime/source/ffbbp/certificates.py	tested	patched		Legacy binary64 boxes, pruning and path TV, quotient refinement and bounded martingale. Reproduced two false TV upper bounds.
+runtime/source/ffbbp/cli.py	tested	unchanged		Constructs the selected model, limits and inference options and publishes epoch output on success.
+runtime/source/ffbbp/common.py	tested	patched		Validates the normalization denominator. Detects lost positive support during scaling or division.
+runtime/source/ffbbp/comparison.py	tested	unchanged		Priors, bank ranking, parameter equivalence and predictive partition checks.
+runtime/source/ffbbp/continuous_influence.py	tested	unchanged		Persistent Beta coordinates, dot-product field response and conditional Gibbs sites.
+runtime/source/ffbbp/continuous_influence_reference.py	tested	unchanged		Restricted Beta quadrature and dimensional limits. Numerical agreement only.
+runtime/source/ffbbp/continuous_influence_smc.py	tested	unchanged		Tilted group events, transition correction, site rejection and genealogy summaries.
+runtime/source/ffbbp/controlled_epoch.py	tested	unchanged		Finite filter run under work grant and identity reconciliation against serial owner.
+runtime/source/ffbbp/d24ad2_c06_direct.py	read	unchanged		Partitions continuous C06 into ten physical histories. The second A empty report uses the shared nuisance mixture of empty densities, B unscheduled contributes one. Chebyshev survivor boxes and count complement ratios address terminal cardinality only.
+runtime/source/ffbbp/d24ad2_c06_q2_emitted.py	tested	unchanged		Checked exact integer multiplication of four binary64 factors at denominator 2^1200. The comparison targets emitted factors on 1,153,156 arcs, excluding node error. The stored float count vector has total 1 minus 2^-55.
+runtime/source/ffbbp/d24ad3_c08_marked_q2.py	tested	unchanged		Verified all ten history classes by intersecting prior and current ordinals. Reuses locked quadrature support for the C08 B mark of -0.25, with dyadic count and history sums. No continuous-target transfer.
+runtime/source/ffbbp/d24aq_pointwise_integrand.py	read	unchanged		D24AQ: independent *pointwise* original B017 two-epoch likelihood expression. Entry points include independent_epoch_likelihood at L182, independent_path at L232.
+runtime/source/ffbbp/d24ar_global_envelope.py	read	unchanged		D24AR conservative global original B017 continuous-weight evidence envelope. Entry points include compute at L374, apply_exact_q2_count_comparison at L417.
+runtime/source/ffbbp/d24as_field_site_envelope.py	tested	unchanged		Checked a bounded site-simplex optimum analytically. The Gibbs extrema constrain probabilities and greedy allocation bounds each conditional expectation before mixing extents and intersecting count bounds.
+runtime/source/ffbbp/d24at_birth_cell_envelopes.py	read	unchanged		Bounds six histories without survivors by half-cell masses for Beta(2,2) and Beta(5/2,2), linear response extrema and site-conditioned sensor mixtures with a shared atom.
+runtime/source/ffbbp/d24au_survivor_beta_cells.py	tested	unchanged		Checked conditional half-cell CDFs against high-precision incomplete Beta values. Monotone likelihood ratios justify endpoint bounds for survivor transitions with the surviving identities retained in four histories.
+runtime/source/ffbbp/d24av_survivor_parent_quarter.py	tested	unchanged		Checked five axis-zero parent endpoints numerically, including Beta(17/4,35/4) and its reflection. Directed roots and a unimodal density enclosure refine the one-survivor case.
+runtime/source/ffbbp/d24aw_k2_one_survivor.py	tested	unchanged		Evaluated exact group aggregate for a two-entity merge row against its binary64 emission.
+runtime/source/ffbbp/d24ax_two_survivor_tensor.py	read	unchanged		Contracts 16 possible child-half combinations per field, original sites, extents and group context with conditional Beta weights. This refinement concerns the two-survivor contribution only.
+runtime/source/ffbbp/d24ay_error_budget.py	tested	unchanged		Ran AX rectangle decomposition from both saved cases.
+runtime/source/ffbbp/d24ay_hgco_typed_pilot.py	tested	patched		Enumerated admissible mark/status weights for all 16 worlds. Normalized world posteriors coexist with active A mark totals 97/80 through 107/80. V1 computes conditional potentials and does not provide a normalized report law.
+runtime/source/ffbbp/d24az_revisioned_ledger.py	tested	unchanged		Exercised rational recomputation, revision replacement, lag checks, rollback and crash recovery. One latest factor per block enters the product. Persistent replay inherits the pilot’s fixed-input interpretation.
+runtime/source/ffbbp/d24ba_isolated_ports.py	read	unchanged		At L35–75 the owner checks the ordered two-epoch C factor table and four O conditional Gaussian triples against the native source with floating tolerances. The proposal has no posterior authority.
+runtime/source/ffbbp/d24ba_native_joint.py	tested	unchanged		Ran the synthetic native joint path calculations and owner controls.
+runtime/source/ffbbp/d24ba_revisioned_native.py	read	unchanged		At L86–95 an incomplete family set returns partial status. L169 onward supersedes a full source block before reevaluating one joint law, so a revision does not multiply another prior.
+runtime/source/ffbbp/d24bb_clock_journal.py	read	unchanged		L97–107 requires HG, C, O and CC before applying the registered discrete-clock likelihood. L143–165 replays each saved checkpoint under the bound clock card.
+runtime/source/ffbbp/d24bb_registered_clock.py	tested	patched		Reproduced discrete-clock underflow. Verified correction and active, missing and unscheduled cases.
+runtime/source/ffbbp/d24bc_continuous_clock.py	tested	patched		Reproduced timestamp-clock underflow. Checked analytic half-bin likelihoods with independent quadrature.
+runtime/source/ffbbp/d24bc_signed_journal.py	read	unchanged		L91–102 calls the continuous path update only for all four active families. L139–159 compares exact serialized replay under the declared trust registry, which confers no empirical clock calibration.
+runtime/source/ffbbp/d24bc_source_authority.py	tested	unchanged		Exercised declared calibration and signed synthetic fixture validation.
+runtime/source/ffbbp/d24bd_admission.py	read	unchanged		L91–109 and L134–151 require a rights statement on every synthetic revision and an additional calibration statement only on CC. The returned flags explicitly deny empirical qualification.
+runtime/source/ffbbp/d24bd_attested_journal.py	read	unchanged		The event and review bytes jointly determine idempotence at L128–151. Replaying a checkpoint verifies each admission and recalculates the posterior from current blocks before appending the next snapshot.
+runtime/source/ffbbp/d24bd_worker_guard.py	read	unchanged		L99–112 returns only a rechecked conditional proposal from C or O. The owner performs the arithmetic comparison. No measured inference accuracy follows from process separation.
+runtime/source/ffbbp/d24be_eighth_parent.py	tested	unchanged		L36–99 uses integer eighth roots and a unimodal Beta integral including the interior mode. Compared six integer-shape half CDF intervals at 512 panels against exact binomial tails.
+runtime/source/ffbbp/d24bf_count2_late_sixteenth.py	tested	unchanged		L50–75 partitions the birth axis in sixteenths but reuses the containing eighth for survivor bounds. Verified the sixteen exact newborn masses sum to one.
+runtime/source/ffbbp/d24bg_joint_child_simplex.py	tested	unchanged		L88–110 recursively contracts Bernoulli half cells. On a synthetic parity tensor the relaxed interval is [1/4,3/4], wider than the shared-probability vertex envelope [15/32,17/32].
+runtime/source/ffbbp/d24bh_zero_birth_factor_audit.py	tested	unchanged		L100–160 encloses pi, exponents, square roots and clutter-only observation factors. Checked the Machin enclosure. The C08 zero-birth refinement leaves all other histories inherited.
+runtime/source/ffbbp/d24bi_positive_path_audit.py	tested	unchanged		Evaluated one C06 site/extent path with the archived source root and proposed imports.
+runtime/source/ffbbp/d24bj_survivor_origin_audit.py	tested	unchanged		L39–73 uses the integer second Beta shape for finite sums. Checked six CDF values exactly. L192 onward introduces a separate two-mark origin diagnostic.
+runtime/source/ffbbp/d24bk_parent_grid.py	tested	unchanged		Recomputed C06 using L115–145 and checked six interval totals straddled one across the 4, 8 and 16 parent grids. These are integrated Beta subkernels before observations.
+runtime/source/ffbbp/d24bl_complete_survivor.py	read	unchanged		L33–125 adds survival, site, extent and observation factors to the Beta grid. The refinement at L135–149 intersects the older enclosure only on the one-birth survivor history.
+runtime/source/ffbbp/d24bm_executable_rounding_audit.py	tested	unchanged		L66–73 computes interval distance and a relative upper bound using the lower endpoint. Confirmed the signed one-third conversion error has magnitude 1/(3·2^54). No global libm bound follows.
+runtime/source/ffbbp/d24bn_multi_origin_float_audit.py	tested	unchanged		L68–87 reduces half-integer log Gamma to factorials and sqrt(pi). Checked three independent decimal values. The synthetic two-mark trace stays separate from original C06/C08 observations.
+runtime/source/ffbbp/d24bo_uniform_beta_gamma.py	tested	unchanged		L57–77 uses Gamma recurrence shifted by 64 and the positive first omitted Stirling term. Checked four integer log Gamma values. L90–122 restricts the log-density enclosure to two interior child cells.
+runtime/source/ffbbp/d24bp_controlled_beta.py	tested	unchanged		L58–75 retains rounded shape sums and coefficients while enclosing their exact-real logarithms. Compared the Beta(2,2) midpoint result with log(3/2).
+runtime/source/ffbbp/d24bq_controlled_whole_history.py	read	unchanged		L42–134 contracts the sixteenth parent grid and the normalized conditional Beta halves. The common evidence floor comes from ten compatible histories. This is a source-conditional count comparison.
+runtime/source/ffbbp/d24br_finite_k2_gate.py	tested	unchanged		L40–52 computes a subset supremum for possibly nonunit finite weights. A one-sided test with total mass 9/8 gave error 1/8, twice its half-L1. No further births are legal once both IDs have issued.
+runtime/source/ffbbp/d24bs_finite_hybrid_transport.py	tested	unchanged		Regenerated C06 via L66–127. The layer-cake bound charges the modified finite kernel once and gives about 9.46e-16 for the normalized hybrid perturbation. The continuous count ceiling is separate.
+runtime/source/ffbbp/d24bt_phase10_shared_k1_late.py	tested	unchanged		L60–85 shares survivor half-cell ranges across each adjacent pair of sixteenth cells and uses independent newborn coordinates. Checked all 16 such parent-pair identities.
+runtime/source/ffbbp/d24bt_phase11_shared_survivor.py	tested	unchanged		L47–62 uses four corners of a two-axis Bernoulli rectangle. A synthetic 2 by 2 table achieved exact bounds [3/4,9/4] under the declared bit order.
+runtime/source/ffbbp/d24bt_phase12_k2_one_survivor.py	tested	unchanged		L42–52 intersects complementary half-cell constraints on all eight old coordinate combinations. L97–112 retains both survival masks and looks up the surviving ID's own old site and extent.
+runtime/source/ffbbp/d24bt_phase13_two_late_births.py	read	unchanged		L74–125 integrates 64 newborn boxes, two group alternatives and four field pairs after an empty initial epoch. No survivor conditional density enters this history.
+runtime/source/ffbbp/d24bt_phase14_octant.py	tested	unchanged		Summed all 256 parent cells, checked frozen record and compared every history-box corner. Did not integrate tensor factors again.
+runtime/source/ffbbp/d24bt_phase2_beta_shape_transport.py	tested	unchanged		Private D24BT Phase2: conditional Beta-shape operand rounding only. Entry points include case_certificate at L88, emit at L181.
+runtime/source/ffbbp/d24bt_phase3_case_witnesses.py	read	unchanged		L26–61 fixes parent and child coordinates before sampling. L89–121 records exact dyadic widths and observed differences for source operands. Sample agreement supplies no uniform native error guarantee.
+runtime/source/ffbbp/d24bt_phase3_controlled_logbeta.py	tested	unchanged		L69–177 bounds log by a rational atanh series and Gamma by shifted recurrence. Checked Beta(2,2) at four inputs including the minimum positive subnormal, with enclosure widths below 2^-100.
+runtime/source/ffbbp/d24bt_phase4_controlled_factors.py	tested	unchanged		L124–161 performs rational exponential reduction and Gaussian normalization. The phase 5 witness run exercised these pointwise controlled factors while checking all-weight containment.
+runtime/source/ffbbp/d24bt_phase4_witnesses.py	tested	unchanged		Verified that cases() at L34 returns ten predefined structural worlds. The second-epoch cases retain preceding worlds so movement and grouping arguments are preserved.
+runtime/source/ffbbp/d24bt_phase5_allw_factors.py	tested	unchanged		Exercised closed response boxes, jointly normalized spatial alternatives and shared-nuisance observation bounds through the C06 witness generator. Elementary shadow caps do not cover the original full libm calculation.
+runtime/source/ffbbp/d24bt_phase5_witnesses.py	tested	unchanged		Generated C06 at L26–58. Each pointwise interval had to lie inside its all-weight counterpart, and each nonempty spatial row had to enclose total mass one.
+runtime/source/ffbbp/d24bt_phase6_structural_catalog.py	tested	unchanged		L120–169 reproduced 74 initial structures and 6,052 legal ordered pairs, projected to 84 emission and 144 spatial signatures. The projection deduplicates factor arguments while preserving path multiplicity.
+runtime/source/ffbbp/d24bt_phase7_two_survivor_measure.py	tested	unchanged		L110–116 selected 4,096 two-survivor paths from the structural catalog. The measure sum retains unnormalized dyadic group coefficients, with positivity of the conditional Beta shapes required.
+runtime/source/ffbbp/d24bt_phase8_parent_dependent_cells.py	tested	unchanged		The L61 simplex solver attained exact objectives 7/2 and 23/2 on a capped 16-cell problem. L180 handles the four-path pilot, whereas L262 separately implements all 4,096 paths.
+runtime/source/ffbbp/d24bt_phase9_history_normalizer.py	tested	unchanged		D24BT phase 9: exact three-count normalization of the ten ORIGINAL history boxes. Entry points include outward_decimal_upper at L131, certify at L140.
+runtime/source/ffbbp/d24bt_shared_parameter_vertex.py	tested	unchanged		Checked four-axis contraction on a synthetic dyadic table against a separate nested sum.
+runtime/source/ffbbp/dev54_finite_bounds.py	tested	unchanged	C16	Exact rectangle extrema and finite TV ledger. Compared 120 random rectangles, perturbations and row transitions with direct rational calculations.
+runtime/source/ffbbp/dev58_certified_inference.py	tested	unchanged		Normalized mass boxes, residual sort, pivot checks, dyadic TV bridge. Forty simplex vertex comparisons and historical integration tests.
+runtime/source/ffbbp/dev59_budget.py	tested	patched	C19 C20	Cache, cell priorities, callback cost and transcript replay. Found gaps in precision, type and cache checks. Scratch validation against 48 archived certificates.
+runtime/source/ffbbp/dev59_certified_inference.py	tested	unchanged	C17	Bernstein ranges, likelihood scaling, adaptive stopping, time-changing finite alphabets and dyadic TV. Matched independent power integrals and filtering checks.
+runtime/source/ffbbp/durable_epoch.py	tested	unchanged		Revision history, independent replay and retained evidence bindings under E1 tests.
+runtime/source/ffbbp/e7_complete_history_oracle.py	read	unchanged		Explicit S1 state enumeration and transition factors.
+runtime/source/ffbbp/e7_e3g_c_count_error.py	read	unchanged		E7/E3G-C: a ONE-EPOCH model-ideal coarsened-count TV bound. Entry points include ideal_janossy_t1_absolute_error_upper at L194, from_janossy_scenario at L233.
+runtime/source/ffbbp/e7_e3g_d10_first_epoch_certificate.py	read	unchanged		D10 first epoch checks the full initial q2 support, exact quarter mass per entity and outward population/spatial probabilities. It separates multiplication error from the total initial L1 bound.
+runtime/source/ffbbp/e7_e3g_d10_transition_only_posterior.py	read	unchanged		D10 transition-only bounds two-epoch mass error by the product of likelihood maxima times initial-error and row-error terms. The empty path supplies the positive evidence floor. Mark evaluation and final reduction remain outside.
+runtime/source/ffbbp/e7_e3g_d11_actual_accumulation.py	read	unchanged		D11 nested accumulation aligns the four issued factors as integer dyadics and compares their event sums to two-level fsum and division. The measured reduction errors do not enclose ideal node locations.
+runtime/source/ffbbp/e7_e3g_d11_mark_catalog.py	read	unchanged		D11 indexes unordered field, site, weight and extent signatures for mathematical likelihoods while retaining ordered variants for floating summation. The shard merge checks epoch-specific coverage and maximum error.
+runtime/source/ffbbp/e7_e3g_d11_mark_posterior_composition.py	read	unchanged		D11 likelihood composition adds m0 times the row-mass cap times (eps0(U1+eps1)+U0 eps1) to the transition error. Normalization uses a positive floor before the separate final accumulation allowance.
+runtime/source/ffbbp/e7_e3g_d11_reported_coordinate_certificate.py	read	unchanged		D11 matches the source evidence and four reported categorical outputs exactly before adding per-coordinate reduction error to the fixed-node bound. It gives no joint-path or first-live mean guarantee.
+runtime/source/ffbbp/e7_e3g_d12_w_node_posterior.py	read	unchanged		D12 combines parent and survivor node radii with movement and Janossy sensitivity, field and extent mass caps, then D11 reporting error. The result compares emitted q2 with ideal q2 on four events.
+runtime/source/ffbbp/e7_e3g_d13_continuous_w_bias.py	read	unchanged		D13 transports initial and survivor errors through population moments and persistence k/(a+b+k). A marked-density perturbation at least as large as the evidence floor cannot justify the posterior ratio.
+runtime/source/ffbbp/e7_e3g_d14_adaptive_stratum.py	read	unchanged		D14 integrates the one-birth then extinction stratum using polynomial Beta masses in sqrt(W). Floating priorities choose subdivisions only. Exact recomputation of the leaf sums verifies the arithmetic enclosure.
+runtime/source/ffbbp/e7_e3g_d15_survivor_bernstein.py	read	unchanged		D15: exact-Beta-binomial polynomial lift for ONE surviving entity at T2. Entry point certified_one_survivor at L283.
+runtime/source/ffbbp/e7_e3g_d16_late_birth.py	read	unchanged		D16 covers a late single newborn and a restricted two-newborn contribution using independent initial Beta coordinates. The restricted spatial, extent and field configuration cannot substitute for the complete pair class.
+runtime/source/ffbbp/e7_e3g_d17_complete_late_pair.py	read	unchanged		D17 restores both field alternatives, separate and merged groups, coupled sites and both extents for the full late-pair stratum. Directed mass sums combine the four birth coordinates with a shared signed observation mixture.
+runtime/source/ffbbp/e7_e3g_d18_initial_pair_extinct.py	read	unchanged		D18 bounds initial pairs that both die. The survival denominator includes extra old-pair coupling only when grouped. Initial zero-mark/missing likelihoods, initial extents and second-epoch empty likelihood all contribute.
+runtime/source/ffbbp/e7_e3g_d19_initial_pair_single_survivor.py	read	unchanged		D19 retains both possible single-survivor identities and the normalized double-survival competitor. Two conditional Beta tails bound mass inside a smaller child box, combined with the whole-support likelihood range.
+runtime/source/ffbbp/e7_e3g_d20_initial_pair_double_survivor.py	read	unchanged		D20 retains the pair coupling for both survivors, merges unavailable group moves into STAY, carries extent-row mass and uses four marginal tail bounds. Complete second-epoch mixture and range-only modes differ.
+runtime/source/ffbbp/e7_e3g_d21_mixed_births.py	read	unchanged		D21 jointly normalizes the four survival and late-birth outcomes. Replacement and survivor-plus-newborn terms retain distinct site priors, old extent transitions and newborn laws. Their contributions alone do not exhaust the history partition.
+runtime/source/ffbbp/e7_e3g_d22_global_cardinality_bias.py	read	unchanged		D22 groups ten disjoint history bounds by terminal count, uses event/complement endpoint ratios and doubles the coordinate budget only for count one. The maximum singleton discrepancy equals TV for three normalized categories.
+runtime/source/ffbbp/e7_e3g_d23_pair_grid_refinement.py	read	unchanged		D23 refines the four-coordinate initial Beta partition for two survivors. The selected grid-three result includes the second group/site/extent mixture and the conditional radius 2/5. Its scope is one history class.
+runtime/source/ffbbp/e7_e3g_d23_refined_cardinality.py	read	unchanged		D23 intersects three mixed-grid certificates and one refined pair certificate with the prior history intervals. It checks posterior nesting and strict improvement of the ternary TV ceiling, without extending to path TV.
+runtime/source/ffbbp/e7_e3g_d24i_mixed_births.py	tested	unchanged		Checked the four Gibbs population weights at zero coupling. Replacement and survival plus newborn are distinct histories, with optional moment-based bounds on the child response.
+runtime/source/ffbbp/e7_e3g_d24i_pair_grid_refinement.py	read	unchanged		Refines the four initial Beta coordinates for two surviving ordinals. Integrates the first field, group, sites and extents and chooses a second conditional mixture or positive range under the earlier marked protocol.
+runtime/source/ffbbp/e7_e3g_d24j_mixed_births.py	tested	unchanged		Checked the quarter-probability limit for each population outcome. Dependency-aware normalization bounds each weight against the other weights in the population and mixed site rows.
+runtime/source/ffbbp/e7_e3g_d24j_normalized_bounds.py	tested	unchanged		Enumerated three-weight interval corners and ran the historical row tests.
+runtime/source/ffbbp/e7_e3g_d24j_pair_refinement.py	tested	unchanged		Checked both pair relations at zero interaction. The joint survival weight multiplies p0 p1 by exp((1+together) eta), with complementary mass 1 minus p0 p1 and full second-epoch emission mixing.
+runtime/source/ffbbp/e7_e3g_d24k_joint_mark.py	read	unchanged		D24K exact-real positive unimodal marked-Poisson factor enclosure. Entry points include joint_marked_likelihood at L65, second_epoch_joint_unimodal at L77.
+runtime/source/ffbbp/e7_e3g_d24k_survivor_taylor.py	read	unchanged		D24K: source-pinned conditional-Beta survivor evidence via 2nd-order Taylor bounds. Entry points include second_epoch_jet at L96, certify_one_survivor_d24k at L146.
+runtime/source/ffbbp/e7_e3g_d24l_pair_taylor.py	read	unchanged		Uses diagonal derivatives of softmax and exponential marked densities for two surviving responses. Conditional independence allows successive one-dimensional curvature times variance bounds.
+runtime/source/ffbbp/e7_e3g_d24m_mixed_taylor.py	read	unchanged		Bounds the surviving response while ranging over newborn support. Intersects Taylor and full mixture enclosures with distinct old-extent transition and newborn-extent laws.
+runtime/source/ffbbp/e7_e3g_d24n_adaptive_pair.py	read	unchanged		Subdivides positive square-root Beta cells by certified width and response spread. Checks mass conservation and intersects estimates from complete partitions of the two-survivor event.
+runtime/source/ffbbp/e7_e3g_d24o_adaptive_mixed.py	read	unchanged		Combines adaptive partitions over parent and newborn coordinates with cached survivor curvature and optional conditional newborn moment bounds. Retains the earlier mixed-history target.
+runtime/source/ffbbp/e7_e3g_d24o_newborn_taylor.py	tested	unchanged		Verified exact recombination of four truncated square-root cells to unit mass and the first two raw moments for both initial Beta laws. Curvature includes derivatives of the normalized four-site row.
+runtime/source/ffbbp/e7_e3g_d24q_single_survivor_taylor.py	read	unchanged		Sums disjoint choices of the sole surviving initial ordinal. Bounds conditional second-epoch emissions using field, extent, site, group transition and parent-dependent survivor variance under the two-ordinal cap.
+runtime/source/ffbbp/e7_e3g_d24u_likelihood_transport.py	read	unchanged		D24U: exact-real likelihood-ratio transport for preregistered C07 B1 empty. Entry point certify at L149.
+runtime/source/ffbbp/e7_e3g_d2_population_moments.py	read	unchanged		D2 cancels the common Poisson exponential and bounds expected second-epoch population E[N2] by a worst conditional mean for each initial count. The posterior helper requires independently supplied event intervals and adequate evidence.
+runtime/source/ffbbp/e7_e3g_d3_survivor_beta_certificate.py	read	unchanged		D3 bounds noninteger incomplete-Beta integrals via log and exp brackets, a geometric series tail and symmetry. Opposite shape corners bracket survivor inverses. The Legendre tensor weight budget is separate.
+runtime/source/ffbbp/e7_e3g_d4_two_epoch_reference.py	read	unchanged		D4 streams a two-epoch q1/q2 quadrature with no pruning and reports first-live means. A clutter-supported positivity proof and the no-birth joint floor are separate from binary64 accumulation. The q3 run is refused.
+runtime/source/ffbbp/e7_e3g_d5_envelopes.py	read	unchanged		D5 uses intensity extrema, Gaussian mark maxima and a count-conditioned second-epoch bound to upper-bound evidence. Its zero-birth posterior lower bound is an event result. A ledger transfer assumes separate proof of path coverage.
+runtime/source/ffbbp/e7_e3g_d6_structural_factor_certificate.py	read	unchanged		D6 checks structural population and group rows, initial spatial tilts and the no-birth numerator. With no W coordinates on that path, the empty marked-observation calculation can be isolated.
+runtime/source/ffbbp/e7_e3g_d7_second_epoch_certificate.py	read	unchanged		D7 checks selected second-epoch parents and children, merging group events and using exact quarter mass per entity. The emitted W values stay fixed as binary rationals.
+runtime/source/ffbbp/e7_e3g_d8_all_parent_spatial.py	read	unchanged		D8 merges all-parent spatial audits using nonspatial mass caps. Complete spatial coverage is distinct from the three sampled complete transitions per parent and the product-rounding ledger.
+runtime/source/ffbbp/e7_e3g_d9_component_composition.py	read	unchanged		D9 composes the population, group and spatial L1 defects with the applicable remaining mass caps and the emitted-product residual. Field and extent coefficients retain their binary-rational interpretation.
+runtime/source/ffbbp/e7_e3g_d9_product_ledger.py	read	unchanged		D9 reconstructs field, population, issued group, q2, spatial and extent products as exact fractions. It compares the issued arcs and sums their absolute differences per parent under the stated normal-range checks.
+runtime/source/ffbbp/e7_e3g_d_gaussian_interval.py	tested	unchanged		Compared exact exp, pi and Gaussian interval primitives against independent decimal values.
+runtime/source/ffbbp/e7_e3g_d_quantile_temporal.py	tested	unchanged		Inspected transport radii and half-integer CDF, exercised rational square-root bounds within Gaussian evaluation.
+runtime/source/ffbbp/e7_e3g_population_quadrature.py	read	unchanged		E7/E3G-B — bounded quadrature approximation of the actual B017 G prior. Entry points include filter_population at L124, from_scenario at L175.
+runtime/source/ffbbp/e7_e3g_selected_gaussian.py	read	unchanged		E7/E3G-A: bounded selected multireturn Poisson-Gaussian conditional law. Entry points include compare_fixed_world_paths at L229, source_reduction at L246.
+runtime/source/ffbbp/e7_mechanism_reference.py	tested	patched		S1 likelihood, normalization and custom alias counterexample, patched structural guard.
+runtime/source/ffbbp/e7_s2_history_oracle.py	tested	unchanged		Tiny complete sensor and probe histories against S2.
+runtime/source/ffbbp/e7_s2_probe.py	tested	patched		Five observation opportunities, alias counterexample and staged guard.
+runtime/source/ffbbp/e7_s3_calibration.py	tested	patched		Persistent gain mixture and underflowing joint prior regression.
+runtime/source/ffbbp/e7_s3_history_oracle.py	tested	unchanged		Independent finite sum over S2 history enumerations for each gain pair.
+runtime/source/ffbbp/e7_s4_drifting_calibration.py	tested	unchanged		Joint Markov gain, scaled likelihood, reference and coverage checks.
+runtime/source/ffbbp/e7_s4_history_oracle.py	tested	unchanged		Two-epoch complete hidden histories compared with S4 recursion.
+runtime/source/ffbbp/e7_s5_history_oracle.py	tested	unchanged		Explicit physical and calibration histories including fallible labels.
+runtime/source/ffbbp/e7_s5_reference_integrity.py	tested	unchanged		Joint standard likelihood, 18 calibration states, reference-based abstention.
+runtime/source/ffbbp/e7_s6_selective_risk.py	tested	unchanged		Eight fixed candidates, conditional selected-error bound and coverage floor.
+runtime/source/ffbbp/e7_s7_automaton.py	tested	unchanged		Reachable span rank, witness words, finite-mask total variation.
+runtime/source/ffbbp/e7_s7_bc_report.py	tested	unchanged		One-epoch interval and parity report over pinned nominal formulas.
+runtime/source/ffbbp/e7_s7_causal_counterexample.py	tested	unchanged		Exact synchrony and probe counterexamples replayed in phase A.
+runtime/source/ffbbp/e7_s7_d_report.py	tested	unchanged		Standalone CLI report parity plus temporal diagnostics.
+runtime/source/ffbbp/e7_s7_d_temporal.py	tested	unchanged		Fixed-point recursion, masked TV and coupling, fixed availability only.
+runtime/source/ffbbp/e7_s7_history_reference.py	tested	unchanged		Explicit rational summation cross-checks in phase A.
+runtime/source/ffbbp/e7_s7_identifiability.py	tested	unchanged		Bound direction checks and limited sensitivity inequality.
+runtime/source/ffbbp/e7_s7_observable_law.py	tested	patched		Source equality under pinned defaults, staged S1 and S2 rebinding.
+runtime/source/ffbbp/e7_s7_real_interval.py	tested	patched		Taylor enclosures and 18-place decimal-report counterexample.
+runtime/source/ffbbp/e7_s7_report.py	tested	unchanged		Regenerated restricted and enriched phase A results and history cross-checks.
+runtime/source/ffbbp/e7_s7_s5_nonalias.py	tested	unchanged		Ideal-real fixed-mask one-epoch likelihood and nonalias witness.
+runtime/source/ffbbp/e7_s8_b_source_admission.py	tested	unchanged		Synthetic schedule and missingness logic only, no source authenticity claim.
+runtime/source/ffbbp/e7_s8_c_dependency_drift.py	tested	unchanged		Conditional tails versus 714 independent exact tables and paired diagnostics.
+runtime/source/ffbbp/e7_s8_d_selection_identifiability.py	tested	unchanged		Constructive sharp identification interval, 454 rosters and 4905 prevalence checks.
+runtime/source/ffbbp/e7_s8_e_joint_observation.py	tested	unchanged		Joint correctness, nonreporting likelihood, separate numerical replay comparison.
+runtime/source/ffbbp/e7_s8_f_parameter_envelope.py	tested	unchanged		Two-model rational miniature and parameter partition controls.
+runtime/source/ffbbp/e7_s8_g_source_envelope.py	tested	patched		Two-epoch ideal-real box bounds and corrected staged source pin.
+runtime/source/ffbbp/e7_s8_h_temporal_envelope.py	tested	patched		Four certificate replays for shared, epochwise and calibration-only patterns.
+runtime/source/ffbbp/e7_s8_independent_calibration.py	tested	unchanged		Blockwise upper confidence limits, coverage and rejection controls.
+runtime/source/ffbbp/evidence_graph.py	read	unchanged	C03	Follows source ancestry, preventing a raw report and its derived features from being treated as independent measurements.
+runtime/source/ffbbp/fidelity.py	tested	patched		Escalation cap counterexamples and monotone allocation regression.
+runtime/source/ffbbp/field.py	tested	unchanged		Finite field summation, RBPF weights and resampling, full-path moves, support loss and checkpoint replay.
+runtime/source/ffbbp/finite_extent_pmbm.py	tested	patched		Poisson clusters on finite site and extent paths, explicit clutter alternatives and small rates.
+runtime/source/ffbbp/finite_extent_reference.py	tested	patched		Finite extent history versus forward summation and count PGF consistency.
+runtime/source/ffbbp/finite_model_bank.py	tested	unchanged		Four equal-prior categorical ablations in multisensor group tests.
+runtime/source/ffbbp/finite_quotient.py	tested	patched		Checks observation equality and block mass equality under each kernel. Omitted symbols have zero mass.
+runtime/source/ffbbp/gaussian_cluster_durable.py	tested	unchanged		Conditional and finite nuisance path replay, frozen rates and ledger bindings in E1/E3 controls.
+runtime/source/ffbbp/gaussian_event_replay.py	tested	unchanged		Gaussian opportunity revisions and chronological reconstruction in multisensor tests.
+runtime/source/ffbbp/gaussian_group_bridge.py	tested	unchanged		Latent extent plus continuous amplitudes, Gaussian origin enumeration and intensity superposition.
+runtime/source/ffbbp/gaussian_group_bridge_durable.py	tested	unchanged		Joint replay and distinction between absent and explicitly unavailable sources.
+runtime/source/ffbbp/gaussian_group_bridge_durable_smoothing.py	tested	unchanged		Committed particle clouds and sampled backward lineages. Replay checks do not imply exact smoothing.
+runtime/source/ffbbp/gaussian_group_bridge_history_smoothing.py	tested	unchanged		Backward simulation conditioned on child state and group event. Lagged revision controls.
+runtime/source/ffbbp/gaussian_group_bridge_marginal_smoothing.py	tested	unchanged		All-pairs normalized backward weights on fixed empirical clouds and work refusal.
+runtime/source/ffbbp/gaussian_group_bridge_reference.py	tested	unchanged		Independent Gaussian origin likelihood and one-epoch bounded Beta quadrature.
+runtime/source/ffbbp/gaussian_group_bridge_smc.py	tested	unchanged		Elementwise site and extent proposals, event correction and particle likelihood accumulation.
+runtime/source/ffbbp/gaussian_group_bridge_temporal_reference.py	tested	unchanged		Two-epoch one-ordinal integral for survival, late birth and no entity.
+runtime/source/ffbbp/gaussian_group_bridge_three_entity_multiaxis_reference.py	tested	unchanged		Three-ordinal site, field and extent history quadrature. Both order comparison and bounded pilot.
+runtime/source/ffbbp/gaussian_group_bridge_three_entity_temporal_reference.py	tested	unchanged		Three-ordinal restricted two-epoch integral and multiaxis reduction check.
+runtime/source/ffbbp/gaussian_group_bridge_two_entity_temporal_reference.py	tested	unchanged		Two-ordinal two-epoch reference, grouped support, smoothing and clock limits.
+runtime/source/ffbbp/gaussian_model.py	tested	unchanged		Spatially uniform conditional survival and detection, covariance constraints and field-driven affine motion.
+runtime/source/ffbbp/gaussian_multireturn_pmbm.py	tested	patched	C02	Poisson cluster partition recursion and first-hit intensity. Explicit birth schedule and rare-rate controls.
+runtime/source/ffbbp/gaussian_multireturn_reference.py	tested	patched		Kalman first-return and full-trajectory block likelihoods. Cancellation in positive-history mass.
+runtime/source/ffbbp/gaussian_multisensor_pmbm.py	tested	patched		One physical prediction and sequential active sensors. Duplicate ID, unavailable identity and small complement controls.
+runtime/source/ffbbp/gaussian_multisensor_reference.py	tested	patched		A/B point sensor references, timestamp alternatives, first-hit mass, schedule and covariance validation.
+runtime/source/ffbbp/gaussian_pmbm.py	tested	patched		Trajectory cross covariance, Joseph conditioning, alternative existence, marginal summaries and checkpoint replay.
+runtime/source/ffbbp/gaussian_reference.py	tested	patched	C07	Sequential Kalman and full Gaussian block marginalization. Tiny detection void check.
+runtime/source/ffbbp/geometry.py	tested	patched	C09	TRAIN features, finite spatial basis and propagated covariance refusal.
+runtime/source/ffbbp/interacting_group.py	tested	unchanged		Finite enumerated population, event and site laws, all-sensor emissions.
+runtime/source/ffbbp/interacting_group_backward.py	tested	unchanged		Separate mask and spatial normalizers, transition-event support, bounded evaluation.
+runtime/source/ffbbp/interacting_group_reference.py	tested	unchanged		Independent transitions and category PGF, comparison of dynamic programming and path enumeration.
+runtime/source/ffbbp/interacting_group_rejuvenated.py	tested	unchanged		Candidate pool, corrected selection and prior-proposed suffix likelihood ratio.
+runtime/source/ffbbp/interacting_group_smc.py	tested	unchanged		Acceptance envelopes for population and sites, event boosts, weights and corrective replay.
+runtime/source/ffbbp/interacting_group_smoothing.py	tested	unchanged		Ancestry and backward transition reweighting, numerical support and work bounds.
+runtime/source/ffbbp/interacting_group_smoothing_reference.py	tested	unchanged		Tiny full histories, backward marginals and event comparisons.
+runtime/source/ffbbp/kalman.py	tested	patched		Masked Kalman and RTS equations, singular/invalid input handling and analytic scalar example.
+runtime/source/ffbbp/metrics.py	tested	patched		CRPS tiny scale and negative scale regression, GOSPA nonfinite input checks.
+runtime/source/ffbbp/model.py	tested	unchanged		Clipped field links, finite transitions, covariance and Gaussian density, including rare-origin controls.
+runtime/source/ffbbp/multireturn_count_pgf.py	tested	unchanged		Compound Poisson count recursion checked against Gaussian cluster examples.
+runtime/source/ffbbp/multisensor_group.py	tested	unchanged		Fixed slots, joint partitions, active empty observations, finite nuisances and two observation recursions.
+runtime/source/ffbbp/n26_joint_hgco.py	read	unchanged		Finite W3 physical law with W4 conditional count and operator factors. The large original suite did not complete locally.
+runtime/source/ffbbp/n27_mechanism_bank.py	tested	unchanged		Five-model mixed-measure HMM and causal alias refusal.
+runtime/source/ffbbp/n28_independent_probe.py	tested	unchanged		Independent probe and echo controls, exact structure of 20 recovered marginals.
+runtime/source/ffbbp/n29_variable_hgco.py	tested	unchanged	C04	DEV61-staged support and opportunity-law checks, 9 tests. Original variable HGCO fixtures and source locks reviewed separately.
+runtime/source/ffbbp/n30_durable_replay.py	read	patched		Owns full two-epoch recomputation following a correction. The old posterior is never a new evidence factor.
+runtime/source/ffbbp/n31_governed_worker.py	read	unchanged		Rechecks joint state and oracle result before recording a generation, without changing its likelihood.
+runtime/source/ffbbp/n32_os_worker.py	read	unchanged		Worker execution limits only.
+runtime/source/ffbbp/n32_trust_boundary.py	read	unchanged		Records authorized provenance for synthetic runs. No change of measure.
+runtime/source/ffbbp/n33_broker_boundary.py	read	unchanged		Routes the worker input and review. No independent estimator.
+runtime/source/ffbbp/n34_atomic_commit.py	read	unchanged		Requires all positive finite joint masses and a full support snapshot at commit.
+runtime/source/ffbbp/observations.py	tested	patched	C03	Chronological scan admission, extra measurement covariance and empty opportunities. CSV adapter inspected.
+runtime/source/ffbbp/p1_c1_contracts.py	tested	unchanged		Owner and profile contract checks in the 53-test C1 suite.
+runtime/source/ffbbp/p1_c1_operator.py	tested	unchanged		C1 operator request and result checks.
+runtime/source/ffbbp/p1_c1_six_profile_v2.py	read	unchanged		Compares the unchanged five-profile card set and adds one R90 card. Allows three R90 fixture request shapes with frozen law and grid identifiers. Validation authorizes no execution.
+runtime/source/ffbbp/p1_c2_contracts.py	tested	patched		Portfolio contracts and controls exercised by 101 tests.
+runtime/source/ffbbp/p1_c2_migrations.py	read	unchanged		Checks exact nonnegative rational exposure with units, timing references and consistency of marked, censored, empty, missing, unavailable and unselected opportunities. Returns zero extra transitions. Porting plans preserve the source measure and are non-executable.
+runtime/source/ffbbp/p1_c3_service.py	read	unchanged		Runs a fixed seven-revision synthetic product example. H/G, C, O and clocked counts must all arrive before any posterior. Generations 4 through 7 expose 10,000 coordinates with current or superseded status. Local admission deadline is 1 second to 24 hours.
+runtime/source/ffbbp/p1_c3_store.py	read	unchanged		Persists generations 0 through 7 and expected step order. Settlement advances by one verified native generation and records its posterior digest. Deadlines, retries, cancellation and quarantine govern work only.
+runtime/source/ffbbp/p1_c3_wsgi.py	read	unchanged		Local JSON interface to the synthetic C3 job, status, posterior, replay and evidence views. Request bodies are bounded to 8,192 bytes. Generation selection calls the same C3 owner without changing its factors.
+runtime/source/ffbbp/p1_c4_ledger.py	read	unchanged		Records prepared, running and stopped worker grants, then settlement or reconciliation against native work. Wall time, CPU and peak RSS are accounting fields, with no role in the likelihood.
+runtime/source/ffbbp/p1_c4_supervisor.py	read	unchanged		Serial Linux supervision of the C3 synthetic owner. The supplied profile sets 300 wall seconds per event, 280 CPU seconds per process and 3 GiB address space per process. Native readback settles the step. No joint-process resource bound follows.
+runtime/source/ffbbp/p1_c4b_cgroup.py	read	unchanged		Validates delegated cgroup-v2 CPU, memory and process settings. Reads aggregate usage, peak memory and resource events. This transport of resource counters does not estimate posterior accuracy.
+runtime/source/ffbbp/p1_c4b_supervisor.py	read	unchanged		Requires a delegated cgroup-v2 host interface and prohibits fallback to the per-process route. Checks sampled CPU delta, memory peak and event counters against the synthetic policy. The shipped settings specify 250 CPU seconds, 3 GiB and 32 process slots.
+runtime/source/ffbbp/p1_d24bb_clock_owner.py	read	patched		Maps H/G, C and terminal O into two physical states. Both clocked-count sensors share one path-level epoch mixture with masses 2/5 and 3/5. Delegates to clock.calculate and checks 10,000 binary64 probabilities sum to one within 5e-12.
+runtime/source/ffbbp/p1_d24bc_continuous_owner.py	tested	patched		Continuous owner integration suite, 18 tests.
+runtime/source/ffbbp/p1_d24bd_reviewed_owner.py	tested	patched		Reviewed owner integration suite, 21 tests.
+runtime/source/ffbbp/p1_external_enrollment_v1.py	read	unchanged		Checks custody, rights, calibration and clock dossier consistency at acquisition and review times. Limits input to 50 million bytes. Uncertainties are declared positive integer nanoseconds. No clock distribution or posterior is inferred.
+runtime/source/ffbbp/p1_external_operator_v1.py	read	unchanged		Records and replays dry-run enrollment decisions. A consistent dossier still leaves real data and posterior computation disabled. There is no numerical operator model in this module.
+runtime/source/ffbbp/p1_f001_contracts.py	tested	unchanged		Case and source identity checks in the F001 controls.
+runtime/source/ffbbp/p1_n29_contract_bridge.py	read	patched		Projects N29 times 100 and 101 to two epoch bundles and assigns O only to the second. Encodes overflow as a lower count bound of two, preserves exact issued C exposure and excludes unavailable roots. N34 remains the only posterior owner.
+runtime/source/ffbbp/p1_product_admission_v1.py	tested	unchanged		Source admission controls, 44 tests.
+runtime/source/ffbbp/p1_product_admitted_owner.py	read	unchanged		Couples each synthetic revision and admission receipt to its inherited reviewed-clock checkpoint. Replays receipt and policy consistency per generation. The parent computes the full joint once per complete state.
+runtime/source/ffbbp/p1_product_gateway_v4.py	read	unchanged		Adds the synthetic shared-continuous-clock admission route under explicit product and review policies. Preserves prior model identities and derives no new likelihood from admission.
+runtime/source/ffbbp/p1_profile_gateway.py	read	unchanged		Routes independently to exact-clock N29 or shared-discrete-clock D24BB. The two owners retain distinct authority, source measure and storage. No model selection by score or posterior fusion occurs.
+runtime/source/ffbbp/p1_registered_profiles_v2.py	read	unchanged		Registers D24BC with uniform latent time on [0,2] and Gaussian reported time. Its two underlying physical epochs and terminal report at time 2 are explicit. The gateway delegates integration to that owner.
+runtime/source/ffbbp/p1_registered_profiles_v3.py	read	unchanged		Adds D24BD reviewed-clock policy and profile identity checks while forwarding the three earlier routes unchanged. Profile admission and posterior computation remain separate.
+runtime/source/ffbbp/p1_synthetic_r90_gateway_v5.py	read	unchanged		Adds the R90 three-epoch binary Markov owner with informative availability, full or high-only marks and separate journal. Passes pinned law, source protocol and score mode to R90. The optional fixed-grid certificate belongs to R91.
+runtime/source/ffbbp/p1p2_r1_shared_reporting.py	read	unchanged		Latent binary reporting state shared across H and C. Original fixture hashes block this isolated replay.
+runtime/source/ffbbp/p1p2_r3_transaction.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r4_calibration.py	read	unchanged		Shared calibration chain shifts H intensity, H marks and Gaussian O conditional observations.
+runtime/source/ffbbp/p1p2_r4_transaction.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r5_dispatch.py	read	patched		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r6a_continuity.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r71_contract.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r71 contract.
+runtime/source/ffbbp/p1p2_r71_ref_a.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r71 ref a.
+runtime/source/ffbbp/p1p2_r72_dispatch.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r72_transaction.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r74_contract.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r74 contract.
+runtime/source/ffbbp/p1p2_r74_ref_a.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r74 ref a.
+runtime/source/ffbbp/p1p2_r75_dispatch.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r75_transaction.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp/p1p2_r7h_contract.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r7h contract.
+runtime/source/ffbbp/p1p2_r7h_ref_a.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r7h ref a.
+runtime/source/ffbbp/p1p2_r80_contract.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r80 contract.
+runtime/source/ffbbp/p1p2_r80_ref_a.py	tested	patched		Joseph G/O updates and scalar tilt. Reproduced the small gain and tiny exposure defects and compared staged fixes.
+runtime/source/ffbbp/p1p2_r81_dispatch.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r81 dispatch.
+runtime/source/ffbbp/p1p2_r81_transaction.py	tested	patched		Executed in the matching synthetic profile suite. p1p2 r81 transaction.
+runtime/source/ffbbp/pmbm.py	tested	patched		Trajectory prediction, missed and detected Bernoulli alternatives, lag and cardinality projection. Lost complement reproduced.
+runtime/source/ffbbp/privacy.py	tested	patched	C09	Distance quantization and decoding errors, synthetic evaluator tests only.
+runtime/source/ffbbp/r01_mot_intake_bridge.py	read	unchanged		Passes prevalidated public detections to the comparator. No Bayesian update.
+runtime/source/ffbbp/r02_detector_core.py	read	unchanged		Bounded native image detections. No calibrated report likelihood.
+runtime/source/ffbbp/r03_scene_pipeline.py	read	unchanged		A fixed score threshold feeds a local tracker on repeated still images. No real motion estimate follows.
+runtime/source/ffbbp/r04_video_pipeline.py	read	unchanged		Stages defined clips and forwards frame detections. Its local IDs have no physical-posterior interpretation.
+runtime/source/ffbbp/r90_native_owner.py	tested	unchanged		Exhaustive exact checks of mark marginalization and path normalization for the pinned law.
+runtime/source/ffbbp/r91_fixed_grid_cert_v1.py	tested	unchanged		Both grids on every admitted three-epoch word of the pinned synthetic law.
+runtime/source/ffbbp/r92_claim_authority_v1.py	read	unchanged		Local denial remains invariant under numerical outcomes.
+runtime/source/ffbbp/r92_synthetic_service_v1.py	read	patched		Synthetic service delegates likelihood and certificate to the R90 and R91 modules.
+runtime/source/ffbbp/r93_external_custody_v1.py	read	patched		Checks offline witness records. No score, estimator or calibrated probability of authenticity.
+runtime/source/ffbbp/reference.py	tested	patched	C07	Finite-state physical-path and first-detection sums, block partition and finite field marginal.
+runtime/source/ffbbp/runtime.py	read	unchanged		Dispatches an individual filter or a comparison bank with uniform priors. A corrected scan causes full replay.
+runtime/source/ffbbp/security.py	read	unchanged		Record custody and redaction, outside the inference model.
+runtime/source/ffbbp/simulate.py	read	unchanged		Finite and Gaussian survival, births, ordered marks and separate truth labels. No independent distributional calibration.
+runtime/source/ffbbp/store.py	read	unchanged		Event and checkpoint persistence. Replay order matters for reconstructing the evidence sequence.
+runtime/source/ffbbp/temporal_sensor_nuisance.py	tested	unchanged		Finite Markov bias paths applied jointly to clutter and target returns before evidence weighting.
+runtime/source/ffbbp/u04_service.py	read	unchanged		Transaction boundary of an existing estimator. Delegates numerical work.
+runtime/source/ffbbp/u04_wsgi.py	read	unchanged		Request adapter to the local service. No new posterior.
+runtime/source/ffbbp/u05_joint.py	tested	unchanged		Shared population features, C mean, O mean, status atoms and conditional likelihood product.
+runtime/source/ffbbp/u05_joint_smc.py	tested	unchanged		Joint particle weights with resampling, ancestor summaries and revision replay.
+runtime/source/ffbbp/u06_exact_gp_contract.py	read	unchanged	C06	Fixed-parameter tensor GP and validation reviewed. Torch unavailable for two positive tests.
+runtime/source/ffbbp/u06_graph_proposal_contract.py	tested	patched	C09	Support and normalization identity, underflow refusal and outward upper sums.
+runtime/source/ffbbp/u06b_native_adapters.py	read	unchanged	C06	GP and graph adapter preconditions, CPU state isolation and fallback refusals. Native arithmetic unavailable.
+runtime/source/ffbbp/u06b_u05_bridge.py	tested	unchanged		Finite one-transition proposal floor, corrected likelihood and frozen target.
+runtime/source/ffbbp/u06c_filter.py	tested	unchanged		Proposal-aware cache and work rollback, revision replay and owner state.
+runtime/source/ffbbp/u06c_proposals.py	tested	unchanged		Defensive vector Beta mixture, finite candidate proposal and event correction. No native PyG run.
+runtime/source/ffbbp/u07_count_laws.py	tested	patched	C05	Count selection, marks, finite and censored tails, Gaussian Cox moments. Reproduced ratio overflow and intermediate underflow.
+runtime/source/ffbbp/u07_joint_reference.py	tested	unchanged	C05	Gauss-Hermite estimates, factor centering, diagnostics, supported sign events, correction bindings and work counts.
+runtime/source/ffbbp/u07_operator_laws.py	tested	patched	C05	Student exact and interval channels, truncation diagnostics, censoring and selection. Reproduced finite endpoint tail loss.
+runtime/source/ffbbp/u08_co_journal.py	read	unchanged		Stores revisions to a fixed synthetic count and operator model. The numerical owner recomputes.
+runtime/source/ffbbp/u08_co_wsgi.py	read	unchanged		Routes count and operator requests only.
+runtime/source/ffbbp/u08_mot_data.py	read	unchanged		Checks table integrity and sequence metadata. Public track IDs are local to the comparator.
+runtime/source/ffbbp/u08_mot_native.py	read	unchanged		Runs the tracking comparator on detections and exports evaluation rows. No likelihood for associations.
+runtime/source/ffbbp/u08_native_eval.py	read	unchanged		Checks finite native metrics. Benchmark output depends on the admitted bundle and metric definitions.
+runtime/source/ffbbp/u08b_broker_wsgi.py	read	unchanged		Dispatch to profile-specific owners. No model averaging.
+runtime/source/ffbbp/u08b_native_graph.py	tested	patched		Compares dense graph convolution and native outputs with shape, length and finite-value checks.
+runtime/source/ffbbp/u08b_profile_broker.py	read	unchanged		Keeps two posterior owners separate. Repeated work retains the same owner.
+runtime/source/ffbbp/u08c_bytetrack.py	read	unchanged		Checks bounding boxes and scores, runs the native tracking comparator and emits sequence-local IDs.
+runtime/source/ffbbp/variable_group.py	tested	unchanged	C50	Joint survival and capped Poisson births, ordinal allocation, split/merge and site normalizations.
+runtime/source/ffbbp/variable_group_reference.py	tested	unchanged	C04 C50	Shared transition, full histories with enumerated origins versus finite filtering with polynomial likelihood.
+runtime/source/ffbbp/variable_group_smc.py	tested	unchanged	C07	Proposal boost correction, rejection bound and count summaries.
+runtime/source/ffbbp/w2w3_selected_case_pilot.py	read	unchanged		W2/W3: admitted D24R C05/C06/C07 selected-observation *pilot*. Entry points include joint_factor_graph at L66, conditional_probe at L99.
+runtime/source/ffbbp/w3_b017_c06_backward_audit.py	read	unchanged		Independent recurrence-order *algorithm* audit of C06/B017 finite-q2 source. Entry point audit at L18.
+runtime/source/ffbbp/w3_b017_c06_joint_q2.py	read	unchanged		W3-NATIVE-Q2 research bridge for *exact frozen* D24R C06/B017 finite-q2. Entry points include nuisance_distribution at L32, compute at L55.
+runtime/source/ffbbp/w5_d24r_mechanism_q2_bank.py	read	unchanged		Source-scoped complete finite-q2 model evidences on preregistered D24R mechanism variants. Entry points include one at L34, run at L80.
+runtime/source/ffbbp/work_control.py	tested	patched		A grant reserves declared work. Settlement and replay use exact sums of the admitted machine numbers.
+runtime/source/ffbbp_research_reference/__init__.py	tested	unchanged		Restored P2 replay in the 401 historical checks. init .
+runtime/source/ffbbp_research_reference/advance_dynamic_oracle.py	read	unchanged		Batch log determinant and dense solve for Gaussian updates with B016 transitions. The two-epoch enumerator stops at 20,000 paths. Its 256 O-only PIT draws test the finite predictive mixture.
+runtime/source/ffbbp_research_reference/n27_independent_generator.py	tested	unchanged		Synthetic study control, 22 N27 tests.
+runtime/source/ffbbp_research_reference/n28_probe_generator.py	tested	unchanged		Independent generation probes, 24 N28 tests.
+runtime/source/ffbbp_research_reference/n29_independent_generator.py	tested	patched		Binary W3 prior and marked Poisson acquisition with overflow censoring. Basis tests recover the O generator covariance and expose the extra sqrt(1.2) factor on the first innovation.
+runtime/source/ffbbp_research_reference/n29_independent_variable_oracle.py	tested	patched		Reverse two-epoch W3 traversal with B then A origin products, precision-form Gaussian conditionals and 0.09 common noise. DEV61 uses a decimal tail and rejects unresolved path mass.
+runtime/source/ffbbp_research_reference/n30_independent_offline.py	read	unchanged		Replay opportunities at epochs 100 and 101 by revision and distinguish unavailable from scheduled missing. Compare evidence, supplied joint coordinates and projections against N29.
+runtime/source/ffbbp_research_reference/n31_independent_audit.py	read	unchanged		Rebuild each generation prefix with the N30 reviewer. Verify positive support size and compare stored evidence to within 1e-12. Stored coordinates receive no separate comparison here.
+runtime/source/ffbbp_research_reference/n32_independent_security_review.py	read	unchanged		Aggregate N31 historical posterior sizes and verified counts. The reported totals add no new likelihood calculation or calibration evidence.
+runtime/source/ffbbp_research_reference/n33_independent_broker_review.py	read	unchanged		Reconcile posterior sizes, committed joint digests and generations across two runs and the N31 audit. The numerical guarantee depends on the underlying reviewer.
+runtime/source/ffbbp_research_reference/n34_independent_commit_review.py	read	unchanged		Reconstruct each post-activation N29 joint from a historical snapshot. Verify the complete key set, canonical positive hexadecimal coordinates, normalization, evidence and projected report.
+runtime/source/ffbbp_research_reference/p0_independent_binding.py	read	unchanged		Bind the P0 N33 witness by exact support and canonical binary64 encoding. Compare evidence and coordinate errors to the 1e-12 threshold independently of the stored digest.
+runtime/source/ffbbp_research_reference/p0_posterior_witness_builder.py	read	unchanged		Recompute the native posterior from the prior journal, match the historical receipt and invoke the independent reviewer before writing ordered keys with hexadecimal probability values.
+runtime/source/ffbbp_research_reference/p1_n29_independent_contract_review.py	read	unchanged		Check the four plus six opportunity slots, event distinctions and exact binary exposure ratios. Require one factor per shared nuisance root in the registered N29 contract.
+runtime/source/ffbbp_research_reference/p1p2_r1_independent_oracle.py	tested	patched		The Markov reporting regime modulates H and C with four O Gaussian components. Direct tests exposed invalid ranks and NaNs accepted by the exhaustive reviewer.
+runtime/source/ffbbp_research_reference/p1p2_r3_offline.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp_research_reference/p1p2_r4_calibration_oracle.py	tested	patched		The two calibration states modify H rates and marks and shift O with eight final Gaussian components. The same malformed numeric cases passed the original R4 reviewer.
+runtime/source/ffbbp_research_reference/p1p2_r4_offline.py	read	unchanged		Rebuild corrected cases, decode ordered positive compressed trajectory coordinates and rerun R4 for the committed receipt prefix. Full posterior review requires storing the supplied joint.
+runtime/source/ffbbp_research_reference/p1p2_r5_offline_router.py	read	patched		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp_research_reference/p1p2_r71_oracle_b.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r71 oracle b.
+runtime/source/ffbbp_research_reference/p1p2_r72_offline.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp_research_reference/p1p2_r74_analytic_witness.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r74 analytic witness.
+runtime/source/ffbbp_research_reference/p1p2_r74_oracle_b.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r74 oracle b.
+runtime/source/ffbbp_research_reference/p1p2_r75_offline.py	read	unchanged		Dispatch, replay or transaction control. No separate posterior target.
+runtime/source/ffbbp_research_reference/p1p2_r7h_oracle_b.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r7h oracle b.
+runtime/source/ffbbp_research_reference/p1p2_r80_independent_witness.py	tested	unchanged		Executed in the matching synthetic profile suite. p1p2 r80 independent witness.
+runtime/source/ffbbp_research_reference/p1p2_r80_oracle_b.py	tested	patched		Independent Gaussian conditioning with 104-node tilt. Checked output bytes for named fixtures and two count variants.
+runtime/source/ffbbp_research_reference/p1p2_r81_offline.py	tested	patched		Executed in the matching synthetic profile suite. p1p2 r81 offline.
+runtime/source/ffbbp_research_reference/p1p2_r83_interval_count.py	tested	patched		Fourth-derivative and tail envelopes, rational endpoint and caller precision controls.
+runtime/source/ffbbp_research_reference/p1p2_r84_mixture_bounds.py	tested	patched		Conditional interval transport and mixture. Gate coverage checked with a deliberately rare component.
+runtime/source/ffbbp_research_reference/r02_detector_oracle.py	read	unchanged		Independent half-pixel bilinear resampling to 512 and normalized float32 top-300 selection from 91 score slots. Model weights and forward evaluation are shared.
+runtime/source/ffbbp_research_reference/r03_direct_native.py	read	unchanged		Call the native detector and tracker at scene dimensions and frame rate with corner to width-height conversion. This checks adapter parity with shared implementations.
+runtime/source/ffbbp_research_reference/r04_direct_video.py	read	unchanged		Reuse one model across fixed video clips, regroup detections by source frame and track at 1280 by 720 and 30 frames per second. Fixed-clip comparison only.
+runtime/source/ffbbp_research_reference/u03_batch_check.py	tested	unchanged		Exact batch Gaussian conditioning cross-check in U03 suite.
+runtime/source/ffbbp_research_reference/u03_certify.py	tested	patched		Conditional-to-end-to-end propagation and width scope for selected quantities. Trial parent hashes rebound.
+runtime/source/ffbbp_research_reference/u03_review.py	read	unchanged		Recompute scalar certificates at the reported accepted width and require exact report equality. Separate batch-algebra checks cover individual components. Release remains denied.
+runtime/source/ffbbp_research_reference/u03_upstream.py	tested	unchanged		Exact Gaussian updates and indexed pairing audited with 60 selected U03 tests.
+runtime/source/ffbbp_research_reference/u05_joint_reference.py	tested	unchanged		Small-world enumeration and quadrature oracle in the 31 U05 checks.
+runtime/source/ffbbp_research_reference/u07_independent_oracle.py	tested	unchanged		Independent count and operator integration checks in 135 U07 tests.
+runtime/source/ffbbp_research_reference/u08_direct_native.py	read	unchanged		Call upstream TrackEval on the archived MOT17 pedestrian training sequences with preprocessing, HOTA, CLEAR and Identity. Direct API parity depends on the same metric implementation.
+runtime/source/ffbbp_research_reference/u08_metric_oracle.py	read	unchanged		Refuse ambiguous matches over thresholds 0.05 to 0.95 in at most 20 frames with five identities per side. Brute-force IDTP assignment at 0.5 and compute HOTA from DetA and AssA.
+runtime/source/ffbbp_research_reference/u08c_native_oracle.py	read	unchanged		Use inclusive pixel IoU and enumerate assignments for at most five objects on either side. Each unmatched endpoint costs half the threshold. Tracker internals are shared.
+runtime/source/ffbbp_research_reference/w3_independent_oracle.py	read	unchanged		Reverse synchronized A and B enumeration with one shared nuisance per epoch over 100 physical states. Field persistence is 0.8 and retained influence mixes 0.75 with a uniform redraw.
+runtime/source/ffbbp_research_reference/w3_joint_tiny.py	read	unchanged		Advance one physical state per epoch in the frozen two-epoch two-sensor law. Check row sums to 1e-12 and retain sensor origins. Missing contributes 0.1 plus 0.05 exp(-lambda), unavailable contributes one.
+runtime/source/ffbbp_research_reference/w4_count_family.py	tested	unchanged		Count observation reference checked by W4 controls.
+runtime/source/ffbbp_research_reference/w4_operator_family.py	tested	unchanged		Gaussian observation reference checked by W4 controls.
+runtime/source/ffbbp_research_reference/w5_selection_equivalence.py	tested	unchanged		Three selection consistency checks.
+verification/dev60/runtime/ffbbp/dev60_hgco.py	tested	unchanged		Checkpoint reconstruction and support controls, seven tests.
+verification/dev60/runtime/ffbbp/dev60_joint.py	tested	unchanged	C39	Full-target messages and retained-path probability lower bounds. Ten direct tests.
+verification/dev60/runtime/ffbbp/dev60_performance.py	tested	unchanged		Polynomial moments and transition cache controls, 13 performance tests.
+verification/dev61/runtime/ffbbp/dev61_bounds.py	tested	unchanged	C45	Joint clocks, mask recursion, ordered placement, Poisson intervals and smoothing. Independent enumerator for 24 cases.
+verification/dev61/runtime/ffbbp/dev61_count.py	tested	unchanged	C42	Poisson overflow atom and numerical refusal. Compared 258 inputs to an 84-digit positive series.
+verification/dev61/runtime/ffbbp/dev61_posterior.py	tested	unchanged	C44	Positive path matrix, conditional Gaussian mixture, archived generation and exact grouping of issued binary64 weights.

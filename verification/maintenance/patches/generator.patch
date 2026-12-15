@@ -1,0 +1,12 @@
+--- a/ffbbp_research_reference/n29_independent_generator.py
++++ b/ffbbp_research_reference/n29_independent_generator.py
+@@ -100,7 +100,8 @@
+     # A is forced active by the registered O acquisition policy. B follows
+     # a separate exogenous availability and Bernoulli dropout observation law.
+     x0=.25+math.sqrt(1.2)*rng.gauss(0,1)
+-    x1=-.5+(.3/math.sqrt(1.2))*(x0-.25)+math.sqrt(.8-.3**2/1.2)*rng.gauss(0,1)
++    # x0-.25 already includes sqrt(1.2). The regression slope is Cov(X1,X0)/Var(X0).
++    x1=-.5+(.3/1.2)*(x0-.25)+math.sqrt(.8-.3**2/1.2)*rng.gauss(0,1)
+     field,u=s1[1],s1[5];common=.3*rng.gauss(0,1)
+     O=[]
+     for sen,available in [('A',True),('B',index%3!=0)]:

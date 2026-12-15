@@ -57,9 +57,13 @@ jobs:
           python -I -B verification/dev61/edition.py --check
           python -m pip install --no-build-isolation --no-deps .
           python -m pip check
+          python -I -B verification/maintenance/ffbbp_maintenance.py --check
+          python -I -B -m pytest -p no:cacheprovider -q verification/maintenance/tests
+          python -I -B verification/maintenance/check_existing.py
           python -I -B docs/examples/verify.py -v
           python -I -B docs/examples/check_inputs.py -v
           python -I -B paper/examples.py
+          python -I -B docs/audit/bridge.py
           python -I -B docs/specification/check.py
       - name: Verify the requirements and execute the named public examples
         run: |
@@ -68,6 +72,7 @@ jobs:
           python -I -B verification/dev62/register.py --check
           python -I -B verification/dev62/test_register.py -v
           python -I -B verification/dev62/replay.py
+          python -I -B verification/dev62/replay.py --maintenance
       - name: Check trial records and regenerate the public results
         run: |
           set -euo pipefail

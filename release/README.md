@@ -13,6 +13,8 @@ python -I -B release/test_release.py -v
 
 This checks the selected metadata and validates the package, notice and worker inventories. A successful metadata check alone cannot establish that a specific wheel or archive reproduces.
 
+The root installation includes [post-paper corrections](../verification/maintenance/README.md). The candidate procedure below builds the earlier edition. Its recorded distribution hashes apply only to that edition.
+
 ## Build the local candidate
 
 Start from a full, clean Git checkout on Linux x86-64 with CPython 3.12.16 and the MPFR 6 shared library. Keep the work and output directories outside the checkout. The acquisition steps below require network access. The DEV61 builder installs the resulting runtime closure offline in a second environment and records the result.

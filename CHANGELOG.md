@@ -1,5 +1,11 @@
 # Changelog
 
+## Mathematical audit · unreleased
+
+- Corrected support loss in tracking, finite probability bounds, clock evidence, the synthetic Gaussian generator and independent reference checks. See the [audit and limitations](docs/audit/README.md).
+- Separated the corrected default runtime from the [reproducible preprint build](verification/maintenance/README.md). Replay existing observations in a new journal when upgrading.
+- Added a [worked origin and amplitude example](docs/audit/bridge.py) and a [paper revision plan](docs/audit/PAPER_PLAN.md).
+
 ## DEV62 paper and reader guides · 15 December 2026
 
 - Added the [preprint](paper/FFBBP_2_0_MASTER_PAPER.pdf), a [section guide](paper/README.md) and [offline tools](paper/exhibits/README.md) for all 14 tables and five plots. The software version is unchanged.

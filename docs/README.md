@@ -20,6 +20,8 @@ A count, a set of positions and a reading from an instrument can come from the s
 
 ## Read and reproduce the research
 
+- **From a scientific question** · Start with [what the models establish](audit/README.md). The [module ledger](audit/modules.tsv) and [programme crosswalk](audit/programme.tsv) show where to inspect the calculations, tests and open questions.
+
 - **From a paper result** · Use the [section guide](../paper/README.md) and [exhibit instructions](../paper/exhibits/README.md) to reconstruct a table or plot from the published records. [Reproduction](REPRODUCE.md) covers new runs, installed tests and proof builds.
 - **From an equation** · Read the [specification](specification/README.md), follow the [proof map](specification/proof-map.md) and check the assumptions in the [claim register](../verification/dev62/CLAIMS.md). Each guarantee has a particular target and domain.
 - **From an application** · Review [scientific validation](SCIENTIFIC_VALIDATION.md), the [security profile](SECURITY_PROFILE.md) and the [original requirements](../verification/dev62/REQUIREMENTS.md). Successful synthetic tests leave questions about field performance open.
@@ -37,12 +39,12 @@ A count, a set of positions and a reading from an instrument can come from the s
 
 ## Which source am I running?
 
-DEV62 documents the DEV61 research runtime. The [build backend](../verification/dev61/ffbbp_backend.py) assembles the checked edition in a temporary directory. Installing directly from `runtime/source/` selects an earlier package. Run this outside the checkout in the activated environment.
+The default installation includes the [mathematical corrections](../verification/maintenance/README.md) to the paper baseline. The [build backend](../verification/maintenance/ffbbp_maintenance.py) assembles the checked edition in a temporary directory. Installing directly from `runtime/source/` selects an earlier package. Run this outside the checkout in the activated environment.
 
 ```bash
 python -I -B -c "from importlib.metadata import version; import ffbbp; print(version('ffbbp-runtime')); print(ffbbp.__file__)"
 ```
 
-Expect `2.0.0.post2.dev61+build20261215` and a path inside the installed environment. See the [source manifest](../verification/dev61/source.json) and [release review](../release/README.md).
+Expect `2.0.0.post2.dev61+build20261215.1` and a path inside the installed environment. See the [source manifest](../verification/maintenance/source.json) and [release review](../release/README.md).
 
 [Research history](history/README.md) · [Changelog](../CHANGELOG.md) · [Back to the project](../README.md)

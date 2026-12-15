@@ -1,0 +1,47 @@
+--- a/ffbbp_research_reference/n29_independent_variable_oracle.py
++++ b/ffbbp_research_reference/n29_independent_variable_oracle.py
+@@ -131,9 +131,33 @@
+     return evidence,joint,O
+
+
++def _check_numeric_report(report, joint):
++    """Check all coordinates before maxima and NumPy array arithmetic."""
++    def scalar(x):
++        return (type(x) in (int, float) or isinstance(x, np.floating)) and math.isfinite(x)
++
++    def vector(v):
++        return type(v) is list and len(v) == 2 and all(scalar(x) for x in v)
++
++    if not scalar(report['evidence_density']) or report['evidence_density'] <= 0:
++        raise ValueError('nonpositive or unresolved evidence')
++    if joint is not None:
++        if any(not scalar(p) or p <= 0 for p in joint.values()):
++            raise ValueError('invalid joint coordinate')
++        if abs(math.fsum(joint.values()) - 1) > 2e-11:
++            raise ValueError('unnormalized joint')
++    if any(not scalar(p) for p in report['marginals'].values()):
++        raise ValueError('invalid marginal probability')
++    covariance = report['operator_covariance']
++    if not (vector(report['operator_mean']) and type(covariance) is list
++            and len(covariance) == 2 and all(vector(row) for row in covariance)):
++        raise ValueError('expected a finite two-vector and a finite 2x2 covariance')
++
++
+ def review(case,report,source_joint=None):
+     if not __debug__:
+         raise ValueError("oracle verification requires assertions enabled")
++    _check_numeric_report(report, source_joint)
+     evidence,ref,operator=exhaustive(case)
+     if not math.isclose(evidence, report["evidence_density"], rel_tol=1e-12, abs_tol=0.):
+         raise ValueError("N29 relative evidence mismatch")
+--- a/ffbbp/n30_durable_replay.py
++++ b/ffbbp/n30_durable_replay.py
+@@ -19,7 +19,7 @@
+ SCHEMA = 'FFBBP_N30_REVISION_JOURNAL_V1'
+ SOURCE_ROLE = 'PRIVATE_SYNTHETIC_TWO_EPOCH_REFERENCE_ONLY'
+ N29_MODULE_SHA = '16a4d8e41d8fe4b553a70547217a80edc1e8c14aec2a901998168ec9ee7f04c4'
+-N29_ORACLE_SHA = '3649fb4a78c57967ee5134363aaf82c30ee8a55f066225ccd1fc74a893267b42'
++N29_ORACLE_SHA = 'b6087b7e1e094c2be8d700375d38cf7e9e48db852ac9000a8737de0a252686c3'
+ HEAD_PREFIX = 'N30_GENESIS:'
+ EVENT_PREFIX = 'N30_EVENT:'
+ ID_PATTERN = re.compile(r'^[A-Za-z0-9_-]{3,72}$')

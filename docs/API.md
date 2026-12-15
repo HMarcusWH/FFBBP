@@ -16,7 +16,7 @@ To reproduce the quickstart in Python, use the [finite group filter](#finite-gro
 | Reserve a local computation | [`ffbbp.work_control`](../runtime/source/ffbbp/work_control.py) | A resource reservation and a settlement record |
 | Exercise the separate local service | [`ffbbp.api`](../runtime/source/ffbbp/api.py) and [operations guide](SECURITY_PROFILE.md) | Health and signed local analysis receipts. The HTTP result is an aggregate view. |
 
-The examples use the **installed** versions of these modules. The [assembler](../verification/dev61/edition.py) applies edits to inherited source files during the build.
+The examples use the **installed** versions of these modules. The [assembler](../verification/maintenance/ffbbp_maintenance.py) applies the [maintenance corrections](../verification/maintenance/README.md) to a temporary copy of the DEV61 research runtime.
 
 ## Finite group filter
 
@@ -94,7 +94,7 @@ with TemporaryDirectory() as work:
         print(summary["origin_histories"], summary["nominal_joint_tv"])
 ```
 
-The first line reports 10,000 original path entries and 26,800 revised entries. The second reports three origin histories and a nominal total variation distance of approximately 0.251157, printed as a fraction.
+The first line reports 10,000 original path entries and 26,800 revised entries. The second reports three origin histories and a nominal total variation distance of approximately 0.251168, printed as a fraction. The [paper baseline](../verification/maintenance/README.md) gives 0.251157 at this seed. Correcting the Gaussian generator covariance changed the simulated operator reading. The [example test](examples/verify.py) independently sums all 26,800 path masses by origin to verify the loss.
 
 Changing the first H observation from a scheduled missing report to a single mark affects physical epoch 0 at time 100. Both epochs, including time 101, are recomputed. The new journal generation is 1. The source revision and posterior commit are separate transactions. A successful correction alone leaves no current committed result.
 

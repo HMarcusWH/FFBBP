@@ -167,12 +167,12 @@
   "parent_commit": "475a120e0609b611e92270bda625ea375f036099",
   "parent_source_sha256": "c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963",
   "preparation": {
-    "pyproject.toml": "16c3b81203901885093e73949f42ba7982393a9ef32c19c949b7f7a2b88de9ab",
     "verification/dev60/distribution/source.json": "444076702e284950987a947ce1ddca9cb741e4868408ae11a281337cf864e7ce",
     "verification/dev61/closing.py": "827fe071d281aad1f1d9dbf90bac2f5fd6aebb61cce55f4ffa9656277c96d2dc",
-    "verification/dev61/edition.py": "d34e2f40e4a834916a0d9949009eb4c5209350b7f32f1f825bf9d91b3645194d",
+    "verification/dev61/edition.py": "c136c0523006d3608300c50f79c5c8c4b54ca9d1ac98eabb69facca0814af3e2",
     "verification/dev61/ffbbp_backend.py": "492609aa2b8dd7c1fd542a2a1b9da0119628ce566009a1b71cd8e64ff1af1b13",
     "verification/dev61/native/admission.py": "896d02dfec266a00a76492bf9142b25d8d7fff18a5f243c42d8f53d88c5909ca",
+    "verification/dev61/pyproject.toml": "509f9b60420f107384d2cf22a21f418b4e50995c8b02994ab6725b9160fb89c9",
     "verification/dev61/tails.py": "ef3a34fcc102fb06b7c53909bc3251118b440deba16a94c802076dafb18cdba2"
   },
   "release_authorized": false,
