@@ -1,0 +1,21 @@
+{
+  "assumed_calibrated_tv": "13/50",
+  "confounded_excess_brier": "196406866642502740053301624296064935597984937693/11704337996325090618863366555294942199124542151875",
+  "confounded_tv": "0",
+  "passive_tv": "0",
+  "r33_mass_sha256": "3f6e5757991df32e9903d805bcc789297d8aaa68033120cb951f1411f1b11de2",
+  "r34_mass_entries": 6912,
+  "r34_mass_sha256": "7a8fb1902f15fca1a4707af63ec708e57a7a686bd0c394b80e168e59c6b38820",
+  "r82": {
+    "both_high_counts_zero": "31218542929/154618822656",
+    "full_both_empty": "12042433/150994944",
+    "full_outcomes": 225,
+    "high_only_outcomes": 25,
+    "state_1_after_initial_empty": "27/713",
+    "state_1_after_initial_unavailable": "1/2"
+  },
+  "scientific_acceptance": false,
+  "scope": "synthetic development only",
+  "small_shift_tv": "1/2000",
+  "small_shift_two_draw_tv": "71704979/80000000000"
+}
