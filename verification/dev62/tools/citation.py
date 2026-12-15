@@ -23,6 +23,13 @@ def validate(schema_path):
         raise ValueError('Citation and research edition differ')
     if not version['release_authorized'] and 'date-released' in record:
         raise ValueError('Candidate has no release date')
+    paper, = record['references']
+    guide = (ROOT / 'paper/README.md').read_text(encoding='utf-8')
+    if (paper['type'] != 'generic' or paper['authors'] != record['authors']
+            or paper['year'] != 2026 or paper['version'] != 'DEV62'
+            or not guide.startswith('# ' + paper['title'] + '\n')
+            or 'paper/FFBBP_2_0_MASTER_PAPER.pdf' not in paper['notes']):
+        raise ValueError('Preprint record and paper companion differ')
     print('Validated CFF 1.2.0 and research edition', record['version'])
 
 

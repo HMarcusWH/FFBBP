@@ -17,9 +17,9 @@
       "remaining": "Retain the distinction between project results and third-party Lean, Lake, Mathlib and tool sources. Review each shipped asset separately."
     },
     "paper": {
-      "selection": "Excluded",
+      "selection": "Preprint available separately in the repository. Excluded from the software bundle.",
       "decision": "SEPARATE_REVIEW",
-      "remaining": "Obtain manuscript, figure and bibliography permissions and an explicit publication decision."
+      "remaining": "Review reuse and distribution terms separately. The editable manuscript and review materials remain outside this bundle."
     },
     "synthetic_data": {
       "selection": "Bundled frozen synthetic fixtures including the B16 archive",

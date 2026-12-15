@@ -19,6 +19,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[3]
 BASE = "b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433"
 REGISTER = "verification/dev62/inventory.tsv"
+PAPER = "paper/FFBBP_2_0_MASTER_PAPER.pdf"
+PAPER_SHA256 = "208074106b47ee1c05921b82d656087c52223195b5529eb1145e96632279d681"
 REWRITE = {"README.md", "RESEARCH_STATUS.md"}
 ADDITIONS = {"CHANGELOG.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md",
              ".github/workflows/publication.yml"}
@@ -255,6 +257,13 @@ RESTRICTED = re.compile(
 )
 
 
+def reviewed_pdf(name, data):
+    """The reviewed preprint is the sole binary addition in the publication tree."""
+    require(name == PAPER, "Unexpected manuscript path")
+    require(data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF"), "Malformed paper")
+    require(hashlib.sha256(data).hexdigest() == PAPER_SHA256, "Paper differs from reviewed bytes")
+
+
 def public_text(name, data):
     require(PurePosixPath(name).suffix in TEXT, "Unreviewed public file type")
     require(re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*", name), "Unexpected filename")
@@ -288,7 +297,7 @@ def changes(original, files, followup):
 
 def check(original, files, followup, working):
     selected = changes(original, files, followup)
-    required = REWRITE | ADDITIONS | {REGISTER, "docs/README.md", "docs/history/README.md",
+    required = REWRITE | ADDITIONS | {PAPER, REGISTER, "docs/README.md", "docs/history/README.md",
                                    "verification/dev62/README.md", "release/README.md", "paper/README.md"}
     require(required <= selected, f"Missing publication paths: {sorted(required - selected)}")
     if not followup:
@@ -309,7 +318,11 @@ def check(original, files, followup, working):
     errors = []
     for name in sorted(selected):
         try:
-            public_text(name, data[name])
+            if name == PAPER:
+                require(files[name][0] == "100644", "Paper must be a regular, non-executable file")
+                reviewed_pdf(name, data[name])
+            else:
+                public_text(name, data[name])
         except ValueError as exc:
             errors.append(f"{name}: {exc}")
     for name in sorted(md):

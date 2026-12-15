@@ -1,35 +1,67 @@
-# Reproduce the research behind FFBBP
+# FFBBP: A Composite Bayesian Runtime for Latent-Field Inference Under Uncertain Association, Adversarial Deception, and Privacy Constraints
 
-Start with the [mathematical specification](../docs/specification/README.md). It fixes the target distribution, observation measures, numerical conventions and domain of each bound. The [claim register](../verification/dev62/CLAIMS.md) assigns a stable identifier and a limitation to each result. A reader can inspect those claims and repeat the public experiments without a manuscript or third-party observations.
+Marcus Hermansson · Research preprint · DEV62 · 15 December 2026 · 47 pages
 
-## From a question to a calculation
+[Read the paper](FFBBP_2_0_MASTER_PAPER.pdf) · [Download the PDF](FFBBP_2_0_MASTER_PAPER.pdf?raw=1) · [Find a section in the code](SECTIONS.md) · [Rebuild the exhibits](exhibits/README.md) · [Citation](#citation)
 
-| Question | Definitions | Evidence |
-| --- | --- | --- |
-| Which hidden histories can the measurements distinguish? | [Joint law and observation process](../docs/specification/model.md), [interpretation](../docs/specification/interpretation.md) | [Foundations](../mathematics/FOUNDATIONS.md) and [executable examples](../docs/specification/check.py) |
-| What changes after a correction? | [Filtering and smoothing](../docs/specification/inference.md) | [Posterior replay](../verification/dev61/tests/test_posterior.py) |
-| When do intervals enclose a probability? | [Evidence floors and bounds](../docs/specification/bounds.md) | [Count regression](../verification/dev61/tests/test_tails.py), [association tests](../verification/dev61/tests/test_bounds.py) |
-| Which formal results carry over to the software? | [Proof correspondence](../docs/specification/proof-map.md) | [Rational examples](../verification/DEV59_CORRESPONDENCE.md), [joint calculation](../verification/DEV60_JOINT.md) |
-| How does solver work affect the answer? | [Experimental protocol](../verification/diagnostics/dev59_benchmark_protocol.json) | [Recorded trials, including timeouts](../verification/dev62/results/trials.csv) and [timing comparisons](../verification/dev62/results/README.md) |
+Can two trackers agree on every position distribution and still disagree about the trajectory? Yes. Imagine that an object is equally likely to be on the left or the right at both observations. In one model it always stays where it started. In another it always switches sides. The snapshots agree, yet the models give opposite answers to the question of whether the object moved.
 
-## Numerical exhibits
+FFBBP keeps the observation times, possible origins of each report and physical states together in a history. The paper asks how much the answer can change when a computation keeps only some histories.
 
-The table identifiers below distinguish historical observations from later comparisons. The [DEV59 input register](../verification/DEV60_PUBLICATION_INPUTS.md) records the first ten groups. F1 uses two views of the same trace. T6 and T7 each use two tables.
+## Choose a reading path
 
-| Exhibits | Inputs and calculation |
-| --- | --- |
-| T1–T2 | [Formal inventory](../verification/evidence/DEV59_MATHEMATICS.json) and [correspondence](../verification/evidence/DEV59_CORRESPONDENCE.json). Count native constants separately from theorems. |
-| T3–T4, F1–F2 | [Numerical receipt](../verification/evidence/DEV59_NUMERICAL.json). Keep exact rational endpoints, round displayed lower bounds down and upper bounds up. Retain all five exhausted numerical budgets. |
-| T5–T7, F3–F4 | [Benchmark](../verification/evidence/DEV59_BENCHMARK.json). Separate cache reuse, particle comparisons and allocation. Keep unscored failures in the trial denominators. |
-| T8 | [Python 3.12](../verification/evidence/DEV59_PORTABILITY.json) and [3.13](../verification/evidence/DEV59_PORTABILITY_PY313.json). Report the tested hosts and algorithms. |
-| T9–T10 | [Historical regression](../verification/evidence/DEV59_REGRESSION.json), [campaigns](../verification/evidence/DEV59_CAMPAIGNS.json) and [distribution](../verification/evidence/DEV59_DISTRIBUTION.json). Preserve original-source counts. |
-| T11 | [DEV60](../verification/dev60/performance/DEV60_PERFORMANCE.json) and [DEV62](../verification/dev62/results/DEV62_REPETITION.json). For each resource limit compute successful-route medians and maxima in milliseconds and strict cached wins on complete pairs. |
-| T12 | [DEV61 grouped census](../verification/dev62/results/DEV61_CENSUS.json). Count each identity in one selected evidence group. Preserve the overlapping subsets separately. |
+| I want to understand… | Start in the paper | Follow the calculation |
+|---|---|---|
+| Which explanations compete for a report | §§3–9 on clocks, groups, counts and fields | [Joint law and observation measures](../docs/specification/model.md) |
+| What the algorithms compute | §§10–16 on filtering, proposals, corrections and identifiability | [Inference and replay](../docs/specification/inference.md) · [What observations can distinguish](../docs/specification/interpretation.md) |
+| When a bound applies | §§17–23 on contraction, truncation and polynomial cells | [Error bounds](../docs/specification/bounds.md) · [Counterexamples](../docs/specification/check.py) |
+| Which results have formal support | §24 and Tables T1–T2 | [Proof map](../docs/specification/proof-map.md) · [Correspondence checks](../verification/DEV59_CORRESPONDENCE.md) |
+| What was measured | §§25–28 and Tables T3–T11 | [Reconstruct a number](exhibits/README.md#read-one-result-from-start-to-finish) · [Timing trials](../verification/dev62/results/README.md) |
+| What remains open | §§29–31 and Table T12 | [Reproduction guide](../docs/REPRODUCE.md) · [Scientific assessment](../RESEARCH_STATUS.md) |
 
-The [results generator](../verification/dev62/tools/results.py) reconstructs the new comparisons and programme status. The [earlier numerical](../verification/DEV59_NUMERICAL.md) and [benchmark](../verification/DEV59_PERFORMANCE.md) procedures explain the original experiments. The [reproduction guide](../docs/REPRODUCE.md) lists the supported environments.
+## Check a result
 
-## Interpretation and citation
+From the checkout root, check all 14 tables and five figure datasets with the Python standard library. The [exhibit guide](exhibits/README.md) shows how to export the data and draw the figures.
 
-An interval for a finite cell law does not establish accuracy on an arbitrary continuous space. Good synthetic agreement cannot replace externally administered studies. The [assessment](../RESEARCH_STATUS.md) lists unresolved requirements and [validation guide](../docs/SCIENTIFIC_VALIDATION.md) identifies missing evidence.
+```bash
+python -I -B paper/exhibits/reproduce.py --check
+```
 
-Cite the software using [CITATION.cff](../CITATION.cff) and include the revision and selected profile. The unpublished manuscript, its LaTeX source and nonpublic supporting records remain outside this tree under the [publication policy](../governance/PUBLICATION_SCOPE.md). No paper DOI or publication date has been assigned here.
+With the [runtime installed](../docs/INSTALL.md), run the [exact arithmetic examples](examples.py).
+
+```bash
+python -I -B paper/examples.py
+```
+
+**Section 22.** Multiplying a likelihood by three leaves the posterior expectation at 5. The evidence changes from 1 to 3. This is why the calculation must restore the likelihood scale when it reports evidence.
+
+**Section 26.** In three epochs the example generates 107 histories with positive mass. The evidence is 1540033/388800000. The probability of the early clock changes from 1/3 to 355646/1540033. The last column measures total variation from the full distribution over histories.
+
+| Origin limit | Path limit | Histories kept | Total variation |
+|---:|---:|---:|---:|
+| 1 | 1,024 | 16 | 4540805/13860297 ≈ 0.327612 |
+| 2 | 1,024 | 51 | 579955/4620099 ≈ 0.125529 |
+| 16 | 5 | 5 | 503233/1540033 ≈ 0.326768 |
+| 16 | 1,024 | 107 | 0 |
+
+A large path budget cannot recover an origin discarded earlier. Compare the first and last rows at the same path limit. See [B4](../docs/specification/bounds.md#b4) for the observation convention and the conditions for this comparison.
+
+## Read the test counts
+
+Section 30 uses three views of the same 8,028 historical identities.
+
+- The staged DEV61 run recorded 7,357 passes.
+- The [public PR 66 run](https://github.com/HMarcusWH/FFBBP/actions/runs/49549991746) recorded 7,419 passes, 231 failures, 191 errors, 12 skips and 26 unobserved identities. A further 149 needed separate inputs. The [saved counts](source-sweep.json) include the revision and artifact digest.
+- Table T12 combines evidence across runs. Its [ledger](../verification/dev62/results/DEV61_CENSUS.json) assigns 7,807 identities to direct or restored evidence, 217 to separate verification and four to historical comparisons.
+
+The runs used different inputs. No single run passed all 8,028. The [74 independent decisions](../verification/dev62/REQUIREMENTS.md) remain open, including evaluation on external data. The [claim register](../verification/dev62/CLAIMS.md) gives the scope and limits of each result.
+
+## Citation
+
+Hermansson, Marcus (2026). *FFBBP: A Composite Bayesian Runtime for Latent-Field Inference Under Uncertain Association, Adversarial Deception, and Privacy Constraints*. DEV62 research preprint, 15 December. [PDF](FFBBP_2_0_MASTER_PAPER.pdf)
+
+For the software, use [CITATION.cff](../CITATION.cff) and include the revision and installed version. The paper identifies the [code examined](https://github.com/HMarcusWH/FFBBP/tree/f87088bec6d39afe57a0b2b2b40a69ec09126e72) and the [reproduction scripts](https://github.com/HMarcusWH/FFBBP/tree/e388ee558984774a24fe12af4bfc197b81b9d215/paper) separately. The preprint has no assigned DOI. See the [publication scope](../governance/PUBLICATION_SCOPE.md) for reuse considerations.
+
+PDF SHA-256 `208074106b47ee1c05921b82d656087c52223195b5529eb1145e96632279d681`
+
+[Back to the project](../README.md) · [Documentation](../docs/README.md)
