@@ -1,0 +1,167 @@
+{
+  "B16_members_checked": true,
+  "C2_frozen_anchors_checked": true,
+  "R92_profiles": 6,
+  "R93_policy_checked": true,
+  "adapter_contracts": 5,
+  "arithmetic_profile": {
+    "float64": {
+      "exp": "AVX2",
+      "log": "AVX2"
+    },
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "numpy_blas": {
+      "core": "Haswell",
+      "observed": true
+    },
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "scipy_blas": {
+      "core": "Haswell",
+      "observed": true
+    },
+    "selectors": {
+      "MKL_CBWR": null,
+      "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR",
+      "OPENBLAS_CORETYPE": "Haswell"
+    }
+  },
+  "build_tools": {
+    "packaging": "26.4",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "checkpoint_parity": true,
+  "continuous": "APPROXIMATE_DIAGNOSTIC",
+  "epoch": "FINITE_JOINT_ENUMERATION_BINARY64",
+  "finite": "ENUMERATED_FINITE_BINARY64",
+  "full_release_authorized": false,
+  "hypotheses_checked": true,
+  "journal_states": 6,
+  "lazy_numerical_imports": true,
+  "python": "3.12.16",
+  "runtime_dependencies": {
+    "annotated-doc": {
+      "staged_sha256": "3dd0d76a96b53b8735a679afcdce7459d8799a78aaae7d146708f0b535ce935a",
+      "version": "0.0.5"
+    },
+    "annotated-types": {
+      "staged_sha256": "ea3383b2ddbe7356af4c128f86cf9dfbc999ddb11b7b41c0b09a57c5e9cf4f57",
+      "version": "0.8.0"
+    },
+    "anyio": {
+      "staged_sha256": "dff3a501643d69c0941671a0b1e7edd53bd4ad666dd8fe14f8aa6158698e0eec",
+      "version": "4.14.2"
+    },
+    "attrs": {
+      "staged_sha256": "5d5bbd663d0fddbf398f8d494c826df76fd35996293d1ddfa404f754b5b90259",
+      "version": "26.1.0"
+    },
+    "cffi": {
+      "staged_sha256": "9157a4155cb9c4fca942eacdfed2a7d361f068c7458eecee93811939ef2fb01e",
+      "version": "2.1.1"
+    },
+    "click": {
+      "staged_sha256": "49989ed5f23fe30efddca95222e12310b3b604f7f64af57357df1d46ecfe3193",
+      "version": "8.4.2"
+    },
+    "cryptography": {
+      "staged_sha256": "0bd8c16c4aedf32f5153b76b3b05b6392fd3f7603022fa1d1dbd5498651400e5",
+      "version": "50.0.0"
+    },
+    "fastapi": {
+      "staged_sha256": "87c57339fab35e35fa69060019b59540fa1eb2a8b9ce4e50bb19be24ca075837",
+      "version": "0.141.1"
+    },
+    "h11": {
+      "staged_sha256": "759b1bbeeb447c8d2a596dbcb196f9cc8a467235daa0d1bd1091eb602a90f6fe",
+      "version": "0.16.0"
+    },
+    "idna": {
+      "staged_sha256": "9433f3fbb873fac4abf4e3d3b05e2a7602bada8d6119348a4034bfcd55601687",
+      "version": "3.18"
+    },
+    "jsonschema": {
+      "staged_sha256": "db5a9b317f4a917b9bd5fbe48f3a8522b2f012c3075ba35b543a780c058579a9",
+      "version": "4.26.0"
+    },
+    "jsonschema-specifications": {
+      "staged_sha256": "53bffed602648022cb6766f088fdc93dca17dbfe2142b4f29c47f60e1160b665",
+      "version": "2025.9.1"
+    },
+    "mpmath": {
+      "staged_sha256": "0610a060b7f6e58f6b300565365881647e5b6422dc296ec953c6ded21be3d3de",
+      "version": "1.3.0"
+    },
+    "numpy": {
+      "staged_sha256": "ba83c150451a216ae315ca353bb162721d0f5e7c84b1ea3d59a65f2e5653a235",
+      "version": "2.3.5"
+    },
+    "pillow": {
+      "staged_sha256": "f0602b349b269bef9333d473d3c9529d9dfa9d69bc0471201781b9905bcffb86",
+      "version": "13.0.0"
+    },
+    "psutil": {
+      "staged_sha256": "7daeebe463f4d0c1e1cfa7a17bd322d891cc5dd13cfec0aebcdf71029e69cc6d",
+      "version": "7.2.2"
+    },
+    "pycparser": {
+      "staged_sha256": "e8417d3a34e690bdde2807235317a24524766eaeb04919e332e5120b87320eac",
+      "version": "3.0"
+    },
+    "pydantic": {
+      "staged_sha256": "d0c6dc4e3f0b5e44b7027e2a5ee68b1756f35b26c37106315f8f294c250f719a",
+      "version": "2.13.4"
+    },
+    "pydantic-core": {
+      "staged_sha256": "68a3a52c9139d42a169af781e5a113537136f4c9a7dd28792ae39d8d14e7ce03",
+      "version": "2.46.4"
+    },
+    "pyyaml": {
+      "staged_sha256": "0e68fb60b3d23bd0dd48c5710b37634229bdd9566e8c29c192875927cddef77e",
+      "version": "6.0.3"
+    },
+    "referencing": {
+      "staged_sha256": "2cf903303589d4333bf3a16d0b6dd5c975f602a7968d145be1b143acf443fc3d",
+      "version": "0.37.0"
+    },
+    "rpds-py": {
+      "staged_sha256": "8b3f77e46cb6dd3a473cdda0cb73021c4099a01fef24bb46925dd0c4465f8b98",
+      "version": "2026.6.3"
+    },
+    "scipy": {
+      "staged_sha256": "d09ef7805347c8a77d778b2873cb0b5ead8fde5ab6323fdd6005fc8dc65b4ab5",
+      "version": "1.17.0"
+    },
+    "starlette": {
+      "staged_sha256": "0fcdfd4d56b02c2eb0a267e7e7d5a20bce0ce0ecfaf30d5c84df36e0e066fc4a",
+      "version": "1.6.0"
+    },
+    "sympy": {
+      "staged_sha256": "ed933975e4bc2f03ab86b03764a8025bd21cbf8ebb745d70705790a3d8b50c46",
+      "version": "1.14.0"
+    },
+    "typing-extensions": {
+      "staged_sha256": "731452ae827eb3984fe3d85772a705d6b44fa8f7e7446dcc5eb307ec1f21713c",
+      "version": "4.16.0"
+    },
+    "typing-inspection": {
+      "staged_sha256": "18a9b7d8023f26655e7ad4c5ab8c98591598d55c1e140c80a10ad83a0892f685",
+      "version": "0.4.3"
+    },
+    "uvicorn": {
+      "staged_sha256": "571de015db55d5b64ca26b60007a768e0e3e80f2305862f1ee4cfe16a2f9a592",
+      "version": "0.52.1"
+    }
+  },
+  "synthetic_dynamic_smoke": true,
+  "version": "2.0.0.post2.dev60+build20261215.2",
+  "wheel": "ffbbp_runtime-2.0.0.post2.dev60+build20261215.2-py3-none-any.whl",
+  "wheel_sha256": "7f6e53043b0dcdaa9174928a7baf652a8d8f01381dd57b836f2d1e10ad51e7e2"
+}

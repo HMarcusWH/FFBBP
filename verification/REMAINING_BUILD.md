@@ -1,5 +1,9 @@
 # Remaining build roadmap
 
+## DEV60 engineering scope
+
+Start with the [consolidated record](DEV60_INTEGRATION.md) and [successor matrix](dev60/programme.json). Check B001 provenance and rights before decisions on B002 data and weights or B003 native environments. The 39 owner comparisons remain distinct from the numerical and installation tests. B053–B057 require independent study and calibration evidence. Full native pipelines, broader model bounds and source-specific replay still need work.
+
 ## DEV59 implementation and DEV60 inputs
 
 The [fourteen-package DEV59 plan](DEV59_PLAN.md) is implemented as an integrated candidate. Use its [verification record](DEV59_VERIFICATION.md) for completed and pending executions, [candidate edition](DEV59_EDITION.md) for the finite theorem inventory, and [current programme assessment](DEV59_PROGRAMME.md) for all 74 original exit criteria. Historical results below remain dated records.

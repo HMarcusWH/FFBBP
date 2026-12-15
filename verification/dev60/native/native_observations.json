@@ -1,0 +1,140 @@
+{
+  "archive_census": 12,
+  "cases": {
+    "empty": {
+      "detections_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frames": 4,
+      "tracks_per_frame": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expired": {
+      "detections_sha256": "ca1b7459e026d75adf84696b4e79bc1ae1d4f049dc9a44a11ca2b82b5a129eb3",
+      "frames": 7,
+      "tracks_per_frame": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "irregular_observations": {
+      "detections_sha256": "4ae2d8c5933e1c1ccea275223cbe01af903b6d1bc32e85b527477b3d83603b49",
+      "frames": 7,
+      "tracks_per_frame": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    "occlusion": {
+      "detections_sha256": "41743fba3ac071efd4190a09b227ac2dd23b1ea09dfb6edbaa841618f35c5a4c",
+      "frames": 6,
+      "tracks_per_frame": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "threshold": {
+      "detections_sha256": "03b3da1ad40360128c6c63516f40aa0ec6e1cee86237af2c0a200d04ead28d24",
+      "frames": 5,
+      "tracks_per_frame": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "two_boxes": {
+      "detections_sha256": "51f562620766e127f892e2723b479d038f064ab591bbd0234f253b42b6fe0044",
+      "frames": 4,
+      "tracks_per_frame": [
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "component_functions_only": {
+    "BoT-SORT-main.zip": "tracker/kalman_filter.py",
+    "fast-reid-master.zip": "fastreid/evaluation/rank.py",
+    "mmdetection-main.zip": "mmdet/evaluation/functional/bbox_overlaps.py",
+    "mmpose-main.zip": "mmpose/structures/keypoint/transforms.py"
+  },
+  "direct_wrapped_equal": true,
+  "environments": [
+    [
+      "3.12.16",
+      "Linux",
+      "x86_64",
+      "2.3.5",
+      "1.17.0"
+    ],
+    [
+      "3.13.5",
+      "Linux",
+      "x86_64",
+      "2.2.4",
+      "1.15.3"
+    ]
+  ],
+  "independent_acceptance": false,
+  "native_portfolio_qualified": false,
+  "ocsort_config": {
+    "asso_func": "iou",
+    "delta_t": 3,
+    "det_thresh": 0.5,
+    "inertia": 0.2,
+    "iou_threshold": 0.3,
+    "max_age": 2,
+    "min_hits": 1,
+    "use_byte": false
+  },
+  "posterior_authority": false,
+  "release_authorized": false,
+  "schema": "DEV60_SYNTHETIC_NATIVE_V1",
+  "scientific_acceptance": false,
+  "source": {
+    "runtime/source/ffbbp/common.py": "41ab8395e307f9fc8516688d7aec99e1bf6408ba168b0f1656c43d08780988f3",
+    "runtime/source/ffbbp/u08_mot_data.py": "3ff68182399af7d26e88dbc5930fe235b3103fcc3a4f104d8e86ad876fceac82",
+    "runtime/source/ffbbp/u08_native_eval.py": "10b2305405ea9eae5e016a8fabdb2b91a1f7c40c42a83bc1ca39dc7036f23dfd",
+    "runtime/source/ffbbp_research_reference/u08_metric_oracle.py": "37b4f515c01794b18ebc0ef43bb7b1a2892f42d14f5106b6bc6435ccab402297",
+    "runtime/source/release/U08_TRACKEVAL_SOURCE_LOCK.json": "1ca53fdd390ff1657a71183915aa2ccf6ac7e88b80dfd8acb4d62871d037883e",
+    "runtime/source/scripts/u08_native_evaluator.py": "9afa7caf74b60829fd50d638d88d441b05814468ca675825b5c67cdb3c4e975f",
+    "verification/dev60/native/archive_pins.json": "b3b594eabd8c4c50dd24a95ff711441219fba2a6634806e7d0e7ac3b3c51e00c",
+    "verification/dev60/native/native_replay.py": "cd40570ce4e620b056438651e6e337cd58a79b18bfa996e43eaf26534e654a32",
+    "verification/dev60/native/ocsort_probe.py": "6050b5077bbfc2d004ed0417621eb0dcbebdb74736af6afd690898fc11cc800d"
+  },
+  "trace_sha256": "4abe84abd2cac5bab3a95edda87e648ebbb5bc65f3e2ec1ffef0c2b296efe7bf",
+  "trackeval": {
+    "bundle_sha256": "0b03593d406aa7ad2a9b116b4097ad7061eebbc909b8b7801e4de87510857eb2",
+    "metric_sha256": "dfcf24eefe14e03ef537e924fec37fa0b1da8876bc042d970fc0f8b8bef49cb8",
+    "native_archive_sha256": "5a089bf3638d1f3a7ae8383ccebf774146f7b1ceca1de989a97b55c76248eb5c",
+    "oracle_fields": [
+      "AssA",
+      "DetA",
+      "HOTA",
+      "IDF1",
+      "IDFN",
+      "IDFP",
+      "IDTP"
+    ],
+    "sequences": 6
+  }
+}

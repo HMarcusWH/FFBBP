@@ -2,6 +2,12 @@
 
 FFBBP is a research runtime for Bayesian inference over physical histories, group structure, shared fields, aggregate counts and observation operators. It combines executable synthetic reference models with a separate mathematical library studying identifiability and the limits of inference. Start with the [current architecture](docs/CURRENT_ARCHITECTURE.md), [mathematical foundations](mathematics/FOUNDATIONS.md) and [51 statement records](verification/register/BATCH12_46_STATEMENT_RECONCILIATION.json).
 
+## DEV60 engineering candidate
+
+Use the [second DEV60 build](verification/DEV60_INTEGRATION.md#checkpoint-accuracy) for H/G/C/O checkpoints. It refuses unresolved count tails and lost path mass before committing a result.
+
+[Review the integrated evidence](verification/DEV60_INTEGRATION.md) or [build the opt-in package](verification/dev60/distribution/README.md). DEV60 adds joint path and smoothing bounds, replayable H/G/C/O projections and exact polynomial moments. It recovers two synthetic H reference suites, checks a native OC-SORT comparator and prepares four independent studies. The [74-requirement matrix](verification/dev60/programme.json) keeps engineering observations separate from qualification. All independent decisions remain open.
+
 ## Research runtime and validation
 
 [DEV59](verification/DEV59_VERIFICATION.md) implements the [fourteen-package plan](verification/DEV59_PLAN.md): sharp finite contraction and likelihood-normalization proofs, arbitrary supported finite-history composition, adaptive polynomial integration, multi-epoch certificates, a bounded cache and adaptive budget allocation. Its [58-module mathematical candidate](verification/DEV59_EDITION.md), [numerical evidence](verification/DEV59_NUMERICAL.md), [resource comparisons](verification/DEV59_PERFORMANCE.md), [portability record](verification/DEV59_PORTABILITY.md) and fresh regression campaigns have separate checkers and scopes.

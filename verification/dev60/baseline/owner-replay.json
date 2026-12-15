@@ -1,0 +1,230 @@
+{
+  "common": {
+    "certificate_replay_differences_on_historical_owner": {
+      "beta_gamma_n17": {
+        "fields": [
+          ".binary64_runtime.python"
+        ],
+        "observed": "bd1b799d5e1b9ba3e3e284879fc3b5a2e76ce1140d5535ac482040568e2472b4",
+        "offset": 383,
+        "original": "ca5a3f2112486b97ef6cccb120470e809127b81508521f0cb0a68a65ba0cd1f4"
+      },
+      "population_n18": {
+        "fields": [
+          ".python_runtime"
+        ],
+        "observed": "b52afab70655a60bf8cf50cafc0c97f853654d891563fb3b988e58b88aea859e",
+        "offset": 3360,
+        "original": "a5714e9face8e2e5bc7ca6ad60d2cbe52f21cb6a6156b2694b0b4f6dc2f19efb"
+      },
+      "transition_n19": {
+        "fields": [
+          ".python_version"
+        ],
+        "observed": "b37195911df849be8a289ee0b79abeb51c4b326c3c8a5349169b48d226121f3e",
+        "offset": 28648,
+        "original": "480d7ea913bb98fee4eec339d8ea7a4a0652af6b4e938e5f1e4f1543a3cc91ec"
+      }
+    },
+    "dev59": {
+      "error": 27,
+      "failed": 8,
+      "passed": 140
+    },
+    "historical_owner_in_local_environment": {
+      "error": 1,
+      "failed": 3,
+      "passed": 171
+    },
+    "passed_with_common_refusal": 46,
+    "passed_with_common_refusal_id_set_sha256": "ae25365aaf5847beb1fc8ca995a6c3cb294983becf01cbd2b42996f34ede71b0"
+  },
+  "dev59_source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6",
+  "independent_acceptance": false,
+  "inputs_sha256": {
+    "calls.json": "c93ca7c3a545c9928370c728358df3264be985dfea55be7892c98f67fbc764fd",
+    "candidate_legacy.json": "2f41db02cac148f2329c643ce2956774e179b5bf98daf5cfbc569a02e5fa75e5",
+    "current_u01.xml": "2b54c416dfef4ab9c58a10bc5ff9c8cb302474d8e3abf7f9e5f556fb737c4ea3",
+    "numeric-origin/tests.xml": "e8434e7431a43595a132ea77f58b3a287cd740e7a2512da37bf504f4045f3961",
+    "owner_probe.json": "d9eca68916d3d2c6d6f04c74bb0b09f3d8b534b3530a3529d4cbc26bbb63285c",
+    "r93_legacy.json": "6babd78b63d8b6c3696893149e3b12b460d645cc131a59f2cdcc37700e853ebd",
+    "tests.xml": "71cc342560e63b47f6405755d25766cefe8551d1540a937c9df48bc499791d12",
+    "u01.xml": "6c76253008c214e366367decc5430cd3a69277c5ab70ed266b23fca312c096dc"
+  },
+  "legacy": {
+    "r93": {
+      "passed": 108,
+      "skipped": 1
+    },
+    "restored_dev59": {
+      "failed": 1,
+      "passed": 107,
+      "skipped": 1
+    }
+  },
+  "local_dependency_scope": [
+    {
+      "commit": "bfae4224fd554d3d7f2c277a4cc092b6ec6af3ae",
+      "generated": [
+        "_pytest/_version.py"
+      ],
+      "package": "pytest",
+      "packaging_metadata_installed": false,
+      "source_fallback": true,
+      "tag": "8.4.2"
+    },
+    {
+      "commit": "34793a6417e35e511d0c17ffdd8a02ade0f9568e",
+      "generated": [
+        "iniconfig/_version.py"
+      ],
+      "package": "iniconfig",
+      "packaging_metadata_installed": false,
+      "source_fallback": true,
+      "tag": "v2.1.0"
+    },
+    {
+      "commit": "fd08ab5f811a9b2fa9124ae8cbbd393221151e2c",
+      "generated": [
+        "pluggy/_version.py"
+      ],
+      "package": "pluggy",
+      "packaging_metadata_installed": false,
+      "source_fallback": true,
+      "tag": "1.6.0"
+    }
+  ],
+  "new_original_credit": 0,
+  "paired_transcripts": {
+    "matching_transcripts": {
+      "N15_rates": {
+        "rows": 320,
+        "sha256": "4fde935da019f035989eba348b3f03f2a7408e860520620133a41181fad0a837"
+      },
+      "N16_N17_quantile_logpdf": {
+        "rows": 20,
+        "sha256": "33cc8e90f5ac148a197b5c60b5f2b2b6cd593f580bfe35e7ef4dfd17908b4274"
+      },
+      "N17_poisson": {
+        "rows": 3,
+        "sha256": "75e7f46182f0fac9d6a27684bfeae89e4aaf511ea13cc78f3cbe4f3096950cee"
+      },
+      "N18_population": {
+        "rows": 23,
+        "sha256": "e88157dbe4d905e7c8361cdd2682f7824590325bb3543627d040e444a58f15c2"
+      },
+      "N19_groups": {
+        "rows": 89,
+        "sha256": "641b421ccd41b473a76362841ab10a41b8100cf810be70105c546a76724b41e6"
+      },
+      "N19_spatial": {
+        "rows": 5030,
+        "sha256": "2cc1abbf7a1bab1885426bb3442fbe9fa404c825d551d991a74555c47d0287c2"
+      },
+      "N20_C06": {
+        "rows": 12962,
+        "sha256": "fc706e1fa827848223c49241819c63e8d928f0bf53f74b36ca7388e283700ac4"
+      },
+      "N20_C08": {
+        "rows": 12962,
+        "sha256": "026441f6a7980c7e5f8a0df7d38b37d32ee2d6f9800008c65a69d997835a7975"
+      },
+      "N20_initial": {
+        "rows": 546,
+        "sha256": "1e5a09da051acb182e31c66aafca7b5a20a28910fd6f52b75b06d4fcfca6c1fc"
+      },
+      "N23_perturbed_singleton_worlds": {
+        "rows": 320,
+        "sha256": "37d39105ced425ba9f18db220343bbf0f9774f9b3ac6c3c91f50ee95418af781"
+      },
+      "first_worlds": {
+        "rows": 1058,
+        "sha256": "ff3c9aa2a3ad00b1de53c4b5ac4f38e0cbc92ee7812cdfe4dbed5ab5caf4adcd"
+      }
+    },
+    "profile": [
+      "3.12.16",
+      "2.3.5",
+      "1.17.0"
+    ]
+  },
+  "release_authorized": false,
+  "restored_replays": {
+    "restored": {
+      "identity_outcomes_equal_saved": true,
+      "legacy": {
+        "failed": 1,
+        "passed": 107,
+        "skipped": 1
+      },
+      "modules": 31,
+      "profile": {
+        "float64": {
+          "exp": "AVX512_SKX",
+          "log": "AVX512_SKX"
+        },
+        "interpreter": "cpython",
+        "libc": [
+          "glibc",
+          "2.41"
+        ],
+        "machine": "x86_64",
+        "numpy": "2.3.5",
+        "numpy_blas": "SkylakeX",
+        "python": "3.12.16",
+        "scipy": "1.17.0",
+        "scipy_blas": "SkylakeX"
+      },
+      "receipt_sha256": "21cbad3f82491d6139454e56bd43a98f69133927e81edc0b37bac6633dd4c94f",
+      "restored": {
+        "failed": 3,
+        "passed": 957,
+        "skipped": 10
+      },
+      "status": "FAIL"
+    },
+    "restored-haswell": {
+      "identity_outcomes_equal_saved": true,
+      "legacy": {
+        "failed": 1,
+        "passed": 107,
+        "skipped": 1
+      },
+      "modules": 31,
+      "profile": {
+        "float64": {
+          "exp": "AVX2",
+          "log": "AVX2"
+        },
+        "interpreter": "cpython",
+        "libc": [
+          "glibc",
+          "2.41"
+        ],
+        "machine": "x86_64",
+        "numpy": "2.3.5",
+        "numpy_blas": "Haswell",
+        "python": "3.12.16",
+        "scipy": "1.17.0",
+        "scipy_blas": "Haswell"
+      },
+      "receipt_sha256": "974de6bfe461185d45a8e05bbbbfbb5a4fe1efb3a510673be3fdc0b891607da8",
+      "restored": {
+        "failed": 3,
+        "passed": 957,
+        "skipped": 10
+      },
+      "status": "FAIL"
+    }
+  },
+  "schema": "FFBBP_DEV60_OWNER_OBSERVATIONS_V1",
+  "u01": {
+    "original": {
+      "passed": 26
+    },
+    "restored_dev59": {
+      "failed": 3,
+      "passed": 23
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "archives_sha256": {
+    "r6": "ef15278a8c3b4d48d69a6184c99418599973874f355fe6da6601d35adc0a1d29",
+    "r91r2": "ec5a62e931fdc1b2f79dba5198c0b890c9bfaa9dfb4a8bbe67556b94f769eeee",
+    "r92": "770128bef77aed2d03327ab1440a52bc89bd31c4ae218ea53ddbaa3462b3fc24",
+    "r93": "b13cbbd36873dfda149488932367238da12e65fed1b15662688d15a314a3aa2d",
+    "u01": "51b5db0d92ad75e42f092005cee8f3d74fede24e8df7d1c9ef0d2f22f66a8a92"
+  },
+  "b16_original_executable_included": false,
+  "b16_shared_members_equal": 47,
+  "backlog_removed_locators": {
+    "path": 7,
+    "url": 4
+  },
+  "only_absent_parent_path": "scripts/e7_e3g_d18_freeze_all.sh",
+  "original_comparisons_reclassified": 0,
+  "original_conflict_winner_preserved": true,
+  "product_additions_after_allowed_port": {
+    "delta_sha256": "582db425f2f1448c248fdb30d1d3d39174739d294d0356e309705c4a2b6cb80d",
+    "different": 3,
+    "matched": 59,
+    "missing": 0,
+    "paths": 62
+  },
+  "programme_acceptance_changed": false,
+  "r84": {
+    "delta_sha256": "f86e0e1c26bc719970cc43df37132cee785f2992f324109ee3186604849af706",
+    "different": 14,
+    "matched": 2709,
+    "missing": 1,
+    "paths": 2724
+  },
+  "r91_parent": {
+    "delta_sha256": "4621b4dc9330ad3d67ff69c55dd30553b4274958079960af922d4e3576909b28",
+    "different": 36,
+    "matched": 2874,
+    "missing": 1,
+    "paths": 2911
+  },
+  "r91_r2_map_sha256": "649b9a124c308f6045dee3eed0ab184a9a681fb5423b12d2399b2d4ac6178b54",
+  "r92_map_sha256": "34fc7cf99594ccca5a45d32f8ad51690d813d4db47f15f1292249bcaa2eb14b3",
+  "r93": {
+    "delta_sha256": "595739c5622003d49779fd0f285ac289c02e5296300821d9612230564d331282",
+    "different": 37,
+    "matched": 2880,
+    "missing": 1,
+    "paths": 2918
+  },
+  "r93_map_sha256": "003bfec5ce666f38cdf83fd4d9ef79ab015198248f677cbdf4112a628ed6a091",
+  "r93_recovered": {
+    "separate_parent": 16,
+    "unchanged_source": 2902,
+    "unresolved": 0
+  },
+  "register_and_guard_change_only_backlog_pin": true,
+  "restored_template_sha256": "76883e62b41a9d929ebef003ebc70ee88cec9f558c85aae661ba50bfddcd3d50",
+  "schema": "FFBBP_DEV60_OWNER_MAP_COMPARISON_V1",
+  "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6",
+  "supplement_count": 1264,
+  "u01_paths": 2792,
+  "u01_source_zip_sha256": "251bf22f2f61d7db8832fe1cb9a91d8f21ed12b5eb6ab1481c8bf90e391a2123",
+  "u01_test_sha256": "77c6f26bb36f4044864b7766ebef990ff232eddf7f78a6506d375fca9f6593ac"
+}

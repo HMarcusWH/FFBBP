@@ -1,0 +1,329 @@
+{
+  "artifacts": [
+    {
+      "bytes": 10084,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16826839850,
+      "name": "dev59-portability-ubuntu-24.04-py3.11",
+      "run": 49426224174,
+      "sha256": "6e723674991d0073f48ab8fa6afd76bbf869c66516b0d701c0f924ffd97c4478"
+    },
+    {
+      "bytes": 87740,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16827026941,
+      "name": "dev58-host-legacy",
+      "run": 49426224190,
+      "sha256": "fdd12eb88102c966b2459e5edd69a715948c080f7a639d0947057f9638f37d01"
+    },
+    {
+      "bytes": 4235094,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16827038593,
+      "name": "dev58-mathematics",
+      "run": 49426224145,
+      "sha256": "b0dd5a3d66e74d6e9ae95b7daaa1de4913e0bee6b8adc0a27c3c0b9b1c8868f1"
+    },
+    {
+      "bytes": 56041,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16827203422,
+      "name": "lean-bootstrap-evidence",
+      "run": 49426224145,
+      "sha256": "ebe42293f50e029de464e197def9273b729cccdb4a7a29e30987d2faa41f0ab9"
+    },
+    {
+      "bytes": 100758,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16827371083,
+      "name": "dev58-host-public",
+      "run": 49426224190,
+      "sha256": "7ac820bdc1d2a22ec68eed1c28dc674f1646775aeca313c4e7530a989932c5f4"
+    },
+    {
+      "bytes": 4575478,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16827507224,
+      "name": "dev59-mathematics",
+      "run": 49426224145,
+      "sha256": "e67d32c880b9dec6586b7ae129c6273da4864299717816053bd8b6d4727fa458"
+    },
+    {
+      "bytes": 25642,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16827658785,
+      "name": "dev54-native-backends",
+      "run": 49426224174,
+      "sha256": "f1ae4942afffdfa9883aa3590d7fbd7f0c936020932465a1014b42d897904bd3"
+    },
+    {
+      "bytes": 918,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16827746391,
+      "name": "dev58-host-reconciliation",
+      "run": 49426224190,
+      "sha256": "ebf978cbd35541968ac3b498563cb2d8aa36c87175bca5ed06d4a97fc0fa3f56"
+    },
+    {
+      "bytes": 10059,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16828514554,
+      "name": "dev59-portability-windows-2025-py3.11",
+      "run": 49426224174,
+      "sha256": "08d3ea101e77b35c8e93e45faf6b7d26bae2cda231f9a87fd4227b48e4e64647"
+    },
+    {
+      "bytes": 10085,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16828985524,
+      "name": "dev59-portability-windows-2025-py3.12",
+      "run": 49426224174,
+      "sha256": "c89a977e3a6e22faa14e3460f1a1d56188c1c44b755034ffeed28f2b95a15636"
+    },
+    {
+      "bytes": 2822,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16829024099,
+      "name": "dev54-runtime-integration",
+      "run": 49426224116,
+      "sha256": "57fcbe38cf50cb1b34891979b66ef283a5b3fc0ca4dd41408f551b31d4c3c3ba"
+    },
+    {
+      "bytes": 8422,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16829391252,
+      "name": "b",
+      "run": 49426224116,
+      "sha256": "9a9974a8bc38e0bfb68899e81b293ae805f45c5c0679f81fbfa09dba09bfd4cd"
+    },
+    {
+      "bytes": 8543,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16829482812,
+      "name": "c",
+      "run": 49426224116,
+      "sha256": "50fc90f53cb6efd9c89ce0e8ace530e63b45c211f5715fae7762e6e3288a1844"
+    },
+    {
+      "bytes": 11711229,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16829697538,
+      "name": "dev54-distribution",
+      "run": 49426224174,
+      "sha256": "8d284e47be8c1a42a577233c863f56caa510f974a8b305edd40eab1296552705"
+    },
+    {
+      "bytes": 9511,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16829879961,
+      "name": "a",
+      "run": 49426224116,
+      "sha256": "51f1ee3aae2e34da9ddfb80dd2905b1a7a8acae738f6537e4b1d4e620fa3f6b9"
+    },
+    {
+      "bytes": 266742,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16829976334,
+      "name": "mathematical-index-and-delta",
+      "run": 49426224145,
+      "sha256": "ff492bffbd569066dde9c0a6b8f16d98a51995bc33ef7f84018e08422162804c"
+    },
+    {
+      "bytes": 9920,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16830010685,
+      "name": "analytical-recheck",
+      "run": 49426224145,
+      "sha256": "9ca9d04f0dc59aa37033632ccee880d2fc58fcce3b47e75100a74c1924374036"
+    },
+    {
+      "bytes": 53946278,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16830459179,
+      "name": "public-mathematics-histories",
+      "run": 49436577056,
+      "sha256": "abd9c30ac0077acadfced784ed0f02b1c2984c5b77c3cc0bbccb1567e72bf9b2"
+    },
+    {
+      "bytes": 10061,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16830514413,
+      "name": "dev59-portability-windows-2025-py3.11",
+      "run": 49436578278,
+      "sha256": "ba16b6cedcdfc552fb2bcf63205cfef676a3975ff8206a084c1419badb996ae6"
+    },
+    {
+      "bytes": 56063,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16830534884,
+      "name": "lean-bootstrap-evidence",
+      "run": 49436577056,
+      "sha256": "164244888009c7dcfb42d57eda19cfe96b9f5da5f956281f36135f23caaec3e6"
+    },
+    {
+      "bytes": 67558,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16830569068,
+      "name": "original-mathematics-captures",
+      "run": 49436577056,
+      "sha256": "66243e91e7344181c2c10e5c28030e17d8ebd7994a071cea7093fefd94696068"
+    },
+    {
+      "bytes": 9920,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16830678435,
+      "name": "analytical-recheck",
+      "run": 49436577056,
+      "sha256": "e80d1efa81d87f04aae03dab9efb18bc93825a95fb46b0616b7de84477282f37"
+    },
+    {
+      "bytes": 4575478,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16831112596,
+      "name": "dev59-mathematics",
+      "run": 49436577056,
+      "sha256": "a20154c15103dd5b43000acc444ea4924e00a812e4b7fcd12bdb25610bcd1995"
+    },
+    {
+      "bytes": 25673,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16831147029,
+      "name": "dev54-native-backends",
+      "run": 49436578278,
+      "sha256": "825beb72b1bc4b10c825f05afdd74e6ed8e36507813ebfe266ad656a03d1cd48"
+    },
+    {
+      "bytes": 10083,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16831167062,
+      "name": "dev59-portability-windows-2025-py3.12",
+      "run": 49436578278,
+      "sha256": "0d3e552d6c31bb1e399dc798b3de1ecb228c08e04603db1e9d08cf8a0b06fa77"
+    },
+    {
+      "bytes": 1865812,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16831276142,
+      "name": "dev54-source-sweep",
+      "run": 49426224190,
+      "sha256": "32074733aae4c903ad56e0f388b5fca6c816c1599d897ed762929764aafeaecb"
+    },
+    {
+      "bytes": 266742,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16831991215,
+      "name": "mathematical-index-and-delta",
+      "run": 49436577056,
+      "sha256": "1efd143233f33386ec8aded42a9f3721bda2f4140b812952064039a9ee7768d2"
+    },
+    {
+      "bytes": 4235094,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16832056545,
+      "name": "dev58-mathematics",
+      "run": 49436577056,
+      "sha256": "eee4d56acf5789d0fc6fa92b1f1ca8eda429f5540568621fc9df8ea146499123"
+    },
+    {
+      "bytes": 876,
+      "head": "a4d74879e57edbc520d44f97030385e61daa489f",
+      "id": 16832315181,
+      "name": "dev59-reconciled",
+      "run": 49426224116,
+      "sha256": "3f6cdfb20d843dc9aac663c0e9aa3cc249d7b16d9b245552437da412c9fcd0fa"
+    },
+    {
+      "bytes": 11711241,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16832325896,
+      "name": "dev54-distribution",
+      "run": 49436578278,
+      "sha256": "2d486bd3062dff54e3cdb6ab4f114317749022f34f9dc787b7754bff52d63121"
+    },
+    {
+      "bytes": 10078,
+      "head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+      "id": 16832365377,
+      "name": "dev59-portability-ubuntu-24.04-py3.11",
+      "run": 49436578278,
+      "sha256": "65f33a7683ad2d3db1ee9a6e0c1cd7bbe822a9e5fe59965e7adbba3ed75821c5"
+    }
+  ],
+  "observations": {
+    "combined_v2_sha256": "026ae9e5ecddbd820430958261b9b2c0f7a0f772b885caa756f8a904328d81ac",
+    "passing_identity_sha256": {
+      "gp_profile": [
+        "142ffec0863bdfb4046a14625c9884870290692af027873878473916c062514e",
+        "1b13b545abbc81f10766411d51106bf0828f7f0095d2e970a496ef020e0a4654",
+        "2016fa3c58ddaa008da7b6f0089e52c154626a64d19210d319a0ec3746a84017",
+        "2029e06496a8ef27c002a765b1d31487843b9c4aa7e82da23eec6d028f246c33",
+        "329fd1fa5498f4ca4fa477fa460058cf909b381d581a509f41366fd8f7036986",
+        "340ebcab99c996157a08bb077a77f2d0a1b265ddad04e07bfa8e188bcef56f7a",
+        "3502c279961bf7cdb87849c3a622adca017efa9c2133c39cbc9d0b44e6fdca4e",
+        "35994af5187b8badd43dd2e388871d546eff3cb93816d5545b9180e14a11d710",
+        "53aefea41ed0a3b1c3b8cf1c37d823a5d0eb363921e6350fce7566cb1e07c8d1",
+        "6c1012dd549e9f5937d88a5fddc2545dabf8feb7e177681263cc970359aa3072",
+        "88e8e33bf1befa625fc6935c1b06fbc9969d32dfdebe6b1ed726b42d207150ba",
+        "8c467b2647feaf567ede5806132ab2295ad5aa20ba7fc0a03a0e73e7752d33d9",
+        "9006cbe72e0ae6a2a44a6eb4716023cb2243d177ab20e1b727d21706caae32fa",
+        "9091e63d809e5d733d6969d9890d9959377cab4e281a603a50aa9292a94312be",
+        "946ab7c9c27104d02a0c6cc85feff6235103d541ced359183e136482d7dd57fb",
+        "9abf293fb5b7c00b5ee7acbdc2c48ba971edaa79ce563cf1bac6b4f514c81204",
+        "9e01bd0fab7f54094bc098a6244ecfb9a875bbcd070dc85f065824424eb942f8",
+        "bf14665b05423138d1be971e698304e891cd7da5d719c1137ddd24878e78cc9d",
+        "c5202cb002d7e716aff6403bb5a7f8f8328a5c1910e453c10b0d1758732fe1fe",
+        "c77bca0b39ee938c9503636e2ff1359c4c9f17b4d86696320579718a504e2f21",
+        "dd4679e36bd798f734fe5ed788bd225482a4c80b9a270b9e0f442aea13cbcbaf",
+        "e491a0c2aa88257d75f25601f11878822666afbf4535200dd2dc2daf68eb44b4",
+        "f756e6f7997c3527c2265bdc9fb9979fce9fe3b9a2ab30e179619278ca2c3d33"
+      ],
+      "linux_host": [
+        "19495d1a8697f8b03c2a02b180b55a8434652c4ab2bd848d7dbaa24ed7180e95",
+        "1abfdf666083f87b8a90554a39782884a87821660296d5cf758ce3d884030f23",
+        "762125c8771c3396f3ec0e715ed04bfe6cf9e70180599c11a10d88636f7c940e",
+        "7949841c034110154f0353f0208bc70ba6d6461e165ca6d766de0d0d7b51daff",
+        "7f9ccfe37f9198f4fa1e2ec0844cb3b4eefccdd2d081b4d1b2daee45e87c30cd",
+        "8381937645e0a797030134c51e6ddcb6b88d5b66940ec5782518ba3f164b2e83",
+        "860b017e84d91e1ff3e32063bbf9dbc3c263e8f9b5c43b8328f3152f4f3270c3",
+        "adca4e51c4afbf7741155e0c114b12bf8a895ef7f1ad65f0b1eb3ddebc94edc8",
+        "af4122ae9231a227a63bc74ab5e1aa3aa884cc21f7f0b63a4c9dfc1eeb23fca1",
+        "b9f973040077f9d41b53b1583a988be7d375238d4217b0c68cadca573ddf26d0",
+        "d8add81dee18dcdd1129d523d10e01c9674255e8036728fa1cea1f165e642d77"
+      ],
+      "numerical_guests": [
+        "12ddf5501bff59319cdc72b6e3e70491ccdde8379019b6084284046d4e8ab335",
+        "23ac6d780c84d3dc820d74f3939cbabe499bde7b45e9137ec4f7400cfa381aff",
+        "3568cbc46969354294f19967a20be84bc1a9f8d7fbf9149ac2161b092d10e180",
+        "38fb8be5487b2b8a50614aa96f8d5a42a73d51948781170bacbe1313cd1afa85",
+        "65ecab979e211fa916a494e9e1d2e2a38101c1aa7e472e4fe3efde0eda8ebb41",
+        "6f00f15264eac0189ce35ecb50da214e54daeebef590855c93eb5e9b2df71fd2",
+        "6f71c6ff558b4028ea528101e8e208755ddae7dd6bd6ec895457ba64a28e21b4",
+        "708d4b7c504f226d6498ab1840dce73c47f6aeb203399b3f881a2f04eec803dc",
+        "8f0ef0b09217a4f1e35b2a5d1a69aa045a6c963d867c45ddf8ea325bbdd59aa5",
+        "9c81eef3fc035d6e0ba24f041bcf80480dee6f8583c5dc4d0219d09d7dc6d8bc",
+        "a0362aab274230838d0c812b8d1450690dbb375f6ce8920137757dc81e8fe76a",
+        "aecc608be7ff38d8a0b32547b093a30b2a3b694fd1e01256e5b920184a842eea",
+        "b71bc0a1ab95297e89640ab3f1c9d91a53aaf4e563ecf570f48ae409c0ea9c84",
+        "b8120c8eef3eb40ea1c8498c200dfe00cdb1b5fa425e2b08f6d052dbb66cd3ec",
+        "bfe8c94a650d5201543fb5ada69e26a369613a831f8d03d0be3662bb45e0f8b2",
+        "ca02a7bdd5b52635f7abc3e9750b3fdc6fadb83e2488904841098f930aef3502",
+        "cb4a907a4e0188edd188d23a9ee3bdc236ac95f08f402ca392b2aac0a5cb6ed5",
+        "ee4ae1e66d483f66355b3896b2a43b7c81d8f32d2e4e5c439de729bde052fdd7"
+      ]
+    },
+    "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6",
+    "sweep_delta": {
+      "19495d1a8697f8b03c2a02b180b55a8434652c4ab2bd848d7dbaa24ed7180e95": "passed",
+      "1abfdf666083f87b8a90554a39782884a87821660296d5cf758ce3d884030f23": "passed",
+      "762125c8771c3396f3ec0e715ed04bfe6cf9e70180599c11a10d88636f7c940e": "failed",
+      "7949841c034110154f0353f0208bc70ba6d6461e165ca6d766de0d0d7b51daff": "failed",
+      "7f9ccfe37f9198f4fa1e2ec0844cb3b4eefccdd2d081b4d1b2daee45e87c30cd": "passed",
+      "8381937645e0a797030134c51e6ddcb6b88d5b66940ec5782518ba3f164b2e83": "passed",
+      "860b017e84d91e1ff3e32063bbf9dbc3c263e8f9b5c43b8328f3152f4f3270c3": "passed",
+      "adca4e51c4afbf7741155e0c114b12bf8a895ef7f1ad65f0b1eb3ddebc94edc8": "failed",
+      "af4122ae9231a227a63bc74ab5e1aa3aa884cc21f7f0b63a4c9dfc1eeb23fca1": "failed",
+      "d8add81dee18dcdd1129d523d10e01c9674255e8036728fa1cea1f165e642d77": "passed"
+    },
+    "sweep_report_sha256": "a709abdd125e35c889dc8994df66890ccbbe5393b99c4ec29c21f82659dddc16"
+  }
+}

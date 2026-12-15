@@ -1,0 +1,129 @@
+name: DEV60 integration
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev60-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  consolidation:
+    name: Reconstruct evidence and install the staged candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: python:3.12.16-trixie
+    env:
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the pinned research build environment
+        run: |
+          mkdir "$RUNNER_TEMP/dev60-checks"
+          python -m venv "$RUNNER_TEMP/engineering-env"
+          echo "$RUNNER_TEMP/engineering-env/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/engineering-env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-build.txt -r runtime/requirements-extended.txt
+          "$RUNNER_TEMP/engineering-env/bin/python" -m pip check
+      - name: Replay the source-bound controls and frozen oracles
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dev60-checks"
+          python -I -B verification/diagnostics/dev60_baseline.py --check > "$out/owner.json"
+          python -I -B verification/diagnostics/dev60_d18.py > "$out/d18.json"
+          python -I -B verification/diagnostics/test_dev60_baseline.py -v
+          python -I -B verification/dev60/p2/replay.py | tee "$out/p2.log"
+          python -I -B verification/dev60/tests/test_joint.py -v
+          python -I -B verification/dev60/tests/test_gaussian.py -v
+          python -I -B verification/dev60/tests/test_hgco.py -v
+          python -I -B verification/dev60/performance/test_performance.py -v
+          python -I -B verification/dev60/performance/campaign.py --check > "$out/performance.log"
+          python -I -B -m unittest discover -s verification/dev60/science -p 'test_*.py' -v
+          python -I -B -m unittest discover -s verification/dev60/native -p 'test_*.py' -v
+          python -I -B verification/dev60/programme.py
+      - name: Verify the dependency inventory and install the candidate offline
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/dev60-checks/distribution"
+          python -I -B verification/dev60/distribution/test_candidate.py -v
+          python - "$RUNNER_TEMP/cyclonedx-schema" <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          import sys
+          destination = Path(sys.argv[1])
+          destination.mkdir()
+          base = 'https://raw.githubusercontent.com/CycloneDX/specification/c320fc0f0b46873864927d9d5684eea7ba439728/schema/'
+          for name in ('bom-1.5.schema.json', 'spdx.schema.json', 'jsf-0.82.schema.json'):
+              with urlopen(base + name, timeout=30) as response:
+                  (destination / name).write_bytes(response.read())
+          PY
+          python -I -B verification/dev60/distribution/candidate.py --out "$candidate" --schema-dir "$RUNNER_TEMP/cyclonedx-schema" --verify-extra --fetch-wheels
+          cmp verification/dev60/distribution/evidence/archive-review.json "$candidate/archive-review.json"
+          python - "$candidate/candidate.json" <<'PYCODE'
+          import json, sys
+          from pathlib import Path
+          saved = json.loads(Path("verification/dev60/distribution/evidence/candidate.json").read_bytes())
+          if saved["build"] != json.loads(Path(sys.argv[1]).read_bytes())["build"]:
+              raise SystemExit("DEV60 candidate build drift")
+          PYCODE
+      - name: Retain DEV60 verification outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev60-integration
+          path: ${{ runner.temp }}/dev60-checks
+          if-no-files-found: error
+          retention-days: 30
+
+  cli-portability:
+    name: DEV60 inference on ${{ matrix.os }} Python ${{ matrix.python }}
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.11'
+          - os: windows-2025
+            python: '3.11'
+          - os: windows-2025
+            python: '3.12'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the portable research dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+      - name: Check the finite histories, functional checkpoints and polynomial implementation
+        run: |
+          python -I -B verification/dev60/tests/test_joint.py -v
+          python -I -B verification/dev60/tests/test_hgco.py -v
+          python -I -B verification/dev60/performance/test_performance.py -v

@@ -1,0 +1,170 @@
+{
+  "archives": {
+    "BoT-SORT-main.zip": {
+      "files": 721,
+      "license_paths": [
+        "BoT-SORT-main/LICENSE",
+        "BoT-SORT-main/fast_reid/LICENSE",
+        "BoT-SORT-main/fast_reid/projects/FastRT/third_party/cnpy/LICENSE",
+        "BoT-SORT-main/yolov7/LICENSE.md"
+      ],
+      "member_map_sha256": "1716c093ad79b2408774c61b4b08763983859a0832b1a244bcea8bb310eafdec",
+      "reported_commit": "251985436d6712aaf682aaaf5f71edb4987224bd",
+      "root_license_label": "MIT",
+      "root_license_sha256": "12a15474ca15cec568da311e6cd89e593e3cd2bb5b790e75b90e1608306a3a5f",
+      "zip_bytes": 58710574,
+      "zip_sha256": "6a67ea627754f2d9da0977b4faf65f66cd70f6de0312baca7d02cf2f02144719"
+    },
+    "ByteTrack-main.zip": {
+      "files": 229,
+      "license_paths": [
+        "ByteTrack-main/LICENSE"
+      ],
+      "member_map_sha256": "cdea0cd8a13091f4e4749de936240ca2fe7424eb81cf96bb42e5dc815c48047c",
+      "reported_commit": "d1bf0191adff59bc8fcfeaa0b33d3d1642552a99",
+      "root_license_label": "MIT",
+      "root_license_sha256": "e9d83751678cbaba6dfba902ea39215c423d93425e58f8450d6001f7261696f9",
+      "zip_bytes": 65541523,
+      "zip_sha256": "052929d14fceb3f1fe0db52d635a01b4a0638b212c64fca527423d6b6fda31d1"
+    },
+    "JRDB-Social-master.zip": {
+      "files": 147,
+      "license_paths": [
+        "JRDB-Social-master/baselines/MiniGPT-4/LICENSE.md",
+        "JRDB-Social-master/baselines/MiniGPT-4/LICENSE_Lavis.md"
+      ],
+      "member_map_sha256": "f24fe509f5db000f4f76edea1e0812450114c9812b352a0f0b2f25c5fece1de4",
+      "reported_commit": "35683901ddf77663e7deb51df1bf4bc8b92a59bf",
+      "root_license_label": "NO_ROOT_LICENSE_FOUND",
+      "root_license_sha256": null,
+      "zip_bytes": 40308024,
+      "zip_sha256": "f1e025eda8bdb6628e18d6f70fe71ab352f7ae29e342e1a5528a6ae9e30e783b"
+    },
+    "OC_SORT-master.zip": {
+      "files": 270,
+      "license_paths": [
+        "OC_SORT-master/LICENSE"
+      ],
+      "member_map_sha256": "1ff994182cf9e3cb3b2278c9a00f9b3521d4651fcb00e4e98667745afeae2273",
+      "reported_commit": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+      "root_license_label": "MIT",
+      "root_license_sha256": "e9d83751678cbaba6dfba902ea39215c423d93425e58f8450d6001f7261696f9",
+      "zip_bytes": 46549878,
+      "zip_sha256": "91d135f03596681fa4b3f82b07a2cda6329904f1a815e839b7840546ba85a580"
+    },
+    "Stone-Soup-main.zip": {
+      "files": 762,
+      "license_paths": [
+        "Stone-Soup-main/LICENSE"
+      ],
+      "member_map_sha256": "ac02b2d6ed3853d7be54a17ea4b02a8b3323b4dd2e38d01e5d06a3e939fae612",
+      "reported_commit": "d6c2d5713b5fdc0bc0c5c0226898bc1c598a882a",
+      "root_license_label": "MIT",
+      "root_license_sha256": "2462f3d8a857f601e266f048a4ff051366c1e05f098cf3a1524eaf922f879815",
+      "zip_bytes": 24490177,
+      "zip_sha256": "09fe28f037461a5a77ad47f1cd468c4617140bfa00001d3ceb16bb17643ccdef"
+    },
+    "TrackEval-master.zip": {
+      "files": 86,
+      "license_paths": [
+        "TrackEval-master/LICENSE"
+      ],
+      "member_map_sha256": "24bef40402c2b58e676b02bd35bbca9f37dc327837f82d2500507a2e033ba74e",
+      "reported_commit": "12c8791b303e0a0b50f753af204249e622d0281a",
+      "root_license_label": "MIT",
+      "root_license_sha256": "f7e548c5729e464d878dd4abf691e323bbea028a756d08395d88b83e43dd2d86",
+      "zip_bytes": 261136,
+      "zip_sha256": "5a089bf3638d1f3a7ae8383ccebf774146f7b1ceca1de989a97b55c76248eb5c"
+    },
+    "fast-reid-master.zip": {
+      "files": 442,
+      "license_paths": [
+        "fast-reid-master/LICENSE",
+        "fast-reid-master/projects/FastRT/third_party/cnpy/LICENSE"
+      ],
+      "member_map_sha256": "fd669f881b76d4120a98dc2a5c289c60143d91a8db0d245dd94e6291a259d1c7",
+      "reported_commit": "c9bc3ceb2f7a6438b62fb515ea3df6d1e999e95d",
+      "root_license_label": "Apache-2.0",
+      "root_license_sha256": "14a8a9a670fa989f040bc7a5d964fa7a478ffd7cb44407a9061303240d9e21df",
+      "zip_bytes": 2646069,
+      "zip_sha256": "4fd5730cd8227c0dabf7966cd4cb4659252c191fe99ef77a40389734683daa42"
+    },
+    "gpytorch-main.zip": {
+      "files": 445,
+      "license_paths": [
+        "gpytorch-main/LICENSE"
+      ],
+      "member_map_sha256": "8e853f618248744f5cd55b52663821698c02dbf79ad028edee898c084566bca9",
+      "reported_commit": "e1302d24cbd334649ada70608cbe98e903a47a83",
+      "root_license_label": "MIT",
+      "root_license_sha256": "56de43b0c207a90111c081397829a0ff00c941b79395e250fe56108267dc2cf3",
+      "zip_bytes": 3024930,
+      "zip_sha256": "ed19b67e95f3287886f8acc05c2f182e06b608805bab72ca0dbb90c005c125fd"
+    },
+    "mmdetection-main.zip": {
+      "files": 2443,
+      "license_paths": [
+        "mmdetection-main/LICENSE"
+      ],
+      "member_map_sha256": "bbdf878310ac97de34b2fd75e7bf83b9275b77a786334a1233eb538b966d537f",
+      "reported_commit": "cfd5d3a985b0249de009b67d04f37263e11cdf3d",
+      "root_license_label": "Apache-2.0",
+      "root_license_sha256": "874b8b2e6f12306a1ff7812c068a0dbf880418b8ac1f7190382bd6c6da9f23a1",
+      "zip_bytes": 14876436,
+      "zip_sha256": "72214e683ee9acb9b42d887467664670367c7f6beeb11f50f3d446191f36ba07"
+    },
+    "mmpose-main.zip": {
+      "files": 1990,
+      "license_paths": [
+        "mmpose-main/LICENSE",
+        "mmpose-main/LICENSES.md"
+      ],
+      "member_map_sha256": "d8fe3a673c49639308956f647380c6e9c982a039a018b102e6ec3afdb7bf28c5",
+      "reported_commit": "759b39c13fea6ba094afc1fa932f51dc1b11cbf9",
+      "root_license_label": "Apache-2.0",
+      "root_license_sha256": "aa2c6f3408169b96e5547c875deb481c91502514c1885fa0acb4b596c8909cb9",
+      "zip_bytes": 18351563,
+      "zip_sha256": "281e816b00cd238ad78fed593b63bb3c2a19c467c2c34bedcbf90ed07cf3c387"
+    },
+    "pytorch_geometric-master.zip": {
+      "files": 1548,
+      "license_paths": [
+        "pytorch_geometric-master/LICENSE",
+        "pytorch_geometric-master/torch_geometric/graphgym/utils/LICENSE"
+      ],
+      "member_map_sha256": "be0445f771c6c45813126ac0d74baad931d48ce80b921dabd71d52d4193b25db",
+      "reported_commit": "79d33965a40b7fa83616a9f598a0f8619f25d939",
+      "root_license_label": "MIT",
+      "root_license_sha256": "89cfb6edc309735916a0c1189dccf761add4af6062ddb34b5a26f60d3efadfea",
+      "zip_bytes": 5136699,
+      "zip_sha256": "c7bfa3ccfcf92eb333990e9d7dbb3fb87b31560dbf432081a17fefb49a410076"
+    },
+    "rf-detr-develop.zip": {
+      "files": 527,
+      "license_paths": [
+        "rf-detr-develop/.github/LICENSE_HEADER.txt",
+        "rf-detr-develop/LICENSE"
+      ],
+      "member_map_sha256": "f2c975b1ded76a479aa4905c13960b66ab0f3312d3c34b719d963e198dbe5126",
+      "reported_commit": "eca736acab9f6fe93f2cbc82a1d9f6edfb53f0ea",
+      "root_license_label": "Apache-2.0",
+      "root_license_sha256": "8cabf52c61130fc97a7e5da5e3685ccf44841c0c53d6f881189369b136603cca",
+      "zip_bytes": 3004619,
+      "zip_sha256": "527a6b24aebd2815ea29a18ca57db0b87bbe4043b456e2cae1fb4ed6702a6f35"
+    }
+  },
+  "filterpy": {
+    "commit": "582885dd9e01c2784a5786b02fb527b46f090370",
+    "members": {
+      "LICENSE": "8ffce1097f1b1c0fba42e4449ef49aa05cb7b45566dd0989407839dba07af99c",
+      "filterpy/__init__.py": "deefe0ef2dfe16fdd3a532937ddb3ef381a8cd557abfc6a3875e0110a4243af1",
+      "filterpy/common/__init__.py": "82414368398c2173deff71b332bce73aae9c2be40392aefd2b227ff4e7dbf568",
+      "filterpy/common/discretization.py": "5883843f69ff632447791bd11fece6ed86d9341e94f5d6b5b29621687a6dbbc0",
+      "filterpy/common/helpers.py": "4143df50822611348d7ba90c44bf4f9c2693089689c89ef2904e58284f7dbdfd",
+      "filterpy/common/kinematic.py": "00ceef69dfeed0e3536682c90325925a406bce7bd40c1804b41fe2610232bbcf",
+      "filterpy/stats/__init__.py": "5f5c2365dde2171ab55a860f38db1dd147054e47afb3b714f5f6689dd0f0a601",
+      "filterpy/stats/stats.py": "8c83e59d36eb7e3afa9d0691f83f4148c09d08e3bec98fbe9aa18f4d48bcb3c7"
+    },
+    "tag": "1.4.5"
+  }
+}

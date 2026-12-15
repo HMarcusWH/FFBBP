@@ -1,5 +1,7 @@
 # DEV59 verification and publication record
 
+The [DEV60 successor record](DEV60_INTEGRATION.md) adds the verified host, guest and GP join for the original source. The 7,958-pass checkpoint below remains the dated saved campaign. Its successor has 7,989 observed passes, with 39 owner discrepancies retained.
+
 Baseline: merged DEV58, `891fd00b48b9e2fcade398e4be4b1e5f7effff4b`. Preparation date: 14 December 2026. This record accompanies the integrated candidate; exact-head hosted results are recorded separately after execution.
 
 ## Implemented and locally checked scope
