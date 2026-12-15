@@ -1,12 +1,15 @@
 # Installed research API
 
-Start with the [installation](INSTALL.md). Run each example from the repository root with the installed environment active. The [single-file examples](examples/verify.py) can also be copied outside the checkout. Use `python -I -B verify.py -v` there. They generate synthetic inputs and remove their temporary files on exit.
+[Install](INSTALL.md) · [First run](QUICKSTART.md) · [Use your own inputs](OWN_DATA.md) · [All guides](README.md)
+
+To reproduce the quickstart in Python, use the [finite group filter](#finite-group-filter). The count, journal and smoothing examples below each use a different model. Run the commands from the repository root with your installed environment active.
 
 ## Which interface returns what?
 
 | Need | Entry point | Result |
 |---|---|---|
 | Current probabilities from two simultaneous sensor streams | [`ffbbp epoch-demo` or `ffbbp epoch-infer`](QUICKSTART.md) | Marginals, group statistics, trace and run digests |
+| Inspect each possible current state or correct one report in Python | [`ExactGroupFieldFilter`](#finite-group-filter) | Joint state rows, current probabilities and correction history |
 | Probability of a censored count | [`ffbbp.dev61_count`](../verification/dev61/runtime/ffbbp/dev61_count.py) | One binary64 probability |
 | Inspect or correct all paths in the registered two-epoch model | [`ffbbp.dev61_posterior`](../verification/dev61/runtime/ffbbp/dev61_posterior.py) and `ffbbp.n30_durable_replay` | Joint path matrix, conditional operator distributions, revision and receipt |
 | Bound association loss with a joint acquisition clock | [`ffbbp.dev61_bounds`](../verification/dev61/runtime/ffbbp/dev61_bounds.py) | Rational intervals, approximate paths, smoothed state laws, work and provenance |
@@ -14,6 +17,38 @@ Start with the [installation](INSTALL.md). Run each example from the repository 
 | Exercise the separate local service | [`ffbbp.api`](../runtime/source/ffbbp/api.py) and [operations guide](SECURITY_PROFILE.md) | Health and signed local analysis receipts. The HTTP result is an aggregate view. |
 
 The examples use the **installed** versions of these modules. The [assembler](../verification/dev61/edition.py) applies edits to inherited source files during the build.
+
+## Finite group filter
+
+The [complete Python example](OWN_DATA.md#change-camera-b-at-epoch-1) loads the quickstart JSON files, changes one report and inspects the posterior. Import these classes from [`ffbbp.multisensor_group`](../runtime/source/ffbbp/multisensor_group.py).
+
+| Call | How to use it |
+|---|---|
+| `FiniteGroupFieldModel.from_dict(spec)` | Load the full contents of `model.json`. Use the same model for all epochs in one experiment. |
+| `PhysicalEpoch.from_dict(row)` | Parse one element of `epochs.json`. Include all configured sensors, including any inactive ones. |
+| `engine = ExactGroupFieldFilter(model)` | Create one filter per experiment. The default limits are 5,000 predicted states and 1,000,000 transition entries per epoch. |
+| `engine.run(epochs, algorithm="A")` | Apply each epoch in order and return the current summary. Algorithm A enumerates mark origins. B uses polynomial convolution. Both target the same law. |
+| `engine.update(epoch, algorithm="A")` | Add one epoch to an existing filter. Returns that epoch’s predictive likelihood. An identical retry is a no-op returning 1.0. |
+| `engine.result()` | Obtain the current summary after at least one successful update. The CLI writes this dictionary to `posterior.json`. |
+| `engine.posterior_as_rows()` | Inspect each retained current state and its probability in Python. |
+
+Each row gives a `field_index`, a vector of `entity_states` in model order (−1 means absent), a `group_partition` of live slot indices and a `probability`. For example, `((0, 1),)` puts the first two slots together. The full row probabilities sum to one up to numerical error.
+
+In `pairwise_group`, `p_exist_and_cogroup` gives the probability that both entities exist and form one group. Use `p_cogroup_given_both_exist` only when `p_both_exist` is positive. When `p_both_exist` is zero, the conditional probability is undefined. Expect Python `None` or JSON `null`. With a single entity there are no pairs.
+
+### Correcting a report
+
+For a correction in the **same** filter, construct an `ObservationOpportunity` with the original `source_id` and `event_id`, a higher revision and the digest of the updated source. Call `engine.correct(source_id="camera_b", event_id="B1", replacement=op)`. The default `lag=3` allows corrections up to three epochs behind the latest epoch. The filter rebuilds from the original sequence with the replacement in place, using algorithm A. It returns `True` for a new correction and `False` for an identical retry. Inspect `engine.result()["revision_history"]` for the change.
+
+This filter holds its history in memory. The [persistent journal](#revision-replay) below belongs to a separate synthetic experiment.
+
+### Diagnosing a refusal
+
+- **Repeated source within one epoch.** Put all marks from one exposure into one opportunity. Several exposures require a justified joint law. A revised event uses the correction route above.
+- **Unknown availability.** Recover whether the sensor was active. [An active empty scan and an inactive sensor](OWN_DATA.md) imply different likelihoods.
+- **No numerical result.** The filter raises `NumericInconclusive` if the computed evidence is zero or nonfinite. Check the model support and numerical range. A `BudgetExceeded` exception means the calculation exceeded its limits. Catch these before their base class `Refusal` from `ffbbp.common`. If a batch fails midway, earlier successful epochs remain in the filter.
+
+Run `python -I -B docs/examples/check_inputs.py -v` to check the tutorial, input refusals, undefined conditioning and a correction. For the other six [installed examples](examples/verify.py), run `python -I -B docs/examples/verify.py -v`.
 
 ## Count tail
 
@@ -28,7 +63,7 @@ This is the probability of at least two events for a Poisson rate, with overflow
 
 ## Revision replay
 
-Run the full example with `python -I -B docs/examples/verify.py Examples.test_revision -v`. The following excerpt shows the transaction order. The seed fixes a two-epoch synthetic experiment. Keep the complete tokens separately from the journal for later checks.
+This N29 experiment uses a separate two-epoch law with continuous marks and a terminal measurement. Run the full example with `python -I -B docs/examples/verify.py Examples.test_revision -v`. The following excerpt shows the transaction order. The seed fixes a two-epoch synthetic experiment. Keep the complete tokens separately from the journal for later checks.
 
 ```python
 from contextlib import closing
@@ -59,6 +94,8 @@ with TemporaryDirectory() as work:
         print(summary["origin_histories"], summary["nominal_joint_tv"])
 ```
 
+The first line reports 10,000 original path entries and 26,800 revised entries. The second reports three origin histories and a nominal total variation distance of approximately 0.251157, printed as a fraction.
+
 Changing the first H observation from a scheduled missing report to a single mark affects physical epoch 0 at time 100. Both epochs, including time 101, are recomputed. The new journal generation is 1. The source revision and posterior commit are separate transactions. A successful correction alone leaves no current committed result.
 
 ### Read the full posterior
@@ -74,7 +111,7 @@ For errors, catch `StaleGeneration` and `JournalCorrupt` before their base class
 
 ## Empty scan example
 
-Run `python -I -B docs/examples/verify.py Examples.test_smoothing -v`. The function `two_epochs(marks)` in [verify.py](examples/verify.py) builds a finite law with one possible emitter. It is initially present with probability 1/2 and stays in the same state. At the second epoch, a present emitter reports with probability 3/4. Independently there are zero or one clutter marks with equal probabilities. All marks share one symbol.
+This example infers an earlier state using a later observation. Run `python -I -B docs/examples/verify.py Examples.test_smoothing -v`. The function `two_epochs(marks)` in [verify.py](examples/verify.py) builds a finite law with one possible emitter. It is initially present with probability 1/2 and stays in the same state. At the second epoch, a present emitter reports with probability 3/4. Independently there are zero or one clutter marks with equal probabilities. All marks share one symbol.
 
 | Input to `two_epochs` | Observation | Smoothed probability of presence at the first epoch |
 |---|---|---|

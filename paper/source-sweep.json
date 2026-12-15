@@ -1,0 +1,32 @@
+{
+  "scope": "Section 30. Public source sweep for PR 66. Coverage and attribution of outcomes, including unsuccessful cases.",
+  "run": "https://github.com/HMarcusWH/FFBBP/actions/runs/49549991746",
+  "head": "6a89d4bae821fbac2e2e141ed48e34b344696b5f",
+  "artifact": {
+    "name": "dev54-source-sweep",
+    "id": 16884304220,
+    "digest": "sha256:7e24ee021c5f10e44c734d156589f970d1367167b3cc84e43a2ffff1a8f80b6a",
+    "created_at": "2026-12-15T13:38:30Z"
+  },
+  "member": "dev59-hosted-accounting.json",
+  "member_sha256": "0518c6f8922fd817cc0c0da01466433da378765ca2aef109a9ed338095e4628d",
+  "fields": {
+    "accounting_gate_passed": true,
+    "all_source_tests_passed": false,
+    "complete_module_selection": true,
+    "complete_selected_collection": false,
+    "historical_counts": {
+      "error": 191,
+      "failed": 231,
+      "historical_overlay_inputs_required": 149,
+      "passed": 7419,
+      "skipped": 12,
+      "unobserved": 26
+    },
+    "historical_identity_count": 8028,
+    "independent_acceptance": false,
+    "modules_attempted": 244,
+    "source_files": 1693,
+    "unexplained_new_nonpasses": []
+  }
+}

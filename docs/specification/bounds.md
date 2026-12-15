@@ -63,7 +63,7 @@ $$
 
 Here $Q(u-g)_+$ means the expectation of the **pointwise** positive part. If $a=0$, a positive target normalizer has not been established. This is different from proving the target observation impossible.
 
-**Pruning.** Conditioning $Q$ on a retained set $S$ of positive mass changes it by exactly $Q(S^c)$ in TV. The target stays fixed. Add that loss to the previous bound and clip at one. A missing observation is the identity. The [DEV59 composition](../../verification/DEV59_IMPLEMENTATION.md) rounds allowances upward to the dyadic grid after operations. For $b$ bits, $d\le 2^{-b}\lceil 2^b d\rceil<d+2^{-b}$. The approximate law remains rational. Induction protects each **current** event by $[Q(A)-d,Q(A)+d]\cap[0,1]$.
+**Pruning.** Conditioning $Q$ on a retained set $S$ of positive mass changes it by exactly $Q(S^c)$ in TV. The target stays fixed. Add that loss to the previous bound and clip at one. In the finite composition procedure, the explicit `missing` operation represents a unit likelihood. A scheduled report that failed to arrive can carry state-dependent information. In that case use its missing-report probability in the observation update, as in [M5](model.md#m5). The [DEV59 composition](../../verification/DEV59_IMPLEMENTATION.md) rounds allowances upward to the dyadic grid after operations. For $b$ bits, $d\le 2^{-b}\lceil 2^b d\rceil<d+2^{-b}$. The approximate law remains rational. Induction protects each **current** event by $[Q(A)-d,Q(A)+d]\cap[0,1]$.
 
 ## B3
 
@@ -112,7 +112,7 @@ There are $c!$ permutations of the clutter labels per placement out of $m!$ equi
 
 For each clock, multiply the initial law by its weight. Propagate full endpoint messages as in B3 and also a second set using only selected local assignments, before applying path masks. Maintain the best $B$ approximate prefixes per current state and clock, subject to those choices and masks, then select globally. The prefix argument works only when the state preserves all continuation information. Sum over clocks for the common evidence. The posterior of a clock is its **weighted** evidence divided by that same total.
 
-With retained nominal weights $q_x$, $R=\sum_{x\in S}q_x>0$ and $H=H_\Omega$, $P_x\ge\ell_x/H$. Thus the implementation computes
+With retained approximate weights $q_x$, $R=\sum_{x\in S}q_x>0$ and $H=H_\Omega$, $P_x\ge\ell_x/H$. Thus the implementation computes
 
 $$
 d_{\mathrm{TV}}(P,Q)\le\frac{\sum_{x\in S}(q_x H-\ell_x R)_+}{RH}.
@@ -136,7 +136,7 @@ flowchart TD
     G --> I
 ```
 
-The following pseudocode mirrors `_scenario` and `association_smoothing` in [the finite solver](../../verification/dev61/runtime/ffbbp/dev61_bounds.py). The mass records carry lower, nominal and upper values. Each rank operation orders by nominal mass with deterministic ties.
+The following pseudocode mirrors `_scenario` and `association_smoothing` in [the finite solver](../../verification/dev61/runtime/ffbbp/dev61_bounds.py). The first and last entries of a mass record enclose the target. For a clock or scan the middle entry uses the nominal choice inside the specified box. For the initial law and transitions it uses the supplied approximation, which may lie outside the target box. Rank by the resulting approximate mass with deterministic ties.
 
 ```text
 for each complete clock map:
@@ -185,7 +185,7 @@ $$
 
 Expanding the binomial theorem gives $t^k=\sum_{j\ge k}\binom jk B_{j,n}/\binom nk$. The basis is nonnegative and sums to one, so the extreme coefficients enclose the polynomial. A negative lower coefficient can indicate a loose bound. Subdivide or report unresolved nonnegativity.
 
-- [DEV59](../../verification/DEV59_NUMERICAL.md) computes exact prior cell masses $m_i$. A proposed lower mean $r$ is sound if $\sum_i m_i\inf_i(f(g-r))\ge0$. Use the minimum of the four endpoint products for each cell enclosure. Reverse direction and use maxima for an upper bound. This argument allows dependence inside a cell. Refinement and grid precision affect tightness and work.
+- [DEV59](../../verification/DEV59_NUMERICAL.md) computes exact prior cell masses $m_i$. A proposed lower mean $r$ is sound if $\sum_i m_i\inf_i(f(g-r))\ge0$. Use the minimum of the four endpoint products for each cell enclosure. Reverse direction and use maxima for an upper bound. This argument allows dependence inside a cell. Refinement and grid precision affect tightness and work. When the [range algorithm](../../runtime/source/ffbbp/dev59_certified_inference.py) divides likelihoods by a common $s>0$ before outward rounding, restore the original evidence units by multiplying each evidence endpoint by $s$. The common factor cancels from a normalized posterior. For example, changing a constant likelihood from 1 to 3 triples the evidence and leaves all posterior expectations unchanged.
 - [DEV60 polynomial moments](../../verification/dev60/runtime/ffbbp/dev60_performance.py) exploit $B_{i,n}B_{j,m}=\binom ni\binom mj B_{i+j,n+m}/\binom{n+m}{i+j}$. Each degree-$n$ basis term integrates to $(b-a)/(n+1)$ under the change of variable. Integrate the products exactly, normalize once and round endpoints outward.
 
 A finite cell law compares masses on the shared partition. To use B2 over time, justify the cell transition and observation bounds for every relevant hidden configuration or conditional distribution. A continuous density and finitely many atomic quadrature nodes can give TV one by taking the set of nodes. Narrow cell intervals do not remove that obstruction.
