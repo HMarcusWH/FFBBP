@@ -58,6 +58,7 @@ jobs:
           python -I -B "$runner/native/test_native.py" -v
           python -I -B "$runner/restored.py" --custody --out "$out/custody"
           python -I -B "$runner/journals.py" --source "$FFBBP_DEV61_SOURCE" > "$out/journals.json"
+          python -I -B "$runner/host.py" legacy > "$out/linux-legacy.json"
           python -I -B "$runner/test_census.py" -v
           python -I -B "$runner/test_audit.py" -v
           python -I -B "$runner/audit.py" --out "$out/programme.json"
@@ -179,10 +180,18 @@ jobs:
           sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
             /opt/ffbbp-dev58-host-env/bin/python -I -B verification/dev61/journals.py --host \
             | tee "$RUNNER_TEMP/dev61-host.json"
-      - name: Retain the public journal verification summary
+      - name: Require all ten Linux host tests on the staged DEV61 edition
+        run: |
+          set -euo pipefail
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B verification/dev61/host.py public \
+            | tee "$RUNNER_TEMP/dev61-linux.json"
+      - name: Retain the public journal and host summaries
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dev61-journal-replay
-          path: ${{ runner.temp }}/dev61-host.json
+          path: |
+            ${{ runner.temp }}/dev61-host.json
+            ${{ runner.temp }}/dev61-linux.json
           if-no-files-found: error
           retention-days: 30

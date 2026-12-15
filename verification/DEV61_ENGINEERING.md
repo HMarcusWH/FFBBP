@@ -35,7 +35,11 @@ The distribution has version `2.0.0.post2.dev61+build20261215`. Its three additi
 
 ## Keep outcomes in their original contexts
 
-The source sweep runs for each pull request to main. It exercises the historical public tree. The DEV61 workflow separately runs consumer tests and installed-package checks. Use the commands below to recreate the accounting between two full sweeps in a private environment that has the original inputs. Use new external directories for every run. The two public sweeps can return 2 for incomplete collection, and the restored runners can return 1 for retained failures or skips. Inspect raw outcomes before interpreting the census.
+The source sweep runs for each pull request to main. It exercises the historical public tree. The DEV61 workflow separately runs consumer tests and installed-package checks. The [Linux replay](dev61/host.py) uses the unchanged ten public test identities on the dedicated Ubuntu job and one legacy refusal case inside the Python container. It checks imports against the staged DEV61 source and rejects skips. The refusal test requires a container with a nondelegated cgroup mount. No positive enforcement or independent host qualification follows from this test.
+
+For reproducible Linux comparisons, use `umask 022` inside a private work directory. A restrictive process mask changes the permissions of deliberately public test fixtures and can change wheel metadata even when all member payloads match.
+
+Use the commands below to recreate the accounting between two full sweeps in a private environment that has the original inputs. Use new external directories for every run. The two public sweeps can return 2 for incomplete collection, and the restored runners can return 1 for retained failures or skips. Inspect raw outcomes before interpreting the census.
 
 ```bash
 python -I -B verification/dev61/edition.py --stage "$work/source"
