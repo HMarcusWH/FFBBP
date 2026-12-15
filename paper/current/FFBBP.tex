@@ -1,0 +1,532 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{13314A}
+\definecolor{sea}{HTML}{007669}
+\definecolor{rust}{HTML}{B74421}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={What can shared observations tell us about a group?},
+ pdfauthor={Marcus Hermansson}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\input{coordinates}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pp}{\mathbb P}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{11pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.055}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\textbf{FFBBP}\quad\color{ink}Latent-field tracking}
+\fancyhead[R]{\small\sffamily\color{ink}M. Hermansson}
+\fancyfoot[L]{\footnotesize\sffamily Research preprint \quad / \quad 15 December 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\figtext}[1]{\par\refstepcounter{figure}{\small\textbf{\color{sea}Figure \thefigure.} #1\par}}
+\pgfplotsset{study/.style={width=.94\linewidth,height=5.1cm,axis lines*=left,
+ tick label style={font=\small\sffamily},label style={font=\small\sffamily},ymajorgrids,
+ grid style={black!12},axis line style={black!40},tick style={black!40},
+ legend style={draw=none,font=\small\sffamily,fill=none},legend columns=2,
+ legend to name=#1}}
+\newcommand{\seriespair}[2]{\addplot+[sea,thick,mark=*,mark options={fill=sea}] coordinates {#1};
+\addplot+[rust,thick,dashed,mark=square*,mark options={fill=rust}] coordinates {#2};}
+\begin{document}
+{\color{ink}\huge\bfseries What can shared observations\\[2pt] tell us about a group?\par}
+{\Large\sffamily\color{sea}Identifiability and approximation in latent-field tracking\par}
+\medskip
+\textbf{Marcus Hermansson}\hfill\href{https://github.com/HMarcusWH/FFBBP}{Code and reproducible experiments}
+
+\begin{abstract}\noindent
+Two objects can appear to move together because they share a physical cause or because their instruments share a disturbance. We construct two finite models that give exactly the same probability to every sequence of ordinary reports. The probability of physical agreement is one in the first model and one half in the second. Adding two noisy physical probes gives a one-epoch total variation separation of $3/16$ when all channels are read. In a separate three-epoch experiment, matching the event rate recovers 81.26\% of the forecast improvement over an independent baseline. Adding sensor availability brings that share to 97.73\%. Two mechanisms remain observationally equivalent. We then study the error incurred by approximating a posterior under a chosen mechanism. For exchangeable origins coupled through a continuous amplitude, we derive a horizon-uniform truncation bound and verify its premises using polynomial integration and finite smoothing. A change of one mark breaks the reconstruction rule. In a clock-uncertain example, retaining more histories reduces joint error while worsening a particular event estimate. These synthetic experiments distinguish information supplied by a measurement from information preserved by a computation.
+\end{abstract}
+
+\section{Two explanations for apparent agreement}
+Suppose two instruments repeatedly report the same direction of motion. Would a longer record establish that the objects share a driver? A convincing answer should say what changes in the distribution of the \emph{reports} when the proposed physical explanation changes. If nothing changes, a more accurate calculation of the posterior cannot settle the issue.
+
+There is a second difficulty even if the mechanism is known. Consider a fair binary state observed at two times. In one law the second state copies the first, and in another it reverses it. Both marginals are fair at both times. The path laws have disjoint support, so their total variation distance is one. A perfect estimate of every single-time marginal can give the wrong answer about persistence.
+
+We study both problems using finite experiments in FFBBP (Field-Flocking Bandit Birds Problem). We give the data-generating laws, calculate how well two explanations can be distinguished, and trace the error of discarding histories to a specific posterior query. The examples are small enough to check by a second calculation. Their value lies in which distinctions they make observable.
+\newpage
+\section{What was measured?}
+\subsection{Latent variables and questions of interest}
+At physical epoch $t$, let $X_t$ list occupied slots and their states, $G_t$ partition the occupied slots into groups, and $F_t$ denote a common field. Write $V_t$ for the remaining shared nuisance variables, such as a sensor disturbance. Let $C$ be a clock assignment. It maps each report $s$ to its acquisition epoch $t_C(s)$. One clock value may move several reports together. The time at which a packet arrives need not equal its acquisition time.
+
+An observation opportunity records availability $A_s$ and, when available, a sequence $Y_s$ of marks. Let $O_s$ denote the unobserved origins of the marks. A history $h$ contains the latent trajectory, clock and origins. For fixed data $y$, suppressing the model index, a useful factorization of its unnormalized posterior is
+\begin{equation}
+ w(h;y)=\pi(c)\,\mu_c(dx_{0:T},dg_{0:T},df_{0:T},dv_{0:T})
+ \prod_s \ell_s(a_s,y_s,o_s\mid x_t,g_t,f_t,v_t,c),\quad t=t_c(s).
+ \label{eq:law}
+\end{equation}
+Here $\mu_c$ is the joint path measure before observing the reports. The product assumes conditional independence of opportunities given these variables. Within a single opportunity the origins can be strongly dependent. Sums over discrete labels and integrals over continuous coordinates give the evidence $Z(y)=\int w(h;y)$ and, for $Z(y)>0$, the posterior $P_y=w/Z(y)$. We use counting measure for discrete marks and labels. For a continuous mark, its factor is a density with respect to the stated reference measure.
+
+\subsection{What a group probability means}
+Let $B$ be the event that both objects exist and $D\subset B$ the event that they exist and share a group. Three useful outputs are $P_y(B)$, $P_y(D)$ and $P_y(D)/P_y(B)$ when the denominator is positive. In a two-epoch example, changing only the last camera's report gives the following binary64 calculations, rounded to six places.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Last opportunity & Both exist & Together & Together given both\\\midrule
+One category-zero mark & .485326 & .188884 & .389189\\
+Observed empty list & .290546 & .112353 & .386695\\
+Camera off & .542466 & .207987 & .383410\\\bottomrule
+\end{tabular}
+\end{center}
+The change in joint probability here is largely a change in existence. A statement that the objects group with probability 0.39 omits the condition that makes it true. A zero denominator leaves the conditional probability undefined.
+
+This example uses externally known availability. A switched-off camera contributes a factor of one. An active camera with no detections supplies an observation. When reporting is itself stochastic, failure to report has a probability and can carry information. Section~\ref{sec:forecast} uses this last convention.
+\newpage
+\subsection{The likelihood of an ordered report}
+For the finite ordered-report calculations, each object $i$ independently contributes at most one mark with probability $d_i$ and mark mass $g_i$. An independent clutter source draws a count $e$ with probability $q_e$ and $e$ independent marks with mass $g_0$. Randomly permute the resulting $m$ marks. For an origin vector $o$ with $e$ clutter entries, let $I(o)$ be the set of object labels occurring in it. Repeated nonzero labels have probability zero. For valid assignments,
+\begin{equation}
+ \ell(y,o)=\frac{e!}{m!}q_e
+ \prod_{j:o_j=0}g_0(y_j)
+ \prod_{j:o_j\ne0}d_{o_j}g_{o_j}(y_j)
+ \prod_{i\notin I(o)}(1-d_i).
+ \label{eq:origin}
+\end{equation}
+Use one-based object labels in this equation and reserve zero for clutter. The multiplicity $e!$ counts permutations of the latent clutter draw indices with the same origin vector. Even when two marks have the same value, their positions remain distinct. Summing over assignments gives the report likelihood. At $m=0$ it is $q_0\prod_i(1-d_i)$.
+
+For example, one object and one observed mark $y$ have two explanations. The likelihood is $q_0d_1g_1(y)+q_1(1-d_1)g_0(y)$. The second term can be tiny and still become the only possible explanation after a later observation. We return to this point in Section~\ref{sec:conditioning}.
+
+A count vector uses a different observation space. For category counts $m_j$ the number of ordered words in the fiber is $m!/\prod_jm_j!$. When the ordered law is invariant under permutation one may multiply a representative probability by this number. In general the pushforward requires summing the probabilities in the fiber. Conventions for finite sets, ordered lists and count vectors must agree before one compares evidence.
+
+\subsection{Condition first, integrate once}
+A common disturbance changes how the joint likelihood is formed. For binary instruments with success probabilities $a(V)$ and $b(V)$, conditional independence gives
+\[
+ \pp(Y_1=Y_2=1)=\E[a(V)b(V)]
+ =\E a(V)\,\E b(V)+\operatorname{Cov}(a(V),b(V)).
+\]
+Marginalizing each sensor independently drops the covariance. Likewise, summing over separate clocks for reports tied to a single clock would introduce schedules the model forbids. These two observations motivate the order of operations in~\eqref{eq:law}.
+
+Retaining competing associations has a long history in multiple-hypothesis tracking~\cite{reid}. We use explicit origin labels here because they let us measure the probability of the histories that a cheaper representation omits. First we need to know whether those histories can tell us what caused the agreement.
+\newpage
+\section{When every ordinary report has the same law}
+\subsection{A physical driver and an instrument driver}
+Let $U_t$ be a fair binary Markov chain that persists with probability $4/5$. Write $p_0=1/4$ and $p_1=3/4$. The instruments report bits $Y_{1t},Y_{2t}$ using fresh independent noise conditional on all latent variables.
+
+\textbf{World A.} The objects have states $X_{1t}=X_{2t}=U_t$. Each instrument succeeds with probability $p_{U_t}$.
+
+\textbf{World B.} The two physical states are independent fair bits refreshed at each epoch, independent of $U$. The common driver acts on the instruments. Instrument $i$ succeeds with probability
+\[
+ p_{U_t}+(2X_{it}-1)/8 .
+\]
+Thus both instruments genuinely respond to their respective physical states in B. For example, when $U_t=0$, a change in $X_{it}$ moves the success probability from $1/8$ to $3/8$.
+
+\begin{prop}\label{pr:alias}
+For any finite horizon and fixed pattern of available ordinary channels, the observable words have identical probabilities in A and B. Physical agreement at an epoch has probability $1$ in A and $1/2$ in B. For a particular object the probabilities of persistence for one step are $4/5$ and $1/2$, respectively.
+\end{prop}
+\begin{proof}
+Fix the full driver path. In B, averaging the Bernoulli mass over the fair physical bit gives a Bernoulli mass with parameter $p_{U_t}$. The bits being averaged are independent across channels and epochs. Their product therefore yields the conditional law in A. Summing over the same driver path law proves equality. Marginalization preserves it for every fixed mask. The remaining claims follow from the two definitions of the physical states.
+\end{proof}
+The conditional emission rows make the equality concrete. In both worlds they are
+\[
+\begin{array}{c|rrrr}
+ &00&01&10&11\\\hline
+ U=0&9/16&3/16&3/16&1/16\\
+ U=1&1/16&3/16&3/16&9/16
+\end{array}.
+\]
+The two ordinary reports agree with probability $5/8$. The physical agreement probabilities straddle this number. Treating the observed agreement rate as the physical agreement rate would give a biased answer under either model.
+
+For example, after a double positive report the probability that $U_t=1$ is $9/10$ if the prior on $U_t$ is fair. The posterior probability of physical agreement in A is still one. In B, given $U_t=0$ and this report, each physical bit is one with probability $3/4$. Given $U_t=1$ the corresponding probability is $7/12$. The two bits are conditionally independent given the regime and these readings. The resulting agreement probability is $(1/10)(5/8)+(9/10)(37/72)=21/40$.
+
+For any word of positive probability the likelihood ratio is one. A Bayesian analysis that places mass on both models keeps their prior odds. The data can still reveal the driver, which helps predict reports. The interpretation of the driver remains underdetermined.
+\newpage
+\subsection{A finite check for an unbounded family of words}
+For a finite hidden state model let $M_y$ be its emission matrix for symbol $y$ followed by its transition matrix. With initial row $\pi$, a word has probability $\pi M_{y_1}\cdots M_{y_T}\mathbf{1}$. A final stochastic transition disappears against the vector of ones. To compare two such models, use the signed initial row $v=(\pi_A,-\pi_B)$ and block-diagonal matrices $M_y=\operatorname{diag}(M_y^A,M_y^B)$.
+
+Start a row basis with $v$. For every unprocessed basis row $u$, form $uM_y$ for every symbol, adding any linearly independent row. Stop if a generated row has nonzero sum or if the basis closes. This is the finite-span equivalence method for probabilistic automata~\cite{tzeng}.
+\begin{lemma}
+If the span is closed under the symbol matrices and every basis row annihilates $\mathbf{1}$, the two word laws agree for every horizon.
+\end{lemma}
+\begin{proof}
+The signed row for the empty word belongs to the span. Closure keeps it there after appending any symbol. By linearity, every such row has sum zero. This sum is the difference of the two word probabilities.
+\end{proof}
+Each independent row raises the rank in an ambient space of dimension at most the sum of the two state counts. For Proposition~\ref{pr:alias} the exact rational computation closes at rank two. Each channel admits zero, one or an unobserved symbol. The nine resulting operators cover four externally selected masks. Normalization is per mask. Summing over all nine symbols as if they were disjoint outcomes of one experiment would give a total of four.
+
+The implementation visits 18 row--symbol products. Imposing a limit of 17 yields an inconclusive computation. In particular, reaching that limit without seeing a distinguishing word gives no certificate of equality. Here the direct probabilistic proof and the closed-span check agree.
+
+\subsection{Designing another measurement}
+Suppose we can also read two probes $Z_i$ with
+\[
+ \pp(Z_i=X_i\mid X_i)=3/4 .
+\]
+Use independent binary flip noise, independent of the ordinary measurement noise. This changes the experiment. In A, the probability of $Z_1=Z_2=0$ is $(9/16+1/16)/2=5/16$. In B it is $1/4$. The difference of $1/16$ is already a witness against equality. The next question is how much information this witness captures compared with the full set of possible readings.
+
+\newpage
+\subsection{The cost of deciding which world generated the data}
+For probability laws $P,Q$ on a finite alphabet, write
+\[
+ \TV(P,Q)=\sup_D |P(D)-Q(D)|=\tfrac12\sum_y |P(y)-Q(y)|.
+\]
+For general probability measures we use the supremum definition. Passing both laws through the same observation kernel cannot increase this distance. Indeed, the probability of any output event is the expectation of a function taking values in $[0,1]$.
+
+\begin{prop}\label{pr:risk}
+Let two equally likely worlds with report laws $P,Q$ have scalar estimands separated by $\Delta$. The smallest expected absolute estimation error is $\Delta(1-\TV(P,Q))/2$. Every estimator's larger world-specific risk is at least this large.
+\end{prop}
+\begin{proof}
+At report $y$ choose the endpoint with greater likelihood. This minimizes a weighted sum of absolute deviations, with minimized contribution $\Delta\min(P(y),Q(y))/2$. Summing gives the claim. The maximum risk is at least the average.
+\end{proof}
+For binary classification take $\Delta=1$. To estimate the population probability of physical agreement take $\Delta=1/2$. This second problem concerns a parameter of the world, distinct from guessing whether a particular pair agreed.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[study=masked,height=4.5cm,ybar,bar width=21pt,xmin=-.55,xmax=4.55,
+ ymin=0,ymax=.2125,xtick={0,...,4},xticklabels={$Y_1Y_2$,$Y_1Z_1$,$Y_1Z_2$,$Z_1Z_2$,$Y_1Y_2Z_1Z_2$},
+ ytick={0,.0625,.125,.1875},yticklabels={$0$,$1/16$,$1/8$,$3/16$},ylabel={One-epoch TV}]
+\addplot[fill=sea,draw=sea] coordinates {\maskPlot};
+\end{axis}\end{tikzpicture}
+\end{center}
+\figtext{Separation under five fixed measurement choices. Each bar uses the full probability law on its own observed bits. The two ordinary channels alone have separation zero.}
+For all four channels the optimal classification error is $13/32$ and the minimum average absolute error for agreement is $13/64$. The cross-object choice $Y_1,Z_2$ is more informative than $Y_1,Z_1$. In B the same-object pair retains dependence through $X_1$ while the cross-object pair loses it. Measuring dependence across objects exposes the difference between the worlds.
+
+With estimated report laws at TV errors $\epsilon_A,\epsilon_B$, the triangle inequality bounds the error in the reported separation by $\epsilon_A+\epsilon_B$. A strictly positive lower margin requires the measured gap to exceed this sum. A posterior bound conditional on one particular report cannot supply those two predictive guarantees.
+\newpage
+\section{Prediction in the presence of ambiguity}\label{sec:forecast}
+\subsection{A separate experiment with random availability}
+Here the experiment lasts three epochs. Two object slots and one clutter slot can each emit a high mark, a low mark or nothing. When the sensor is available we observe the counts $(H,L)$, where $H+L\leq 3$. Otherwise the symbol is $\bot$. The full alphabet has eleven elements. A second interface keeps $\bot$ and $H$ only, giving five elements.
+
+The six models in this experiment share the slot probabilities in Appendix~\ref{app:rates}. They differ in what is persistent, which slots share a driver and whether one emission influences the next slot.
+\begin{center}
+\begin{tabular}{lrp{.58\linewidth}}\toprule
+Mechanism & Prior & Construction\\\midrule
+Field & $3/20$ & A shared persistent binary regime controls all three slots.\\
+Sensor & $1/20$ & The regime belongs to the sensor. Fresh fair bits perturb detection probabilities.\\
+Common nuisance & $1/5$ & The shared regime has slightly lower persistence.\\
+Independent & $1/5$ & Availability is fair. Each slot averages over its own fair regime.\\
+Interaction & $1/5$ & The independent construction also lets the first slot affect detection in the second.\\
+Hybrid & $1/5$ & The field construction includes that interaction.\\\bottomrule
+\end{tabular}
+\end{center}
+The sensor perturbation averages out exactly because each slot mass is affine in detection probability and the perturbations are independent. The field and sensor laws agree. Their posterior odds remain $3:1$ for every word with positive mixture probability. A posterior preference for the field over this sensor explanation comes entirely from their prior allocation.
+
+\subsection{Testing a close rival}
+The common nuisance gives a harder quantitative question than a comparison with an independent model. Its regime persists with probability $223/256$ versus $224/256$ for the field. For field mass $f$ and nuisance mass $g$, consider a randomized test $\phi$ of size at most $\alpha=1/20$ under $g$. For every $c\geq0$,
+\[
+ \sum_y f(y)\phi(y)\leq c\alpha+\sum_y(f(y)-cg(y))_+ .
+\]
+Choose $c$ where the upper likelihood-ratio tail first reaches $\alpha$. Reject above the cutoff and randomize on ties to exhaust the size. This attains the inequality~\cite{np}. Direct summation gives power $0.050433$ on 1,331 complete words and $0.050413$ on 125 coarsened words. The corresponding TVs are $0.003031$ and $0.002799$. Even the best size-constrained test has little power here.
+\newpage
+\subsection{How much do the marks add?}
+The prediction target is $R=\ind\{Y_3\ne\bot,\ H_3>0\}$. For a feature $D$ of the first two observations, forecast $r(D)=\pp(R=1\mid D)$ under a specified training law. The expected Brier loss $\E[(R-r(D))^2]$ rewards honest probabilities~\cite{gr}. With the correct training law the gain from refining $D$ to $D'$ is $\E[(r(D')-r(D))^2]$ by conditional orthogonality.
+\begin{center}
+\begin{tabular}{lr}\toprule
+Information used by predictor & Mixture risk\\\midrule
+Independent model, unconditional & .196017\\
+Mixture, unconditional & .190735\\
+Mixture, availability at both epochs & .189664\\
+Mixture, availability and high counts & .189547\\
+Mixture, complete observations & .189517\\\bottomrule
+\end{tabular}
+\end{center}
+Matching the event rate already captures 81.26\% of the gain relative to independence. Using availability raises this cumulative fraction to 97.73\%. Once availability is known the marks improve risk by just $0.0001473$. Among all words on either interface, none puts $4/5$ of posterior mass on one observational equivalence class. Under that decision rule every case yields abstention.
+
+\begin{center}
+\ref{shift}\\
+\begin{tikzpicture}
+\begin{axis}[study=shift,xmin=0,xmax=100,xtick={0,25,50,75,100},ylabel={Risk gain $\times\,10^3$},
+ xlabel={Shift toward independent law (\%)},ytick={-6,-3,0,3,6},ymin=-7,ymax=7.5]
+\seriespair{\indPlot}{\avPlot}
+\legend{Independent baseline,Availability baseline}
+\end{axis}\end{tikzpicture}
+\end{center}
+\figtext{Baseline risk minus complete-forecast risk under changes in the generating mixture. The forecasts remain fixed. Positive values favor the complete forecast.}
+
+Let the evaluation law be $(1-w)P_{\rm mix}+wP_{\rm ind}$. Each fixed forecast's risk is affine in $w$. The independent baseline's excess risk changes from $0.00649939$ to $-0.00571072$, crossing zero at $w\simeq0.5323$. The full forecast retains an advantage over the availability forecast across this particular shift. Prediction quality depends on the comparator and the evaluation law. Neither a gain nor a reversal determines which mechanism generated the measurements.
+\newpage
+\section{How errors move through inference}\label{sec:conditioning}
+\subsection{Prediction and normalization}
+Now fix a model. A stochastic kernel $K$ obeys
+\[
+ \TV(PK,QK)\leq \delta(K)\TV(P,Q),\quad
+ \delta(K)=\max_{i,j}\TV(K_i,K_j)
+\]
+for finite input states. Subtract the common mass of $P,Q$. The residual measures each have mass $\TV(P,Q)$, and after normalization their predictions are convex combinations of the kernel rows. Their distance is bounded by the largest row distance. For a kernel approximation one can add $\sum_i Q_i\TV(K_i,\widehat K_i)$ by the triangle inequality. If a trajectory records its prefix, distinct prefixes can remain disjoint after extension even when the current states mix perfectly.
+
+Conditioning requires a different calculation. For a common nonnegative likelihood $g$ bounded by $M$, let $Z_P=P(g)>0$ and $P^g=gP/Z_P$ with the analogous definitions for $Q$. Then
+\begin{equation}
+ \TV(P^g,Q^g)\leq \min\left(1,\frac{M\TV(P,Q)}{\max(Z_P,Z_Q)}\right).
+ \label{eq:condition}
+\end{equation}
+Indeed, for any event $D$,
+\[
+ Z_P(P^g(D)-Q^g(D))=(P-Q)\big[g(\ind_D-Q^g(D))\big].
+\]
+The bracketed function has oscillation at most $M$, giving a bound with $Z_P$. Exchange $P$ and $Q$ to obtain the larger denominator. With uncertain likelihoods an additional discrepancy term is needed. The sensitivity of normalized Bayesian updates to evidence is also central to more general stability results~\cite{sprungk}.
+
+\subsection{A factor of five hundred}
+Take $P=(1,1,998)/1000$, $Q=(0,1,999)/1000$ and $g=(1,1,0)$. The priors differ by $1/1000$. The evidences are $1/500$ and $1/1000$. The posteriors are $(1/2,1/2,0)$ and $(0,1,0)$. Their distance $1/2$ attains~\eqref{eq:condition}.
+
+The same amplification occurs with strictly positive likelihoods. Use priors $(1,999)/1000$ and $(0,1000)/1000$ and relative likelihoods $(999,1)$. The posterior probability of the first state moves from one half to zero. Multiplying all likelihoods by $10^{-40}$ or $10^{40}$ leaves both examples unchanged after normalization. Evidence in isolation has arbitrary scale. What matters in~\eqref{eq:condition} is its size relative to the likelihood bound.
+
+A product of these amplification bounds can quickly exceed one. It then supplies no useful horizon guarantee. We examine a joint calculation that avoids multiplying separate stepwise bounds.
+\newpage
+\subsection{A small alternative that becomes certain}
+Consider two equally likely, fixed field states with values zero and one. At the first scan the birth intensity has total mass one. At the second it is zero. Detection and survival are certain, and clutter is Poisson with mean $\lambda=10^{-18}$ per scan. Observe a single mark at zero and then an empty scan. A true object generating the first mark would have survived and been detected again. Thus the only possible explanation is no birth and one clutter mark at the first scan. For standard normal clutter density $\varphi$, the joint density of these data is
+\[
+ e^{-1}\lambda e^{-2\lambda}\varphi(0).
+\]
+The posterior field mean remains $1/2$ and the live count is zero. A filter that stores just the rounded probability of existence can lose the complementary branch when subtracting from one. The corrected calculation preserves absence separately, including across restart. Both the finite and Gaussian examples check the same log density. At $\lambda=0$ every explanation vanishes, and the algorithm must decline to normalize.
+
+\subsection{Estimating the cost of discarding histories}
+For an event $S$ of retained histories with $P(S)>0$, write $p=P(S^c)$ and $P_S=P(\cdot\mid S)$. A reported approximation $Q$ may differ from $P_S$ even on its support.
+\begin{prop}\label{pr:retain}
+Suppose $Q(S)=1$, $\TV(P_S,Q)\leq d\leq 1$, and the retained and omitted unnormalized masses on the same scale are respectively at least $L>0$ and at most $U\geq0$. Then
+\[
+ p\leq\TV(P,Q)\leq p+(1-p)d\leq \frac{U+Ld}{L+U}.
+\]
+\end{prop}
+\begin{proof}
+Test $S^c$ for the lower bound. Decompose $P$ into its retained and omitted conditional laws, with weights $1-p$ and $p$. Convexity of TV bounds the retained contribution by $(1-p)d$ and the omitted contribution by $p$, including the case $p=0$. Substitute $p\le U/(L+U)$ into the increasing affine expression.
+\end{proof}
+For exact renormalization on $S$, the error is precisely $p$. This identity alone gives no computational saving. The missing ingredient is a way to control the omitted weight. The next two sections obtain it in different ways. One exploits symmetry among origins and the other sums finite forward messages before ranking paths.
+
+A severe limit persists even without observations. For 128 independent fair binary epochs, any eight distinct paths carry probability $8/2^{128}$. Retaining and renormalizing them gives TV $1-8/2^{128}$. A forward message on the last bit still gives its exact fair distribution with two states.
+
+\newpage
+\section{One continuous amplitude, two finite calculations}
+Suppose a single unknown amplitude $\theta$ is uniform on $[0,1]$. At each of $n$ opportunities, conditional on $\theta$, a mark comes from an object with probability $\theta$ and from clutter otherwise, independently over time. Denote the two labels by $O,C$. A positive mark has probability $3/4$ under $O$ and $1/4$ under $C$. We first condition on $n$ positive marks. A single shared scalar induces dependence among the assignments after integration.
+
+\subsection{Integrate by counting the objects' marks}
+For one ordered origin history $h$ with $k$ object labels, its joint mass with the observations is
+\begin{equation}
+ w(h)=\frac{3^k}{4^n}\int_0^1\theta^k(1-\theta)^{n-k}\,d\theta
+ =\frac{3^k}{4^n(n+1)\binom nk}.
+ \label{eq:path}
+\end{equation}
+The integral is the beta integral with integer parameters. Exactly $\binom nk$ histories share this mass. Summing the resulting geometric series, for $K$ the number of object labels we obtain
+\begin{equation}
+ Z_n=\frac{3^{n+1}-1}{2(n+1)4^n},\qquad
+ \pp(K=k\mid +^n)=\frac{2\cdot3^k}{3^{n+1}-1}.
+ \label{eq:class}
+\end{equation}
+Given $K=k$ and the marks, the ordering is uniform over the class and $\theta$ has the $\operatorname{Beta}(k+1,n-k+1)$ law, independently of the ordering. The posterior mean is the weighted sum of $(k+1)/(n+2)$ under~\eqref{eq:class}.
+
+\subsection{A two-opportunity calculation}
+For $n=2$ the histories $CC,CO,OC,OO$ have weights $(2,3,3,18)/96$. Their sum is $13/48$. Dividing by the evidence gives class probabilities $(1,3,9)/13$. The mean amplitude is $17/26$. Discarding $CC$ and conditioning on the remaining histories costs exactly $1/13$ in TV. These numbers will provide simultaneous checks of a continuous integration routine and a discrete history routine.
+
+The example isolates a common scalar. A spatial field with many unknown coordinates will generally destroy the simple grouping by $K$. Even in one dimension, conditioning on $+^n$ selects increasingly rare words since $Z_n$ decreases on the order of $(3/4)^n/n$. We can now ask whether a calculation on the count is enough to reconstruct an ordered trajectory.
+\newpage
+\subsection{Integrate the same model as a polynomial}
+Marginalize the label at each opportunity while holding the amplitude fixed. The conditional likelihood is $g_n(\theta)=((1+2\theta)/4)^n$. The evidence and mean are
+\[
+ Z_n=\int_0^1g_n(\theta)\,d\theta,\qquad
+ \E[\theta\mid+^n]=\frac{\int_0^1\theta g_n(\theta)\,d\theta}{Z_n}.
+\]
+We evaluate both integrals by forming polynomial products in the Bernstein basis~\cite{farouki}. On a cell $[a,b]$ substitute $\theta=a+(b-a)u$ and write $B_{i,d}(u)=\binom di u^i(1-u)^{d-i}$. For polynomials with coefficients $p_i$ in degree $d$ and $q_j$ in degree $e$, the product coefficients are
+\[
+ c_k=\sum_{i+j=k}p_i q_j\,\frac{\binom di\binom ej}{\binom{d+e}k}.
+\]
+This follows by multiplication of the basis functions. Since $\int_0^1 B_{k,d+e}(u)\,du=1/(d+e+1)$, the cell integral is $(b-a)\sum_k c_k/(d+e+1)$. Applying the rule again with the observable includes its dependence on the likelihood. Multiplying separately averaged factors would generally change the answer.
+
+The calculation uses rational coefficients. Nonnegative Bernstein coefficients certify that a density or likelihood is nonnegative on the cell. A negative coefficient alone does not establish a negative function value. When a sign check remains unresolved, one may subdivide within a budget. A positive denominator is required for a posterior ratio. The code reports an outward dyadic interval around the rational result and separately reports whether the tolerance was met.
+
+\subsection{A finite smoother as a second check}
+After $i-1$ labels with $k$ object origins the prior predictive probability of the next object label is $(k+1)/(i+1)$. For a fixed label prefix its observed marks supply no additional information about $\theta$. We can therefore integrate $\theta$ out and propagate the state consisting of the running count and most recent label. The next step moves to $(k+1,O)$ or $(k,C)$ with the indicated probabilities, then weights the state by its mark likelihood.
+
+In the finite smoother each opportunity has exactly one observed mark. The state decides whether an object emits or a clutter draw supplies that mark. The conditional origin assignment is unique, so the path budget isolates the effect of discarding state histories. Six one-cell polynomial calculations at $n=1,2,4,8,12,16$ recover the rational evidence and mean above. All six 16-bit enclosures contain the mean and meet tolerance $10^{-4}$. The finite solver also checks the count law at $n=24,32$, beyond the polynomial input degree used here.
+\newpage
+\subsection{Retain a count and reconstruct the order}
+\begin{prop}\label{pr:geometric}
+For $0\leq b\leq n$ an integer, retain the classes with at most $b$ clutter labels. Draw a class with its renormalized probability, then sample an ordering uniformly within it and draw the amplitude from its conditional beta law. The TV error on the joint law of origins and amplitude, and on the ordered origins alone, is
+\[
+ \frac{3^{n-b}-1}{3^{n+1}-1}<3^{-(b+1)} .
+\]
+\end{prop}
+\begin{proof}
+The decoder restores the original conditional distribution on the retained event. The omitted event is determined by the origins, so Proposition~\ref{pr:retain} is exact on both spaces. Summing~\eqref{eq:class} from zero through $n-b-1$ gives the fraction. Multiplication by $3^{b+1}$ gives numerator $3^{n+1}-3^{b+1}$, strictly less than the denominator.
+\end{proof}
+This bound requires no enumeration of the omitted paths. An ordering can be sampled sequentially by choosing an object with probability equal to its remaining count divided by the remaining length. Producing the entire order still takes $n$ steps.
+\begin{center}
+\ref{paths}\\
+\begin{tikzpicture}
+\begin{axis}[study=paths,height=4.8cm,xmin=0,xmax=33,ymin=-.015,ymax=.34,
+ xtick={1,4,8,12,16,24,32},ytick={0,.1,.2,.3},xlabel={Opportunities},ylabel={Ordered-history TV}]
+\seriespair{\pathPlot}{\classPlot}
+\legend{Four highest-mass paths,Four decoded count classes}
+\end{axis}\end{tikzpicture}
+\end{center}
+\figtext{Retaining up to four entries of each kind. At $n=32$ the four classes encode 5,489 paths. Equal entry counts do not imply equal computational cost.}
+At $n=32$ the two losses are $0.312500$ and $0.012346$. We checked each of three path widths (1, 4 and 16) at eight horizons against a ranking of~\eqref{eq:path} with multiplicities. The class comparison uses the analytic decoder.
+
+\textbf{Break the symmetry.} For marks $(+,-)$ the weights after normalization on $OO,CC,OC,CO$ are $(6,6,9,1)/22$. A uniform decoder within the one-object class replaces $(9,1)/22$ by $(5,5)/22$. It costs $2/11$ in TV even with every class retained. The count law itself stays exact. This is the within-support error in Proposition~\ref{pr:retain}.
+\newpage
+\section{Clocks, clutter and the cost of a path budget}
+\subsection{A coupled clock experiment}
+Consider three epochs $a,b,c$ and two sensors. Sensor A reports $(1,1)$ and later in physical time $(0)$. A common early clock assigns them to $a,b$ with probability $1/3$. A late clock assigns them to $b,c$ with probability $2/3$. Sensor B has an observed empty exposure at $b$ in both schedules. The packets arrive in the order B, then A's singleton, then A's pair. The unknown physical sequence can be empty, contain one object or contain a pair, with the transition rows in Appendix~\ref{app:clock}.
+
+A history includes the clock, the physical path and the origin of each position in each report. A generative reference enumerates detections, clutter draws and permutations before selecting the observed words. It gives 107 positive histories, evidence $1540033/388800000$ and posterior early-clock mass $355646/1540033$.
+
+\subsection{Obtain the denominator without a path list}
+For fixed clock $c'$ let $K_t(i,j)$ be a transition probability. Let $L_t(j)$ multiply the likelihoods of the reports assigned to epoch $t$, each summed over all local origins by~\eqref{eq:origin}. With the empty product equal to one, propagate
+\[
+ \alpha_t(j)=L_t(j)\sum_i \alpha_{t-1}(i)K_t(i,j).
+\]
+Initialize with the state prior. Sum the final vector and mix with the clock probabilities to obtain $Z$. This recurrence applies when the state retains all predictive information. For a finite state count $s$ and $T$ epochs the dense transition work per clock is $O(Ts^2)$ in addition to the scan likelihoods. An exact local assignment sum may still require an occupied-object mask of exponential size.
+
+The smoother runs a second message restricted to retained origin assignments. A separate ranked list keeps high-mass prefixes per state before the final global cut. Its weights can be compared with the full forward sum. In the point-law experiment the returned path probabilities equal their original weights divided by the sum of retained weights.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Origin cap & Path cap & Paths retained & Joint TV\\\midrule
+1 & 1,024 & 16 & $4540805/13860297$\\
+2 & 1,024 & 51 & $579955/4620099$\\
+16 & 5 & 5 & $503233/1540033$\\
+16 & 1,024 & 107 & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+Increasing the final path budget cannot recover an origin excluded at the scan. Even with 1,024 slots the first row loses about one third of the posterior.
+\newpage
+\subsection{A smaller global error can hide a worse estimate}
+We held the scan sequence fixed and varied the detection and clutter probabilities over nine laws. Crossing three origin caps and five path caps gives 135 calculations. The generative reference and the full forward evidence agree as fractions in every cell. Each reported distribution is the corresponding reference conditional on its support. Every cell with both caps maximal recovers that reference exactly.
+
+At origin cap 16 the TV losses range from $0.0602$ to $0.6959$ at width five and from $0.000154$ to $0.07754$ at width 64. With width 1,024 and only one origin allowed per local selection, the range is $0.0939$ to $0.6494$. A limit on local assignments can dominate the final error.
+\begin{center}
+\ref{clocks}\\
+\begin{tikzpicture}
+\begin{axis}[study=clocks,xmin=-.1,xmax=4.1,ymin=-.035,ymax=.95,
+ xtick={0,...,4},xticklabels={1,5,16,64,1024},ytick={0,.2,.4,.6,.8},
+ xlabel={Path cap (discrete settings)},ylabel={Absolute error}]
+\seriespair{\jointPlot}{\eventPlot}
+\legend{Joint total variation,Final pair probability}
+\end{axis}\end{tikzpicture}
+\end{center}
+\figtext{Detection $1/4$, low clutter and origin cap 16. The final pair event becomes less accurate between the second and third settings although the largest possible event error falls.}
+
+The reference probability for the pair at epoch $c$ is $0.363560$. At width five the signed estimate-minus-reference error is $-0.087916$. At width 16 it is $-0.106262$, while joint TV falls from $0.695873$ to $0.437159$. One can see how this happens by adding a disjoint block $B$ of paths to a retained set $S$. For any event $D$,
+\[
+ P(D\mid S\cup B)-P(D\mid S)=
+ \frac{P(B)}{P(S\cup B)}\big[P(D\mid B)-P(D\mid S)\big].
+\]
+The added paths may move the estimate away from the full law. A better uniform ceiling allows this change whenever the old event error was well below its ceiling.
+
+Across 108 adjacent width increases at fixed law and origin cap, five increased absolute early-clock error and four increased absolute terminal-pair error. These are exploratory counts over a designed grid with shared inputs. They measure neither independent repetitions nor a deployment frequency. The grid supports reporting the error on a named query alongside a global bound.
+\newpage
+\subsection{When a zero evidence floor can be repaired}
+The clock test also separates uncertainty about parameters from path loss. Keep the two clock-conditional laws fixed. Let $r$ be the early-clock prior and $1-r$ the late prior. Let $Z_E,Z_L>0$ denote the conditional evidences and $P_E,P_L$ the two posteriors on the common history space with clock labels. Fix a reported approximation $Q$ computed at $r_*=1/3$.
+
+\begin{prop}\label{pr:endpoints}
+On any closed subinterval of $[0,1]$ the least evidence and the greatest TV from $Q$ are attained at endpoints, possibly different ones.
+\end{prop}
+\begin{proof}
+Evidence $Z(r)=rZ_E+(1-r)Z_L$ is affine. The posterior is $P_r=\lambda(r)P_E+(1-\lambda(r))P_L$, where $\lambda(r)=rZ_E/Z(r)$. The derivative of $\lambda$ is $Z_E Z_L/Z(r)^2>0$. Hence each interior law is a convex combination of the two endpoint laws. Convexity of $\TV(\cdot,Q)$ proves the assertion.
+\end{proof}
+
+A generic interval calculation bounds the two weights separately. Over the whole prior interval their lower endpoints are both zero. The simultaneous value $(0,0)$ violates the sum constraint. In this example the constrained evidence is at least $177823/64800000$. Across six intervals and four widths, the generic calculation gave 20 bounds and refused four times. Each refusal occurred on the full prior range. Using the full nominal path list gives the following comparison.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Early prior & Actual worst TV & Generic ceiling\\\midrule
+$[1/4,5/12]$ & .069261 & .266698\\
+$[0,2/3]$ & .314751 & .761968\\
+$[0,3/4]$ & .412136 & .827636\\
+$[0,1]$ & .769066 & No positive floor\\\bottomrule
+\end{tabular}
+\end{center}
+These endpoint results use a separate calculation that preserves the complementary probabilities. They require a fixed comparator and fixed conditional laws. A scan with five marks when at most two objects and two clutter returns can emit is genuinely impossible. No interval refinement resolves that case.
+
+\section{What the examples establish}
+A longer record of the same channels cannot resolve the first pair of explanations. A new measurement changes that conclusion, although substantial decision risk remains. Within a chosen model, a smaller representation earns its accuracy through a valid conditional reconstruction or a controlled omitted mass. The practical questions are which observations distinguish the proposed mechanisms, which event matters, and how the algorithm controls error for that event. A field application needs its own observation model, independent calibration and evaluation of those three questions.
+
+\newpage
+\appendix
+\section{Complete specification of the forecast experiment}\label{app:rates}
+Let $z\in\{0,1\}$ be a fair initial regime with probability $7/8$ of persisting, except for the alternatives specified below. In the first epoch the probability of availability given $z$ is $(3/4,1/4)_z$. In later epochs it is $(2/3,1/6)_z$ after an outage or $(7/8,1/3)_z$ after an available epoch. The new regime is drawn before availability.
+
+The following table supplies detection probability $d$ and conditional high-score probability $h$ for each slot. Given availability, a slot's probabilities of no mark, a high mark and a low mark are $(1-d,dh,d(1-h))$.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Slot & $d_0$ & $d_1$ & $h_0$ & $h_1$\\\midrule
+First object & $1/8$ & $3/4$ & $1/2$ & $3/4$\\
+Second object & $1/3$ & $7/8$ & $2/3$ & $4/5$\\
+Clutter & $1/8$ & $1/4$ & $1/4$ & $1/2$\\\bottomrule
+\end{tabular}
+\end{center}
+The field model multiplies these three masses for fixed $z$. The sensor model adds an independent equiprobable $\pm1/16$ to each detection probability. The nuisance model changes only regime persistence to $223/256$. In the independent and interaction models each step uses fair availability, independent of the past, and the slot mass is averaged over a fresh local regime. Averaging $d$ and $h$ separately would give an incorrect high-mark probability. In the interaction and hybrid models add $1/16$ to the second slot's detection probability if the first slot emits and subtract $1/16$ otherwise. The hybrid retains the field regime and availability law.
+
+\subsection{Two evaluations of the word probabilities}
+A detailed post-emission state records the regime and either the unavailable symbol or three ordered slot outcomes. There are $2(1+3^3)=56$ states. Group the states by regime and observed symbol. The next aggregate transition row is identical throughout each group because the past enters through regime and availability alone. Summing the initial masses and propagating these common transition rows gives the reduced calculation.
+
+The second evaluator keeps the input laws and sums over all eight driver paths. Within each epoch it aggregates slot outcomes by counts and projects to the selected interface. It checks the complete word law, posterior odds, decision rule and likelihood-ratio calculation. To evaluate the forecasts, group histories by predictor input, form the conditional frequency of the final event in the training law and average the two possible squared errors under the evaluation law. The tabulated risks come from exact sums with rounding at output.
+\newpage
+\section{Clock experiment and numerical checks}\label{app:clock}
+Use state orders $(0,1)$ at $a$, $(1,2,0)$ at $b$ and $(2,1)$ at $c$, where an integer denotes cardinality. The initial row and subsequent kernels are
+\[
+ \pi_a=(2/5,3/5),\qquad
+ K_b=\begin{pmatrix}1/5&0&4/5\\1/3&1/2&1/6\end{pmatrix},
+ \qquad K_c=\begin{pmatrix}1/3&2/3\\1/2&1/2\\0&1\end{pmatrix}.
+\]
+Each state uses the first $j$ objects when its cardinality is $j$. In the reference law the first and second objects have detection probabilities $2/3$ and $1/2$. Their mark laws on $(0,1)$ are $(2/3,1/3)$ and $(1/4,3/4)$, respectively. Clutter marks have probabilities $(2/5,3/5)$. The design crosses four choices as follows.
+\begin{center}
+\begin{tabular}{lp{.64\linewidth}}\toprule
+Factor & Values\\\midrule
+Detection & Both $1/4$, reference, both $9/10$\\
+Clutter count $(0,1,2)$ & $(.90,.09,.01)$, $(1/2,1/3,1/6)$, $(.10,.30,.60)$\\
+Local origin cap & $1,2,16$\\
+Path cap & $1,5,16,64,1024$\\\bottomrule
+\end{tabular}
+\end{center}
+For each of the $3\cdot3$ laws, compute the reference over clock, state sequence and origin tuples. The smoother sums over occupied-object masks, retaining a ranked subset for reconstruction. It orders by decreasing nominal mass with ties settled by increasing internal key. Report identifiers are $x$ for the double mark, $y$ for the singleton and $z$ for the empty report. The within-epoch order uses the identifiers. The common input table fixes state indices, which matter for ties.
+
+\subsection{Checking prior uncertainty from overlap}
+For nominal law $P_*$ define $a_E(r)=3r$ and $a_L(r)=3(1-r)/2$. Let $D(r)=a_E(r)P_*(E)+a_L(r)P_*(L)$. For the clock label $c(h)$ and the fixed approximation supported on $S$,
+\[
+ Z(r)=Z_*D(r),\qquad
+ \TV(P_r,Q)=1-\sum_{h\in S}\min\big\{Q(h),a_{c(h)}(r)P_*(h)/D(r)\big\}.
+\]
+This check needs the two clock masses and nominal probabilities on $S$. We compared it with fresh full enumeration at the endpoints and midpoint of each interval. Widths $5,16,64,1024$ were crossed with the four intervals in Section~7.4, the singleton $\{1/3\}$ and $[97/300,103/300]$. The endpoint proof supplies coverage between evaluations.
+\newpage
+\section{Other model families and proof boundaries}
+\subsection{Changing the observation measure}
+In the two-camera example, a live object misses with probability $1-p_i$ and a detection is of category one with probability $z_i$. Independent Poisson clutter of rate $\lambda$ has mark probabilities $q_0,q_1$. Conditional on the common physical state and field, the likelihood of counts $(a,b)$ is the coefficient of $u^av^b$ in
+\[
+ \exp\{\lambda(q_0u+q_1v-1)\}
+ \prod_i[1-p_i+p_i((1-z_i)u+z_iv)].
+\]
+Enumeration over origins and polynomial convolution give two finite implementations of this coefficient. At $(u,v)=(1,1)$ the generating function is one. The constant term is $e^{-\lambda}\prod_i(1-p_i)$. A sensor whose outage is externally specified is omitted from this product of sensor likelihoods.
+
+For Gaussian clusters an object can produce several returns per active sensor. With measure $\sum_{n\ge0}(1/n!)\,dy_1\cdots dy_n$ on symmetric patterns for each sensor, a live trajectory $x$ with fixed Poisson rates $\lambda_s$ has miss probability $q(x)=e^{-\sum_s\lambda_s}$. Its density for a nonempty block $B$ of returns is
+\[
+ \psi_B(x)=q(x)\prod_{(s,y)\in B}\lambda_s f_s(y\mid x).
+\]
+Here $f_s$ is a normalized mark density. Thinning an undetected Poisson process of trajectory intensity $\mu$ by the miss probability leaves intensity $q\mu$. The probability of no positive-return trajectory from that process is $\exp\{-\int (1-q)\,d\mu\}$. An existing Bernoulli track of existence $r$ and trajectory law $p$ has miss weight $(1-r)+r\int q\,dp$. Conditioning on the shared field and nuisance history is essential to the independence used in these formulas. Interaction among groups can violate it.
+
+\subsection{Gaussian and sampling calculations}
+For a fixed history with Gaussian prior covariance $K_\theta$, linear observation matrix $H_h$ and independent noise covariance $R_h$, the observation covariance is $S_h=H_hK_\theta H_h^\top+R_h$. A singular positive-semidefinite input may be valid even when a particular update requires an invertible innovation matrix. The implementation uses a scaled numerical screen and exact rational checks on ambiguous binary64 inputs. Exact sign checks do not certify downstream floating-point solves.
+
+In a separate interacting-group example, a 256-particle calculation at seed 17 differs from the finite reference by $0.025915$ in log evidence but by $0.365321$ in empirical current-state TV. The two diagnostics answer different questions. Smoothing on a retained particle cloud reweights states already represented. It cannot restore absent support. Neither diagnostic bounds an arbitrary continuous trajectory law.
+\newpage
+\section{Reproducibility and scope of verification}
+\textbf{Software.} Experiments use the corrected FFBBP runtime based on the \href{https://github.com/HMarcusWH/FFBBP/commit/d01280fa456ff37a2f13aa2f136cc646b94dc2a1}{audited merge d01280fa}. The repository's root installation applies the checked source corrections. A separate historical build reproduces the earlier preprint. The experiments here use synthetic inputs. No field data or external scoring labels enter the reported comparisons.
+
+\textbf{Replay.} From the repository root, follow \texttt{USER\_MANUAL.md} to install the package, then run each command in the same environment.
+\begin{verbatim}
+python -I -B paper/current/reproduce.py
+python -I -B docs/manual/guide_walkthrough.py
+\end{verbatim}
+The first command compares the tables with new calculations and checks the plot coordinates. The second runs the installed examples, including the camera experiment. Rational identities are tested before display rounding. The scripts compare finite implementations using shared input laws. They are complementary computations within this study.
+
+\textbf{Formal scope.} The proof inventory covers finite algebraic statements under explicit hypotheses. For example, a path-weight argument assumes nonnegative ordered endpoints for the same path support, a common scale per factor stage and a positive evidence floor. The program must still construct the intended graph and valid intervals. The mathematical arguments in this paper are given here in ordinary form. We claim no end-to-end machine proof of the Python solver, continuous integrals or observation model. The repository's proof map specifies the finite statements and their assumptions.
+
+\textbf{Earlier evidence.} The earlier preprint is retained for comparison. Numerical corrections include the rare-branch and covariance examples, generator covariance, likelihood tails and pruning. In studies where the source digest enters a seed, regenerating observations after a code change can change the experiment. Paired comparisons must hold the observation payload fixed. The software companion distinguishes fixed observations from fresh draws and records outstanding qualification questions.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{reid} D. B. Reid (1979). An algorithm for tracking multiple targets. \emph{IEEE Transactions on Automatic Control} 24, 843--854.
+\bibitem{tzeng} W.-G. Tzeng (1992). \href{https://doi.org/10.1137/0221017}{A polynomial-time algorithm for the equivalence of probabilistic automata}. \emph{SIAM Journal on Computing} 21, 216--227.
+\bibitem{np} J. Neyman and E. S. Pearson (1933). On the problem of the most efficient tests of statistical hypotheses. \emph{Philosophical Transactions of the Royal Society A} 231, 289--337.
+\bibitem{gr} T. Gneiting and A. E. Raftery (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association} 102, 359--378.
+\bibitem{sprungk} B. Sprungk (2020). \href{https://doi.org/10.1088/1361-6420/ab6f43}{On the local Lipschitz stability of Bayesian inverse problems}. \emph{Inverse Problems} 36, 055015.
+\bibitem{farouki} R. T. Farouki (2012). The Bernstein polynomial basis: A centennial retrospective. \emph{Computer Aided Geometric Design} 29, 379--419.
+\end{thebibliography}
+\endgroup
+\end{document}

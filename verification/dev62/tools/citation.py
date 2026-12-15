@@ -16,7 +16,7 @@ def validate(schema_path):
     if sha256(raw).hexdigest() != SCHEMA:
         raise ValueError('CFF schema differs from 1.2.0')
     record = yaml.safe_load((ROOT / 'CITATION.cff').read_bytes())
-    version = json.loads((ROOT / 'release/RELEASE_ID.json').read_bytes())
+    version = json.loads((ROOT / 'release/current/edition.json').read_bytes())
     jsonschema.validate(record, json.loads(raw))
     if (record['type'] != 'software' or record['version'] != version['edition']
             or record['repository-code'] != 'https://github.com/HMarcusWH/FFBBP'):
@@ -26,9 +26,9 @@ def validate(schema_path):
     paper, = record['references']
     guide = (ROOT / 'paper/README.md').read_text(encoding='utf-8')
     if (paper['type'] != 'generic' or paper['authors'] != record['authors']
-            or paper['year'] != 2026 or paper['version'] != 'DEV62'
+            or paper['year'] != 2026 or paper['version'] != 'DEV62 revised'
             or not guide.startswith('# ' + paper['title'] + '\n')
-            or 'paper/FFBBP_2_0_MASTER_PAPER.pdf' not in paper['notes']):
+            or 'paper/current/FFBBP.pdf' not in paper['notes']):
         raise ValueError('Preprint record and paper companion differ')
     print('Validated CFF 1.2.0 and research edition', record['version'])
 

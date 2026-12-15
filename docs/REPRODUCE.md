@@ -1,11 +1,13 @@
 # Reproduce an FFBBP result
 
+For the **revised article**, use the [six calculations and four plots](../paper/current/README.md). After installation run `python -I -B paper/current/reproduce.py` from the repository root. The numbered exhibits below belong to the original 47-page preprint.
+
 Choose the result you want to check. Each route below answers a different question. Start in the repository root and keep generated files in a new directory outside the checkout.
 
 | My goal | Start here | Evidence to compare |
 |---|---|---|
 | Run the software | [Install](INSTALL.md), [run the demo](QUICKSTART.md) and [vary a report](OWN_DATA.md) | The four run files, the conditioning event and the numerical status |
-| Check a table or plot | [Reconstruct the paper exhibits](#reconstruct-the-paper-exhibits) | Underlying numbers, units, edition and display rounding |
+| Check an original table or plot | [Reconstruct the paper exhibits](#reconstruct-the-paper-exhibits) | Underlying numbers, units, edition and display rounding |
 | Check a result from the installed API | [Reference environment](#reference-environment) and [installed behavior](#installed-behavior) | Exact test selections and numerical tolerances |
 | Investigate a scientific claim | [Claims](../verification/dev62/CLAIMS.md), [recorded evidence](#review-evidence-and-limits) and [mathematical checks](#review-mathematical-evidence) | Assumptions, code, tests, proof statements and remaining limits |
 | Run a fresh benchmark | [Measurement protocol](../verification/dev60/performance/README.md) | Workload, hardware, raw outputs, timeouts and scored pairs |

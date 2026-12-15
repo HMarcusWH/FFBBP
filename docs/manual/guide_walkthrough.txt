@@ -1,0 +1,13 @@
+Installed ffbbp-runtime 2.0.0.post2.dev61+build20261215.1 verified outside the checkout
+Camera B at time 1     both       joint      conditional    active
+return                 0.485326   0.188884   0.389189       2
+empty                  0.290546   0.112353   0.386695       2
+off                    0.542466   0.207987   0.383410       1
+Unknown availability refused without publishing a result
+Canonical digests and byte replay passed. A/B agree on 26 states in each case.
+CSV produced 5 scans. First time 0, mark -0.1, variance 0.0288.
+Refused stale digest, inactive scan with marks and indefinite noise. Singular noise accepted.
+Gaussian diagnostic log evidence -9.015648. Separate finite A/B example -5.811664.
+Groups with 256 particles and seed 17. Log evidence gap 0.025915, current-state TV 0.365321.
+All 16 masks agree with direct enumeration. TV for Y only 0, Z only 1/8, all four 3/16.
+All guide exercises passed.

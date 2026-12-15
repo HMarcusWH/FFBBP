@@ -66,6 +66,15 @@ def check(tmp):
         actual = run("quickstart", checkout, experiment + inspect, active)
         if not actual.endswith(expected.rstrip()):
             raise ValueError(f"Quickstart differs from its printed answer\n{actual}")
+        manual = blocks("USER_MANUAL.md", "bash", 11)
+        exercises = 'work=$(mktemp -d)\n' + "\n".join(manual[1:])
+        transcript = run("manual, paper and guide walkthrough", checkout, exercises, active)
+        saved = (checkout / "docs/manual/guide_walkthrough.txt").read_text(encoding="utf-8")
+        if not transcript.endswith(saved.rstrip()):
+            raise ValueError(f"Manual walkthrough differs from the reference\n{transcript}")
+        run("installed command table", checkout, "python -I -B docs/manual/check_commands.py", active)
+        run("corrected source rebuild", checkout,
+            'python -I -B release/current/build.py --out "$TMPDIR/candidate"', active)
         python = ("python", "-I", "-B", "-")
         if run("count", trial, tail, active, command=python) != "5e-33":
             raise ValueError("Unexpected count tail")

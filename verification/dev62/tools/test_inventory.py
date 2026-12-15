@@ -56,6 +56,16 @@ class Inventory(unittest.TestCase):
         with self.assertRaises(ValueError):
             inv.public_text(inv.PAPER, pdf)
 
+    def test_revised_paper_has_its_own_identity(self):
+        pdf = (inv.ROOT / inv.CURRENT_PAPER).read_bytes()
+        inv.reviewed_pdf(inv.CURRENT_PAPER, pdf)
+        for path, data in [(inv.PAPER, pdf), (inv.CURRENT_PAPER, pdf[:17] + b"!" + pdf[18:]),
+                           (inv.CURRENT_PAPER, (inv.ROOT / inv.PAPER).read_bytes())]:
+            with self.assertRaises(ValueError):
+                inv.reviewed_pdf(path, data)
+        with self.assertRaises(ValueError):
+            inv.public_text("paper/unknown.tex", b"unreviewed")
+
     def test_asset_boundary(self):
         self.assertEqual(inv.public_text("release/example.json", b"{}"), "{}")
         for path in ["paper/article.pdf", "paper/review.zip", "docs/sample.sqlite",

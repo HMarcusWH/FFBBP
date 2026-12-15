@@ -1,6 +1,8 @@
 # Using FFBBP
 
-[Project home](../README.md) · [Preprint](../paper/FFBBP_2_0_MASTER_PAPER.pdf) · [Mathematical specification](specification/README.md) · [Research status](../RESEARCH_STATUS.md)
+[Project home](../README.md) · [User manual](../USER_MANUAL.md) · [Revised paper](../paper/current/FFBBP.pdf) · [Mathematical specification](specification/README.md) · [Research status](../RESEARCH_STATUS.md)
+
+Follow the [complete manual](../USER_MANUAL.md) in order, or use this index to go directly to a task.
 
 ## Start with one experiment
 

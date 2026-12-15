@@ -1,5 +1,11 @@
 # Changelog
 
+## DEV62 revised research candidate · 15 December 2026
+
+- Added the [revised preprint](paper/current/FFBBP.pdf), editable source, six reproducible calculations and four figures. The 47-page edition remains available.
+- Added a [user manual](USER_MANUAL.md) with an installed-package walkthrough, replay, calibration and the main command reference.
+- Bound the [corrected candidate](release/current/README.md) to the audited wheel and source hashes. The earlier candidate retains its original metadata.
+
 ## Mathematical audit · unreleased
 
 - Corrected support loss in tracking, finite probability bounds, clock evidence, the synthetic Gaussian generator and independent reference checks. See the [audit and limitations](docs/audit/README.md).

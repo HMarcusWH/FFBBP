@@ -1,8 +1,28 @@
-# FFBBP: A Composite Bayesian Runtime for Latent-Field Inference Under Uncertain Association, Adversarial Deception, and Privacy Constraints
+# What can shared observations tell us about a group? Identifiability and approximation in latent-field tracking
+
+**Marcus Hermansson · Revised research preprint · 15 December 2026**
+
+16 pages of results and four pages of appendices and references
+
+[Read the revised paper](current/FFBBP.pdf) · [LaTeX](current/FFBBP.tex) · [Reproduce the results](current/README.md) · [User manual](../USER_MANUAL.md)
+
+Two instruments can agree because two objects share a physical cause or because the instruments share a disturbance. How much more can we learn by adding a measurement? And how much of that information survives when the inference algorithm discards possible histories?
+
+The revised paper follows these questions through exact finite examples, a continuous amplitude integrated by two methods and a clock experiment with uncertain origins. It uses the [corrected runtime](../verification/maintenance/README.md). [The software companion](current/README.md) links each calculation to its assumptions, script, data and checks.
+
+## Citation
+
+Hermansson, Marcus (2026). *What can shared observations tell us about a group? Identifiability and approximation in latent-field tracking*. FFBBP, DEV62 revised research preprint. [PDF](current/FFBBP.pdf)
+
+For software use [CITATION.cff](../CITATION.cff) and include your exact Git revision. The original paper below remains available for its historical methods, benchmarks and evidence. Its section numbers belong to that edition.
+
+---
+
+## FFBBP: A Composite Bayesian Runtime for Latent-Field Inference Under Uncertain Association, Adversarial Deception, and Privacy Constraints
 
 Marcus Hermansson · Research preprint · DEV62 · 15 December 2026 · 47 pages
 
-[Read the paper](FFBBP_2_0_MASTER_PAPER.pdf) · [Download the PDF](FFBBP_2_0_MASTER_PAPER.pdf?raw=1) · [Find a section in the code](SECTIONS.md) · [Rebuild the exhibits](exhibits/README.md) · [Citation](#citation)
+[Read the paper](FFBBP_2_0_MASTER_PAPER.pdf) · [Download the PDF](FFBBP_2_0_MASTER_PAPER.pdf?raw=1) · [Find a section in the code](SECTIONS.md) · [Rebuild the exhibits](exhibits/README.md) · [Citation](#original-citation)
 
 **Post-publication audit.** The PDF describes the original runtime. Read the [mathematical corrections](../docs/audit/README.md) before interpreting the simulation, pruning and verification results. The [rewrite plan](../docs/audit/PAPER_PLAN.md) identifies the results to retain, repeat and qualify. Both [builds](../verification/maintenance/README.md) are available from the checkout.
 
@@ -58,7 +78,7 @@ Section 30 uses three views of the same 8,028 historical identities.
 
 The runs used different inputs. No single run passed all 8,028. The [74 independent decisions](../verification/dev62/REQUIREMENTS.md) remain open, including evaluation on external data. The [claim register](../verification/dev62/CLAIMS.md) gives the scope and limits of each result.
 
-## Citation
+## Original citation
 
 Hermansson, Marcus (2026). *FFBBP: A Composite Bayesian Runtime for Latent-Field Inference Under Uncertain Association, Adversarial Deception, and Privacy Constraints*. DEV62 research preprint, 15 December. [PDF](FFBBP_2_0_MASTER_PAPER.pdf)
 

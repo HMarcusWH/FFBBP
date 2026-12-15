@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use FFBBP, please cite this research candidate and include the exact Git revision and runtime version used."
+title: "FFBBP: Composite Bayesian Runtime for Latent-Field Inference"
+type: software
+authors:
+  - family-names: Hermansson
+    given-names: Marcus
+version: "DEV62-rc.1"
+repository-code: "https://github.com/HMarcusWH/FFBBP"
+abstract: >-
+  Research software for finite Bayesian inference with uncertain associations,
+  groups, shared latent fields and count observations. Includes synthetic
+  examples, historical benchmarks and a map of proof assumptions and verification results.
+keywords:
+  - Bayesian inference
+  - data association
+  - finite histories
+  - uncertainty quantification
+  - reproducibility
+references:
+  - type: generic
+    authors:
+      - family-names: Hermansson
+        given-names: Marcus
+    title: "FFBBP: A Composite Bayesian Runtime for Latent-Field Inference Under Uncertain Association, Adversarial Deception, and Privacy Constraints"
+    year: 2026
+    version: "DEV62"
+    notes: "Research preprint, 15 December 2026. See paper/FFBBP_2_0_MASTER_PAPER.pdf in the repository."

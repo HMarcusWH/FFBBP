@@ -1,0 +1,95 @@
+{
+  "distinct_observed_in_any_profile_including_skips": 8028,
+  "independent_acceptance": false,
+  "ledger": "016a17a390f8e492ac3dfc02740ab8a2124d020eb076a4823f43d14471995f18",
+  "new_losses": {
+    "legacy": 4,
+    "public": 428,
+    "restored": 51
+  },
+  "observations": {
+    "custody": {
+      "passed": 40
+    },
+    "legacy": {
+      "error": 4,
+      "failed": 1,
+      "passed": 103,
+      "skipped": 1
+    },
+    "public": {
+      "error": 324,
+      "failed": 522,
+      "passed": 6985,
+      "skipped": 22,
+      "unobserved": 26
+    },
+    "restored": {
+      "error": 11,
+      "failed": 43,
+      "passed": 906,
+      "skipped": 10
+    }
+  },
+  "previously_passed_identities_with_a_loss_in_any_profile": 467,
+  "primary_disposition": {
+    "error": 328,
+    "failed": 523,
+    "passed": 7128,
+    "skipped": 23,
+    "unobserved": 26
+  },
+  "primary_profiles": {
+    "custody": 40,
+    "legacy": 109,
+    "public": 7879
+  },
+  "primary_unobserved_with_restored_profile": 26,
+  "public_observations_in_overlap": 970,
+  "public_pending": 0,
+  "public_restored_new_loss_overlap": 16,
+  "public_restored_overlap": {
+    "error / passed": 141,
+    "failed / failed": 38,
+    "failed / passed": 131,
+    "passed / passed": 612,
+    "skipped / error": 11,
+    "skipped / passed": 1,
+    "skipped / skipped": 10,
+    "unobserved / failed": 5,
+    "unobserved / passed": 21
+  },
+  "public_unmatched_outside_ledger": 36,
+  "reference": "saved DEV59 observations",
+  "release_authorized": false,
+  "restored_outside_public": 0,
+  "source": "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338",
+  "transferred_passes": 0,
+  "transitions": {
+    "custody": {
+      "passed -> passed": 40
+    },
+    "legacy": {
+      "failed -> failed": 1,
+      "passed -> error": 4,
+      "passed -> passed": 103,
+      "skipped -> skipped": 1
+    },
+    "public": {
+      "error -> error": 191,
+      "failed -> failed": 227,
+      "passed -> error": 133,
+      "passed -> failed": 295,
+      "passed -> passed": 6985,
+      "skipped -> skipped": 22,
+      "unobserved -> unobserved": 26
+    },
+    "restored": {
+      "failed -> failed": 3,
+      "passed -> error": 11,
+      "passed -> failed": 40,
+      "passed -> passed": 906,
+      "skipped -> skipped": 10
+    }
+  }
+}
