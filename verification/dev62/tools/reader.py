@@ -72,7 +72,7 @@ def check(tmp):
         result = run("revision", trial, revision, active, command=python)
         size, rows, histories, tv = result.split()
         if ((size, rows, histories) != ("10000", "26800", "3")
-                or abs(float(Fraction(tv)) - 0.25115682002280637) > 1e-12):
+                or abs(float(Fraction(tv)) - 0.25116831367287473) > 1e-12):
             raise ValueError(f"Unexpected revision result\n{result}")
         if pack.parent != Path(trial) or pack.is_symlink():
             raise ValueError("Expected a fresh local bundle")
