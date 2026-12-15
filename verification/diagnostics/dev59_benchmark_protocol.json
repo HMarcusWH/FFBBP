@@ -1,0 +1,61 @@
+{
+  "schema": "FFBBP_DEV59_BENCHMARK_PROTOCOL_V1",
+  "version": 1,
+  "baseline_commit": "891fd00b48b9e2fcade398e4be4b1e5f7effff4b",
+  "frozen_before_execution": true,
+  "scope": "project-owned synthetic development; descriptive comparisons only",
+  "pilot_seeds": [910001, 910002, 910003],
+  "evaluation_seeds": [920001, 920002, 920003, 920004, 920005, 920006],
+  "dynamic": {
+    "cases": ["intermittent", "concentrated", "mixed"],
+    "evaluation_budgets": [256, 512, 1024],
+    "wall_seconds": 1.0,
+    "memory_bytes": 134217728,
+    "memory_evaluation_ceiling": 4096,
+    "algorithms": ["graph", "bootstrap"],
+    "pilot_evaluation_budget": 256,
+    "maximum_particles": 4096,
+    "initial_warmup_seed": 900001,
+    "wall_budget_includes": "solver call only; startup and independent scoring reported separately",
+    "memory_budget_includes": "entire worker RSS, including native allocations and interpreter",
+    "memory_enforcement": "supervisor samples RSS and terminates on observed excess; not an OS hard reservation",
+    "timeout_policy": "retain timeout, memory-limit, refusal, error and incomplete outcomes; no replacement seeds"
+  },
+  "cache": {
+    "cell_counts": [4, 16, 64],
+    "repetitions": 8,
+    "bisection_steps": 32,
+    "entry_limit": 8,
+    "byte_limit": 1048576
+  },
+  "portfolio": {
+    "task_count": 4,
+    "cells_per_task": 16,
+    "evaluation_budgets": [8, 16, 32, 64],
+    "strategies": ["round_robin", "width_per_cost"],
+    "bisection_steps": 24,
+    "oracle_access": "only selected cell values; scheduler never receives unrevealed values",
+    "objective": "sum of weighted certified interval widths; exact finite posterior is evaluated after the run"
+  },
+  "polynomial": {
+    "cases": [
+      {"name": "linear", "density": ["1"], "likelihood": ["1", "3"], "observable": ["0", "1"]},
+      {"name": "quadratic", "density": ["1"], "likelihood": ["1/8", "0", "7"], "observable": ["0", "0", "1"]},
+      {"name": "signed", "density": ["1"], "likelihood": ["2", "-3", "3"], "observable": ["-1", "2"]},
+      {"name": "low_evidence", "density": ["1"], "likelihood": ["1/1048576", "0", "1/1048576"], "observable": ["0", "1"]}
+    ],
+    "evaluation_budgets": [7, 15, 31],
+    "strategies": ["uniform", "uncertainty"],
+    "max_depth": 12,
+    "initial_precision_bits": 24,
+    "max_precision_bits": 48,
+    "bisection_steps": 32,
+    "tolerance": "1/10000"
+  },
+  "statistics": {
+    "latency": ["median", "p95_nearest_rank", "maximum"],
+    "intervals": "certified conditional output intervals, not a population-confidence claim",
+    "speedup_claim": "no mandatory winner; preserve all signed tradeoffs and unsuccessful outcomes",
+    "matching": "equal declared ceilings for each resource axis separately; actual consumed resources reported"
+  }
+}

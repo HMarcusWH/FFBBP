@@ -6,11 +6,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      full_source_sweep:
-        description: Run every available historical source module and retain incomplete outcomes
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -55,25 +50,41 @@ jobs:
           python -I -B verification/diagnostics/test_dev56_bounds.py -v
           python -I -B verification/diagnostics/dev56_quadrature.py > "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
           cat "$RUNNER_TEMP/dev54-engineering/quadrature56.txt"
-          python -I -B verification/diagnostics/dev57_source.py --historical-controls
-          python -I -B verification/diagnostics/dev58_source.py --historical-controls > "$RUNNER_TEMP/dev54-engineering/dev57-historical-controls.txt"
+          python -I -B verification/diagnostics/dev59_source.py --historical-controls > "$RUNNER_TEMP/dev54-engineering/dev57-historical-controls.txt"
           python -I -B runtime/tests/test_dev58_certified_inference.py -v
-          python -I -B verification/diagnostics/test_dev58_source.py -v
+          python -I -B verification/diagnostics/test_dev59_source.py -v
           python -I -B verification/diagnostics/test_dev58_b017.py -v
           python -I -B verification/diagnostics/test_dev58_host.py -v
           python -I -B verification/diagnostics/test_dev58_certificates.py -v
           python -I -B verification/diagnostics/test_dev58_tape_replay.py -v
-          python -I -B verification/diagnostics/test_dev58_native.py -v
+          python -I -B verification/diagnostics/test_dev59_native.py -v
           python -I -B verification/diagnostics/test_dev58_math_receipt.py -v
           python -I -B verification/diagnostics/check_dev58_math_receipt.py
           python -I -B verification/diagnostics/dev58_certificates.py --check
           python -I -B verification/diagnostics/dev58_tape_replay.py --check
-          python -I -B verification/diagnostics/dev58_native.py --check
+          python -I -B verification/diagnostics/dev59_native.py --check
           python -I -B verification/diagnostics/dev58_quadrature.py --check > "$RUNNER_TEMP/dev54-engineering/dev58-quadrature.txt"
-          python -I -B verification/diagnostics/dev58_b017.py --check > "$RUNNER_TEMP/dev54-engineering/dev58-b017.txt"
-          python -I -B verification/diagnostics/dev58_source.py --check > "$RUNNER_TEMP/dev54-engineering/dev58-source.json"
+          python -I -B verification/diagnostics/dev58_b017.py --run "$RUNNER_TEMP/dev54-engineering/dev59-b017.json" > "$RUNNER_TEMP/dev54-engineering/dev58-b017.txt"
+          python -I -B verification/diagnostics/dev59_source.py --check > "$RUNNER_TEMP/dev54-engineering/dev58-source.json"
           python -I -B verification/diagnostics/dev54_math.py --check verification/evidence/DEV54_MATH.json
           python -I -B verification/diagnostics/dev54_math_recover_shards.py
+      - name: Verify the DEV59 numerical implementations and evidence ledger
+        run: |
+          python -I -B runtime/tests/test_dev59_certified_inference.py -v
+          python -I -B runtime/tests/test_dev59_budget.py -v
+          python -I -B verification/diagnostics/dev59_numerical.py --check
+          python -I -B verification/diagnostics/dev59_reconcile.py --check
+          python -I -B verification/diagnostics/dev59_artifacts.py
+          python -I -B verification/diagnostics/dev59_campaigns.py --check
+          python -I -B verification/diagnostics/test_dev59_reconcile.py -v
+          python -I -B verification/diagnostics/test_dev59_full_regression.py -v
+          python -I -B verification/diagnostics/test_dev59_hosted_regression.py -v
+          python -I -B verification/diagnostics/test_dev59_campaigns.py -v
+          python -I -B verification/diagnostics/test_dev59_performance.py -v
+          python -I -B verification/diagnostics/test_dev59_portability.py -v
+          python -I -B verification/diagnostics/dev59_benchmark.py --check verification/evidence/DEV59_BENCHMARK.json
+          python -I -B verification/diagnostics/dev59_portability.py --check verification/evidence/DEV59_PORTABILITY.json
+          python -I -B verification/diagnostics/dev59_portability.py --check verification/evidence/DEV59_PORTABILITY_PY313.json
       - name: Check publication and evidence controls
         run: |
           python -I -B verification/diagnostics/test_dev54_epoch_outputs.py -v
@@ -81,7 +92,7 @@ jobs:
           python -I -B verification/diagnostics/test_dev54_regression.py -v
           python -I -B verification/diagnostics/test_dev54_distribution.py -v
           GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
-            python -I -B verification/diagnostics/dev54_programme.py
+            python -I -B verification/diagnostics/dev59_programme.py
           GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0="${GITHUB_WORKSPACE:?}" \
             python -I -B verification/diagnostics/dev57_source.py --historical-owner
           python -I -B verification/diagnostics/dev54_regression.py > "$RUNNER_TEMP/dev54-engineering/source-census.json"
@@ -105,6 +116,7 @@ jobs:
           PY
           python -I -B verification/diagnostics/dev54_distribution.py sbom --wheel "${wheels[0]}" --lock runtime/requirements-replay.txt --lock runtime/requirements-build.txt --lock runtime/requirements-extended.txt --project-extra verify --schema-dir "$RUNNER_TEMP/cyclonedx-schema" --out "$RUNNER_TEMP/dev54-engineering/sbom"
           python -I -B runtime/source/scripts/check_wheel.py "$RUNNER_TEMP/dev54-engineering/installed-wheel"
+          python -I -B verification/diagnostics/dev59_portability.py --output "$RUNNER_TEMP/dev54-engineering/dev59-cold-install.json" --require-numpy --wheel "${wheels[0]}"
           python -I -B runtime/ffbbp_build.py check
       - name: Require every completed evidence record
         run: |
@@ -153,8 +165,9 @@ jobs:
             runtime/source/tests/test_u06b_u05_native_bridge.py \
             runtime/source/tests/test_u06c_multiepoch_proposals.py \
             --junitxml="$RUNNER_TEMP/dev54-native/native-tests.xml"
-          python -I -B verification/diagnostics/dev58_source.py --u06 "$RUNNER_TEMP/dev54-native/u06"
+          python -I -B verification/diagnostics/dev59_source.py --u06 "$RUNNER_TEMP/dev54-native/u06"
           python -I -B verification/diagnostics/dev54_backends.py --out "$RUNNER_TEMP/dev54-native/native-backends.json"
+          python -I -B verification/diagnostics/dev59_portability.py --output "$RUNNER_TEMP/dev54-native/dev59-portability.json" --require-numpy --require-native
           python -I -B runtime/ffbbp_build.py check
       - name: Require the native tests and numerical receipt
         run: |
@@ -172,6 +185,9 @@ jobs:
 
   cli-portability:
     name: CLI publication on ${{ matrix.os }} Python ${{ matrix.python }}
+    defaults:
+      run:
+        shell: bash
     strategy:
       fail-fast: false
       matrix:
@@ -199,37 +215,18 @@ jobs:
           python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
       - name: Exercise complete output publication and input refusals
         run: |
+          python -I -B runtime/tests/test_dev59_certified_inference.py -v
+          python -I -B runtime/tests/test_dev59_budget.py -v
+          python -I -B verification/diagnostics/dev59_portability.py --output "${{ runner.temp }}/dev59-portability.json" --require-numpy
           python -I -B verification/diagnostics/test_cli_outputs.py -v
           python -I -B verification/diagnostics/test_dev54_epoch_outputs.py -v
           python -I -B runtime/ffbbp_build.py check
 
-  source-sweep:
-    name: Complete public source sweep with all historical dispositions
-    if: github.event_name == 'workflow_dispatch' && inputs.full_source_sweep
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    container: python:3.12.16-trixie
-    env:
-      OPENBLAS_CORETYPE: Haswell
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-      PYTHONDONTWRITEBYTECODE: '1'
-      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
-    steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
-        with:
-          persist-credentials: false
-      - name: Install the expanded regression environment
-        run: |
-          python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-extended.txt
-      - name: Run every available module and retain incomplete results
-        run: python -I -B verification/diagnostics/dev54_regression.py --run --jobs 2 --timeout 1200 --out "$RUNNER_TEMP/source-sweep"
-      - name: Preserve the full coverage ledger and raw outcomes
+      - name: Preserve the executed platform profile
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dev54-source-sweep
-          path: ${{ runner.temp }}/source-sweep
+          name: dev59-portability-${{ matrix.os }}-py${{ matrix.python }}
+          path: ${{ runner.temp }}/dev59-portability.json
           if-no-files-found: error
           retention-days: 30

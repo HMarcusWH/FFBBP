@@ -1,0 +1,169 @@
+{
+  "added_runtime_files": [
+    "ffbbp/dev59_budget.py",
+    "ffbbp/dev59_certified_inference.py"
+  ],
+  "archive_sha256": "3dba689c1fbb6a9c10f2536ee1c7acab4995e645d112b60f7315a1701aca0519",
+  "default_runtime_route_changed": false,
+  "existing_runtime_files_unchanged": true,
+  "exporter_sha256": "ed998366ce8195f474a2052c9d918369dde84c1009f3ad4f32edbcbd2a3f43a1",
+  "fixtures_published": false,
+  "independent_acceptance": false,
+  "members": {
+    "custody.json": "ec5b1899f430f6424ff9d2122a0a73ba9fbfa0d9db51bbf4d767f1a1994d846f",
+    "native.json": "2a7f4a4edd6e8b5a13027de8abc55420ad8c923529d809781482c884d1751c91",
+    "public.json": "5176a04a1db0bb1a36f47f23e06f197060507a217195d768d4705fd16f0b8a4f",
+    "restored.json": "7fde559e9e37ef04724de3b7ae296c4fd14a754c438576866c184b628510008d"
+  },
+  "observation_basis": "Fresh recorded processes; readback checks identities and hashes, not independent execution.",
+  "parent_commit": "891fd00b48b9e2fcade398e4be4b1e5f7effff4b",
+  "parent_source_sha256": "3da3d28e34d8c3c9b80915146608d7e7487033fa7ab7e7fbbf7ffba037ba8851",
+  "parent_tree": "20b036e98ffcdfc4f1f08cf29b849675ea7a3019",
+  "raw_logs_published": false,
+  "reconciliation": {
+    "all_original_suites_passed": false,
+    "current_distinct_original_passes": 7958,
+    "disjoint_contributions": {
+      "custody": 40,
+      "legacy_individual": 107,
+      "native_original_dependencies": 69,
+      "public_sweep": 7413,
+      "restored_modules": 329
+    },
+    "fresh_gp_profile_supplied": false,
+    "fresh_guests_supplied": false,
+    "fresh_host_supplied": false,
+    "frozen_identities": 8028,
+    "historical_passes_promoted_to_current": 0,
+    "independent_acceptance": false,
+    "legacy_counts": {
+      "failed": 1,
+      "passed": 107,
+      "skipped": 1
+    },
+    "legacy_suite_passed": false,
+    "native": {
+      "default_runtime_admission": false,
+      "explicit_profile_admitted": true,
+      "fresh_execution_in_check": false,
+      "ordinary_passed": 272,
+      "release_authorized": false,
+      "strict_passed": 272
+    },
+    "new_tests_counted_as_original_passes": 0,
+    "preserved_incomplete_collections": [
+      "tests/test_u01_branch_integration.py"
+    ],
+    "public_historical_counts": {
+      "error": 191,
+      "failed": 227,
+      "historical_overlay_inputs_required": 149,
+      "passed": 7413,
+      "skipped": 22,
+      "unobserved": 26
+    },
+    "public_modules_attempted": 244,
+    "public_source_all_passed": false,
+    "release_authorized": false,
+    "remaining_counts": {
+      "common_owner": 35,
+      "gp_profile": 2,
+      "linux_host": 11,
+      "numerical_guests": 18,
+      "other_owner": 4
+    },
+    "remaining_identity_sha256": {
+      "common_owner": [
+        "06524f50deae4444813ddf5dfd5c439c88d7f0e1ef18ea4b0ee39beffed39acb",
+        "0e77dd062ece468a66ea23499f4a26c68bc668d0cba288a49a9a931d7b8b907e",
+        "1ea8d89a905349e0c1c761d24953d5c26abbcc996fcc9eb562635979bec11f38",
+        "237b03a7fdf25c4a72958da694e57365ec61b054e85b2f22ac831ad19eb8ffd3",
+        "27da9c9cb12971760ab82438e507ba27c36cd9f9c2789e994f8cbcf4ee5543c9",
+        "2830afcc7fa430a6c0391feb804af9364295bc302a42df534b8c8860991c2a83",
+        "287157eb82e469cf31a3df49c405403027b36ad3260c6ae3d9df54d2c802ca15",
+        "2e7fb4e11397e7c4f2f59e611a8d46ca70b80ae99d21bf189e839ed4e5c31eac",
+        "30a6e713c12b88cae936964e98ed574f2e01b059df6ac47f57d4a216c611c063",
+        "31846bcf7cd7eae064065fc9052a38d56fa09524d5fcd6b66df179751e92de4a",
+        "327a537c926168b0c5a91b1639e3e5f19fdda7cef79cdfdabb0f1da0438e40de",
+        "32da21cc90a2626f4730f4b1f770c9abb2b20ac3f506b3752477c5c3bf4b8eea",
+        "3f6fca1ce6f6ff929c96f5d275c14411fa677861e08fd8bbe26c5407862204e8",
+        "4544cdc0592aee979cab096c03f497c550984656e1eb59d0476f729e576b16e4",
+        "468a2e62e81399a62bf0300c0244c77a9520cdc103c404501a78ec949a5cae38",
+        "5d435a31fc89a638e237aa5e25d8d5287ca40f70c88cc0b332fb734e4a808ab5",
+        "6161211e8e84d387e2147f4f726f6857a6e03cc4e90233e5cc1a9186e14bda9d",
+        "6237a22af92b893d601894934fbe1278f53969ee700172dc3ca8bc8b45d03313",
+        "63fa1db594f877b3458d02a01bc726727cfdd8e454676fb6ede2bcdb348bbe1a",
+        "6952559d0b621b2712ad6fcc8863ce34760525015f8688df5d2b549850dca06e",
+        "71c782aa64da443b464c4fa48f4f13889118e1ad03d2a8d94df4e94bfbb683a7",
+        "81945b366c310935bae76db85051fc8ae5d387900dab16c251b1fede28b1d8b1",
+        "8e2918981da768639c701383dade2fea826ed998a1cbbe8e290aee9637d4115e",
+        "9cf1b62ffa8720b1aa713ab6882f62a61b792b1fa2d368ab7a691e0c7a802525",
+        "ad772a66ac4b638f24d8735ba0adbc79d75065ec3240002d0d75b149d3c1cc22",
+        "ada623cb1e858c015ad5ef3b431179db5e439ec76d90cf70f2d37799823fb2f0",
+        "b1f04d9bc8d763423509a17ad37085216dbb932c4eab59e5dfb7b9d10b69f66e",
+        "b3cfbd954b417e59c89da4ec82a2c8770299768ea17b9d4e784535127d750691",
+        "bc71bcc4fd680a898315fbc5467c4b6f57ec6954d75ddeee42aacd21c1eef7c7",
+        "be419125166c33473665438c49d2cf14cc92e1cd43e8dd08a084b8dc94b7cc6a",
+        "bf915aaac0df4c69389355afe1965b867caf68f60df0af503b2c173931d5aba8",
+        "c1a101cf0ead3480d250bf7210c342d7befd113610f661dc64c1537f287fc17e",
+        "c834d6d93d8836e2a99d246bd5a8c91f4c56a4ca8fd34c6ee64d88301b4c63f4",
+        "c94424c7d8a89050d3a9d7010148a81ea2ebe18eb155d57f4a4f1ff11f4eabdd",
+        "ce16e0589e75142625781ce3f85b4727b0d5eb2ccd5f949cab9506c034ffbeff"
+      ],
+      "gp_profile": [
+        "3502c279961bf7cdb87849c3a622adca017efa9c2133c39cbc9d0b44e6fdca4e",
+        "bf14665b05423138d1be971e698304e891cd7da5d719c1137ddd24878e78cc9d"
+      ],
+      "linux_host": [
+        "19495d1a8697f8b03c2a02b180b55a8434652c4ab2bd848d7dbaa24ed7180e95",
+        "1abfdf666083f87b8a90554a39782884a87821660296d5cf758ce3d884030f23",
+        "762125c8771c3396f3ec0e715ed04bfe6cf9e70180599c11a10d88636f7c940e",
+        "7949841c034110154f0353f0208bc70ba6d6461e165ca6d766de0d0d7b51daff",
+        "7f9ccfe37f9198f4fa1e2ec0844cb3b4eefccdd2d081b4d1b2daee45e87c30cd",
+        "8381937645e0a797030134c51e6ddcb6b88d5b66940ec5782518ba3f164b2e83",
+        "860b017e84d91e1ff3e32063bbf9dbc3c263e8f9b5c43b8328f3152f4f3270c3",
+        "adca4e51c4afbf7741155e0c114b12bf8a895ef7f1ad65f0b1eb3ddebc94edc8",
+        "af4122ae9231a227a63bc74ab5e1aa3aa884cc21f7f0b63a4c9dfc1eeb23fca1",
+        "b9f973040077f9d41b53b1583a988be7d375238d4217b0c68cadca573ddf26d0",
+        "d8add81dee18dcdd1129d523d10e01c9674255e8036728fa1cea1f165e642d77"
+      ],
+      "numerical_guests": [
+        "12ddf5501bff59319cdc72b6e3e70491ccdde8379019b6084284046d4e8ab335",
+        "23ac6d780c84d3dc820d74f3939cbabe499bde7b45e9137ec4f7400cfa381aff",
+        "3568cbc46969354294f19967a20be84bc1a9f8d7fbf9149ac2161b092d10e180",
+        "38fb8be5487b2b8a50614aa96f8d5a42a73d51948781170bacbe1313cd1afa85",
+        "65ecab979e211fa916a494e9e1d2e2a38101c1aa7e472e4fe3efde0eda8ebb41",
+        "6f00f15264eac0189ce35ecb50da214e54daeebef590855c93eb5e9b2df71fd2",
+        "6f71c6ff558b4028ea528101e8e208755ddae7dd6bd6ec895457ba64a28e21b4",
+        "708d4b7c504f226d6498ab1840dce73c47f6aeb203399b3f881a2f04eec803dc",
+        "8f0ef0b09217a4f1e35b2a5d1a69aa045a6c963d867c45ddf8ea325bbdd59aa5",
+        "9c81eef3fc035d6e0ba24f041bcf80480dee6f8583c5dc4d0219d09d7dc6d8bc",
+        "a0362aab274230838d0c812b8d1450690dbb375f6ce8920137757dc81e8fe76a",
+        "aecc608be7ff38d8a0b32547b093a30b2a3b694fd1e01256e5b920184a842eea",
+        "b71bc0a1ab95297e89640ab3f1c9d91a53aaf4e563ecf570f48ae409c0ea9c84",
+        "b8120c8eef3eb40ea1c8498c200dfe00cdb1b5fa425e2b08f6d052dbb66cd3ec",
+        "bfe8c94a650d5201543fb5ada69e26a369613a831f8d03d0be3662bb45e0f8b2",
+        "ca02a7bdd5b52635f7abc3e9750b3fdc6fadb83e2488904841098f930aef3502",
+        "cb4a907a4e0188edd188d23a9ee3bdc236ac95f08f402ca392b2aac0a5cb6ed5",
+        "ee4ae1e66d483f66355b3896b2a43b7c81d8f32d2e4e5c439de729bde052fdd7"
+      ],
+      "other_owner": [
+        "31ba4a535c7b1979880457047de1b12a844f9c935b4361d84557f7dd0725333f",
+        "358c7d3088c7bbf32db95cc83bbc256294425743ffd02d814c0a0fce6211eadc",
+        "37676bd97f8ac9aae5523bc2d88fb37ba83d8fbd240da4b5565cd627a90c1096",
+        "7de0e81356f04669f6ce2c869348b0c6c84dd46752cb4b8e6d89be1629470641"
+      ]
+    },
+    "restored_counts": {
+      "failed": 3,
+      "passed": 957,
+      "skipped": 10
+    },
+    "restored_modules": 31
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_DEV59_CAMPAIGNS_EXPORT_V1",
+  "source_files": 1693,
+  "source_hash_encoding": "sha256(json-sort-keys-indent2-newline)",
+  "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6"
+}

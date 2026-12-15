@@ -1,0 +1,17 @@
+'FFBBP.Dev59Composition.State' does not depend on any axioms
+'FFBBP.Dev59Composition.Sound' does not depend on any axioms
+'FFBBP.Dev59Composition.Step' does not depend on any axioms
+'FFBBP.Dev59Composition.stepSound' does not depend on any axioms
+'FFBBP.Dev59Composition.Run' does not depend on any axioms
+'FFBBP.Dev59Composition.historySound' does not depend on any axioms
+'FFBBP.Dev59Composition.historyEvents' does not depend on any axioms
+'FFBBP.Dev59Composition.exactInitialization' does not depend on any axioms
+'FFBBP.Dev59Composition.unknownInitialization' does not depend on any axioms
+'FFBBP.Dev59Composition.rectangleInitialization' does not depend on any axioms
+'FFBBP.Dev59Composition.extendMissingAndEnclose' does not depend on any axioms
+'FFBBP.Dev59Composition.amplificationPrior' does not depend on any axioms
+'FFBBP.Dev59Composition.amplificationApproximation' does not depend on any axioms
+'FFBBP.Dev59Composition.amplificationTarget' does not depend on any axioms
+'FFBBP.Dev59Composition.amplificationUpdated' does not depend on any axioms
+'FFBBP.Dev59Composition.amplificationBefore' does not depend on any axioms
+'FFBBP.Dev59Composition.amplificationAfter' does not depend on any axioms

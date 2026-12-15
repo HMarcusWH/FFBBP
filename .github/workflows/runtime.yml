@@ -30,7 +30,7 @@ jobs:
           python3 -I -B runtime/evidence/r8/check.py
           python3 -I -B ci18/selftest.py
           python3 -I -B verification/diagnostics/test_runtime_public.py -v
-          python3 -I -B verification/diagnostics/dev58_source.py --check
+          python3 -I -B verification/diagnostics/dev59_source.py --check
           status=0
           denial=$(python3 -I -B runtime/ffbbp_build.py require-release 2>&1) || status=$?
           printf '%s\n' "$denial"
@@ -171,15 +171,15 @@ jobs:
           python3 -I -B runtime/ffbbp_build.py check
           python3 -I -B ci18/verify.py --all "$RUNNER_TEMP/joined" --source runtime/source
           test "${{ needs.strict.result }}" = success
-      - name: Reconcile DEV58 scope with the three current guest receipts
+      - name: Reconcile DEV59 scope with the three current guest receipts
         run: |
-          python3 -I -B verification/diagnostics/dev58_reconcile.py --guests "$RUNNER_TEMP/joined" > "$RUNNER_TEMP/dev58.json"
-          cat "$RUNNER_TEMP/dev58.json"
+          python3 -I -B verification/diagnostics/dev59_reconcile.py --guests "$RUNNER_TEMP/joined" > "$RUNNER_TEMP/dev59.json"
+          cat "$RUNNER_TEMP/dev59.json"
       - name: Retain the candidate-specific coverage summary
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dev58-reconciled
-          path: ${{ runner.temp }}/dev58.json
+          name: dev59-reconciled
+          path: ${{ runner.temp }}/dev59.json
           if-no-files-found: error
           retention-days: 30
           overwrite: true

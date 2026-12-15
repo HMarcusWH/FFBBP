@@ -1,0 +1,17 @@
+'FFBBP.Dev59Contraction.coefficient' does not depend on any axioms
+'FFBBP.Dev59Contraction.rowLECoefficient' does not depend on any axioms
+'FFBBP.Dev59Contraction.coefficientLEOne' does not depend on any axioms
+'FFBBP.Dev59Contraction.coefficientLeast' does not depend on any axioms
+'FFBBP.Dev59Contraction.identicalRowsZero' does not depend on any axioms
+'FFBBP.Dev59Contraction.rowEventOscillation' does not depend on any axioms
+'FFBBP.Dev59Contraction.expectationOscillation' does not depend on any axioms
+'FFBBP.Dev59Contraction.channelContractionGiven' does not depend on any axioms
+'FFBBP.Dev59Contraction.dobrushin' does not depend on any axioms
+'FFBBP.Dev59Contraction.perturbedTransition' does not depend on any axioms
+'FFBBP.Dev59Contraction.pointChannelAgreement' does not depend on any axioms
+'FFBBP.Dev59Contraction.coefficientNecessary' does not depend on any axioms
+'FFBBP.Dev59Contraction.witnessKernel' does not depend on any axioms
+'FFBBP.Dev59Contraction.witnessCoefficient' does not depend on any axioms
+'FFBBP.Dev59Contraction.witnessAttainment' does not depend on any axioms
+'FFBBP.Dev59Contraction.identityCoefficient' does not depend on any axioms
+'FFBBP.Dev59Contraction.constantCoefficient' does not depend on any axioms

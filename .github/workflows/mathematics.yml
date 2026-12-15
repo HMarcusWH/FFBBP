@@ -133,6 +133,10 @@ jobs:
           python3 -I -B verification/diagnostics/check_dev56_partition.py
           python3 -I -B verification/diagnostics/test_dev58_math.py -v
           python3 -I -B verification/diagnostics/check_dev58_math.py
+          python3 -I -B verification/diagnostics/dev59_mathematics.py
+          python3 -I -B verification/diagnostics/dev59_mathematics.py --saved
+          python3 -I -B verification/diagnostics/test_dev59_mathematics.py -v
+          python3 -I -B verification/diagnostics/dev59_math_correspondence.py --check verification/evidence/DEV59_CORRESPONDENCE.json
 
   lean:
     name: Lean bootstrap
@@ -239,6 +243,32 @@ jobs:
           print("DEV58 existing Lean library directories: " + str(len(dev58_paths)), flush=True)
           subprocess.run(dev58_command, check=True)
           PY
+      - name: Assemble and compare the DEV59 mathematical review edition
+        run: |
+          set -euo pipefail
+          lake env python3 -I -B - "$RUNNER_TEMP/dev59-mathematics" <<'PYCODE'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          paths = [str(Path(p).resolve()) for p in os.environ['LEAN_PATH'].split(os.pathsep)
+                   if p and Path(p).is_dir()]
+          if not paths:
+              raise SystemExit('DEV59: no existing Lean library directories')
+          command = [sys.executable, '-I', '-B', 'verification/diagnostics/dev59_mathematics.py',
+                     '--native', '--output', sys.argv[1]]
+          for path in paths:
+              command.extend(['--dependency', path])
+          subprocess.run(command, check=True)
+          PYCODE
+      - name: Retain the DEV59 native edition and complete kernel inventories
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dev59-mathematics
+          path: ${{ runner.temp }}/dev59-mathematics
+          if-no-files-found: error
+          retention-days: 30
       - name: Retain the DEV58 native edition and full kernel inventories
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

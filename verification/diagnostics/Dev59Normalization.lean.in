@@ -1,0 +1,262 @@
+import FFBBPDev59.Contraction
+
+/-! Likelihood perturbation and normalization on actual finite laws.
+Weights and likelihoods use an arbitrary common positive integer scale.
+No observation-contraction premise is assumed. -/
+namespace FFBBP.Dev59Normalization
+
+open FiniteLaw FiniteLaw.Arithmetic FiniteSupport FiniteVariation
+open VariationProperties Dev59Arithmetic
+open ConditionalMoments (ratioByComponents)
+
+universe u
+
+def weighted {X : Type u} (ks : List X) (p f : X → Nat) : Nat :=
+  sumOn ks (fun x => p x * f x)
+
+def plusAllowance {X : Type u} (ks : List X) (q u g : X → Nat) : Nat :=
+  weighted ks q (fun x => u x - g x)
+
+def minusAllowance {X : Type u} (ks : List X) (q g l : X → Nat) : Nat :=
+  weighted ks q (fun x => g x - l x)
+
+def evidenceFloor {X : Type u} (ks : List X) (p q l : X → Nat) (m L t : Nat) : Nat :=
+  nmax (sumOn ks p * m) (weighted ks q l - (L - m) * t)
+
+def evidenceCeiling {X : Type u} (ks : List X) (p q u : X → Nat) (m M t : Nat) : Nat :=
+  nmin (sumOn ks p * M) (weighted ks q u + (M - m) * t)
+
+theorem differenceAnti {a b c : Nat} (h : b ≤ c) : a - c ≤ a - b :=
+  differenceLE (Nat.le_trans (pointUpper a b) (Nat.add_le_add_right h _))
+
+/-- One-sided raw surplus, with the larger total mass in the denominator. -/
+theorem largerNormalizer {X : Type u} [DecidableEq X]
+    (ks : List X) (p q : X → Nat) (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q)
+    (massOrder : sumOn ks q ≤ sumOn ks p) :
+    RatioLE (totalVariation (vectorLaw ks p hp) (vectorLaw ks q hq))
+      ⟨excess ks p q, sumOn ks p, hp⟩ := by
+  apply variationLeast
+  intro E
+  let a := sumOn ks (fun x => selected (E x) (p x))
+  let b := sumOn ks (fun x => selected (E x) (q x))
+  let U := sumOn ks p
+  let V := sumOn ks q
+  let e := excess ks p q
+  have h : a * V ≤ b * U + V * e := by
+    calc
+      _ ≤ (b + e) * V := repairMulLeRight (eventExcess ks p q E) V
+      _ = b * V + e * V := addMul _ _ _
+      _ ≤ b * U + e * V := Nat.add_le_add_right (repairMulLeLeft massOrder b) _
+      _ = _ := congrArg (fun z => b * U + z) (Nat.mul_comm e V)
+  have he : RatioLE (⟨a, U, hp⟩ : Ratio) (ratioAdd ⟨b, V, hq⟩ ⟨e, U, hp⟩) := by
+    change a * (V * U) ≤ (b * U + V * e) * U
+    rw [← repairMulAssoc]
+    exact repairMulLeRight h U
+  exact (ratioLeCongr (vectorProbability ks p hp E)
+    (ratioAddCongr (vectorProbability ks q hq E) (ratioEqRefl _))).mpr he
+
+/-- Overlap normalization with unequal positive totals. Both signed
+    surplus bounds are used, so the divisor is max(U,V), not min(U,V). -/
+theorem normalizationBound {X : Type u} [DecidableEq X]
+    (ks : List X) (p q : X → Nat) (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q)
+    (D : Nat) (positiveSurplus : excess ks p q ≤ D) (negativeSurplus : excess ks q p ≤ D) :
+    RatioLE (totalVariation (vectorLaw ks p hp) (vectorLaw ks q hq))
+      ⟨D, nmax (sumOn ks p) (sumOn ks q),
+        Nat.lt_of_lt_of_le hp (nmaxLeft _ _)⟩ := by
+  let U := sumOn ks p
+  let V := sumOn ks q
+  cases Nat.le_total U V with
+  | inl h =>
+    have he : nmax U V = V := by unfold nmax; rw [ite_eq_left h]
+    have bound := ratioLeTrans
+      ((ratioLeCongr (variationSymmetry (vectorLaw ks p hp) (vectorLaw ks q hq))
+        (ratioEqRefl _)).mpr (largerNormalizer ks q p hq hp h))
+      (show RatioLE (⟨excess ks q p, V, hq⟩ : Ratio) ⟨D, V, hq⟩ from
+        repairMulLeRight negativeSurplus V)
+    exact (ratioLeCongr (ratioEqRefl _)
+      (ratioByComponents ⟨D, V, hq⟩
+        ⟨D, nmax U V, Nat.lt_of_lt_of_le hp (nmaxLeft U V)⟩ rfl he.symm)).mp bound
+  | inr h =>
+    have he : nmax U V = U := by
+      unfold nmax
+      split
+      · exact Nat.le_antisymm h ‹U ≤ V›
+      · rfl
+    have bound := ratioLeTrans (largerNormalizer ks p q hp hq h)
+      (show RatioLE (⟨excess ks p q, U, hp⟩ : Ratio) ⟨D, U, hp⟩ from
+        repairMulLeRight positiveSurplus U)
+    exact (ratioLeCongr (ratioEqRefl _)
+      (ratioByComponents ⟨D, U, hp⟩
+        ⟨D, nmax U V, Nat.lt_of_lt_of_le hp (nmaxLeft U V)⟩ rfl he.symm)).mp bound
+
+theorem positiveProductSurplus (p q f g u M : Nat) (hfu : f ≤ u) (hfM : f ≤ M) :
+    p * f - q * g ≤ (p - q) * M + q * (u - g) := by
+  apply differenceLE
+  calc
+    p * f ≤ (q + (p - q)) * f := repairMulLeRight (pointUpper p q) f
+    _ = q * f + (p - q) * f := addMul _ _ _
+    _ ≤ q * (g + (u - g)) + (p - q) * M := Nat.add_le_add
+      (repairMulLeLeft (Nat.le_trans hfu (pointUpper u g)) q)
+      (repairMulLeLeft hfM (p - q))
+    _ = (q * g + q * (u - g)) + (p - q) * M :=
+      congrArg (fun z => z + (p - q) * M) (repairMulAdd q g (u - g))
+    _ = q * g + ((p - q) * M + q * (u - g)) := by
+      rw [Nat.add_assoc, Nat.add_comm (q * (u - g)) ((p - q) * M)]
+
+theorem negativeProductSurplus (p q f g l M : Nat) (hlf : l ≤ f) (hfM : f ≤ M) :
+    q * g - p * f ≤ (q - p) * M + q * (g - l) := by
+  apply differenceLE
+  calc
+    q * g ≤ q * (f + (g - f)) := repairMulLeLeft (pointUpper g f) q
+    _ = q * f + q * (g - f) := repairMulAdd _ _ _
+    _ ≤ (p + (q - p)) * f + q * (g - l) := Nat.add_le_add
+      (repairMulLeRight (pointUpper q p) f) (repairMulLeLeft (differenceAnti hlf) q)
+    _ = (p * f + (q - p) * f) + q * (g - l) :=
+      congrArg (fun z => z + q * (g - l)) (addMul _ _ _)
+    _ ≤ (p * f + (q - p) * M) + q * (g - l) :=
+      Nat.add_le_add_right (Nat.add_le_add_left (repairMulLeLeft hfM (q - p)) _) _
+    _ = _ := Nat.add_assoc _ _ _
+
+/-- The prior discrepancy and likelihood interval uncertainty contribute
+    separately, with the actual approximate weights in a+ and a-. -/
+theorem likelihoodSurplus {X : Type u} (ks : List X)
+    (p q f g l u : X → Nat) (M t : Nat)
+    (balanced : sumOn ks p = sumOn ks q)
+    (prior : excess ks p q ≤ t)
+    (lower : ∀ x, occurs x ks → l x ≤ f x)
+    (upper : ∀ x, occurs x ks → f x ≤ u x)
+    (maximum : ∀ x, occurs x ks → u x ≤ M) :
+    excess ks (fun x => p x * f x) (fun x => q x * g x) ≤
+      M * t + nmax (plusAllowance ks q u g) (minusAllowance ks q g l) ∧
+    excess ks (fun x => q x * g x) (fun x => p x * f x) ≤
+      M * t + nmax (plusAllowance ks q u g) (minusAllowance ks q g l) := by
+  have plus : excess ks (fun x => p x * f x) (fun x => q x * g x) ≤
+      excess ks p q * M + plusAllowance ks q u g := by
+    calc
+      _ ≤ sumOn ks (fun x => (p x - q x) * M + q x * (u x - g x)) :=
+        sumOnLe ks _ _ (fun x hx => positiveProductSurplus _ _ _ _ _ _
+          (upper x hx) (Nat.le_trans (upper x hx) (maximum x hx)))
+      _ = sumOn ks (fun x => (p x - q x) * M) + plusAllowance ks q u g := sumOnAdd ks _ _
+      _ = _ := congrArg (fun z => z + plusAllowance ks q u g) (sumOnMulRight ks _ M)
+  have minus : excess ks (fun x => q x * g x) (fun x => p x * f x) ≤
+      excess ks p q * M + minusAllowance ks q g l := by
+    calc
+      _ ≤ sumOn ks (fun x => (q x - p x) * M + q x * (g x - l x)) :=
+        sumOnLe ks _ _ (fun x hx => negativeProductSurplus _ _ _ _ _ _
+          (lower x hx) (Nat.le_trans (upper x hx) (maximum x hx)))
+      _ = sumOn ks (fun x => (q x - p x) * M) + minusAllowance ks q g l := sumOnAdd ks _ _
+      _ = excess ks q p * M + minusAllowance ks q g l :=
+        congrArg (fun z => z + minusAllowance ks q g l) (sumOnMulRight ks _ M)
+      _ = _ := congrArg (fun z => z * M + minusAllowance ks q g l) (excessBalance ks p q balanced).symm
+  have pm : excess ks p q * M ≤ M * t :=
+    Nat.le_trans (repairMulLeRight prior M) (Nat.le_of_eq (Nat.mul_comm t M))
+  exact ⟨Nat.le_trans plus (Nat.add_le_add pm (nmaxLeft _ _)),
+    Nat.le_trans minus (Nat.add_le_add pm (nmaxRight _ _))⟩
+
+/-- Evidence lower enclosure from likelihood endpoints and a prior TV budget. -/
+theorem floorBound {X : Type u} (ks : List X) (p q f l : X → Nat)
+    (m L t : Nat) (hmL : m ≤ L)
+    (balanced : sumOn ks p = sumOn ks q) (prior : excess ks p q ≤ t)
+    (lower : ∀ x, occurs x ks → l x ≤ f x)
+    (minimum : ∀ x, occurs x ks → m ≤ l x)
+    (maximum : ∀ x, occurs x ks → l x ≤ L) :
+    evidenceFloor ks p q l m L t ≤ weighted ks p f := by
+  apply nmaxLE
+  · calc
+      _ = sumOn ks (fun x => p x * m) := (sumOnMulRight ks p m).symm
+      _ ≤ _ := sumOnLe ks _ _ (fun x hx => repairMulLeLeft
+        (Nat.le_trans (minimum x hx) (lower x hx)) (p x))
+  · apply differenceLE
+    have rev : excess ks q p ≤ t := (excessBalance ks p q balanced) ▸ prior
+    have h := rangeWeighted ks q p l m (L - m) balanced.symm minimum
+      (fun x hx => Nat.le_trans (maximum x hx) (Nat.le_of_eq (repairAddSubOfLe hmL).symm))
+    calc
+      _ ≤ weighted ks p l + excess ks q p * (L - m) := h
+      _ ≤ weighted ks p f + t * (L - m) := Nat.add_le_add
+        (sumOnLe ks _ _ (fun x hx => repairMulLeLeft (lower x hx) (p x)))
+        (repairMulLeRight rev (L - m))
+      _ = (L - m) * t + weighted ks p f :=
+        (congrArg (fun z => weighted ks p f + z) (Nat.mul_comm _ _)).trans (Nat.add_comm _ _)
+
+/-- Evidence upper enclosure uses the range of the upper likelihood. -/
+theorem ceilingBound {X : Type u} (ks : List X) (p q f u : X → Nat)
+    (m M t : Nat) (hmM : m ≤ M)
+    (balanced : sumOn ks p = sumOn ks q) (prior : excess ks p q ≤ t)
+    (upper : ∀ x, occurs x ks → f x ≤ u x)
+    (minimum : ∀ x, occurs x ks → m ≤ u x)
+    (maximum : ∀ x, occurs x ks → u x ≤ M) :
+    weighted ks p f ≤ evidenceCeiling ks p q u m M t := by
+  apply leNmin
+  · calc
+      _ ≤ sumOn ks (fun x => p x * M) := sumOnLe ks _ _ (fun x hx =>
+        repairMulLeLeft (Nat.le_trans (upper x hx) (maximum x hx)) (p x))
+      _ = _ := sumOnMulRight ks p M
+  · have h := rangeWeighted ks p q u m (M - m) balanced minimum
+      (fun x hx => Nat.le_trans (maximum x hx) (Nat.le_of_eq (repairAddSubOfLe hmM).symm))
+    calc
+      _ ≤ weighted ks p u := sumOnLe ks _ _ (fun x hx => repairMulLeLeft (upper x hx) (p x))
+      _ ≤ weighted ks q u + excess ks p q * (M - m) := h
+      _ ≤ weighted ks q u + t * (M - m) := Nat.add_le_add_left (repairMulLeRight prior (M - m)) _
+      _ = _ := congrArg (fun z => weighted ks q u + z) (Nat.mul_comm _ _)
+
+/-- A sound positive lower floor may replace the unknown true evidence
+    inside the maximum. This replacement can only enlarge the TV allowance. -/
+theorem normalizationWithFloor {X : Type u} [DecidableEq X]
+    (ks : List X) (p q : X → Nat) (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q)
+    (D z : Nat) (hz : 0 < z) (floor : z ≤ sumOn ks p)
+    (positiveSurplus : excess ks p q ≤ D) (negativeSurplus : excess ks q p ≤ D) :
+    RatioLE (totalVariation (vectorLaw ks p hp) (vectorLaw ks q hq))
+      (ratioMin oneRatio ⟨D, nmax z (sumOn ks q), Nat.lt_of_lt_of_le hz (nmaxLeft _ _)⟩) := by
+  apply leMin (variationUnitBound _ _)
+  apply ratioLeTrans (normalizationBound ks p q hp hq D positiveSurplus negativeSurplus)
+  change D * nmax z (sumOn ks q) ≤ D * nmax (sumOn ks p) (sumOn ks q)
+  exact repairMulLeLeft
+    (nmaxLE (Nat.le_trans floor (nmaxLeft _ _)) (nmaxRight _ _)) D
+
+/-- Full DEV54 likelihood formula on actual finite prior and posterior laws.
+    Integer scaling cancels, yielding (M*d + max(a+,a-))/max(z-,V).
+    A positive z- is a certificate premise, not a claim that a failed floor
+    proves the true evidence is zero. -/
+theorem likelihoodTransport {X : Type u} [DecidableEq X]
+    (ks : List X) (p q f g l u : X → Nat) (distinctKeys : distinct ks)
+    (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q)
+    (balanced : sumOn ks p = sumOn ks q)
+    (t m L M : Nat) (hmL : m ≤ L)
+    (prior : RatioLE (totalVariation (vectorLaw ks p hp) (vectorLaw ks q hq))
+      ⟨t, sumOn ks p, hp⟩)
+    (lower : ∀ x, occurs x ks → l x ≤ f x)
+    (upper : ∀ x, occurs x ks → f x ≤ u x)
+    (lowerMin : ∀ x, occurs x ks → m ≤ l x)
+    (lowerMax : ∀ x, occurs x ks → l x ≤ L)
+    (upperMax : ∀ x, occurs x ks → u x ≤ M)
+    (hU : 0 < weighted ks p f) (hV : 0 < weighted ks q g)
+    (hz : 0 < evidenceFloor ks p q l m L t) :
+    RatioLE (totalVariation (vectorLaw ks (fun x => p x * f x) hU)
+      (vectorLaw ks (fun x => q x * g x) hV))
+      (ratioMin oneRatio
+        ⟨M * t + nmax (plusAllowance ks q u g) (minusAllowance ks q g l),
+          nmax (evidenceFloor ks p q l m L t) (weighted ks q g),
+          Nat.lt_of_lt_of_le hz (nmaxLeft _ _)⟩) := by
+  have ht : excess ks p q ≤ t := cancelCommon hp
+    ((ratioLeCongr (vectorVariation ks p q distinctKeys hp hq balanced) (ratioEqRefl _)).mp prior)
+  have he := likelihoodSurplus ks p q f g l u M t balanced ht lower upper upperMax
+  exact normalizationWithFloor ks (fun x => p x * f x) (fun x => q x * g x) hU hV
+    _ _ hz (floorBound ks p q f l m L t hmL balanced ht lower lowerMin lowerMax) he.1 he.2
+
+end FFBBP.Dev59Normalization
+
+#print axioms FFBBP.Dev59Normalization.weighted
+#print axioms FFBBP.Dev59Normalization.plusAllowance
+#print axioms FFBBP.Dev59Normalization.minusAllowance
+#print axioms FFBBP.Dev59Normalization.evidenceFloor
+#print axioms FFBBP.Dev59Normalization.evidenceCeiling
+#print axioms FFBBP.Dev59Normalization.differenceAnti
+#print axioms FFBBP.Dev59Normalization.largerNormalizer
+#print axioms FFBBP.Dev59Normalization.normalizationBound
+#print axioms FFBBP.Dev59Normalization.positiveProductSurplus
+#print axioms FFBBP.Dev59Normalization.negativeProductSurplus
+#print axioms FFBBP.Dev59Normalization.likelihoodSurplus
+#print axioms FFBBP.Dev59Normalization.floorBound
+#print axioms FFBBP.Dev59Normalization.ceilingBound
+#print axioms FFBBP.Dev59Normalization.normalizationWithFloor
+#print axioms FFBBP.Dev59Normalization.likelihoodTransport

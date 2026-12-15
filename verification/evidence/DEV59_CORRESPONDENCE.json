@@ -1,0 +1,29 @@
+{
+  "candidate_source_map_sha256": "3108765d6df7376ef65424d81f8e502ebe3e090b9c74b52e347ff34cda0f41e7",
+  "continuous_model_generalized": false,
+  "counts": {
+    "likelihood_floor_refusals": 81,
+    "likelihood_target_cases": 3159,
+    "normalizer_scale_cases": 3,
+    "outward_rounding_cases": 2240,
+    "rectangular_transition_cases": 256,
+    "square_transition_cases": 4096
+  },
+  "formal_python_equivalence": false,
+  "independent_acceptance": false,
+  "mixed_history": {
+    "event_projections": 768,
+    "intermediate_marginals": 896,
+    "target_histories": 128
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_DEV59_SEMANTIC_CORRESPONDENCE_V1",
+  "source_sha256": {
+    "runtime/source/ffbbp/dev54_finite_bounds.py": "33e5f3cce3cf4a527d68f905eb51571f0875b3d0ebc5b9907e75ca7ee6b7772d",
+    "runtime/source/ffbbp/dev59_certified_inference.py": "6882601fc7cadc980ac1d403f942192e3baa9a78b7aaa6228fe94ffeaab8a97e",
+    "verification/diagnostics/dev59_math_correspondence.py": "9236d81b72d2f31e94af51cc932b9f2f6d8dde46080d208c8cd7f6cf89520d0c",
+    "verification/diagnostics/dev59_numerical.py": "68b38a7fe395d5c65edccb1198146c7c9ae77a4448abdd3fd73a65a45cfe62ac"
+  },
+  "status": "PASS_EXACT_WITNESSES",
+  "transcript_sha256": "1ec8ed5214ade64e2fcec655dca2a097fbb161a7579a3801bbc35a84b37e79ee"
+}
