@@ -7,6 +7,7 @@ token separately. Local hashes do not authenticate an untrusted database.
 from __future__ import annotations
 
 import math
+import sys
 from collections import defaultdict
 
 from . import n29_variable_hgco as law
@@ -90,9 +91,54 @@ def _functionals(joint):
     return result
 
 
+def _check_count_tails(case):
+    """The owner and oracle subtract near-equal terms for censored counts.
+
+    Recheck against the positive Poisson series before trusting agreement.
+    N29 bounds each C intensity by 5. Beyond k=64 the terms decrease by
+    a factor of at least 13, with omitted mass below 1e-44 of the k=2 term.
+    """
+    for row in case["C"]:
+        for op in row:
+            if op["event"] != "OVERFLOW_2PLUS":
+                continue
+            for field in (-1, 1):
+                for nuisance in (-1, 1):
+                    rate = law.c.intensity(int(field == 1), nuisance, op)
+                    if not 0 < rate <= 5:
+                        raise Refusal("invalid censored count intensity")
+                    terms = [math.exp(-rate) * rate * rate / 2]
+                    for k in range(3, 65):
+                        terms.append(terms[-1] * rate / k)
+                    expected = law.C_REPORT_NONZERO * math.fsum(terms)
+                    state = (0, field, 0, -1, -1, nuisance)
+                    actual = law.C_factor(state, op)
+                    # Allow for four count slots and subsequent normalization.
+                    if expected < sys.float_info.min or not math.isclose(
+                            actual, expected, rel_tol=TOLERANCE / 16, abs_tol=0.0):
+                        raise Refusal("unresolved censored count tail")
+
+
+def _check_support(case, report, joint):
+    # The frozen W3 prior and all transitions are strictly positive. Each
+    # single H return permits clutter and every live entity. Every other
+    # return admits exactly one origin. Shared underflow can fool both runs.
+    count = 1
+    for row in case["H"]:
+        singles = sum(op["event"] == "SINGLE" for op in row)
+        count *= sum((1 + s[0].bit_count()) ** singles for s in law.h.STATES)
+    if len(joint) != count or min(joint.values()) * report["evidence_density"] < sys.float_info.min:
+        raise Refusal("lost or subnormal joint path mass")
+
+
 def _prepare(journal, token):
     case, current = _snapshot(journal, token)
-    report, joint = law.run(case)
+    _check_count_tails(case)
+    try:
+        report, joint = law.run(case)
+    except law.Refusal as exc:
+        raise Refusal("N29 did not resolve this posterior") from exc
+    _check_support(case, report, joint)
     if (report["posterior_owner"] != "ONE_SHARED_HGCO_JOINT_INFERENCE"
             or report["claim"] != "SOFT_ONLY" or report["case_sha256"] != current["case_sha256"]):
         raise Refusal("incompatible posterior owner or claim")

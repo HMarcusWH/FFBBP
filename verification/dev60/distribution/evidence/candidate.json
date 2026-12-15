@@ -14,12 +14,12 @@
     "runner_sha256": "6e632663f5124053f82172f51734580b9141c7cb3ab6fff5f596d94c91987b9f",
     "schema": "FFBBP_DEV54_DISTRIBUTION_CHECK_V1",
     "sdist_round_trip_identical": true,
-    "sdist_sha256": "52ed6c5561f66b613f257d95aa097d549654b677b68cab36c8735823fefa3bcb",
+    "sdist_sha256": "65206399a6d9ff6e0d70db9d706df00eebacc1d73132a94ee45b8c2d9400e79e",
     "source_files": 1696,
-    "source_sha256": "545c3b8c4552e079bcdfae746adb4338e3ae3e42ad5105b746d9eacfd51d81a9",
+    "source_sha256": "c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963",
     "wheel_members": 416,
     "wheel_record_verified": true,
-    "wheel_sha256": "76ca7c7455e9b40fb605734091c2e29ceb908107b9177737ba1af6c42fde9bec"
+    "wheel_sha256": "7f6e53043b0dcdaa9174928a7baf652a8d8f01381dd57b836f2d1e10ad51e7e2"
   },
   "independent_acceptance": false,
   "native_pins_inventoried": 40,
@@ -29,23 +29,23 @@
     "ffbbp/dev60_performance.py"
   ],
   "records": {
-    "archive-review.json": "311eaa2186506c551884220336de9520eb3b1b34d969c3e8db08bf483b051e6d",
-    "build-check.json": "60507e1e7359d2401c02e345f6d09e53964d2ebe7a84786ea8d9f0e43d8622b6",
+    "archive-review.json": "c30b7f163b5cc7f217c0d304db2d38a8e76c2f464702df873f02a5de633be4be",
+    "build-check.json": "0ea6dbd006b5c67a60f586b6a8fb28e38d3975696fded3532ca5851a8fd5705f",
     "dependency-files.json": "2ee818881610faf0b0b2e17c020913212c2b5b5e3791b1ed28339ac89571b463",
     "installed-witnesses.json": "68e35a2df8d361563814140841e9359d7f27a358c7f88c1af706f3ab7f39da75",
-    "installed.json": "b849f2cbc7bd128d32ffb1927b016c060f84730d1625eb2db0014a33014badbe",
+    "installed.json": "d2b0224c113b229b99f8f5e87f81d391dc1d53ec6126e5e14ac6ad1a77362914",
     "notices.json": "bebfadc103aaad56eb2527f1ecf7a7489e5df15c58a67b931213b497f031a584",
-    "profiles.json": "ca4aca584ca766b72b3700ecfa15204370c09ec80bfd0966c393051c1b369006",
+    "profiles.json": "0e308be0b681a6e25d942d48739256707e4100d4ecc06e9c18aeefbafe5d1afd",
     "runtime-only.txt": "331801dd929c0b953e5741b67b035c60f1f172d58faa2084c6ad75ba17270fc4",
-    "sbom.cdx.json": "ef56a43f91854dec7a73e6873bb7ca1407edccb997a7ba79ffaa73728b148fc0",
-    "schema-validation.json": "47e3b9ef03557c005bae0f280b1b970b383342da441193f45522628c05a9d567",
+    "sbom.cdx.json": "4e5660d7f9ae4849b77d9afbe1b25e82abb547bd1d45eab67d1b929631c10f35",
+    "schema-validation.json": "12c1eed7484798eb7737e196e1869aee12f8823d30ba820e31bbdf199cd5df0c",
     "selected.txt": "7ea60d3290970ca022d38aeb237e58c1782751918712efdb8a6ea52576855534",
-    "source-files.json": "545c3b8c4552e079bcdfae746adb4338e3ae3e42ad5105b746d9eacfd51d81a9",
-    "wheel-files.json": "4cb133c327170dc300dc3bebe2582b688cb965ef35c7393fa1cc6a01950792e8"
+    "source-files.json": "c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963",
+    "wheel-files.json": "74bda9aaddfbe2fbfe77d703cb0cfce14cc647c68994909f8a7e4e2d57e95bc7"
   },
   "redistribution_approved": false,
   "release_authorized": false,
-  "runner_sha256": "5dda13959834bc4891206256ce0c9f8d3c4b17c8aba5f79e7d7f5a07175e6db2",
+  "runner_sha256": "4ad9bd416cbc8855e1b938626ccb93ea6cc2d24436e1d10b41f899a7825120a2",
   "runtime_cli_probe": "ISOLATED_ENVIRONMENT_WITH_STAGED_RECORD_FILES",
   "runtime_dependency_count": 28,
   "sbom": {
@@ -54,15 +54,15 @@
     "dependency_files_sha256": "2ee818881610faf0b0b2e17c020913212c2b5b5e3791b1ed28339ac89571b463",
     "project_license": "NOASSERTION",
     "redistribution_approved": false,
-    "sbom_sha256": "ef56a43f91854dec7a73e6873bb7ca1407edccb997a7ba79ffaa73728b148fc0",
+    "sbom_sha256": "4e5660d7f9ae4849b77d9afbe1b25e82abb547bd1d45eab67d1b929631c10f35",
     "schema_validated": true,
-    "wheel_sha256": "76ca7c7455e9b40fb605734091c2e29ceb908107b9177737ba1af6c42fde9bec"
+    "wheel_sha256": "7f6e53043b0dcdaa9174928a7baf652a8d8f01381dd57b836f2d1e10ad51e7e2"
   },
   "schema": "FFBBP_DEV60_PACKAGE_V1",
   "second_cold_install": "NOT_REQUESTED",
   "source": {
     "additions": {
-      "ffbbp/dev60_hgco.py": "ddf9f59366516f3e58651c3fbfcc1aa6d9bc32317bea279cd65c6f0162a3b87a",
+      "ffbbp/dev60_hgco.py": "36d9a9b5a0a1ceb78c74c6b4ea1527619dd1cf0b74e1579b83f030305c9f804f",
       "ffbbp/dev60_joint.py": "30121985183b89d6b8bf2f8bcffc7f9b515f9bc8d38911c286a17b00fb6c4211",
       "ffbbp/dev60_performance.py": "69caddc724ed9dd314dbd4783e23d98faab7ea8ed2f6ef2d82a08e99e64f626d"
     },
@@ -79,11 +79,11 @@
     "release_authorized": false,
     "schema": "FFBBP_DEV60_STAGED_SOURCE_V1",
     "source_files": 1696,
-    "source_sha256": "545c3b8c4552e079bcdfae746adb4338e3ae3e42ad5105b746d9eacfd51d81a9",
-    "version": "2.0.0.post2.dev60+build20261215",
+    "source_sha256": "c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963",
+    "version": "2.0.0.post2.dev60+build20261215.2",
     "version_only": {
-      "ffbbp/__init__.py": "3231ae300b2af89584107f3d3c4dfe6c521993077e1f8678989d21f7e0214636",
-      "pyproject.toml": "9472f938b62a8b7427365224b78e3844f145eab740d389d2655cfd9403bfecf1"
+      "ffbbp/__init__.py": "fb4092cf8b41a2da36b9f0a04c6d341bc002fdd1f7703cb48837e48ef32319b1",
+      "pyproject.toml": "b40075675676ad74ff8c2db1077491bc94caa35fbfa632ab986fda46ab407f14"
     }
   },
   "verified_installed_extras": false

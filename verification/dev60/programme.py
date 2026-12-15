@@ -28,7 +28,7 @@ WORK = {
         "Source-model enclosures, general continuous transport and end-to-end equivalence remain open."),
     "hgco_replay": ("B004 B005 B006 B007 B009 B016 B018 B020 B050 B058 F002",
         ("runtime/ffbbp/dev60_hgco.py", "tests/test_hgco.py"),
-        "N29 two-epoch functionals, ancestry and N30 durable replay. External anchors and other laws remain separate."),
+        "N29 two-epoch functionals, censored count and support checks, ancestry and N30 durable replay. External anchors and other laws remain separate."),
     "native_components": ("B002 B003 B025 B026 B035 B036 B037 B038 B040 B041 B042 B043 B067",
         ("native/archive_pins.json", "native/native_observations.json", "native/native_replay.py"),
         "Only named source components and recorded synthetic runs. No new checkpoint or dataset rights."),

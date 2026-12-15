@@ -69,6 +69,43 @@ class Reconstruction(unittest.TestCase):
         with self.assertRaises(db.JournalCorrupt):
             api.verify_checkpoint(self.journal, self.pin, c)
 
+    def test_shared_tail_cancellation_refuses_before_receipt(self):
+        # Both inherited implementations use the same subtraction. At
+        # 1e-16 some latent field rows vanish. At 1e-14 the support can
+        # survive even though the likelihood ratios are wrong.
+        pin = self.pin
+        for revision, exposure in enumerate((1e-16, 1e-14, 1e-12, 1e-300), 1):
+            op = law.make_op("C", 0, "A", "ACTIVE", event="OVERFLOW_2PLUS", exposure=exposure)
+            pin = self.journal.apply(f"tiny-{revision}", "C:0:A", revision, "CORRECT", op, pin)
+            with self.subTest(exposure=exposure):
+                with self.assertRaisesRegex(db.Refusal, "unresolved censored count tail"):
+                    api.commit_checkpoint(self.journal, pin)
+                with self.assertRaisesRegex(db.Refusal, "unresolved censored count tail"):
+                    api.verify_checkpoint(self.journal, pin, {})
+                self.assertIsNone(self.journal.latest_receipt())
+        op = law.make_op("C", 0, "A", "ACTIVE", event="OVERFLOW_2PLUS", exposure=0.65)
+        pin = self.journal.apply("resolved", "C:0:A", 5, "CORRECT", op, pin)
+        check = api.commit_checkpoint(self.journal, pin)
+        self.assertEqual(len(check["functionals"]["field"]), 4)
+        self.assertTrue(api.verify_checkpoint(self.journal, pin, check))
+
+    def test_tiny_exposure_alone_does_not_forbid_single_or_empty(self):
+        pin = self.pin
+        for revision, event in enumerate(("SINGLE", "EMPTY"), 1):
+            op = law.make_op("C", 0, "A", "ACTIVE", event=event, exposure=1e-16,
+                             mark=0. if event == "SINGLE" else None)
+            pin = self.journal.apply(f"valid-{revision}", "C:0:A", revision, "CORRECT", op, pin)
+            check = api.commit_checkpoint(self.journal, pin)
+            self.assertEqual(len(check["functionals"]["field"]), 4)
+            self.assertTrue(api.verify_checkpoint(self.journal, pin, check))
+
+    def test_underflowed_joint_refuses_before_receipt(self):
+        op = law.make_op("C", 0, "A", "ACTIVE", event="SINGLE", mark=0., exposure=1e-300)
+        pin = self.journal.apply("tiny-single", "C:0:A", 1, "CORRECT", op, self.pin)
+        with self.assertRaisesRegex(db.Refusal, "lost or subnormal joint path mass"):
+            api.commit_checkpoint(self.journal, pin)
+        self.assertIsNone(self.journal.latest_receipt())
+
     def test_malformed_mass(self):
         for v in (float("nan"), -1, 0, 0.9):
             with self.assertRaises(db.Refusal):

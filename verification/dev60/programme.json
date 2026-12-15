@@ -28,8 +28,8 @@
     },
     "hgco_replay": {
       "files": {
-        "verification/dev60/runtime/ffbbp/dev60_hgco.py": "ddf9f59366516f3e58651c3fbfcc1aa6d9bc32317bea279cd65c6f0162a3b87a",
-        "verification/dev60/tests/test_hgco.py": "f68033cb0891acbad3bffdf9350bb45d31bd1eba38cf7aee89b3c5177ac5f581"
+        "verification/dev60/runtime/ffbbp/dev60_hgco.py": "36d9a9b5a0a1ceb78c74c6b4ea1527619dd1cf0b74e1579b83f030305c9f804f",
+        "verification/dev60/tests/test_hgco.py": "96574cab383f0c738dfb2ab9da4273a83822bc4f743df4a74ada7c45a99dd354"
       },
       "requirements": [
         "B004",
@@ -44,7 +44,7 @@
         "B058",
         "F002"
       ],
-      "scope": "N29 two-epoch functionals, ancestry and N30 durable replay. External anchors and other laws remain separate."
+      "scope": "N29 two-epoch functionals, censored count and support checks, ancestry and N30 durable replay. External anchors and other laws remain separate."
     },
     "joint_envelopes": {
       "files": {
@@ -151,10 +151,10 @@
     },
     "staged_distribution": {
       "files": {
-        "verification/dev60/distribution/evidence/candidate.json": "44d8970749b7d43a992740fa6052c7e748f605c93b81aa3ea33168a437dac22e",
-        "verification/dev60/distribution/evidence/profiles.json": "ca4aca584ca766b72b3700ecfa15204370c09ec80bfd0966c393051c1b369006",
-        "verification/dev60/distribution/evidence/sbom.cdx.json": "ef56a43f91854dec7a73e6873bb7ca1407edccb997a7ba79ffaa73728b148fc0",
-        "verification/dev60/distribution/source.json": "2f114bb14b535ef966f0d83afd4cc5f4a94c6fc4fc059cacd99200c91758fbd2"
+        "verification/dev60/distribution/evidence/candidate.json": "720acb325a2beb3ae4d637161162cbd3e064ba15292da7cbb3814e9aaa7613a5",
+        "verification/dev60/distribution/evidence/profiles.json": "0e308be0b681a6e25d942d48739256707e4100d4ecc06e9c18aeefbafe5d1afd",
+        "verification/dev60/distribution/evidence/sbom.cdx.json": "4e5660d7f9ae4849b77d9afbe1b25e82abb547bd1d45eab67d1b929631c10f35",
+        "verification/dev60/distribution/source.json": "444076702e284950987a947ce1ddca9cb741e4868408ae11a281337cf864e7ce"
       },
       "requirements": [
         "B001",

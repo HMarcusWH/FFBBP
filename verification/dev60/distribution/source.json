@@ -1,6 +1,6 @@
 {
   "additions": {
-    "ffbbp/dev60_hgco.py": "ddf9f59366516f3e58651c3fbfcc1aa6d9bc32317bea279cd65c6f0162a3b87a",
+    "ffbbp/dev60_hgco.py": "36d9a9b5a0a1ceb78c74c6b4ea1527619dd1cf0b74e1579b83f030305c9f804f",
     "ffbbp/dev60_joint.py": "30121985183b89d6b8bf2f8bcffc7f9b515f9bc8d38911c286a17b00fb6c4211",
     "ffbbp/dev60_performance.py": "69caddc724ed9dd314dbd4783e23d98faab7ea8ed2f6ef2d82a08e99e64f626d"
   },
@@ -17,10 +17,10 @@
   "release_authorized": false,
   "schema": "FFBBP_DEV60_STAGED_SOURCE_V1",
   "source_files": 1696,
-  "source_sha256": "545c3b8c4552e079bcdfae746adb4338e3ae3e42ad5105b746d9eacfd51d81a9",
-  "version": "2.0.0.post2.dev60+build20261215",
+  "source_sha256": "c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963",
+  "version": "2.0.0.post2.dev60+build20261215.2",
   "version_only": {
-    "ffbbp/__init__.py": "3231ae300b2af89584107f3d3c4dfe6c521993077e1f8678989d21f7e0214636",
-    "pyproject.toml": "9472f938b62a8b7427365224b78e3844f145eab740d389d2655cfd9403bfecf1"
+    "ffbbp/__init__.py": "fb4092cf8b41a2da36b9f0a04c6d341bc002fdd1f7703cb48837e48ef32319b1",
+    "pyproject.toml": "b40075675676ad74ff8c2db1077491bc94caa35fbfa632ab986fda46ab407f14"
   }
 }

@@ -1,13 +1,18 @@
 # DEV60 research distribution
 
 The wheel is an opt-in research build of `ffbbp-runtime` version
-`2.0.0.post2.dev60+build20261215`. Existing imports and command entry points
+`2.0.0.post2.dev60+build20261215.2`. Existing imports and command entry points
 remain available. The [source lock](source.json) binds the 1,693-file DEV59
 inventory, three additions and four dependency locks. Staging changes only
 the version strings in `pyproject.toml` and `ffbbp/__init__.py` in the
 temporary copy. The old runtime directory remains the source of the historical
 regression and qualification receipts. Its ordinary packaging command still
 builds the prior version.
+
+The [original DEV60 receipts](history/4aa055c/evidence/candidate.json) and
+[original lock](history/4aa055c/source.json) apply to commit `4aa055c` only.
+Build `.2` adds [numerical refusal checks](../../DEV60_INTEGRATION.md#checkpoint-accuracy)
+for censored counts and joint underflow. Use its own wheel and receipts together.
 
 ## Reproduced on Linux x86-64
 
@@ -16,9 +21,9 @@ CPython 3.12.16 with the pinned setuptools, packaging, pip and wheel versions.
 
 | Output | Size by membership | SHA-256 |
 | --- | ---: | --- |
-| Staged source map | 1,696 files | `545c3b8c4552e079bcdfae746adb4338e3ae3e42ad5105b746d9eacfd51d81a9` |
-| Wheel | 416 members | `76ca7c7455e9b40fb605734091c2e29ceb908107b9177737ba1af6c42fde9bec` |
-| Source distribution | 422 files | `52ed6c5561f66b613f257d95aa097d549654b677b68cab36c8735823fefa3bcb` |
+| Staged source map | 1,696 files | `c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963` |
+| Wheel | 416 members | `7f6e53043b0dcdaa9174928a7baf652a8d8f01381dd57b836f2d1e10ad51e7e2` |
+| Source distribution | 422 files | `65206399a6d9ff6e0d70db9d706df00eebacc1d73132a94ee45b8c2d9400e79e` |
 
 Two builds varied source modes and timestamps. Both archives reproduced
 byte for byte. Extracting the source distribution and rebuilding both archives

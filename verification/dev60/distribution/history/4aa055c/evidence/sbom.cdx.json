@@ -1,0 +1,1292 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.5",
+      "name": "annotated-doc",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "8710c2551e5232a1a610dd2c675a8ab2cc42639ac47aa2e3dc16121d6bbe5561"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "10"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-doc@0.0.5",
+      "type": "library",
+      "version": "0.0.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "name": "annotated-types",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "d7f662813b7f794db5979baa85baafd797694f71ba459ef94cc42868b7f76d27"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "8"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "0ac9999f28220ed730c25052efb4d6306394e1ded8b63bca7cc369f5b45933b3"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/anyio@4.14.2",
+      "name": "anyio",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "d6843a8c4e8dae07bb5bd7dce79d49e94ba2c0f7661ca5d40b3d2acf08c702b4"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "54"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.14.2",
+      "type": "library",
+      "version": "4.14.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/attrs@26.1.0",
+      "name": "attrs",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "910c4af6c79fadec11a257e1d0724993baf57b608ddaa89dfb0ba2b15def93c1"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "37"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "type": "library",
+      "version": "26.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "name": "cffi",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "275ee57596d562d16e45ffb371e17347476b32145ca7135b2406fefd72b78d8a"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "33"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "79119afc2a7809e4baa8e77a1b500f81faa60cd92abeca41d86fb77550cfebdc"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT-0"
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "type": "library",
+      "version": "2.1.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/click@8.4.2",
+      "name": "click",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "c6a5c33b2746e984dd6160b046b8159eb23eab6f6b2c9ea3f961d59a9e42a12e"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "24"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "58d3f93ab8503175893a95c5c9f2df65b1b1601d685b7dcb7847fa27ced7bb97"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/click@8.4.2",
+      "type": "library",
+      "version": "8.4.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/cryptography@50.0.0",
+      "name": "cryptography",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "0ba438b90e59a06b74632081fd0adff727dc120179be4e4a139acc6c8d6dbf8b"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "122"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "8ff2198db2ae73488f4497d7cc755b1856c96eedd4f06af53965f13732a63d61"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/cryptography@50.0.0",
+      "type": "library",
+      "version": "50.0.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/fastapi@0.141.1",
+      "name": "fastapi",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "7f19ffc756f68194d307a62dbb8f11184bc257c4242212cb6410d58f6b645f6d"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "64"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.141.1",
+      "type": "library",
+      "version": "0.141.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "name": "h11",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "5fb265e95ffa3f8db2c284d4aff44588639dddbd1c227e2f6dec1178fd313c76"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "19"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "55144f54326d701ac850afeb86f48d36068bc29c78ec1e8d9abd5a41196bea77"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "type": "library",
+      "version": "0.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/idna@3.18",
+      "name": "idna",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "3ff2d5cf2c1e191f7a66c95375b5d5de2b04df3b8afc76ebdf713f857a8f15df"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "19"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "bdf367f424606ee892d0ef2344e0e57d4814cefa204339113bb49357ccfcb4e7"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.18",
+      "type": "library",
+      "version": "3.18"
+    },
+    {
+      "bom-ref": "pkg:pypi/jsonschema@4.26.0",
+      "name": "jsonschema",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "1c9a2743436ad59955c0f4fe5efbf5a06d246e821559de94e405c94df8fa8a00"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "46"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "9c0b6bca15dd443763768d77fffd2cb65a58ac295d055732c2546cf1946c74dd"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "type": "library",
+      "version": "4.26.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "name": "jsonschema-specifications",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "bc75d8ce72e10e95cac483090bf19e46cd1da5f2929738b664a43387e8c1937c"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "30"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "9c0b6bca15dd443763768d77fffd2cb65a58ac295d055732c2546cf1946c74dd"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "type": "library",
+      "version": "2025.9.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/mpmath@1.3.0",
+      "name": "mpmath",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "bc9162568a3e4738c7475dc1219c556cde01b5115f6cf36dbc37c87f70ee0560"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "94"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "834f5af29a854dc757c5ea6cc68b124bd34a2825cb141b3acf966b7585c4fad6"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        }
+      ],
+      "purl": "pkg:pypi/mpmath@1.3.0",
+      "type": "library",
+      "version": "1.3.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/numpy@2.3.5",
+      "name": "numpy",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "ee0d71f28c4c16c501695d02c7e89bac7505e8bd300a57b669162c9bacf76fed"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "415"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "68c3ae3f261cfa09acb4d8712d92afdecd99a35321ae3e67131b2f6e9b6b32e8"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        }
+      ],
+      "purl": "pkg:pypi/numpy@2.3.5",
+      "type": "library",
+      "version": "2.3.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "name": "packaging",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "8d64292c8044e7e510046e96e3d16ee687cabfb2bf286bdcbe4b2c8a3e52e58f"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "30"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "171c902f8a6d72a44f8cae701cbfd8b7e8c1a211c9fdec62cbf8a279e0595e67"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/packaging@26.4",
+      "type": "library",
+      "version": "26.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "name": "pillow",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "049ac12f08b175f3f7e1cf8c89c2640d00beefd4e47a08c10185ea09964b3c47"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "141"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "f550f94366d6cf81c3fb02eca41a9180c9aab10a06abaf0eb4828a6abffdef07"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT-CMU"
+        }
+      ],
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "type": "library",
+      "version": "13.0.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pip@26.2.2",
+      "name": "pip",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "8a01473020fa21e64016255567bd6095361d4e3025e123830a3155de0a4f6f3d"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "484"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "6eba09b62122420f0fd6f4c081bca6617a5fd3a4e1b1631635a55daf80156405"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pip@26.2.2",
+      "type": "library",
+      "version": "26.2.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/psutil@7.2.2",
+      "name": "psutil",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "e0ffa5a86c42f754d2e315dce30c2f6677a585ccf93439e1eae5ba22ebaef12f"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "18"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "02e5221c6ba98ab5a30fa1f5f4c6248d742c8e2cc0d5fcbfa00f9d75b35376d6"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        }
+      ],
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "type": "library",
+      "version": "7.2.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/pycparser@3.0",
+      "name": "pycparser",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "9a248d0df44674b321c53d296613a2a30757452b7a67c86960c327a813d395f6"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "15"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "39296556cd905387eccc8dbc71c887aa4bf939953b491f30c3fca88ee1958532"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.0",
+      "type": "library",
+      "version": "3.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.13.4",
+      "name": "pydantic",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "54d0a4cffc55d2bfdbc01710878b0543762cc2848bfe4e92a419092e904db94b"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "113"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.13.4",
+      "type": "library",
+      "version": "2.13.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic-core@2.46.4",
+      "name": "pydantic-core",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "086c05cf2e28173b506de519107ebee058d37892680dd485f48f861555bfa451"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "12"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.46.4",
+      "type": "library",
+      "version": "2.46.4"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "name": "pyyaml",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "c7450e6d023063964a6d1233f69d5da2f5815fa71217063d3b298aba2472fad9"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "26"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "22bd0a7ee323e869ffc7779de9e196553d947dff3910783acfafb942d1f509e7"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        }
+      ],
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "type": "library",
+      "version": "6.0.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/referencing@0.37.0",
+      "name": "referencing",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "15fcdb5a491f7aaae36292fc0a82bcaaf599ee72feb3a8eac4e0434781c86ba7"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "21"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "9c0b6bca15dd443763768d77fffd2cb65a58ac295d055732c2546cf1946c74dd"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "type": "library",
+      "version": "0.37.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/rpds-py@2026.6.3",
+      "name": "rpds-py",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "1bb9aa5f6f558f763b7895f927fefcd867fe468098d3ca0b88abbf008db82365"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "11"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/rpds-py@2026.6.3",
+      "type": "library",
+      "version": "2026.6.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/scipy@1.17.0",
+      "name": "scipy",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "4c9c5b0c226c1994e649a362af006c6aeaa0a74ea89ea0a92a3cd5f38067c9bc"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "1427"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "27fba890ad9bea28222b2b84732cd227b0746f39fa75ab852f330a6183c81ab3"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        }
+      ],
+      "purl": "pkg:pypi/scipy@1.17.0",
+      "type": "library",
+      "version": "1.17.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/setuptools@84.2.1",
+      "name": "setuptools",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "b576032fac7d328ddd59afc9149be7e070a2378c25ec71f1e20b077e8e4bdc29"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "350"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/setuptools@84.2.1",
+      "type": "library",
+      "version": "84.2.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/starlette@1.6.0",
+      "name": "starlette",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "06e13c5d1b4a1edce170064ce3beae24510c66af17874bb3de4aa81873d8cb3d"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "42"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "bdf367f424606ee892d0ef2344e0e57d4814cefa204339113bb49357ccfcb4e7"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.6.0",
+      "type": "library",
+      "version": "1.6.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/sympy@1.14.0",
+      "name": "sympy",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "93b03f8c7c0c8ea01b49a54592c1d1d78ede82e7144b940e0ad5da458aa113ea"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "1573"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "b4c91280a39267688a968b6ba14f7081145efb9f24d95139efea4e85a33a15a9"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        }
+      ],
+      "purl": "pkg:pypi/sympy@1.14.0",
+      "type": "library",
+      "version": "1.14.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "bc3403f248b0807f121d61a2a7f0e08f5ecb25cd205a8a408e6be2a4e3492e4c"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "6"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "49a569b82873cfbda39230e7f88e294c156a24e4fb47ad0fef1d26b1f9ddc18f"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "PSF-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.3",
+      "name": "typing-inspection",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "29c1003d6895235b8183db3e143e1f3dd4f52c4dd3385649141847776188a20f"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "11"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "1a8d0034804bac0622d4b091d63ccb6e5713b983e00deb9f707124584eb7db88"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.3",
+      "type": "library",
+      "version": "0.4.3"
+    },
+    {
+      "bom-ref": "pkg:pypi/uvicorn@0.52.1",
+      "name": "uvicorn",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "30a037b550a36eba65d81b61bd726464078c4d26709bb4749b7134de8b4b6e14"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "51"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "bdf367f424606ee892d0ef2344e0e57d4814cefa204339113bb49357ccfcb4e7"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.52.1",
+      "type": "library",
+      "version": "0.52.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/wheel@0.48.0",
+      "name": "wheel",
+      "properties": [
+        {
+          "name": "ffbbp:installed-file-manifest-sha256",
+          "value": "46b1000e0f2cbc1fa3d8ead27178cb0274735e9df6eb351f811b504b60d132b2"
+        },
+        {
+          "name": "ffbbp:installed-file-count",
+          "value": "23"
+        },
+        {
+          "name": "ffbbp:license-metadata-sha256",
+          "value": "e1a48dbbdd857f4435ef9d26e77a7d993daf21c437500c5d24de32ef8ea0616a"
+        },
+        {
+          "name": "ffbbp:license-review",
+          "value": "UNREVIEWED_METADATA_DECLARATION"
+        },
+        {
+          "name": "ffbbp:upstream-wheel-provenance",
+          "value": "NOT_ESTABLISHED_BY_INSTALLED_FILES"
+        },
+        {
+          "name": "ffbbp:declared-license-expression",
+          "value": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/wheel@0.48.0",
+      "type": "library",
+      "version": "0.48.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:pypi/cryptography@50.0.0",
+        "pkg:pypi/fastapi@0.141.1",
+        "pkg:pypi/jsonschema@4.26.0",
+        "pkg:pypi/mpmath@1.3.0",
+        "pkg:pypi/numpy@2.3.5",
+        "pkg:pypi/pillow@13.0.0",
+        "pkg:pypi/psutil@7.2.2",
+        "pkg:pypi/pyyaml@6.0.3",
+        "pkg:pypi/scipy@1.17.0",
+        "pkg:pypi/sympy@1.14.0",
+        "pkg:pypi/uvicorn@0.52.1"
+      ],
+      "ref": "pkg:pypi/ffbbp-runtime@2.0.0.post2.dev60+build20261215"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/annotated-doc@0.0.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/annotated-types@0.8.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/idna@3.18",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/anyio@4.14.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/attrs@26.1.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/pycparser@3.0"
+      ],
+      "ref": "pkg:pypi/cffi@2.1.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/click@8.4.2"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1"
+      ],
+      "ref": "pkg:pypi/cryptography@50.0.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/annotated-doc@0.0.5",
+        "pkg:pypi/pydantic@2.13.4",
+        "pkg:pypi/starlette@1.6.0",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.3"
+      ],
+      "ref": "pkg:pypi/fastapi@0.141.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/h11@0.16.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/idna@3.18"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/jsonschema-specifications@2025.9.1",
+        "pkg:pypi/referencing@0.37.0",
+        "pkg:pypi/rpds-py@2026.6.3"
+      ],
+      "ref": "pkg:pypi/jsonschema@4.26.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/referencing@0.37.0"
+      ],
+      "ref": "pkg:pypi/jsonschema-specifications@2025.9.1"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/mpmath@1.3.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/numpy@2.3.5"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/packaging@26.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pillow@13.0.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pip@26.2.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/psutil@7.2.2"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pycparser@3.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/pydantic-core@2.46.4",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.3"
+      ],
+      "ref": "pkg:pypi/pydantic@2.13.4"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/pydantic-core@2.46.4"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/pyyaml@6.0.3"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/rpds-py@2026.6.3",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/referencing@0.37.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/rpds-py@2026.6.3"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/numpy@2.3.5"
+      ],
+      "ref": "pkg:pypi/scipy@1.17.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/setuptools@84.2.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/anyio@4.14.2",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/starlette@1.6.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/mpmath@1.3.0"
+      ],
+      "ref": "pkg:pypi/sympy@1.14.0"
+    },
+    {
+      "dependsOn": [],
+      "ref": "pkg:pypi/typing-extensions@4.16.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ],
+      "ref": "pkg:pypi/typing-inspection@0.4.3"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/click@8.4.2",
+        "pkg:pypi/h11@0.16.0"
+      ],
+      "ref": "pkg:pypi/uvicorn@0.52.1"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/packaging@26.4"
+      ],
+      "ref": "pkg:pypi/wheel@0.48.0"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:pypi/ffbbp-runtime@2.0.0.post2.dev60+build20261215",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "76ca7c7455e9b40fb605734091c2e29ceb908107b9177737ba1af6c42fde9bec"
+        }
+      ],
+      "name": "ffbbp-runtime",
+      "properties": [
+        {
+          "name": "ffbbp:artifact-kind",
+          "value": "RESEARCH_WHEEL"
+        },
+        {
+          "name": "ffbbp:project-license",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "ffbbp:redistribution-approval",
+          "value": "UNRESOLVED"
+        },
+        {
+          "name": "ffbbp:source-manifest-sha256",
+          "value": "545c3b8c4552e079bcdfae746adb4338e3ae3e42ad5105b746d9eacfd51d81a9"
+        },
+        {
+          "name": "ffbbp:dependency-scope",
+          "value": "EXACT_LOCKED_INSTALLED_PROFILE; NOT_NATIVE_PORTFOLIO"
+        },
+        {
+          "name": "ffbbp:activated-project-extras",
+          "value": "[]"
+        },
+        {
+          "name": "ffbbp:dependency-graph-scope",
+          "value": "ACTIVE_METADATA_REQUIREMENTS_FOR_SELECTED_INSTALLED_PROFILE"
+        }
+      ],
+      "type": "application",
+      "version": "2.0.0.post2.dev60+build20261215"
+    }
+  },
+  "properties": [
+    {
+      "name": "ffbbp:lock-file-sha256",
+      "value": "[{\"name\": \"selected.txt\", \"sha256\": \"7ea60d3290970ca022d38aeb237e58c1782751918712efdb8a6ea52576855534\"}]"
+    },
+    {
+      "name": "ffbbp:dependency-files-sha256",
+      "value": "2ee818881610faf0b0b2e17c020913212c2b5b5e3791b1ed28339ac89571b463"
+    },
+    {
+      "name": "ffbbp:release-authorized",
+      "value": "false"
+    },
+    {
+      "name": "ffbbp:dependency-marker-environment",
+      "value": "{\"implementation_name\": \"cpython\", \"implementation_version\": \"3.12.16\", \"os_name\": \"posix\", \"platform_machine\": \"x86_64\", \"platform_python_implementation\": \"CPython\", \"platform_release\": \"6.18.64\", \"platform_system\": \"Linux\", \"platform_version\": \"#1 SMP Fri Nov 20 00:21:14 UTC 2026\", \"python_full_version\": \"3.12.16\", \"python_version\": \"3.12\", \"sys_platform\": \"linux\"}"
+    },
+    {
+      "name": "ffbbp:activated-dependency-extras",
+      "value": "{}"
+    }
+  ],
+  "specVersion": "1.5",
+  "version": 1
+}

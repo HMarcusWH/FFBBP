@@ -1045,7 +1045,7 @@
         "pkg:pypi/sympy@1.14.0",
         "pkg:pypi/uvicorn@0.52.1"
       ],
-      "ref": "pkg:pypi/ffbbp-runtime@2.0.0.post2.dev60+build20261215"
+      "ref": "pkg:pypi/ffbbp-runtime@2.0.0.post2.dev60+build20261215.2"
     },
     {
       "dependsOn": [],
@@ -1223,11 +1223,11 @@
   ],
   "metadata": {
     "component": {
-      "bom-ref": "pkg:pypi/ffbbp-runtime@2.0.0.post2.dev60+build20261215",
+      "bom-ref": "pkg:pypi/ffbbp-runtime@2.0.0.post2.dev60+build20261215.2",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "76ca7c7455e9b40fb605734091c2e29ceb908107b9177737ba1af6c42fde9bec"
+          "content": "7f6e53043b0dcdaa9174928a7baf652a8d8f01381dd57b836f2d1e10ad51e7e2"
         }
       ],
       "name": "ffbbp-runtime",
@@ -1246,7 +1246,7 @@
         },
         {
           "name": "ffbbp:source-manifest-sha256",
-          "value": "545c3b8c4552e079bcdfae746adb4338e3ae3e42ad5105b746d9eacfd51d81a9"
+          "value": "c98507bd055b846709aca68373a81d8bd6e9790e52b8b71062fc72bc79774963"
         },
         {
           "name": "ffbbp:dependency-scope",
@@ -1262,7 +1262,7 @@
         }
       ],
       "type": "application",
-      "version": "2.0.0.post2.dev60+build20261215"
+      "version": "2.0.0.post2.dev60+build20261215.2"
     }
   },
   "properties": [

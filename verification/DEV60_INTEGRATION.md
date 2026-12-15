@@ -15,6 +15,14 @@ The candidate builds on [the DEV59 merge](https://github.com/HMarcusWH/FFBBP/com
 | [Study preparation](dev60/science/README.md) | Reproduced schedule-conditioned rival distributions. Supplied protocols for tracking, groups, mechanism discrimination, counts and operators with failure accounting. | B053–B056 still require prospective, independently administered data. Calibration and coverage decisions under B057 depend on them. |
 | [Distribution](dev60/distribution/README.md) | Staged 1,696 files. The 416-member wheel rebuilt from the 422-file source package has the same digest as the directly built wheel. | Internal reproducibility and isolated installation are scoped to the recorded environments. Deployment rights and reviewer approval remain external. |
 
+## Checkpoint accuracy
+
+Build `2.0.0.post2.dev60+build20261215.2` corrects an admission error in the opt-in N29/N30 checkpoint. An active C observation with two or more returns and exposure `1e-16` in the synthetic case `generate(0, 5)` lost two of four field histories before the repair. Both the posterior owner and its exhaustive oracle used the same subtraction for the Poisson tail. They agreed even when the subtraction lost significant digits.
+
+Before commit or verification, DEV60 now compares each such factor against a sum of positive Poisson terms through order 64, for each field and nuisance value. The comparison uses a relative threshold of `1e-12 / 16` with no absolute allowance. The implementation also checks path counts under the strictly positive two-epoch law and refuses missing or subnormal joint masses. An unresolved input produces no new receipt. [The regression tests](dev60/tests/test_hgco.py) cover the failing exposure, nearby values, ordinary censored counts and small single and empty observations.
+
+This check screens the inherited calculation. It supplies no general floating-point error certificate. The archived N29 and N30 implementations remain unchanged. Retain the full generation token separately and replay existing checkpoints before relying on them.
+
 ## Read the denominators separately
 
 The historical union, frozen DEV59 source union and live PR jobs are different records. In the exact PR 63 hosted sweep, 7,419 passed, 231 failed, 191 errored, 12 skipped, 26 were unobserved and 149 needed overlays. The [receipt](dev60/baseline/receipt.json) preserves these counts. Among the 422 failures and errors, 387 have observations in other contexts. The other 35 numerical comparisons, three U01 comparisons and one legacy comparison remain discrepant. Both local restorations returned 957 passes, three failures and ten skips. No fixture or original expectation was regenerated to grant pass credit.

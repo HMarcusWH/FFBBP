@@ -33,7 +33,7 @@ from dev54_regression import inventory
 
 BASE = "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6"
 PARENT_VERSION = "2.0.0.post2.dev54+build20261213"
-VERSION = "2.0.0.post2.dev60+build20261215"
+VERSION = "2.0.0.post2.dev60+build20261215.2"
 VERSION_FILES = ("ffbbp/__init__.py", "pyproject.toml")
 NATIVE = RUNTIME / "requirements-native-dev54.txt"
 REPLAY = RUNTIME / "requirements-replay.txt"

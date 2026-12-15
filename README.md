@@ -4,6 +4,8 @@ FFBBP is a research runtime for Bayesian inference over physical histories, grou
 
 ## DEV60 engineering candidate
 
+Use the [second DEV60 build](verification/DEV60_INTEGRATION.md#checkpoint-accuracy) for H/G/C/O checkpoints. It refuses unresolved count tails and lost path mass before committing a result.
+
 [Review the integrated evidence](verification/DEV60_INTEGRATION.md) or [build the opt-in package](verification/dev60/distribution/README.md). DEV60 adds joint path and smoothing bounds, replayable H/G/C/O projections and exact polynomial moments. It recovers two synthetic H reference suites, checks a native OC-SORT comparator and prepares four independent studies. The [74-requirement matrix](verification/dev60/programme.json) keeps engineering observations separate from qualification. All independent decisions remain open.
 
 ## Research runtime and validation

@@ -161,7 +161,7 @@
     }
   },
   "synthetic_dynamic_smoke": true,
-  "version": "2.0.0.post2.dev60+build20261215",
-  "wheel": "ffbbp_runtime-2.0.0.post2.dev60+build20261215-py3-none-any.whl",
-  "wheel_sha256": "76ca7c7455e9b40fb605734091c2e29ceb908107b9177737ba1af6c42fde9bec"
+  "version": "2.0.0.post2.dev60+build20261215.2",
+  "wheel": "ffbbp_runtime-2.0.0.post2.dev60+build20261215.2-py3-none-any.whl",
+  "wheel_sha256": "7f6e53043b0dcdaa9174928a7baf652a8d8f01381dd57b836f2d1e10ad51e7e2"
 }

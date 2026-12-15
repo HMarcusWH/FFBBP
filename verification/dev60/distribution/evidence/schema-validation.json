@@ -1,5 +1,5 @@
 {
-  "sbom_sha256": "ef56a43f91854dec7a73e6873bb7ca1407edccb997a7ba79ffaa73728b148fc0",
+  "sbom_sha256": "4e5660d7f9ae4849b77d9afbe1b25e82abb547bd1d45eab67d1b929631c10f35",
   "schema_commit": "c320fc0f0b46873864927d9d5684eea7ba439728",
   "schema_repository": "https://github.com/CycloneDX/specification",
   "schema_sha256": {
