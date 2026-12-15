@@ -103,7 +103,11 @@ def native(base, out):
 
 def check_record():
     raw, reports, inherited, modules, inventory, counts = edition()
-    data = json.loads(RECORD.read_bytes())
+    record = RECORD.read_bytes()
+    require(RECORD.resolve() == RECORD and
+            sha(record) == "af3b89ff2973d0cc3a760c1ffdfc292b53761a09242c6064921ec7470f80dafc",
+            "changed or redirected saved kernel record")
+    data = json.loads(record)
     # Canonical row order is the Lean name order. Store only the delta in
     # Git. The native job rechecks the full inventory and retained result.
     require(data["new_source_sha256"] == sha(raw) and data["new_named"] == counts and
