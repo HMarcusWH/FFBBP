@@ -1,0 +1,256 @@
+{
+  "groups": [
+    {
+      "count": 2,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "DEV61 GP",
+      "raw": "failed",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 1,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "DEV61 Linux host",
+      "raw": "historical_overlay_inputs_required",
+      "subsets": []
+    },
+    {
+      "count": 6,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "DEV61 Linux host",
+      "raw": "skipped",
+      "subsets": []
+    },
+    {
+      "count": 4,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "DEV61 Linux host",
+      "raw": "skipped",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 18,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "SkylakeX",
+      "raw": "failed",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 24,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "consumers",
+      "raw": "unobserved",
+      "subsets": []
+    },
+    {
+      "count": 40,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "custody",
+      "raw": "historical_overlay_inputs_required",
+      "subsets": []
+    },
+    {
+      "count": 101,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "legacy",
+      "raw": "historical_overlay_inputs_required",
+      "subsets": []
+    },
+    {
+      "count": 7222,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "public",
+      "raw": "passed",
+      "subsets": []
+    },
+    {
+      "count": 82,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "public",
+      "raw": "passed",
+      "subsets": [
+        "interrupted_then_retried"
+      ]
+    },
+    {
+      "count": 141,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "restored",
+      "raw": "error",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 142,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "restored",
+      "raw": "failed",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 1,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "restored",
+      "raw": "skipped",
+      "subsets": []
+    },
+    {
+      "count": 23,
+      "evidence": "DEV61 direct or original inputs",
+      "profile": "restored",
+      "raw": "unobserved",
+      "subsets": []
+    },
+    {
+      "count": 2,
+      "evidence": "DEV61 separate replay",
+      "profile": "R92 reader",
+      "raw": "historical_overlay_inputs_required",
+      "subsets": []
+    },
+    {
+      "count": 4,
+      "evidence": "DEV61 separate replay",
+      "profile": "R92 reader",
+      "raw": "historical_overlay_inputs_required",
+      "subsets": [
+        "raw_loss_58"
+      ]
+    },
+    {
+      "count": 11,
+      "evidence": "DEV61 separate replay",
+      "profile": "fresh journals",
+      "raw": "failed",
+      "subsets": [
+        "prior_422",
+        "raw_loss_58"
+      ]
+    },
+    {
+      "count": 11,
+      "evidence": "DEV61 separate replay",
+      "profile": "fresh journals",
+      "raw": "skipped",
+      "subsets": [
+        "raw_loss_58"
+      ]
+    },
+    {
+      "count": 8,
+      "evidence": "DEV61 separate replay",
+      "profile": "native archive controls",
+      "raw": "failed",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 1,
+      "evidence": "DEV61 separate replay",
+      "profile": "native archive controls",
+      "raw": "passed",
+      "subsets": [
+        "control_53"
+      ]
+    },
+    {
+      "count": 23,
+      "evidence": "DEV61 separate replay",
+      "profile": "ordinary and strict native",
+      "raw": "error",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 38,
+      "evidence": "DEV61 separate replay",
+      "profile": "ordinary and strict native",
+      "raw": "failed",
+      "subsets": [
+        "prior_422"
+      ]
+    },
+    {
+      "count": 27,
+      "evidence": "DEV61 separate replay",
+      "profile": "reissued certificates",
+      "raw": "error",
+      "subsets": [
+        "prior_422",
+        "discrepancy_39"
+      ]
+    },
+    {
+      "count": 8,
+      "evidence": "DEV61 separate replay",
+      "profile": "reissued certificates",
+      "raw": "failed",
+      "subsets": [
+        "prior_422",
+        "discrepancy_39"
+      ]
+    },
+    {
+      "count": 52,
+      "evidence": "DEV61 separate replay",
+      "profile": "reissued certificates",
+      "raw": "passed",
+      "subsets": [
+        "control_53"
+      ]
+    },
+    {
+      "count": 29,
+      "evidence": "DEV61 separate replay",
+      "profile": "reporting and dispatch",
+      "raw": "error",
+      "subsets": [
+        "raw_loss_58"
+      ]
+    },
+    {
+      "count": 3,
+      "evidence": "DEV61 separate replay",
+      "profile": "reporting and dispatch",
+      "raw": "failed",
+      "subsets": [
+        "raw_loss_58"
+      ]
+    },
+    {
+      "count": 1,
+      "evidence": "Historical owner only",
+      "profile": "U01 or R92 exact source",
+      "raw": "historical_overlay_inputs_required",
+      "subsets": [
+        "discrepancy_39"
+      ]
+    },
+    {
+      "count": 3,
+      "evidence": "Historical owner only",
+      "profile": "U01 or R92 exact source",
+      "raw": "unobserved",
+      "subsets": [
+        "discrepancy_39"
+      ]
+    }
+  ],
+  "independent_acceptance": false,
+  "ledger_sha256": "1db565a506fa11fe5c314a1bba603f79f51ec74ba34792f47a60397036f51bfd",
+  "population_sha256": "016a17a390f8e492ac3dfc02740ab8a2124d020eb076a4823f43d14471995f18",
+  "release_authorized": false,
+  "scope": "Aggregate DEV61 verification contexts. Categories of evidence overlap with raw failures.",
+  "source": "ad2cdb4e0b2b64e390143407f2ff1d54d968ea75"
+}

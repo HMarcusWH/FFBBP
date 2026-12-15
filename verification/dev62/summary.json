@@ -1,0 +1,43 @@
+{
+  "claims": 50,
+  "engineering_scope": {
+    "DEV62": 5,
+    "component record": 6,
+    "control": 19,
+    "no matching execution": 2,
+    "scoped": 42
+  },
+  "evidence_gates": 10,
+  "independent_acceptances": 0,
+  "mathematical_obligations": 14,
+  "open": 74,
+  "optional_profiles": 13,
+  "outside_original_b068": [
+    "B009",
+    "B012",
+    "B013",
+    "B014",
+    "B015",
+    "B020",
+    "B022",
+    "B024",
+    "B028",
+    "B029",
+    "B032",
+    "B033",
+    "B039",
+    "B060"
+  ],
+  "public_test_functions": 109,
+  "reference_status": {
+    "absent": 33,
+    "changed": 33,
+    "match": 192
+  },
+  "release_authorized": false,
+  "requirements": 74,
+  "schema": "FFBBP_DEV62_REVIEW_V1",
+  "separate_procedures": 9,
+  "source_revision": "b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433",
+  "subtasks": 370
+}

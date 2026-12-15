@@ -1,0 +1,4916 @@
+{
+  "audit_sha256": "797bbad10cb8efda546688c6f5d325aec648d530b29356ce76d22b5644551cbd",
+  "edition_source_sha256": "09a66bb40e3a20af664df2dba83f8af742554df2b7585a0153879539804a78c8",
+  "examples": {
+    "@audit": {
+      "path": "verification/dev61/audit.py",
+      "procedure": "Original programme and graph",
+      "sha256": "1a4114dc426969046eacc14291cf2639de7655058d2e0852c31d118cd0ebad8f"
+    },
+    "@build": {
+      "path": "verification/dev61/distribution.py",
+      "procedure": "Wheel, cold installation and software inventory",
+      "sha256": "d9c0de79020225e7f17677ff0560cecbbdfedc22d5371809fa11f720e54e55ac"
+    },
+    "@census": {
+      "path": "verification/dev61/census.py",
+      "procedure": "Identity join, with nonpublic inputs for restored runs",
+      "sha256": "b7706d30966c532445b204025629ae20401f83010ddd15bd793959c7a2ce834e"
+    },
+    "@certificates": {
+      "path": "verification/dev61/certificates/replay.py",
+      "procedure": "Seven arithmetic reviews and 52 refusal checks",
+      "sha256": "286235f97ffb0c0eff7d88f8949c3e6b6bec65c3eb077f62242f96798fcc2ad9"
+    },
+    "@gp": {
+      "path": "runtime/source/tests/test_u06_gp_graph_contract.py",
+      "procedure": "GP and graph contract suite",
+      "sha256": "26fce5031d35b0c94db71c80e1dd90f33caa372a7ad7f3ef0bb008a5a5c2f069"
+    },
+    "@journals": {
+      "path": "verification/dev61/journals.py",
+      "procedure": "Fresh synthetic journals and prepared-state checks",
+      "sha256": "401a7b9360ac19c2056bcda7b991f9a18efc7f5de0f9ce573e95e4f689c10f38"
+    },
+    "@linux": {
+      "path": "verification/dev61/host.py",
+      "procedure": "Ten Linux host checks and one container refusal",
+      "sha256": "92367fdc0d34ea4a104ca55f582b8f070a438917a40138c50617c7523f94acec"
+    },
+    "@native": {
+      "path": "verification/dev61/native/README.md",
+      "procedure": "Two campaigns of 272 identities each with restricted inputs",
+      "sha256": "96d9c76b1d039621c01c07ce057074336b5898cd9de2cdc66e75381f31afdc6a"
+    },
+    "@optional": {
+      "path": ".github/workflows/engineering.yml",
+      "procedure": "Optional CPU environment, distinct from the native campaigns",
+      "sha256": "571dee73853d6814c10535c60eb9aa9630ea3c369245369d03b5209989eea082"
+    },
+    "test_b016_variable_cardinality::test_split_merge_zero_capacity_and_normalization": {
+      "line": 61,
+      "path": "runtime/source/tests/test_b016_variable_cardinality.py",
+      "sha256": "fa21a559a14a84b5788ab57ac1a2e49ff28d7411938d0428a29815d43fcbe489",
+      "test": "test_split_merge_zero_capacity_and_normalization"
+    },
+    "test_b017_continuous_influence::test_SMC_two_epochs_matches_independent_markov_reference": {
+      "line": 162,
+      "path": "runtime/source/tests/test_b017_continuous_influence.py",
+      "sha256": "18a9e8d58eda3b4f15946171f2cd200a170b880313d78c18467a791b657ebe2b",
+      "test": "test_SMC_two_epochs_matches_independent_markov_reference"
+    },
+    "test_b017_continuous_influence::test_continuous_weights_are_two_nonexclusive_interior_real_numbers": {
+      "line": 39,
+      "path": "runtime/source/tests/test_b017_continuous_influence.py",
+      "sha256": "18a9e8d58eda3b4f15946171f2cd200a170b880313d78c18467a791b657ebe2b",
+      "test": "test_continuous_weights_are_two_nonexclusive_interior_real_numbers"
+    },
+    "test_b019_joint_group_particle::test_fixed_small_world_exact_posterior_parity_in_tolerance": {
+      "line": 94,
+      "path": "runtime/source/tests/test_b019_joint_group_particle.py",
+      "sha256": "e2de8689e467aad054d0960516f72da987f84fa15b35f4ebba85af40ed6b49cb",
+      "test": "test_fixed_small_world_exact_posterior_parity_in_tolerance"
+    },
+    "test_b019_joint_group_particle::test_tilted_event_proposal_and_exact_importance_ratio": {
+      "line": 55,
+      "path": "runtime/source/tests/test_b019_joint_group_particle.py",
+      "sha256": "e2de8689e467aad054d0960516f72da987f84fa15b35f4ebba85af40ed6b49cb",
+      "test": "test_tilted_event_proposal_and_exact_importance_ratio"
+    },
+    "test_b020_joint_group_smoothing::test_exact_overlap_ffbsm_matches_independent_reference_and_returns_joint_paths": {
+      "line": 101,
+      "path": "runtime/source/tests/test_b020_joint_group_smoothing.py",
+      "sha256": "2150b44fcf487b70be37cff35f3eb084eeed4e6b50988df0cb94382b1815e113",
+      "test": "test_exact_overlap_ffbsm_matches_independent_reference_and_returns_joint_paths"
+    },
+    "test_b020_joint_group_smoothing::test_fail_closed_backward_budget_and_model_support": {
+      "line": 153,
+      "path": "runtime/source/tests/test_b020_joint_group_smoothing.py",
+      "sha256": "2150b44fcf487b70be37cff35f3eb084eeed4e6b50988df0cb94382b1815e113",
+      "test": "test_fail_closed_backward_budget_and_model_support"
+    },
+    "test_b020r_joint_rejuvenation::test_rejuvenation_updates_full_history_and_preserves_probability": {
+      "line": 87,
+      "path": "runtime/source/tests/test_b020r_joint_rejuvenation.py",
+      "sha256": "d9c0ad9af1c75e6c61a1b6aa711462a23b8228f039bd7dabc1cfa56bfe4f55fa",
+      "test": "test_rejuvenation_updates_full_history_and_preserves_probability"
+    },
+    "test_b020r_joint_rejuvenation::test_two_epoch_complete_suffix_mh_detailed_balance_from_E4_independent_law": {
+      "line": 162,
+      "path": "runtime/source/tests/test_b020r_joint_rejuvenation.py",
+      "sha256": "d9c0ad9af1c75e6c61a1b6aa711462a23b8228f039bd7dabc1cfa56bfe4f55fa",
+      "test": "test_two_epoch_complete_suffix_mh_detailed_balance_from_E4_independent_law"
+    },
+    "test_bounds::Bounds::test_arrival_order_mask_and_empty_scan": {
+      "line": 210,
+      "path": "verification/dev61/tests/test_bounds.py",
+      "sha256": "fb74b3400b617234c981828629f7ca680e4072de907919192a36e8406fd750f5",
+      "test": "Bounds::test_arrival_order_mask_and_empty_scan"
+    },
+    "test_bounds::Bounds::test_exact_emission_normalization_repeated_marks_and_top_k": {
+      "line": 155,
+      "path": "verification/dev61/tests/test_bounds.py",
+      "sha256": "fb74b3400b617234c981828629f7ca680e4072de907919192a36e8406fd750f5",
+      "test": "Bounds::test_exact_emission_normalization_repeated_marks_and_top_k"
+    },
+    "test_bounds::Bounds::test_joint_clock_smoothing_and_separate_losses": {
+      "line": 165,
+      "path": "verification/dev61/tests/test_bounds.py",
+      "sha256": "fb74b3400b617234c981828629f7ca680e4072de907919192a36e8406fd750f5",
+      "test": "Bounds::test_joint_clock_smoothing_and_separate_losses"
+    },
+    "test_bounds::Bounds::test_nominal_zero_branch_still_in_upper_mass": {
+      "line": 270,
+      "path": "verification/dev61/tests/test_bounds.py",
+      "sha256": "fb74b3400b617234c981828629f7ca680e4072de907919192a36e8406fd750f5",
+      "test": "Bounds::test_nominal_zero_branch_still_in_upper_mass"
+    },
+    "test_certificates_calibration::test_joint_quotient": {
+      "line": 20,
+      "path": "runtime/source/tests/test_certificates_calibration.py",
+      "sha256": "fd3bf3b6b5a2de5755646221846637c2d0159b6305faa6c78050ba0e51a34371",
+      "test": "test_joint_quotient"
+    },
+    "test_contention::ContentionTests::test_equal_writers_commit_once": {
+      "line": 90,
+      "path": "runtime/tests/test_contention.py",
+      "sha256": "8223cf4affe10b4742347ce04aa302e615ed89842eafa20bcac4af85d3c7c027",
+      "test": "ContentionTests::test_equal_writers_commit_once"
+    },
+    "test_contention::ContentionTests::test_rollback_and_retry": {
+      "line": 158,
+      "path": "runtime/tests/test_contention.py",
+      "sha256": "8223cf4affe10b4742347ce04aa302e615ed89842eafa20bcac4af85d3c7c027",
+      "test": "ContentionTests::test_rollback_and_retry"
+    },
+    "test_dynamic::DynamicStudy::test_exact_parity_all_group_transitions": {
+      "line": 26,
+      "path": "runtime/tests/test_dynamic.py",
+      "sha256": "67409066f4f5f94d7d32fd7bfd57ecbbc4b97533583207ad6ec0f708cc5bb9a3",
+      "test": "DynamicStudy::test_exact_parity_all_group_transitions"
+    },
+    "test_dynamic::DynamicStudy::test_gp_scale_has_real_effect": {
+      "line": 37,
+      "path": "runtime/tests/test_dynamic.py",
+      "sha256": "67409066f4f5f94d7d32fd7bfd57ecbbc4b97533583207ad6ec0f708cc5bb9a3",
+      "test": "DynamicStudy::test_gp_scale_has_real_effect"
+    },
+    "test_dynamic::DynamicStudy::test_kernel_range_psd_and_clock": {
+      "line": 251,
+      "path": "runtime/tests/test_dynamic.py",
+      "sha256": "67409066f4f5f94d7d32fd7bfd57ecbbc4b97533583207ad6ec0f708cc5bb9a3",
+      "test": "DynamicStudy::test_kernel_range_psd_and_clock"
+    },
+    "test_dynamic::DynamicStudy::test_native_unavailable_fails_closed": {
+      "line": 260,
+      "path": "runtime/tests/test_dynamic.py",
+      "sha256": "67409066f4f5f94d7d32fd7bfd57ecbbc4b97533583207ad6ec0f708cc5bb9a3",
+      "test": "DynamicStudy::test_native_unavailable_fails_closed"
+    },
+    "test_dynamic::DynamicStudy::test_revision_restarts_memory": {
+      "line": 135,
+      "path": "runtime/tests/test_dynamic.py",
+      "sha256": "67409066f4f5f94d7d32fd7bfd57ecbbc4b97533583207ad6ec0f708cc5bb9a3",
+      "test": "DynamicStudy::test_revision_restarts_memory"
+    },
+    "test_dynamic::DynamicStudy::test_smc_ess_and_continuous_influence": {
+      "line": 94,
+      "path": "runtime/tests/test_dynamic.py",
+      "sha256": "67409066f4f5f94d7d32fd7bfd57ecbbc4b97533583207ad6ec0f708cc5bb9a3",
+      "test": "DynamicStudy::test_smc_ess_and_continuous_influence"
+    },
+    "test_dynamic_memory::DynamicMemory::test_bounded_cache_after_each_epoch": {
+      "line": 64,
+      "path": "runtime/tests/test_dynamic_memory.py",
+      "sha256": "b368f30fb4378428a38f1fd003f7eeccf58cd5bcd95abf2216c07dbd42781b1f",
+      "test": "DynamicMemory::test_bounded_cache_after_each_epoch"
+    },
+    "test_e1_durability_and_e3_nuisance::test_common_nuisance_is_normalized_and_a_b_parity": {
+      "line": 114,
+      "path": "runtime/source/tests/test_e1_durability_and_e3_nuisance.py",
+      "sha256": "276ea0e1cb25c0c56f069bb67e0f6fe4a3f6d48c8dd136a6e7dfbf8e28e00b7e",
+      "test": "test_common_nuisance_is_normalized_and_a_b_parity"
+    },
+    "test_e1_durability_and_e3_nuisance::test_dag_duplicate_derived_siblings_cannot_double_count": {
+      "line": 46,
+      "path": "runtime/source/tests/test_e1_durability_and_e3_nuisance.py",
+      "sha256": "276ea0e1cb25c0c56f069bb67e0f6fe4a3f6d48c8dd136a6e7dfbf8e28e00b7e",
+      "test": "test_dag_duplicate_derived_siblings_cannot_double_count"
+    },
+    "test_e3_cluster_pmbm::test_detected_count_posterior_matches_reference_with_clutter": {
+      "line": 256,
+      "path": "runtime/source/tests/test_e3_cluster_pmbm.py",
+      "sha256": "8aa5dbbcfc4d068099bbba3a34a42db5a0fb7462dc0c8ff05d65877ab2fbaa1b",
+      "test": "test_detected_count_posterior_matches_reference_with_clutter"
+    },
+    "test_e3_continuous_multisensor_and_clock::test_manual_clock_revision_and_late_replay": {
+      "line": 155,
+      "path": "runtime/source/tests/test_e3_continuous_multisensor_and_clock.py",
+      "sha256": "41675a74880002c78255c92880d515eb042af031507491854547bf3718acbb64",
+      "test": "test_manual_clock_revision_and_late_replay"
+    },
+    "test_e3_continuous_multisensor_and_clock::test_same_epoch_both_sensors_and_one_prediction": {
+      "line": 41,
+      "path": "runtime/source/tests/test_e3_continuous_multisensor_and_clock.py",
+      "sha256": "41675a74880002c78255c92880d515eb042af031507491854547bf3718acbb64",
+      "test": "test_same_epoch_both_sensors_and_one_prediction"
+    },
+    "test_e3_finite_extent::test_count_pgf_analytic_void_and_mean": {
+      "line": 83,
+      "path": "runtime/source/tests/test_e3_finite_extent.py",
+      "sha256": "16db611c873c8824256a7f250499fae3e1110d02428eaab8e54ef591c3e08785",
+      "test": "test_count_pgf_analytic_void_and_mean"
+    },
+    "test_e3_finite_extent::test_two_returns_same_sensor_can_share_target": {
+      "line": 76,
+      "path": "runtime/source/tests/test_e3_finite_extent.py",
+      "sha256": "16db611c873c8824256a7f250499fae3e1110d02428eaab8e54ef591c3e08785",
+      "test": "test_two_returns_same_sensor_can_share_target"
+    },
+    "test_e7_frozen_science::test_bank_and_priors_frozen_refusals": {
+      "line": 103,
+      "path": "runtime/source/tests/test_e7_frozen_science.py",
+      "sha256": "a7832abd305fe8d7abc8658513989a4ee7a5224b74ae37bbbf055bdaec9d3332",
+      "test": "test_bank_and_priors_frozen_refusals"
+    },
+    "test_e7_frozen_science::test_mechanism_rows_and_priors_normalize": {
+      "line": 32,
+      "path": "runtime/source/tests/test_e7_frozen_science.py",
+      "sha256": "a7832abd305fe8d7abc8658513989a4ee7a5224b74ae37bbbf055bdaec9d3332",
+      "test": "test_mechanism_rows_and_priors_normalize"
+    },
+    "test_geometry_assignment::test_metric_train_only": {
+      "line": 25,
+      "path": "runtime/source/tests/test_geometry_assignment.py",
+      "sha256": "a8905169d0acaa74ba430fbc26e9124ea6d368574a5c3f2b76c416d085d7fa27",
+      "test": "test_metric_train_only"
+    },
+    "test_incremental::Incremental::test_missing_or_changed_trusted_anchors_and_prefix_overlap": {
+      "line": 102,
+      "path": "runtime/tests/test_incremental.py",
+      "sha256": "d5344f03d45beda758466a079e4571208863a38db9226f1c0654fbedf801f3e6",
+      "test": "Incremental::test_missing_or_changed_trusted_anchors_and_prefix_overlap"
+    },
+    "test_n26_joint_hgco::test_cross_family_shared_state_changes_posterior": {
+      "line": 71,
+      "path": "runtime/source/tests/test_n26_joint_hgco.py",
+      "sha256": "5c34ef7cbe5e9e6d90a73d060243c624782c963e697dc5e0555652f8e836d718",
+      "test": "test_cross_family_shared_state_changes_posterior"
+    },
+    "test_n27_mechanism_study::test_forward_and_independent_complete_history_oracle": {
+      "line": 66,
+      "path": "runtime/source/tests/test_n27_mechanism_study.py",
+      "sha256": "c5bf312968f0fca78440b0b38540e8a0d7bf1d7392a10f844fbbbd6ce6b0463b",
+      "test": "test_forward_and_independent_complete_history_oracle"
+    },
+    "test_n27_mechanism_study::test_independent_generator_truth_role_split": {
+      "line": 49,
+      "path": "runtime/source/tests/test_n27_mechanism_study.py",
+      "sha256": "c5bf312968f0fca78440b0b38540e8a0d7bf1d7392a10f844fbbbd6ce6b0463b",
+      "test": "test_independent_generator_truth_role_split"
+    },
+    "test_n27_mechanism_study::test_inference_process_rejects_truth_payload": {
+      "line": 137,
+      "path": "runtime/source/tests/test_n27_mechanism_study.py",
+      "sha256": "c5bf312968f0fca78440b0b38540e8a0d7bf1d7392a10f844fbbbd6ce6b0463b",
+      "test": "test_inference_process_rejects_truth_payload"
+    },
+    "test_n28_independent_probe::test_generator_truth_quarantined_and_modes_separate": {
+      "line": 39,
+      "path": "runtime/source/tests/test_n28_independent_probe.py",
+      "sha256": "4e8d721af99805593b95d7a7c89cd910902b1817c789bda850fa8d30066c3d9f",
+      "test": "test_generator_truth_quarantined_and_modes_separate"
+    },
+    "test_n28_independent_probe::test_physical_probe_yields_distinct_field_sensor_evidence": {
+      "line": 59,
+      "path": "runtime/source/tests/test_n28_independent_probe.py",
+      "sha256": "4e8d721af99805593b95d7a7c89cd910902b1817c789bda850fa8d30066c3d9f",
+      "test": "test_physical_probe_yields_distinct_field_sensor_evidence"
+    },
+    "test_native_dev60::ComparatorTests::test_receipt_identity_and_source_bindings": {
+      "line": 118,
+      "path": "verification/dev60/native/test_native_dev60.py",
+      "sha256": "693bd4c71c42b863a81ed3e7c7a8596a8733139e26d23f8c441dafba50eb5369",
+      "test": "ComparatorTests::test_receipt_identity_and_source_bindings"
+    },
+    "test_native_dev60::ComparatorTests::test_recovered_census_and_older_locks": {
+      "line": 138,
+      "path": "verification/dev60/native/test_native_dev60.py",
+      "sha256": "693bd4c71c42b863a81ed3e7c7a8596a8733139e26d23f8c441dafba50eb5369",
+      "test": "ComparatorTests::test_recovered_census_and_older_locks"
+    },
+    "test_native_dev60::ComparatorTests::test_typed_empty_only": {
+      "line": 44,
+      "path": "verification/dev60/native/test_native_dev60.py",
+      "sha256": "693bd4c71c42b863a81ed3e7c7a8596a8733139e26d23f8c441dafba50eb5369",
+      "test": "ComparatorTests::test_typed_empty_only"
+    },
+    "test_p0_release_guard::test_all73_claims_without_independent_evidence_denied": {
+      "line": 40,
+      "path": "runtime/source/tests/test_p0_release_guard.py",
+      "sha256": "e72748a4abc5ae84bcce3ca1b0f54e407a95fb24667474a155f1705bc5bd9265",
+      "test": "test_all73_claims_without_independent_evidence_denied"
+    },
+    "test_p0_release_guard::test_artifact_hash_lock_rejects_modified_backlog": {
+      "line": 45,
+      "path": "runtime/source/tests/test_p0_release_guard.py",
+      "sha256": "e72748a4abc5ae84bcce3ca1b0f54e407a95fb24667474a155f1705bc5bd9265",
+      "test": "test_artifact_hash_lock_rejects_modified_backlog"
+    },
+    "test_p0_release_guard::test_claiming_b068_alone_does_not_authorize_release": {
+      "line": 31,
+      "path": "runtime/source/tests/test_p0_release_guard.py",
+      "sha256": "e72748a4abc5ae84bcce3ca1b0f54e407a95fb24667474a155f1705bc5bd9265",
+      "test": "test_claiming_b068_alone_does_not_authorize_release"
+    },
+    "test_p0_release_guard::test_complete_graph_covers_every_original_and_supplemental_task": {
+      "line": 21,
+      "path": "runtime/source/tests/test_p0_release_guard.py",
+      "sha256": "e72748a4abc5ae84bcce3ca1b0f54e407a95fb24667474a155f1705bc5bd9265",
+      "test": "test_complete_graph_covers_every_original_and_supplemental_task"
+    },
+    "test_p1_c3_wsgi::test_unauthorized_cannot_mutate_existing_job": {
+      "line": 97,
+      "path": "runtime/source/tests/test_p1_c3_wsgi.py",
+      "sha256": "2d7b08c880d607ae9f9e48a2bf0224015fa50d50542031ca286bb0ba248f0964",
+      "test": "test_unauthorized_cannot_mutate_existing_job"
+    },
+    "test_p1_c4_grant_ledger::test_no_second_active_grant_for_same_job": {
+      "line": 33,
+      "path": "runtime/source/tests/test_p1_c4_grant_ledger.py",
+      "sha256": "e3b4bbfecad8a5040c8899bd728a4667e235c86972b4af9abfbf6d315588d6d1",
+      "test": "test_no_second_active_grant_for_same_job"
+    },
+    "test_p1_c4_grant_ledger::test_profile_substitution_denied": {
+      "line": 20,
+      "path": "runtime/source/tests/test_p1_c4_grant_ledger.py",
+      "sha256": "e3b4bbfecad8a5040c8899bd728a4667e235c86972b4af9abfbf6d315588d6d1",
+      "test": "test_profile_substitution_denied"
+    },
+    "test_p1_c4_process_restart::test_real_coordinator_death_orphan_worker_fenced_and_recovered": {
+      "line": 39,
+      "path": "runtime/source/tests/test_p1_c4_process_restart.py",
+      "sha256": "ca21a1a332402d852844ce2069804e52f4efa5cac16b27af1e90bc9b2eec06f4",
+      "test": "test_real_coordinator_death_orphan_worker_fenced_and_recovered"
+    },
+    "test_p1_c4_supervisor::test_actual_concurrent_cancel_kills_worker": {
+      "line": 140,
+      "path": "runtime/source/tests/test_p1_c4_supervisor.py",
+      "sha256": "9d03854b40d658c4c15ca9d43dcd63b2b20c5f5011d73ca6c40891ce8697d045",
+      "test": "test_actual_concurrent_cancel_kills_worker"
+    },
+    "test_p1_c4_supervisor::test_actual_timeout_kills_process_and_retries": {
+      "line": 128,
+      "path": "runtime/source/tests/test_p1_c4_supervisor.py",
+      "sha256": "9d03854b40d658c4c15ca9d43dcd63b2b20c5f5011d73ca6c40891ce8697d045",
+      "test": "test_actual_timeout_kills_process_and_retries"
+    },
+    "test_p1_c4b_cgroup_contract::test_kernel_stats_from_simulated_files": {
+      "line": 50,
+      "path": "runtime/source/tests/test_p1_c4b_cgroup_contract.py",
+      "sha256": "29fbff841e4c742e24d38e32d998bf4ce97abf959a22843908b6c7a308ff1b0b",
+      "test": "test_kernel_stats_from_simulated_files"
+    },
+    "test_p1_c4b_cgroup_contract::test_missing_counter_refused": {
+      "line": 67,
+      "path": "runtime/source/tests/test_p1_c4b_cgroup_contract.py",
+      "sha256": "29fbff841e4c742e24d38e32d998bf4ce97abf959a22843908b6c7a308ff1b0b",
+      "test": "test_missing_counter_refused"
+    },
+    "test_p1_external_enrollment::test_external_audit_tip_detects_rollback": {
+      "line": 281,
+      "path": "runtime/source/tests/test_p1_external_enrollment.py",
+      "sha256": "f1f01e5d101ecdc14fdcf269589510fab0dfe4d551d47b9f5ba1fbca7d2ac804",
+      "test": "test_external_audit_tip_detects_rollback"
+    },
+    "test_p1_external_enrollment::test_revoked_custody_and_artifact": {
+      "line": 159,
+      "path": "runtime/source/tests/test_p1_external_enrollment.py",
+      "sha256": "f1f01e5d101ecdc14fdcf269589510fab0dfe4d551d47b9f5ba1fbca7d2ac804",
+      "test": "test_revoked_custody_and_artifact"
+    },
+    "test_p1_external_enrollment::test_valid_fixture_still_denied": {
+      "line": 89,
+      "path": "runtime/source/tests/test_p1_external_enrollment.py",
+      "sha256": "f1f01e5d101ecdc14fdcf269589510fab0dfe4d551d47b9f5ba1fbca7d2ac804",
+      "test": "test_valid_fixture_still_denied"
+    },
+    "test_p1_external_independent::test_independent_detects_audit_modification": {
+      "line": 56,
+      "path": "runtime/source/tests/test_p1_external_independent.py",
+      "sha256": "3d6821b6fa29cf4bdf72ab4c2250ac29e81860b4fb696bbc54a9357cb86dc567",
+      "test": "test_independent_detects_audit_modification"
+    },
+    "test_p1_f001_contracts::test_exact_epoch_and_multiple_sensors_one_transition": {
+      "line": 70,
+      "path": "runtime/source/tests/test_p1_f001_contracts.py",
+      "sha256": "74c2e6688c1e5badd9f3979e6c7ec35e0115f1061db2c84dc85a4e772571d083",
+      "test": "test_exact_epoch_and_multiple_sensors_one_transition"
+    },
+    "test_p1p2_r3_transaction::test_crash_after_prepare_before_commit_rolls_back": {
+      "line": 177,
+      "path": "runtime/source/tests/test_p1p2_r3_transaction.py",
+      "sha256": "1ce9d1d6674a360d82469ccd036703a4ea9af4981e6db733a7c112344e15f95f",
+      "test": "test_crash_after_prepare_before_commit_rolls_back"
+    },
+    "test_p1p2_r3_transaction::test_modified_prepared_posterior_rejected_atomically": {
+      "line": 189,
+      "path": "runtime/source/tests/test_p1p2_r3_transaction.py",
+      "sha256": "1ce9d1d6674a360d82469ccd036703a4ea9af4981e6db733a7c112344e15f95f",
+      "test": "test_modified_prepared_posterior_rejected_atomically"
+    },
+    "test_p1p2_r74_continuous_field::test_correlated_residual_likelihood_differs_from_product_of_sensor_marginals": {
+      "line": 90,
+      "path": "runtime/source/tests/test_p1p2_r74_continuous_field.py",
+      "sha256": "25eb1947c31766483e315692edfd33ffb7efafc334da9dee4e4a795b7ee4ed6d",
+      "test": "test_correlated_residual_likelihood_differs_from_product_of_sensor_marginals"
+    },
+    "test_p1p2_r7h_stage0::test_count_PGFL_exact_empty_and_one_each": {
+      "line": 95,
+      "path": "runtime/source/tests/test_p1p2_r7h_stage0.py",
+      "sha256": "deea31458b6f77fa28c299e743f996acce2bf1511eb55e285dfeabd5a0edc9a2",
+      "test": "test_count_PGFL_exact_empty_and_one_each"
+    },
+    "test_p1p2_r80_witness::test_independent_analytic_G_O_6d_joint_gaussian_evidence_and_covariance": {
+      "line": 14,
+      "path": "runtime/source/tests/test_p1p2_r80_witness.py",
+      "sha256": "494d40b648c1ce0f8eba2161789c949ef3725b867a944cbb8afdd174d37827da",
+      "test": "test_independent_analytic_G_O_6d_joint_gaussian_evidence_and_covariance"
+    },
+    "test_posterior::Posterior::test_complete_reconstruction_and_operator_mixture": {
+      "line": 40,
+      "path": "verification/dev61/tests/test_posterior.py",
+      "sha256": "da5acc4af6c845cb85f31333d0f87e6d5d40a530d4ba9553679f6e2863f9fdf1",
+      "test": "Posterior::test_complete_reconstruction_and_operator_mixture"
+    },
+    "test_posterior::Posterior::test_dependence_tampering_with_same_marginals": {
+      "line": 71,
+      "path": "verification/dev61/tests/test_posterior.py",
+      "sha256": "da5acc4af6c845cb85f31333d0f87e6d5d40a530d4ba9553679f6e2863f9fdf1",
+      "test": "Posterior::test_dependence_tampering_with_same_marginals"
+    },
+    "test_posterior::Posterior::test_historical_replay_requires_two_pins_and_real_receipt": {
+      "line": 112,
+      "path": "verification/dev61/tests/test_posterior.py",
+      "sha256": "da5acc4af6c845cb85f31333d0f87e6d5d40a530d4ba9553679f6e2863f9fdf1",
+      "test": "Posterior::test_historical_replay_requires_two_pins_and_real_receipt"
+    },
+    "test_posterior::Posterior::test_revisions_and_late_data": {
+      "line": 91,
+      "path": "verification/dev61/tests/test_posterior.py",
+      "sha256": "da5acc4af6c845cb85f31333d0f87e6d5d40a530d4ba9553679f6e2863f9fdf1",
+      "test": "Posterior::test_revisions_and_late_data"
+    },
+    "test_privacy::IntegerMass::test_ratios_normalization_and_expected_loss": {
+      "line": 29,
+      "path": "runtime/tests/test_privacy.py",
+      "sha256": "f9a4f86d674a5940a9569fc9a922a4b41c6b32ca34e433679cca991f79e657b5",
+      "test": "IntegerMass::test_ratios_normalization_and_expected_loss"
+    },
+    "test_privacy::Recall::test_plaintext_comparison_and_leakage": {
+      "line": 258,
+      "path": "runtime/tests/test_privacy.py",
+      "sha256": "f9a4f86d674a5940a9569fc9a922a4b41c6b32ca34e433679cca991f79e657b5",
+      "test": "Recall::test_plaintext_comparison_and_leakage"
+    },
+    "test_r01_mot_intake_bridge::test_blank_lines_preserve_original_source_row_identity": {
+      "line": 64,
+      "path": "runtime/source/tests/test_r01_mot_intake_bridge.py",
+      "sha256": "315075aa0627511c8c23ef2d74cca27a8c8de863ef3d3057d651669bd1a6c64e",
+      "test": "test_blank_lines_preserve_original_source_row_identity"
+    },
+    "test_r01_mot_intake_bridge::test_empty_file_is_four_empty_opportunities": {
+      "line": 114,
+      "path": "runtime/source/tests/test_r01_mot_intake_bridge.py",
+      "sha256": "315075aa0627511c8c23ef2d74cca27a8c8de863ef3d3057d651669bd1a6c64e",
+      "test": "test_empty_file_is_four_empty_opportunities"
+    },
+    "test_r01_mot_intake_bridge::test_mutable_raw_bytearray_refused": {
+      "line": 45,
+      "path": "runtime/source/tests/test_r01_mot_intake_bridge.py",
+      "sha256": "315075aa0627511c8c23ef2d74cca27a8c8de863ef3d3057d651669bd1a6c64e",
+      "test": "test_mutable_raw_bytearray_refused"
+    },
+    "test_r02_detector_core::test_checkpoint_substitution_refuses": {
+      "line": 165,
+      "path": "runtime/source/tests/test_r02_detector_core.py",
+      "sha256": "07a9e019bebba63fbfbb2ab9a00ec25dc7e46ad58f4d20d08c2fac95174f3a2f",
+      "test": "test_checkpoint_substitution_refuses"
+    },
+    "test_r02_detector_core::test_primitive_decoder_ties_clipping_and_threshold": {
+      "line": 121,
+      "path": "runtime/source/tests/test_r02_detector_core.py",
+      "sha256": "07a9e019bebba63fbfbb2ab9a00ec25dc7e46ad58f4d20d08c2fac95174f3a2f",
+      "test": "test_primitive_decoder_ties_clipping_and_threshold"
+    },
+    "test_r03_scene_pipeline::test_native_coordinate_conversion": {
+      "line": 123,
+      "path": "runtime/source/tests/test_r03_scene_pipeline.py",
+      "sha256": "09d878aca816480eb0ce1b1d40f8b5ef227d58fa553349e23a92eeaca335e316",
+      "test": "test_native_coordinate_conversion"
+    },
+    "test_r03_scene_pipeline::test_no_fake_detector_admission": {
+      "line": 138,
+      "path": "runtime/source/tests/test_r03_scene_pipeline.py",
+      "sha256": "09d878aca816480eb0ce1b1d40f8b5ef227d58fa553349e23a92eeaca335e316",
+      "test": "test_no_fake_detector_admission"
+    },
+    "test_r04_video_pipeline::test_source_frame_bytes_required": {
+      "line": 82,
+      "path": "runtime/source/tests/test_r04_video_pipeline.py",
+      "sha256": "9f4f2c1025606a764e86ac089c9315f497a9ee4ddd9746f0dcb9f3ac321e24ca",
+      "test": "test_source_frame_bytes_required"
+    },
+    "test_r04_video_pipeline::test_time_semantics_are_nominal_not_calibrated": {
+      "line": 29,
+      "path": "runtime/source/tests/test_r04_video_pipeline.py",
+      "sha256": "9f4f2c1025606a764e86ac089c9315f497a9ee4ddd9746f0dcb9f3ac321e24ca",
+      "test": "test_time_semantics_are_nominal_not_calibrated"
+    },
+    "test_science::ClusterProtocol::test_calibrated_control_replays": {
+      "line": 135,
+      "path": "runtime/tests/test_science.py",
+      "sha256": "65f86f21aa22dd8d9016aa3c8d3708051aaefb4d6f7816b5bc95c7d689231334",
+      "test": "ClusterProtocol::test_calibrated_control_replays"
+    },
+    "test_science::FiniteScience::test_alias_and_near_alias_have_distinct_exact_bounds": {
+      "line": 70,
+      "path": "runtime/tests/test_science.py",
+      "sha256": "65f86f21aa22dd8d9016aa3c8d3708051aaefb4d6f7816b5bc95c7d689231334",
+      "test": "FiniteScience::test_alias_and_near_alias_have_distinct_exact_bounds"
+    },
+    "test_science::FiniteScience::test_conditioned_terminal_brier_comparison": {
+      "line": 106,
+      "path": "runtime/tests/test_science.py",
+      "sha256": "65f86f21aa22dd8d9016aa3c8d3708051aaefb4d6f7816b5bc95c7d689231334",
+      "test": "FiniteScience::test_conditioned_terminal_brier_comparison"
+    },
+    "test_science::FiniteScience::test_intertwining_intervention_and_observation_refusals": {
+      "line": 92,
+      "path": "runtime/tests/test_science.py",
+      "sha256": "65f86f21aa22dd8d9016aa3c8d3708051aaefb4d6f7816b5bc95c7d689231334",
+      "test": "FiniteScience::test_intertwining_intervention_and_observation_refusals"
+    },
+    "test_science::FiniteScience::test_power_bound_handles_zero_support_and_partial_atom": {
+      "line": 81,
+      "path": "runtime/tests/test_science.py",
+      "sha256": "65f86f21aa22dd8d9016aa3c8d3708051aaefb4d6f7816b5bc95c7d689231334",
+      "test": "FiniteScience::test_power_bound_handles_zero_support_and_partial_atom"
+    },
+    "test_science::FiniteScience::test_unequal_alias_priors_and_structural_abstention": {
+      "line": 61,
+      "path": "runtime/tests/test_science.py",
+      "sha256": "65f86f21aa22dd8d9016aa3c8d3708051aaefb4d6f7816b5bc95c7d689231334",
+      "test": "FiniteScience::test_unequal_alias_priors_and_structural_abstention"
+    },
+    "test_science::MatchedForecastTests::test_matched_controls_and_stress": {
+      "line": 183,
+      "path": "runtime/tests/test_science.py",
+      "sha256": "65f86f21aa22dd8d9016aa3c8d3708051aaefb4d6f7816b5bc95c7d689231334",
+      "test": "MatchedForecastTests::test_matched_controls_and_stress"
+    },
+    "test_selection::SamplerPolicy::test_budget_changes_route": {
+      "line": 39,
+      "path": "runtime/tests/test_selection.py",
+      "sha256": "2df3b2855651743624a63c3abb4b8d9ec816dd0211410aaaeed535d0c80c200f",
+      "test": "SamplerPolicy::test_budget_changes_route"
+    },
+    "test_selection::SamplerPolicy::test_unmatched_domains_and_reused_calibration_inputs": {
+      "line": 92,
+      "path": "runtime/tests/test_selection.py",
+      "sha256": "2df3b2855651743624a63c3abb4b8d9ec816dd0211410aaaeed535d0c80c200f",
+      "test": "SamplerPolicy::test_unmatched_domains_and_reused_calibration_inputs"
+    },
+    "test_studies::OpportunityTests::test_schedule_gap": {
+      "line": 66,
+      "path": "verification/dev60/science/test_studies.py",
+      "sha256": "0b9bf214fd19f457df0fe9f1f04ae9c3e688c4fa50a8781e0859431cef05ebac",
+      "test": "OpportunityTests::test_schedule_gap"
+    },
+    "test_studies::StudyTests::test_all_profiles": {
+      "line": 84,
+      "path": "verification/dev60/science/test_studies.py",
+      "sha256": "0b9bf214fd19f457df0fe9f1f04ae9c3e688c4fa50a8781e0859431cef05ebac",
+      "test": "StudyTests::test_all_profiles"
+    },
+    "test_studies::StudyTests::test_missing_arms_strata_and_bindings": {
+      "line": 124,
+      "path": "verification/dev60/science/test_studies.py",
+      "sha256": "0b9bf214fd19f457df0fe9f1f04ae9c3e688c4fa50a8781e0859431cef05ebac",
+      "test": "StudyTests::test_missing_arms_strata_and_bindings"
+    },
+    "test_studies::StudyTests::test_missing_duplicate_or_reused_receipts": {
+      "line": 135,
+      "path": "verification/dev60/science/test_studies.py",
+      "sha256": "0b9bf214fd19f457df0fe9f1f04ae9c3e688c4fa50a8781e0859431cef05ebac",
+      "test": "StudyTests::test_missing_duplicate_or_reused_receipts"
+    },
+    "test_studies::StudyTests::test_repeated_or_exposed_clusters_and_role_conflicts": {
+      "line": 110,
+      "path": "verification/dev60/science/test_studies.py",
+      "sha256": "0b9bf214fd19f457df0fe9f1f04ae9c3e688c4fa50a8781e0859431cef05ebac",
+      "test": "StudyTests::test_repeated_or_exposed_clusters_and_role_conflicts"
+    },
+    "test_studies::StudyTests::test_zero_failure_planning": {
+      "line": 160,
+      "path": "verification/dev60/science/test_studies.py",
+      "sha256": "0b9bf214fd19f457df0fe9f1f04ae9c3e688c4fa50a8781e0859431cef05ebac",
+      "test": "StudyTests::test_zero_failure_planning"
+    },
+    "test_tails::Overflow::test_failed_sqlite_setup_closes_connection": {
+      "line": 179,
+      "path": "verification/dev61/tests/test_tails.py",
+      "sha256": "3c17c94d50a136f6e21af077e88a8df97d697d4b82f9892e6fceb2e4bf4fa887",
+      "test": "Overflow::test_failed_sqlite_setup_closes_connection"
+    },
+    "test_tails::Overflow::test_live_profile_locks": {
+      "line": 289,
+      "path": "verification/dev61/tests/test_tails.py",
+      "sha256": "3c17c94d50a136f6e21af077e88a8df97d697d4b82f9892e6fceb2e4bf4fa887",
+      "test": "Overflow::test_live_profile_locks"
+    },
+    "test_tails::Overflow::test_repeat_commit_requires_complete_stored_receipt": {
+      "line": 163,
+      "path": "verification/dev61/tests/test_tails.py",
+      "sha256": "3c17c94d50a136f6e21af077e88a8df97d697d4b82f9892e6fceb2e4bf4fa887",
+      "test": "Overflow::test_repeat_commit_requires_complete_stored_receipt"
+    },
+    "test_tails::Overflow::test_single_and_empty_at_tiny_exposure": {
+      "line": 143,
+      "path": "verification/dev61/tests/test_tails.py",
+      "sha256": "3c17c94d50a136f6e21af077e88a8df97d697d4b82f9892e6fceb2e4bf4fa887",
+      "test": "Overflow::test_single_and_empty_at_tiny_exposure"
+    },
+    "test_tails::Overflow::test_underflow_is_not_committed": {
+      "line": 124,
+      "path": "verification/dev61/tests/test_tails.py",
+      "sha256": "3c17c94d50a136f6e21af077e88a8df97d697d4b82f9892e6fceb2e4bf4fa887",
+      "test": "Overflow::test_underflow_is_not_committed"
+    },
+    "test_u07_count_operator::test_independent_two_cell_quadrature_and_shared_covariance": {
+      "line": 294,
+      "path": "runtime/source/tests/test_u07_count_operator.py",
+      "sha256": "4b1f3c62d0913eb50bd1a74a791b687819377bcfff577b73c86da9cff8f2ac5c",
+      "test": "test_independent_two_cell_quadrature_and_shared_covariance"
+    },
+    "test_u07_count_operator::test_marked_factor_allocations_sum_to_total_count_probability": {
+      "line": 78,
+      "path": "runtime/source/tests/test_u07_count_operator.py",
+      "sha256": "4b1f3c62d0913eb50bd1a74a791b687819377bcfff577b73c86da9cff8f2ac5c",
+      "test": "test_marked_factor_allocations_sum_to_total_count_probability"
+    },
+    "test_u07_count_operator::test_multicell_cox_moments_retain_shared_gaussian_dependence": {
+      "line": 127,
+      "path": "runtime/source/tests/test_u07_count_operator.py",
+      "sha256": "4b1f3c62d0913eb50bd1a74a791b687819377bcfff577b73c86da9cff8f2ac5c",
+      "test": "test_multicell_cox_moments_retain_shared_gaussian_dependence"
+    },
+    "test_u07_count_operator::test_nonlinear_operator_is_not_linearized_and_sign_alias_preserved": {
+      "line": 162,
+      "path": "runtime/source/tests/test_u07_count_operator.py",
+      "sha256": "4b1f3c62d0913eb50bd1a74a791b687819377bcfff577b73c86da9cff8f2ac5c",
+      "test": "test_nonlinear_operator_is_not_linearized_and_sign_alias_preserved"
+    },
+    "test_u07_count_operator::test_operator_selection_and_missing_normalize_for_nonlinear_map": {
+      "line": 152,
+      "path": "runtime/source/tests/test_u07_count_operator.py",
+      "sha256": "4b1f3c62d0913eb50bd1a74a791b687819377bcfff577b73c86da9cff8f2ac5c",
+      "test": "test_operator_selection_and_missing_normalize_for_nonlinear_map"
+    },
+    "test_u08_native_evaluation::test_bundle_role_separation_and_metadata": {
+      "line": 140,
+      "path": "runtime/source/tests/test_u08_native_evaluation.py",
+      "sha256": "373a6ba0dde399aec517318c8731f23fe3674520f3df413ee81d765e8058eafb",
+      "test": "test_bundle_role_separation_and_metadata"
+    },
+    "test_u08b_profile_broker::test_wrong_request_type_and_unknown_fields_are_refused": {
+      "line": 72,
+      "path": "runtime/source/tests/test_u08b_profile_broker.py",
+      "sha256": "05206e6ad5bf6c2e9b14ad7418428cd79f86078dc5d30d143d91ef735451cbca",
+      "test": "test_wrong_request_type_and_unknown_fields_are_refused"
+    },
+    "test_u08c_bytetrack::test_admission_requires_worker_environment": {
+      "line": 82,
+      "path": "runtime/source/tests/test_u08c_bytetrack.py",
+      "sha256": "9786d01f0baf98ef796e34165085042f0f10219bd2a16d32f649ffe3489b17ff",
+      "test": "test_admission_requires_worker_environment"
+    },
+    "test_u08c_bytetrack::test_opportunity_and_duplicate_refusal": {
+      "line": 53,
+      "path": "runtime/source/tests/test_u08c_bytetrack.py",
+      "sha256": "9786d01f0baf98ef796e34165085042f0f10219bd2a16d32f649ffe3489b17ff",
+      "test": "test_opportunity_and_duplicate_refusal"
+    }
+  },
+  "independent_acceptances": 0,
+  "profiles": {
+    "C_OVERDISPERSED_LGCP": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "C_POISSON_MARKED": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "EXTERNAL_SCIENTIFIC": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "G_CONTINUOUS_W": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "G_DYNAMIC_POPULATION": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "H_CONTINUOUS_TPMBM": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "H_EXTENDED_TARGET": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "H_FINITE_MULTI_SENSOR": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "O_LINEAR_GAUSSIAN": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "O_NONLINEAR_NON_GAUSSIAN": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "PERCEPTION_NATIVE": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "PRIVACY_CKKS_DP": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    },
+    "REMOTE_HOST": {
+      "claim": "SOFT_ONLY",
+      "scope_decision": "REQUIRED_OR_EXPLICITLY_PENDING",
+      "status": "NOT_YET_QUALIFIED"
+    }
+  },
+  "programme": "runtime/records/programme.json",
+  "programme_sha256": "0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620",
+  "release_authorized": false,
+  "requirements": [
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_p0_release_guard::test_artifact_hash_lock_rejects_modified_backlog",
+        "@build"
+      ],
+      "gates": [
+        "E0"
+      ],
+      "id": "B001",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "The release guard detects a changed backlog.",
+      "original_dependencies": [],
+      "original_exit": "Exact digests, source/license/weight roles, preserved original mathematical evidence",
+      "remaining": "Verify the selected artifacts, source owners and redistribution terms together.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "5a63d94e7807aa9abc85b4d5439b3c6c4e227879309257f14cd9be5fc7fc2678",
+          "id": "B001.1",
+          "pointer": "/tasks/0/subtasks/0"
+        },
+        {
+          "action_sha256": "19b9986bdde4c1380df3702b3cd07f3a5cdbf3a165a801d560e4dbdaf47bec27",
+          "id": "B001.2",
+          "pointer": "/tasks/0/subtasks/1"
+        },
+        {
+          "action_sha256": "6200e4b8e658637940ae950497f43fcad63b8d8b73991592399a600d07d8c749",
+          "id": "B001.3",
+          "pointer": "/tasks/0/subtasks/2"
+        },
+        {
+          "action_sha256": "f26525da109ea1e076879635d9872c819a79561d4192f1969e6280af416ac62d",
+          "id": "B001.4",
+          "pointer": "/tasks/0/subtasks/3"
+        },
+        {
+          "action_sha256": "409e52258f16a619f19e7c1ce41e76a8cd9bd098b4819a480ee4a36798ebcff3",
+          "id": "B001.5",
+          "pointer": "/tasks/0/subtasks/4"
+        }
+      ],
+      "title": "Freeze canonical source, source rights, evidence and software baselines"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_r02_detector_core::test_checkpoint_substitution_refuses",
+        "test_r01_mot_intake_bridge::test_mutable_raw_bytearray_refused"
+      ],
+      "gates": [
+        "E0"
+      ],
+      "id": "B002",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Checks reject a substituted checkpoint and mutable raw inputs.",
+      "original_dependencies": [
+        "B001"
+      ],
+      "original_exit": "Every source/weight has verified bytes, permission, partition and accepted format",
+      "remaining": "Resolve rights, pretraining exposure and partition independence.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "103ae1366fec13e3feacb37fab146dd9f166e078539fe3ffcebc05f9fedc8bb1",
+          "id": "B002.1",
+          "pointer": "/tasks/1/subtasks/0"
+        },
+        {
+          "action_sha256": "7d0e89dc7403f2a1f8c71cdc68e0d43fd6657432c2ad1a7fa13451343db0668e",
+          "id": "B002.2",
+          "pointer": "/tasks/1/subtasks/1"
+        },
+        {
+          "action_sha256": "e3d659a4772a03e3b25223a76141207d46b01f25f91a40e5978a9ea0466e829e",
+          "id": "B002.3",
+          "pointer": "/tasks/1/subtasks/2"
+        },
+        {
+          "action_sha256": "ece573e438cc3f859c834e33fe2ae5a24cffb23fe204e12fed9579049b1681f4",
+          "id": "B002.4",
+          "pointer": "/tasks/1/subtasks/3"
+        },
+        {
+          "action_sha256": "2fbadfa7895f7885de93d23ecc280edd1c13b62edc5a515a077dadd68aac9d71",
+          "id": "B002.5",
+          "pointer": "/tasks/1/subtasks/4"
+        }
+      ],
+      "title": "Admit dataset sources and pretrained weights by rights/calibration role"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "@native",
+        "test_native_dev60::ComparatorTests::test_recovered_census_and_older_locks"
+      ],
+      "gates": [
+        "E0"
+      ],
+      "id": "B003",
+      "independent_acceptance": false,
+      "math": [
+        "M08"
+      ],
+      "observation": "Two restricted worker campaigns exercise the same 272 test identities.",
+      "original_dependencies": [
+        "B001"
+      ],
+      "original_exit": "Clean install, native library inference, compatible ABI, locked OS/Torch/CPU/GPU",
+      "remaining": "Rebuild independently and compare native interfaces on every claimed platform.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "c99143dc628e90354289038c2226c25cd0af3b572301741b7838f323e16b1118",
+          "id": "B003.1",
+          "pointer": "/tasks/2/subtasks/0"
+        },
+        {
+          "action_sha256": "ef9afa7208cf9457b4c809676c207d763f867ded9563472f903e49ae3e0c32ee",
+          "id": "B003.2",
+          "pointer": "/tasks/2/subtasks/1"
+        },
+        {
+          "action_sha256": "65455ff5acab7b11afe1f3ebd93d6342aba87cf2fcb636441376c07f05d98af6",
+          "id": "B003.3",
+          "pointer": "/tasks/2/subtasks/2"
+        },
+        {
+          "action_sha256": "eccb42fa6bb4517bc97c846111832eeb0233166de3a01742995fe13d5704dcc3",
+          "id": "B003.4",
+          "pointer": "/tasks/2/subtasks/3"
+        },
+        {
+          "action_sha256": "86c9ae3458feb2943f8a49150d4d76a6437a0ba8302cea482b4662accac660fd",
+          "id": "B003.5",
+          "pointer": "/tasks/2/subtasks/4"
+        }
+      ],
+      "title": "Pin independent worker environments and source-native APIs"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_p1_f001_contracts::test_exact_epoch_and_multiple_sensors_one_transition",
+        "test_bounds::Bounds::test_arrival_order_mask_and_empty_scan"
+      ],
+      "gates": [
+        "E1"
+      ],
+      "id": "B004",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M03"
+      ],
+      "observation": "Multiple sensors share one physical transition. An empty scan has a distinct effect.",
+      "original_dependencies": [
+        "B001"
+      ],
+      "original_exit": "Correct multiple same-time sensors, source availability/empty/unknown, selection and clock semantics",
+      "remaining": "Audit acquisition and selection metadata on each sensor.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "572cca7db781c4687039226d07e431c0e608a9ad6656b90509f321dceaddae49",
+          "id": "B004.1",
+          "pointer": "/tasks/3/subtasks/0"
+        },
+        {
+          "action_sha256": "0fe7a9e67b02f770b874853dc0946d080a73d2b98f8bcd70254664d0411b034e",
+          "id": "B004.2",
+          "pointer": "/tasks/3/subtasks/1"
+        },
+        {
+          "action_sha256": "d648b879d08facd5a57902b4773f58c5a9c9eb70f4d6331f0746674c84f715e5",
+          "id": "B004.3",
+          "pointer": "/tasks/3/subtasks/2"
+        },
+        {
+          "action_sha256": "37cc8fb54f0b40ca72ef2718b51a7d35b9366a1c412f514683a17f95c3e40f72",
+          "id": "B004.4",
+          "pointer": "/tasks/3/subtasks/3"
+        },
+        {
+          "action_sha256": "6927144d217d7cfc07a85c09fbbcc26d8c7e9837d73b67c6fd857d1785cbb9fa",
+          "id": "B004.5",
+          "pointer": "/tasks/3/subtasks/4"
+        }
+      ],
+      "title": "Specify immutable physical epochs and sensor opportunities"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_n26_joint_hgco::test_cross_family_shared_state_changes_posterior",
+        "test_posterior::Posterior::test_complete_reconstruction_and_operator_mixture"
+      ],
+      "gates": [
+        "E1"
+      ],
+      "id": "B005",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M04"
+      ],
+      "observation": "A shared latent state changes the joint update in a two-epoch example.",
+      "original_dependencies": [
+        "B004"
+      ],
+      "original_exit": "Every admitted profile has prior, transition, observation measure, nuisances and digest",
+      "remaining": "Establish a common measure wherever posterior families are combined.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "bd759852d45fe1cf518c95a57441fdb3d7d8cc8649e30057a23154315ba24bc5",
+          "id": "B005.1",
+          "pointer": "/tasks/4/subtasks/0"
+        },
+        {
+          "action_sha256": "f3035208db92919891d7814e7f3cf26dde98fefb59dff217a74fdf96578569d7",
+          "id": "B005.2",
+          "pointer": "/tasks/4/subtasks/1"
+        },
+        {
+          "action_sha256": "288499907410c21effd0808bc6032bf82858bbc4a912d3a64987d043c378df44",
+          "id": "B005.3",
+          "pointer": "/tasks/4/subtasks/2"
+        },
+        {
+          "action_sha256": "484b08d6613e853e50979f5025b40cd44373c283cbf0e59a2982ba516a191f58",
+          "id": "B005.4",
+          "pointer": "/tasks/4/subtasks/3"
+        },
+        {
+          "action_sha256": "9ffd5bb302fd2e478cabfeffc5fd52ff192d5d5ccf757dea9e1bf93e28a38784",
+          "id": "B005.5",
+          "pointer": "/tasks/4/subtasks/4"
+        }
+      ],
+      "title": "Unify H/G/C/O model, posterior and claim schema"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_e1_durability_and_e3_nuisance::test_dag_duplicate_derived_siblings_cannot_double_count",
+        "test_incremental::Incremental::test_missing_or_changed_trusted_anchors_and_prefix_overlap"
+      ],
+      "gates": [
+        "E1"
+      ],
+      "id": "B006",
+      "independent_acceptance": false,
+      "math": [
+        "M03"
+      ],
+      "observation": "Tests cover derived siblings and overlapping checkpoints.",
+      "original_dependencies": [
+        "B004",
+        "B005"
+      ],
+      "original_exit": "Duplicate/retried/derived data never creates an unjustified independent likelihood",
+      "remaining": "Trace every transformation and retry for repeated likelihood factors.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "68f9b1c04c9ba3b331d1e1767cad130a4978bd7bf4fb627bce7eac5687c4d21d",
+          "id": "B006.1",
+          "pointer": "/tasks/5/subtasks/0"
+        },
+        {
+          "action_sha256": "a0a4aca2cd212cdaf9a96f942e414abcdc4fe2ef0205db6c4609d1e0556c6425",
+          "id": "B006.2",
+          "pointer": "/tasks/5/subtasks/1"
+        },
+        {
+          "action_sha256": "2eed32970bc1e299c4d4cca2fc148470326057355223a594f5b72c4ff3955f6d",
+          "id": "B006.3",
+          "pointer": "/tasks/5/subtasks/2"
+        },
+        {
+          "action_sha256": "9c20c428b91a933d0800cd70ad6b455ccc59b1f770f4ecae07f5c1da2186de0e",
+          "id": "B006.4",
+          "pointer": "/tasks/5/subtasks/3"
+        },
+        {
+          "action_sha256": "63183014df713d0c3a367e6ce8a96abf3f7540fa4c7cd3257cf58910c1e76b80",
+          "id": "B006.5",
+          "pointer": "/tasks/5/subtasks/4"
+        }
+      ],
+      "title": "Implement source and derived-evidence factor dependency DAG"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_p1p2_r3_transaction::test_crash_after_prepare_before_commit_rolls_back",
+        "test_posterior::Posterior::test_revisions_and_late_data",
+        "test_tails::Overflow::test_repeat_commit_requires_complete_stored_receipt",
+        "@journals",
+        "@linux"
+      ],
+      "gates": [
+        "E1"
+      ],
+      "id": "B007",
+      "independent_acceptance": false,
+      "math": [
+        "M11"
+      ],
+      "observation": "Failed preparation rolls back. Late revisions replay and altered retries fail.",
+      "original_dependencies": [
+        "B006"
+      ],
+      "original_exit": "Crash/restart/rollback and delayed correction equal an independent offline recomputation",
+      "remaining": "Exercise recovery and delayed observations across the other posterior families.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "5111705cd85748a729c81b399516f47f209d8dcd0d799d6445f6eb5f33b6e987",
+          "id": "B007.1",
+          "pointer": "/tasks/6/subtasks/0"
+        },
+        {
+          "action_sha256": "32ef13a8cdfe77fb49c4eb54f3ee4b2a83e0b524f00e262c65e9585fee6ddc75",
+          "id": "B007.2",
+          "pointer": "/tasks/6/subtasks/1"
+        },
+        {
+          "action_sha256": "3de6fd50c41bda0f7323180635e2c60dd531e9eec84c790e97140fe8c03f4426",
+          "id": "B007.3",
+          "pointer": "/tasks/6/subtasks/2"
+        },
+        {
+          "action_sha256": "dc9ed8373e03c9ea3a0cae6c506b7398be9541c24fc929790c06912aec1ec606",
+          "id": "B007.4",
+          "pointer": "/tasks/6/subtasks/3"
+        },
+        {
+          "action_sha256": "9b659f9671bb6ee07d44b2cf8f462893a6bee4d880468419ab5d46a43b9123f0",
+          "id": "B007.5",
+          "pointer": "/tasks/6/subtasks/4"
+        }
+      ],
+      "title": "Make source corrections and posterior checkpoint commits durable"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_u08b_profile_broker::test_wrong_request_type_and_unknown_fields_are_refused",
+        "test_p1_c3_wsgi::test_unauthorized_cannot_mutate_existing_job",
+        "@linux"
+      ],
+      "gates": [
+        "E1"
+      ],
+      "id": "B008",
+      "independent_acceptance": false,
+      "math": [
+        "M08",
+        "M13"
+      ],
+      "observation": "The broker rejects malformed and unauthorized requests.",
+      "original_dependencies": [
+        "B003",
+        "B004",
+        "B006"
+      ],
+      "original_exit": "Strict serialization, no unauthorized oracle/worker IO, revision and model identity bound",
+      "remaining": "Verify independent process and truth isolation per worker.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "16c24cefa91f34e90f715d4998a97e7a30347c0846039162283055b7ddc2e820",
+          "id": "B008.1",
+          "pointer": "/tasks/7/subtasks/0"
+        },
+        {
+          "action_sha256": "052420ef13408a79d78701e2deaf558b6d67a2ea6151121105a4ff3f587e9379",
+          "id": "B008.2",
+          "pointer": "/tasks/7/subtasks/1"
+        },
+        {
+          "action_sha256": "a8f092fcf4b14167613fe52602cce9bca21ea610d2c50c6d9dc09683785ea8c9",
+          "id": "B008.3",
+          "pointer": "/tasks/7/subtasks/2"
+        },
+        {
+          "action_sha256": "3a84fe85e6168e2d59b9b782b0deabf03e91f1b91921980fea271fe920e0e72e",
+          "id": "B008.4",
+          "pointer": "/tasks/7/subtasks/3"
+        },
+        {
+          "action_sha256": "9234e323a91598f382638cdd8e0deb5fc082b0b0edc614543c05600de1ac6bb8",
+          "id": "B008.5",
+          "pointer": "/tasks/7/subtasks/4"
+        }
+      ],
+      "title": "Implement typed isolated worker request/result and data roles"
+    },
+    {
+      "additional_dependencies": [
+        "F001"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_e3_continuous_multisensor_and_clock::test_manual_clock_revision_and_late_replay",
+        "test_bounds::Bounds::test_joint_clock_smoothing_and_separate_losses"
+      ],
+      "gates": [
+        "E1"
+      ],
+      "id": "B009",
+      "independent_acceptance": false,
+      "math": [
+        "M03",
+        "M13"
+      ],
+      "observation": "Discrete clock scenarios and late clock revisions are exercised.",
+      "original_dependencies": [
+        "B004",
+        "B007"
+      ],
+      "original_exit": "Clock uncertainty marginalized under an admitted law or explicitly refused; bounded replay tested",
+      "remaining": "Calibrate the acquisition clock and allowable delay per sensor.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "a3d33e0480e4663878f1b147052c5048c1a98f4508d6d1a34a5d86f03d24d87e",
+          "id": "B009.1",
+          "pointer": "/tasks/8/subtasks/0"
+        },
+        {
+          "action_sha256": "746c103c76bba8db3f989ab9ea3959c72ac9004ae24ec4d7537c50ca724fbcd1",
+          "id": "B009.2",
+          "pointer": "/tasks/8/subtasks/1"
+        },
+        {
+          "action_sha256": "bfb56ff1a61cdf82a2fb22c76d82d5bcc75656fc2a8ca2fd59b0fcc958a01be4",
+          "id": "B009.3",
+          "pointer": "/tasks/8/subtasks/2"
+        },
+        {
+          "action_sha256": "052e6c5d1a9732da19f55b8315f9129e1a1c2542e8aefd46d94dfd9b86d9e69b",
+          "id": "B009.4",
+          "pointer": "/tasks/8/subtasks/3"
+        },
+        {
+          "action_sha256": "0a806209df01d4df432051c849c76dec1a077e276862532c2cf30ae6d1c2ff50",
+          "id": "B009.5",
+          "pointer": "/tasks/8/subtasks/4"
+        }
+      ],
+      "title": "Integrate clock error, acquisition and out-of-sequence semantics"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_n27_mechanism_study::test_independent_generator_truth_role_split",
+        "test_n28_independent_probe::test_generator_truth_quarantined_and_modes_separate"
+      ],
+      "gates": [
+        "E3"
+      ],
+      "id": "B010",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "observation": "Synthetic generator truth stays separate in two fixtures.",
+      "original_dependencies": [
+        "B004",
+        "B005"
+      ],
+      "original_exit": "Generators use different law decomposition; inference workers cannot access synthetic truth",
+      "remaining": "Use independent held-out generators across the full inference pipeline.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "95bd91ac139e38c8e5a0e0a80d8f9d51576f649ab1dd9b673ff1beb8ec3c5f98",
+          "id": "B010.1",
+          "pointer": "/tasks/9/subtasks/0"
+        },
+        {
+          "action_sha256": "345cbfb888eb8a092dca5926e18877152847eebd060fed5bf90fbeb5b33c5ada",
+          "id": "B010.2",
+          "pointer": "/tasks/9/subtasks/1"
+        },
+        {
+          "action_sha256": "ea11de5bc833d7dd512cd62393446f03fe104df251cc77b904007bc89a871290",
+          "id": "B010.3",
+          "pointer": "/tasks/9/subtasks/2"
+        },
+        {
+          "action_sha256": "3e1af211bb60409a5ac22c642d42375cec7f179f8ad59422d1b6694f40f2085f",
+          "id": "B010.4",
+          "pointer": "/tasks/9/subtasks/3"
+        },
+        {
+          "action_sha256": "c09f81d561c3d2cce046e861449d740c9efcdba94ac781fe2d0ea88afd67c8ec",
+          "id": "B010.5",
+          "pointer": "/tasks/9/subtasks/4"
+        }
+      ],
+      "title": "Produce independent small-world physical and sensor simulation harness"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_p1p2_r7h_stage0::test_count_PGFL_exact_empty_and_one_each",
+        "test_bounds::Bounds::test_exact_emission_normalization_repeated_marks_and_top_k"
+      ],
+      "gates": [
+        "E3"
+      ],
+      "id": "B011",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "observation": "Small examples normalize empty scans, repeated marks and counts.",
+      "original_dependencies": [
+        "B004",
+        "B006",
+        "B010"
+      ],
+      "original_exit": "Legal sensor-indexed blocks, void terms, exact A/B reference and positive/negative parity",
+      "remaining": "Compare both reference laws on the full declared sensor domain.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "d2b56abfb033439f7e8cad3fe6631260cb0ea82f6126ab897e095878ebc9d5a4",
+          "id": "B011.1",
+          "pointer": "/tasks/10/subtasks/0"
+        },
+        {
+          "action_sha256": "69622805995df4b47f464c01065cdd197cb317bc5e40e2b1dcb4473516921e43",
+          "id": "B011.2",
+          "pointer": "/tasks/10/subtasks/1"
+        },
+        {
+          "action_sha256": "219d4d2c41fffee0ac809f85ade2d48d4958db65445530a2cd33c6c2d4ce5d59",
+          "id": "B011.3",
+          "pointer": "/tasks/10/subtasks/2"
+        },
+        {
+          "action_sha256": "8fcea1b8fdf6c60c6199a469bd51646fbdbbc5e88a2d05aa925fce6fcc54eb19",
+          "id": "B011.4",
+          "pointer": "/tasks/10/subtasks/3"
+        },
+        {
+          "action_sha256": "76b8329b63ef9d33447f4e90e516089379b8167d559f687faedc3dff3e0d4e96",
+          "id": "B011.5",
+          "pointer": "/tasks/10/subtasks/4"
+        }
+      ],
+      "title": "Generalize finite multi-sensor H Janossy A/B and normalization"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_e3_continuous_multisensor_and_clock::test_same_epoch_both_sensors_and_one_prediction",
+        "test_e3_cluster_pmbm::test_detected_count_posterior_matches_reference_with_clutter"
+      ],
+      "gates": [
+        "E3"
+      ],
+      "id": "B012",
+      "independent_acceptance": false,
+      "math": [
+        "M03",
+        "M04"
+      ],
+      "observation": "One prediction handles two sensors and a clutter example checks a posterior.",
+      "original_dependencies": [
+        "B011"
+      ],
+      "original_exit": "Same-time sensors, one prediction, proper clutter/miss and origin posterior, bounded smoothing",
+      "remaining": "Validate missed detections and trajectory smoothing at the stated lag.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "4d9869b8e0b922f190a3536f3ac0dd97004b5a545fff49cabb37be86564c5e92",
+          "id": "B012.1",
+          "pointer": "/tasks/11/subtasks/0"
+        },
+        {
+          "action_sha256": "c6e9c50022abd818581640d2b5c97a699f6e069264cddc57d446f845dc2d2eae",
+          "id": "B012.2",
+          "pointer": "/tasks/11/subtasks/1"
+        },
+        {
+          "action_sha256": "351258df9ca0d3810418cea16a09e2cbee58f1d79fea3b76dc777c4d3cefb353",
+          "id": "B012.3",
+          "pointer": "/tasks/11/subtasks/2"
+        },
+        {
+          "action_sha256": "068079235fd2baad358e9773767a7e29ef305e467a5c4c59c89b782be20e7153",
+          "id": "B012.4",
+          "pointer": "/tasks/11/subtasks/3"
+        },
+        {
+          "action_sha256": "d2abd9eba86108af95595082fb12d34ea8d05c643e4b48e0f39444e337e2d87b",
+          "id": "B012.5",
+          "pointer": "/tasks/11/subtasks/4"
+        }
+      ],
+      "title": "Build conditional continuous-Gaussian multi-sensor trajectory PMBM"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_e1_durability_and_e3_nuisance::test_common_nuisance_is_normalized_and_a_b_parity",
+        "test_p1p2_r74_continuous_field::test_correlated_residual_likelihood_differs_from_product_of_sensor_marginals"
+      ],
+      "gates": [
+        "E3"
+      ],
+      "id": "B013",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M03"
+      ],
+      "observation": "Shared nuisance variables and correlated measurements affect likelihoods.",
+      "original_dependencies": [
+        "B011",
+        "B005"
+      ],
+      "original_exit": "Valid joint sensor likelihood or explicit out-of-scope refusal for dependence",
+      "remaining": "Establish dependence for each acquisition or reject that profile.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "745ba509eee5dc76d65c64b969d34e65291b83afaa2d4fe87d4fa29390280b68",
+          "id": "B013.1",
+          "pointer": "/tasks/12/subtasks/0"
+        },
+        {
+          "action_sha256": "d653bb78dab9ee303ec628609dd869210497d887cc03a6ba269f66ba6bac5c4e",
+          "id": "B013.2",
+          "pointer": "/tasks/12/subtasks/1"
+        },
+        {
+          "action_sha256": "a237474383cf0478dd389137df16c24feae9b2a7d21452526dba82068dd19857",
+          "id": "B013.3",
+          "pointer": "/tasks/12/subtasks/2"
+        },
+        {
+          "action_sha256": "45df6a9fdf3a5fb0d050babf3bdfbf16d469df31e4a227250e47794706f02f1e",
+          "id": "B013.4",
+          "pointer": "/tasks/12/subtasks/3"
+        },
+        {
+          "action_sha256": "c6a345456110353316d12df03bb93f99b5a13f0245745b38943a8a6158b79bb0",
+          "id": "B013.5",
+          "pointer": "/tasks/12/subtasks/4"
+        }
+      ],
+      "title": "Build correlated sensor and common-nuisance observation law"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_e3_finite_extent::test_count_pgf_analytic_void_and_mean",
+        "test_e3_finite_extent::test_two_returns_same_sensor_can_share_target"
+      ],
+      "gates": [
+        "E3"
+      ],
+      "id": "B014",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M03"
+      ],
+      "observation": "A finite target can produce two returns or none.",
+      "original_dependencies": [
+        "B011"
+      ],
+      "original_exit": "Normalized object-produced finite-set likelihood, set-measure parity and void factor",
+      "remaining": "Test set normalization against calibrated sensors.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "a4f827f704813ef17e8f233903d8cffc319b54b5336d3459bfe97407737cb431",
+          "id": "B014.1",
+          "pointer": "/tasks/13/subtasks/0"
+        },
+        {
+          "action_sha256": "ae9fe772656cc6305505f326f98156911e080591940cea7413dc34390816d673",
+          "id": "B014.2",
+          "pointer": "/tasks/13/subtasks/1"
+        },
+        {
+          "action_sha256": "c2b84008a15bee00f191a11fd3416674822a16786fc419ffeb8b61e1b74609e3",
+          "id": "B014.3",
+          "pointer": "/tasks/13/subtasks/2"
+        },
+        {
+          "action_sha256": "7d70398e36ac06fb506cfeb0da0dfaa360aea3466a8739ab5ee0492d53f70de8",
+          "id": "B014.4",
+          "pointer": "/tasks/13/subtasks/3"
+        },
+        {
+          "action_sha256": "a6cc1e5ac42138e735cb08b6cd7c59a6298bd50ad540376365cb4a08222deb81",
+          "id": "B014.5",
+          "pointer": "/tasks/13/subtasks/4"
+        }
+      ],
+      "title": "Implement multi-return extended-target observation family"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_bounds::Bounds::test_joint_clock_smoothing_and_separate_losses",
+        "test_b020_joint_group_smoothing::test_fail_closed_backward_budget_and_model_support"
+      ],
+      "gates": [
+        "E3"
+      ],
+      "id": "B015",
+      "independent_acceptance": false,
+      "math": [
+        "M04",
+        "M10"
+      ],
+      "observation": "The smoother separates two sources of lost mass and checks the budget.",
+      "original_dependencies": [
+        "B011",
+        "B012"
+      ],
+      "original_exit": "Correct represented normalizer, declared lag, local-vs-global uncertainty and hard budget refusal",
+      "remaining": "Bound pruning and smoothing error for each supported model and workload.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "3ed9d4c95a65368ca0364b5c7c32fbe329e371f53aa4e4813e3d7b96204a10c9",
+          "id": "B015.1",
+          "pointer": "/tasks/14/subtasks/0"
+        },
+        {
+          "action_sha256": "cd7e5cc8a66aa4f4866d1062f81bf16a1cc7759d5cdd74d0ac878598a3efd0a3",
+          "id": "B015.2",
+          "pointer": "/tasks/14/subtasks/1"
+        },
+        {
+          "action_sha256": "5105e75a9331ecd4f5119b6ea13da76cada8c39274b7d9420da3fc90bbf095d7",
+          "id": "B015.3",
+          "pointer": "/tasks/14/subtasks/2"
+        },
+        {
+          "action_sha256": "28cb92f5d0fdb3868a5881d311ae56a75bd411535f76feea9443ddae3c4eee63",
+          "id": "B015.4",
+          "pointer": "/tasks/14/subtasks/3"
+        },
+        {
+          "action_sha256": "57e18ef8e0fb5ff39143a48a0b2353529d84de662159b5265da6e1e718ff186c",
+          "id": "B015.5",
+          "pointer": "/tasks/14/subtasks/4"
+        }
+      ],
+      "title": "Qualify association truncation, smoothing and posterior diagnostic scope"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_b016_variable_cardinality::test_split_merge_zero_capacity_and_normalization",
+        "test_dynamic::DynamicStudy::test_exact_parity_all_group_transitions"
+      ],
+      "gates": [
+        "E4"
+      ],
+      "id": "B016",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M04",
+        "M05"
+      ],
+      "observation": "Small population kernels normalize after births and partition changes.",
+      "original_dependencies": [
+        "B005",
+        "B011"
+      ],
+      "original_exit": "Joint group births/deaths/interactions/splits/merges normalize for admitted populations",
+      "remaining": "Check population limits and all declared transition regimes.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "920f5a2e9e6559b702f7e3f03f5c43148399b05d6027ce9d4acaeadf0ed8a614",
+          "id": "B016.1",
+          "pointer": "/tasks/15/subtasks/0"
+        },
+        {
+          "action_sha256": "417d397313969b1c77e7e686d71af7837bcd0944556c7d37882cec038562996f",
+          "id": "B016.2",
+          "pointer": "/tasks/15/subtasks/1"
+        },
+        {
+          "action_sha256": "acacc1fd64db3966c47c2a190f37c39d5dd73a92f0b0c0c90259134ff91462e4",
+          "id": "B016.3",
+          "pointer": "/tasks/15/subtasks/2"
+        },
+        {
+          "action_sha256": "bd13b088ba51d27b68f48837769bec8cfc30f5754b4f8187b578bf1ff85206cc",
+          "id": "B016.4",
+          "pointer": "/tasks/15/subtasks/3"
+        },
+        {
+          "action_sha256": "d434f0e0f559f4d822cfce633b19eceaeda021fe92bce0bb72c8caa31212e267",
+          "id": "B016.5",
+          "pointer": "/tasks/15/subtasks/4"
+        }
+      ],
+      "title": "Implement normalized variable-cardinality interacting group transitions"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_b017_continuous_influence::test_continuous_weights_are_two_nonexclusive_interior_real_numbers",
+        "test_b017_continuous_influence::test_SMC_two_epochs_matches_independent_markov_reference"
+      ],
+      "gates": [
+        "E4"
+      ],
+      "id": "B017",
+      "independent_acceptance": false,
+      "math": [
+        "M05",
+        "M09"
+      ],
+      "observation": "Two simultaneous continuous responses are possible in the small model.",
+      "original_dependencies": [
+        "B016"
+      ],
+      "original_exit": "Posterior of W distinct from partition C, with gauge and background conventions",
+      "remaining": "Validate gauge choice, background and membership recovery at scale.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "9e140383daa872e7b316a0fae40f69075f80b09808714231153029b2cf589c51",
+          "id": "B017.1",
+          "pointer": "/tasks/16/subtasks/0"
+        },
+        {
+          "action_sha256": "346474509d3a1a22da035e6f87600675c9efb36485607ff1ffbbf69d74fdd1ef",
+          "id": "B017.2",
+          "pointer": "/tasks/16/subtasks/1"
+        },
+        {
+          "action_sha256": "d70c0b6e4632100b8921145b47ecae0a4ad606a080c3302887b3f398a327d8b2",
+          "id": "B017.3",
+          "pointer": "/tasks/16/subtasks/2"
+        },
+        {
+          "action_sha256": "5c1528eee1cc254189636b6d3aa10a20e76e8882e0c2d200911192b61e234811",
+          "id": "B017.4",
+          "pointer": "/tasks/16/subtasks/3"
+        },
+        {
+          "action_sha256": "1b80980d30c4d9f3bdfa58cb87bc70bfe0b054b81c3a453565c916c8624729f9",
+          "id": "B017.5",
+          "pointer": "/tasks/16/subtasks/4"
+        }
+      ],
+      "title": "Infer time-varying nonexclusive field-response membership weights"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_b019_joint_group_particle::test_fixed_small_world_exact_posterior_parity_in_tolerance",
+        "test_n27_mechanism_study::test_forward_and_independent_complete_history_oracle"
+      ],
+      "gates": [
+        "E4"
+      ],
+      "id": "B018",
+      "independent_acceptance": false,
+      "math": [
+        "M05",
+        "M06"
+      ],
+      "observation": "A finite filter is compared with direct enumeration of complete paths.",
+      "original_dependencies": [
+        "B010",
+        "B016",
+        "B017"
+      ],
+      "original_exit": "Independent enumeration and normalized co-membership and field/association marginals",
+      "remaining": "Repeat for all claimed joint outputs, including continuous responses.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "1a3a7e4e8be0500cc63fe1351cbb33e200bd325bdd5a4893aaa618ed3982f40d",
+          "id": "B018.1",
+          "pointer": "/tasks/17/subtasks/0"
+        },
+        {
+          "action_sha256": "c30f04edcbf14c627b16cc3793a1d91c758a76df5ec05a3a853205988ac01bc1",
+          "id": "B018.2",
+          "pointer": "/tasks/17/subtasks/1"
+        },
+        {
+          "action_sha256": "c5ce7147a9070a9f65bf13c0eafccc10b733b069b0ce06a29e8b8bc95cfa3e7d",
+          "id": "B018.3",
+          "pointer": "/tasks/17/subtasks/2"
+        },
+        {
+          "action_sha256": "b99019833bd82257fdf043f17793558d86435a79cfe27d3aa3c843c57a51a9c1",
+          "id": "B018.4",
+          "pointer": "/tasks/17/subtasks/3"
+        },
+        {
+          "action_sha256": "e770fe8f05a4f2f9ccb28ecab730f7c97b86125249ffcc7049830ad985415af4",
+          "id": "B018.5",
+          "pointer": "/tasks/17/subtasks/4"
+        }
+      ],
+      "title": "Build independent exact joint entity/group/field tiny-world oracle"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_b019_joint_group_particle::test_tilted_event_proposal_and_exact_importance_ratio",
+        "test_b020r_joint_rejuvenation::test_two_epoch_complete_suffix_mh_detailed_balance_from_E4_independent_law"
+      ],
+      "gates": [
+        "E4"
+      ],
+      "id": "B019",
+      "independent_acceptance": false,
+      "math": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "observation": "Small-world proposals and two-step rejuvenation have reference checks.",
+      "original_dependencies": [
+        "B018",
+        "B007"
+      ],
+      "original_exit": "Support/correction, split-merge reversibility, gauge-invariant group marginals and budget refusal",
+      "remaining": "Measure degeneracy, scaling and rejuvenation with changing populations.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "45701ef173818b236fd1730c49e9cfbe11faf598e8824feff2a56d6ffc632e52",
+          "id": "B019.1",
+          "pointer": "/tasks/18/subtasks/0"
+        },
+        {
+          "action_sha256": "2992bc967bd899dc09cf7dad92df11384395e428e4f65ee14a13777570641ce0",
+          "id": "B019.2",
+          "pointer": "/tasks/18/subtasks/1"
+        },
+        {
+          "action_sha256": "7bab0f86ce0b5dacca4f65763dea004b9ecf1d625db478b2a76fea7da5f28b51",
+          "id": "B019.3",
+          "pointer": "/tasks/18/subtasks/2"
+        },
+        {
+          "action_sha256": "1a91d8485c61ef6b3622451bc0bc7460912aa443ad289988584295d3b48e8a9c",
+          "id": "B019.4",
+          "pointer": "/tasks/18/subtasks/3"
+        },
+        {
+          "action_sha256": "6e4b5dc184374d76a7b6b5ae656fa4b4ad06bfd0243f35208cd10d372d8f9945",
+          "id": "B019.5",
+          "pointer": "/tasks/18/subtasks/4"
+        }
+      ],
+      "title": "Build scalable group/population SMC or structured inference"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_b020_joint_group_smoothing::test_exact_overlap_ffbsm_matches_independent_reference_and_returns_joint_paths",
+        "test_posterior::Posterior::test_dependence_tampering_with_same_marginals"
+      ],
+      "gates": [
+        "E4"
+      ],
+      "id": "B020",
+      "independent_acceptance": false,
+      "math": [
+        "M05",
+        "M06"
+      ],
+      "observation": "Tests inspect a joint path law and detect altered dependence with fixed marginals.",
+      "original_dependencies": [
+        "B019"
+      ],
+      "original_exit": "Conditional dependence retained across time and across branches; no hard-track substitution",
+      "remaining": "Compare all smoothed uncertainties jointly against an independent reference.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "68638cb75c66eddd99ba4ced9f3b753c46a734d60acaba42894e208e37aabc74",
+          "id": "B020.1",
+          "pointer": "/tasks/19/subtasks/0"
+        },
+        {
+          "action_sha256": "2ab05442b9595916930564607de003ba172ebf75c70742aea564bad952a0a06f",
+          "id": "B020.2",
+          "pointer": "/tasks/19/subtasks/1"
+        },
+        {
+          "action_sha256": "f17d6d4bac77cb29953aff652a04d1ff51be5222ebb7dfa12acfc476bcc5586b",
+          "id": "B020.3",
+          "pointer": "/tasks/19/subtasks/2"
+        },
+        {
+          "action_sha256": "32b08d9f9c6e08a51e1fa92b93ad4769114dda2e833a7ede5b77514dcc018891",
+          "id": "B020.4",
+          "pointer": "/tasks/19/subtasks/3"
+        },
+        {
+          "action_sha256": "465dcf50107a57709f33010cb37b506c4341a5f2fbc75792efcf2adfae89bfb4",
+          "id": "B020.5",
+          "pointer": "/tasks/19/subtasks/4"
+        }
+      ],
+      "title": "Provide joint smoothing for associations, entities, groups and fields"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_tails::Overflow::test_single_and_empty_at_tiny_exposure",
+        "test_u07_count_operator::test_marked_factor_allocations_sum_to_total_count_probability"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B021",
+      "independent_acceptance": false,
+      "math": [
+        "M01"
+      ],
+      "observation": "Marked allocations sum correctly and tiny exposures have regression cases.",
+      "original_dependencies": [
+        "B005",
+        "B006"
+      ],
+      "original_exit": "Poisson/exposure law, missing vs zero exposure, independent PMF/mark integral checks",
+      "remaining": "Verify units, reporting rules and exposure using external measurements.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "58d1cd83a598cc44468394445334ddffba4b8f07b74331ce9d886ee66881d8b6",
+          "id": "B021.1",
+          "pointer": "/tasks/20/subtasks/0"
+        },
+        {
+          "action_sha256": "f7a4709bb5a638df7f52c7e0d609116f9de312a3a02ca54b2316a72f2d5970c1",
+          "id": "B021.2",
+          "pointer": "/tasks/20/subtasks/1"
+        },
+        {
+          "action_sha256": "fd1943b826db8ba4f72a88657d3558a5a67f3c5a00e7ab0f0c07cb6d1468fb7b",
+          "id": "B021.3",
+          "pointer": "/tasks/20/subtasks/2"
+        },
+        {
+          "action_sha256": "3727931351f1f7851ec4ceccbfb6f1764535d9d087a12de1b8a4b6efed03bc1b",
+          "id": "B021.4",
+          "pointer": "/tasks/20/subtasks/3"
+        },
+        {
+          "action_sha256": "80384c8e761bff6d6f89e0e6f5ea150e93dc750ba25100feaaa23f977b2a47d0",
+          "id": "B021.5",
+          "pointer": "/tasks/20/subtasks/4"
+        }
+      ],
+      "title": "Implement exposure-aware count and marked-event C profile"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_u07_count_operator::test_multicell_cox_moments_retain_shared_gaussian_dependence",
+        "test_u07_count_operator::test_independent_two_cell_quadrature_and_shared_covariance"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B022",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M07"
+      ],
+      "observation": "Two-cell quadrature retains a shared Gaussian contribution.",
+      "original_dependencies": [
+        "B021"
+      ],
+      "original_exit": "Separate normalized laws, explicit time/space quadrature and inference assumptions",
+      "remaining": "Quantify space-time mesh and integration error or review exclusion.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "457d610a9ae71cad8fd52c6155606f2d1018b24114e5db8af46cecd2be43e73f",
+          "id": "B022.1",
+          "pointer": "/tasks/21/subtasks/0"
+        },
+        {
+          "action_sha256": "57ed1a11676430ac567b9cc6adb95c28f81df93aa420512f55c385431539532b",
+          "id": "B022.2",
+          "pointer": "/tasks/21/subtasks/1"
+        },
+        {
+          "action_sha256": "a90559d44dacab5f05f148f510d0216cb6dd28f5d26f1c0328f8f227a3ef86a2",
+          "id": "B022.3",
+          "pointer": "/tasks/21/subtasks/2"
+        },
+        {
+          "action_sha256": "7c4f165c5ba5c470022ed3e214e44d6e6bcabc3ffee85c2422010c32ecfc797a",
+          "id": "B022.4",
+          "pointer": "/tasks/21/subtasks/3"
+        },
+        {
+          "action_sha256": "e57ebd735f8e7288bf80cb18df71edf46cfa673046550358b973e1d19e80d635",
+          "id": "B022.5",
+          "pointer": "/tasks/21/subtasks/4"
+        }
+      ],
+      "title": "Implement optional overdispersed and log-Gaussian Cox C profiles"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_p1p2_r80_witness::test_independent_analytic_G_O_6d_joint_gaussian_evidence_and_covariance",
+        "test_posterior::Posterior::test_complete_reconstruction_and_operator_mixture"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B023",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M08"
+      ],
+      "observation": "Analytic checks inspect Gaussian evidence and operator covariance.",
+      "original_dependencies": [
+        "B005",
+        "B006"
+      ],
+      "original_exit": "Full covariance and explicit forward operator, exact Gaussian posterior and evidence parity",
+      "remaining": "Confirm physical units, noise and covariance on measured operators.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "9746b235f5eccdd97f8bdd6fb5a623e7c1ef3d5a76d1cd4dbd132562d81a5a2b",
+          "id": "B023.1",
+          "pointer": "/tasks/22/subtasks/0"
+        },
+        {
+          "action_sha256": "6a134a1fd47fcd0747e0107b821a5db88840ab3f720675f1bc6d1a4d994446af",
+          "id": "B023.2",
+          "pointer": "/tasks/22/subtasks/1"
+        },
+        {
+          "action_sha256": "667307bc049d0cfb5bd7c61b492a78589be6ba204f07a21c25a79dae940a892d",
+          "id": "B023.3",
+          "pointer": "/tasks/22/subtasks/2"
+        },
+        {
+          "action_sha256": "78b57721ff71c55e391621f9d9871aeb779db1c3ae4c36b1eff53f503d65e681",
+          "id": "B023.4",
+          "pointer": "/tasks/22/subtasks/3"
+        },
+        {
+          "action_sha256": "b3ae74d4345882b5aa83b7dc54c26833096e870257543f3bd747e03b2313e08e",
+          "id": "B023.5",
+          "pointer": "/tasks/22/subtasks/4"
+        }
+      ],
+      "title": "Implement linear-Gaussian O inverse-operator reference"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_u07_count_operator::test_nonlinear_operator_is_not_linearized_and_sign_alias_preserved",
+        "test_u07_count_operator::test_operator_selection_and_missing_normalize_for_nonlinear_map"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B024",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M10"
+      ],
+      "observation": "A nonlinear example preserves sign ambiguity and handles selection.",
+      "original_dependencies": [
+        "B023"
+      ],
+      "original_exit": "Approximated observation operators with explicit likelihood, error and failure states",
+      "remaining": "Bound new operators separately or obtain an explicit scope decision.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "602eaa029e166a119227c8e9c9f366a4d05c553f0095bcbab95ffdc91cf98f06",
+          "id": "B024.1",
+          "pointer": "/tasks/23/subtasks/0"
+        },
+        {
+          "action_sha256": "c6f7ae44114eb251057a0beb2b63ac17e3a7fe87bfcba26968f342db4f1046f3",
+          "id": "B024.2",
+          "pointer": "/tasks/23/subtasks/1"
+        },
+        {
+          "action_sha256": "929d5ceb36c186751c5b67450136a688813219c5efc75329a932826d8ad27f95",
+          "id": "B024.3",
+          "pointer": "/tasks/23/subtasks/2"
+        },
+        {
+          "action_sha256": "5f6d0b4c2d0ec167db916c853a5c1e423676a7a58e07fbbe64bbe761e7da4514",
+          "id": "B024.4",
+          "pointer": "/tasks/23/subtasks/3"
+        },
+        {
+          "action_sha256": "243f02bae0f11bcd7bef9e8950b34bdfbc1b1a51d9d4dcc9432fdcb704d8922a",
+          "id": "B024.5",
+          "pointer": "/tasks/23/subtasks/4"
+        }
+      ],
+      "title": "Add separately admitted nonlinear/non-Gaussian O operators"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_dynamic::DynamicStudy::test_gp_scale_has_real_effect",
+        "test_dynamic::DynamicStudy::test_native_unavailable_fails_closed",
+        "@gp",
+        "@optional"
+      ],
+      "gates": [
+        "E5"
+      ],
+      "id": "B025",
+      "independent_acceptance": false,
+      "math": [
+        "M07",
+        "M08"
+      ],
+      "observation": "Tests exercise kernel scale, covariance and missing native support.",
+      "original_dependencies": [
+        "B003",
+        "B019"
+      ],
+      "original_exit": "Correct covariance/PSD, temporal objective, posterior coupling, no ELBO-evidence conflation",
+      "remaining": "Reproduce coupled objectives independently and review warning-sensitive cases.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "1ebe8a7a239eb96aa00993b82df804d95ab162fd4b48f0f93fca7baeb0b587a1",
+          "id": "B025.1",
+          "pointer": "/tasks/24/subtasks/0"
+        },
+        {
+          "action_sha256": "06174bed138b877817e633dc5090e4b0665cc7d7f1b964547b9cada620ad5a22",
+          "id": "B025.2",
+          "pointer": "/tasks/24/subtasks/1"
+        },
+        {
+          "action_sha256": "0629aae15cb32fb5091c84cd3b5d7497b465745125b56559ea530c3435acdc2f",
+          "id": "B025.3",
+          "pointer": "/tasks/24/subtasks/2"
+        },
+        {
+          "action_sha256": "d9cdae27fc156ff9282dadacc6c85640263aa4adafd54cb2d3b79a8ddb25bfd6",
+          "id": "B025.4",
+          "pointer": "/tasks/24/subtasks/3"
+        },
+        {
+          "action_sha256": "75e6cbc61666c80086688c5f6c13864f8d5fdc14295ff74c374cfeeaca2e2986",
+          "id": "B025.5",
+          "pointer": "/tasks/24/subtasks/4"
+        }
+      ],
+      "title": "Integrate GPyTorch time-dependent spatial fields"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_dynamic::DynamicStudy::test_revision_restarts_memory",
+        "test_dynamic_memory::DynamicMemory::test_bounded_cache_after_each_epoch",
+        "@native",
+        "@optional"
+      ],
+      "gates": [
+        "E5"
+      ],
+      "id": "B026",
+      "independent_acceptance": false,
+      "math": [
+        "M05",
+        "M06"
+      ],
+      "observation": "Proposal memory resets and stays bounded. A separate restricted profile exercises PyG.",
+      "original_dependencies": [
+        "B003",
+        "B018",
+        "B008"
+      ],
+      "original_exit": "Temporal memory reset, source dependency, normalized q support when used for SMC",
+      "remaining": "Check memory and support at the intended graph sizes and rates.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "d496a75c69e5d704265a9205722401838d5a89255d9b8e1f33854eba2916c9e4",
+          "id": "B026.1",
+          "pointer": "/tasks/25/subtasks/0"
+        },
+        {
+          "action_sha256": "5019243dbccf763772f90fd749f46079cec7f3c675ac26a26b3c4e341a48a144",
+          "id": "B026.2",
+          "pointer": "/tasks/25/subtasks/1"
+        },
+        {
+          "action_sha256": "5c55ad3a551e15ea2e4cda0490aa988331baf02c8d58fa493e8c973de72dd282",
+          "id": "B026.3",
+          "pointer": "/tasks/25/subtasks/2"
+        },
+        {
+          "action_sha256": "0dd76a2a501060b47baa40b97fe93a9d70021235872d7b256db811ef920a0847",
+          "id": "B026.4",
+          "pointer": "/tasks/25/subtasks/3"
+        },
+        {
+          "action_sha256": "8ad0ac618476165233655144d124701585e5ad6860aafc421113615c70eef487",
+          "id": "B026.5",
+          "pointer": "/tasks/25/subtasks/4"
+        }
+      ],
+      "title": "Integrate PyG temporal graph as a proposal worker"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_dynamic::DynamicStudy::test_smc_ess_and_continuous_influence",
+        "test_b020r_joint_rejuvenation::test_rejuvenation_updates_full_history_and_preserves_probability"
+      ],
+      "gates": [
+        "E5"
+      ],
+      "id": "B027",
+      "independent_acceptance": false,
+      "math": [
+        "M06",
+        "M07"
+      ],
+      "observation": "Fixtures check effective sample size and rejuvenated histories.",
+      "original_dependencies": [
+        "B019",
+        "B025",
+        "B026"
+      ],
+      "original_exit": "Tiny-world full target parity, corrected weights, acceptance support, replay and ESS diagnostics",
+      "remaining": "Audit ancestry and proposal support across the operating range.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "414326edc16618c00735ad504ae0308293da228d0526bb3340919144e8a4404a",
+          "id": "B027.1",
+          "pointer": "/tasks/26/subtasks/0"
+        },
+        {
+          "action_sha256": "38ed3648355884c7d0d7fe2ea9572c5d22ce101944f12d0c422109088d3c2673",
+          "id": "B027.2",
+          "pointer": "/tasks/26/subtasks/1"
+        },
+        {
+          "action_sha256": "52152b281445643cfd0278193c299aad86afbc5f04705dfd232373433dc34f6a",
+          "id": "B027.3",
+          "pointer": "/tasks/26/subtasks/2"
+        },
+        {
+          "action_sha256": "cfe4fd276f1a874a5c4e509f45d44200d4771ed8a51cd3f9ac62dadb6aa8d703",
+          "id": "B027.4",
+          "pointer": "/tasks/26/subtasks/3"
+        },
+        {
+          "action_sha256": "61c36a8a84c796c5f30fb5fd72d139e350aa37c344523ce33e890943e89f76da",
+          "id": "B027.5",
+          "pointer": "/tasks/26/subtasks/4"
+        }
+      ],
+      "title": "Qualify SMC proposals, ancestor weights and rejuvenation"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "@certificates",
+        "test_tails::Overflow::test_underflow_is_not_committed",
+        "test_bounds::Bounds::test_nominal_zero_branch_still_in_upper_mass"
+      ],
+      "gates": [
+        "E5"
+      ],
+      "id": "B028",
+      "independent_acceptance": false,
+      "math": [
+        "M10"
+      ],
+      "observation": "Seven arithmetic reviews accompany tests of underflow and uncertain branch mass.",
+      "original_dependencies": [
+        "B011",
+        "B018",
+        "B027"
+      ],
+      "original_exit": "Compatible upstream intervals/TV and positive normalization floors; refuse wider unknown bounds",
+      "remaining": "Include upstream, discretization and implementation errors. Retain the B15 failure.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "709475e6c9ba9d88a3cfc5226e3f282982eac8aa4d7b38e59c874ae510a215ef",
+          "id": "B028.1",
+          "pointer": "/tasks/27/subtasks/0"
+        },
+        {
+          "action_sha256": "5bf3ddfe924a8f4d2864883d9a98ea3d73ff63479b86b1ebda3d1426dfbb8daf",
+          "id": "B028.2",
+          "pointer": "/tasks/27/subtasks/1"
+        },
+        {
+          "action_sha256": "0bedb7c77c9dce76c781de326ac60b27da90ac3360ccd10bf9f846b0b612f158",
+          "id": "B028.3",
+          "pointer": "/tasks/27/subtasks/2"
+        },
+        {
+          "action_sha256": "93794dfabfa5d902ec9391697bf4b7b67d3695f8e14da544a6a276fabdd275c0",
+          "id": "B028.4",
+          "pointer": "/tasks/27/subtasks/3"
+        },
+        {
+          "action_sha256": "192cb92a249fcc5fb0cb3f10139d82ff70580c3ad836e928292151b3ad3e6509",
+          "id": "B028.5",
+          "pointer": "/tasks/27/subtasks/4"
+        }
+      ],
+      "title": "Implement valid numerical error transport and inference budgets"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_dynamic::DynamicStudy::test_kernel_range_psd_and_clock",
+        "test_geometry_assignment::test_metric_train_only"
+      ],
+      "gates": [
+        "E5"
+      ],
+      "id": "B029",
+      "independent_acceptance": false,
+      "math": [
+        "M08"
+      ],
+      "observation": "A kernel range check accompanies a training-only metric test.",
+      "original_dependencies": [
+        "B025"
+      ],
+      "original_exit": "PSD proof applicable to actual parameter regime, finite precision and geometry calibration",
+      "remaining": "Inspect conditioning and geometry in the target calibration set.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "6c0d1541e0b3310d63a74ed057bf2739442dcfa364d6ddca8b406c7c132d13d4",
+          "id": "B029.1",
+          "pointer": "/tasks/28/subtasks/0"
+        },
+        {
+          "action_sha256": "1b3181062e1297e029e4ea385e6e8667206659b21605ae89af4cbc4ed44a4d96",
+          "id": "B029.2",
+          "pointer": "/tasks/28/subtasks/1"
+        },
+        {
+          "action_sha256": "ba670505d196af3a8a52946d2a391c42a507a5b99dc8c179e74fcb9bf6b5ed4d",
+          "id": "B029.3",
+          "pointer": "/tasks/28/subtasks/2"
+        },
+        {
+          "action_sha256": "49a30cd36eec21409aef862533373f5a2c34bcd14e0866d533af0ad0e38e63c4",
+          "id": "B029.4",
+          "pointer": "/tasks/28/subtasks/3"
+        },
+        {
+          "action_sha256": "6cbb596ebe737a0783bbae7d92f4054717d9e67eb9161574bd331761d2e12dba",
+          "id": "B029.5",
+          "pointer": "/tasks/28/subtasks/4"
+        }
+      ],
+      "title": "Audit response similarity and GP covariance representations"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_e7_frozen_science::test_mechanism_rows_and_priors_normalize",
+        "test_e7_frozen_science::test_bank_and_priors_frozen_refusals"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B030",
+      "independent_acceptance": false,
+      "math": [
+        "M09",
+        "M14"
+      ],
+      "observation": "The finite example normalizes its bank and checks frozen priors.",
+      "original_dependencies": [
+        "B016",
+        "B021",
+        "B023"
+      ],
+      "original_exit": "Separate independent, field, interaction, common-nuisance, sensor artifact and hybrid laws",
+      "remaining": "Justify the model set and priors before collecting confirmation data.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "0df86c495b448a158aa6a4875e1e92355b55110deef5730c178cdc3c7baae170",
+          "id": "B030.1",
+          "pointer": "/tasks/29/subtasks/0"
+        },
+        {
+          "action_sha256": "840672d06d1902a93d6a581df47781847ab68266c496f843d172452790b0d5fd",
+          "id": "B030.2",
+          "pointer": "/tasks/29/subtasks/1"
+        },
+        {
+          "action_sha256": "42a615b16658bbf6cf49331f20823eb3adae51d6aa5d2a9e2c92b22fd303b899",
+          "id": "B030.3",
+          "pointer": "/tasks/29/subtasks/2"
+        },
+        {
+          "action_sha256": "6baa29283161ecc907d97968335aed976ae1a92c51193faa2ec101112a8c7370",
+          "id": "B030.4",
+          "pointer": "/tasks/29/subtasks/3"
+        },
+        {
+          "action_sha256": "4db9083688f98e5e62f233dc1cd2e25822c00364c96b67c14d144c8858e5ed2a",
+          "id": "B030.5",
+          "pointer": "/tasks/29/subtasks/4"
+        }
+      ],
+      "title": "Freeze full rival-mechanism bank and prior allocation"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_science::FiniteScience::test_unequal_alias_priors_and_structural_abstention",
+        "test_science::FiniteScience::test_alias_and_near_alias_have_distinct_exact_bounds"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B031",
+      "independent_acceptance": false,
+      "math": [
+        "M09",
+        "M12"
+      ],
+      "observation": "Exact and approximate aliases elicit different bounds on small examples.",
+      "original_dependencies": [
+        "B030"
+      ],
+      "original_exit": "Exact counterexample/aliases abstain; structural classes never confused with one ID",
+      "remaining": "Predeclare equivalence and abstention thresholds on intended sources.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "d396eea02225d573e7d60a05bdc79a772986a503d1ae7c2469f9c1389925268a",
+          "id": "B031.1",
+          "pointer": "/tasks/30/subtasks/0"
+        },
+        {
+          "action_sha256": "85eca022418446da77d47c4e245799a58a71062899da8204a0c135dac7a55736",
+          "id": "B031.2",
+          "pointer": "/tasks/30/subtasks/1"
+        },
+        {
+          "action_sha256": "13c593f8b549d62f32a2556544647b205bb48322735fcbd6748265c22baf112e",
+          "id": "B031.3",
+          "pointer": "/tasks/30/subtasks/2"
+        },
+        {
+          "action_sha256": "782c5b43eb4d8f633b2554fb4736e3108f5fc9eaef76e93338e0bfef95979d2d",
+          "id": "B031.4",
+          "pointer": "/tasks/30/subtasks/3"
+        },
+        {
+          "action_sha256": "a3bc0c5cd607ef6472e6f8eb76f5b9c61610b6bd9f72ab259bd6971277114273",
+          "id": "B031.5",
+          "pointer": "/tasks/30/subtasks/4"
+        }
+      ],
+      "title": "Implement equivalence classes and claim-specific outputs"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_certificates_calibration::test_joint_quotient",
+        "test_science::FiniteScience::test_intertwining_intervention_and_observation_refusals"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B032",
+      "independent_acceptance": false,
+      "math": [
+        "M11",
+        "M12"
+      ],
+      "observation": "Finite checks compare observation and transition behavior under a quotient.",
+      "original_dependencies": [
+        "B005",
+        "B018"
+      ],
+      "original_exit": "Exact observation-plus-transition intertwining and FFBBP-specific Lean theorem checks where claimed",
+      "remaining": "Review the correspondence between the controlled model and required formal hypotheses.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "52e1e087f7f57d81343b11571012c8c35f5a866b9bf26254c4ab8b1a4fa66f4d",
+          "id": "B032.1",
+          "pointer": "/tasks/31/subtasks/0"
+        },
+        {
+          "action_sha256": "d2940c5456e7a4d578c0f62d8fab246b15ee2abda46289acf9601855d78c66ba",
+          "id": "B032.2",
+          "pointer": "/tasks/31/subtasks/1"
+        },
+        {
+          "action_sha256": "254f9164a48f72204722f98228a74ab32bdc655b0d6f62b453841923ee5c0ce2",
+          "id": "B032.3",
+          "pointer": "/tasks/31/subtasks/2"
+        },
+        {
+          "action_sha256": "ec8e513a88c4eff527fb83bf8b666e53c4d9f1484bebba97ba7570a5bf7d33f5",
+          "id": "B032.4",
+          "pointer": "/tasks/31/subtasks/3"
+        },
+        {
+          "action_sha256": "847126520b1ef9cf985fa9e3ee557d34f14330ee21d793976288da62306383a3",
+          "id": "B032.5",
+          "pointer": "/tasks/31/subtasks/4"
+        }
+      ],
+      "title": "Map FFBBP finite quotient to Permansson kernel hypotheses"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_science::FiniteScience::test_intertwining_intervention_and_observation_refusals",
+        "test_n28_independent_probe::test_physical_probe_yields_distinct_field_sensor_evidence"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B033",
+      "independent_acceptance": false,
+      "math": [
+        "M12"
+      ],
+      "observation": "Tests distinguish changed kernels and a physical probe in finite examples.",
+      "original_dependencies": [
+        "B032",
+        "B030"
+      ],
+      "original_exit": "Changed world primitive recognized; causal claims excluded absent independent support",
+      "remaining": "Justify each intervention law independently before making causal claims.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "88cba87bec5f1a6a147ebdf21cf75b03a3530e2b5dad2988eec3fe207159a63a",
+          "id": "B033.1",
+          "pointer": "/tasks/32/subtasks/0"
+        },
+        {
+          "action_sha256": "4e47a2c4c3b232027c9bd7424e2d25e500b857ee5542055508cf73a425c239fd",
+          "id": "B033.2",
+          "pointer": "/tasks/32/subtasks/1"
+        },
+        {
+          "action_sha256": "8ceae11bcc5465b539e7c65af7d865e98f087176a204bd504690e7194b6e7211",
+          "id": "B033.3",
+          "pointer": "/tasks/32/subtasks/2"
+        },
+        {
+          "action_sha256": "d0f02bb0fbf88d47d7066b47c07b9b88e96cc0b241e8e7fc6a542a1fd6534dce",
+          "id": "B033.4",
+          "pointer": "/tasks/32/subtasks/3"
+        },
+        {
+          "action_sha256": "17a1b24e49e45ee16791f9d5cad344e07288d6c32c3f9069d27450239730a197",
+          "id": "B033.5",
+          "pointer": "/tasks/32/subtasks/4"
+        }
+      ],
+      "title": "Type field-removal, group and measurement interventions"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_science::FiniteScience::test_conditioned_terminal_brier_comparison",
+        "test_science::MatchedForecastTests::test_matched_controls_and_stress"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B034",
+      "independent_acceptance": false,
+      "math": [
+        "M09",
+        "M14"
+      ],
+      "observation": "A synthetic comparison checks conditional forecasts and scoring controls.",
+      "original_dependencies": [
+        "B030",
+        "B031"
+      ],
+      "original_exit": "Predeclared comparable base measures and predictive scores; no Bayes/ELBO mixing",
+      "remaining": "Validate common measures and matched scoring across studies.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "921ec2f686caf8e7e14d4068889c20b355bff36caa38daec3ede2ab727746a30",
+          "id": "B034.1",
+          "pointer": "/tasks/33/subtasks/0"
+        },
+        {
+          "action_sha256": "9563234a2156de7816d42d1b213798d9d279aa72303e507f9561916bfeba1ed4",
+          "id": "B034.2",
+          "pointer": "/tasks/33/subtasks/1"
+        },
+        {
+          "action_sha256": "6941957b2e292b8f1e66974a953ac42427a0d8954295e5bd55a4f21fe14e8eda",
+          "id": "B034.3",
+          "pointer": "/tasks/33/subtasks/2"
+        },
+        {
+          "action_sha256": "d9d5b9a234ff308fa4e6f3355988fb559686025af39993c2942d97c1f20ed9a5",
+          "id": "B034.4",
+          "pointer": "/tasks/33/subtasks/3"
+        },
+        {
+          "action_sha256": "980884c3d2189d78146ebcbce476f49c297d5ac15d7bf0426da847d90235442a",
+          "id": "B034.5",
+          "pointer": "/tasks/33/subtasks/4"
+        }
+      ],
+      "title": "Implement proper predictive and scientific claim score semantics"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_r02_detector_core::test_primitive_decoder_ties_clipping_and_threshold",
+        "test_r03_scene_pipeline::test_no_fake_detector_admission",
+        "@native"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B035",
+      "independent_acceptance": false,
+      "math": [
+        "M08"
+      ],
+      "observation": "Restricted detector tests supplement decoder and admission checks.",
+      "original_dependencies": [
+        "B002",
+        "B003",
+        "B008"
+      ],
+      "original_exit": "Native image-model output parity, taxonomy/preprocessing lock and score meaning",
+      "remaining": "Verify rights, training provenance and preprocessing through final output.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "9ff9e7b10a0bb4b0c890877c940712ada01ec6e5074498e60d612ecee59f07b0",
+          "id": "B035.1",
+          "pointer": "/tasks/34/subtasks/0"
+        },
+        {
+          "action_sha256": "7f0610b24403bd10f486ce79d33257a383d5da2c6d7f296ed86b6f1ec6f15f22",
+          "id": "B035.2",
+          "pointer": "/tasks/34/subtasks/1"
+        },
+        {
+          "action_sha256": "3a5ae12f5456d97c05050ebc52edae45825acbda4a79e3b950c81a566961bf08",
+          "id": "B035.3",
+          "pointer": "/tasks/34/subtasks/2"
+        },
+        {
+          "action_sha256": "44636e5e661177984fad4626b500cdaabef56140d5d827c4ae3618f2c2c81f06",
+          "id": "B035.4",
+          "pointer": "/tasks/34/subtasks/3"
+        },
+        {
+          "action_sha256": "086e11a39f78505a7aaff9aef958ebe53aa4d4422701a080600a7a21bcc61757",
+          "id": "B035.5",
+          "pointer": "/tasks/34/subtasks/4"
+        }
+      ],
+      "title": "RF-DETR genuine licensed checkpoint and candidate port"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "component record",
+      "examples": [
+        "test_native_dev60::ComparatorTests::test_receipt_identity_and_source_bindings"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B036",
+      "independent_acceptance": false,
+      "math": [
+        "M08"
+      ],
+      "observation": "An MMDetection overlap function has a dated component record.",
+      "original_dependencies": [
+        "B002",
+        "B003",
+        "B008"
+      ],
+      "original_exit": "Native DetDataSample/pipeline parity, installed ABI and rights confirmation",
+      "remaining": "Exercise the full detector and mask interface and review ABI and rights.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "35c4bdebf69f1a9cd8b61557b47c00012a66934457536ab9fe9ff18c84baeaf2",
+          "id": "B036.1",
+          "pointer": "/tasks/35/subtasks/0"
+        },
+        {
+          "action_sha256": "0c735bb25e7bffda60831b3a98a0ab7b27c800982fffe905505bb9eb81650929",
+          "id": "B036.2",
+          "pointer": "/tasks/35/subtasks/1"
+        },
+        {
+          "action_sha256": "42cbc46d5e1a376b00efd70cabb257b5ac67cfc7db6b933c315d6a38bfac5cbc",
+          "id": "B036.3",
+          "pointer": "/tasks/35/subtasks/2"
+        },
+        {
+          "action_sha256": "beb768e3b344580dc50c7606ac75ab045139871e48129e89d61062036b8bb924",
+          "id": "B036.4",
+          "pointer": "/tasks/35/subtasks/3"
+        },
+        {
+          "action_sha256": "2f447ec684a836cbe1f9575010a493b53132735eca9af352b7568e8710eb0e47",
+          "id": "B036.5",
+          "pointer": "/tasks/35/subtasks/4"
+        }
+      ],
+      "title": "MMDetection independent detector/mask worker"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "component record",
+      "examples": [
+        "test_native_dev60::ComparatorTests::test_receipt_identity_and_source_bindings"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B037",
+      "independent_acceptance": false,
+      "math": [
+        "M08"
+      ],
+      "observation": "A FastReID ranking record is checked.",
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "Crop/BGR-RGB/embedding native parity, dependent evidence no identity certainty",
+      "remaining": "Validate licensed image crops, color conversion, embeddings and shared evidence.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "80d29139990e6b3b9dd5e580392ec6bb05c6498a432f7ef5c1b710882f6a2e1e",
+          "id": "B037.1",
+          "pointer": "/tasks/36/subtasks/0"
+        },
+        {
+          "action_sha256": "a195bc0ff01ce280c085951809ce17a91fd250e06c91a03d2c772db4159ffe89",
+          "id": "B037.2",
+          "pointer": "/tasks/36/subtasks/1"
+        },
+        {
+          "action_sha256": "2072804df3a4408a347e863feeba72ade19d0bbed804e074aca89984576b0cd0",
+          "id": "B037.3",
+          "pointer": "/tasks/36/subtasks/2"
+        },
+        {
+          "action_sha256": "107e23ad631d82d3a31339f674649b985895982c71736d18dc27f9256568d17d",
+          "id": "B037.4",
+          "pointer": "/tasks/36/subtasks/3"
+        },
+        {
+          "action_sha256": "dea846d601116871857a93eadfe50091327b3de36dcaedbb92c78e8f5ded52c2",
+          "id": "B037.5",
+          "pointer": "/tasks/36/subtasks/4"
+        }
+      ],
+      "title": "FastReID crop/appearance evidence worker"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "component record",
+      "examples": [
+        "test_native_dev60::ComparatorTests::test_receipt_identity_and_source_bindings"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B038",
+      "independent_acceptance": false,
+      "math": [
+        "M08"
+      ],
+      "observation": "A MMPose keypoint transform has a historical record.",
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "Empty boxes remain empty, skeleton/visibility/covariance and native parity",
+      "remaining": "Check skeleton, empty inputs, visibility and covariance in the native worker.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "9e4ebb00b11f2a598a8a9faba64de2c6b1ee389f1526867f5aba39eabe4a4a01",
+          "id": "B038.1",
+          "pointer": "/tasks/37/subtasks/0"
+        },
+        {
+          "action_sha256": "507ffc009331956cbd4f18f375dc7147fa89d4ba35b043d5527cab0a1f92d381",
+          "id": "B038.2",
+          "pointer": "/tasks/37/subtasks/1"
+        },
+        {
+          "action_sha256": "54110c53bd5b5058601bcb4217a52ed662b533ba931ec099ffb69ceec2b8444d",
+          "id": "B038.3",
+          "pointer": "/tasks/37/subtasks/2"
+        },
+        {
+          "action_sha256": "bf386fb865b9d05d649a14db16457ee4f77a570316049f27340a882f595c806c",
+          "id": "B038.4",
+          "pointer": "/tasks/37/subtasks/3"
+        },
+        {
+          "action_sha256": "ae0c33f72e31323769216765ac1d50a176b70b5dc79394019f88a393a0e39a19",
+          "id": "B038.5",
+          "pointer": "/tasks/37/subtasks/4"
+        }
+      ],
+      "title": "MMPose dependent keypoint worker"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_r04_video_pipeline::test_time_semantics_are_nominal_not_calibrated",
+        "test_r03_scene_pipeline::test_native_coordinate_conversion"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B039",
+      "independent_acceptance": false,
+      "math": [
+        "M08"
+      ],
+      "observation": "Tests distinguish nominal frame time from calibrated timing.",
+      "original_dependencies": [
+        "B004",
+        "B035"
+      ],
+      "original_exit": "Image/world coordinate transforms, camera motion shared nuisance, propagation/refusals",
+      "remaining": "Calibrate cameras and clocks jointly and propagate their uncertainty.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "55b30a3854b43d84d0faafc10352dfe545474b98a61750f5a1f1ffdb405f9e14",
+          "id": "B039.1",
+          "pointer": "/tasks/38/subtasks/0"
+        },
+        {
+          "action_sha256": "0a2b9e93373780f838146cdaec1a3b35c67e428f494e6568355bc0a959275cff",
+          "id": "B039.2",
+          "pointer": "/tasks/38/subtasks/1"
+        },
+        {
+          "action_sha256": "a6ea6f8066e500d2cd04949a04a2c68495b117070052b4bee28e1e16465e600f",
+          "id": "B039.3",
+          "pointer": "/tasks/38/subtasks/2"
+        },
+        {
+          "action_sha256": "7608faffa043845cd7b6095f8eb386362dfb55a57749c4f3e25f829d371e0850",
+          "id": "B039.4",
+          "pointer": "/tasks/38/subtasks/3"
+        },
+        {
+          "action_sha256": "85b431d888863db417996a6a8f2beb18cc96a4f3e211299b3c683c7778e1b0dc",
+          "id": "B039.5",
+          "pointer": "/tasks/38/subtasks/4"
+        }
+      ],
+      "title": "Camera geometry and uncertainty calibration port"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_u08c_bytetrack::test_admission_requires_worker_environment",
+        "test_u08c_bytetrack::test_opportunity_and_duplicate_refusal",
+        "@native"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B040",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Restricted ByteTrack checks exercise native comparisons and frame progression.",
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "Native score/low-confidence update, no mutation, every-frame clock and reset",
+      "remaining": "Verify restart, score handling and unchanged inputs independently.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "a34f1e9966cf385c5f88a9d5d43fd16890c9df2bb784782986b1fde4721b4dfc",
+          "id": "B040.1",
+          "pointer": "/tasks/39/subtasks/0"
+        },
+        {
+          "action_sha256": "f6939750c698454ff0aa6a50cede07ec283f531f3213a28beeaf8a23b92ea72f",
+          "id": "B040.2",
+          "pointer": "/tasks/39/subtasks/1"
+        },
+        {
+          "action_sha256": "d5c7f530f350130a332e85195efed3bafa87498d44c460aa4cef7d503d6f3e68",
+          "id": "B040.3",
+          "pointer": "/tasks/39/subtasks/2"
+        },
+        {
+          "action_sha256": "8a3604025adf0ed1ede14950fce54fb4eb5320e2db26222e4203cb03d77306fc",
+          "id": "B040.4",
+          "pointer": "/tasks/39/subtasks/3"
+        },
+        {
+          "action_sha256": "fbadbeb19ba97eedc956a5e0aa85ef6bb75429ec7b33314687991210ebf32fa8",
+          "id": "B040.5",
+          "pointer": "/tasks/39/subtasks/4"
+        }
+      ],
+      "title": "ByteTrack comparator with immutable detections"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "component record",
+      "examples": [
+        "test_native_dev60::ComparatorTests::test_receipt_identity_and_source_bindings"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B041",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "A BoT-SORT Kalman function has a component record.",
+      "original_dependencies": [
+        "B035",
+        "B037",
+        "B008"
+      ],
+      "original_exit": "Source-license and native GMC/ReID parity, real cost and source isolation",
+      "remaining": "Review native motion compensation, appearance, costs, isolation and rights.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "78b741ce89beef036a8486b77a7bc52a50dcc26c0c71febae55bdf2d8270cd6c",
+          "id": "B041.1",
+          "pointer": "/tasks/40/subtasks/0"
+        },
+        {
+          "action_sha256": "9e454145bf14f3ef8adddfec95024c4f3adccbf359151b179975498250b79451",
+          "id": "B041.2",
+          "pointer": "/tasks/40/subtasks/1"
+        },
+        {
+          "action_sha256": "b3e5bb1d62e961493f9c682826fa1698690e221fad5ce0cc8818616ce84d9887",
+          "id": "B041.3",
+          "pointer": "/tasks/40/subtasks/2"
+        },
+        {
+          "action_sha256": "82d4be5be6083f9df67a07f5aebe5b0be117dda929264d5d6c72ae8abc040d64",
+          "id": "B041.4",
+          "pointer": "/tasks/40/subtasks/3"
+        },
+        {
+          "action_sha256": "8450ad2f507b0698ed021a3cf583b9d4374ed676ba790fcf62f99486a914fd14",
+          "id": "B041.5",
+          "pointer": "/tasks/40/subtasks/4"
+        }
+      ],
+      "title": "BoT-SORT comparator with GMC and optional ReID"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "component record",
+      "examples": [
+        "test_native_dev60::ComparatorTests::test_receipt_identity_and_source_bindings",
+        "test_native_dev60::ComparatorTests::test_typed_empty_only"
+      ],
+      "gates": [
+        "E2"
+      ],
+      "id": "B042",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Checks cover an OC-SORT record and typed empty input.",
+      "original_dependencies": [
+        "B035",
+        "B008"
+      ],
+      "original_exit": "np.empty frame updates, immutable boxes and reset/native parity",
+      "remaining": "Verify resets, unchanged input and continuity across every frame.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "4d07382fd6579fb519af32d7b21f75a3197d57797a9888fa48cb2c09cb6bb742",
+          "id": "B042.1",
+          "pointer": "/tasks/41/subtasks/0"
+        },
+        {
+          "action_sha256": "7915bf9877d2bc705efedcbe01c8d9879fde694277ff37804024cd10ed95e863",
+          "id": "B042.2",
+          "pointer": "/tasks/41/subtasks/1"
+        },
+        {
+          "action_sha256": "568bbfa609f55ae56e858900a847142613167084c30e5eb41730291001220ec5",
+          "id": "B042.3",
+          "pointer": "/tasks/41/subtasks/2"
+        },
+        {
+          "action_sha256": "bb0bd69418916802bd47e4fb08ba6d0bdade8d8a2d329b087fa16d3e9d9b4a69",
+          "id": "B042.4",
+          "pointer": "/tasks/41/subtasks/3"
+        },
+        {
+          "action_sha256": "86d89951847792a7b2d37bfa8907f542463d8e19909c71540fdeddbb6887e0f3",
+          "id": "B042.5",
+          "pointer": "/tasks/41/subtasks/4"
+        }
+      ],
+      "title": "OC-SORT comparator with correct empty-frame semantics"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "component record",
+      "examples": [
+        "test_native_dev60::ComparatorTests::test_receipt_identity_and_source_bindings",
+        "test_u08_native_evaluation::test_bundle_role_separation_and_metadata"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B043",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "A synthetic TrackEval record accompanies evaluation role checks.",
+      "original_dependencies": [
+        "B040",
+        "B041",
+        "B042"
+      ],
+      "original_exit": "Native HOTA/IDF1/CLEAR parity, exact scene/ignore/GT access controls",
+      "remaining": "Repeat metrics in a clean native environment with isolated labels.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "def7623e1f532c81eb8dbcb7009b169503cd69f7481fecd04a9b38d4636eb2aa",
+          "id": "B043.1",
+          "pointer": "/tasks/42/subtasks/0"
+        },
+        {
+          "action_sha256": "a712f2b03500a4da86fc3b725c53074189b3dd9d4044d6a772864917e680d0ce",
+          "id": "B043.2",
+          "pointer": "/tasks/42/subtasks/1"
+        },
+        {
+          "action_sha256": "5d6872f0c5d24e910e8a86d7646c61a55ae2886b38f922a10a315bb1fe18eca0",
+          "id": "B043.3",
+          "pointer": "/tasks/42/subtasks/2"
+        },
+        {
+          "action_sha256": "cc5f21ca63316ee966bdc4de07045c9065a742e2889adf9d9cc8ab8a6e6726ed",
+          "id": "B043.4",
+          "pointer": "/tasks/42/subtasks/3"
+        },
+        {
+          "action_sha256": "2ef09926d83503e60cc54ec616b578b736d81bc326831f093e51e41cd4ff6644",
+          "id": "B043.5",
+          "pointer": "/tasks/42/subtasks/4"
+        }
+      ],
+      "title": "Hermetic TrackEval standard tracking metric runner"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "no matching execution",
+      "examples": [],
+      "gates": [
+        "E0"
+      ],
+      "id": "B044",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "No qualifying JRDB scene intake was found.",
+      "original_dependencies": [
+        "B002"
+      ],
+      "original_exit": "Approved raw-scene access, no answer-bearing group crops, split partition",
+      "remaining": "Obtain authorized raw scenes, segregated annotations and a reviewed split.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "9849dc5753ffa264dc65b4336d808727873795379ff506b113a98aa543b36b3c",
+          "id": "B044.1",
+          "pointer": "/tasks/43/subtasks/0"
+        },
+        {
+          "action_sha256": "9ad4560f784eb9382c44a0914e508be741c5ed2f2669b534cea26d017b5cfd75",
+          "id": "B044.2",
+          "pointer": "/tasks/43/subtasks/1"
+        },
+        {
+          "action_sha256": "8725e91bae43099346c347ca3b735760db718243f0b9e2be6350695ce1410cb4",
+          "id": "B044.3",
+          "pointer": "/tasks/43/subtasks/2"
+        },
+        {
+          "action_sha256": "865062465cbd2d5c2c27fa388f14a87544bdff52bfb2fc13a4c54033ef4b7530",
+          "id": "B044.4",
+          "pointer": "/tasks/43/subtasks/3"
+        },
+        {
+          "action_sha256": "ef4fd5e9d64a750a0b094a8858b438100bbb7e6e18da04e368963fa191b6538a",
+          "id": "B044.5",
+          "pointer": "/tasks/43/subtasks/4"
+        }
+      ],
+      "title": "Acquire authorized raw JRDB scenes and separate labels"
+    },
+    {
+      "additional_dependencies": [
+        "B039"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "no matching execution",
+      "examples": [],
+      "gates": [
+        "E7"
+      ],
+      "id": "B045",
+      "independent_acceptance": false,
+      "math": [
+        "M05",
+        "M14"
+      ],
+      "observation": "No matching independent JRDB group evaluation was found.",
+      "original_dependencies": [
+        "B044",
+        "B018"
+      ],
+      "original_exit": "Identity-free input, independent group labels, unbiased partition/lineage metrics",
+      "remaining": "After B044, evaluate partitions and lineage against protected group labels.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "4da146df7345a01caae0f77bdd9160e2ac96d9f6e9ad7801fae6f078f8140d26",
+          "id": "B045.1",
+          "pointer": "/tasks/44/subtasks/0"
+        },
+        {
+          "action_sha256": "233a17a673aaa361fe1d36ed963b3cb4463f3b7bc587869e40e06d228aec80a9",
+          "id": "B045.2",
+          "pointer": "/tasks/44/subtasks/1"
+        },
+        {
+          "action_sha256": "063412625c4d366f69eb9590a772ddf430ab697ba5db13250a31b2db299f7f97",
+          "id": "B045.3",
+          "pointer": "/tasks/44/subtasks/2"
+        },
+        {
+          "action_sha256": "c1c666ae98f55d38470a1a19bf44a69e132d9dacc61de5c15f1e8d01f4087090",
+          "id": "B045.4",
+          "pointer": "/tasks/44/subtasks/3"
+        },
+        {
+          "action_sha256": "d4e875ad18b4524de600f9ed4ed0c89a7803f05f32f7fb37438410c61a032aa2",
+          "id": "B045.5",
+          "pointer": "/tasks/44/subtasks/4"
+        }
+      ],
+      "title": "Implement raw-scene JRDB group-discovery evaluation"
+    },
+    {
+      "additional_dependencies": [
+        "F001"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_r01_mot_intake_bridge::test_empty_file_is_four_empty_opportunities",
+        "test_r04_video_pipeline::test_source_frame_bytes_required",
+        "@native"
+      ],
+      "gates": [
+        "E0"
+      ],
+      "id": "B046",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "MOT examples check empty opportunities and source frames.",
+      "original_dependencies": [
+        "B002"
+      ],
+      "original_exit": "MOT17/NOAA/USGS/NYC/pageviews/GDELT roles, rights and no fictitious aligned event",
+      "remaining": "Admit and align every additional dataset under its own rights and roles.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "382dcf3ab2554df6c40c019864bc90ab9c57e6d952b2a28e8d903691d44e011f",
+          "id": "B046.1",
+          "pointer": "/tasks/45/subtasks/0"
+        },
+        {
+          "action_sha256": "7dff75de7af19250cd7bc37bbc4465de101be36bdebc4c0f79c097e71f145836",
+          "id": "B046.2",
+          "pointer": "/tasks/45/subtasks/1"
+        },
+        {
+          "action_sha256": "e9a99bee699466e9e74cc5e641706e51928cc029ecc297b7414fce1e359e29b3",
+          "id": "B046.3",
+          "pointer": "/tasks/45/subtasks/2"
+        },
+        {
+          "action_sha256": "794de2bb3a969055ec01fe75fc0f11407629e721f085ffbd04c9d2122264c2c0",
+          "id": "B046.4",
+          "pointer": "/tasks/45/subtasks/3"
+        },
+        {
+          "action_sha256": "da066fbd4bb13070f478cb048ceec920d328543eed77e07f7c32200744b61d92",
+          "id": "B046.5",
+          "pointer": "/tasks/45/subtasks/4"
+        }
+      ],
+      "title": "Admit other actual domain sources and alignment protocols"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_p1_c4_grant_ledger::test_no_second_active_grant_for_same_job",
+        "test_p1_c4_grant_ledger::test_profile_substitution_denied"
+      ],
+      "gates": [
+        "E6"
+      ],
+      "id": "B047",
+      "independent_acceptance": false,
+      "math": [
+        "M13"
+      ],
+      "observation": "A second active grant and substituted profile are refused.",
+      "original_dependencies": [
+        "B008",
+        "B005"
+      ],
+      "original_exit": "Immutable proposal/grant/result schemas and resource-vs-scientific authority",
+      "remaining": "Test cross-host grants and keep scientific decisions separate.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "2b333ca3c9ed0b451f792c1e44da073afa93f6eae8d30f6c72504c5a1f4536f0",
+          "id": "B047.1",
+          "pointer": "/tasks/46/subtasks/0"
+        },
+        {
+          "action_sha256": "d5dea42feb39e4f551adc136376614748d3b5b5b7be4d53d71871f4897628d73",
+          "id": "B047.2",
+          "pointer": "/tasks/46/subtasks/1"
+        },
+        {
+          "action_sha256": "cff9d4355cde495e210db8ce692fd454e8292efde6e96cd1bfc5f465ddedf604",
+          "id": "B047.3",
+          "pointer": "/tasks/46/subtasks/2"
+        },
+        {
+          "action_sha256": "dcb739743fb3a82e125c80b867ff9257ac8b8e03f9cda7768ca8245ae1fec631",
+          "id": "B047.4",
+          "pointer": "/tasks/46/subtasks/3"
+        },
+        {
+          "action_sha256": "0f0c955403eb36f4390af50bc818ea9bacab024c82937dda1affa21780c62b27",
+          "id": "B047.5",
+          "pointer": "/tasks/46/subtasks/4"
+        }
+      ],
+      "title": "Generalize FFBBP-native Allfather-inspired work grants"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_p1_c4b_cgroup_contract::test_kernel_stats_from_simulated_files",
+        "test_p1_c4b_cgroup_contract::test_missing_counter_refused",
+        "@linux"
+      ],
+      "gates": [
+        "E6"
+      ],
+      "id": "B048",
+      "independent_acceptance": false,
+      "math": [
+        "M13"
+      ],
+      "observation": "Checks include simulated counters and refusal without a delegated host.",
+      "original_dependencies": [
+        "B047"
+      ],
+      "original_exit": "CPU/GPU/memory/deadlines, controller overhead, measured/fallback sources, concurrency caps",
+      "remaining": "Measure CPU, GPU, memory, deadlines and concurrency under actual delegation.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "e9fe275a8c4dd6c7aeca00a6e14181c81f9d51a1d8c44a7c37d2c258c6e644fe",
+          "id": "B048.1",
+          "pointer": "/tasks/47/subtasks/0"
+        },
+        {
+          "action_sha256": "d105093f602cbcd11efff97feaf030d755e3326dd52ea26fea4b886a9957158d",
+          "id": "B048.2",
+          "pointer": "/tasks/47/subtasks/1"
+        },
+        {
+          "action_sha256": "8cef041d2d275918db6971b9e6cb72acf76cd9b9e3ead564d9440dd554a2cc69",
+          "id": "B048.3",
+          "pointer": "/tasks/47/subtasks/2"
+        },
+        {
+          "action_sha256": "971d074045d3ccc9f3f0a4ea48632084474472cab9a3f6b898dc38d437b12083",
+          "id": "B048.4",
+          "pointer": "/tasks/47/subtasks/3"
+        },
+        {
+          "action_sha256": "d8d7f5638300914737ee8064fa68bf1d552810d27f0c53ec6e7adda85f78b69e",
+          "id": "B048.5",
+          "pointer": "/tasks/47/subtasks/4"
+        }
+      ],
+      "title": "Add full host/profile/resource budget and measurement"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_p1_c4_supervisor::test_actual_concurrent_cancel_kills_worker",
+        "test_p1_c4_supervisor::test_actual_timeout_kills_process_and_retries",
+        "@linux"
+      ],
+      "gates": [
+        "E6"
+      ],
+      "id": "B049",
+      "independent_acceptance": false,
+      "math": [
+        "M13"
+      ],
+      "observation": "Tests cover process cancellation, timeout, isolation and retry.",
+      "original_dependencies": [
+        "B047",
+        "B048"
+      ],
+      "original_exit": "Process isolation, source lock, hard stop/kill, no over-budget work",
+      "remaining": "Check identities and resource enforcement under independent supervision.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "ce2b02acd43cb69297441a4e55b63b1833d3d61e56fa0cb7a5e84b740518bca2",
+          "id": "B049.1",
+          "pointer": "/tasks/48/subtasks/0"
+        },
+        {
+          "action_sha256": "edfbb55e2fdc5498b527bd86db2caeb54bd36f6140c2ff36aef9434a027a0451",
+          "id": "B049.2",
+          "pointer": "/tasks/48/subtasks/1"
+        },
+        {
+          "action_sha256": "f3d746ff8ae75c18d22ab832857370ae5d8e8ccb4840fbc4b71ad053e5d49ca4",
+          "id": "B049.3",
+          "pointer": "/tasks/48/subtasks/2"
+        },
+        {
+          "action_sha256": "c6f6ed7493d854dc1d6a8fba275c9ab6ed1e09d4ef8545eebf8133dfbeea77cc",
+          "id": "B049.4",
+          "pointer": "/tasks/48/subtasks/3"
+        },
+        {
+          "action_sha256": "0717e46f601ded53cbcf4f2556b17732c802a3d1aeaefafc159cb95a940bab78",
+          "id": "B049.5",
+          "pointer": "/tasks/48/subtasks/4"
+        }
+      ],
+      "title": "Implement isolated concurrent worker lifecycle and cancellation"
+    },
+    {
+      "additional_dependencies": [
+        "F002"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_contention::ContentionTests::test_equal_writers_commit_once",
+        "test_posterior::Posterior::test_historical_replay_requires_two_pins_and_real_receipt",
+        "@journals"
+      ],
+      "gates": [
+        "E6"
+      ],
+      "id": "B050",
+      "independent_acceptance": false,
+      "math": [
+        "M11",
+        "M13"
+      ],
+      "observation": "Competing writers converge on one commit and replay requires two pins.",
+      "original_dependencies": [
+        "B007",
+        "B048",
+        "B049"
+      ],
+      "original_exit": "After fault/restart same factor and posterior state; tampering and stale output denied",
+      "remaining": "Reproduce multi-worker recovery and complete posterior identity for all owners.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "2ca8be861fe5d8fb3cc584e6f6f67e1ecfb61b2c3367255a44cdfe77c5c5f5ac",
+          "id": "B050.1",
+          "pointer": "/tasks/49/subtasks/0"
+        },
+        {
+          "action_sha256": "3eeee958926452fc6e1f68362f94ab427ef02b527f2557df8708ff5237c8baea",
+          "id": "B050.2",
+          "pointer": "/tasks/49/subtasks/1"
+        },
+        {
+          "action_sha256": "eb2b35030d26a7341a1c596ac82f5375acf7963879bef69a3613a81b416c69e0",
+          "id": "B050.3",
+          "pointer": "/tasks/49/subtasks/2"
+        },
+        {
+          "action_sha256": "af52c57fa514c2d1dc44e349654ce792d4089f2f884b9102a423f370f9a55f93",
+          "id": "B050.4",
+          "pointer": "/tasks/49/subtasks/3"
+        },
+        {
+          "action_sha256": "27c683df42845d95d9512a9009b352f83403645bb89053d7cc63cb30eff3bfb6",
+          "id": "B050.5",
+          "pointer": "/tasks/49/subtasks/4"
+        }
+      ],
+      "title": "Implement durable independent orchestration and posterior replay"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_selection::SamplerPolicy::test_budget_changes_route",
+        "test_selection::SamplerPolicy::test_unmatched_domains_and_reused_calibration_inputs"
+      ],
+      "gates": [
+        "E6"
+      ],
+      "id": "B051",
+      "independent_acceptance": false,
+      "math": [
+        "M13"
+      ],
+      "observation": "Changing budget changes a synthetic route. Unknown domains have a refusal check.",
+      "original_dependencies": [
+        "B048",
+        "B050",
+        "B027"
+      ],
+      "original_exit": "Matched-resource shadow/adaptive comparisons, calibrated OOD refusal",
+      "remaining": "Measure utility and rejection behavior under matched resources by domain.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "aa0ec1c2bda022ab0cb9c8d398cec31db9d5d3200690ba588869da7f8ac4a69a",
+          "id": "B051.1",
+          "pointer": "/tasks/50/subtasks/0"
+        },
+        {
+          "action_sha256": "e2af2e377e0046eb3337584e69f5b149c0bac6434b3de26a1a5ee9cc17fb5623",
+          "id": "B051.2",
+          "pointer": "/tasks/50/subtasks/1"
+        },
+        {
+          "action_sha256": "ab16f1d61f67e48a2370fd95434e2682f1201b4476f4f5298e082e37f6c800e1",
+          "id": "B051.3",
+          "pointer": "/tasks/50/subtasks/2"
+        },
+        {
+          "action_sha256": "f973e7bbd44c0b3b7abe32e405afa7d0aaa6310e6021e500978801c4903f2065",
+          "id": "B051.4",
+          "pointer": "/tasks/50/subtasks/3"
+        },
+        {
+          "action_sha256": "35b55c7c9a9da9a0cafafc6c5c023903d1bc57a24ce9feb28c00ef09163f956d",
+          "id": "B051.5",
+          "pointer": "/tasks/50/subtasks/4"
+        }
+      ],
+      "title": "Qualify domain-specific value-of-computation routing"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_n27_mechanism_study::test_inference_process_rejects_truth_payload",
+        "test_studies::StudyTests::test_repeated_or_exposed_clusters_and_role_conflicts"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B052",
+      "independent_acceptance": false,
+      "math": [
+        "M09",
+        "M14"
+      ],
+      "observation": "Fixtures reject truth payloads and reused evaluation clusters.",
+      "original_dependencies": [
+        "B010",
+        "B018",
+        "B030"
+      ],
+      "original_exit": "New model structures, oracle separated, nuisance/interaction alternatives, preregistration",
+      "remaining": "Freeze unseen alternatives and blinded seeds under independent control.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "e2815da5b17bb08d7284fdf8403ba1dc278edc08dc34d4d8122c29a62537208f",
+          "id": "B052.1",
+          "pointer": "/tasks/51/subtasks/0"
+        },
+        {
+          "action_sha256": "15a80d64eca6565bfa4c1d0ca951f33e071f6ac44c9a9b088bdd89a826cacbcf",
+          "id": "B052.2",
+          "pointer": "/tasks/51/subtasks/1"
+        },
+        {
+          "action_sha256": "5ef01ef2f5b28d7fdc3d8235c7e613b254f1c0b08b0781bd46a3f98dc435932e",
+          "id": "B052.3",
+          "pointer": "/tasks/51/subtasks/2"
+        },
+        {
+          "action_sha256": "36a27c344bb250ec151edd9ed0d612992a2d308b5767522ffb2eca54c68910a6",
+          "id": "B052.4",
+          "pointer": "/tasks/51/subtasks/3"
+        },
+        {
+          "action_sha256": "bf56b6fdb0128063a0afbd2ecbbc59fd333f7b726446c43c2cf50cfe85deca89",
+          "id": "B052.5",
+          "pointer": "/tasks/51/subtasks/4"
+        }
+      ],
+      "title": "Develop independent, blinded synthetic generators and nulls"
+    },
+    {
+      "additional_dependencies": [
+        "F006",
+        "B012",
+        "B015",
+        "B039"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_studies::StudyTests::test_all_profiles",
+        "test_studies::StudyTests::test_missing_arms_strata_and_bindings"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B053",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Tracking study checks reject missing comparison arms.",
+      "original_dependencies": [
+        "B043",
+        "B046",
+        "B034"
+      ],
+      "original_exit": "MOT17 tracking/uncertainty and matched compute with frozen scene partitions",
+      "remaining": "Run a matched tracking trial on an authorized untouched partition.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "582852d73b8ef3c1824bf7ea9c38ab53b140642ef39a727687765745092ddc87",
+          "id": "B053.1",
+          "pointer": "/tasks/52/subtasks/0"
+        },
+        {
+          "action_sha256": "d251ebc5eb99084af3bd67303b5b9dd22157259abdb064b86b7d03fbf02a7bd9",
+          "id": "B053.2",
+          "pointer": "/tasks/52/subtasks/1"
+        },
+        {
+          "action_sha256": "34fed1dc7733acefd0806e901e351528d6fe1e9d1c362b193d04368130168cb2",
+          "id": "B053.3",
+          "pointer": "/tasks/52/subtasks/2"
+        },
+        {
+          "action_sha256": "765c9270331a7b23bf6d3e4c62921488a5dfab62b793ab6e528190f642dc4a5b",
+          "id": "B053.4",
+          "pointer": "/tasks/52/subtasks/3"
+        },
+        {
+          "action_sha256": "c6a598bce9a9294ba9d795947604d4cea58cc4acad235d6da008c3e1aa9c9628",
+          "id": "B053.5",
+          "pointer": "/tasks/52/subtasks/4"
+        }
+      ],
+      "title": "Run fully independent tracking science campaign"
+    },
+    {
+      "additional_dependencies": [
+        "B017",
+        "B019",
+        "B020",
+        "B029"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_studies::StudyTests::test_all_profiles",
+        "test_studies::StudyTests::test_missing_duplicate_or_reused_receipts"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B054",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Group study controls detect missing and reused records.",
+      "original_dependencies": [
+        "B045",
+        "B052",
+        "B034"
+      ],
+      "original_exit": "Pair/partition/lineage calibration, null controls and raw-scene integrity",
+      "remaining": "Collect independent split, merge and lineage outcomes.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "8dcd2335a35d799fd4cb540daf3fee5896ec5b96b31e56983bc9a07c1c2a8fb5",
+          "id": "B054.1",
+          "pointer": "/tasks/53/subtasks/0"
+        },
+        {
+          "action_sha256": "ddea2e4979f804978666c0af19f5dddf238c4de47b279c97211b4a7be1e3c022",
+          "id": "B054.2",
+          "pointer": "/tasks/53/subtasks/1"
+        },
+        {
+          "action_sha256": "c388a962fb3ea700b9b3bb42d9f12f16b7c8d0e1a3114f46a748ba266a737120",
+          "id": "B054.3",
+          "pointer": "/tasks/53/subtasks/2"
+        },
+        {
+          "action_sha256": "2c8960b6b76eea0766b0d773f0c8e25938be6bc25009656f594e14a1de82bf83",
+          "id": "B054.4",
+          "pointer": "/tasks/53/subtasks/3"
+        },
+        {
+          "action_sha256": "1373574ce1e4b376707ef9766923b00aa230a401628e48f28868c8583ca7b00e",
+          "id": "B054.5",
+          "pointer": "/tasks/53/subtasks/4"
+        }
+      ],
+      "title": "Run independent group and split/merge campaign"
+    },
+    {
+      "additional_dependencies": [
+        "B013",
+        "B028"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_studies::StudyTests::test_all_profiles",
+        "test_science::FiniteScience::test_power_bound_handles_zero_support_and_partial_atom"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B055",
+      "independent_acceptance": false,
+      "math": [
+        "M09",
+        "M14"
+      ],
+      "observation": "A synthetic design exercises a finite power calculation.",
+      "original_dependencies": [
+        "B031",
+        "B034",
+        "B052"
+      ],
+      "original_exit": "Untouched shared-field/null/equivalent worlds, predictive scores/power/abstention",
+      "remaining": "Measure power and abstention on prospectively frozen families.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "d3feb16da3ea0b3948075b562b74e7c853b14e0dcf75f4cab547f37703075102",
+          "id": "B055.1",
+          "pointer": "/tasks/54/subtasks/0"
+        },
+        {
+          "action_sha256": "05ba52dbdba66669af93eb55e21c2187b156fd14ec07e8f79d2f364b94818e35",
+          "id": "B055.2",
+          "pointer": "/tasks/54/subtasks/1"
+        },
+        {
+          "action_sha256": "f723f060ac400a796babf8285b4150428987331c3581860e00d1dd2130b231e2",
+          "id": "B055.3",
+          "pointer": "/tasks/54/subtasks/2"
+        },
+        {
+          "action_sha256": "9bd6ef3dcf9c777b86f866c068086b3b80b6f5434fec2d640b11f824d94e9816",
+          "id": "B055.4",
+          "pointer": "/tasks/54/subtasks/3"
+        },
+        {
+          "action_sha256": "7fb79d47592d9fe6b3731a46bd5586b1e73ee4f7e29751297d277ec3670f8706",
+          "id": "B055.5",
+          "pointer": "/tasks/54/subtasks/4"
+        }
+      ],
+      "title": "Run prospective mechanism-discrimination study"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_studies::StudyTests::test_all_profiles",
+        "test_studies::OpportunityTests::test_schedule_gap"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B056",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Separate count and operator plans include acquisition checks.",
+      "original_dependencies": [
+        "B021",
+        "B023",
+        "B046",
+        "B034"
+      ],
+      "original_exit": "Real exposure/operator calibration and independent test worlds/data",
+      "remaining": "Evaluate both applications with independent exposure and operator calibration.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "73842ecbe79e466b3afc3aa8cc31ca80fd257385b5d81b70215ba1e62e18c725",
+          "id": "B056.1",
+          "pointer": "/tasks/55/subtasks/0"
+        },
+        {
+          "action_sha256": "7983fab8de7e289bc638eba6259c013488f8a2c8e49a371278426261c1777995",
+          "id": "B056.2",
+          "pointer": "/tasks/55/subtasks/1"
+        },
+        {
+          "action_sha256": "cae39521fd4304d307b8ff53fa3cbbf36d226994024566efe8bf3b5665b14b9b",
+          "id": "B056.3",
+          "pointer": "/tasks/55/subtasks/2"
+        },
+        {
+          "action_sha256": "bb4313d7a908df237800d00e92c6f71bce21d04c8b8b18a39abef1f8eef05398",
+          "id": "B056.4",
+          "pointer": "/tasks/55/subtasks/3"
+        },
+        {
+          "action_sha256": "f59ee9e95f6ec139cfd77cfce41180bf35f7d97b15cfc9c27e9d9344931ce11f",
+          "id": "B056.5",
+          "pointer": "/tasks/55/subtasks/4"
+        }
+      ],
+      "title": "Run independent count/observation-operator studies"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_science::ClusterProtocol::test_calibrated_control_replays",
+        "test_studies::StudyTests::test_zero_failure_planning"
+      ],
+      "gates": [
+        "E7"
+      ],
+      "id": "B057",
+      "independent_acceptance": false,
+      "math": [
+        "M10",
+        "M14"
+      ],
+      "observation": "Synthetic controls replay calibration and zero-failure planning.",
+      "original_dependencies": [
+        "B053",
+        "B054",
+        "B055",
+        "B056"
+      ],
+      "original_exit": "Simulation-based calibration, coverage/sensitivity/false alarm with justified design",
+      "remaining": "Test coverage, false alarms and power on independent clusters.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "3728d5c5a6a17147ea9cf789a01041c7f6eedac0e3c36748dadcd15b19802e75",
+          "id": "B057.1",
+          "pointer": "/tasks/56/subtasks/0"
+        },
+        {
+          "action_sha256": "10c8877ceeda669a113a05b46e5991b03e7e17eaac0deef203ca5ec0f5389869",
+          "id": "B057.2",
+          "pointer": "/tasks/56/subtasks/1"
+        },
+        {
+          "action_sha256": "f9c3166253ce6f4809ac4b31deb1e22f2dad21eb4f758cde34f71910bfb33d5e",
+          "id": "B057.3",
+          "pointer": "/tasks/56/subtasks/2"
+        },
+        {
+          "action_sha256": "da29d6174f8ca6b69efaa933bf7a7afa762d80d8ee323b5abcad318c3230e052",
+          "id": "B057.4",
+          "pointer": "/tasks/56/subtasks/3"
+        },
+        {
+          "action_sha256": "1a03502702d53c90b2d450abb92223e3dad1b60646b2cfb90bcdbea07e401aaf",
+          "id": "B057.5",
+          "pointer": "/tasks/56/subtasks/4"
+        }
+      ],
+      "title": "Calibrate posterior and scientific error guarantees"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_p1_c4_process_restart::test_real_coordinator_death_orphan_worker_fenced_and_recovered",
+        "test_contention::ContentionTests::test_rollback_and_retry",
+        "test_tails::Overflow::test_failed_sqlite_setup_closes_connection",
+        "@linux"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B058",
+      "independent_acceptance": false,
+      "math": [
+        "M13",
+        "M14"
+      ],
+      "observation": "Local tests exercise coordinator loss, rollback and failed database setup.",
+      "original_dependencies": [
+        "B050",
+        "B051"
+      ],
+      "original_exit": "Crash/disk/network/GPU cancellation, replay, budget, stale factor and uncertainty escalation",
+      "remaining": "Run concurrent fault, resource and out-of-domain campaigns on a delegated host.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "afb860827b003033afe92fa15665b9e2708c96a7b82af4cd90d25d2c300bd082",
+          "id": "B058.1",
+          "pointer": "/tasks/57/subtasks/0"
+        },
+        {
+          "action_sha256": "315700ea3dee1635db52e9408fee81ac1e5eae68f8064b065910678c24e473ae",
+          "id": "B058.2",
+          "pointer": "/tasks/57/subtasks/1"
+        },
+        {
+          "action_sha256": "f617efc48bfee30553da11449669f3d4b6222259a5369680b568e62b047b1efa",
+          "id": "B058.3",
+          "pointer": "/tasks/57/subtasks/2"
+        },
+        {
+          "action_sha256": "71ca0b7b1fdca75a2f8c86f513aad78a2b8bca95ef1025f7685031e26caf7cc6",
+          "id": "B058.4",
+          "pointer": "/tasks/57/subtasks/3"
+        },
+        {
+          "action_sha256": "58504c192101ef016581e82fb54965a2cf9d577afe0f61baea09033faf90edf6",
+          "id": "B058.5",
+          "pointer": "/tasks/57/subtasks/4"
+        }
+      ],
+      "title": "Qualify resource, fault, replay and OOD stress campaign"
+    },
+    {
+      "additional_dependencies": [
+        "F002"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_p1_external_enrollment::test_revoked_custody_and_artifact",
+        "test_p1_external_independent::test_independent_detects_audit_modification"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B059",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Local tests detect modified audit data and revoked records.",
+      "original_dependencies": [
+        "B007",
+        "B008",
+        "B049"
+      ],
+      "original_exit": "Threat model, signed source roles, retention/replay, secrets and supported tenant isolation",
+      "remaining": "Validate independent custody, tenant isolation and rollback detection.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "2e240694406dc7dfe026fc1944058b692c27578efbcdbbb5c8695d237cf2c4d0",
+          "id": "B059.1",
+          "pointer": "/tasks/58/subtasks/0"
+        },
+        {
+          "action_sha256": "6e4a8fb402d5d7ceb65b1076cb0f5a84ce9bd13dc16636de7edc433d8982b6bb",
+          "id": "B059.2",
+          "pointer": "/tasks/58/subtasks/1"
+        },
+        {
+          "action_sha256": "397480c9deaf321e57582022444bf0d76fed8986e92929dec3e7eb651b86003f",
+          "id": "B059.3",
+          "pointer": "/tasks/58/subtasks/2"
+        },
+        {
+          "action_sha256": "bf3a3abda9077da530207f576e7e973c5932e72a47c6641a5120f275651813bb",
+          "id": "B059.4",
+          "pointer": "/tasks/58/subtasks/3"
+        },
+        {
+          "action_sha256": "b54bf8ae94b01d4aec0f739f7eed369b2908156a79918bd2f5c2255e906b33b3",
+          "id": "B059.5",
+          "pointer": "/tasks/58/subtasks/4"
+        }
+      ],
+      "title": "Harden source custody, API access and worker isolation"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_privacy::IntegerMass::test_ratios_normalization_and_expected_loss",
+        "test_privacy::Recall::test_plaintext_comparison_and_leakage"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B060",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Finite tests inspect capped counts and disclosure by a recall shortlist.",
+      "original_dependencies": [
+        "B059"
+      ],
+      "original_exit": "Separate scheme threat/adjacency/accounting and negative leakage evidence",
+      "remaining": "Commission independent review of leakage and optional cryptographic scope.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "666bdb8040a431cff4ca4e12d11a6300d758539cd5f4d274a7f50a601d703c1e",
+          "id": "B060.1",
+          "pointer": "/tasks/59/subtasks/0"
+        },
+        {
+          "action_sha256": "78a1f70454abaa646c715294b3df17dec7936bb01df238bf2d2ca9b05961fc8f",
+          "id": "B060.2",
+          "pointer": "/tasks/59/subtasks/1"
+        },
+        {
+          "action_sha256": "d913c05800cbd723b262f02c2607989804f5f069333b5e48c22a59598ad0fe16",
+          "id": "B060.3",
+          "pointer": "/tasks/59/subtasks/2"
+        },
+        {
+          "action_sha256": "1844e380ccd1c6258a5c585e5bba9f5cb017cfce2002cdc8c31579d983324461",
+          "id": "B060.4",
+          "pointer": "/tasks/59/subtasks/3"
+        },
+        {
+          "action_sha256": "1e0ca96c105e8e054312e01cefa9b371de1b5ee2a73a5e477c0f15ff0c2bf1cb",
+          "id": "B060.5",
+          "pointer": "/tasks/59/subtasks/4"
+        }
+      ],
+      "title": "Audit Paillier, optional CKKS and DP privacy claims independently"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent specialist reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "@build"
+      ],
+      "gates": [
+        "E8"
+      ],
+      "id": "B061",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "The package has build and software inventory checks.",
+      "original_dependencies": [
+        "B002",
+        "B003",
+        "B035",
+        "B036",
+        "B037",
+        "B038"
+      ],
+      "original_exit": "No illegal vendoring, pinned transitive source/model, clean-worker security scan",
+      "remaining": "Review redistribution terms and provenance of every dependency and binary.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "a7ca60f88c32a489ce82022817e89453dd4f2b0fabc6456012458743e547af44",
+          "id": "B061.1",
+          "pointer": "/tasks/60/subtasks/0"
+        },
+        {
+          "action_sha256": "412f40297f38ecaa0aecd279ef993b850b54020847c09ffcb8574813102de856",
+          "id": "B061.2",
+          "pointer": "/tasks/60/subtasks/1"
+        },
+        {
+          "action_sha256": "560438cc576cca3fa83a147ed1303eecedb24d0924df1d4b4f9c83d213f7cab3",
+          "id": "B061.3",
+          "pointer": "/tasks/60/subtasks/2"
+        },
+        {
+          "action_sha256": "794cbd25cf5f5b236e04c3c0f66e4e19d0260de0c30ccb312ca3769aee647128",
+          "id": "B061.4",
+          "pointer": "/tasks/60/subtasks/3"
+        },
+        {
+          "action_sha256": "5f3bc1c7ce406b12e568ea9d378e1d9d746df4b02a0f618e67bd02e4952b4697",
+          "id": "B061.5",
+          "pointer": "/tasks/60/subtasks/4"
+        }
+      ],
+      "title": "Resolve all release rights, binary dependencies and SBOM"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "DEV62",
+      "examples": [],
+      "gates": [
+        "E9"
+      ],
+      "id": "B062",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "DEV61 left the claim review to the publication stage.",
+      "original_dependencies": [
+        "B011",
+        "B018",
+        "B021",
+        "B023",
+        "B027",
+        "B034"
+      ],
+      "original_exit": "Every implemented/specified/scoped claim matches frozen source/evidence",
+      "remaining": "Verify the scope of each manuscript claim against the selected evidence.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "0e252347de438fb204986ac651b8688968bad1460eec6a3de93c5a914dc243d3",
+          "id": "B062.1",
+          "pointer": "/tasks/61/subtasks/0"
+        },
+        {
+          "action_sha256": "7014ec7f70d979b95e61a5659d5f08e563fb34542b8cebec61f787147545dcec",
+          "id": "B062.2",
+          "pointer": "/tasks/61/subtasks/1"
+        },
+        {
+          "action_sha256": "7b4643aee593e9f4ef36db6860af68281018af28951e884f23a7e7d0340f01ab",
+          "id": "B062.3",
+          "pointer": "/tasks/61/subtasks/2"
+        },
+        {
+          "action_sha256": "236005eb85ff6843420e94939c95d87fecec1bf6319fd9cc63a8d0e7eaf19622",
+          "id": "B062.4",
+          "pointer": "/tasks/61/subtasks/3"
+        },
+        {
+          "action_sha256": "e24144b213b651a32140296f58efe71c15d5da0f49d1f2a64caeeeb5e327bbcc",
+          "id": "B062.5",
+          "pointer": "/tasks/61/subtasks/4"
+        }
+      ],
+      "title": "Reconcile paper/abstract/appendices with executable scope"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "DEV62",
+      "examples": [],
+      "gates": [
+        "E9"
+      ],
+      "id": "B063",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "observation": "The finite tests supply material for a mathematical specification.",
+      "original_dependencies": [
+        "B062"
+      ],
+      "original_exit": "All derivations conditional, new finite-group proof and H/G/C/O descriptions with source pins",
+      "remaining": "Review the proofs, algorithms, diagrams and model assumptions together.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "67ef7bd212b35b2c4b2b99ee5d57b6a2940f6c6e00e2564570ee3757151fd1e1",
+          "id": "B063.1",
+          "pointer": "/tasks/62/subtasks/0"
+        },
+        {
+          "action_sha256": "b51f3ec99506a3b16a1891f6871ff7a29f5a9c75fa9e70593ad540778192f475",
+          "id": "B063.2",
+          "pointer": "/tasks/62/subtasks/1"
+        },
+        {
+          "action_sha256": "e4a73329edc33aecacc0085d45fbd72d68809ff05cfb8107b3968ac8920b737f",
+          "id": "B063.3",
+          "pointer": "/tasks/62/subtasks/2"
+        },
+        {
+          "action_sha256": "99a4256dae3fd4512e7c36fa18be9602859b6fb602c10c3757e91027c3199ace",
+          "id": "B063.4",
+          "pointer": "/tasks/62/subtasks/3"
+        },
+        {
+          "action_sha256": "3960f92a497b86728d37a23b029219537903cc02b74ceca66d4580a8e19b0354",
+          "id": "B063.5",
+          "pointer": "/tasks/62/subtasks/4"
+        }
+      ],
+      "title": "Write complete new mathematics, diagrams and algorithms"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "DEV62",
+      "examples": [],
+      "gates": [
+        "E9"
+      ],
+      "id": "B064",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "The engineering runs supply results under several protocols.",
+      "original_dependencies": [
+        "B053",
+        "B054",
+        "B055",
+        "B056",
+        "B058"
+      ],
+      "original_exit": "New tables generated deterministically and all unfavorable cases retained",
+      "remaining": "Rebuild each displayed result with its failures, exclusions and denominator.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "dd097b0f455fb101604098ed323396387f23d8de09e1302b6b17bbfcc7872210",
+          "id": "B064.1",
+          "pointer": "/tasks/63/subtasks/0"
+        },
+        {
+          "action_sha256": "cbd7e57b04ad1abb75efeda404fade9c24b9d7a82e8465bcb5fdea1d6c825826",
+          "id": "B064.2",
+          "pointer": "/tasks/63/subtasks/1"
+        },
+        {
+          "action_sha256": "05939102317b9aa195425a6d535a30e75f92770424f928cf33a948eebfe6815b",
+          "id": "B064.3",
+          "pointer": "/tasks/63/subtasks/2"
+        },
+        {
+          "action_sha256": "faa5ef1053b593a05020d07ccfd2fb99daf6709a6428740a7f712a13bc9584cd",
+          "id": "B064.4",
+          "pointer": "/tasks/63/subtasks/3"
+        },
+        {
+          "action_sha256": "1bfdeab0605dcceaa16e5cde6d1ca507a20e1a78d9f9ef55d2734d6575b7b090",
+          "id": "B064.5",
+          "pointer": "/tasks/63/subtasks/4"
+        }
+      ],
+      "title": "Regenerate all result tables solely from sealed receipts"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent specialist reviewer",
+      "engineering_scope": "DEV62",
+      "examples": [],
+      "gates": [
+        "E9"
+      ],
+      "id": "B065",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "DEV61 did not evaluate editorial completeness.",
+      "original_dependencies": [
+        "B062",
+        "B063",
+        "B064"
+      ],
+      "original_exit": "Self-contained text, referenced primary sources, no unsupported promotion",
+      "remaining": "Review all sections, primary references and cross-references.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "7944585ea609e0f208ce84469ad979f56c1a20f28de644f428d8f56d00a60f55",
+          "id": "B065.1",
+          "pointer": "/tasks/64/subtasks/0"
+        },
+        {
+          "action_sha256": "6d99234b5abe2c442c2b5b04cf9383a7c0cb8bd283434dc08d6be7b18a0f103d",
+          "id": "B065.2",
+          "pointer": "/tasks/64/subtasks/1"
+        },
+        {
+          "action_sha256": "2baad6cd44eb72712c36fc2e01b28321bbbddb3500e30791d2f44bf7d96d105b",
+          "id": "B065.3",
+          "pointer": "/tasks/64/subtasks/2"
+        },
+        {
+          "action_sha256": "89c0183bb39142785e729f57478bca0c2c5a85c4bbadc7b7cc62e0012423404c",
+          "id": "B065.4",
+          "pointer": "/tasks/64/subtasks/3"
+        },
+        {
+          "action_sha256": "c988eff51db36a672678ecb812a59504b22bd1858a5f75ca91ac62318e21bc3b",
+          "id": "B065.5",
+          "pointer": "/tasks/64/subtasks/4"
+        }
+      ],
+      "title": "Edit bibliography, crossrefs and 31-section manuscript"
+    },
+    {
+      "additional_dependencies": [],
+      "authority": "Independent specialist reviewer",
+      "engineering_scope": "DEV62",
+      "examples": [],
+      "gates": [
+        "E9"
+      ],
+      "id": "B066",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "The final paper builds lay outside the engineering run.",
+      "original_dependencies": [
+        "B065"
+      ],
+      "original_exit": "LuaLaTeX/Biber, render/text parity, single canonical PDF hash, clean source build",
+      "remaining": "Verify modular and standalone builds, rendered pages and the selected PDF digest.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "5d0b785e11ce93e3cb71fbc4848027b5f43dbfd022de32879b0a0107e4fa17fa",
+          "id": "B066.1",
+          "pointer": "/tasks/65/subtasks/0"
+        },
+        {
+          "action_sha256": "be701218a03d8d1f0dd4ddc32d071eecd40127776ab7ff5e7de95a25404f2697",
+          "id": "B066.2",
+          "pointer": "/tasks/65/subtasks/1"
+        },
+        {
+          "action_sha256": "23ce4595a7ff305c024d345805a41870695ff1dd417e8eddac4f1ecec0c27ede",
+          "id": "B066.3",
+          "pointer": "/tasks/65/subtasks/2"
+        },
+        {
+          "action_sha256": "8ccc78e20645cdd7ffa33c5ac8760f90449c8098d3cf34482998efccb24ff20e",
+          "id": "B066.4",
+          "pointer": "/tasks/65/subtasks/3"
+        },
+        {
+          "action_sha256": "f4ecc0057017d5d072482b14a6329e720d7cb66d6338c4cc52a6414b0bc8f399",
+          "id": "B066.5",
+          "pointer": "/tasks/65/subtasks/4"
+        }
+      ],
+      "title": "Build modular and standalone LaTeX and canonical PDF"
+    },
+    {
+      "additional_dependencies": [
+        "F003"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "@build",
+        "test_tails::Overflow::test_live_profile_locks"
+      ],
+      "gates": [
+        "E9"
+      ],
+      "id": "B067",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "Installation probes exercise the versioned wheel and profile locks.",
+      "original_dependencies": [
+        "B058",
+        "B059",
+        "B061"
+      ],
+      "original_exit": "Cold install, exact wheel/model/source/worker SBOM and scoped CLI/API tests",
+      "remaining": "Reproduce all selected workers and model dependencies independently.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "29d1c7f563f77584ec385cd48b33a3cd32c132e9a0a34b7232aa6a857b67004d",
+          "id": "B067.1",
+          "pointer": "/tasks/66/subtasks/0"
+        },
+        {
+          "action_sha256": "a6cd9d5b4cb1b2826c398fb74fd2893408f2869832ca25ffe668a2248b39613f",
+          "id": "B067.2",
+          "pointer": "/tasks/66/subtasks/1"
+        },
+        {
+          "action_sha256": "a0f63480c56ed0a2238790d9af6d17bfadb8c148b54b7032dd664e4f383629d2",
+          "id": "B067.3",
+          "pointer": "/tasks/66/subtasks/2"
+        },
+        {
+          "action_sha256": "f2d7425966be7531bc3912a0f412576ad36ca3510a1b2ee60d1b71197b4bbacb",
+          "id": "B067.4",
+          "pointer": "/tasks/66/subtasks/3"
+        },
+        {
+          "action_sha256": "c05b5ebfc8efbcfbcd0deaa0004f98aa9fcdd80f3b3f1dfed5b8a28712efd244",
+          "id": "B067.5",
+          "pointer": "/tasks/66/subtasks/4"
+        }
+      ],
+      "title": "Pin final installable runtime/wheels/worker dependencies"
+    },
+    {
+      "additional_dependencies": [
+        "F004",
+        "F005"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_p0_release_guard::test_all73_claims_without_independent_evidence_denied",
+        "test_p0_release_guard::test_claiming_b068_alone_does_not_authorize_release"
+      ],
+      "gates": [
+        "E9"
+      ],
+      "id": "B068",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "The guard rejects partial and unsupported release claims.",
+      "original_dependencies": [
+        "B066",
+        "B067",
+        "B057"
+      ],
+      "original_exit": "Reproduce from clean archive, manifest, hostile tamper and unsupported claim refusal",
+      "remaining": "Require every decision, a verified archive and explicit release authority.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "97c8329cd8778ab8b4011b8d14dfcc4c058820e76d291c745486101c99e95b2c",
+          "id": "B068.1",
+          "pointer": "/tasks/67/subtasks/0"
+        },
+        {
+          "action_sha256": "2b2c09833c9d8f2d164924cfea83afdc64d87a0ccb116778306dd945806d5673",
+          "id": "B068.2",
+          "pointer": "/tasks/67/subtasks/1"
+        },
+        {
+          "action_sha256": "2f2e6183e5a65a9d2843c1e10f9f2e621f390ff5dd89be3feb7284b8f370f763",
+          "id": "B068.3",
+          "pointer": "/tasks/67/subtasks/2"
+        },
+        {
+          "action_sha256": "b446654e8e64a1e7b5abf1f4bc47a4116a42f4c98ca6e5a2bb930a55b0cdfa34",
+          "id": "B068.4",
+          "pointer": "/tasks/67/subtasks/3"
+        },
+        {
+          "action_sha256": "ef45a0035c15ee55063adaf313a5f86b747c1d13e5616a611e7033969b5255fa",
+          "id": "B068.5",
+          "pointer": "/tasks/67/subtasks/4"
+        }
+      ],
+      "title": "Seal full release package and independently verify all claims"
+    },
+    {
+      "additional_dependencies": [
+        "B001"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "@audit",
+        "test_p0_release_guard::test_artifact_hash_lock_rejects_modified_backlog"
+      ],
+      "gates": [
+        "E0",
+        "E9"
+      ],
+      "id": "F001",
+      "independent_acceptance": false,
+      "math": [
+        "M14"
+      ],
+      "observation": "The audit records source comparisons and tests baseline integrity.",
+      "original_dependencies": [],
+      "original_exit": "Independent manifest reconstruction reproduces all selected source paths/hashes and flags every absent parallel capability.; The current register can answer which exact source/model/receipt supports each claim and which evidence has actually been rerun.",
+      "remaining": "Reconstruct parallel changes and the exact selected lineage independently.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "7b7e211fb8f617b94534124c75d3f5f37d7048a51f18930377145c6dd507e59e",
+          "id": "F001.1",
+          "pointer": "/tasks/68/subtasks/0"
+        },
+        {
+          "action_sha256": "635a5a4ba68d670f20b50b19456ce1422817f3b05ba4639761078a8f207d3e66",
+          "id": "F001.2",
+          "pointer": "/tasks/68/subtasks/1"
+        },
+        {
+          "action_sha256": "d989b519f4251c8020084eb753b6aba5e1b54e4e28f2e6aa07f5f5d54202d10f",
+          "id": "F001.3",
+          "pointer": "/tasks/68/subtasks/2"
+        },
+        {
+          "action_sha256": "1af9f588be8ff493a4af381ed7346e7d72d87c2d877e2b9491070596af2cbeba",
+          "id": "F001.4",
+          "pointer": "/tasks/68/subtasks/3"
+        },
+        {
+          "action_sha256": "8265690370caa676df860d1451994bd23918e3d930beb37af03fb0fdcca1ebf2",
+          "id": "F001.5",
+          "pointer": "/tasks/68/subtasks/4"
+        }
+      ],
+      "title": "Freeze current N33 lineage and reconcile all parallel capability branches"
+    },
+    {
+      "additional_dependencies": [
+        "F001",
+        "B005",
+        "B007"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "scoped",
+      "examples": [
+        "test_posterior::Posterior::test_dependence_tampering_with_same_marginals",
+        "test_p1p2_r3_transaction::test_modified_prepared_posterior_rejected_atomically",
+        "@journals"
+      ],
+      "gates": [
+        "E1",
+        "E6",
+        "E8"
+      ],
+      "id": "F002",
+      "independent_acceptance": false,
+      "math": [
+        "M11",
+        "M13",
+        "M14"
+      ],
+      "observation": "Tests alter joint dependence and prepared state and expect rejection.",
+      "original_dependencies": [],
+      "original_exit": "Offline verification fails when any retained joint coordinate or prepared-state field changes outside its allowed numerical/semantic contract, even if producer self-reports are internally coherent.; Valid independent recomputation passes tolerance-based full-coordinate comparison; hashing independently rounded floating arrays is not used as a false parity oracle.",
+      "remaining": "Check every retained coordinate and prepared field offline on the selected runtime.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "9ee702e8c24788d695338835ed721c4f6a9d2460fd3353f4a5b8827227acdd58",
+          "id": "F002.1",
+          "pointer": "/tasks/69/subtasks/0"
+        },
+        {
+          "action_sha256": "08bb7d9a84fac7d1dd7ee18b550071c9e9d72fd37be0e07f6e2d483c9cac8edc",
+          "id": "F002.2",
+          "pointer": "/tasks/69/subtasks/1"
+        },
+        {
+          "action_sha256": "73baceceaad83f24dfa81e87c396036250265ed2b87a8f4a22a113ba8b7f699b",
+          "id": "F002.3",
+          "pointer": "/tasks/69/subtasks/2"
+        },
+        {
+          "action_sha256": "7f865a75b02bd21bcb14d6086ef9101ca24b0611c52191dca53944639fafcef9",
+          "id": "F002.4",
+          "pointer": "/tasks/69/subtasks/3"
+        },
+        {
+          "action_sha256": "1ed8b9fe798f7655be22c822ea14f132040c9a7091d68930729f848f45fb80e0",
+          "id": "F002.5",
+          "pointer": "/tasks/69/subtasks/4"
+        }
+      ],
+      "title": "Bind retained full posterior and complete prepared state in independent offline verification"
+    },
+    {
+      "additional_dependencies": [
+        "F001",
+        "F002",
+        "F004",
+        "F006",
+        "B015",
+        "B020",
+        "B022",
+        "B024",
+        "B027",
+        "B028",
+        "B029",
+        "B039",
+        "B057",
+        "B058",
+        "B060",
+        "B061"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "@census",
+        "@native",
+        "@linux",
+        "@optional"
+      ],
+      "gates": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "id": "F003",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "observation": "The ledger accounts for all historical identities under separate profiles.",
+      "original_dependencies": [],
+      "original_exit": "Every required test is executed or has a justified explicit non-admission disposition; there is no unexplained shrinkage from historical suites or adopted branches.; An independently prepared environment reproduces accepted outputs and complete offline commitments for the exact candidate hash.",
+      "remaining": "Run the full final selection and independently reproduce it from a cold start.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "f415133bfb1d68003c216e3518b1c91f94038c428ebf4d53fa0d4d128bec7056",
+          "id": "F003.1",
+          "pointer": "/tasks/70/subtasks/0"
+        },
+        {
+          "action_sha256": "efe0a679fe3f439f9de85e0a940c97b6267a4ec91ca7d75317177d0168a5fffc",
+          "id": "F003.2",
+          "pointer": "/tasks/70/subtasks/1"
+        },
+        {
+          "action_sha256": "459dbe1114b02d3994a0d7f186b2abe35d6ad3d668ca11b73cdd5a224cae11ad",
+          "id": "F003.3",
+          "pointer": "/tasks/70/subtasks/2"
+        },
+        {
+          "action_sha256": "c5b5808543c9020bb8984517bee5855d20076af3f52a382f9af3a5f7dca6c39b",
+          "id": "F003.4",
+          "pointer": "/tasks/70/subtasks/3"
+        },
+        {
+          "action_sha256": "f20bcc0de897967a233f671cc53928150d9b9eaa7b90fcf3cef2036efa1b21df",
+          "id": "F003.5",
+          "pointer": "/tasks/70/subtasks/4"
+        }
+      ],
+      "title": "Run the complete integrated regression and independent cold reproduction on the selected final candidate"
+    },
+    {
+      "additional_dependencies": [
+        "B002",
+        "B009",
+        "B059"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_p1_external_enrollment::test_valid_fixture_still_denied",
+        "test_p1_external_enrollment::test_external_audit_tip_detects_rollback"
+      ],
+      "gates": [
+        "E0",
+        "E1",
+        "E8"
+      ],
+      "id": "F004",
+      "independent_acceptance": false,
+      "math": [
+        "M03",
+        "M14"
+      ],
+      "observation": "Synthetic enrollment is refused and rollback is detected.",
+      "original_dependencies": [],
+      "original_exit": "An independently controlled verifier obtains authenticated checkpoints and rejects rollback/equivocation/stale authority under the declared policy.; Source rights, calibration and clock enrollment can be traced to real authority evidence, not merely self-generated signatures.",
+      "remaining": "Enroll independent checkpoints, real source identities and calibration authorities.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "3d6b6d81a080d06a035c925f2dd251a2ac505d8eca9adae8c2a49ac1218a1354",
+          "id": "F004.1",
+          "pointer": "/tasks/71/subtasks/0"
+        },
+        {
+          "action_sha256": "457559b46217cbd0412b4c9f04166ae4f337d7e414a60df8230d63acce5b8fe8",
+          "id": "F004.2",
+          "pointer": "/tasks/71/subtasks/1"
+        },
+        {
+          "action_sha256": "4fd562490022071acf2e5910663f2c0987ba857530f57659cba5736e7c2e6ffa",
+          "id": "F004.3",
+          "pointer": "/tasks/71/subtasks/2"
+        },
+        {
+          "action_sha256": "4a4f461f1866b0568424e01e9ef9a3e6fc9702d43f946a129ae2413ebadd219c",
+          "id": "F004.4",
+          "pointer": "/tasks/71/subtasks/3"
+        },
+        {
+          "action_sha256": "39ec3c35d7354aec66a9359ddbd2ef548c9dd8d53e336d7d224a3fd8371cdfeb",
+          "id": "F004.5",
+          "pointer": "/tasks/71/subtasks/4"
+        }
+      ],
+      "title": "Enroll independent trust checkpoints, real source identities and clock/calibration authorities"
+    },
+    {
+      "additional_dependencies": [
+        "B001",
+        "B002",
+        "B003",
+        "B004",
+        "B005",
+        "B006",
+        "B007",
+        "B008",
+        "B009",
+        "B010",
+        "B011",
+        "B012",
+        "B013",
+        "B014",
+        "B015",
+        "B016",
+        "B017",
+        "B018",
+        "B019",
+        "B020",
+        "B021",
+        "B022",
+        "B023",
+        "B024",
+        "B025",
+        "B026",
+        "B027",
+        "B028",
+        "B029",
+        "B030",
+        "B031",
+        "B032",
+        "B033",
+        "B034",
+        "B035",
+        "B036",
+        "B037",
+        "B038",
+        "B039",
+        "B040",
+        "B041",
+        "B042",
+        "B043",
+        "B044",
+        "B045",
+        "B046",
+        "B047",
+        "B048",
+        "B049",
+        "B050",
+        "B051",
+        "B052",
+        "B053",
+        "B054",
+        "B055",
+        "B056",
+        "B057",
+        "B058",
+        "B059",
+        "B060",
+        "B061",
+        "B062",
+        "B063",
+        "B064",
+        "B065",
+        "B066",
+        "B067",
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F006"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "@audit",
+        "test_p0_release_guard::test_complete_graph_covers_every_original_and_supplemental_task"
+      ],
+      "gates": [
+        "E9"
+      ],
+      "id": "F005",
+      "independent_acceptance": false,
+      "math": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "observation": "The graph includes the original and additional obligations.",
+      "original_dependencies": [],
+      "original_exit": "The closure checker fails if any B001–B068 ID, original dependency/exit, required A/E/M obligation or evidence identity is missing or altered.; Every mandatory task is accepted on independent evidence and every included extension is qualified; a narrower release is labeled as such and leaves the full programme open.",
+      "remaining": "Decide every optional profile and obtain each mandatory independent acceptance.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "79f13e017e18c3a05e18c8fcff36b63a3ae8a68b1dff61c70118a3e57c8b6e76",
+          "id": "F005.1",
+          "pointer": "/tasks/72/subtasks/0"
+        },
+        {
+          "action_sha256": "82b0c3d5ca4a355ebbc127aa0c5ab6dc32b8bbf970254d9151bfb6f9db0cc2aa",
+          "id": "F005.2",
+          "pointer": "/tasks/72/subtasks/1"
+        },
+        {
+          "action_sha256": "f07b401c162e7d91a0f952772741c68e9db0450ca675c52041e763413195ffd1",
+          "id": "F005.3",
+          "pointer": "/tasks/72/subtasks/2"
+        },
+        {
+          "action_sha256": "c3da52a97fc1712a93ee15ddf3e0651a14daa74538f85ffa47f9151dd2328165",
+          "id": "F005.4",
+          "pointer": "/tasks/72/subtasks/3"
+        },
+        {
+          "action_sha256": "f898a990bb7b6d082871aec480aed4c5f026c921ba6bc60102452e970d75f124",
+          "id": "F005.5",
+          "pointer": "/tasks/72/subtasks/4"
+        }
+      ],
+      "title": "Enforce all-68 release closure and explicit optional-profile programme decisions"
+    },
+    {
+      "additional_dependencies": [
+        "B002",
+        "B003"
+      ],
+      "authority": "Independent scientific/reference reviewer",
+      "engineering_scope": "control",
+      "examples": [
+        "test_r04_video_pipeline::test_source_frame_bytes_required",
+        "test_r01_mot_intake_bridge::test_blank_lines_preserve_original_source_row_identity"
+      ],
+      "gates": [
+        "E0",
+        "E2",
+        "E7",
+        "E8"
+      ],
+      "id": "F006",
+      "independent_acceptance": false,
+      "math": [
+        "M08",
+        "M14"
+      ],
+      "observation": "Checks inspect source frames and preserve row numbers.",
+      "original_dependencies": [],
+      "original_exit": "Required scientific campaigns can read complete admitted raw observations whose hashes and scene coverage match source records.; Every critical implementation component has a substantive source-body review receipt; the coverage ledger never claims all vendor code was semantically audited.",
+      "remaining": "Complete critical implementation review and authorized raw-data coverage.",
+      "status": "OPEN_UNQUALIFIED",
+      "subtasks": [
+        {
+          "action_sha256": "e4722d52286cbfd78eef78d6fc34e6ecdc8106b6825bb179b0994621a3a946b4",
+          "id": "F006.1",
+          "pointer": "/tasks/73/subtasks/0"
+        },
+        {
+          "action_sha256": "c78933ea1b6ebb0b906babb0aec7035b1558859a69d6d951dbd38b672694a0d8",
+          "id": "F006.2",
+          "pointer": "/tasks/73/subtasks/1"
+        },
+        {
+          "action_sha256": "b77bd20eb9525448fc9164d1b7dfeca7d49d3449c7d3f024b99007bd2c59927a",
+          "id": "F006.3",
+          "pointer": "/tasks/73/subtasks/2"
+        },
+        {
+          "action_sha256": "7bbdff5a284983d291eaf02b381a1e268f900165cb8e5b8fd9f41fbb7f4d5144",
+          "id": "F006.4",
+          "pointer": "/tasks/73/subtasks/3"
+        },
+        {
+          "action_sha256": "27f4a4dfc28ab0a1bf92a5f5152c1c9687f390253337f652b3265e632e0841a6",
+          "id": "F006.5",
+          "pointer": "/tasks/73/subtasks/4"
+        }
+      ],
+      "title": "Close blocking source-body review and actual raw-data acquisition coverage gaps"
+    }
+  ],
+  "review_sha256": "82bc199c412962599784aea665d1b5dacd94106fd66c8c487c1c0a7263f772a2",
+  "schema": "FFBBP_DEV62_REQUIREMENTS_V1",
+  "source_revision": "b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433"
+}

@@ -1,0 +1,872 @@
+{
+  "claims": [
+    {
+      "claim": "H, G, C and O distinguish histories, interacting populations, counts and operator measurements. A model selects a joint law before combining observations.",
+      "domain": "Typed inference",
+      "id": "C01",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "A shared interface gives no independence or fusion rule.",
+      "requirements": [
+        "B005"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "docs/CURRENT_ARCHITECTURE.md": "6ac300c200af6ce955ba289c9d1ee5a954986476fbfc9279633ae815bf084e4c"
+      }
+    },
+    {
+      "claim": "The Gaussian multi-return implementation uses a specified detection and clutter model. Closure depends on the birth and independence assumptions.",
+      "domain": "Conditional tracking",
+      "id": "C02",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "No PMBM or labelled-family closure is inferred for interacting populations.",
+      "requirements": [
+        "B012",
+        "B014"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "docs/CURRENT_ARCHITECTURE.md": "6ac300c200af6ce955ba289c9d1ee5a954986476fbfc9279633ae815bf084e4c",
+        "runtime/source/ffbbp/gaussian_multireturn_pmbm.py": "935a4f4b06169641cbbeba10ecaf8058803fb49fd9aca2c0d1f9576205f9da67"
+      }
+    },
+    {
+      "claim": "A derived feature carries its physical source. A valid correction replaces the old observation in the update.",
+      "domain": "Observation identity",
+      "id": "C03",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "Internal consistency cannot establish origin, consent or external calibration.",
+      "requirements": [
+        "B004",
+        "B006",
+        "B007"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "docs/CURRENT_ARCHITECTURE.md": "6ac300c200af6ce955ba289c9d1ee5a954986476fbfc9279633ae815bf084e4c",
+        "runtime/source/ffbbp/evidence_graph.py": "820f6f0d1c16cedea9c2cedd04e9db52e32865701b6efd3b5a4f0ef938a98e3b",
+        "runtime/source/ffbbp/observations.py": "9bced884a59232495db94c6912e7c4f9ebc832191423772b4a66819d053a9d87"
+      }
+    },
+    {
+      "claim": "N29 combines several kinds of measurement in a single two-epoch population model with a shared state.",
+      "domain": "Joint example",
+      "id": "C04",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "The example uses a bounded synthetic law. It supplies no rule for multiplying unrelated posteriors.",
+      "requirements": [
+        "B005",
+        "B016",
+        "B018"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/n29_variable_hgco.py": "538ed3f74f24c8a3bca1beb9afe75b4511ecdd50fca4363035422515cfb14daf",
+        "runtime/source/ffbbp/variable_group_reference.py": "61b63e20a16716e69e09ddd17a18171f9b049de050b3940acb25da84b88e6e07"
+      }
+    },
+    {
+      "claim": "An observed zero has a count likelihood. Missing data, censoring and operator measurements use their own reporting laws.",
+      "domain": "Counts and operators",
+      "id": "C05",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "The bounded examples do not resolve general spatial integration or nonlinear inversion.",
+      "requirements": [
+        "B021",
+        "B022",
+        "B023",
+        "B024"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/u07_count_laws.py": "b2f2c5a50ba0757832f6e2b73a38236bd71fd5697113d4c08fe0b54404b98ab0",
+        "runtime/source/ffbbp/u07_joint_reference.py": "09561e24b6186aefaedebddbf403e5ba363b1a64e77f5af8323da8675663106a",
+        "runtime/source/ffbbp/u07_operator_laws.py": "c71087390b8faf62682725d890a7ed96991a9f764d7c194df0ed080237b5743a"
+      }
+    },
+    {
+      "claim": "The conditional reference specifies training observations, noise, prior and query points. Native adapters have separate prerequisites.",
+      "domain": "Gaussian process",
+      "id": "C06",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "Backend execution alone gives no validation of the coupled field model.",
+      "requirements": [
+        "B025"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/u06_exact_gp_contract.py": "c1aa7172d9f7a5eb18d31dfb178195b193c4424f4fb6085820b46fbdb5e771f0",
+        "runtime/source/ffbbp/u06b_native_adapters.py": "5557b4a80615151e7b463da919a67607331e06dcd9a153cae457edb0af4c5791"
+      }
+    },
+    {
+      "claim": "The bounded reference sums over alternatives. A particle proposal requires support and a weight correction for the same target.",
+      "domain": "Reference and sampling",
+      "id": "C07",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "A finite reference comparison gives no large-population error rate.",
+      "requirements": [
+        "B018",
+        "B019",
+        "B027"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/gaussian_reference.py": "746a0f5e4f139fc887c3fc11a265e80e214ca8c103b7eaf7b63a9abf9ed565e9",
+        "runtime/source/ffbbp/reference.py": "a51040752ddf3e60ab8cabd76c480573142a38078a80dd3449b41810a769ae7c",
+        "runtime/source/ffbbp/variable_group_smc.py": "0abdb8736914358281482f51fb767cb0543abb94a548a016664a65c2305138e2"
+      }
+    },
+    {
+      "claim": "A variational alternative must identify its target and report the gap between the surrogate objective and the evidence.",
+      "domain": "Variational objectives",
+      "id": "C08",
+      "independent_acceptance": false,
+      "kind": "Design",
+      "limitation": "A general implementation, convergence and bias bounds remain open.",
+      "requirements": [
+        "B019",
+        "B022",
+        "B025",
+        "B034"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/records/programme.json": "0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620"
+      }
+    },
+    {
+      "claim": "Graph-based ranking changes a proposal. A separate finite privacy example examines information exposed by a shortlist.",
+      "domain": "Proposals and privacy",
+      "id": "C09",
+      "independent_acceptance": false,
+      "kind": "Design",
+      "limitation": "Neither proposal quality nor a finite disclosure check proves end-to-end privacy.",
+      "requirements": [
+        "B026",
+        "B029",
+        "B060"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/u06_graph_proposal_contract.py": "83bfd28cf3edecc51047ae0882edce62f88aea59087410275f9909d73287fd7c",
+        "runtime/tests/test_privacy.py": "f9a4f86d674a5940a9569fc9a922a4b41c6b32ca34e433679cca991f79e657b5"
+      }
+    },
+    {
+      "claim": "A quantity identified by an observation law must agree on every class of latent parameters with the same law.",
+      "domain": "Identifiability",
+      "id": "C10",
+      "independent_acceptance": false,
+      "kind": "Derivation",
+      "limitation": "The implication does not guarantee accurate recovery from a finite sample.",
+      "requirements": [
+        "B031",
+        "B032"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "mathematics/FOUNDATIONS.md": "3e4225b950ddef3e94ff55633f9d76d8cbe030f5d3db0037e0fdf2d1152a6d72"
+      }
+    },
+    {
+      "claim": "The journal associates the result with a particular source revision and posterior computation.",
+      "domain": "Corrections",
+      "id": "C11",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "Internal revision checks confer no external authenticity or migration authority.",
+      "requirements": [
+        "B007",
+        "B050",
+        "F001"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "docs/CURRENT_ARCHITECTURE.md": "6ac300c200af6ce955ba289c9d1ee5a954986476fbfc9279633ae815bf084e4c",
+        "runtime/source/ffbbp/advance_runtime.py": "3c50f981b6a8033af0a893ba197d704858fbbeb2281ffb9d7947f39166517403"
+      }
+    },
+    {
+      "claim": "B15 missed the evidence-width target of 0.001. Both B16 routes met the conditional criterion on the same frozen model.",
+      "domain": "Width criterion",
+      "id": "C12",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "The earlier failure remains evidence. This comparison covers only the specified model.",
+      "requirements": [
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/records/precision.json": "18dd11aa8f30b74d0427ddf33f8c2f967ade82297582f6bc60141381a8117d7f",
+        "runtime/records/precision_b15.json": "b7915531a1f3cc0246d6386abeec191c1ec024c2ff46db9f90a3e624edf44cb9"
+      }
+    },
+    {
+      "claim": "For normalized finite rows the maximum row TV distance gives the sharp contraction coefficient. Row perturbations have a separate allowance.",
+      "domain": "Finite transitions",
+      "id": "C13",
+      "independent_acceptance": false,
+      "kind": "Lean",
+      "limitation": "The caller must justify the supplied rows and state representation.",
+      "requirements": [
+        "B028",
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/diagnostics/Dev59Contraction.lean.in": "d5a2ebbb448ae40385ed891dcb4a87bcdba18adcb2b7422eac3b2a0730550c61",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434"
+      }
+    },
+    {
+      "claim": "The transport bound uses the larger positive normalizer and signed errors from pointwise likelihood bounds.",
+      "domain": "Likelihood transport",
+      "id": "C14",
+      "independent_acceptance": false,
+      "kind": "Lean",
+      "limitation": "A positive target floor and positive approximate evidence are required.",
+      "requirements": [
+        "B028",
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV59_CORRESPONDENCE.md": "1ba8a7444638993aee7339b1b8d3efaa7d9748b07cebe42502e62fed7eaaddc8",
+        "verification/diagnostics/Dev59Normalization.lean.in": "d81ac7824117daf4147e4b45767229d88965b21dc9136b2cec0e34aaa5441e71"
+      }
+    },
+    {
+      "claim": "A sound initial allowance can be transported through a finite sequence of admissible steps to bound current marginal error.",
+      "domain": "Composition",
+      "id": "C15",
+      "independent_acceptance": false,
+      "kind": "Lean",
+      "limitation": "The result alone gives no trajectory or infinite-horizon guarantee.",
+      "requirements": [
+        "B015",
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV59_CORRESPONDENCE.md": "1ba8a7444638993aee7339b1b8d3efaa7d9748b07cebe42502e62fed7eaaddc8",
+        "verification/diagnostics/Dev59Composition.lean.in": "82a2e04cf781087a1fa48b9735ffed4c4941a3338a2481eb18ef3a88de2328ff"
+      }
+    },
+    {
+      "claim": "The theorem allows a conservative rectangular initialization. The tighter executable enumeration needs its own soundness justification.",
+      "domain": "Initialization",
+      "id": "C16",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "The composition proof assumes a valid input allowance and leaves the particular allocator open.",
+      "requirements": [
+        "B028",
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/dev54_finite_bounds.py": "33e5f3cce3cf4a527d68f905eb51571f0875b3d0ebc5b9907e75ca7ee6b7772d",
+        "verification/DEV59_CORRESPONDENCE.md": "1ba8a7444638993aee7339b1b8d3efaa7d9748b07cebe42502e62fed7eaaddc8"
+      }
+    },
+    {
+      "claim": "Rational ranges on compact univariate cells bound expectation endpoints with shared cell mass.",
+      "domain": "Polynomial expectations",
+      "id": "C17",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "The input polynomials must meet degree, sign and evidence conditions.",
+      "requirements": [
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/dev59_certified_inference.py": "6882601fc7cadc980ac1d403f942192e3baa9a78b7aaa6228fe94ffeaab8a97e",
+        "verification/DEV59_NUMERICAL.md": "c25811369dab476253aa91d43dfdcdcd9e78958aed0dd06f890c979afba25a69"
+      }
+    },
+    {
+      "claim": "The saved checker verifies terminal enclosures and work accounting with a declared precision policy.",
+      "domain": "Adaptive refinement",
+      "id": "C18",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "It does not independently reconstruct every adaptive choice.",
+      "requirements": [
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV59_NUMERICAL.md": "c25811369dab476253aa91d43dfdcdcd9e78958aed0dd06f890c979afba25a69",
+        "verification/diagnostics/dev59_numerical.py": "68b38a7fe395d5c65edccb1198146c7c9ae77a4448abdd3fd73a65a45cfe62ac"
+      }
+    },
+    {
+      "claim": "A cache can reuse an exact request while limiting retention by serialized size.",
+      "domain": "Memoization",
+      "id": "C19",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "The size budget does not constrain total process memory.",
+      "requirements": [
+        "B048",
+        "B051"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/dev59_budget.py": "22ee5fa07bb033788b08d7a3aeda84340124edea7c67a0dc8829417613f9667f",
+        "verification/DEV59_PERFORMANCE.md": "e074fb9147ca6517898a97c052564cb547eb021dab7e56d304ae680f6b4e49fc"
+      }
+    },
+    {
+      "claim": "The finite scheduler records requests, budget use and refusals for handled callback failures.",
+      "domain": "Allocation",
+      "id": "C20",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "Other exceptions may propagate. The policy has no optimality certificate.",
+      "requirements": [
+        "B051",
+        "B058"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/dev59_budget.py": "22ee5fa07bb033788b08d7a3aeda84340124edea7c67a0dc8829417613f9667f",
+        "runtime/tests/test_dev59_budget.py": "ca159476128e5709a4ba9297d56c6130598bbb8d603eb05c364b051b4b3404f4"
+      }
+    },
+    {
+      "claim": "The 58-module review has 2,650 native constants, 135 new. The 89 named additions include 67 theorems.",
+      "domain": "DEV59 kernel",
+      "id": "C21",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "Generated declarations are counted separately from named theorems. Adoption is pending.",
+      "requirements": [
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV59_EDITION.md": "d97d3769b3178c9302a7337d3fff5a157034485944f643ea0eda9bbcfd6956e2",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434"
+      }
+    },
+    {
+      "claim": "The 135 additional kernel constants have empty axiom reports. Inherited declarations have their own reports.",
+      "domain": "DEV59 assumptions",
+      "id": "C22",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "The scope is the compiled review edition. This leaves implementation equivalence open.",
+      "requirements": [
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV59_EDITION.md": "d97d3769b3178c9302a7337d3fff5a157034485944f643ea0eda9bbcfd6956e2",
+        "verification/evidence/DEV59_MATHEMATICS.json": "0750b56707cbf428ccbbfeec261d79bd39ca06d81000819940c6197dce98f434"
+      }
+    },
+    {
+      "claim": "The rational witnesses include 81 refusals for missing floors and 2,240 outward rounding comparisons.",
+      "domain": "Correspondence",
+      "id": "C23",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "The history fixtures overlap the numerical campaign and must be counted once.",
+      "requirements": [
+        "B028",
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV59_CORRESPONDENCE.md": "1ba8a7444638993aee7339b1b8d3efaa7d9748b07cebe42502e62fed7eaaddc8",
+        "verification/evidence/DEV59_CORRESPONDENCE.json": "d150650ef7afa479bd111fb01a5f9c9203247bf63eaa3ec1459143ffa0323a61"
+      }
+    },
+    {
+      "claim": "All 12 final intervals enclosed their references. Seven reached the width target and five exhausted the budget.",
+      "domain": "DEV59 polynomials",
+      "id": "C24",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "An enclosure can remain valid when its requested tolerance is missed.",
+      "requirements": [
+        "B028",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+      }
+    },
+    {
+      "claim": "128 histories supplied 896 marginal checks and 768 event projections.",
+      "domain": "Finite histories",
+      "id": "C25",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "These repeated checks on finite histories are dependent.",
+      "requirements": [
+        "B028",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+      }
+    },
+    {
+      "claim": "The constructed reset model derives 18 transition entries, six likelihood envelopes and seven marginal checks.",
+      "domain": "Continuous reset fixture",
+      "id": "C26",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "External transition matrices require separate validation.",
+      "requirements": [
+        "B028",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV59_NUMERICAL.md": "c25811369dab476253aa91d43dfdcdcd9e78958aed0dd06f890c979afba25a69",
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+      }
+    },
+    {
+      "claim": "The final cell-label TV distance is about 0.01264, below the upper bound rounded up to 0.08609.",
+      "domain": "Cell-label error",
+      "id": "C27",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "These rounded values describe the cell law only. Use exact receipt fractions for verification.",
+      "requirements": [
+        "B028",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_NUMERICAL.json": "f38076fc70723923c2e948e450080ecb8fb859a163018f5d8772a4fa70aefb62"
+      }
+    },
+    {
+      "claim": "The cache experiment reduces eight physical calls to one for repeated inputs while preserving exact results.",
+      "domain": "Repeated requests",
+      "id": "C28",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "Cold, warm and batch costs differ. Distinct requests can miss the cache.",
+      "requirements": [
+        "B051",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      }
+    },
+    {
+      "claim": "178 of 180 dynamic requests completed. Two reached the wall deadline.",
+      "domain": "DEV59 deadlines",
+      "id": "C29",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "A timeout has no scored error. Successful-run summaries are conditional.",
+      "requirements": [
+        "B051",
+        "B058",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      }
+    },
+    {
+      "claim": "The 180 requests comprise 108 work, 36 deadline and 36 memory trials.",
+      "domain": "Budget axes",
+      "id": "C30",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "Sampling resident memory can miss peaks. Warmup and setup costs are separate.",
+      "requirements": [
+        "B048",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/diagnostics/dev59_benchmark_protocol.json": "8505d3b43c38b12b6e4894fd00bf4e957a9e09fd1d650009acf2a2665049c580",
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      }
+    },
+    {
+      "claim": "Within 24 matched portfolio pairs the adaptive result was narrower in 18 and tied in six.",
+      "domain": "Finite allocation",
+      "id": "C31",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "The frozen four-query portfolio cannot establish dominance on new inputs.",
+      "requirements": [
+        "B051",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      }
+    },
+    {
+      "claim": "Three of 12 matched polynomial pairs had a narrower adaptive result. Nine tied.",
+      "domain": "Polynomial allocation",
+      "id": "C32",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "Repeated timings concern the same certificates. They supply no additional models.",
+      "requirements": [
+        "B051",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_BENCHMARK.json": "dae76dcf03991e51b24346176f05c77e58a9b51bf9daec38f58dfc74b84eb1df"
+      }
+    },
+    {
+      "claim": "The recorded Python 3.12 and 3.13 environments agree on the selected finite and NumPy witnesses.",
+      "domain": "Portability",
+      "id": "C33",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "The cold wheel probe omits native workers. Unavailable profiles remain untested.",
+      "requirements": [
+        "B003",
+        "B067"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_PORTABILITY.json": "014d32772151ceab598d6be9afa27bf97c38ac2b7fc730cd889efb0559ffdcfa",
+        "verification/evidence/DEV59_PORTABILITY_PY313.json": "14b698150e3d8613b3c6daae47dc794b67b1af846b292b26231a30f808c5f390"
+      }
+    },
+    {
+      "claim": "An explicit research profile is distinguished from default runtime admission in the DEV59 receipt.",
+      "domain": "Native admission",
+      "id": "C34",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "Host qualification and general equivalence remain open.",
+      "requirements": [
+        "B003",
+        "B035",
+        "B040"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_NATIVE.json": "2a7f4a4edd6e8b5a13027de8abc55420ad8c923529d809781482c884d1751c91"
+      }
+    },
+    {
+      "claim": "The historical union counted 7,989 distinct passes among 8,028 identities.",
+      "domain": "Earlier census",
+      "id": "C35",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "Counts span owners and environments. A historical pass carries no current credit.",
+      "requirements": [
+        "F003"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_CAMPAIGNS.json": "a013245570dd23ca99ada7fd80c472131e21734761a4d36538008b0d235fe54e",
+        "verification/evidence/DEV59_REGRESSION.json": "737dcbc9cf373e7c02c353051a6dd7d8116470d4320c530ab8ea4e3750cd0789"
+      }
+    },
+    {
+      "claim": "The DEV59 package report identifies 1,693 source files and 413 wheel members.",
+      "domain": "Earlier build",
+      "id": "C36",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "These totals describe the older build only. Rights require separate review.",
+      "requirements": [
+        "B061",
+        "B067"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/evidence/DEV59_DISTRIBUTION.json": "67f4e350c7ea6b7043afda8619cabc766c081fc3e20c4c66b5b3922603c02608"
+      }
+    },
+    {
+      "claim": "The programme contains 68 build requirements and six final decisions. Independent acceptances remain at zero.",
+      "domain": "Original decisions",
+      "id": "C37",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "Neither code coverage nor internal review confers authority to release.",
+      "requirements": [
+        "B068",
+        "F005"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/records/programme.json": "0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620",
+        "verification/register/DEV59_PROGRAMME_ASSESSMENT.json": "ed86aeba505ebb7475de3d5d6605e3d1fd5c7195c8568748e7d340ba616f4a30"
+      }
+    },
+    {
+      "claim": "A negative regression covers duplicate members in an event in the independent numerical checker.",
+      "domain": "Repeated event",
+      "id": "C38",
+      "independent_acceptance": false,
+      "kind": "Control",
+      "limitation": "This tests a particular malformed input and leaves general correctness open.",
+      "requirements": [
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/tests/test_dev59_certified_inference.py": "8c6eb641f7038adac15246573a3fe5c6a38f5e9d002399b313f04b20101e28b6",
+        "verification/diagnostics/dev59_numerical.py": "68b38a7fe395d5c65edccb1198146c7c9ae77a4448abdd3fd73a65a45cfe62ac"
+      }
+    },
+    {
+      "claim": "Given sound nonnegative path factors and a positive evidence floor, singleton lower bounds on retained paths yield a joint TV bound.",
+      "domain": "DEV60 trajectories",
+      "id": "C39",
+      "independent_acceptance": false,
+      "kind": "Derivation",
+      "limitation": "State labels must encode every relevant dependency. A local beam loss alone is insufficient.",
+      "requirements": [
+        "B015",
+        "B020",
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/DEV60_JOINT.md": "c038bbcbc1499a5d8f96d94d4429a21921ad0094fd71caa97e60e9c2557a11e8",
+        "verification/dev60/runtime/ffbbp/dev60_joint.py": "30121985183b89d6b8bf2f8bcffc7f9b515f9bc8d38911c286a17b00fb6c4211",
+        "verification/dev60/tests/test_joint.py": "0c664a8d92e8835776a62eb9af0fcacff7418dae1fade369377a8b6cca809500"
+      }
+    },
+    {
+      "claim": "The joint extension adds 24 native constants with empty axiom reports and preserves 2,650 inherited records in a 59-module comparison.",
+      "domain": "DEV60 extension",
+      "id": "C40",
+      "independent_acceptance": false,
+      "kind": "Lean",
+      "limitation": "The kernel audit leaves the Python message recurrence and analytic assumptions open.",
+      "requirements": [
+        "B028",
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/diagnostics/Dev60Joint.lean.in": "cf7910a5e2005d4012ab151b650a5a3b5b75c08dd38d788bbd42c3cb909e6b51",
+        "verification/evidence/DEV60_JOINT_KERNEL.json": "af3b89ff2973d0cc3a760c1ffdfc292b53761a09242c6064921ec7470f80dafc"
+      }
+    },
+    {
+      "claim": "Both routes completed 180 fixed requests in each comparison. The successor reached all 12 target widths.",
+      "domain": "DEV60 and DEV62 comparisons",
+      "id": "C41",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "The two older timeouts did not recur on the direct route either. Work per polynomial cell changed.",
+      "requirements": [
+        "B028",
+        "B051",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev60/performance/DEV60_PERFORMANCE.json": "8cfa6413a68aaddc29d67e95e01732a819108b8e86b7dc269c79fdfc8a58a6be",
+        "verification/dev60/performance/README.md": "a5e2e55f282ef823ef8c037607ad8cbbfe63e4264b423df2ff00bafab411b9dc",
+        "verification/dev62/results/DEV62_REPETITION.json": "8d882ded0fa173a48573768e761c2f72d6c92cfead48b3dd21f7499046635961"
+      }
+    },
+    {
+      "claim": "The small-rate Poisson tail uses a positive series. At exposure 10⁻¹⁶ the seed-5 regression retains 10,000 coordinates.",
+      "domain": "Censored counts",
+      "id": "C42",
+      "independent_acceptance": false,
+      "kind": "Control",
+      "limitation": "Unresolved probability mass must stop the write. Binary64 has a finite range.",
+      "requirements": [
+        "B021",
+        "B028",
+        "F002"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev61/runtime/ffbbp/dev61_count.py": "b6a1d32a3dc952b6ef5ec0fd36df869a94cdbc5257fe9de804ac627770151f1e",
+        "verification/dev61/tests/test_tails.py": "3c17c94d50a136f6e21af077e88a8df97d697d4b82f9892e6fceb2e4bf4fa887"
+      }
+    },
+    {
+      "claim": "Rational evidence with a positive polynomial as small as 10⁻⁴⁰⁰ has a logarithm regression. The displayed probability may round to zero.",
+      "domain": "P2 display",
+      "id": "C43",
+      "independent_acceptance": false,
+      "kind": "Control",
+      "limitation": "The exact zero case is refused. Unresolved display rounding can also be refused.",
+      "requirements": [
+        "B011",
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev61/p2/README.md": "822c03d7db897364caac110286a22446517a4dda7aabfa5a8e38f3e4e757f483",
+        "verification/dev61/p2/controls.py": "c6508db2512d8f77e9965aa75fce05f686ce2aa4825de3268d73bb84f3ce3b6d",
+        "verification/dev61/p2/evidence.py": "98b3e846e3d8aa8a58d1db7bde6fd9589c3bce10e3f6881180839828f1a05a3c"
+      }
+    },
+    {
+      "claim": "The N29 tests reconstruct joint paths, origins and Gaussian moments and exercise a pinned historical replay.",
+      "domain": "Posterior replay",
+      "id": "C44",
+      "independent_acceptance": false,
+      "kind": "Control",
+      "limitation": "The two-epoch synthetic comparison neither authenticates a real sensor nor verifies all posterior owners.",
+      "requirements": [
+        "B005",
+        "B007",
+        "B020",
+        "F002"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev61/runtime/ffbbp/dev61_posterior.py": "5b8e18ef1228767abf5712ae7983b5caf20de0786956a642500b27ffe9107e69",
+        "verification/dev61/tests/test_posterior.py": "da5acc4af6c845cb85f31333d0f87e6d5d40a530d4ba9553679f6e2863f9fdf1"
+      }
+    },
+    {
+      "claim": "The clock model sums ordered emissions over possible origins and bounds association loss separately from trajectory pruning.",
+      "domain": "Association",
+      "id": "C45",
+      "independent_acceptance": false,
+      "kind": "Derivation",
+      "limitation": "The finite clock prior is independent of the path. Informative availability needs a model.",
+      "requirements": [
+        "B009",
+        "B015",
+        "B020",
+        "B028"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev61/BOUNDS.md": "ba1f73ce48e669f4d72cc4b02e0b63f868e588e819c079d4bab5efcd39fb2bd9",
+        "verification/dev61/runtime/ffbbp/dev61_bounds.py": "eebb89e8781c47e685fe6a2f7f615c7abc760947e884a1fc9264ba91c830d4d5",
+        "verification/dev61/tests/test_bounds.py": "fb74b3400b617234c981828629f7ca680e4072de907919192a36e8406fd750f5"
+      }
+    },
+    {
+      "claim": "The 8,028 identities divide into 7,807 direct or restored results, 217 separate verifications and four comparisons on historical sources only.",
+      "domain": "DEV61 census",
+      "id": "C46",
+      "independent_acceptance": false,
+      "kind": "Aggregate",
+      "limitation": "No single clean sweep is implied. Restricted runs cannot be reconstructed from public data alone.",
+      "requirements": [
+        "F001",
+        "F003"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev61/archives/README.md": "4b57095a327c9e42b47ebd6b85ff09ef089b44120213aede5212bd18f59eb26b",
+        "verification/dev61/census.py": "b7706d30966c532445b204025629ae20401f83010ddd15bd793959c7a2ce834e",
+        "verification/dev62/results/DEV61_CENSUS.json": "d2d13aefb6a7d4f723220001745199a93f5da945946f45b88cc0c6e0fa0bd1b1"
+      }
+    },
+    {
+      "claim": "The 74 decisions comprise 42 behavioral examples, 19 controls, six component records, two absent JRDB studies and five publication tasks.",
+      "domain": "DEV61 review",
+      "id": "C47",
+      "independent_acceptance": false,
+      "kind": "Aggregate",
+      "limitation": "The categories describe evidence available at DEV61. None certifies an original exit.",
+      "requirements": [
+        "B062",
+        "B064",
+        "B068",
+        "F005"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev61/audit.py": "1a4114dc426969046eacc14291cf2639de7655058d2e0852c31d118cd0ebad8f",
+        "verification/dev62/review.tsv": "82bc199c412962599784aea665d1b5dacd94106fd66c8c487c1c0a7263f772a2"
+      }
+    },
+    {
+      "claim": "The root build binds a materialized runtime to version 2.0.0.post2.dev61+build20261215. Source, wheel and installed checks have distinct roles.",
+      "domain": "DEV61 package",
+      "id": "C48",
+      "independent_acceptance": false,
+      "kind": "Contract",
+      "limitation": "A verified local build does not qualify every worker or establish redistribution rights.",
+      "requirements": [
+        "B001",
+        "B061",
+        "B067"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "verification/dev61/distribution.py": "d9c0de79020225e7f17677ff0560cecbbdfedc22d5371809fa11f720e54e55ac",
+        "verification/dev61/edition.py": "d34e2f40e4a834916a0d9949009eb4c5209350b7f32f1f825bf9d91b3645194d",
+        "verification/dev61/source.json": "fb40e5efa15485e3ffe671a21ef4f1a19c56eee18c188d58eae72fb5638aa012"
+      }
+    },
+    {
+      "claim": "The historical record retains strong coupling, particle degeneracy, rejuvenation, temporal amplitude and bootstrap undercoverage failures.",
+      "domain": "Adverse results",
+      "id": "C49",
+      "independent_acceptance": false,
+      "kind": "Record",
+      "limitation": "The backlog flags adverse results. It supplies no new effect estimate. Keep incompatible S6 designs separate.",
+      "requirements": [
+        "B027",
+        "B057",
+        "B064"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/docs/dynamic.md": "8952c2a9c212fa685595bb670b5093f596fc95dbb68855ecab6afcb6368044ab",
+        "runtime/source/release/FULL_BACKLOG_CANONICAL.json": "6766bd1b3507e4e67e5ce59b28f0f0233e8a9ae134e64b50ef04a74e1f0a00a9",
+        "verification/dev60/science/README.md": "7a582e69e4cc2d973cd7a84cdeb38ee578373e07c6298e651c87468cd06cb9d1"
+      }
+    },
+    {
+      "claim": "With finite choices, finite scores, positive normalizers and normalized conditional rows, summing over births, survival, partitions, responses and sites preserves total probability, including an empty population.",
+      "domain": "Population kernel",
+      "id": "C50",
+      "independent_acceptance": false,
+      "kind": "Derivation",
+      "limitation": "The argument assumes a partition model. It does not prove binary64 conformance, overlapping-group closure or general continuous inference.",
+      "requirements": [
+        "B016",
+        "B018",
+        "B063"
+      ],
+      "review": "PENDING_INDEPENDENT_REVIEW",
+      "sources": {
+        "runtime/source/ffbbp/variable_group.py": "b003008853b53dd39849732debdd823a9558d09a53f855ed2a0e93d88d5ef46c",
+        "runtime/source/ffbbp/variable_group_reference.py": "61b63e20a16716e69e09ddd17a18171f9b049de050b3940acb25da84b88e6e07",
+        "runtime/source/tests/test_b016_variable_cardinality.py": "fa21a559a14a84b5788ab57ac1a2e49ff28d7411938d0428a29815d43fcbe489"
+      }
+    }
+  ],
+  "families_sha256": "c187a42ca72840d8fe4348b50d13637e5bb961c2271fc3b99aec6b64249dadb4",
+  "independent_acceptances": 0,
+  "release_authorized": false,
+  "schema": "FFBBP_DEV62_CLAIMS_V1",
+  "source_revision": "b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433"
+}
