@@ -1,0 +1,277 @@
+--- a/ffbbp/p1p2_r80_ref_a.py
++++ b/ffbbp/p1p2_r80_ref_a.py
+@@ -38,11 +38,40 @@
+     b=np.zeros(len(m));b[1]=family['field_gain'];b[2]=family['nuisance_gain'];b[-1]=family['operator_gain']
+     v=float(b@P@b);mu=float(b@m)
+     offset=math.log(e)+family['log_rate']+family['pair_log_rate_gain']*int(paired)
+-    if v<1e-15:
+-        rate=math.exp(offset+mu)
+-        return m,P,n*math.log(rate)-rate-math.lgamma(n+1)
++    if v<1e-12:
++        # A small nonzero projection still shifts the mean at first order in b.
++        # Keep the log intensity when exp(log_rate) underflows, even at n=0.
++        center=offset+mu
++        if center>700:raise C.Refusal('R80_A_COUNT_RATE_RANGE')
++        rate=math.exp(center)
++        base=n*center-rate-math.lgamma(n+1)
++        if not np.any(b):return m,P,base
++        scale=float(np.max(np.abs(b)))
++        unit=b/scale
++        q=float(unit@P@unit)
++        if not math.isfinite(q) or q<=0:raise C.Refusal('R80_A_COUNT_PROJECTION')
++        delta=scale*math.sqrt(2*q)*_NODES
++        log_ratio=n*delta-rate*np.expm1(delta)
++        peak=float(np.max(log_ratio))
++        terms=_WEIGHTS*np.exp(log_ratio-peak)/math.sqrt(math.pi)
++        total=float(np.sum(terms))
++        p=terms/total
++        # Gaussian integration by parts gives E[X]=m+Pb E[n-lambda]
++        # and Cov[X]=P+Pb(Pb)' (Var[lambda]-E[lambda]) under the tilt.
++        intensity=rate*np.exp(delta)
++        avg=float(p@intensity)
++        variance=float(p@((intensity-avg)**2))
++        pb=P@b
++        nm=m+pb*(n-avg)
++        NP=P+np.outer(pb,pb)*(variance-avg)
++        NP=(NP+NP.T)*.5
++        if not np.all(np.isfinite(NP)) or np.linalg.eigvalsh(NP).min() < -1e-9:
++            raise C.Refusal('R80_A_TILTED_COVARIANCE_NONPSD')
++        return nm,NP,base+peak+math.log(total)
+     w=mu+math.sqrt(2*v)*_NODES
+-    rate=np.exp(np.clip(offset+w,-700,600))
++    # Tiny rates may round to zero. A lower log-rate cutoff would invent mass.
++    with np.errstate(under='ignore'):
++        rate=np.exp(np.minimum(offset+w,600))
+     ll=-rate+n*(offset+w)-math.lgamma(n+1)
+     peak=float(np.max(ll))
+     z=_WEIGHTS*np.exp(ll-peak)/math.sqrt(math.pi)
+--- a/ffbbp/p1p2_r81_transaction.py
++++ b/ffbbp/p1p2_r81_transaction.py
+@@ -41,8 +41,8 @@
+ # Freeze the exact inherited R8.0 math source (filled during additive seal).
+ R80_MATH_SHA = {
+     'ffbbp/p1p2_r80_contract.py':'8448764f6ed50c6f089042c85001a88765043aae3a8ead2b54ede0e58c51fe26',
+-    'ffbbp/p1p2_r80_ref_a.py':'a60df39b05f20c44da0077d122023a219522690f71c203bd34b373843ffb097d',
+-    'ffbbp_research_reference/p1p2_r80_oracle_b.py':'8af8d077ee0d0c149366c3a525370b3abd95adbf109b3d973990e77404e187a6',
++    'ffbbp/p1p2_r80_ref_a.py':'432e157666cae0d2f686a4643e0dc88e15077fecff652e70b5d97743166dfaa8',
++    'ffbbp_research_reference/p1p2_r80_oracle_b.py':'d64144adf551018c1b464965b30a1dfca7eb4b881fb7902c465ccfe1a1f347b2',
+ }
+
+ class Refusal(ValueError):pass
+@@ -292,14 +292,22 @@
+     variance=float(coeff @ np.asarray(P,dtype=float) @ coeff)
+     if variance<-1e-12:raise Refusal('R81_TILT_NEGATIVE_BASE_VARIANCE')
+     if e==0:logn=0.
++    elif n==0 and not any(gains):
++        # The constant zero-count log likelihood is exactly minus the rate.
++        logn=-e*math.exp(float(c['log_rate'])+float(c['pair_log_rate_gain'])*int(common['pair_indicator']))
+     else:
+         offset=math.log(e)+float(c['log_rate'])+float(c['pair_log_rate_gain'])*int(common['pair_indicator'])
+         nodes=mu+math.sqrt(2*max(variance,0.))*_NODES
+-        l=-np.exp(np.clip(offset+nodes,-700,600))+n*(offset+nodes)-math.lgamma(n+1)
++        with np.errstate(under='ignore'):
++            l=-np.exp(np.minimum(offset+nodes,600))+n*(offset+nodes)-math.lgamma(n+1)
+         peak=float(np.max(l))
+         z=float(np.dot(_WEIGHTS,np.exp(l-peak))/math.sqrt(math.pi))
+         if not math.isfinite(z) or z<=0:raise Refusal('R81_TILT_ZERO_INTEGRAL')
+         logn=peak+math.log(z)
++        if n==0 and float(np.min(l))>-.01:
++            # E[exp(l)] is close to one. Integrate its small deviation instead.
++            with np.errstate(under='ignore'):
++                logn=math.log1p(float(np.dot(_WEIGHTS,np.expm1(l))/_WEIGHTS.sum()))
+     return {**common,'count':n,'exposure':e,'log_rate':float(c['log_rate']),
+             'pair_log_rate_gain':float(c['pair_log_rate_gain']),
+             'linear_indices':list(idx),'linear_gains':list(gains),
+--- a/ffbbp_research_reference/p1p2_r80_oracle_b.py
++++ b/ffbbp_research_reference/p1p2_r80_oracle_b.py
+@@ -29,11 +29,39 @@
+     b=np.zeros(len(m));b[1]=c['field_gain'];b[2]=c['nuisance_gain'];b[-1]=c['operator_gain']
+     mu=float(b@m);v=float(b@P@b)
+     offset=math.log(e)+c['log_rate']+c['pair_log_rate_gain']*int(paired)
+-    if v<1e-15:
+-        L=math.exp(offset+mu)
+-        return m,P,n*math.log(L)-L-math.lgamma(n+1)
++    if v<1e-12:
++        # Integrate in standard-normal coordinates. Scaling the projection first
++        # avoids dividing by a near-zero variance, even when b'Pb underflows.
++        log_lam=offset+mu
++        if log_lam>700:raise C.Refusal('R80_B_COUNT_RATE_RANGE')
++        lam0=math.exp(log_lam)
++        log_base=n*log_lam-lam0-math.lgamma(n+1)
++        scale=max(map(abs,b))
++        if not scale:return m,P,log_base
++        direction=b/scale
++        variance=float(direction@P@direction)
++        if not math.isfinite(variance) or variance<=0:raise C.Refusal('R80_B_COUNT_PROJECTION')
++        sd=math.sqrt(variance)
++        response=(P@direction)/sd
++        t=math.sqrt(2.)*_X
++        d=(scale*sd)*t
++        ll=n*d-lam0*np.expm1(d)
++        maximum=float(np.max(ll))
++        weights=_W*np.exp(ll-maximum)
++        norm=float(np.sum(weights))
++        # Remove the constant weight analytically from the odd moment.
++        first=float((_W*np.expm1(ll-maximum))@t)/norm
++        second=float(weights@((t-first)**2))/norm
++        mean=m+response*first
++        cov=P+np.outer(response,response)*(second-1.)
++        cov=(cov+cov.T)*.5
++        if not np.all(np.isfinite(cov)) or np.linalg.eigvalsh(cov).min() < -1e-9:
++            raise C.Refusal('R80_B_TILTED_COVARIANCE_NONPSD')
++        return mean,cov,log_base+maximum+math.log(norm/math.sqrt(math.pi))
+     nodes=mu+math.sqrt(2*v)*_X
+-    lam=np.exp(np.clip(offset+nodes,-700,600))
++    # Tiny rates may round to zero. A lower log-rate cutoff would invent mass.
++    with np.errstate(under='ignore'):
++        lam=np.exp(np.minimum(offset+nodes,600))
+     logs=n*(offset+nodes)-lam-math.lgamma(n+1)
+     maximum=float(np.max(logs));weights=_W*np.exp(logs-maximum)/math.sqrt(math.pi)
+     norm=float(np.sum(weights))
+--- a/ffbbp_research_reference/p1p2_r81_offline.py
++++ b/ffbbp_research_reference/p1p2_r81_offline.py
+@@ -31,8 +31,8 @@
+     'ffbbp/p1p2_r74_ref_a.py':'de6a494bf1b02140122d9c7c43945567ce0dbe6bbf26d76a4e24fac3f01b268a',
+     'ffbbp_research_reference/p1p2_r74_oracle_b.py':'21dfa50a90fff5dd1f39951f3df807d2b03363e484773cfb1e08053044ee285f',
+     'ffbbp/p1p2_r80_contract.py':'8448764f6ed50c6f089042c85001a88765043aae3a8ead2b54ede0e58c51fe26',
+-    'ffbbp/p1p2_r80_ref_a.py':'a60df39b05f20c44da0077d122023a219522690f71c203bd34b373843ffb097d',
+-    'ffbbp_research_reference/p1p2_r80_oracle_b.py':'8af8d077ee0d0c149366c3a525370b3abd95adbf109b3d973990e77404e187a6',
++    'ffbbp/p1p2_r80_ref_a.py':'432e157666cae0d2f686a4643e0dc88e15077fecff652e70b5d97743166dfaa8',
++    'ffbbp_research_reference/p1p2_r80_oracle_b.py':'d64144adf551018c1b464965b30a1dfca7eb4b881fb7902c465ccfe1a1f347b2',
+ }
+ EVENT_ID=re.compile(r'[A-Za-z0-9_.:-]{1,100}\Z')
+ _NODES,_WEIGHTS=hermgauss(104)
+@@ -162,12 +162,19 @@
+     m=float(gain@mean);variance=max(0.,float(gain@P@gain))
+     exposure=float(c['exposure']);count=int(c['count'])
+     if exposure==0:logz=0.
++    elif count==0 and not any(w):
++        logz=-exposure*math.exp(float(c['log_rate'])+float(c['pair_log_rate_gain'])*int(paired))
+     else:
+         shift=math.log(exposure)+float(c['log_rate'])+float(c['pair_log_rate_gain'])*int(paired)
+         s=m+np.sqrt(2*variance)*_NODES
+-        ll=count*(shift+s)-np.exp(np.clip(shift+s,-700,600))-math.lgamma(count+1)
++        with np.errstate(under='ignore'):
++            ll=count*(shift+s)-np.exp(np.minimum(shift+s,600))-math.lgamma(count+1)
+         peak=float(np.max(ll))
+         logz=peak+math.log(float(np.dot(_WEIGHTS,np.exp(ll-peak))/math.sqrt(math.pi)))
++        if count==0 and min(ll)>-.01:
++            # Sum the complement with a compensated scalar reduction.
++            lost=math.fsum(float(wt)*(-math.expm1(float(y))) for wt,y in zip(_WEIGHTS,ll))
++            logz=math.log1p(-lost/math.fsum(_WEIGHTS))
+     return {**spec,'count':count,'exposure':exposure,'log_rate':float(c['log_rate']),
+             'pair_log_rate_gain':float(c['pair_log_rate_gain']),
+             'linear_indices':list(idx),'linear_gains':list(w),
+--- a/ffbbp_research_reference/p1p2_r83_interval_count.py
++++ b/ffbbp_research_reference/p1p2_r83_interval_count.py
+@@ -11,7 +11,7 @@
+ from __future__ import annotations
+ from fractions import Fraction as Q
+ from math import factorial, isqrt, isfinite
+-from mpmath import iv
++from mpmath.ctx_iv import MPIntervalContext
+
+ SCHEMA='FFBBP_P1P2_R83_SCALAR_POISSON_GAUSSIAN_INTERVAL_V1'
+ RELEASE='DENY_FULL_RELEASE'
+@@ -70,20 +70,13 @@
+     n=-mantissa if sign else mantissa
+     return Q(n*(2**exponent)) if exponent>=0 else Q(n,2**(-exponent))
+
+-def _iv_q(q):
++def _iv_q(iv,q):
+     q=Q(q)
+     return iv.mpf(q.numerator)/iv.mpf(q.denominator)
+
+ def _bounds_of_iv(x):
+     a,b=x._mpi_
+     return (_mpf_endpoint_to_q(a),_mpf_endpoint_to_q(b))
+-
+-def _to_iv_interval(pair):
+-    lo,hi=pair
+-    if lo>hi:raise Refusal('R83_REVERSED_ENCLOSURE')
+-    # Using | on interval objects is not defined; constructor from rational endpoints
+-    # constructed by evaluating the ratio directly with outward rounding.
+-    return iv.mpf([str(float(lo)),str(float(hi))])
+
+ def integrate(*,mu:float,variance:float,exposure:float,log_rate:float,field_offset:float,count:int,
+               N:int=16384,dps:int=55,tail_T:int=10,max_normalized_width:float=0.00001):
+@@ -101,6 +94,8 @@
+     if type(N) is not int or N not in (2048,4096,8192,16384,32768,65536):raise Refusal('R83_UNSUPPORTED_MESH')
+     if type(dps) is not int or not(40<=dps<=100):raise Refusal('R83_PRECISION_SUPPORT')
+     if not(0<max_normalized_width<=1):raise Refusal('R83_BAD_WIDTH_GATE')
++    # Precision belongs to this integration, never the global interval context.
++    iv=MPIntervalContext()
+     iv.dps=dps
+     T=tail_T
+     if T!=10:raise Refusal('R83_UNSUPPORTED_TAIL_CUTOFF')
+@@ -126,13 +121,13 @@
+         factors[0]+=v0
+         factors[1]+=v0*z
+         factors[2]+=v0*z*z
+-    hscale=_iv_q(Q(2*T,3*N))
++    hscale=_iv_q(iv,Q(2*T,3*N))
+     moment_intervals=[];rational_bounds=[]
+     for k in range(3):
+         error=simpson_error[k]+tail_error[k]
+         interval=factors[k]*hscale
+         # error bounds are themselves represented outward via iv.
+-        interval+=iv.mpf([-1,1])*_iv_q(error)
++        interval+=iv.mpf([-1,1])*_iv_q(iv,error)
+         lo,hi=_bounds_of_iv(interval)
+         rational_bounds.append((lo,hi))
+         moment_intervals.append(interval)
+@@ -142,8 +137,8 @@
+     variance_t=m2/m0-mean_t*mean_t
+     if _bounds_of_iv(variance_t)[0]<=0:raise Refusal('R83_VARIANCE_NOT_CERTIFIED_POSITIVE')
+     normalized=[mean_t,variance_t]
+-    maxwidth=max(float(hi-lo) for lo,hi in (_bounds_of_iv(x) for x in normalized))
+-    if maxwidth>max_normalized_width:raise Refusal('R83_CERTIFIED_WIDTH_OVER_GATE')
++    maxwidth=max(hi-lo for lo,hi in (_bounds_of_iv(x) for x in normalized))
++    if maxwidth>Q.from_float(max_normalized_width):raise Refusal('R83_CERTIFIED_WIDTH_OVER_GATE')
+     def pack(x):
+         lo,hi=_bounds_of_iv(x)
+         return {'lo':str(lo.numerator)+'/'+str(lo.denominator),
+--- a/ffbbp_research_reference/p1p2_r84_mixture_bounds.py
++++ b/ffbbp_research_reference/p1p2_r84_mixture_bounds.py
+@@ -187,6 +187,8 @@
+     Every input interval is an ASSUMED enclosure of the exact upstream
+     source-origin/Gaussian computation.  The only certified part is the
+     deterministic interval propagation conditional on those assumptions.
++    The scalar certificate's count, offset and exposure must apply to every
++    row. The width gate covers every returned interval, including components.
+     """
+     if type(data) is not dict or set(data)!={'schema','provenance','parent_profile','source_case_sha256','common_coordinates','count_coefficients','r83_certificate','components'}:
+         raise Refusal('R84_WRONG_INPUT_SCHEMA')
+@@ -248,8 +250,13 @@
+     posterior_cov=[[rawsecond[i][j]-posterior_mean[i]*posterior_mean[j] for j in range(6)] for i in range(6)]
+     for i in range(6):
+         if posterior_cov[i][i].l<=0:raise Refusal('R84_POSTERIOR_VARIANCE_UNCERTIFIED')
+-    widths=[evidence.width(),* [v.width() for v in posterior_mean],*[t.width() for row in posterior_cov for t in row]]
+-    if max(widths)>maximum_width:raise Refusal('R84_MIXTURE_WIDTH_GATE')
++    outputs=[evidence,*posterior_mean,*(x for row in posterior_cov for x in row),
++             *weights,*(row[1] for row in enriched),*(x for row in enriched for x in row[2])]
++    # Endpoints lie on a common integer grid. Compare before float rounding.
++    width=Fraction(max(x.u-x.l for x in outputs),S)
++    if width>Fraction.from_float(maximum_width):raise Refusal('R84_MIXTURE_WIDTH_GATE')
++    reported=float(width)
++    if reported<width:reported=math.nextafter(reported,math.inf)
+     return {'schema':'FFBBP_P1P2_R84_CONDITIONAL_MIXTURE_PROPAGATION_REPORT_V1',
+             'qualification':'CONDITIONAL_DOWNSTREAM_BOUNDS_ONLY',
+             'upstream_gaussian_conditioning_certified':False,
+@@ -264,4 +271,4 @@
+                            'common_mean':[v.report() for v in r[2]]} for i,r in enumerate(enriched)],
+             'common_posterior_mean':[v.report() for v in posterior_mean],
+             'common_posterior_covariance':[[v.report() for v in row] for row in posterior_cov],
+-            'max_output_width':max(widths),'accepted_max_output_width':maximum_width}
++            'max_output_width':reported,'accepted_max_output_width':maximum_width}
+--- a/ffbbp_research_reference/u03_certify.py
++++ b/ffbbp_research_reference/u03_certify.py
+@@ -17,7 +17,7 @@
+ SCHEMA='FFBBP_U03_R841_END_TO_END_SELECTED_QUANTITIES_V1'
+ MAX_WIDTH=0.001
+ MESHES=(8192,16384,32768)
+-PARENT_NUMERICAL_SHA={'ffbbp_research_reference/p1p2_r83_interval_count.py': 'bf295ed522c0fb4a6a41a7e1d809e58e79df57cbeda6a4aa7165fd61c7544eb7', 'ffbbp_research_reference/p1p2_r84_mixture_bounds.py': 'bcc4be8eee8ad7c326fde258613d8d943363fc338303cfe9b3db3163e6e052db'}
++PARENT_NUMERICAL_SHA={'ffbbp_research_reference/p1p2_r83_interval_count.py': '71c97f22e64402e09b7d2789faec7e98c979417b7a4a4da7762cdee434ac9021', 'ffbbp_research_reference/p1p2_r84_mixture_bounds.py': '86e1fd8a976692c24d120f4c779a6aaf66a418392415be975a5936a77ff9d430'}
+
+ class Refusal(ValueError):pass
+

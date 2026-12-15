@@ -811,7 +811,7 @@
       }
     },
     {
-      "claim": "The root build binds a materialized runtime to version 2.0.0.post2.dev61+build20261215. Source, wheel and installed checks have distinct roles.",
+      "claim": "The DEV61 baseline build binds a materialized runtime to version 2.0.0.post2.dev61+build20261215. Source, wheel and installed checks have distinct roles.",
       "domain": "DEV61 package",
       "id": "C48",
       "independent_acceptance": false,
@@ -824,9 +824,9 @@
       ],
       "review": "PENDING_INDEPENDENT_REVIEW",
       "sources": {
-        "verification/dev61/distribution.py": "d9c0de79020225e7f17677ff0560cecbbdfedc22d5371809fa11f720e54e55ac",
-        "verification/dev61/edition.py": "d34e2f40e4a834916a0d9949009eb4c5209350b7f32f1f825bf9d91b3645194d",
-        "verification/dev61/source.json": "fb40e5efa15485e3ffe671a21ef4f1a19c56eee18c188d58eae72fb5638aa012"
+        "verification/dev61/distribution.py": "7584717f7f6030bb29e70c5f61255c4ccc2c8f166012b7042a537b2bb8a01c75",
+        "verification/dev61/edition.py": "c136c0523006d3608300c50f79c5c8c4b54ca9d1ac98eabb69facca0814af3e2",
+        "verification/dev61/source.json": "969289562b7822723ba772721b4a4f3d3162b0fd28671dcb0a5b626fd31be14c"
       }
     },
     {
@@ -868,7 +868,7 @@
       }
     }
   ],
-  "families_sha256": "f49332d39a3a28b24838b60dab11082450423479d501030fd954cbf40a875928",
+  "families_sha256": "1dd4a3904476b10c9ccafdb7a77822d2aa602e5b4aa1b62b77472e92d936cc9f",
   "independent_acceptances": 0,
   "release_authorized": false,
   "schema": "FFBBP_DEV62_CLAIMS_V1",

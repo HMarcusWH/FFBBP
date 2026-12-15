@@ -68,7 +68,7 @@ def prepare(target):
         "parent_source_sha256": previous["source_sha256"],
         "dependency_locks": previous["dependency_locks"],
         "preparation": {str(p.relative_to(ROOT)): digest(p) for p in (
-            ROOT / "pyproject.toml", HERE / "ffbbp_backend.py", Path(__file__).resolve(),
+            HERE / "pyproject.toml", HERE / "ffbbp_backend.py", Path(__file__).resolve(),
             HERE / "tails.py", HERE / "closing.py", HERE / "native/admission.py", parent.LOCK)},
         "additions": {k: after[k] for k in sorted(extra.keys() | previous["additions"].keys())},
         "changed": changed, "source_files": len(after),

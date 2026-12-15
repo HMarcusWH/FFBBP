@@ -16,7 +16,7 @@ To reproduce the quickstart in Python, use the [finite group filter](#finite-gro
 | Reserve a local computation | [`ffbbp.work_control`](../runtime/source/ffbbp/work_control.py) | A resource reservation and a settlement record |
 | Exercise the separate local service | [`ffbbp.api`](../runtime/source/ffbbp/api.py) and [operations guide](SECURITY_PROFILE.md) | Health and signed local analysis receipts. The HTTP result is an aggregate view. |
 
-The examples use the **installed** versions of these modules. The [assembler](../verification/dev61/edition.py) applies edits to inherited source files during the build.
+The examples use the **installed** versions of these modules. The [assembler](../verification/maintenance/ffbbp_maintenance.py) applies the [maintenance corrections](../verification/maintenance/README.md) to a temporary copy of the DEV61 research runtime.
 
 ## Finite group filter
 

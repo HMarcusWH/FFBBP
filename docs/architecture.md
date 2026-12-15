@@ -37,7 +37,7 @@ A model specifies which roles coexist, the shared field and nuisance variables, 
 
 **Finite group example.** The [fixed-slot model in M3](specification/model.md#m3) describes how entities appear, move and form groups. By default, `ffbbp epoch-demo` takes the enumeration route in [the CLI](../runtime/source/ffbbp/cli.py). It saves the model, physical epochs, posterior and a run record. `ffbbp epoch-infer` can replay those inputs. The calculation uses binary64 arithmetic. The enumeration covers the specified finite states, while the output explicitly says `NOT_INTERVAL_CERTIFIED`.
 
-**Two-epoch H/G/C/O reference.** The [N29 model](../runtime/source/ffbbp/n29_variable_hgco.py) combines a physical and group history with H and C returns and a terminal Gaussian measurement model. The [observation law in M5](specification/model.md#m5) distinguishes three cases. For a count opportunity, `UNAVAILABLE` gives a factor of one. A `SCHEDULED_MISSING` report contributes the modeled probability of missing the report. An active `EMPTY` observation contributes the probability of observing and reporting zero. A count of two or more maps to one censored event. The [DEV61 count calculation](../verification/dev61/runtime/ffbbp/dev61_count.py) preserves small positive tail probabilities and refuses a tail that it cannot resolve.
+**Two-epoch H/G/C/O reference.** The [generator correction](../verification/maintenance/patches/generator.patch) restores the specified operator covariance. Reuse an identical saved input when comparing old and new inference. Regenerate draws to study calibration under the corrected law. The [N29 model](../runtime/source/ffbbp/n29_variable_hgco.py) combines a physical and group history with H and C returns and a terminal Gaussian measurement model. The [observation law in M5](specification/model.md#m5) distinguishes three cases. For a count opportunity, `UNAVAILABLE` gives a factor of one. A `SCHEDULED_MISSING` report contributes the modeled probability of missing the report. An active `EMPTY` observation contributes the probability of observing and reporting zero. A count of two or more maps to one censored event. The [DEV61 count calculation](../verification/dev61/runtime/ffbbp/dev61_count.py) preserves small positive tail probabilities and refuses a tail that it cannot resolve.
 
 **Finite association smoother.** [The smoothing implementation](../verification/dev61/runtime/ffbbp/dev61_bounds.py) takes an explicit history, ordered marks and a finite distribution over acquisition times. It applies a scan at the hypothesized physical time, even when the report arrived later. Its assumptions include a clock prior independent of the physical path. If delays depend on the state, that dependence needs its own model.
 
@@ -66,13 +66,13 @@ A run directory from `epoch-demo` and an N30 database serve different purposes. 
 
 ## How the package is built
 
-The root [project file](../pyproject.toml) selects the DEV61 build backend. The [edition builder](../verification/dev61/edition.py) starts from the [DEV60 staging contract](../verification/dev60/distribution/source.json), applies the reviewed changes in a temporary copy and compares the resulting file inventory with the [DEV61 manifest](../verification/dev61/source.json). The backend builds the distribution from that copy. A direct reading of `runtime/source/` alone misses these changes.
+The root [project file](../pyproject.toml) selects the maintenance backend. The [edition builder](../verification/maintenance/ffbbp_maintenance.py) starts from the [original DEV61 runtime](../verification/dev61/source.json), applies the reviewed changes in a temporary copy and compares the resulting file inventory with the [maintenance manifest](../verification/maintenance/source.json). The backend builds the distribution from that copy. A direct reading of `runtime/source/` alone misses these changes.
 
 For example, the N29 and N30 paths above identify the inherited code. The [count and journal changes](../verification/dev61/tails.py) are applied during staging. To examine what actually enters the candidate, run these commands from the repository root in the [reference environment](INSTALL.md).
 
 ```bash
 work=$(mktemp -d)
-python -I -B verification/dev61/edition.py --stage "$work/source"
+python -I -B verification/maintenance/ffbbp_maintenance.py --stage "$work/source"
 ```
 
 Compare `$work/source/ffbbp/n30_durable_replay.py` with the inherited source. Keep that temporary tree outside the import path when testing the installed package. The [distribution checks](../verification/dev61/distribution.py) compare builds and exercise the installed package from an empty directory.

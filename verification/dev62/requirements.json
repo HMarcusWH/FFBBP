@@ -1,5 +1,5 @@
 {
-  "audit_sha256": "797bbad10cb8efda546688c6f5d325aec648d530b29356ce76d22b5644551cbd",
+  "audit_sha256": "8c27c2d6378b9e5c8abad3742e787603880e603c9acdfb2da4c7fa2a1286e72b",
   "edition_source_sha256": "09a66bb40e3a20af664df2dba83f8af742554df2b7585a0153879539804a78c8",
   "examples": {
     "@audit": {
@@ -10,7 +10,7 @@
     "@build": {
       "path": "verification/dev61/distribution.py",
       "procedure": "Wheel, cold installation and software inventory",
-      "sha256": "d9c0de79020225e7f17677ff0560cecbbdfedc22d5371809fa11f720e54e55ac"
+      "sha256": "7584717f7f6030bb29e70c5f61255c4ccc2c8f166012b7042a537b2bb8a01c75"
     },
     "@census": {
       "path": "verification/dev61/census.py",

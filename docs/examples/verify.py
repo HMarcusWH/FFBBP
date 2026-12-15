@@ -21,7 +21,7 @@ import tempfile
 import time
 import unittest
 
-VERSION = "2.0.0.post2.dev61+build20261215"
+VERSION = "2.0.0.post2.dev61+build20261215.1"
 
 
 def check_installation():

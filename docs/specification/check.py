@@ -15,7 +15,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-EDITION = "2.0.0.post2.dev61+build20261215"
+EDITION = "2.0.0.post2.dev61+build20261215.1"
 PROGRAMME_SHA = "0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620"
 
 
