@@ -1,0 +1,396 @@
+{
+  "edition": "DEV62",
+  "runtime": "2.0.0.post2.dev61+build20261215",
+  "baseline": "b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433",
+  "source": "runtime/records/programme.json",
+  "source_sha256": "0d6169dc92f51481373779907d8b2a2f13e56f2229312c3be8f3e05d3f6f8620",
+  "independent_acceptance": false,
+  "obligations": {
+    "M01": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B004",
+        "B005",
+        "B010",
+        "B011",
+        "B013",
+        "B014",
+        "B016",
+        "B021",
+        "B022",
+        "B023",
+        "B024",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Joint probability laws and observation measures",
+      "sections": [
+        "model.md#m1",
+        "model.md#m3",
+        "model.md#m4",
+        "model.md#m5"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_u05_coupled_joint.py",
+        "runtime/source/tests/test_u07_count_operator.py"
+      ],
+      "scope": "Each selected factor has a specified measure and normalization.",
+      "open_review": "Establish the full factorization, selection and source assumptions for each intended experiment."
+    },
+    "M02": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B010",
+        "B011",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Finite references and evidence normalization",
+      "sections": [
+        "inference.md#i1",
+        "bounds.md#b6"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_multisensor_group_extension.py",
+        "verification/dev61/p2/controls.py"
+      ],
+      "scope": "Finite opportunity models and positive rational evidence on the specified examples.",
+      "open_review": "Require a separately constructed reference on every selected profile, with matched measure and support."
+    },
+    "M03": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B004",
+        "B006",
+        "B009",
+        "B010",
+        "B011",
+        "B012",
+        "B013",
+        "B014",
+        "B063",
+        "F003",
+        "F004",
+        "F005"
+      ],
+      "reading_guide": "Sensor dependence, acquisition and association",
+      "sections": [
+        "model.md#m2",
+        "model.md#m4",
+        "inference.md#i4",
+        "bounds.md#b4"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_e3_cluster_pmbm.py",
+        "verification/dev61/tests/test_bounds.py"
+      ],
+      "scope": "Conditional emissions, ordered or point-pattern observations and discrete acquisition laws.",
+      "open_review": "Justify nuisance, clock, reporting and dependence assumptions for the source before applying bounds."
+    },
+    "M04": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B005",
+        "B012",
+        "B015",
+        "B016",
+        "B019",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Conditional structure and population closure",
+      "sections": [
+        "model.md#m3",
+        "inference.md#i4"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_b016_variable_cardinality.py",
+        "runtime/source/tests/test_e3_cluster_pmbm.py"
+      ],
+      "scope": "Bounded interaction and conditional cluster models have different kernels.",
+      "open_review": "Review the population law and every conditional PMBM premise. General interacting closure remains unsupported."
+    },
+    "M05": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B016",
+        "B017",
+        "B018",
+        "B019",
+        "B020",
+        "B026",
+        "B045",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Dynamics, overlap, partitions and group histories",
+      "sections": [
+        "model.md#m3",
+        "inference.md#i3",
+        "bounds.md#b5"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_b017_continuous_influence.py",
+        "runtime/source/tests/test_b020_joint_group_smoothing.py"
+      ],
+      "scope": "Normalized bounded population and overlap models with specified smoothing horizons.",
+      "open_review": "Supply continuous transport, source-specific group interpretation and matched independent scene evaluation."
+    },
+    "M06": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B018",
+        "B019",
+        "B020",
+        "B026",
+        "B027",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Sampling, support and history approximation",
+      "sections": [
+        "inference.md#i2",
+        "inference.md#i3"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_b019_joint_group_particle.py",
+        "runtime/source/tests/test_b020_extended_cloud_ffbs.py"
+      ],
+      "scope": "Importance correction and backward conditioning under explicit proposal and memory assumptions.",
+      "open_review": "Assess independent references, proposal support, degeneracy and error over the required range."
+    },
+    "M07": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B022",
+        "B025",
+        "B027",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Gaussian processes and proposals",
+      "sections": [
+        "inference.md#i2",
+        "inference.md#i5"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_u06_gp_graph_contract.py",
+        "runtime/tests/test_dynamic.py"
+      ],
+      "scope": "Fixed-parameter Gaussian conditioning and corrected finite candidate selection.",
+      "open_review": "Check native objectives, positive definiteness and operating range. A predictive density is distinct from a trained lower bound."
+    },
+    "M08": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B003",
+        "B008",
+        "B023",
+        "B025",
+        "B029",
+        "B035",
+        "B036",
+        "B037",
+        "B038",
+        "B039",
+        "F003",
+        "F005",
+        "F006"
+      ],
+      "reading_guide": "Numerical workers, operators and measurement roles",
+      "sections": [
+        "model.md#m2",
+        "model.md#m4",
+        "inference.md#i5",
+        "inference.md#i6"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_u07_count_operator.py",
+        "verification/dev61/native/README.md"
+      ],
+      "scope": "Typed synthetic inputs, separate observation operators and optional numerical profiles.",
+      "open_review": "Authenticate and qualify each backend, source, error range and observation role independently."
+    },
+    "M09": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B017",
+        "B030",
+        "B031",
+        "B034",
+        "B052",
+        "B055",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Mechanism discrimination and predictive claims",
+      "sections": [
+        "interpretation.md#identification",
+        "interpretation.md#decisions-and-computation"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_e7_s7_identifiability.py",
+        "runtime/source/tests/test_n27_mechanism_study.py"
+      ],
+      "scope": "Finite exact aliases and separating witnesses on fixed designs.",
+      "open_review": "Freeze rivals and scores and obtain independent prospective evidence before attributing a physical mechanism."
+    },
+    "M10": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B015",
+        "B024",
+        "B028",
+        "B057",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Numerical error and calibration",
+      "sections": [
+        "bounds.md#b1",
+        "bounds.md#b2",
+        "bounds.md#b3",
+        "bounds.md#b4",
+        "bounds.md#b5",
+        "bounds.md#b6"
+      ],
+      "evidence_paths": [
+        "verification/dev61/tests/test_bounds.py",
+        "verification/dev61/tests/test_tails.py",
+        "verification/dev60/tests/test_joint.py"
+      ],
+      "scope": "Conditional finite enclosures under positive evidence and explicit approximation sets.",
+      "open_review": "Verify all upstream enclosures and distinguish numerical coverage from empirical calibration."
+    },
+    "M11": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B007",
+        "B032",
+        "B050",
+        "B063",
+        "F002",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Trace preservation and correction replay",
+      "sections": [
+        "inference.md#i6",
+        "interpretation.md#reduction-and-interventions"
+      ],
+      "evidence_paths": [
+        "runtime/source/tests/test_n30_durable_replay.py",
+        "verification/dev61/tests/test_posterior.py"
+      ],
+      "scope": "Versioned synthetic journals and finite trace comparisons.",
+      "open_review": "Independently verify retained coordinates, source pins, intervention traces and recovery under the chosen custody regime."
+    },
+    "M12": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B031",
+        "B032",
+        "B033",
+        "B063",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Quotients and changed experiments",
+      "sections": [
+        "interpretation.md#identification",
+        "interpretation.md#reduction-and-interventions"
+      ],
+      "evidence_paths": [
+        "runtime/source/ffbbp/finite_quotient.py",
+        "runtime/source/tests/test_multisensor_group_extension.py"
+      ],
+      "scope": "Finite observation and transition checks for explicit actions.",
+      "open_review": "Supply controlled-model correspondence and changed-world justification for each intervention."
+    },
+    "M13": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B008",
+        "B009",
+        "B047",
+        "B048",
+        "B049",
+        "B050",
+        "B051",
+        "B058",
+        "F002",
+        "F003",
+        "F005"
+      ],
+      "reading_guide": "Work admission and integrity",
+      "sections": [
+        "interpretation.md#decisions-and-computation",
+        "inference.md#i6"
+      ],
+      "evidence_paths": [
+        "runtime/source/ffbbp/work_control.py",
+        "runtime/source/tests/test_n34_atomic_commit.py"
+      ],
+      "scope": "Typed local work and synthetic retention with explicit role restrictions.",
+      "open_review": "Demonstrate independent authority, enforcement and measured capacity on the intended system."
+    },
+    "M14": {
+      "status": "OPEN_UNQUALIFIED",
+      "tasks": [
+        "B001",
+        "B002",
+        "B030",
+        "B034",
+        "B040",
+        "B041",
+        "B042",
+        "B043",
+        "B044",
+        "B045",
+        "B046",
+        "B052",
+        "B053",
+        "B054",
+        "B055",
+        "B056",
+        "B057",
+        "B058",
+        "B059",
+        "B060",
+        "B061",
+        "B062",
+        "B064",
+        "B065",
+        "B066",
+        "B067",
+        "B068",
+        "F001",
+        "F002",
+        "F003",
+        "F004",
+        "F005",
+        "F006"
+      ],
+      "reading_guide": "Scientific review and publication evidence",
+      "sections": [
+        "proof-map.md#formal-statements",
+        "proof-map.md#claims-requiring-other-checks",
+        "interpretation.md#decisions-and-computation"
+      ],
+      "evidence_paths": [
+        "verification/dev61/audit.py",
+        "verification/dev60/science/test_studies.py"
+      ],
+      "scope": "Recorded cross-checks and fixed synthetic protocols only.",
+      "open_review": "Independent scientific, data, rights, operational and release decisions remain necessary."
+    }
+  }
+}
