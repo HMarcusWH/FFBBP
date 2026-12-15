@@ -1,0 +1,19 @@
+{
+  "edition": "DEV62-rc.1",
+  "release_authorized": false,
+  "operational_authority": false,
+  "independent_acceptance": false,
+  "included": {
+    "runtime": "DEV61 Python wheel and source distribution, synthetic inputs, finite-law examples",
+    "verification": "Pinned package and archive digests, dependency inventories and reproducible comparisons",
+    "claims": "Selected public claims with assumptions, evidence and limitations",
+    "qualification": "68 build requirements and six final decisions, all open"
+  },
+  "excluded": {
+    "paper": "Manuscript and source package have a separate review process.",
+    "native_cpu": "The optional synthetic CPU and private native worker environments are separate. Only dependency identifiers and digests accompany this review.",
+    "external_assets": "No third-party distributions, model weights, raw scenes, private journals or private evidence archives.",
+    "independent_authority": "No external acceptance, authenticated data enrollment or deployment approval.",
+    "full_programme": "No unrestricted continuous-state guarantee, global calibration, production privacy assurance or full scientific qualification."
+  }
+}

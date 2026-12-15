@@ -1,0 +1,22 @@
+# Changelog
+
+## DEV62-rc.1 · Research candidate · Unreleased
+
+- Added a tested installation path, two-sensor example, API exercises, model-selection guide and replay instructions.
+- Mapped the mathematical specification to implementations, proof declarations, finite counterexamples and limitations. The [paper companion](paper/README.md) traces the supporting data and figures.
+- Separated engineering evidence from independent acceptance for all [74 original decisions](verification/dev62/REQUIREMENTS.md). Retained adverse outcomes and historical-only comparisons in the [research status](RESEARCH_STATUS.md).
+- Added [candidate assembly and verification](release/README.md), dependency inventories, citation metadata and publication checks. The code, observations and numerical defaults in the verified DEV61 wheel are unchanged. This edition adds no license grant.
+
+## [DEV61](https://github.com/HMarcusWH/FFBBP/pull/65) · 15 December 2026
+
+Fixed small censored Poisson tails and the display logarithm of positive rational evidence below binary64 range. Rechecked repeated journal commits inside the transaction and closed the database on failed setup. Integrated finite-history association bounds, archived posterior replay, corrected negative controls, certificate checkers and distribution checks.
+
+The [engineering record](verification/DEV61_ENGINEERING.md) explains the installed runtime, original comparisons, distinct host profiles and limits of each claim.
+
+## [DEV60](verification/DEV60_INTEGRATION.md) · Recovery and integration
+
+Added joint trajectory bounds, simultaneous model projections and an optional performance path. The historical campaign retained five width shortfalls and two timeouts. The successor comparison recorded changed arithmetic work per cell and repeated both solver routes on the original requests.
+
+## Earlier research
+
+See the [history index](docs/history/README.md) for the analytical work, prior solver families, mathematical libraries, original experiments and dated engineering reviews. Earlier version labels identify research snapshots and do not imply a published software release.

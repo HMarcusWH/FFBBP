@@ -1,0 +1,25 @@
+{
+  "schema": "FFBBP_RESEARCH_EDITION_V1",
+  "edition": "DEV62-rc.1",
+  "release_authorized": false,
+  "redistribution_approved": false,
+  "independent_acceptance": false,
+  "runtime": {
+    "name": "ffbbp-runtime",
+    "version": "2.0.0.post2.dev61+build20261215",
+    "reviewed_revision": "ad2cdb4e0b2b64e390143407f2ff1d54d968ea75",
+    "merged_revision": "b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433",
+    "source_sha256": "09a66bb40e3a20af664df2dba83f8af742554df2b7585a0153879539804a78c8",
+    "wheel_sha256": "655d0ee6743c4ac9d6c5275021ffe6728037cfc1f2a32b4bccf8f47555c2bae0",
+    "sdist_sha256": "37c733342991141211d4244efb842df4ee54e689b02c2ba57b069fd2f6c60d4c"
+  },
+  "evidence": {
+    "url": "https://github.com/HMarcusWH/FFBBP/actions/runs/49468561512/job/152282923354",
+    "artifact": "dev61-engineering",
+    "artifact_sha256": "219ba6cca39c365f6da301545a6183beddd52e4b4062dbcabf34a353f4642e83",
+    "distribution_candidate_sha256": "6d30d4a5b56e3a4193f366937f322ea909c359ed85bd1622619689c6c0806735",
+    "distribution_cold_sha256": "02e6addb1162e03997fd23c2ac0da08eadf4c44226da4e2218752b6ec2e0c820",
+    "archive_review_sha256": "e1f6c452bd6bbd3fb14368fbce114607d05856c25f948b5369fa2346d1ebfed8",
+    "wheel_files_sha256": "8c62bf0a9c563229dfec49941197d97eaeb01f372bda38555705ebe66d70fb0a"
+  }
+}
