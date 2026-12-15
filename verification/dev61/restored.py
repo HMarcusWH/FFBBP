@@ -65,16 +65,26 @@ def run(args):
                      key=lambda name: ("d24k_source_bound" not in name, name))
     require(len(modules) == 31, "recovered module selection changed")
     legacy_ids = {key for key, row in selected.items() if row["reason_key"] == prior.LEGACY}
-    with tempfile.TemporaryDirectory(prefix="ffbbp-dev59-restored-") as temp:
+    with tempfile.TemporaryDirectory(prefix="ffbbp-dev61-restored-") as temp:
         runtime = Path(temp) / "runtime"
         source = runtime / "source"
         supplements = stage(runtime, args.r6)
+        # stage() verifies every archive file before initializing read-only
+        # SQLite readers. Capture their sidecars separately from the 1,264 inputs.
+        original = sweep.inventory(source)
+        expected = current.current_inventory() | supplements
+        sidecars = {path + suffix for path in supplements
+                    if path.startswith(("evidence/n32/", "evidence/n33/")) and path.endswith(".sqlite")
+                    for suffix in ("-shm", "-wal")}
+        require(len(sidecars) == 6 and original.keys() == expected.keys() | sidecars
+                and all(original[k] == v for k, v in expected.items()), "unexpected initialized fixture set")
+        initialized = {k: original[k] for k in sorted(sidecars)}
         candidate = Path(temp) / "edition"
         lock = edition.materialize(candidate)
         package = sweep.inventory(candidate)
-        require(not package.keys() & supplements.keys(), "supplement overlaps edition")
+        require(not package.keys() & (supplements.keys() | sidecars), "supplement overlaps edition")
         shutil.copytree(candidate, source, dirs_exist_ok=True)
-        require(sweep.inventory(source) == package | supplements, "restored edition differs")
+        require(sweep.inventory(source) == package | supplements | initialized, "restored edition differs")
         shutil.rmtree(candidate)
         fixtures = runtime / "regression/fixtures"
         index, = fixtures.glob("*3I3*.zip")
@@ -116,7 +126,7 @@ def run(args):
                   "source_helper_sha256": file_digest(Path(current.__file__)),
                   "r6_sha256": recovery.R6_SHA, "native_archive_sha256": natives,
                   "prior_archive_sha256": [prior.D15, prior.D24J],
-                  "supplement_count": len(supplements),
+                  "supplement_count": len(supplements), "sqlite_sidecars": initialized,
                   "supplement_sha256": digest(sweep.canonical(supplements)),
                   "staged_sha256": digest(sweep.canonical(source_map)), "staged_files": len(source_map),
                   "staged_files_unchanged_observed": True,

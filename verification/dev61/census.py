@@ -122,6 +122,30 @@ def inherited(folder, rows, binding):
     return outcomes, digest(data)
 
 
+def check_sidecars(files):
+    """The three verified SQLite inputs each get a shared memory file and an empty log."""
+    databases = ("n32/N32_SIGNED_EPOCH_1", "n32/N32_SIGNED_EPOCH_2", "n33/N33_GOVERNED_JOURNAL")
+    paths = {f"evidence/{db}.sqlite-{suffix}" for db in databases for suffix in ("shm", "wal")}
+    require(files.keys() == paths and all(
+        value == digest(b"") if key.endswith("-wal") else
+        isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) and value != digest(b"")
+        for key, value in files.items()), "invalid SQLite sidecars")
+
+
+def check_edition_receipt(record, frozen):
+    lock = read(HERE / "source.json")
+    check_sidecars(record["sqlite_sidecars"])
+    same = ("sweep_runner_sha256", "source_helper_sha256", "prior_archive_sha256",
+            "native_archive_sha256", "supplement_count")
+    require(record["schema"] == "FFBBP_DEV61_RESTORED_REPLAY_V1"
+            and record["runner_sha256"] == file_digest(HERE / "restored.py")
+            and record["edition_sha256"] == file_digest(HERE / "source.json")
+            and record["source_sha256"] == lock["source_sha256"] and record["source_files"] == lock["source_files"]
+            and record["staged_files"] == lock["source_files"] + frozen["supplement_count"] + 6
+            and record["modules"].keys() == frozen["process_records"].keys()
+            and all(record[k] == frozen[k] for k in same), "wrong restored edition")
+
+
 def overlay(folder, rows, is_base):
     results, details = {}, {}
     receipt = folder / "receipt.json"
@@ -138,6 +162,8 @@ def overlay(folder, rows, is_base):
                       "prior_archive_sha256", "native_archive_sha256", "supplement_count")
             require(all(record[k] == frozen[k] for k in fields) and modules.keys() == frozen["process_records"].keys(),
                     "wrong baseline overlay")
+        else:
+            check_edition_receipt(record, frozen)
         details.update(receipt_sha256=file_digest(receipt), source_sha256=record["source_sha256"])
     else:
         require(not is_base, "missing baseline restored receipt")
