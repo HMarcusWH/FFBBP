@@ -1,0 +1,187 @@
+import FFBBPDev59.Composition
+
+/-! Complete finite paths as labels. A factor key can encode an entire
+prefix. No independence of parameters, pruning decision or endpoint
+attainability is used. A common per-stage integer scale cancels from each
+normalized law when each path has one factor at each stage. -/
+namespace FFBBP.Dev60Joint
+
+open FiniteLaw FiniteLaw.Arithmetic FiniteSupport FiniteVariation
+open VariationProperties Dev59Arithmetic Dev59Normalization
+
+universe u v
+
+def product {A : Type u} (f : A → Nat) : List A → Nat
+  | [] => 1
+  | a :: xs => f a * product f xs
+
+theorem productMono {A : Type u} (f g : A → Nat) (xs : List A)
+    (bound : ∀ a, occurs a xs → f a ≤ g a) : product f xs ≤ product g xs := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons a xs ih =>
+    exact Nat.le_trans (repairMulLeRight (bound a (Or.inl rfl)) (product f xs))
+      (repairMulLeLeft (ih (fun x hx => bound x (Or.inr hx))) (g a))
+
+def pathWeight {A : Type u} {X : Type v} (keys : X → List A) (f : A → Nat) (x : X) :=
+  product f (keys x)
+
+theorem pathEnvelope {A : Type u} {X : Type v} (keys : X → List A)
+    (l f h : A → Nat) (lower : ∀ a, l a ≤ f a) (upper : ∀ a, f a ≤ h a) (x : X) :
+    pathWeight keys l x ≤ pathWeight keys f x ∧ pathWeight keys f x ≤ pathWeight keys h x :=
+  ⟨productMono l f (keys x) (fun a _ => lower a), productMono f h (keys x) (fun a _ => upper a)⟩
+
+def mass {X : Type u} (ks : List X) (p : X → Nat) (E : X → Bool) : Nat :=
+  eventCount (vectorAtoms ks p) E
+
+theorem massMono {X : Type u} (ks : List X) (f g : X → Nat) (E : X → Bool)
+    (h : ∀ x, occurs x ks → f x ≤ g x) : mass ks f E ≤ mass ks g E := by
+  unfold mass
+  rw [vectorEvent, vectorEvent]
+  apply sumOnLe
+  intro x hx
+  cases E x with
+  | false => exact Nat.le_refl 0
+  | true => exact h x hx
+
+theorem complementMass {X : Type u} (ks : List X) (p : X → Nat) (E : X → Bool) :
+    mass ks p E + mass ks p (fun x => !(E x)) = sumOn ks p :=
+  (eventCountComplement (vectorAtoms ks p) E).trans (vectorMass ks p)
+
+theorem mixedPositive {X : Type u} (ks : List X) (l h : X → Nat) (E : X → Bool)
+    (hl : 0 < sumOn ks l) (bounds : ∀ x, occurs x ks → l x ≤ h x) :
+    0 < mass ks l E + mass ks h (fun x => !(E x)) ∧
+    0 < mass ks h E + mass ks l (fun x => !(E x)) := by
+  have pos := Nat.lt_of_lt_of_eq hl (complementMass ks l E).symm
+  exact ⟨Nat.lt_of_lt_of_le pos (Nat.add_le_add_left (massMono ks l h _ bounds) _),
+    Nat.lt_of_lt_of_le pos (Nat.add_le_add_right (massMono ks l h E bounds) _)⟩
+
+/-- All complete-path events, in particular a fixed-lag projection or all
+    omissions together. The endpoint vectors need not be stochastic laws. -/
+theorem eventBounds {X : Type u} (ks : List X) (l p h : X → Nat) (E : X → Bool)
+    (hl : 0 < sumOn ks l)
+    (low : ∀ x, occurs x ks → l x ≤ p x) (high : ∀ x, occurs x ks → p x ≤ h x) :
+    let b := mixedPositive ks l h E hl (fun x hx => Nat.le_trans (low x hx) (high x hx))
+    let P := vectorLaw ks p (Nat.lt_of_lt_of_le hl (sumOnLe ks l p low))
+    RatioLE ⟨mass ks l E, _, b.1⟩ (probability P E) ∧
+    RatioLE (probability P E) ⟨mass ks h E, _, b.2⟩ :=
+  Dev58Transport.eventRectangle _ E _ _ _ _
+    ⟨massMono ks l p E low, massMono ks p h E high⟩
+    ⟨massMono ks l p _ low, massMono ks p h _ high⟩ _ _
+
+/-- If the approximation were the exact target conditioned on retained
+    paths, its TV cost would be precisely the posterior omitted mass.
+    With perturbations this assertion is used only for the conditional law. -/
+theorem omittedUpper {X : Type u} [DecidableEq X] (ks : List X) (l p h : X → Nat)
+    (keep : X → Bool) (hl : 0 < sumOn ks l)
+    (low : ∀ x, occurs x ks → l x ≤ p x) (high : ∀ x, occurs x ks → p x ≤ h x)
+    (retained : 0 < mass ks p keep) :
+    let E := fun x => !(keep x)
+    let b := mixedPositive ks l h E hl (fun x hx => Nat.le_trans (low x hx) (high x hx))
+    let P := vectorLaw ks p (Nat.lt_of_lt_of_le hl (sumOnLe ks l p low))
+    RatioLE (totalVariation P (condition P keep retained)) ⟨mass ks h E, _, b.2⟩ := by
+  let P := vectorLaw ks p (Nat.lt_of_lt_of_le hl (sumOnLe ks l p low))
+  exact ratioLeTrans (Nat.le_of_eq (Extensions.discardCost P keep retained))
+    (eventBounds ks l p h (fun x => !(keep x)) hl low high).2
+
+/-- A sparse approximation needs lower path probabilities on its own
+    support only. In this common-scale representation q is its weight
+    vector and a(x)/sum(q) is any sound lower probability. -/
+theorem sparseVariation {X : Type u} [DecidableEq X]
+    (ks : List X) (p q a : X → Nat) (hd : distinct ks)
+    (hp : 0 < sumOn ks p) (hq : 0 < sumOn ks q)
+    (floors : ∀ x, occurs x ks → a x * sumOn ks p ≤ p x * sumOn ks q) :
+    RatioLE (totalVariation (vectorLaw ks p hp) (vectorLaw ks q hq))
+      ⟨excess ks q a, sumOn ks q, hq⟩ := by
+  let P := vectorLaw ks p hp
+  let Q := vectorLaw ks q hq
+  have he := ratioEqTrans (variationSymmetry P Q)
+    (variationOnIndependent Q P (commonSupport Q P) ks (commonSupportDistinct Q P)
+      (commonSupportCoversLeft Q P) (commonSupportCoversRight Q P)
+      hd (vectorCovers ks q) (vectorCovers ks p))
+  apply (ratioLeCongr he (ratioEqRefl _)).mpr
+  have hmP : totalMass P.atoms = sumOn ks p := vectorMass ks p
+  have hmQ : totalMass Q.atoms = sumOn ks q := vectorMass ks q
+  have bound : excess ks (commonCount Q P) (commonCount P Q) ≤ excess ks q a * sumOn ks p := by
+    calc
+      _ ≤ sumOn ks (fun x => (q x - a x) * sumOn ks p) := by
+        apply sumOnLe
+        intro x hx
+        have hxP : atomCount P.atoms x = p x := vectorAtomCount ks p hd x hx
+        have hxQ : atomCount Q.atoms x = q x := vectorAtomCount ks q hd x hx
+        unfold commonCount
+        rw [hmP, hmQ, hxP, hxQ, ← differenceMul]
+        exact differenceAnti (floors x hx)
+      _ = _ := sumOnMulRight ks _ _
+  change excess ks (commonCount Q P) (commonCount P Q) * sumOn ks q ≤
+    excess ks q a * (totalMass Q.atoms * totalMass P.atoms)
+  rw [hmP, hmQ, Nat.mul_comm (sumOn ks q) (sumOn ks p), ← repairMulAssoc]
+  exact repairMulLeRight bound _
+
+/-- The runtime uses the lower event endpoint for each retained atom.
+    Its numerator a can be represented at a common integer scale with q.
+    For omitted atoms a=0 suffices as q=0 contributes no excess. -/
+theorem jointVariation {X : Type u} [DecidableEq X]
+    (ks : List X) (l p h q a : X → Nat) (hd : distinct ks)
+    (hl : 0 < sumOn ks l) (hq : 0 < sumOn ks q)
+    (low : ∀ x, occurs x ks → l x ≤ p x) (high : ∀ x, occurs x ks → p x ≤ h x)
+    (admission : ∀ x, occurs x ks →
+      a x * (l x + mass ks h (fun y => !(decide (y = x)))) ≤ l x * sumOn ks q) :
+    RatioLE (totalVariation (vectorLaw ks p (Nat.lt_of_lt_of_le hl (sumOnLe ks l p low)))
+      (vectorLaw ks q hq)) ⟨excess ks q a, sumOn ks q, hq⟩ := by
+  apply sparseVariation ks p q a hd
+  intro x hx
+  let E := fun y => decide (y = x)
+  have he : mass ks l E = l x := vectorAtomCount ks l hd x hx
+  have he' : mass ks p E = p x := vectorAtomCount ks p hd x hx
+  have b := mixedPositive ks l h E hl (fun y hy => Nat.le_trans (low y hy) (high y hy))
+  have le : RatioLE (⟨a x, sumOn ks q, hq⟩ : Ratio) ⟨mass ks l E, _, b.1⟩ := by
+    change a x * (mass ks l E + mass ks h (fun y => !(E y))) ≤ mass ks l E * sumOn ks q
+    rw [he]
+    exact admission x hx
+  have bound := ratioLeTrans le (eventBounds ks l p h E hl low high).1
+  change a x * totalMass (vectorAtoms ks p) ≤ mass ks p E * sumOn ks q at bound
+  rw [vectorMass, he'] at bound
+  exact bound
+
+/-- Any fixed deterministic view of the complete smoothed posterior.
+    This includes the latent state at an earlier time or a group statistic. -/
+theorem smoothProjection {X : Type u} {Y : Type v} [DecidableEq X] [DecidableEq Y]
+    (P Q : Law X) (d : Ratio) (h : RatioLE (totalVariation P Q) d) (view : X → Y) :
+    RatioLE (totalVariation (pushforward P view) (pushforward Q view)) d :=
+  ratioLeTrans (variationPushforward P Q view) h
+
+/-- Two laws on binary trajectories with matching marginals at both
+    epochs yet disjoint support in path space. -/
+def stay : Law (Nat × Nat) := ⟨[((0, 0), 1), ((1, 1), 1)], by decide⟩
+def changeState : Law (Nat × Nat) := ⟨[((0, 1), 1), ((1, 0), 1)], by decide⟩
+
+theorem firstMarginal : RatioEq (totalVariation (pushforward stay Prod.fst)
+    (pushforward changeState Prod.fst)) zeroRatio := by unfold RatioEq; decide
+
+theorem secondMarginal : RatioEq (totalVariation (pushforward stay Prod.snd)
+    (pushforward changeState Prod.snd)) zeroRatio := by unfold RatioEq; decide
+
+theorem disjointPaths : RatioEq (totalVariation stay changeState) oneRatio := by
+  unfold RatioEq
+  decide
+
+end FFBBP.Dev60Joint
+#print axioms FFBBP.Dev60Joint.product
+#print axioms FFBBP.Dev60Joint.productMono
+#print axioms FFBBP.Dev60Joint.pathWeight
+#print axioms FFBBP.Dev60Joint.pathEnvelope
+#print axioms FFBBP.Dev60Joint.mass
+#print axioms FFBBP.Dev60Joint.massMono
+#print axioms FFBBP.Dev60Joint.complementMass
+#print axioms FFBBP.Dev60Joint.mixedPositive
+#print axioms FFBBP.Dev60Joint.eventBounds
+#print axioms FFBBP.Dev60Joint.omittedUpper
+#print axioms FFBBP.Dev60Joint.sparseVariation
+#print axioms FFBBP.Dev60Joint.jointVariation
+#print axioms FFBBP.Dev60Joint.smoothProjection
+#print axioms FFBBP.Dev60Joint.stay
+#print axioms FFBBP.Dev60Joint.changeState
+#print axioms FFBBP.Dev60Joint.firstMarginal
+#print axioms FFBBP.Dev60Joint.secondMarginal
+#print axioms FFBBP.Dev60Joint.disjointPaths
