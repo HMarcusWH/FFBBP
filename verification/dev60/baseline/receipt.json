@@ -1,0 +1,283 @@
+{
+  "all_source_tests_passed": false,
+  "combined_v2_sha256": "026ae9e5ecddbd820430958261b9b2c0f7a0f772b885caa756f8a904328d81ac",
+  "evidence_index_sha256": "91b27f6dc33ccb6cb838ac29718057862334ec32f1fccce491f0a8747b0776bb",
+  "first_pass_contributions": {
+    "custody": 40,
+    "gp_profile": 2,
+    "legacy_individual": 107,
+    "linux_host": 11,
+    "native_original_dependencies": 69,
+    "numerical_guests": 18,
+    "public_sweep": 7413,
+    "restored_modules": 329
+  },
+  "historical_fixtures_published": false,
+  "hosted_dispositions": {
+    "error": 191,
+    "failed": 231,
+    "historical_overlay_inputs_required": 149,
+    "passed": 7419,
+    "skipped": 12,
+    "unobserved": 26
+  },
+  "hosted_unsuccessful_by_reason": [
+    {
+      "count": 6,
+      "outcome": "failed",
+      "reason_key": "BYTETRACK_ARCHIVE"
+    },
+    {
+      "count": 38,
+      "outcome": "failed",
+      "reason_key": "BYTETRACK_PROCESS_PROFILE"
+    },
+    {
+      "count": 9,
+      "outcome": "failed",
+      "reason_key": "D20_FROZEN_STAGES"
+    },
+    {
+      "count": 2,
+      "outcome": "failed",
+      "reason_key": "D21_D14_INPUTS"
+    },
+    {
+      "count": 2,
+      "outcome": "failed",
+      "reason_key": "D24AV_PARENT_CERT"
+    },
+    {
+      "count": 19,
+      "outcome": "failed",
+      "reason_key": "D24AZ_WITNESS"
+    },
+    {
+      "count": 14,
+      "outcome": "error",
+      "reason_key": "D24BA_WITNESS"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "D24BA_WITNESS"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "D24BD_WITNESS"
+    },
+    {
+      "count": 2,
+      "outcome": "failed",
+      "reason_key": "D24BP_GATE"
+    },
+    {
+      "count": 4,
+      "outcome": "error",
+      "reason_key": "D24BQ_GATE"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "D24I_PARENT_LOCK"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "D24J_PARENT_LOCK"
+    },
+    {
+      "count": 5,
+      "outcome": "error",
+      "reason_key": "D7_FROZEN_INPUTS"
+    },
+    {
+      "count": 5,
+      "outcome": "failed",
+      "reason_key": "D7_FROZEN_INPUTS"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "E3G_COUNT_PROTOCOL"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "E3G_POPULATION_STUDY"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "E3G_SELECTED_STUDY"
+    },
+    {
+      "count": 4,
+      "outcome": "failed",
+      "reason_key": "HOST_QUALIFICATION"
+    },
+    {
+      "count": 1,
+      "outcome": "error",
+      "reason_key": "N17_ORIGINAL_ABI"
+    },
+    {
+      "count": 8,
+      "outcome": "failed",
+      "reason_key": "N21_ARCHIVE_AND_REPLAY"
+    },
+    {
+      "count": 7,
+      "outcome": "failed",
+      "reason_key": "N22_INHERITED_REPLAY"
+    },
+    {
+      "count": 26,
+      "outcome": "error",
+      "reason_key": "N24_ARCHIVE"
+    },
+    {
+      "count": 77,
+      "outcome": "error",
+      "reason_key": "N29_OBSERVATIONS"
+    },
+    {
+      "count": 35,
+      "outcome": "failed",
+      "reason_key": "N29_OBSERVATIONS"
+    },
+    {
+      "count": 2,
+      "outcome": "failed",
+      "reason_key": "N32_PUBLIC_CAMPAIGN"
+    },
+    {
+      "count": 25,
+      "outcome": "failed",
+      "reason_key": "N33_PUBLIC_ANCHORS"
+    },
+    {
+      "count": 26,
+      "outcome": "error",
+      "reason_key": "ORIGINAL_COMMON_OWNER"
+    },
+    {
+      "count": 8,
+      "outcome": "failed",
+      "reason_key": "ORIGINAL_COMMON_OWNER"
+    },
+    {
+      "count": 9,
+      "outcome": "error",
+      "reason_key": "R02_NATIVE_INPUTS"
+    },
+    {
+      "count": 2,
+      "outcome": "failed",
+      "reason_key": "R02_NATIVE_INPUTS"
+    },
+    {
+      "count": 3,
+      "outcome": "failed",
+      "reason_key": "S2_FROZEN_INPUTS"
+    },
+    {
+      "count": 11,
+      "outcome": "failed",
+      "reason_key": "S7D_FROZEN_INPUTS"
+    },
+    {
+      "count": 9,
+      "outcome": "failed",
+      "reason_key": "S8_FROZEN_INPUTS"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "STRICT_D18"
+    },
+    {
+      "count": 16,
+      "outcome": "failed",
+      "reason_key": "STRICT_R83"
+    },
+    {
+      "count": 1,
+      "outcome": "failed",
+      "reason_key": "STRICT_S8E"
+    },
+    {
+      "count": 14,
+      "outcome": "error",
+      "reason_key": "TORCH_PROFILE"
+    },
+    {
+      "count": 2,
+      "outcome": "failed",
+      "reason_key": "TORCH_PROFILE"
+    },
+    {
+      "count": 15,
+      "outcome": "error",
+      "reason_key": "TRACKEVAL_ARCHIVE"
+    },
+    {
+      "count": 7,
+      "outcome": "failed",
+      "reason_key": "U08_NATIVE_ROOTS"
+    }
+  ],
+  "identities": 8028,
+  "independent_acceptance": false,
+  "merged_head": "8956cf23ae56b24b894878fe6eea4ec79a6058d7",
+  "observed_distinct_passes": 7989,
+  "original_identity_ledger_sha256": "45995b8bc6cf80071d975afc2f99e879e679e461c859552dc4e47b555040456b",
+  "passes_transferred_to_dev60": 0,
+  "pending": {
+    "06524f50deae4444813ddf5dfd5c439c88d7f0e1ef18ea4b0ee39beffed39acb": "ORIGINAL_COMMON_OWNER",
+    "0e77dd062ece468a66ea23499f4a26c68bc668d0cba288a49a9a931d7b8b907e": "ORIGINAL_COMMON_OWNER",
+    "1ea8d89a905349e0c1c761d24953d5c26abbcc996fcc9eb562635979bec11f38": "ORIGINAL_COMMON_OWNER",
+    "237b03a7fdf25c4a72958da694e57365ec61b054e85b2f22ac831ad19eb8ffd3": "ORIGINAL_COMMON_OWNER",
+    "27da9c9cb12971760ab82438e507ba27c36cd9f9c2789e994f8cbcf4ee5543c9": "ORIGINAL_COMMON_OWNER",
+    "2830afcc7fa430a6c0391feb804af9364295bc302a42df534b8c8860991c2a83": "ORIGINAL_COMMON_OWNER",
+    "287157eb82e469cf31a3df49c405403027b36ad3260c6ae3d9df54d2c802ca15": "ORIGINAL_COMMON_OWNER",
+    "2e7fb4e11397e7c4f2f59e611a8d46ca70b80ae99d21bf189e839ed4e5c31eac": "ORIGINAL_COMMON_OWNER",
+    "30a6e713c12b88cae936964e98ed574f2e01b059df6ac47f57d4a216c611c063": "ORIGINAL_COMMON_OWNER",
+    "31846bcf7cd7eae064065fc9052a38d56fa09524d5fcd6b66df179751e92de4a": "ORIGINAL_COMMON_OWNER",
+    "31ba4a535c7b1979880457047de1b12a844f9c935b4361d84557f7dd0725333f": "U01_ORIGINAL_SOURCE_MAPS",
+    "327a537c926168b0c5a91b1639e3e5f19fdda7cef79cdfdabb0f1da0438e40de": "ORIGINAL_COMMON_OWNER",
+    "32da21cc90a2626f4730f4b1f770c9abb2b20ac3f506b3752477c5c3bf4b8eea": "ORIGINAL_COMMON_OWNER",
+    "358c7d3088c7bbf32db95cc83bbc256294425743ffd02d814c0a0fce6211eadc": "LEGACY109_ORIGINAL_CONTEXT",
+    "37676bd97f8ac9aae5523bc2d88fb37ba83d8fbd240da4b5565cd627a90c1096": "U01_ORIGINAL_SOURCE_MAPS",
+    "3f6fca1ce6f6ff929c96f5d275c14411fa677861e08fd8bbe26c5407862204e8": "ORIGINAL_COMMON_OWNER",
+    "4544cdc0592aee979cab096c03f497c550984656e1eb59d0476f729e576b16e4": "ORIGINAL_COMMON_OWNER",
+    "468a2e62e81399a62bf0300c0244c77a9520cdc103c404501a78ec949a5cae38": "ORIGINAL_COMMON_OWNER",
+    "5d435a31fc89a638e237aa5e25d8d5287ca40f70c88cc0b332fb734e4a808ab5": "ORIGINAL_COMMON_OWNER",
+    "6161211e8e84d387e2147f4f726f6857a6e03cc4e90233e5cc1a9186e14bda9d": "ORIGINAL_COMMON_OWNER",
+    "6237a22af92b893d601894934fbe1278f53969ee700172dc3ca8bc8b45d03313": "ORIGINAL_COMMON_OWNER",
+    "63fa1db594f877b3458d02a01bc726727cfdd8e454676fb6ede2bcdb348bbe1a": "ORIGINAL_COMMON_OWNER",
+    "6952559d0b621b2712ad6fcc8863ce34760525015f8688df5d2b549850dca06e": "ORIGINAL_COMMON_OWNER",
+    "71c782aa64da443b464c4fa48f4f13889118e1ad03d2a8d94df4e94bfbb683a7": "ORIGINAL_COMMON_OWNER",
+    "7de0e81356f04669f6ce2c869348b0c6c84dd46752cb4b8e6d89be1629470641": "U01_ORIGINAL_SOURCE_MAPS",
+    "81945b366c310935bae76db85051fc8ae5d387900dab16c251b1fede28b1d8b1": "ORIGINAL_COMMON_OWNER",
+    "8e2918981da768639c701383dade2fea826ed998a1cbbe8e290aee9637d4115e": "ORIGINAL_COMMON_OWNER",
+    "9cf1b62ffa8720b1aa713ab6882f62a61b792b1fa2d368ab7a691e0c7a802525": "ORIGINAL_COMMON_OWNER",
+    "ad772a66ac4b638f24d8735ba0adbc79d75065ec3240002d0d75b149d3c1cc22": "ORIGINAL_COMMON_OWNER",
+    "ada623cb1e858c015ad5ef3b431179db5e439ec76d90cf70f2d37799823fb2f0": "ORIGINAL_COMMON_OWNER",
+    "b1f04d9bc8d763423509a17ad37085216dbb932c4eab59e5dfb7b9d10b69f66e": "ORIGINAL_COMMON_OWNER",
+    "b3cfbd954b417e59c89da4ec82a2c8770299768ea17b9d4e784535127d750691": "ORIGINAL_COMMON_OWNER",
+    "bc71bcc4fd680a898315fbc5467c4b6f57ec6954d75ddeee42aacd21c1eef7c7": "N17_ORIGINAL_ABI",
+    "be419125166c33473665438c49d2cf14cc92e1cd43e8dd08a084b8dc94b7cc6a": "ORIGINAL_COMMON_OWNER",
+    "bf915aaac0df4c69389355afe1965b867caf68f60df0af503b2c173931d5aba8": "ORIGINAL_COMMON_OWNER",
+    "c1a101cf0ead3480d250bf7210c342d7befd113610f661dc64c1537f287fc17e": "ORIGINAL_COMMON_OWNER",
+    "c834d6d93d8836e2a99d246bd5a8c91f4c56a4ca8fd34c6ee64d88301b4c63f4": "ORIGINAL_COMMON_OWNER",
+    "c94424c7d8a89050d3a9d7010148a81ea2ebe18eb155d57f4a4f1ff11f4eabdd": "ORIGINAL_COMMON_OWNER",
+    "ce16e0589e75142625781ce3f85b4727b0d5eb2ccd5f949cab9506c034ffbeff": "ORIGINAL_COMMON_OWNER"
+  },
+  "release_authorized": false,
+  "schema": "FFBBP_DEV60_DEV59_FREEZE_V1",
+  "source_sha256": "a9169892186d49c8b33961d545a91a01411db3f0ffc982aacf96d97403cad5c6",
+  "tested_head": "a4d74879e57edbc520d44f97030385e61daa489f",
+  "tree": "105f83e3b4e830520443be5209f6515646b59921"
+}

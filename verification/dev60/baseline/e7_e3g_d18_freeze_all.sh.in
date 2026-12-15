@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.
+out=evidence/e7_e3g_d18_research
+mkdir -p "$out"
+for g in 1 2 3; do
+ python scripts/e7_e3g_d18_freeze.py --root . --mode stage --grid "$g" --out "$out/D18_INITIAL_PAIR_EXTINCT_GRID_${g}.json"
+done
+python scripts/e7_e3g_d18_source_q2.py --root . --out "$out/D18_SOURCE_Q2_DIAGNOSTIC.json"
+python scripts/e7_e3g_d18_independent_numeric.py --root . --out "$out/D18_INDEPENDENT_GAUSS_JACOBI.json"
+python scripts/e7_e3g_d18_independent_witnesses.py --root . --out "$out/D18_INDEPENDENT_105DIGIT_WITNESSES.json"
+python scripts/e7_e3g_d18_freeze.py --root . --mode merge --out "$out/D18_FINAL_MATHEMATICAL_CERTIFICATE.json"
+python scripts/e7_e3g_d18_independent_fraction.py --root . --out "$out/D18_INDEPENDENT_FRACTION.json"

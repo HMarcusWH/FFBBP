@@ -1,0 +1,4994 @@
+{
+  "cases": [
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.5236,
+          "late_birth": 0.7338,
+          "process_variance": 0.5077,
+          "survival": 0.4079,
+          "transition_a": 0.3786,
+          "transition_offset": -0.413,
+          "x0_mean": -0.0796,
+          "x0_variance": 0.726,
+          "x1_birth_mean": 0.3701,
+          "x1_birth_variance": 1.9663
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4199,
+            "clutter_rate": 0.3414,
+            "clutter_variance": 1.5022,
+            "detection": 0.6254,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.9813,
+            "marks": [
+              -0.7149
+            ],
+            "noise_variance": 0.3849,
+            "offset": 0.2243,
+            "sensor_id": "A",
+            "source_sha256": "e655e707d4effae942128203c6768e75216da127ca56a4b0c67a3f1c16ab3195",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2979,
+            "clutter_rate": 0.4798,
+            "clutter_variance": 1.4278,
+            "detection": 0.504,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6941,
+            "marks": [
+              1.2022
+            ],
+            "noise_variance": 0.4501,
+            "offset": -0.1534,
+            "sensor_id": "B",
+            "source_sha256": "8518717514b6868420af905ea8ae1dbbfb37921755fa5837b78107da75f99455",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4549,
+            "clutter_rate": 0.3689,
+            "clutter_variance": 0.9627,
+            "detection": 0.8584,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6907,
+            "marks": [
+              -1.1341
+            ],
+            "noise_variance": 0.3711,
+            "offset": -0.1154,
+            "sensor_id": "A",
+            "source_sha256": "85656bc5e132c8d53187a6feac1d1d59f46e2efe9df085e4adc065d3aed367a7",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.277,
+            "clutter_rate": 0.4666,
+            "clutter_variance": 1.386,
+            "detection": 0.6108,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3729,
+            "marks": [
+              1.1184
+            ],
+            "noise_variance": 0.9057,
+            "offset": 0.0613,
+            "sensor_id": "B",
+            "source_sha256": "8a5f9fe4d5c9dcef6ffdbbca944dea235a28c9d1a9e3ef146ab69c78d3c51244",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-000",
+      "scenario": "FOUR_SENSOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.5453,
+          "initial_exist": 0.775,
+          "late_birth": 0.2222,
+          "process_variance": 0.666,
+          "survival": 0.9097,
+          "transition_a": 0.3755,
+          "transition_offset": -0.1714,
+          "x0_mean": 0.0291,
+          "x0_variance": 1.5439,
+          "x1_birth_mean": 0.2612,
+          "x1_birth_variance": 1.7215
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4949,
+            "clutter_rate": 0.2195,
+            "clutter_variance": 1.1113,
+            "detection": 0.6455,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.752,
+            "marks": [
+              0.7115
+            ],
+            "noise_variance": 0.4956,
+            "offset": 0.0813,
+            "sensor_id": "A",
+            "source_sha256": "2c2aa3f26843eeb446eb6c359ad77b663b9d9ddc580fce53c28c95343d8e91f2",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3304,
+            "clutter_rate": 0.5309,
+            "clutter_variance": 1.6178,
+            "detection": 0.8757,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2991,
+            "marks": [
+              -0.0839
+            ],
+            "noise_variance": 0.7111,
+            "offset": -0.0391,
+            "sensor_id": "B",
+            "source_sha256": "858ef0762aab4c0fe9c162e43ccca293aebd506578ff5e7bd88dac15cf365298",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4996,
+            "clutter_rate": 0.2629,
+            "clutter_variance": 1.9587,
+            "detection": 0.5372,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9881,
+            "marks": [],
+            "noise_variance": 0.5896,
+            "offset": 0.2101,
+            "sensor_id": "A",
+            "source_sha256": "f35221f4a5e831ba586e9527b1c82877e3bf844027b7c8edae691f370ac46a79",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.2797,
+            "clutter_rate": 0.7893,
+            "clutter_variance": 1.0898,
+            "detection": 0.6582,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8116,
+            "marks": [],
+            "noise_variance": 0.7979,
+            "offset": 0.1813,
+            "sensor_id": "B",
+            "source_sha256": "db2c76fff41277edcd878d5d7afa8905b7b9a46ff218f033b9e120e1cda38550",
+            "status": "SCHEDULED_MISSING"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-001",
+      "scenario": "FIRST_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0984,
+          "initial_exist": 0.3789,
+          "late_birth": 0.2204,
+          "process_variance": 0.4237,
+          "survival": 0.7899,
+          "transition_a": 1.1516,
+          "transition_offset": 0.1269,
+          "x0_mean": -0.2455,
+          "x0_variance": 1.0303,
+          "x1_birth_mean": 0.3353,
+          "x1_birth_variance": 0.4133
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.0378,
+            "clutter_rate": 0.3968,
+            "clutter_variance": 1.5749,
+            "detection": 0.398,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7762,
+            "marks": [],
+            "noise_variance": 0.6975,
+            "offset": 0.2203,
+            "sensor_id": "A",
+            "source_sha256": "b5e69625af5a01a3f98d174d6515289d026214b37ab264e65d942f2257a91c69",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3392,
+            "clutter_rate": 0.3631,
+            "clutter_variance": 0.9444,
+            "detection": 0.4278,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2205,
+            "marks": [],
+            "noise_variance": 0.4337,
+            "offset": 0.2316,
+            "sensor_id": "B",
+            "source_sha256": "c8a3d2f7b565e3858f767f4cce9d160edef735f33ca90a9b85cea706b7ca5175",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.1459,
+            "clutter_rate": 0.6243,
+            "clutter_variance": 1.4985,
+            "detection": 0.8485,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9114,
+            "marks": [],
+            "noise_variance": 0.5982,
+            "offset": 0.1021,
+            "sensor_id": "A",
+            "source_sha256": "3c915c0c9fd2315e4f68181490347a2aaf7b41220bac01f392a9c2d3aee5d7e8",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1884,
+            "clutter_rate": 0.7786,
+            "clutter_variance": 1.8683,
+            "detection": 0.777,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6345,
+            "marks": [],
+            "noise_variance": 0.9139,
+            "offset": -0.2556,
+            "sensor_id": "B",
+            "source_sha256": "eb7f99efeba554ac9f3c14c898dcce2d721e30bdc9d6ce297a154a782bb06cb2",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-002",
+      "scenario": "OBSERVED_EMPTY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.7497,
+          "late_birth": 0.4543,
+          "process_variance": 0.6797,
+          "survival": 0.6817,
+          "transition_a": 0.7645,
+          "transition_offset": 0.1732,
+          "x0_mean": -0.8499,
+          "x0_variance": 0.4128,
+          "x1_birth_mean": -0.116,
+          "x1_birth_variance": 1.7825
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.2908,
+            "clutter_rate": 0.5607,
+            "clutter_variance": 0.9248,
+            "detection": 0.5502,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1047,
+            "marks": [],
+            "noise_variance": 0.7937,
+            "offset": -0.2308,
+            "sensor_id": "A",
+            "source_sha256": "aa07826f0d2c300e6272734cf38f4c35a93facbb1817475eb33a0459b3c1061a",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.0074,
+            "clutter_rate": 0.3729,
+            "clutter_variance": 0.9636,
+            "detection": 0.6023,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1564,
+            "marks": [],
+            "noise_variance": 0.9061,
+            "offset": -0.2528,
+            "sensor_id": "B",
+            "source_sha256": "c49290cf2e28f4085cc569f97010527c8406e2e3a62bc4c81bbf3eec9b7abb72",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.0856,
+            "clutter_rate": 0.2845,
+            "clutter_variance": 1.0267,
+            "detection": 0.702,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.231,
+            "marks": [
+              0.0476
+            ],
+            "noise_variance": 0.8755,
+            "offset": 0.1425,
+            "sensor_id": "A",
+            "source_sha256": "c5443f38dc0ba5ab0727c1a8b4f2b41ad19134a2cef1dc00aaaf2653906d70d0",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4437,
+            "clutter_rate": 0.3897,
+            "clutter_variance": 1.9958,
+            "detection": 0.3797,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2257,
+            "marks": [
+              -0.6659
+            ],
+            "noise_variance": 0.5769,
+            "offset": 0.175,
+            "sensor_id": "B",
+            "source_sha256": "b35029a1e7b00f361370d8a9232800063753659fc7ae5fd87e0919aaae962242",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-003",
+      "scenario": "LATE_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.1189,
+          "initial_exist": 1.0,
+          "late_birth": 0.0,
+          "process_variance": 0.6152,
+          "survival": 1.0,
+          "transition_a": 0.8273,
+          "transition_offset": 0.1858,
+          "x0_mean": 0.6955,
+          "x0_variance": 0.541,
+          "x1_birth_mean": -0.8819,
+          "x1_birth_variance": 1.3885
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.3639,
+            "clutter_rate": 0.7848,
+            "clutter_variance": 1.7767,
+            "detection": 0.8513,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.424,
+            "marks": [
+              -0.5718
+            ],
+            "noise_variance": 0.2899,
+            "offset": -0.2532,
+            "sensor_id": "A",
+            "source_sha256": "159fb9d77933f809d912d826bb58247e257794b3cbcd72af330c9693ec95eaab",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4374,
+            "clutter_rate": 0.1694,
+            "clutter_variance": 1.8926,
+            "detection": 0.6911,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.9676,
+            "marks": [
+              -0.8831
+            ],
+            "noise_variance": 0.7628,
+            "offset": -0.1495,
+            "sensor_id": "B",
+            "source_sha256": "6180377e60c096855dc26f5120bb4c839d4f827dce99dcf61d4679a43723901f",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4206,
+            "clutter_rate": 0.6489,
+            "clutter_variance": 1.8451,
+            "detection": 0.6547,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8973,
+            "marks": [
+              -0.8948
+            ],
+            "noise_variance": 0.9274,
+            "offset": 0.0415,
+            "sensor_id": "A",
+            "source_sha256": "7d7e3590d5931a9036fc1c5d64f1e2a12a42b4136ca4ec43a233a147cff17240",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3946,
+            "clutter_rate": 0.3774,
+            "clutter_variance": 1.4801,
+            "detection": 0.4958,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6905,
+            "marks": [
+              0.7942
+            ],
+            "noise_variance": 0.2817,
+            "offset": 0.2152,
+            "sensor_id": "B",
+            "source_sha256": "85c408f28c48dbffdfb55aa0e5123aa2cbeb78fd01e6f7eeeea44ef62d22d34b",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-004",
+      "scenario": "CERTAIN_SURVIVOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.4404,
+          "initial_exist": 0.0,
+          "late_birth": 0.0,
+          "process_variance": 0.6741,
+          "survival": 0.0,
+          "transition_a": 0.764,
+          "transition_offset": 0.278,
+          "x0_mean": 0.617,
+          "x0_variance": 1.1927,
+          "x1_birth_mean": 0.1175,
+          "x1_birth_variance": 1.7923
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.347,
+            "clutter_rate": 0.4347,
+            "clutter_variance": 1.8346,
+            "detection": 0.4088,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7389,
+            "marks": [
+              0.0546
+            ],
+            "noise_variance": 0.6749,
+            "offset": -0.2613,
+            "sensor_id": "A",
+            "source_sha256": "550fd528390fbd71818186b3829f086cd88ebff7aef1cb25eee911eee20899bf",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4564,
+            "clutter_rate": 0.5671,
+            "clutter_variance": 1.4769,
+            "detection": 0.8286,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.9549,
+            "marks": [
+              -0.0767
+            ],
+            "noise_variance": 0.4532,
+            "offset": -0.1749,
+            "sensor_id": "B",
+            "source_sha256": "739dab341dbf26664566c234abd83226acba25e1a51b7baf7088e630804a391d",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.44,
+            "clutter_rate": 0.2735,
+            "clutter_variance": 1.5736,
+            "detection": 0.7625,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1079,
+            "marks": [
+              -0.5555
+            ],
+            "noise_variance": 0.4144,
+            "offset": 0.0578,
+            "sensor_id": "A",
+            "source_sha256": "fbc0938d8dad523102d25fa567a0e3fe601c4d7a7b5bcd972a6edd733d56c5cf",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0791,
+            "clutter_rate": 0.4242,
+            "clutter_variance": 1.2455,
+            "detection": 0.683,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0735,
+            "marks": [
+              -0.574
+            ],
+            "noise_variance": 0.8323,
+            "offset": 0.2735,
+            "sensor_id": "B",
+            "source_sha256": "fb3302209b0fcee609299a73dca6108e6267a868fb559f5b28cc3d26827506c9",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-005",
+      "scenario": "CLUTTER_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.8466,
+          "late_birth": 0.6306,
+          "process_variance": 0.7655,
+          "survival": 0.5948,
+          "transition_a": 0.3141,
+          "transition_offset": 0.4312,
+          "x0_mean": -0.5359,
+          "x0_variance": 1.8152,
+          "x1_birth_mean": -0.0321,
+          "x1_birth_variance": 1.383
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4408,
+            "clutter_rate": 0.8149,
+            "clutter_variance": 1.5567,
+            "detection": 0.8462,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0752,
+            "marks": [
+              0.5418,
+              -0.3377
+            ],
+            "noise_variance": 0.3449,
+            "offset": 0.1694,
+            "sensor_id": "A",
+            "source_sha256": "55a9b6ce1a3f0ebb2e02f14be5e6758681300f67ef9e202d7ed2296fa2cc7701",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3223,
+            "clutter_rate": 0.2078,
+            "clutter_variance": 1.6367,
+            "detection": 0.6358,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6697,
+            "marks": [],
+            "noise_variance": 0.8426,
+            "offset": 0.2342,
+            "sensor_id": "B",
+            "source_sha256": "4cbec1447e61a4393cd0277fb057e3e5b74c03d57fbe25eb76d01733a3ebe1af",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3294,
+            "clutter_rate": 0.3238,
+            "clutter_variance": 1.9939,
+            "detection": 0.5222,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.7999,
+            "marks": [],
+            "noise_variance": 0.3025,
+            "offset": -0.0609,
+            "sensor_id": "A",
+            "source_sha256": "6abe9871a4c87100a086cff2f3e9ad671df3f1ded9f95ff4253ecdaaaf26bd54",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3881,
+            "clutter_rate": 0.6272,
+            "clutter_variance": 1.6224,
+            "detection": 0.5722,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1177,
+            "marks": [
+              0.7905
+            ],
+            "noise_variance": 0.3975,
+            "offset": 0.2883,
+            "sensor_id": "B",
+            "source_sha256": "5f19b6e41fbb757555ee1acbd9a04b19b2174124449298f81779d525e8bba8c1",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-006",
+      "scenario": "MULTIPLE_SENSOR_MARKS"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.6277,
+          "initial_exist": 0.459,
+          "late_birth": 0.3629,
+          "process_variance": 0.4489,
+          "survival": 0.3759,
+          "transition_a": 0.4229,
+          "transition_offset": -0.1871,
+          "x0_mean": 0.8409,
+          "x0_variance": 0.9263,
+          "x1_birth_mean": 0.1034,
+          "x1_birth_variance": 1.1361
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4812,
+            "clutter_rate": 0.165,
+            "clutter_variance": 1.5268,
+            "detection": 0.6201,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8508,
+            "marks": [],
+            "noise_variance": 0.4272,
+            "offset": -0.2539,
+            "sensor_id": "A",
+            "source_sha256": "a81d77eca8db788d50b22dc166f7040d33731d417510770b9a8ff82c9cb60103",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.1737,
+            "clutter_rate": 0.7391,
+            "clutter_variance": 1.7275,
+            "detection": 0.4042,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3376,
+            "marks": [],
+            "noise_variance": 0.5897,
+            "offset": -0.2102,
+            "sensor_id": "B",
+            "source_sha256": "3bec09b7af92358fdc4a9446c5d54f0b60fe7b899dc6aa6b55c0b60d986abbc6",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.0858,
+            "clutter_rate": 0.3245,
+            "clutter_variance": 1.1741,
+            "detection": 0.8901,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.7983,
+            "marks": [
+              -0.0234
+            ],
+            "noise_variance": 0.9473,
+            "offset": 0.2603,
+            "sensor_id": "A",
+            "source_sha256": "5236f826f210ba184e9b65cd234b52b967cddd1bcd9faa4c0ebf46a912175634",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4339,
+            "clutter_rate": 0.491,
+            "clutter_variance": 1.5282,
+            "detection": 0.4294,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6661,
+            "marks": [],
+            "noise_variance": 0.7497,
+            "offset": -0.1499,
+            "sensor_id": "B",
+            "source_sha256": "b70547a421020a73d4680345d151a94cb602dbfd34bdac4fbc9db68c0aaed311",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-007",
+      "scenario": "MIXED_OPPORTUNITIES"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.4821,
+          "initial_exist": 0.4097,
+          "late_birth": 0.5428,
+          "process_variance": 1.0288,
+          "survival": 0.799,
+          "transition_a": 0.8102,
+          "transition_offset": -0.1627,
+          "x0_mean": 0.1238,
+          "x0_variance": 0.4086,
+          "x1_birth_mean": -0.9156,
+          "x1_birth_variance": 1.7966
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.0507,
+            "clutter_rate": 0.848,
+            "clutter_variance": 1.198,
+            "detection": 0.5156,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6496,
+            "marks": [],
+            "noise_variance": 0.7788,
+            "offset": 0.101,
+            "sensor_id": "A",
+            "source_sha256": "7933712ded12edd06354c4419d36def945d56c1c17223156787a9f6b9f2f77b2",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.0413,
+            "clutter_rate": 0.7821,
+            "clutter_variance": 0.9211,
+            "detection": 0.7926,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3995,
+            "marks": [],
+            "noise_variance": 0.2001,
+            "offset": -0.0464,
+            "sensor_id": "B",
+            "source_sha256": "c6fec64cbf80b3a47f35d2bb560d1e829cb16e22c5b39e296e6ea8ce06d68143",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.2694,
+            "clutter_rate": 0.4881,
+            "clutter_variance": 1.4727,
+            "detection": 0.6245,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3705,
+            "marks": [],
+            "noise_variance": 0.5546,
+            "offset": 0.1846,
+            "sensor_id": "A",
+            "source_sha256": "e2adf82572c08269658550922af0b25503762bd12c4555e74a21b350a7872bd3",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.165,
+            "clutter_rate": 0.6518,
+            "clutter_variance": 1.5326,
+            "detection": 0.643,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9116,
+            "marks": [],
+            "noise_variance": 0.8051,
+            "offset": 0.2905,
+            "sensor_id": "B",
+            "source_sha256": "a22a793af8b80441f56c162034cf46a63fad8945452f1f816cd1c4731f0dece0",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-008",
+      "scenario": "ALL_UNAVAILABLE"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.7121,
+          "late_birth": 0.4992,
+          "process_variance": 0.325,
+          "survival": 0.7098,
+          "transition_a": 0.143,
+          "transition_offset": -0.0866,
+          "x0_mean": 0.8242,
+          "x0_variance": 1.3744,
+          "x1_birth_mean": -0.2913,
+          "x1_birth_variance": 0.804
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.3552,
+            "clutter_rate": 0.7241,
+            "clutter_variance": 1.6759,
+            "detection": 0.747,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3469,
+            "marks": [
+              0.1279
+            ],
+            "noise_variance": 0.3492,
+            "offset": -0.0632,
+            "sensor_id": "A",
+            "source_sha256": "a87924f46da1b9957c1f2c3c141d3204f109cf799ffdfbbf0653592ed6ac8dfc",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3421,
+            "clutter_rate": 0.5325,
+            "clutter_variance": 1.0082,
+            "detection": 0.6512,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1054,
+            "marks": [
+              -1.2139
+            ],
+            "noise_variance": 0.6324,
+            "offset": 0.0207,
+            "sensor_id": "B",
+            "source_sha256": "0229ed76c8e7714489538e437909f696cbca0a92388cfffa8b983f967ff75f13",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4234,
+            "clutter_rate": 0.8763,
+            "clutter_variance": 1.7969,
+            "detection": 0.8568,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8041,
+            "marks": [
+              -0.687
+            ],
+            "noise_variance": 0.5285,
+            "offset": 0.1364,
+            "sensor_id": "A",
+            "source_sha256": "950283f8829eb79a117a9f30e06d799d7657e405223d33e6f94f7614c1535e20",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4355,
+            "clutter_rate": 0.6194,
+            "clutter_variance": 0.8486,
+            "detection": 0.5488,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.7033,
+            "marks": [
+              -0.4205
+            ],
+            "noise_variance": 0.5613,
+            "offset": 0.1344,
+            "sensor_id": "B",
+            "source_sha256": "da73a0fb02fda1ced40310817acf846d95946bb9304f960b32f4668e05d91b20",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-009",
+      "scenario": "FOUR_SENSOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.5945,
+          "initial_exist": 0.5232,
+          "late_birth": 0.7294,
+          "process_variance": 0.7104,
+          "survival": 0.5624,
+          "transition_a": 0.2788,
+          "transition_offset": 0.2316,
+          "x0_mean": 0.1744,
+          "x0_variance": 0.957,
+          "x1_birth_mean": -0.8287,
+          "x1_birth_variance": 0.8509
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.1641,
+            "clutter_rate": 0.6683,
+            "clutter_variance": 1.128,
+            "detection": 0.3652,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8313,
+            "marks": [
+              -1.0298
+            ],
+            "noise_variance": 0.9779,
+            "offset": -0.0636,
+            "sensor_id": "A",
+            "source_sha256": "71e9a8a6d5710ba69ad2fab4dfd4650e8fce5808764129249a96617bb7ace465",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2942,
+            "clutter_rate": 0.7574,
+            "clutter_variance": 1.9543,
+            "detection": 0.7992,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1324,
+            "marks": [
+              -0.2784
+            ],
+            "noise_variance": 0.7925,
+            "offset": 0.1738,
+            "sensor_id": "B",
+            "source_sha256": "7160606238ed7b3deb65de3e1d8b1ada31d300870f402fbf3e14a7811f5d569f",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.209,
+            "clutter_rate": 0.4642,
+            "clutter_variance": 1.1943,
+            "detection": 0.6905,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4969,
+            "marks": [],
+            "noise_variance": 0.55,
+            "offset": 0.0227,
+            "sensor_id": "A",
+            "source_sha256": "5ed445772e4ff459616de2d1bfe6180b393ef200e96f2597a07648f4cc37a9a5",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.2955,
+            "clutter_rate": 0.8216,
+            "clutter_variance": 1.7335,
+            "detection": 0.7656,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.817,
+            "marks": [],
+            "noise_variance": 0.5831,
+            "offset": 0.2356,
+            "sensor_id": "B",
+            "source_sha256": "fc1aa1411295137382f4b4c546bd440c497be9eec02a518e08ecebbbf73f2887",
+            "status": "SCHEDULED_MISSING"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-010",
+      "scenario": "FIRST_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.3999,
+          "initial_exist": 0.3379,
+          "late_birth": 0.7318,
+          "process_variance": 0.9312,
+          "survival": 0.7815,
+          "transition_a": 0.7603,
+          "transition_offset": 0.2779,
+          "x0_mean": -0.7388,
+          "x0_variance": 1.1058,
+          "x1_birth_mean": 0.0308,
+          "x1_birth_variance": 0.993
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.291,
+            "clutter_rate": 0.7325,
+            "clutter_variance": 1.4834,
+            "detection": 0.8046,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.476,
+            "marks": [],
+            "noise_variance": 0.5699,
+            "offset": -0.1421,
+            "sensor_id": "A",
+            "source_sha256": "6968863ee2c2751e04fb1cac787c62d99386016fa39f90e38585a552aceeba77",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.044,
+            "clutter_rate": 0.5134,
+            "clutter_variance": 1.9975,
+            "detection": 0.5675,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3368,
+            "marks": [],
+            "noise_variance": 0.238,
+            "offset": -0.1014,
+            "sensor_id": "B",
+            "source_sha256": "4b9876c911814ee7da2565404b4d5a178d1d19c722a5e366c0c1a89cadd75549",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2565,
+            "clutter_rate": 0.4745,
+            "clutter_variance": 0.9689,
+            "detection": 0.3771,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1085,
+            "marks": [],
+            "noise_variance": 0.3602,
+            "offset": -0.0095,
+            "sensor_id": "A",
+            "source_sha256": "c3c1d1cdb319528db1fba176db136867ec564a9afbfbff41843e12d6cca61bfe",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0045,
+            "clutter_rate": 0.4979,
+            "clutter_variance": 1.3911,
+            "detection": 0.8336,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2711,
+            "marks": [],
+            "noise_variance": 0.2528,
+            "offset": 0.1949,
+            "sensor_id": "B",
+            "source_sha256": "1e78c5213d0178d2a673f1c26d4170548cba305b5980d4efbf5991a244bf2bc6",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-011",
+      "scenario": "OBSERVED_EMPTY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.8351,
+          "late_birth": 0.5259,
+          "process_variance": 0.5634,
+          "survival": 0.6901,
+          "transition_a": -0.2803,
+          "transition_offset": -0.2818,
+          "x0_mean": -0.0061,
+          "x0_variance": 0.6699,
+          "x1_birth_mean": 0.8902,
+          "x1_birth_variance": 0.6647
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.1779,
+            "clutter_rate": 0.2697,
+            "clutter_variance": 1.077,
+            "detection": 0.7806,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.419,
+            "marks": [],
+            "noise_variance": 0.9687,
+            "offset": -0.1932,
+            "sensor_id": "A",
+            "source_sha256": "415972fffc3ab55067800f14269a78c9a39417517b21bae0ad5d72ed32454f5e",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.0953,
+            "clutter_rate": 0.6028,
+            "clutter_variance": 1.3904,
+            "detection": 0.8652,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7412,
+            "marks": [],
+            "noise_variance": 0.9263,
+            "offset": -0.2929,
+            "sensor_id": "B",
+            "source_sha256": "61cb12bfac4c1b5d1e29cff93074348c6e6907fbd3bfe3b53e2286e0451f3318",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.2914,
+            "clutter_rate": 0.4489,
+            "clutter_variance": 1.6464,
+            "detection": 0.6289,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1777,
+            "marks": [
+              0.3361
+            ],
+            "noise_variance": 0.4923,
+            "offset": 0.0182,
+            "sensor_id": "A",
+            "source_sha256": "22207962084b64acfcf7c9ae5558e52229e3c263c1e157706d18790d59c9571b",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4022,
+            "clutter_rate": 0.3965,
+            "clutter_variance": 0.9213,
+            "detection": 0.4165,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6303,
+            "marks": [
+              0.7354
+            ],
+            "noise_variance": 0.9504,
+            "offset": -0.1547,
+            "sensor_id": "B",
+            "source_sha256": "1f87d0ec414aed37e7edfd78cbc676b4d102cb77e64de85fcc4b9a45b4f4d238",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-012",
+      "scenario": "LATE_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.4644,
+          "initial_exist": 1.0,
+          "late_birth": 0.0,
+          "process_variance": 0.68,
+          "survival": 1.0,
+          "transition_a": 0.8988,
+          "transition_offset": -0.4965,
+          "x0_mean": 0.5408,
+          "x0_variance": 1.565,
+          "x1_birth_mean": -0.9466,
+          "x1_birth_variance": 1.4176
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.1109,
+            "clutter_rate": 0.8311,
+            "clutter_variance": 1.967,
+            "detection": 0.5429,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.653,
+            "marks": [
+              -0.1863
+            ],
+            "noise_variance": 0.4183,
+            "offset": -0.1508,
+            "sensor_id": "A",
+            "source_sha256": "9ef69c294c16945f35476f1fdadc610bf6c5dc703c2d8ccb8858b1e779645c2e",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.484,
+            "clutter_rate": 0.6129,
+            "clutter_variance": 1.3229,
+            "detection": 0.5761,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6049,
+            "marks": [
+              0.7853
+            ],
+            "noise_variance": 0.6417,
+            "offset": 0.1892,
+            "sensor_id": "B",
+            "source_sha256": "c434642d4768450cd1d1af1c5bb7880c04634521b655ae7b23377413e5002c78",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.1711,
+            "clutter_rate": 0.5799,
+            "clutter_variance": 0.8466,
+            "detection": 0.7396,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9663,
+            "marks": [
+              -0.1508
+            ],
+            "noise_variance": 0.5279,
+            "offset": 0.0605,
+            "sensor_id": "A",
+            "source_sha256": "136a5e2d9b908ec5469e6de71dd92b06a9ce979f52db507ce352c141d4759b33",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3806,
+            "clutter_rate": 0.7392,
+            "clutter_variance": 1.4984,
+            "detection": 0.6517,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8226,
+            "marks": [
+              0.5011
+            ],
+            "noise_variance": 0.7762,
+            "offset": 0.193,
+            "sensor_id": "B",
+            "source_sha256": "4ece350141683c53722e197d465906be69054c5eb1cf6e0b8543c663dd0b5491",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-013",
+      "scenario": "CERTAIN_SURVIVOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.4334,
+          "initial_exist": 0.0,
+          "late_birth": 0.0,
+          "process_variance": 0.5428,
+          "survival": 0.0,
+          "transition_a": 0.0395,
+          "transition_offset": -0.0283,
+          "x0_mean": 0.3272,
+          "x0_variance": 2.0548,
+          "x1_birth_mean": 0.5108,
+          "x1_birth_variance": 1.1273
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.0501,
+            "clutter_rate": 0.4922,
+            "clutter_variance": 1.2476,
+            "detection": 0.44,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1518,
+            "marks": [
+              -0.094
+            ],
+            "noise_variance": 0.2859,
+            "offset": 0.0301,
+            "sensor_id": "A",
+            "source_sha256": "5158ad71f6e5b530dddf4352f0d7d8f50724d6436928f091bab5663eebcd684e",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4396,
+            "clutter_rate": 0.5587,
+            "clutter_variance": 1.0184,
+            "detection": 0.4557,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7527,
+            "marks": [
+              0.3284
+            ],
+            "noise_variance": 0.9421,
+            "offset": -0.2972,
+            "sensor_id": "B",
+            "source_sha256": "7f6a53dc9ba851c315821fa5a4b76b86f5fa5a98684d7fa83f595e264a14ef23",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3306,
+            "clutter_rate": 0.2088,
+            "clutter_variance": 1.5174,
+            "detection": 0.7118,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2691,
+            "marks": [
+              -0.2773
+            ],
+            "noise_variance": 0.6303,
+            "offset": 0.04,
+            "sensor_id": "A",
+            "source_sha256": "375b60e2d517a689c6ef4bff4dfd641501b5faa0a8dbc8c78f13b79eda4e1bf2",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2132,
+            "clutter_rate": 0.2613,
+            "clutter_variance": 1.5687,
+            "detection": 0.7365,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.616,
+            "marks": [
+              0.0019
+            ],
+            "noise_variance": 0.3812,
+            "offset": -0.2647,
+            "sensor_id": "B",
+            "source_sha256": "a880513dfac32c96c1a88a72ae57fb905598c7cdfabfd4a0c70bc76804ffceea",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-014",
+      "scenario": "CLUTTER_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.3856,
+          "late_birth": 0.5198,
+          "process_variance": 0.4575,
+          "survival": 0.9454,
+          "transition_a": 0.4018,
+          "transition_offset": 0.4707,
+          "x0_mean": 0.6106,
+          "x0_variance": 1.632,
+          "x1_birth_mean": -0.7441,
+          "x1_birth_variance": 0.6805
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4118,
+            "clutter_rate": 0.7172,
+            "clutter_variance": 0.8642,
+            "detection": 0.848,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1304,
+            "marks": [
+              -0.8972,
+              0.2321
+            ],
+            "noise_variance": 0.3031,
+            "offset": -0.0158,
+            "sensor_id": "A",
+            "source_sha256": "4f6aeb4d29ff0fde02a5957ce0512696a29a387e2dc5cec0da2677f880040c7b",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3295,
+            "clutter_rate": 0.1649,
+            "clutter_variance": 1.5011,
+            "detection": 0.432,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6071,
+            "marks": [],
+            "noise_variance": 0.23,
+            "offset": -0.2248,
+            "sensor_id": "B",
+            "source_sha256": "392ca13d97d99a3cfba0ae16399fb7d3d0ae4d75bcadc656216868b0ef91fc18",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0023,
+            "clutter_rate": 0.6839,
+            "clutter_variance": 0.9692,
+            "detection": 0.4024,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9974,
+            "marks": [],
+            "noise_variance": 0.258,
+            "offset": -0.1928,
+            "sensor_id": "A",
+            "source_sha256": "d46e6e15a788773855e3b42672c85c3695070e6c0022b5a7207379f2e14f2570",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1727,
+            "clutter_rate": 0.6751,
+            "clutter_variance": 1.1512,
+            "detection": 0.7476,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2554,
+            "marks": [
+              0.121
+            ],
+            "noise_variance": 0.8163,
+            "offset": -0.0523,
+            "sensor_id": "B",
+            "source_sha256": "75ad313c1598b0fa8cd1ee2024a2a735a0218fa217a8ea3701fb2715d0c1a129",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-015",
+      "scenario": "MULTIPLE_SENSOR_MARKS"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.3591,
+          "initial_exist": 0.2357,
+          "late_birth": 0.5671,
+          "process_variance": 0.5266,
+          "survival": 0.5816,
+          "transition_a": 1.1687,
+          "transition_offset": 0.4468,
+          "x0_mean": 0.3446,
+          "x0_variance": 1.4946,
+          "x1_birth_mean": -0.347,
+          "x1_birth_variance": 0.3216
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.3616,
+            "clutter_rate": 0.1923,
+            "clutter_variance": 1.0568,
+            "detection": 0.834,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1895,
+            "marks": [],
+            "noise_variance": 0.5619,
+            "offset": 0.0166,
+            "sensor_id": "A",
+            "source_sha256": "10df2d9a75c73192093bb3841a764532d12fd19a2b8757ce5d187b78a2f3985b",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.1515,
+            "clutter_rate": 0.3913,
+            "clutter_variance": 1.1708,
+            "detection": 0.6277,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.709,
+            "marks": [],
+            "noise_variance": 0.2824,
+            "offset": -0.2504,
+            "sensor_id": "B",
+            "source_sha256": "9778afdec734e290050aae3c80005957a880d768c26c6e8391cf709cbaf4c54a",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.1241,
+            "clutter_rate": 0.4296,
+            "clutter_variance": 1.4988,
+            "detection": 0.8331,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3012,
+            "marks": [
+              0.0378
+            ],
+            "noise_variance": 0.5531,
+            "offset": -0.1058,
+            "sensor_id": "A",
+            "source_sha256": "e2b500146339a137d70b17b3c094bf76ad46613d345dfd7bb0ac2d511adb7158",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3519,
+            "clutter_rate": 0.5631,
+            "clutter_variance": 1.6693,
+            "detection": 0.8262,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.737,
+            "marks": [],
+            "noise_variance": 0.7934,
+            "offset": -0.0868,
+            "sensor_id": "B",
+            "source_sha256": "7ee2df98f21f75557919df402c32657540a7e710d07e72f691925146ead5c0e0",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-016",
+      "scenario": "MIXED_OPPORTUNITIES"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.1827,
+          "initial_exist": 0.8177,
+          "late_birth": 0.4268,
+          "process_variance": 0.3394,
+          "survival": 0.8084,
+          "transition_a": -0.1945,
+          "transition_offset": 0.1503,
+          "x0_mean": 0.7163,
+          "x0_variance": 2.0062,
+          "x1_birth_mean": 0.294,
+          "x1_birth_variance": 1.8445
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.1611,
+            "clutter_rate": 0.5808,
+            "clutter_variance": 1.8834,
+            "detection": 0.4345,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4252,
+            "marks": [],
+            "noise_variance": 0.6077,
+            "offset": -0.1782,
+            "sensor_id": "A",
+            "source_sha256": "1dada911feb7141c01fb9e5217e6cf9fc1b74a035bca19689cbf419499fd7ffe",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.3312,
+            "clutter_rate": 0.7023,
+            "clutter_variance": 1.2394,
+            "detection": 0.7548,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3879,
+            "marks": [],
+            "noise_variance": 0.8103,
+            "offset": 0.2732,
+            "sensor_id": "B",
+            "source_sha256": "f2ef78862877b4ef50c3bc1418414b30743dc4489856b3d74ee579236d3360fe",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.4012,
+            "clutter_rate": 0.7788,
+            "clutter_variance": 0.8983,
+            "detection": 0.5587,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.002,
+            "marks": [],
+            "noise_variance": 0.4454,
+            "offset": -0.0197,
+            "sensor_id": "A",
+            "source_sha256": "b3c4de1fdf7929d7fb73c4a3f29f336bb714748c376187e3d4c4c50864761ac6",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.3811,
+            "clutter_rate": 0.8499,
+            "clutter_variance": 1.3884,
+            "detection": 0.8961,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6153,
+            "marks": [],
+            "noise_variance": 0.4916,
+            "offset": 0.2927,
+            "sensor_id": "B",
+            "source_sha256": "cd368c496574af6ff4e68a245c8865bf51b5a5ede2c66fc26d255bcbcf3fe898",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-017",
+      "scenario": "ALL_UNAVAILABLE"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.4805,
+          "late_birth": 0.3747,
+          "process_variance": 0.4171,
+          "survival": 0.6631,
+          "transition_a": 0.4876,
+          "transition_offset": 0.3089,
+          "x0_mean": 0.9807,
+          "x0_variance": 0.8848,
+          "x1_birth_mean": -0.0074,
+          "x1_birth_variance": 0.3768
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.1734,
+            "clutter_rate": 0.2101,
+            "clutter_variance": 0.9532,
+            "detection": 0.7995,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8696,
+            "marks": [
+              -1.0143
+            ],
+            "noise_variance": 0.7745,
+            "offset": -0.1267,
+            "sensor_id": "A",
+            "source_sha256": "01d727fda09ef11231fda5237482fded368e86b365b9d5638de111d74d8a00b6",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.1758,
+            "clutter_rate": 0.2517,
+            "clutter_variance": 1.8137,
+            "detection": 0.7918,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2475,
+            "marks": [
+              -0.5612
+            ],
+            "noise_variance": 0.7914,
+            "offset": -0.1598,
+            "sensor_id": "B",
+            "source_sha256": "3bc18424ed7c47595c34028becd4a5f51cd07229b3d28d8cfe92fc408475365e",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0197,
+            "clutter_rate": 0.2785,
+            "clutter_variance": 1.3025,
+            "detection": 0.3679,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3519,
+            "marks": [
+              -0.2843
+            ],
+            "noise_variance": 0.5406,
+            "offset": -0.0439,
+            "sensor_id": "A",
+            "source_sha256": "fb41bc5cec919740050a9b7b5756014567b68fc978bcd280dcec1ebc7f1a14af",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3448,
+            "clutter_rate": 0.5573,
+            "clutter_variance": 1.1621,
+            "detection": 0.854,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9718,
+            "marks": [
+              -0.9776
+            ],
+            "noise_variance": 0.6251,
+            "offset": 0.0173,
+            "sensor_id": "B",
+            "source_sha256": "fab6e445dc97ea89c12889c720f66022bc44a2c3eb0c340956c2b4b07eae4cbc",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-018",
+      "scenario": "FOUR_SENSOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.508,
+          "initial_exist": 0.7453,
+          "late_birth": 0.6876,
+          "process_variance": 0.8794,
+          "survival": 0.7016,
+          "transition_a": 0.9028,
+          "transition_offset": 0.2082,
+          "x0_mean": -0.5494,
+          "x0_variance": 1.5199,
+          "x1_birth_mean": -0.6708,
+          "x1_birth_variance": 1.1812
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.447,
+            "clutter_rate": 0.5262,
+            "clutter_variance": 1.2171,
+            "detection": 0.8155,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0028,
+            "marks": [
+              -1.3774
+            ],
+            "noise_variance": 0.2031,
+            "offset": -0.1212,
+            "sensor_id": "A",
+            "source_sha256": "6f599b39c63f3268eba560622f97445601f6a5fac44e0d103e77f8dccd95e8f2",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4623,
+            "clutter_rate": 0.8515,
+            "clutter_variance": 1.4248,
+            "detection": 0.6418,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2044,
+            "marks": [
+              -0.2983
+            ],
+            "noise_variance": 0.9144,
+            "offset": 0.1263,
+            "sensor_id": "B",
+            "source_sha256": "0eb3e82661b033b85c62180cbd94016fa81a15c6aeb6e8f2e14de653a933f9fb",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4467,
+            "clutter_rate": 0.5378,
+            "clutter_variance": 1.9913,
+            "detection": 0.3709,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.719,
+            "marks": [],
+            "noise_variance": 0.6351,
+            "offset": -0.1473,
+            "sensor_id": "A",
+            "source_sha256": "50e8f2b532ebab007904ef163a1b5d00d41b8dc2cd82c31f66588855dfc46dcb",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.4216,
+            "clutter_rate": 0.8955,
+            "clutter_variance": 1.5989,
+            "detection": 0.5926,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0716,
+            "marks": [],
+            "noise_variance": 0.9107,
+            "offset": -0.0324,
+            "sensor_id": "B",
+            "source_sha256": "94093eedf5e2f17f051cf20317f5ce1e6a5a9e281691f35bf22f7b2d4f018c79",
+            "status": "SCHEDULED_MISSING"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-019",
+      "scenario": "FIRST_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.2868,
+          "initial_exist": 0.5302,
+          "late_birth": 0.3452,
+          "process_variance": 0.8732,
+          "survival": 0.3614,
+          "transition_a": 0.0191,
+          "transition_offset": 0.3533,
+          "x0_mean": -0.9057,
+          "x0_variance": 0.9781,
+          "x1_birth_mean": 0.0738,
+          "x1_birth_variance": 0.6991
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.4293,
+            "clutter_rate": 0.405,
+            "clutter_variance": 0.9306,
+            "detection": 0.817,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1824,
+            "marks": [],
+            "noise_variance": 0.5582,
+            "offset": 0.1105,
+            "sensor_id": "A",
+            "source_sha256": "7211796441d05f9ee51728d170d4007ec7fd266882547ac9108ea93ab5d865b7",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4825,
+            "clutter_rate": 0.1645,
+            "clutter_variance": 1.5594,
+            "detection": 0.7941,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.788,
+            "marks": [],
+            "noise_variance": 0.3315,
+            "offset": 0.0305,
+            "sensor_id": "B",
+            "source_sha256": "ece5bf3e59108160621504c81a12a34d24abb113968cafd44129dff9ecc8b402",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2918,
+            "clutter_rate": 0.5189,
+            "clutter_variance": 1.6172,
+            "detection": 0.7345,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6347,
+            "marks": [],
+            "noise_variance": 0.6162,
+            "offset": -0.0663,
+            "sensor_id": "A",
+            "source_sha256": "d8ea2cb0eebafd4b3fd6634bd62d30f2f740849c1ce0360266a82e581cb2316e",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.1548,
+            "clutter_rate": 0.681,
+            "clutter_variance": 1.6978,
+            "detection": 0.4875,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2573,
+            "marks": [],
+            "noise_variance": 0.2347,
+            "offset": 0.1287,
+            "sensor_id": "B",
+            "source_sha256": "2fb43d3c6a8651e77a08bd9c2195a26622b3648917785e8b6303a381ae44007c",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-020",
+      "scenario": "OBSERVED_EMPTY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.2023,
+          "late_birth": 0.2367,
+          "process_variance": 1.1038,
+          "survival": 0.3542,
+          "transition_a": 0.4597,
+          "transition_offset": 0.3226,
+          "x0_mean": 0.868,
+          "x0_variance": 0.7307,
+          "x1_birth_mean": 0.6965,
+          "x1_birth_variance": 0.9635
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.0141,
+            "clutter_rate": 0.1968,
+            "clutter_variance": 1.2602,
+            "detection": 0.5637,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3871,
+            "marks": [],
+            "noise_variance": 0.9952,
+            "offset": -0.2806,
+            "sensor_id": "A",
+            "source_sha256": "0feaa63a0070d7e53a9882271ed008ed63ec7bcb69e2215eee055238a75a89ca",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.2573,
+            "clutter_rate": 0.2079,
+            "clutter_variance": 0.8819,
+            "detection": 0.5353,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3328,
+            "marks": [],
+            "noise_variance": 0.77,
+            "offset": 0.2081,
+            "sensor_id": "B",
+            "source_sha256": "637770d72a4a96ee5b94797beddf9a2497f78f584b987786b247bc5e30cd94b7",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.4227,
+            "clutter_rate": 0.8549,
+            "clutter_variance": 0.8788,
+            "detection": 0.6674,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6542,
+            "marks": [
+              0.4016
+            ],
+            "noise_variance": 0.7858,
+            "offset": 0.2616,
+            "sensor_id": "A",
+            "source_sha256": "bcfc9f9d34cf30690a342feebbe0305d6497b01bf725434d0266603f60d07bc5",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3399,
+            "clutter_rate": 0.5776,
+            "clutter_variance": 1.0565,
+            "detection": 0.3693,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8559,
+            "marks": [
+              -0.9564
+            ],
+            "noise_variance": 0.2221,
+            "offset": -0.2955,
+            "sensor_id": "B",
+            "source_sha256": "d6a31f51e632aef029e6a182ebf0fe8231fa860668246b7399b8f447924cc45b",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-021",
+      "scenario": "LATE_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.3425,
+          "initial_exist": 1.0,
+          "late_birth": 0.0,
+          "process_variance": 0.661,
+          "survival": 1.0,
+          "transition_a": 1.2928,
+          "transition_offset": -0.3863,
+          "x0_mean": 0.4992,
+          "x0_variance": 1.6006,
+          "x1_birth_mean": -0.8568,
+          "x1_birth_variance": 1.4436
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.2425,
+            "clutter_rate": 0.2044,
+            "clutter_variance": 1.3967,
+            "detection": 0.6683,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0069,
+            "marks": [
+              -0.6525
+            ],
+            "noise_variance": 0.5444,
+            "offset": 0.0823,
+            "sensor_id": "A",
+            "source_sha256": "6d0e658f4794eb9cc9ff8aa6c3e73b54e01fa922a1c067be64af9a1dd1f36dd1",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4932,
+            "clutter_rate": 0.2167,
+            "clutter_variance": 1.9231,
+            "detection": 0.866,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2721,
+            "marks": [
+              -0.3676
+            ],
+            "noise_variance": 0.251,
+            "offset": 0.2267,
+            "sensor_id": "B",
+            "source_sha256": "789cf55a21e0a05fc0a9b9c40805839e06e77d5804650860c92bd563eec8b015",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.113,
+            "clutter_rate": 0.362,
+            "clutter_variance": 1.5554,
+            "detection": 0.7573,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8769,
+            "marks": [
+              -0.3143
+            ],
+            "noise_variance": 0.8006,
+            "offset": 0.0922,
+            "sensor_id": "A",
+            "source_sha256": "4ee0bd707f205d50a1393e4682d9d6b9ba9f8b55c9154043aea606fada23a12c",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3216,
+            "clutter_rate": 0.8483,
+            "clutter_variance": 1.7338,
+            "detection": 0.7777,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0864,
+            "marks": [
+              -0.1721
+            ],
+            "noise_variance": 0.2057,
+            "offset": 0.0563,
+            "sensor_id": "B",
+            "source_sha256": "7cdc63fa8518f3cbce5710f8e1e6a48d591458feb390b84017c2350aa257f50a",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-022",
+      "scenario": "CERTAIN_SURVIVOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.217,
+          "initial_exist": 0.0,
+          "late_birth": 0.0,
+          "process_variance": 0.7948,
+          "survival": 0.0,
+          "transition_a": 0.2611,
+          "transition_offset": -0.4853,
+          "x0_mean": -0.9624,
+          "x0_variance": 1.8075,
+          "x1_birth_mean": 0.5064,
+          "x1_birth_variance": 1.8649
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.109,
+            "clutter_rate": 0.3982,
+            "clutter_variance": 1.431,
+            "detection": 0.8422,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.9701,
+            "marks": [
+              0.0887
+            ],
+            "noise_variance": 0.3978,
+            "offset": 0.2166,
+            "sensor_id": "A",
+            "source_sha256": "6f8645796c4b8ffdc358cfc097264fbfdc4a484f1b7defd60da959ccc6741522",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1327,
+            "clutter_rate": 0.6583,
+            "clutter_variance": 1.0823,
+            "detection": 0.8421,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6403,
+            "marks": [
+              0.2052
+            ],
+            "noise_variance": 0.8367,
+            "offset": 0.0448,
+            "sensor_id": "B",
+            "source_sha256": "6c3c96bd40d66693fbbe2a3698d574e0d0391ff470c8eb34aa5dd46ca2e0b0a4",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2615,
+            "clutter_rate": 0.2161,
+            "clutter_variance": 1.3408,
+            "detection": 0.4643,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0749,
+            "marks": [
+              -0.0706
+            ],
+            "noise_variance": 0.7166,
+            "offset": -0.0502,
+            "sensor_id": "A",
+            "source_sha256": "bd0487c35fb2e60491f2ae9a6819a8e0f44fce25c3486af2ddf5b76538feae9f",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.1276,
+            "clutter_rate": 0.487,
+            "clutter_variance": 1.8409,
+            "detection": 0.6712,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1882,
+            "marks": [
+              0.1112
+            ],
+            "noise_variance": 0.5684,
+            "offset": 0.0883,
+            "sensor_id": "B",
+            "source_sha256": "d0c0ed353712f00487bfc24a0910d8230cda61129033fe8921ed7c690cbfc090",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-023",
+      "scenario": "CLUTTER_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.8058,
+          "late_birth": 0.482,
+          "process_variance": 0.6287,
+          "survival": 0.7604,
+          "transition_a": 0.2256,
+          "transition_offset": 0.2308,
+          "x0_mean": 0.2057,
+          "x0_variance": 0.988,
+          "x1_birth_mean": -0.0971,
+          "x1_birth_variance": 1.2556
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.4785,
+            "clutter_rate": 0.6843,
+            "clutter_variance": 1.8993,
+            "detection": 0.4253,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8706,
+            "marks": [
+              -0.9837,
+              -0.952
+            ],
+            "noise_variance": 0.865,
+            "offset": 0.1473,
+            "sensor_id": "A",
+            "source_sha256": "aa20064015dfbf0ee8a4bf5194939036247e82c6dd3715745837598efd6f68f8",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0337,
+            "clutter_rate": 0.222,
+            "clutter_variance": 0.9409,
+            "detection": 0.6273,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7573,
+            "marks": [],
+            "noise_variance": 0.2298,
+            "offset": -0.2268,
+            "sensor_id": "B",
+            "source_sha256": "096304e8c59f464da50fe4d06f0203bed5d9b4d54ec28a15186253005dc0c945",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.019,
+            "clutter_rate": 0.6966,
+            "clutter_variance": 1.0678,
+            "detection": 0.7779,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6768,
+            "marks": [],
+            "noise_variance": 0.7034,
+            "offset": 0.2064,
+            "sensor_id": "A",
+            "source_sha256": "10c2d9afa63a0e11d94ba7dd7773ce8ae953cccea32166d0760689e309f6bcfc",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2094,
+            "clutter_rate": 0.7238,
+            "clutter_variance": 1.6629,
+            "detection": 0.473,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0163,
+            "marks": [
+              0.6905
+            ],
+            "noise_variance": 0.6303,
+            "offset": 0.1512,
+            "sensor_id": "B",
+            "source_sha256": "51ddc9e76ad3146450824ba4642039ebe0130f02e41e3b2fc13b8833c77154b4",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-024",
+      "scenario": "MULTIPLE_SENSOR_MARKS"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.5778,
+          "initial_exist": 0.6293,
+          "late_birth": 0.5405,
+          "process_variance": 0.8146,
+          "survival": 0.723,
+          "transition_a": 0.2996,
+          "transition_offset": 0.1394,
+          "x0_mean": -0.1965,
+          "x0_variance": 0.4353,
+          "x1_birth_mean": -0.3494,
+          "x1_birth_variance": 1.0924
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.0318,
+            "clutter_rate": 0.8075,
+            "clutter_variance": 0.8333,
+            "detection": 0.4558,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.258,
+            "marks": [],
+            "noise_variance": 0.5121,
+            "offset": -0.2602,
+            "sensor_id": "A",
+            "source_sha256": "66d2a3d66ee64cfbc413a88452cea622c298f2fd2f63a352f57720a04aace833",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.3266,
+            "clutter_rate": 0.2483,
+            "clutter_variance": 1.268,
+            "detection": 0.385,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.186,
+            "marks": [],
+            "noise_variance": 0.3713,
+            "offset": 0.2658,
+            "sensor_id": "B",
+            "source_sha256": "71d63915a0191e4f48e2f1b44f2b1d9babbdf77ef7569b438ff3eeb25808f516",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.3789,
+            "clutter_rate": 0.7126,
+            "clutter_variance": 0.9673,
+            "detection": 0.5954,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1346,
+            "marks": [
+              0.3314
+            ],
+            "noise_variance": 0.7277,
+            "offset": 0.0547,
+            "sensor_id": "A",
+            "source_sha256": "3aace2f3c6a26c3151765a48531e62486e4f2da4764ab77d4169aa5e80d3ddcf",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.1363,
+            "clutter_rate": 0.2929,
+            "clutter_variance": 0.9713,
+            "detection": 0.4523,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.939,
+            "marks": [],
+            "noise_variance": 0.8542,
+            "offset": -0.188,
+            "sensor_id": "B",
+            "source_sha256": "e981581a0f9373704575562e27e4bab702195fc35907cdea4d29d166bfbc052a",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-025",
+      "scenario": "MIXED_OPPORTUNITIES"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.2372,
+          "initial_exist": 0.1831,
+          "late_birth": 0.3197,
+          "process_variance": 0.5119,
+          "survival": 0.3723,
+          "transition_a": 0.3563,
+          "transition_offset": 0.1409,
+          "x0_mean": -0.051,
+          "x0_variance": 0.4531,
+          "x1_birth_mean": 0.0671,
+          "x1_birth_variance": 1.7657
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4196,
+            "clutter_rate": 0.6928,
+            "clutter_variance": 1.108,
+            "detection": 0.4399,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7261,
+            "marks": [],
+            "noise_variance": 0.2341,
+            "offset": -0.2322,
+            "sensor_id": "A",
+            "source_sha256": "971ae221012dba8d8869f86afda97e93a0d31b5449610a9a142720a8ee24ab82",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.1408,
+            "clutter_rate": 0.6632,
+            "clutter_variance": 1.6691,
+            "detection": 0.8704,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2692,
+            "marks": [],
+            "noise_variance": 0.5573,
+            "offset": 0.2897,
+            "sensor_id": "B",
+            "source_sha256": "5de48aae430b5eb80b46c526bcfd5373910ec4cb8cc413bafc9de869e52e00d5",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.3694,
+            "clutter_rate": 0.1827,
+            "clutter_variance": 1.4445,
+            "detection": 0.6341,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0982,
+            "marks": [],
+            "noise_variance": 0.855,
+            "offset": 0.264,
+            "sensor_id": "A",
+            "source_sha256": "447140a5517ad13e5f25963ab7e89fa30268453337a574bf57ade0301e6b502e",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.1144,
+            "clutter_rate": 0.8171,
+            "clutter_variance": 1.9231,
+            "detection": 0.4274,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4815,
+            "marks": [],
+            "noise_variance": 0.9201,
+            "offset": -0.0219,
+            "sensor_id": "B",
+            "source_sha256": "8e8f1ba6ba9aa1de7255790e7897da9a7362087770ce35454725206e29fbf056",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-026",
+      "scenario": "ALL_UNAVAILABLE"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.5537,
+          "late_birth": 0.4981,
+          "process_variance": 0.6062,
+          "survival": 0.5296,
+          "transition_a": 0.6258,
+          "transition_offset": 0.2153,
+          "x0_mean": 0.411,
+          "x0_variance": 1.9583,
+          "x1_birth_mean": 0.3242,
+          "x1_birth_variance": 0.8176
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.2472,
+            "clutter_rate": 0.7271,
+            "clutter_variance": 1.4533,
+            "detection": 0.8786,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2539,
+            "marks": [
+              1.2961
+            ],
+            "noise_variance": 0.5752,
+            "offset": 0.2124,
+            "sensor_id": "A",
+            "source_sha256": "f871740275400b8bf6010deb1421d7c9e58ca23497a16b9af751433079063918",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2878,
+            "clutter_rate": 0.2288,
+            "clutter_variance": 1.3127,
+            "detection": 0.5569,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4422,
+            "marks": [
+              -1.4754
+            ],
+            "noise_variance": 0.7823,
+            "offset": -0.1129,
+            "sensor_id": "B",
+            "source_sha256": "4042130dd38754fc33568b98b96dee4d29476f5ae89a4ad5d5a0647fb25e2a56",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4603,
+            "clutter_rate": 0.2975,
+            "clutter_variance": 1.603,
+            "detection": 0.3839,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.317,
+            "marks": [
+              -0.6417
+            ],
+            "noise_variance": 0.712,
+            "offset": 0.1153,
+            "sensor_id": "A",
+            "source_sha256": "49f28ca0cc72cb6d4799599519cd582bd0e34de8e5488c660063b72b05912ba4",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2927,
+            "clutter_rate": 0.888,
+            "clutter_variance": 1.1198,
+            "detection": 0.7472,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4774,
+            "marks": [
+              -1.1669
+            ],
+            "noise_variance": 0.6377,
+            "offset": -0.131,
+            "sensor_id": "B",
+            "source_sha256": "2b656d40483458c8f9ded65ae810cd1bac90cfc0a551625390359900be61b43b",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-027",
+      "scenario": "FOUR_SENSOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.5072,
+          "initial_exist": 0.791,
+          "late_birth": 0.6066,
+          "process_variance": 0.394,
+          "survival": 0.5889,
+          "transition_a": 0.5077,
+          "transition_offset": 0.338,
+          "x0_mean": -0.3622,
+          "x0_variance": 0.8588,
+          "x1_birth_mean": 0.3375,
+          "x1_birth_variance": 0.6966
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.4481,
+            "clutter_rate": 0.4701,
+            "clutter_variance": 1.6303,
+            "detection": 0.6264,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.795,
+            "marks": [
+              1.1717
+            ],
+            "noise_variance": 0.773,
+            "offset": 0.2962,
+            "sensor_id": "A",
+            "source_sha256": "f75461567dfa83d5a70d012060289d704cd7ab4bd750cead1aaed4ebc09152d1",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0522,
+            "clutter_rate": 0.4084,
+            "clutter_variance": 1.9899,
+            "detection": 0.4728,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3498,
+            "marks": [
+              0.3232
+            ],
+            "noise_variance": 0.946,
+            "offset": -0.0403,
+            "sensor_id": "B",
+            "source_sha256": "85d75244cce0e0935c3e3d9eaa05b836c8b96036b05d8fa96abe47aaa3e892f4",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0882,
+            "clutter_rate": 0.7751,
+            "clutter_variance": 1.6135,
+            "detection": 0.6124,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4084,
+            "marks": [],
+            "noise_variance": 0.5961,
+            "offset": 0.1886,
+            "sensor_id": "A",
+            "source_sha256": "6e4ab1fbe5f515c832afc2750cd8d382c0be0bc6c4040e8eb2ff5aa5d8984157",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.1089,
+            "clutter_rate": 0.8697,
+            "clutter_variance": 0.8922,
+            "detection": 0.8204,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9648,
+            "marks": [],
+            "noise_variance": 0.2053,
+            "offset": -0.0586,
+            "sensor_id": "B",
+            "source_sha256": "b05fa3ddcf3d970581a937fcb85036f992f44be379cedc3fad3803b49b16ca58",
+            "status": "SCHEDULED_MISSING"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-028",
+      "scenario": "FIRST_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0911,
+          "initial_exist": 0.2946,
+          "late_birth": 0.747,
+          "process_variance": 0.5153,
+          "survival": 0.4767,
+          "transition_a": 0.5318,
+          "transition_offset": -0.0893,
+          "x0_mean": 0.3106,
+          "x0_variance": 2.0489,
+          "x1_birth_mean": -0.8562,
+          "x1_birth_variance": 1.6282
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.1585,
+            "clutter_rate": 0.7183,
+            "clutter_variance": 1.0852,
+            "detection": 0.6468,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2538,
+            "marks": [],
+            "noise_variance": 0.7271,
+            "offset": 0.2596,
+            "sensor_id": "A",
+            "source_sha256": "f69842690f4aaf0df483efc802a1fbcd53d159f503e3cb95e3d56eccfe6a08da",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4674,
+            "clutter_rate": 0.7098,
+            "clutter_variance": 1.3524,
+            "detection": 0.8534,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2011,
+            "marks": [],
+            "noise_variance": 0.6113,
+            "offset": 0.1003,
+            "sensor_id": "B",
+            "source_sha256": "62ccee7dc2ed27d1dd08d41cad67ec0f9121fc25402d65f25e566e46480c8b3b",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1749,
+            "clutter_rate": 0.7834,
+            "clutter_variance": 1.8554,
+            "detection": 0.7133,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.7319,
+            "marks": [],
+            "noise_variance": 0.2472,
+            "offset": 0.1945,
+            "sensor_id": "A",
+            "source_sha256": "4186d7e2c167801d27c6e1d4fab27ef03de8b96c3124715a46ede6acf5cc0465",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2772,
+            "clutter_rate": 0.2476,
+            "clutter_variance": 1.4609,
+            "detection": 0.4662,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8979,
+            "marks": [],
+            "noise_variance": 0.6912,
+            "offset": 0.24,
+            "sensor_id": "B",
+            "source_sha256": "d4a2e29788a09a5c8873b9adf47da697d4bef9abe7a3d7e224f99ce9cd3f84c2",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-029",
+      "scenario": "OBSERVED_EMPTY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.2278,
+          "late_birth": 0.5527,
+          "process_variance": 1.1991,
+          "survival": 0.843,
+          "transition_a": 1.0298,
+          "transition_offset": 0.0122,
+          "x0_mean": -0.5079,
+          "x0_variance": 0.7616,
+          "x1_birth_mean": -0.186,
+          "x1_birth_variance": 0.9697
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.35,
+            "clutter_rate": 0.506,
+            "clutter_variance": 1.5556,
+            "detection": 0.7796,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8968,
+            "marks": [],
+            "noise_variance": 0.2024,
+            "offset": 0.114,
+            "sensor_id": "A",
+            "source_sha256": "e51c17943932285da6e7da214ccb396e643ea02761cbb68fbed75c498710daa2",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.4026,
+            "clutter_rate": 0.623,
+            "clutter_variance": 0.9161,
+            "detection": 0.7678,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1,
+            "marks": [],
+            "noise_variance": 0.4434,
+            "offset": 0.0977,
+            "sensor_id": "B",
+            "source_sha256": "f6be5de0f961c429a454fa21953f7c1004151e98b821727b0d2ad16e96ee8629",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.4781,
+            "clutter_rate": 0.5547,
+            "clutter_variance": 1.341,
+            "detection": 0.7481,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9755,
+            "marks": [
+              0.4198
+            ],
+            "noise_variance": 0.7062,
+            "offset": 0.1301,
+            "sensor_id": "A",
+            "source_sha256": "4fec866ee766aa2afb65cf2a8ff3541f370c69d36a816204f75c799224ccce26",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0305,
+            "clutter_rate": 0.8089,
+            "clutter_variance": 0.8762,
+            "detection": 0.4862,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0267,
+            "marks": [
+              -0.1927
+            ],
+            "noise_variance": 0.5773,
+            "offset": 0.2057,
+            "sensor_id": "B",
+            "source_sha256": "19d1428f117d407cb82809c57e4a412cb0814a3876d3608162e59003ffdf8206",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-030",
+      "scenario": "LATE_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.5352,
+          "initial_exist": 1.0,
+          "late_birth": 0.0,
+          "process_variance": 0.9322,
+          "survival": 1.0,
+          "transition_a": -0.1341,
+          "transition_offset": 0.0952,
+          "x0_mean": -0.129,
+          "x0_variance": 1.8644,
+          "x1_birth_mean": -0.5341,
+          "x1_birth_variance": 1.0785
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.2456,
+            "clutter_rate": 0.3329,
+            "clutter_variance": 0.8113,
+            "detection": 0.3818,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6307,
+            "marks": [
+              0.7843
+            ],
+            "noise_variance": 0.698,
+            "offset": -0.1294,
+            "sensor_id": "A",
+            "source_sha256": "81bbe2b9d5b95d401b12aa187f6cb1019df630cec3497aab0250e8c774977ed5",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0973,
+            "clutter_rate": 0.5732,
+            "clutter_variance": 0.8329,
+            "detection": 0.7341,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0808,
+            "marks": [
+              -0.5346
+            ],
+            "noise_variance": 0.6942,
+            "offset": -0.0444,
+            "sensor_id": "B",
+            "source_sha256": "adb12873d87dbe5943d25de312de1ab4045d4425b0a567ef4c398ce8c25437bc",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3363,
+            "clutter_rate": 0.7003,
+            "clutter_variance": 0.9425,
+            "detection": 0.7794,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.639,
+            "marks": [
+              0.5283
+            ],
+            "noise_variance": 0.5686,
+            "offset": 0.2182,
+            "sensor_id": "A",
+            "source_sha256": "ee7310db42774b242a2b5e0159e1ac3687b83d57368bd5f3cccfe7bd014a8f98",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1608,
+            "clutter_rate": 0.2478,
+            "clutter_variance": 1.0987,
+            "detection": 0.433,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4648,
+            "marks": [
+              -0.2103
+            ],
+            "noise_variance": 0.7877,
+            "offset": -0.0946,
+            "sensor_id": "B",
+            "source_sha256": "d3dbc83d59ab407f1c7f84247a040e32e4dbe8ea41618ccb36327b30c97317c0",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-031",
+      "scenario": "CERTAIN_SURVIVOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.1641,
+          "initial_exist": 0.0,
+          "late_birth": 0.0,
+          "process_variance": 0.6783,
+          "survival": 0.0,
+          "transition_a": 1.0348,
+          "transition_offset": 0.1286,
+          "x0_mean": 0.0016,
+          "x0_variance": 0.6667,
+          "x1_birth_mean": 0.5919,
+          "x1_birth_variance": 0.3691
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4549,
+            "clutter_rate": 0.6395,
+            "clutter_variance": 1.1264,
+            "detection": 0.6351,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0783,
+            "marks": [
+              -0.1612
+            ],
+            "noise_variance": 0.8145,
+            "offset": 0.1132,
+            "sensor_id": "A",
+            "source_sha256": "40b08ba27ca670326e3ce195c56c58fec0836ccdbc6d1439bdcff27501bd1866",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.254,
+            "clutter_rate": 0.7318,
+            "clutter_variance": 0.9523,
+            "detection": 0.3848,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0107,
+            "marks": [
+              0.2467
+            ],
+            "noise_variance": 0.975,
+            "offset": 0.0364,
+            "sensor_id": "B",
+            "source_sha256": "1d79412125a70978808f5da89e62d884d86883f1cad80ed9f3ffb079f94d73df",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.4458,
+            "clutter_rate": 0.6791,
+            "clutter_variance": 1.456,
+            "detection": 0.8245,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4156,
+            "marks": [
+              -0.2215
+            ],
+            "noise_variance": 0.5432,
+            "offset": 0.0242,
+            "sensor_id": "A",
+            "source_sha256": "06e33a2eca63ff6618cb12f0d63b9319b0f260a13db9924c0a25c0e2066ba4b0",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0532,
+            "clutter_rate": 0.5949,
+            "clutter_variance": 1.8737,
+            "detection": 0.7333,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4642,
+            "marks": [
+              0.5225
+            ],
+            "noise_variance": 0.4751,
+            "offset": -0.0016,
+            "sensor_id": "B",
+            "source_sha256": "4b2880e06cd28739c9851282c56c530ac546ce0ebd53b45be57358e16cf77651",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-032",
+      "scenario": "CLUTTER_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.644,
+          "late_birth": 0.6383,
+          "process_variance": 0.3209,
+          "survival": 0.8361,
+          "transition_a": 0.5708,
+          "transition_offset": 0.4727,
+          "x0_mean": 0.2099,
+          "x0_variance": 0.9257,
+          "x1_birth_mean": -0.432,
+          "x1_birth_variance": 1.9376
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.1944,
+            "clutter_rate": 0.4071,
+            "clutter_variance": 1.5556,
+            "detection": 0.6869,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6788,
+            "marks": [
+              0.0634,
+              0.1914
+            ],
+            "noise_variance": 0.9593,
+            "offset": 0.2485,
+            "sensor_id": "A",
+            "source_sha256": "05da1caaa314f80d2c9ebe59b42a352828dd3dbf0c9d22445422f86354abd54a",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1961,
+            "clutter_rate": 0.2606,
+            "clutter_variance": 1.2021,
+            "detection": 0.7736,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0163,
+            "marks": [],
+            "noise_variance": 0.2019,
+            "offset": -0.1668,
+            "sensor_id": "B",
+            "source_sha256": "1dfe23fc83961bd5a6379b670d7d80ac96068ada3bd8d66b8fa0b0622e0e1f40",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2142,
+            "clutter_rate": 0.8484,
+            "clutter_variance": 0.9138,
+            "detection": 0.5615,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.896,
+            "marks": [],
+            "noise_variance": 0.4886,
+            "offset": 0.2216,
+            "sensor_id": "A",
+            "source_sha256": "1769721a67f5f42ddfaead71c452aee2d73399657ba0ec4a78a8ba48cf14d12a",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3955,
+            "clutter_rate": 0.7345,
+            "clutter_variance": 0.8393,
+            "detection": 0.4498,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4798,
+            "marks": [
+              0.6593
+            ],
+            "noise_variance": 0.2022,
+            "offset": -0.2837,
+            "sensor_id": "B",
+            "source_sha256": "e03da2efe587bf47176c6855c63ac7fea4c97bf455cd62df834f76ea58a17503",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-033",
+      "scenario": "MULTIPLE_SENSOR_MARKS"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.4933,
+          "initial_exist": 0.2586,
+          "late_birth": 0.6758,
+          "process_variance": 0.9645,
+          "survival": 0.4441,
+          "transition_a": 0.8154,
+          "transition_offset": 0.4418,
+          "x0_mean": 0.4178,
+          "x0_variance": 0.6308,
+          "x1_birth_mean": -0.3168,
+          "x1_birth_variance": 0.3954
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.4883,
+            "clutter_rate": 0.6963,
+            "clutter_variance": 1.9907,
+            "detection": 0.5502,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8599,
+            "marks": [],
+            "noise_variance": 0.9886,
+            "offset": 0.2739,
+            "sensor_id": "A",
+            "source_sha256": "0d90fe927eaac09f3c7bfaad45c2468e53756d58a28801edc64419fe078a59c6",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.2308,
+            "clutter_rate": 0.7621,
+            "clutter_variance": 1.3675,
+            "detection": 0.6463,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3263,
+            "marks": [],
+            "noise_variance": 0.2112,
+            "offset": 0.0043,
+            "sensor_id": "B",
+            "source_sha256": "b0f70c1db05dd1436a905f719a673bcf229ad7d410036bb6be4f94af8b27679c",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.3584,
+            "clutter_rate": 0.2054,
+            "clutter_variance": 1.4034,
+            "detection": 0.3703,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0677,
+            "marks": [
+              -0.6242
+            ],
+            "noise_variance": 0.8441,
+            "offset": -0.0408,
+            "sensor_id": "A",
+            "source_sha256": "ad96ea46ee4efc7545f050d22d6df326ad4e07dc349f9aea11112c14f562fdd7",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.372,
+            "clutter_rate": 0.6168,
+            "clutter_variance": 1.8228,
+            "detection": 0.5172,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6943,
+            "marks": [],
+            "noise_variance": 0.4599,
+            "offset": 0.0541,
+            "sensor_id": "B",
+            "source_sha256": "14106cb02c228b2eeef1a091ee19ca032fa0b39d11f21d9b10ea7a6fe0d21b49",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-034",
+      "scenario": "MIXED_OPPORTUNITIES"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.465,
+          "initial_exist": 0.3632,
+          "late_birth": 0.6263,
+          "process_variance": 0.5421,
+          "survival": 0.827,
+          "transition_a": 0.548,
+          "transition_offset": -0.3555,
+          "x0_mean": 0.5576,
+          "x0_variance": 0.7185,
+          "x1_birth_mean": 0.998,
+          "x1_birth_variance": 0.5831
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.0316,
+            "clutter_rate": 0.8635,
+            "clutter_variance": 1.6974,
+            "detection": 0.6862,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3726,
+            "marks": [],
+            "noise_variance": 0.4139,
+            "offset": -0.2811,
+            "sensor_id": "A",
+            "source_sha256": "8a5ca6f27cfe99d048c0707513a88424b08b672ca7ba1514759c1bcb8b038ddb",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.2116,
+            "clutter_rate": 0.727,
+            "clutter_variance": 1.3367,
+            "detection": 0.459,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3808,
+            "marks": [],
+            "noise_variance": 0.3997,
+            "offset": 0.1246,
+            "sensor_id": "B",
+            "source_sha256": "7137e709dad044a66c37a28494310a5a87d932ac3b38edc0dbaa91e166451812",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.1979,
+            "clutter_rate": 0.4704,
+            "clutter_variance": 0.875,
+            "detection": 0.4255,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2144,
+            "marks": [],
+            "noise_variance": 0.2864,
+            "offset": 0.0146,
+            "sensor_id": "A",
+            "source_sha256": "2df0aa8ac4c03c0aff27309249974cbcaeb4d33e231655229e0d5b8e3c798505",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.1076,
+            "clutter_rate": 0.2397,
+            "clutter_variance": 1.5144,
+            "detection": 0.5723,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3491,
+            "marks": [],
+            "noise_variance": 0.5947,
+            "offset": -0.1304,
+            "sensor_id": "B",
+            "source_sha256": "9db6e6746989a893a5e2616afe08cd74f42d6df8168dd159a2ad734da7b1d3f6",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-035",
+      "scenario": "ALL_UNAVAILABLE"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.2423,
+          "late_birth": 0.711,
+          "process_variance": 0.6329,
+          "survival": 0.7904,
+          "transition_a": 0.1612,
+          "transition_offset": -0.0604,
+          "x0_mean": 0.7445,
+          "x0_variance": 1.0836,
+          "x1_birth_mean": 0.9277,
+          "x1_birth_variance": 1.3696
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.2651,
+            "clutter_rate": 0.3443,
+            "clutter_variance": 1.3774,
+            "detection": 0.389,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.9204,
+            "marks": [
+              0.5605
+            ],
+            "noise_variance": 0.8867,
+            "offset": -0.002,
+            "sensor_id": "A",
+            "source_sha256": "9a37b9004cadc3253ab7530a3f0622d7a640e1a1856270750c0611fc3cfe71fe",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2377,
+            "clutter_rate": 0.6871,
+            "clutter_variance": 1.8959,
+            "detection": 0.6578,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6374,
+            "marks": [
+              -0.1887
+            ],
+            "noise_variance": 0.7913,
+            "offset": -0.2772,
+            "sensor_id": "B",
+            "source_sha256": "5e1dd48130042d8d757fb8b929e6184decb9db4069048f2bdfce5cbca8419482",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3099,
+            "clutter_rate": 0.3307,
+            "clutter_variance": 1.7582,
+            "detection": 0.4608,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6786,
+            "marks": [
+              0.4521
+            ],
+            "noise_variance": 0.4217,
+            "offset": 0.144,
+            "sensor_id": "A",
+            "source_sha256": "d778c3419f765cd35b4dcf4312612283b534bb85ba564d68bd3f484a9a8fc043",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3602,
+            "clutter_rate": 0.482,
+            "clutter_variance": 0.9449,
+            "detection": 0.6154,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.371,
+            "marks": [
+              0.4685
+            ],
+            "noise_variance": 0.5293,
+            "offset": 0.1885,
+            "sensor_id": "B",
+            "source_sha256": "a550b88190a79442b4dbf1fb3efef55ce997ad94a6785bd6a677955477668270",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-036",
+      "scenario": "FOUR_SENSOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.7179,
+          "initial_exist": 0.5699,
+          "late_birth": 0.3916,
+          "process_variance": 1.0702,
+          "survival": 0.5691,
+          "transition_a": 0.765,
+          "transition_offset": 0.1685,
+          "x0_mean": 0.0605,
+          "x0_variance": 0.6076,
+          "x1_birth_mean": 0.746,
+          "x1_birth_variance": 0.8672
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.2341,
+            "clutter_rate": 0.5985,
+            "clutter_variance": 0.8206,
+            "detection": 0.7431,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7191,
+            "marks": [
+              -0.0029
+            ],
+            "noise_variance": 0.3521,
+            "offset": -0.1373,
+            "sensor_id": "A",
+            "source_sha256": "9e59b2e269b078ee25ab9d2af51d766a5fc9c0c0b1c401fe712505bcfc158030",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.3666,
+            "clutter_rate": 0.2473,
+            "clutter_variance": 1.7113,
+            "detection": 0.8656,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1426,
+            "marks": [
+              -0.2794
+            ],
+            "noise_variance": 0.6204,
+            "offset": 0.2084,
+            "sensor_id": "B",
+            "source_sha256": "ddbf1d604f7c35f3f41628e631e058cef8f337ab9022dd909a06a36081313d52",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3613,
+            "clutter_rate": 0.5703,
+            "clutter_variance": 1.5184,
+            "detection": 0.624,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8339,
+            "marks": [],
+            "noise_variance": 0.8809,
+            "offset": -0.14,
+            "sensor_id": "A",
+            "source_sha256": "c18f24fd37fd93de814091ed11d513e35b10512e0629030f75cd533022e7f452",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.0337,
+            "clutter_rate": 0.2338,
+            "clutter_variance": 1.8377,
+            "detection": 0.6346,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9665,
+            "marks": [],
+            "noise_variance": 0.5961,
+            "offset": 0.2644,
+            "sensor_id": "B",
+            "source_sha256": "d89ab1430cc6315900a2fbe74abc103bb89e0327148482cdb7e9f044034bef74",
+            "status": "SCHEDULED_MISSING"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-037",
+      "scenario": "FIRST_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.5119,
+          "initial_exist": 0.8172,
+          "late_birth": 0.4963,
+          "process_variance": 0.5448,
+          "survival": 0.7681,
+          "transition_a": 0.9793,
+          "transition_offset": -0.4009,
+          "x0_mean": -0.5214,
+          "x0_variance": 1.8913,
+          "x1_birth_mean": -0.0087,
+          "x1_birth_variance": 1.1647
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.0699,
+            "clutter_rate": 0.7787,
+            "clutter_variance": 0.8145,
+            "detection": 0.7372,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2682,
+            "marks": [],
+            "noise_variance": 0.5895,
+            "offset": 0.1618,
+            "sensor_id": "A",
+            "source_sha256": "8a69e0f314ed056262f2287476f6e52abae44dc2d0fe0aef31e248f523cf1b1b",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3697,
+            "clutter_rate": 0.2305,
+            "clutter_variance": 1.003,
+            "detection": 0.6661,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2498,
+            "marks": [],
+            "noise_variance": 0.7815,
+            "offset": 0.2909,
+            "sensor_id": "B",
+            "source_sha256": "9302223f2d0b7ee83031294abaaa1b1051b1d6c4b5f2718c20f7ea60ecd36539",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3537,
+            "clutter_rate": 0.8162,
+            "clutter_variance": 0.924,
+            "detection": 0.6751,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.315,
+            "marks": [],
+            "noise_variance": 0.3869,
+            "offset": 0.2201,
+            "sensor_id": "A",
+            "source_sha256": "7302fb7f57a1d6f2d96eaabc0bbe3a6cb23dc2129523df48b87644a4c1a2eaef",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0277,
+            "clutter_rate": 0.667,
+            "clutter_variance": 0.8974,
+            "detection": 0.8447,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3344,
+            "marks": [],
+            "noise_variance": 0.9499,
+            "offset": -0.2463,
+            "sensor_id": "B",
+            "source_sha256": "ce2ce58e02b78f3b0b0dd061ce2622b89edc53d2fa4851c90f5463c751d56931",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-038",
+      "scenario": "OBSERVED_EMPTY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.6356,
+          "late_birth": 0.4837,
+          "process_variance": 0.3376,
+          "survival": 0.6831,
+          "transition_a": -0.05,
+          "transition_offset": -0.3137,
+          "x0_mean": 0.9822,
+          "x0_variance": 1.1445,
+          "x1_birth_mean": 0.2263,
+          "x1_birth_variance": 0.8202
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.1312,
+            "clutter_rate": 0.6299,
+            "clutter_variance": 1.6517,
+            "detection": 0.5329,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2179,
+            "marks": [],
+            "noise_variance": 0.3357,
+            "offset": -0.2969,
+            "sensor_id": "A",
+            "source_sha256": "72c8d1771d208fb7fcd4b971960e04f1377ce2d9047f12282fd52ff7cb559874",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.1316,
+            "clutter_rate": 0.8111,
+            "clutter_variance": 1.2377,
+            "detection": 0.3581,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2184,
+            "marks": [],
+            "noise_variance": 0.3443,
+            "offset": -0.0553,
+            "sensor_id": "B",
+            "source_sha256": "ce5dc8b1496b5dc32880f2482204a9aa9ae85b31a52c4bdc50a716ea1bcb1c70",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.1583,
+            "clutter_rate": 0.5768,
+            "clutter_variance": 1.8624,
+            "detection": 0.5778,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2467,
+            "marks": [
+              0.2344
+            ],
+            "noise_variance": 0.5453,
+            "offset": -0.2962,
+            "sensor_id": "A",
+            "source_sha256": "ec33d8eaf3e74f2649d0b7cbe3ba0f3c512847c38e89a0d75ccd8d4cbccb5dda",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.109,
+            "clutter_rate": 0.5301,
+            "clutter_variance": 1.0793,
+            "detection": 0.4786,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.7565,
+            "marks": [
+              -0.4032
+            ],
+            "noise_variance": 0.2,
+            "offset": 0.1395,
+            "sensor_id": "B",
+            "source_sha256": "a031567abdc4dec5ba9e1efcb09b00d880022177169782349278a67893dd1bd7",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-039",
+      "scenario": "LATE_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.3302,
+          "initial_exist": 1.0,
+          "late_birth": 0.0,
+          "process_variance": 0.9101,
+          "survival": 1.0,
+          "transition_a": -0.166,
+          "transition_offset": 0.191,
+          "x0_mean": -0.5236,
+          "x0_variance": 2.0913,
+          "x1_birth_mean": 0.9292,
+          "x1_birth_variance": 1.5965
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.0954,
+            "clutter_rate": 0.7969,
+            "clutter_variance": 1.9627,
+            "detection": 0.5063,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.0328,
+            "marks": [
+              -0.2985
+            ],
+            "noise_variance": 0.3589,
+            "offset": 0.1035,
+            "sensor_id": "A",
+            "source_sha256": "07a3443f79fdda59b248eac0cebbac0b56279aacce8be0eccc0c21db1cc775c9",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0983,
+            "clutter_rate": 0.7405,
+            "clutter_variance": 1.8648,
+            "detection": 0.4983,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3981,
+            "marks": [
+              -0.6761
+            ],
+            "noise_variance": 0.5739,
+            "offset": 0.1004,
+            "sensor_id": "B",
+            "source_sha256": "c4ebe5705b03618bfe6e170ef03bdd0ceb357ca98e25b719541654cb340e4afe",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1398,
+            "clutter_rate": 0.8063,
+            "clutter_variance": 1.845,
+            "detection": 0.8724,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.4638,
+            "marks": [
+              -0.4903
+            ],
+            "noise_variance": 0.7574,
+            "offset": -0.0115,
+            "sensor_id": "A",
+            "source_sha256": "575c630c998beb1c6641cdd9930dcd36430c1d715054172f906487b98d9f2655",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2024,
+            "clutter_rate": 0.5252,
+            "clutter_variance": 1.6069,
+            "detection": 0.4813,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9861,
+            "marks": [
+              0.36
+            ],
+            "noise_variance": 0.8507,
+            "offset": 0.0561,
+            "sensor_id": "B",
+            "source_sha256": "1ec30c8c04d75ee33d59772a3502a2d17312253a4a7c064bd782e958052d6103",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-040",
+      "scenario": "CERTAIN_SURVIVOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.2098,
+          "initial_exist": 0.0,
+          "late_birth": 0.0,
+          "process_variance": 0.3207,
+          "survival": 0.0,
+          "transition_a": 0.0837,
+          "transition_offset": 0.1847,
+          "x0_mean": 0.1025,
+          "x0_variance": 1.5606,
+          "x1_birth_mean": 0.8772,
+          "x1_birth_variance": 0.5736
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.2208,
+            "clutter_rate": 0.8857,
+            "clutter_variance": 1.0213,
+            "detection": 0.6061,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7645,
+            "marks": [
+              -0.5288
+            ],
+            "noise_variance": 0.4628,
+            "offset": -0.2282,
+            "sensor_id": "A",
+            "source_sha256": "518cd099b3c20e439329025c7365fb52f29f553b4c122d8adc707dd021466aed",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2264,
+            "clutter_rate": 0.6058,
+            "clutter_variance": 1.0021,
+            "detection": 0.8626,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2415,
+            "marks": [
+              -0.2704
+            ],
+            "noise_variance": 0.8178,
+            "offset": -0.1657,
+            "sensor_id": "B",
+            "source_sha256": "be63a946d06ae70ec3667ab42d5183a798ff8f002064c28fbd50470060f6784b",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3476,
+            "clutter_rate": 0.173,
+            "clutter_variance": 1.8482,
+            "detection": 0.5508,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1385,
+            "marks": [
+              0.3891
+            ],
+            "noise_variance": 0.7025,
+            "offset": 0.0516,
+            "sensor_id": "A",
+            "source_sha256": "22af310cca1d25a7a60013f2bf60a91c8af1e7ad59d9e2ca2f6a03c776dac942",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4408,
+            "clutter_rate": 0.8535,
+            "clutter_variance": 1.4259,
+            "detection": 0.3669,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1188,
+            "marks": [
+              0.0228
+            ],
+            "noise_variance": 0.5686,
+            "offset": 0.0713,
+            "sensor_id": "B",
+            "source_sha256": "d4ed4e85975dc682bfb1d910ea3371fa17a2bfe558ac3842089b76d17d43a04c",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-041",
+      "scenario": "CLUTTER_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.4582,
+          "late_birth": 0.2896,
+          "process_variance": 0.4935,
+          "survival": 0.8094,
+          "transition_a": 1.1913,
+          "transition_offset": 0.4297,
+          "x0_mean": -0.1231,
+          "x0_variance": 0.7736,
+          "x1_birth_mean": -0.8694,
+          "x1_birth_variance": 0.7952
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4374,
+            "clutter_rate": 0.6231,
+            "clutter_variance": 1.9834,
+            "detection": 0.488,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8945,
+            "marks": [
+              0.2135,
+              0.2057
+            ],
+            "noise_variance": 0.4278,
+            "offset": -0.0125,
+            "sensor_id": "A",
+            "source_sha256": "84fe47c41e30b370e7a744960614b6b238ba55ca0b30a1950c88986e5cd69a9b",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.423,
+            "clutter_rate": 0.377,
+            "clutter_variance": 1.1174,
+            "detection": 0.6151,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2751,
+            "marks": [],
+            "noise_variance": 0.3325,
+            "offset": 0.2908,
+            "sensor_id": "B",
+            "source_sha256": "5992fb5a9ca11c88fd173f1d88f319fb1e23d8c48b4388a071043565979bed60",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4059,
+            "clutter_rate": 0.754,
+            "clutter_variance": 1.1131,
+            "detection": 0.6646,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1911,
+            "marks": [],
+            "noise_variance": 0.9633,
+            "offset": -0.1267,
+            "sensor_id": "A",
+            "source_sha256": "b281fd60473dc7301cf1071c0fe7931f1faf23f01ee4cfc7ab20b304d51abc87",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2368,
+            "clutter_rate": 0.5775,
+            "clutter_variance": 1.4102,
+            "detection": 0.8751,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8928,
+            "marks": [
+              0.2474
+            ],
+            "noise_variance": 0.2125,
+            "offset": 0.177,
+            "sensor_id": "B",
+            "source_sha256": "fe1ef935946426ca58ba979135f225f0ca5d59e0fc67ce14683ef2c1db455d30",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-042",
+      "scenario": "MULTIPLE_SENSOR_MARKS"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0964,
+          "initial_exist": 0.6116,
+          "late_birth": 0.6885,
+          "process_variance": 0.8344,
+          "survival": 0.4716,
+          "transition_a": 0.9165,
+          "transition_offset": -0.4329,
+          "x0_mean": 0.2174,
+          "x0_variance": 1.6364,
+          "x1_birth_mean": -0.7492,
+          "x1_birth_variance": 1.5045
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.1208,
+            "clutter_rate": 0.3132,
+            "clutter_variance": 1.1335,
+            "detection": 0.4988,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4797,
+            "marks": [],
+            "noise_variance": 0.5428,
+            "offset": -0.1235,
+            "sensor_id": "A",
+            "source_sha256": "8e909769ad23e424b9e9c6e98bbebf0ac801505cfac1c21d5a1cedd6b1d0149a",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.0834,
+            "clutter_rate": 0.6466,
+            "clutter_variance": 0.8348,
+            "detection": 0.3923,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6382,
+            "marks": [],
+            "noise_variance": 0.9469,
+            "offset": -0.2578,
+            "sensor_id": "B",
+            "source_sha256": "4d4b72d58067466da72395144fe705b42c70121f3482c2e7d6c22d1e08276305",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.0014,
+            "clutter_rate": 0.8673,
+            "clutter_variance": 1.9154,
+            "detection": 0.7387,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1545,
+            "marks": [
+              -0.2713
+            ],
+            "noise_variance": 0.504,
+            "offset": -0.0948,
+            "sensor_id": "A",
+            "source_sha256": "ad2e923ee00f5cead0e86bab2719d2e646fbfc2e881dd2a03857fc2ebb09a229",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2761,
+            "clutter_rate": 0.8263,
+            "clutter_variance": 1.3054,
+            "detection": 0.8182,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0738,
+            "marks": [],
+            "noise_variance": 0.5541,
+            "offset": 0.1338,
+            "sensor_id": "B",
+            "source_sha256": "901406d4dd2a77812e31b406bfebaa9aad2bd0c15b5dc54da9433e19f4d96ece",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-043",
+      "scenario": "MIXED_OPPORTUNITIES"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.7032,
+          "initial_exist": 0.7577,
+          "late_birth": 0.7329,
+          "process_variance": 0.5587,
+          "survival": 0.8516,
+          "transition_a": 0.0565,
+          "transition_offset": -0.2206,
+          "x0_mean": 0.0794,
+          "x0_variance": 1.3288,
+          "x1_birth_mean": 0.1164,
+          "x1_birth_variance": 0.9297
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.22,
+            "clutter_rate": 0.3279,
+            "clutter_variance": 1.3149,
+            "detection": 0.4565,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8663,
+            "marks": [],
+            "noise_variance": 0.6523,
+            "offset": -0.1259,
+            "sensor_id": "A",
+            "source_sha256": "e14719548773fd5c301f731dbe5e91f40c236e1c6e17067fdbf713da0c2874af",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.1711,
+            "clutter_rate": 0.8665,
+            "clutter_variance": 0.8693,
+            "detection": 0.4518,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1761,
+            "marks": [],
+            "noise_variance": 0.342,
+            "offset": 0.0171,
+            "sensor_id": "B",
+            "source_sha256": "d9424b9201bbe976a1fa7bdbbc9992fa0667bad85cbe0fd442506c59f848265e",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.4941,
+            "clutter_rate": 0.5544,
+            "clutter_variance": 1.365,
+            "detection": 0.6413,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.2338,
+            "marks": [],
+            "noise_variance": 0.4123,
+            "offset": 0.1948,
+            "sensor_id": "A",
+            "source_sha256": "8946feaab98f3b3c6f7cfe32a370f98d40beef3dfb67c10207b5926d1f472d04",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.0467,
+            "clutter_rate": 0.3742,
+            "clutter_variance": 1.8438,
+            "detection": 0.5285,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1003,
+            "marks": [],
+            "noise_variance": 0.9629,
+            "offset": 0.19,
+            "sensor_id": "B",
+            "source_sha256": "a3a8598cca5b6338b96afc5c2e86b2ac006eb35cf66e300c17e8816e0555a3c8",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-044",
+      "scenario": "ALL_UNAVAILABLE"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.6555,
+          "late_birth": 0.3803,
+          "process_variance": 0.6385,
+          "survival": 0.3714,
+          "transition_a": -0.1791,
+          "transition_offset": -0.2511,
+          "x0_mean": -0.8737,
+          "x0_variance": 0.5232,
+          "x1_birth_mean": 0.7107,
+          "x1_birth_variance": 1.2371
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.1873,
+            "clutter_rate": 0.3729,
+            "clutter_variance": 1.4577,
+            "detection": 0.7335,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6769,
+            "marks": [
+              0.9673
+            ],
+            "noise_variance": 0.2906,
+            "offset": -0.0657,
+            "sensor_id": "A",
+            "source_sha256": "3382bdfda46d8246ca1c4b13bff43f2abdba66ea6243dfef53c994b7248163fd",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2248,
+            "clutter_rate": 0.6761,
+            "clutter_variance": 1.1244,
+            "detection": 0.4169,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.8267,
+            "marks": [
+              -0.1895
+            ],
+            "noise_variance": 0.4618,
+            "offset": 0.2416,
+            "sensor_id": "B",
+            "source_sha256": "1066604b67da984c10417fd95f1f59e0b1da25a9d78c7b970bafce08681c1c62",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3821,
+            "clutter_rate": 0.3161,
+            "clutter_variance": 1.0448,
+            "detection": 0.4092,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6913,
+            "marks": [
+              0.7766
+            ],
+            "noise_variance": 0.663,
+            "offset": 0.2176,
+            "sensor_id": "A",
+            "source_sha256": "359589d781d92accbafeeaf11af94723ecfa57ee824249d3ace59eb46fea3d31",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0849,
+            "clutter_rate": 0.4006,
+            "clutter_variance": 1.0018,
+            "detection": 0.6399,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8034,
+            "marks": [
+              0.0977
+            ],
+            "noise_variance": 0.5758,
+            "offset": -0.0228,
+            "sensor_id": "B",
+            "source_sha256": "ba68be2df3d6523ed894ff7cb3e8cf0b54b330e4efd9cf6c2282ce2b690f1c8d",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-045",
+      "scenario": "FOUR_SENSOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.348,
+          "initial_exist": 0.3283,
+          "late_birth": 0.5288,
+          "process_variance": 0.5162,
+          "survival": 0.7447,
+          "transition_a": 0.6764,
+          "transition_offset": 0.3622,
+          "x0_mean": 0.2331,
+          "x0_variance": 0.9969,
+          "x1_birth_mean": 0.332,
+          "x1_birth_variance": 1.7604
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.2014,
+            "clutter_rate": 0.3808,
+            "clutter_variance": 1.3797,
+            "detection": 0.7498,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3479,
+            "marks": [
+              -0.9905
+            ],
+            "noise_variance": 0.7516,
+            "offset": -0.0453,
+            "sensor_id": "A",
+            "source_sha256": "22ee2b87c9f72c7df2bddb587491e104b42a497a7d55a3d676fb8931d35d4c96",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.2861,
+            "clutter_rate": 0.7558,
+            "clutter_variance": 1.1512,
+            "detection": 0.6484,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.7237,
+            "marks": [
+              0.4443
+            ],
+            "noise_variance": 0.307,
+            "offset": -0.0791,
+            "sensor_id": "B",
+            "source_sha256": "91f3636f9f7af19eb8d28ac39684ac3926679392ae3c873c507fd0350555e5f1",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0741,
+            "clutter_rate": 0.1614,
+            "clutter_variance": 0.9891,
+            "detection": 0.3645,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3765,
+            "marks": [],
+            "noise_variance": 0.2427,
+            "offset": -0.0849,
+            "sensor_id": "A",
+            "source_sha256": "146eb9751460bbbedad7371a5cfb0c01543a0a0dd248a46aa16fd7e5921edd63",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.2342,
+            "clutter_rate": 0.3379,
+            "clutter_variance": 1.4682,
+            "detection": 0.6792,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8297,
+            "marks": [],
+            "noise_variance": 0.2771,
+            "offset": -0.0395,
+            "sensor_id": "B",
+            "source_sha256": "599e1d9f035b77fd372478f2fe5628887f0b0117c54ac10c6eb71f78f1e975d4",
+            "status": "SCHEDULED_MISSING"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-046",
+      "scenario": "FIRST_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.4824,
+          "initial_exist": 0.2379,
+          "late_birth": 0.5152,
+          "process_variance": 1.1089,
+          "survival": 0.6035,
+          "transition_a": 0.7283,
+          "transition_offset": -0.0298,
+          "x0_mean": -0.5605,
+          "x0_variance": 2.0791,
+          "x1_birth_mean": -0.7646,
+          "x1_birth_variance": 1.8407
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.0828,
+            "clutter_rate": 0.2798,
+            "clutter_variance": 1.5483,
+            "detection": 0.8556,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4003,
+            "marks": [],
+            "noise_variance": 0.5815,
+            "offset": -0.033,
+            "sensor_id": "A",
+            "source_sha256": "5b469c2733f9346b5e25a02c0a4a15c289d9ec287561837fe58b25da1283b849",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.18,
+            "clutter_rate": 0.611,
+            "clutter_variance": 1.8867,
+            "detection": 0.8344,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4359,
+            "marks": [],
+            "noise_variance": 0.8408,
+            "offset": 0.2456,
+            "sensor_id": "B",
+            "source_sha256": "3079efb0380786e7e6f2f338ccc29b54f05f6f91e3e1d9d47ce68f289c231311",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0423,
+            "clutter_rate": 0.4995,
+            "clutter_variance": 1.9954,
+            "detection": 0.7037,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9174,
+            "marks": [],
+            "noise_variance": 0.9105,
+            "offset": -0.2945,
+            "sensor_id": "A",
+            "source_sha256": "5225ca2762db92fa78cf6d71a7f1b5e873d3adc41602e69ae8a18c4561f12adb",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0547,
+            "clutter_rate": 0.3308,
+            "clutter_variance": 1.1296,
+            "detection": 0.6351,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0178,
+            "marks": [],
+            "noise_variance": 0.9375,
+            "offset": -0.0899,
+            "sensor_id": "B",
+            "source_sha256": "b42a127e6de23cf99a49585661421d44ae719db4b58e33733e75bfb7bb87d860",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-047",
+      "scenario": "OBSERVED_EMPTY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.4478,
+          "late_birth": 0.3152,
+          "process_variance": 0.3266,
+          "survival": 0.3355,
+          "transition_a": 0.8505,
+          "transition_offset": -0.2876,
+          "x0_mean": -0.9908,
+          "x0_variance": 0.9112,
+          "x1_birth_mean": -0.8652,
+          "x1_birth_variance": 1.0097
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.3696,
+            "clutter_rate": 0.3092,
+            "clutter_variance": 1.6964,
+            "detection": 0.4776,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.126,
+            "marks": [],
+            "noise_variance": 0.3632,
+            "offset": 0.2004,
+            "sensor_id": "A",
+            "source_sha256": "9b43b14180c9dabc30d0907cb371148771a5748729b9f5fa3beb70615dda28dc",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.283,
+            "clutter_rate": 0.6722,
+            "clutter_variance": 1.4684,
+            "detection": 0.6666,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4562,
+            "marks": [],
+            "noise_variance": 0.7845,
+            "offset": -0.1416,
+            "sensor_id": "B",
+            "source_sha256": "0efac5f65b8c07b17a1d2dce6f1eb8f1fe6f3c74265fd201f6ec9b0b9bb089eb",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": 0.4608,
+            "clutter_rate": 0.5245,
+            "clutter_variance": 0.8468,
+            "detection": 0.5268,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6682,
+            "marks": [
+              -0.5092
+            ],
+            "noise_variance": 0.2624,
+            "offset": -0.1546,
+            "sensor_id": "A",
+            "source_sha256": "928fc4061630fc1faa580b09d5afb67d833d97cf78b54ce3d0d6f3410c541a6a",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.1401,
+            "clutter_rate": 0.6697,
+            "clutter_variance": 1.5531,
+            "detection": 0.6977,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.384,
+            "marks": [
+              0.6748
+            ],
+            "noise_variance": 0.2665,
+            "offset": -0.2637,
+            "sensor_id": "B",
+            "source_sha256": "976920589701ccc759dddedae49dcec7c016cc1c26ed7cdec6c91953461cb0bc",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-048",
+      "scenario": "LATE_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.4196,
+          "initial_exist": 1.0,
+          "late_birth": 0.0,
+          "process_variance": 1.1669,
+          "survival": 1.0,
+          "transition_a": 0.7428,
+          "transition_offset": 0.081,
+          "x0_mean": 0.9972,
+          "x0_variance": 1.1422,
+          "x1_birth_mean": 0.7466,
+          "x1_birth_variance": 1.5763
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.1728,
+            "clutter_rate": 0.2553,
+            "clutter_variance": 1.7629,
+            "detection": 0.5213,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4955,
+            "marks": [
+              0.9245
+            ],
+            "noise_variance": 0.9573,
+            "offset": 0.28,
+            "sensor_id": "A",
+            "source_sha256": "f8b3392cb6accbd5909d6178bc81b87a2c39d2ef039b069dda40a9bfe61cf3c5",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.147,
+            "clutter_rate": 0.5258,
+            "clutter_variance": 1.1703,
+            "detection": 0.4552,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.9381,
+            "marks": [
+              0.3858
+            ],
+            "noise_variance": 0.9909,
+            "offset": 0.0031,
+            "sensor_id": "B",
+            "source_sha256": "7d04db7288cf73a0a5ff5904f062f224da0514255729f429fcf225beb2fdf96b",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2787,
+            "clutter_rate": 0.855,
+            "clutter_variance": 1.802,
+            "detection": 0.5329,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0719,
+            "marks": [
+              0.3503
+            ],
+            "noise_variance": 0.6062,
+            "offset": 0.2958,
+            "sensor_id": "A",
+            "source_sha256": "f0726c2fb51ad0d2134932239c7238ff3ba4412f20a5fd14e033013a3c892a28",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.2143,
+            "clutter_rate": 0.2054,
+            "clutter_variance": 0.9608,
+            "detection": 0.7482,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.8753,
+            "marks": [
+              -0.0475
+            ],
+            "noise_variance": 0.3363,
+            "offset": 0.1136,
+            "sensor_id": "B",
+            "source_sha256": "83bbe28dc129b3a5acd95809c5b7160764f60d927900068fc108ce75b636e987",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-049",
+      "scenario": "CERTAIN_SURVIVOR"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.7066,
+          "initial_exist": 0.0,
+          "late_birth": 0.0,
+          "process_variance": 0.5894,
+          "survival": 0.0,
+          "transition_a": -0.2293,
+          "transition_offset": 0.2725,
+          "x0_mean": -0.9861,
+          "x0_variance": 1.3177,
+          "x1_birth_mean": 0.4097,
+          "x1_birth_variance": 0.5509
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.0518,
+            "clutter_rate": 0.6718,
+            "clutter_variance": 1.7204,
+            "detection": 0.6684,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6767,
+            "marks": [
+              0.4137
+            ],
+            "noise_variance": 0.4294,
+            "offset": 0.2386,
+            "sensor_id": "A",
+            "source_sha256": "70ba684978764811cc328a3a166112bdccc057f31fd06a965064f8c3b9f90631",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0346,
+            "clutter_rate": 0.8047,
+            "clutter_variance": 1.2952,
+            "detection": 0.8089,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4135,
+            "marks": [
+              -0.4794
+            ],
+            "noise_variance": 0.2109,
+            "offset": -0.2419,
+            "sensor_id": "B",
+            "source_sha256": "36700bcff5c67e38d31ba0e0abbb619e58392a05d651905811e81395c27d7064",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.4395,
+            "clutter_rate": 0.4444,
+            "clutter_variance": 1.6372,
+            "detection": 0.5114,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.253,
+            "marks": [
+              -0.5331
+            ],
+            "noise_variance": 0.8911,
+            "offset": -0.0504,
+            "sensor_id": "A",
+            "source_sha256": "57e27f5b1cf6da3b9b37291e114b891c19da11e4afe82836a6413d9402b1f1f8",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": -0.0303,
+            "clutter_rate": 0.5831,
+            "clutter_variance": 1.0751,
+            "detection": 0.7423,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6737,
+            "marks": [
+              -0.0965
+            ],
+            "noise_variance": 0.8224,
+            "offset": -0.2802,
+            "sensor_id": "B",
+            "source_sha256": "2ffd3cdaa8169871039830b36b8180086dfa68b4d102897306ec99449c57b246",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-050",
+      "scenario": "CLUTTER_ONLY"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.0,
+          "initial_exist": 0.5399,
+          "late_birth": 0.5391,
+          "process_variance": 0.9943,
+          "survival": 0.4223,
+          "transition_a": 0.3915,
+          "transition_offset": 0.3169,
+          "x0_mean": 0.2953,
+          "x0_variance": 1.6803,
+          "x1_birth_mean": 0.6625,
+          "x1_birth_variance": 0.7252
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4882,
+            "clutter_rate": 0.8569,
+            "clutter_variance": 1.0653,
+            "detection": 0.6993,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.2962,
+            "marks": [
+              0.7698,
+              0.8966
+            ],
+            "noise_variance": 0.8517,
+            "offset": -0.2115,
+            "sensor_id": "A",
+            "source_sha256": "188febdbdc6d9b05950682517edbf8ff02aa2e789fad6658cb8371385cb299b7",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.1832,
+            "clutter_rate": 0.3669,
+            "clutter_variance": 1.7947,
+            "detection": 0.7174,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3277,
+            "marks": [],
+            "noise_variance": 0.5963,
+            "offset": -0.0724,
+            "sensor_id": "B",
+            "source_sha256": "559988e5e1c30b30b50e75967fc51debc65ec8f68b44b005ff4e51c68deaceef",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3718,
+            "clutter_rate": 0.3653,
+            "clutter_variance": 1.1659,
+            "detection": 0.8314,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3596,
+            "marks": [],
+            "noise_variance": 0.5275,
+            "offset": 0.0695,
+            "sensor_id": "A",
+            "source_sha256": "b6691610f908181f6427283b066aad988565f2cea7569683c0940d6ab5cfa343",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.3194,
+            "clutter_rate": 0.3816,
+            "clutter_variance": 1.6539,
+            "detection": 0.8836,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.9126,
+            "marks": [
+              -0.1615
+            ],
+            "noise_variance": 0.9625,
+            "offset": 0.2416,
+            "sensor_id": "B",
+            "source_sha256": "45eb508fb6041b1b0686c6ee3ff466ac6102972eb87c8c00eb2308e840040edc",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-051",
+      "scenario": "MULTIPLE_SENSOR_MARKS"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.2399,
+          "initial_exist": 0.7114,
+          "late_birth": 0.682,
+          "process_variance": 0.4332,
+          "survival": 0.4325,
+          "transition_a": -0.1787,
+          "transition_offset": 0.052,
+          "x0_mean": -0.4696,
+          "x0_variance": 2.0415,
+          "x1_birth_mean": 0.1224,
+          "x1_birth_variance": 0.7601
+        },
+        "opportunities": [
+          {
+            "clutter_mean": 0.4001,
+            "clutter_rate": 0.3759,
+            "clutter_variance": 1.6555,
+            "detection": 0.826,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 0.6735,
+            "marks": [],
+            "noise_variance": 0.4916,
+            "offset": 0.2811,
+            "sensor_id": "A",
+            "source_sha256": "1ab3d53dfb739556442a29a48b31ba7c87509e6cb5ee0eac661cf70957ffaa4b",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.0914,
+            "clutter_rate": 0.3993,
+            "clutter_variance": 1.2257,
+            "detection": 0.8494,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.1259,
+            "marks": [],
+            "noise_variance": 0.8634,
+            "offset": 0.0078,
+            "sensor_id": "B",
+            "source_sha256": "686a1decbc3ea042306bc08327ff148af6195ec8371ed09347a97b3a678d1068",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.2005,
+            "clutter_rate": 0.5486,
+            "clutter_variance": 1.2297,
+            "detection": 0.6263,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.0042,
+            "marks": [
+              0.8989
+            ],
+            "noise_variance": 0.8847,
+            "offset": 0.0496,
+            "sensor_id": "A",
+            "source_sha256": "09654c4bac51d849fac8e8609217aa646d81cf253846a71ab68615cb65ccca55",
+            "status": "ACTIVE"
+          },
+          {
+            "clutter_mean": 0.0942,
+            "clutter_rate": 0.754,
+            "clutter_variance": 1.8832,
+            "detection": 0.4355,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.3147,
+            "marks": [],
+            "noise_variance": 0.7735,
+            "offset": -0.2699,
+            "sensor_id": "B",
+            "source_sha256": "f736b27d2098e6849d5991c0908a1792310fc41e2571c5216afa1f0856e068b3",
+            "status": "ACTIVE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-052",
+      "scenario": "MIXED_OPPORTUNITIES"
+    },
+    {
+      "case": {
+        "model": {
+          "bias_variance": 0.5843,
+          "initial_exist": 0.4631,
+          "late_birth": 0.5697,
+          "process_variance": 0.7371,
+          "survival": 0.6075,
+          "transition_a": 0.2945,
+          "transition_offset": -0.0483,
+          "x0_mean": -0.8555,
+          "x0_variance": 1.2338,
+          "x1_birth_mean": -0.6011,
+          "x1_birth_variance": 1.2924
+        },
+        "opportunities": [
+          {
+            "clutter_mean": -0.112,
+            "clutter_rate": 0.7348,
+            "clutter_variance": 0.8827,
+            "detection": 0.5662,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.4767,
+            "marks": [],
+            "noise_variance": 0.3438,
+            "offset": 0.2034,
+            "sensor_id": "A",
+            "source_sha256": "2a005f2e5093c1d4ffb4a0dd936d7ca6b8253b02bf17bf3a6e3128aab5590a3b",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": -0.1943,
+            "clutter_rate": 0.5383,
+            "clutter_variance": 1.785,
+            "detection": 0.3954,
+            "epoch": 0,
+            "event_time": 0.0,
+            "h": 1.3605,
+            "marks": [],
+            "noise_variance": 0.2501,
+            "offset": 0.2364,
+            "sensor_id": "B",
+            "source_sha256": "5ae1b777e176b6af14c055ae45c9f66d875d4b210a579220992402ad406ce481",
+            "status": "SCHEDULED_MISSING"
+          },
+          {
+            "clutter_mean": 0.3428,
+            "clutter_rate": 0.241,
+            "clutter_variance": 0.9736,
+            "detection": 0.7063,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 1.1482,
+            "marks": [],
+            "noise_variance": 0.7954,
+            "offset": 0.1007,
+            "sensor_id": "A",
+            "source_sha256": "eb59e3df9917ad60f89c2fda25150184e932c5f1cb89ed2ddf4e3466370bb281",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "clutter_mean": -0.1722,
+            "clutter_rate": 0.4189,
+            "clutter_variance": 1.778,
+            "detection": 0.6295,
+            "epoch": 1,
+            "event_time": 1.0,
+            "h": 0.6277,
+            "marks": [],
+            "noise_variance": 0.8957,
+            "offset": -0.2563,
+            "sensor_id": "B",
+            "source_sha256": "768e75ef2cfdb11e8bf3d24576eeb45bdb0bf262b5ab6ab23b2b5f607be11e54",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "physical_epoch_times": [
+          0.0,
+          1.0
+        ],
+        "profile": "P2R3_H_BERNOULLI_TWO_EPOCH_SHARED_BIAS_V1",
+        "provenance": "SYNTHETIC",
+        "selection_law": "EXOGENOUS_FIXED"
+      },
+      "id": "H2E-053",
+      "scenario": "ALL_UNAVAILABLE"
+    }
+  ],
+  "real_source_authorization": false,
+  "schema": "P2_R3_H_FROZEN_INPUTS_V1",
+  "scope": "SYNTHETIC_TWO_EPOCH_ONE_BERNOULLI_TARGET_JANOSSY",
+  "selection_assumption": "EXOGENOUS_FIXED"
+}
