@@ -110,6 +110,7 @@ def verify(tmp):
     env["OPENBLAS_CORETYPE"] = os.environ.get("OPENBLAS_CORETYPE", "Haswell")
     if "NPY_DISABLE_CPU_FEATURES" in os.environ:
         env["NPY_DISABLE_CPU_FEATURES"] = os.environ["NPY_DISABLE_CPU_FEATURES"]
+    outputs = {}
     for label, producer, checker, _, cert, review in replay.STEPS:
         for path in ("ffbbp/" + producer + ".py", "tools/" + checker + ".py"):
             (stage / path).write_bytes(expected[path])
@@ -120,17 +121,18 @@ def verify(tmp):
         for mode, target, key in (("produce", stage / "evidence" / cert, "evidence/" + cert),
                                   ("review", output, output.name)):
             subprocess.run([*replay.COMMAND, "--child", label, "--mode", mode, "--out", str(output)],
-                           cwd=stage, env=env, check=True, timeout=1200)
+                           cwd=stage, env=env, check=True, timeout=1200, stdout=sys.stderr)
             require(target.read_bytes() == expected[key], "arithmetic or metadata drift: " + key)
+            outputs[key] = replay.digest(target)
     derived = {name: replay.sha(raw) for name, raw in expected.items() if "/" in name}
     require(replay.history.inventory(stage) == active | derived, "unreviewed staged change")
     subprocess.run([*replay.COMMAND, "--trace", "--out", str(tmp)],
-                   cwd=stage, env=env, check=True, timeout=1800)
+                   cwd=stage, env=env, check=True, timeout=1800, stdout=sys.stderr)
     stats = replay.check_observations((tmp / "tests.xml").read_bytes(),
                                       json.loads((tmp / "refusals.json").read_bytes()))
     require(replay.history.inventory(stage) == active | derived and
             replay.history.inventory(replay.SOURCE) == baseline, "source changed during replay")
-    return {"source_sha256": replay.source_hash(active), "staged_sha256": replay.source_hash(active | derived),
+    return {"output_sha256": outputs, "source_sha256": replay.source_hash(active), "staged_sha256": replay.source_hash(active | derived),
             "positive_arithmetic_reviews": len(replay.STEPS), **stats,
             "historical_ledger_additional_passes": 0, "independent_acceptance": False,
             "release_authorized": False}

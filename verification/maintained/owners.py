@@ -119,15 +119,6 @@ def prepare_custody(work):
     return dict(FFBBP_R93_ROOT=str(work / "source"), FFBBP_R93_REFERENCE=str(ref))
 
 
-if __name__ == "__main__":
-    import tempfile
-    with tempfile.TemporaryDirectory() as temp:
-        path = Path(temp) / "source"
-        maintenance.materialize(path)
-        require(project(Path(sys.argv[1]), path) == json.loads(MAP.read_text()), "owner projection drift")
-        print("Verified R6 and all three public projections.")
-
-
 def prepare_byte(stage):
     # Prove root lookup succeeds first. No vendor library is loaded in this test.
     from native import admission
@@ -203,3 +194,12 @@ def test_canonical_backlog_acceptance_and_release_guard_are_unchanged():
     for reason in ("source instruction owner bytes replaced or claim forged", "missing source math probes"):
         test.write_text(test.read_text().replace("with pytest.raises(Reject):",
                                                   f"with pytest.raises(Reject, match='^{reason}$'):", 1))
+
+
+if __name__ == "__main__":
+    import tempfile
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp) / "source"
+        maintenance.materialize(path)
+        require(project(Path(sys.argv[1]), path) == json.loads(MAP.read_text()), "owner projection drift")
+        print("Verified R6 and all three public projections.")

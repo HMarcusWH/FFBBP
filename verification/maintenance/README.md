@@ -19,6 +19,8 @@ python -I -B verification/dev62/replay.py --maintenance
 
 The [new controls](tests) exercise individual numerical and report failures. The [existing suite](check_existing.py) checks 555 cases against an installed package. The last command checks a different set of 109 named functions, expanded to 113 cases in a fresh source stage. These selections can overlap. They do not measure total code coverage.
 
+For the complete 8,028-identity mapping, environment requirements and external prerequisites, see the [maintained historical checks](../maintained/README.md).
+
 ## Inspect exactly what runs
 
 ```bash

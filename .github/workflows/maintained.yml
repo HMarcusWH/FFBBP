@@ -66,7 +66,7 @@ jobs:
           set -euo pipefail
           python -I -B verification/maintained/test_gate.py -v
           python -I -B verification/maintained/history.py --verify > "$RUNNER_TEMP/receipts/history.json"
-          python -I -B verification/maintained/cert.py --verify > "$RUNNER_TEMP/receipts/cert.jsonl"
+          python -I -B verification/maintained/cert.py --verify > "$RUNNER_TEMP/receipts/cert.json"
       - name: Retain environment observations
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -167,9 +167,7 @@ jobs:
             if [[ -f "$file" ]]; then cp "$file" "$RUNNER_TEMP/reports/"; fi
           done
           python -I -B verification/maintained/publish.py --reports "$RUNNER_TEMP/reports" \
-            --out "$RUNNER_TEMP/receipts" --commit "$GITHUB_SHA"
-          test -s "$RUNNER_TEMP/inputs/maintained-arithmetic/history.json"
-          test -s "$RUNNER_TEMP/inputs/maintained-arithmetic/cert.jsonl"
+            --arithmetic "$RUNNER_TEMP/inputs/maintained-arithmetic" --out "$RUNNER_TEMP/receipts" --commit "$GITHUB_SHA"
           test "$CHECKS" = success
           test "$HOST" = success
       - name: Retain environment observations

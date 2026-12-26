@@ -1,6 +1,5 @@
 """Independently reconcile a complete workflow run against R8."""
 import argparse
-import csv
 import json
 from pathlib import Path
 import sys
@@ -37,7 +36,19 @@ def check(rows, profile, commit, receipt):
     return actual
 
 
-def publish(directory, out, commit):
+def review(directory):
+    history = json.loads((directory / "history.json").read_bytes(), object_pairs_hook=distinct)
+    cert = json.loads((directory / "cert.json").read_bytes(), object_pairs_hook=distinct)
+    require(history["source_sha256"] == cert["source_sha256"] == plan.SOURCE, "foreign arithmetic source")
+    require(len(history["rejections"]) == 28 and len(history["regenerated_sha256"]) == 22,
+            "incomplete D24 review")
+    require(len(cert["output_sha256"]) == 14 and cert["positive_arithmetic_reviews"] == 7 and
+            cert["owner_counterparts_passed"] == 35 and cert["intended_refusals"] == 52 and cert["passed"] == 175,
+            "incomplete B017 review")
+    return {"D24": history, "B017": cert}
+
+
+def publish(directory, arithmetic, out, commit):
     rows = plan.manifest()
     out.mkdir(parents=True, exist_ok=True)
     total = {}
@@ -51,18 +62,14 @@ def publish(directory, out, commit):
             reports[profile] = {k: v for k, v in body.items() if k != "modules"}
         except (ValueError, KeyError, OSError) as exc:
             errors[profile] = str(exc)
-    for name in ("map", "external", "additional"):
-        with (out / (name + ".csv")).open("w", newline="") as stream:
-            writer = csv.writer(stream)
-            writer.writerow(["identity_sha256", "label", "profile", "module", "check", "status", "prerequisite"])
-            for key, row in rows.items():
-                if row["historical"] == (name == "additional") or name == "external" and not row["external"]:
-                    continue
-                verdict = total.get(key, {})
-                writer.writerow([key, row["label"], row["profile"], row["module"], verdict.get("identity", ""),
-                                 verdict.get("status", "unverified"), plan.REASONS.get(row["external"], "")])
+    reviews = {}
+    try:
+        reviews = review(arithmetic)
+    except (ValueError, KeyError, OSError) as exc:
+        errors["arithmetic"] = str(exc)
+    plan.write_maps(out, rows, total)
     summary = dict(commit=commit, source=plan.SOURCE, planned=plan.counts(rows), profiles=reports,
-                   errors=errors, complete=not errors and rows.keys() == total.keys(),
+                   arithmetic=reviews, errors=errors, complete=not errors and rows.keys() == total.keys(),
                    release_authorized=False, historical_verdicts_changed=False)
     (out / "summary.json").write_bytes(sweep.canonical(summary))
     print(json.dumps(summary, indent=2))
@@ -72,7 +79,8 @@ def publish(directory, out, commit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, required=True)
+    parser.add_argument("--arithmetic", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--commit", default="local")
     args = parser.parse_args()
-    publish(args.reports, args.out, args.commit)
+    publish(args.reports, args.arithmetic, args.out, args.commit)

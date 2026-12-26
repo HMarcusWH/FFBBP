@@ -108,7 +108,8 @@ def execute(profile, out, commit):
     versions = {d.name.lower(): d.version for d in metadata.distributions() if d.name.lower() in packages}
     report = dict(profile=profile, commit=commit, source=plan.SOURCE, counts=plan.counts(rows),
                   python=platform.python_version(), platform=platform.platform(), packages=versions,
-                  blas=os.environ["OPENBLAS_CORETYPE"], modules={}, errors=[])
+                  blas=os.environ["OPENBLAS_CORETYPE"], disabled=os.getenv("NPY_DISABLE_CPU_FEATURES", ""),
+                  modules={}, errors=[])
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "source"
         require(maintenance.materialize(source)["source_sha256"] == plan.SOURCE, "incorrect source")
@@ -141,4 +142,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     os.environ.update(OPENBLAS_CORETYPE="Haswell", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                       OMP_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+    if args.profile in plan.PUBLIC:
+        os.environ["NPY_DISABLE_CPU_FEATURES"] = cert.cert_profiles.DISABLE
     execute(args.profile, args.out, args.commit)

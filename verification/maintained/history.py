@@ -279,5 +279,5 @@ if __name__ == "__main__":
 
     with tempfile.TemporaryDirectory() as work:
         source = Path(work) / "source"
-        maintenance.materialize(source)
-        print(json.dumps(regenerate(source), sort_keys=True))
+        lock = maintenance.materialize(source)
+        print(json.dumps(dict(source_sha256=lock["source_sha256"], **regenerate(source)), sort_keys=True))
