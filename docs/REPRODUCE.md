@@ -61,9 +61,23 @@ FFBBP_DEV61_SOURCE="$site" python -I -B verification/dev61/tests/test_bounds.py 
 
 The first two commands run six installed examples and four input exercises. The three runtime suites run 12 count checks, eight posterior checks and eight bounds checks. The [CLI example](QUICKSTART.md) requires exact file agreement within a run environment. For different numerical profiles compare the same states, origin labels, support, claims and status first. Record the numeric tolerances and their justification before comparing probabilities. Keep both records when their digests differ.
 
+## Offline end-to-end verification
+
+Use a clean checkout, the reference machine profile above and an active environment containing the three pinned requirements sets. Keep the output directories outside the checkout. The driver installs the rebuilt wheel in a new environment each time. It uses no package index or hosted runner. Allow a temporary loopback HTTP listener for the service exercise.
+
+```bash
+runs=$(mktemp -d)
+suite=verification/dev62/end_to_end
+python -I -B "$suite/run.py" --out "$runs/first"
+python -I -B "$suite/run.py" --out "$runs/second"
+python -I -B "$suite/compare.py" "$runs/first" "$runs/second" --check
+```
+
+`--check` verifies the [recorded inputs and results](../verification/dev62/end_to_end/README.md#verification-receipts). It requires the Git history containing the measured revision. For new input revisions, use `--out "$runs/receipts"` in place of `--check` and review the differences. The [suite guide](../verification/dev62/end_to_end/README.md) explains exactly which outputs are compared and how to diagnose failures.
+
 ## Verify the published commands
 
-To test the reader instructions themselves, run the following command on a trusted checkout. This exercise needs Git, Bash, package index access and space for a temporary clone and wheels.
+With an active installation, `python -I -B verification/dev62/tools/reader.py --installed` runs the README experiment, quickstart, manual and API blocks offline. To test cloning and package installation as well, run the following command on a trusted checkout. This exercise needs Git, Bash, package index access and space for a temporary clone and wheels.
 
 ```bash
 python -I -B verification/dev62/tools/reader.py

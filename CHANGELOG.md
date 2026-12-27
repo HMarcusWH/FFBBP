@@ -1,5 +1,10 @@
 # Changelog
 
+## DEV62-rc.3 examples and offline verification · 27 December 2026
+
+- Set explicit holdout starts of 2 and 4 for the [short S3 and S4 examples](USER_MANUAL.md#calibration-holdouts). The command defaults, validation rules and runtime distributions are unchanged.
+- Added a [two-build end-to-end suite](verification/dev62/end_to_end/README.md) with command, numerical, service, recovery and replay receipts. The reader can now check installed examples offline with `--installed`.
+
 ## DEV62-rc.3 numerical corrections · 27 December 2026
 
 - Fixed an exact HMM equality decision that could lose a difference smaller than binary64 precision. Interval reciprocals retain rational endpoints. Cached likelihoods and equality shortcuts validate the requested event first.

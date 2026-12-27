@@ -1,11 +1,13 @@
 """Run the trusted examples printed in this checkout, on fresh installations.
 
 The clone URL resolves to the local Git checkout, including a detached PR merge.
-Package acquisition uses the configured package index. Only the last install is offline.
+The default path uses the configured package index, then verifies a cold installation.
+Use --installed to exercise the runtime examples with a preinstalled wheel offline.
 """
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import argparse
 import os
 import re
 import subprocess
@@ -33,15 +35,50 @@ def run(label, cwd, script, env, *, command=("bash", "--noprofile", "--norc", "-
     return job.stdout.rstrip()
 
 
-def check(tmp):
-    clone, install, doctor, download, cold = blocks("docs/INSTALL.md", "bash", 5)
-    readme, = blocks("README.md", "bash", 1)
+def examples(checkout, trial, active):
     experiment, inspect = blocks("docs/QUICKSTART.md", "bash", 2)
     expected, = blocks("docs/QUICKSTART.md", "text", 1)
     tail, revision = blocks("docs/API.md", "python", 2)
+    actual = run("quickstart", checkout, experiment + inspect, active)
+    if not actual.endswith(expected.rstrip()):
+        raise ValueError(f"Quickstart differs from its printed answer\n{actual}")
+    manual = blocks("USER_MANUAL.md", "bash", 12)
+    exercises = 'work=$(mktemp -d)\n' + "\n".join(manual[1:])
+    transcript = run("manual, paper and guide walkthrough", checkout, exercises, active)
+    saved = (checkout / "docs/manual/guide_walkthrough.txt").read_text(encoding="utf-8")
+    for row in ("S3  prefix=2  held_out=1  log_score=-4.058349",
+                "S4  prefix=4  held_out=2  log_score=-7.678055"):
+        if row not in transcript.splitlines():
+            raise ValueError(f"Missing calibration result {row}")
+    if not transcript.endswith(saved.rstrip()):
+        raise ValueError(f"Manual walkthrough differs from the reference\n{transcript}")
+    run("installed command table", checkout, "python -I -B docs/manual/check_commands.py", active)
+    python = ("python", "-I", "-B", "-")
+    if run("count", trial, tail, active, command=python) != "5e-33":
+        raise ValueError("Unexpected count tail")
+    result = run("revision", trial, revision, active, command=python)
+    size, rows, histories, tv = result.split()
+    if ((size, rows, histories) != ("10000", "26800", "3")
+            or abs(float(Fraction(tv)) - 0.25116831367287473) > 1e-12):
+        raise ValueError(f"Unexpected revision result\n{result}")
+
+
+def check(tmp, *, installed=False):
+    clone, install, doctor, download, cold = blocks("docs/INSTALL.md", "bash", 5)
+    readme, = blocks("README.md", "bash", 1)
     env = dict(os.environ, TMPDIR=str(tmp), PIP_DISABLE_PIP_VERSION_CHECK="1")
     for name in ("FFBBP_DEV61_SOURCE", "PYTHONPATH", "PYTHONHOME", "BASH_ENV"):
         env.pop(name, None)
+    if installed:
+        marker = "python -m pip check\n"
+        if readme.count(marker) != 1:
+            raise ValueError("Check the boundary between setup and the README experiment")
+        experiment = 'work=$(mktemp -d)\n' + readme.split(marker)[1]
+        output = run("installed README", ROOT, experiment, env)
+        if output.splitlines()[-1] != "26 0.389189":
+            raise ValueError(f"Unexpected README output\n{output}")
+        examples(ROOT, tmp, env)
+        return
     if clone.splitlines()[0] != f"git clone {ORIGIN}":
         raise ValueError("Check the public clone address in INSTALL.md")
     local = dict(env, GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0=f"url.{ROOT}.insteadOf",
@@ -63,26 +100,9 @@ def check(tmp):
         if "Ran 6 tests in" not in output or "LOCAL_RESEARCH" not in output:
             raise ValueError(f"Missing installed exercises or doctor report\n{output}")
         active = dict(working, PATH=f"{venv / 'bin'}:{env['PATH']}", VIRTUAL_ENV=str(venv))
-        actual = run("quickstart", checkout, experiment + inspect, active)
-        if not actual.endswith(expected.rstrip()):
-            raise ValueError(f"Quickstart differs from its printed answer\n{actual}")
-        manual = blocks("USER_MANUAL.md", "bash", 11)
-        exercises = 'work=$(mktemp -d)\n' + "\n".join(manual[1:])
-        transcript = run("manual, paper and guide walkthrough", checkout, exercises, active)
-        saved = (checkout / "docs/manual/guide_walkthrough.txt").read_text(encoding="utf-8")
-        if not transcript.endswith(saved.rstrip()):
-            raise ValueError(f"Manual walkthrough differs from the reference\n{transcript}")
-        run("installed command table", checkout, "python -I -B docs/manual/check_commands.py", active)
+        examples(checkout, trial, active)
         run("corrected source rebuild", checkout,
             'python -I -B release/current/build.py --out "$TMPDIR/candidate"', active)
-        python = ("python", "-I", "-B", "-")
-        if run("count", trial, tail, active, command=python) != "5e-33":
-            raise ValueError("Unexpected count tail")
-        result = run("revision", trial, revision, active, command=python)
-        size, rows, histories, tv = result.split()
-        if ((size, rows, histories) != ("10000", "26800", "3")
-                or abs(float(Fraction(tv)) - 0.25116831367287473) > 1e-12):
-            raise ValueError(f"Unexpected revision result\n{result}")
         if pack.parent != Path(trial) or pack.is_symlink():
             raise ValueError("Expected a fresh local bundle")
         pack = pack.rename(tmp / "offline")
@@ -95,5 +115,8 @@ def check(tmp):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--installed", action="store_true", help="skip package acquisition and use the active installation")
+    args = parser.parse_args()
     with TemporaryDirectory(prefix="FFBBP reader ") as folder:
-        check(Path(folder).resolve())
+        check(Path(folder).resolve(), installed=args.installed)
