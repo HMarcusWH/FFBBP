@@ -10,6 +10,7 @@ FFBBP estimates probabilities under a model of how objects move, form groups and
 |---|---|
 | Get the package running | [Install](#installation) → [Two cameras](#two-cameras) |
 | Use my own observations | [Choose a model](#choosing-an-observation-model) → [Categorical data](#categorical-data) or [CSV calibration](#calibrated-csv) |
+| Score a short calibration sequence | [Calibration holdouts](#calibration-holdouts) |
 | Work in a Python process | [Python filter](#using-python) → [Corrections](#revisions-and-durable-replay) |
 | Choose an inference method | [Compare methods](#comparing-calculations) → [Read uncertainty](#what-a-result-warrants) |
 | Check a claim in the paper | [Reproduction](#reproducing-the-article) → [Results and limitations](paper/current/README.md) |
@@ -252,6 +253,23 @@ ffbbp infer --model "$eg/gaussian_field_model.json" \
 The first timestamp moves from 10 seconds to 0. The affine map $y'=Ay+b$ has $A=1.2$ and $b=-0.1$, so zero becomes −0.1. Covariance transforms as $ACA^\top$, giving $1.2^2\times 0.02=0.0288$. The six-particle example gives log evidence about −9.015648. Read `posterior.json` for estimates, `decision.json` for scope and `run.json` for inputs and settings.
 
 For your own file, use unique event IDs, contiguous indices, chronological times, explicit outages, matching vector dimensions and the units used for calibration. Record the input hash after the data are fixed. Require a positive-semidefinite covariance and separated adjacent cross-source clock intervals on this route. Group truly simultaneous exposures in a suitable joint model. Keep evaluation labels out of the model inputs. A file that passes validation still needs a defensible observation model.
+
+## Calibration holdouts
+
+The bundled S3 and S4 sequences contain three and six observations. Set the first held-out epoch explicitly. The [calibration example](docs/examples/calibration.py) runs the installed commands with the splits below and writes `s3.json` and `s4.json` into a new directory.
+
+```bash
+python -I -B docs/examples/calibration.py --out "$work/calibration"
+```
+
+| Sequence | CLI option | Prefix epochs | Scored epochs | Held-out mixture log score |
+|---|---|---|---|---:|
+| [S3](runtime/source/examples/e7_s3_calibration/observations.json) | `--holdout-start 2` | 0, 1 | 2 | −4.058349 |
+| [S4 drifting calibration](runtime/source/examples/e7_s4_drifting_calibration/observations.json) | `--holdout-start 4` | 0–3 | 4, 5 | −7.678055 |
+
+The score is the mixture log evidence for the entire sequence minus the log evidence for the prefix. The two examples score different observations and lengths, so these numbers do not rank the models. For your own time series, fix the split before inspecting the scores. Keep at least one observation on each side.
+
+The defaults of 12 for `e7-s3-calibration-compare` and 8 for `e7-s4-drifting-calibration-compare` exceed the lengths of these short examples. Omitting the option on these inputs correctly returns `REFUSED` with exit code 2 and writes no report.
 
 ## Comparing calculations
 

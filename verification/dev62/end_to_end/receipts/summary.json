@@ -1,0 +1,59 @@
+{
+  "adaptive_models": 7,
+  "calibration": {
+    "s3-calibration": {
+      "heldout_mixture_log_score": -4.058349414656901,
+      "holdout_start": 2
+    },
+    "s4-drifting-calibration": {
+      "heldout_mixture_log_score": -7.678054745245712,
+      "holdout_start": 4
+    }
+  },
+  "group": {
+    "p_both_exist": 0.4853256124480088,
+    "p_cogroup_given_both_exist": 0.3891894497851618,
+    "p_exist_and_cogroup": 0.18888360807528723,
+    "pair": [
+      "a",
+      "b"
+    ]
+  },
+  "installed_reader_examples": "PASS",
+  "journal_commands": 7,
+  "likelihood_log_spreads": {
+    "extent": 0.0,
+    "gaussian_epoch": 8.881784197001252e-16,
+    "multi_pmbm": 1.7763568394002505e-15
+  },
+  "main_commands": 49,
+  "manual_matches_reference": true,
+  "max_difference_from_decimal": 6.181693852031753e-16,
+  "package_python_files": 388,
+  "particle_total_variation": 0.36532072309861074,
+  "replay_cases": 113,
+  "reproduced_figures": 4,
+  "reproduced_tables": 6,
+  "revision": "4c473fabd642af6b827ce90fed7a240d01b3110c",
+  "sdist_sha256": "b1967084c4351c8129c59718bbcfb9b74ebf02ffbc2b8e53d9cdfdd4f5bd4cdf",
+  "short_fixture_refusals": {
+    "e7-s3-calibration-compare": "S3 heldout point outside temporal source range",
+    "e7-s4-drifting-calibration-compare": "invalid S4 holdout"
+  },
+  "snapshot_equals_batch": true,
+  "source_files": 1699,
+  "source_sha256": "99b351b64028bf5eb1a263939e41f34bc701c8ec672529cdbdbee3418da2b4d7",
+  "specification_checks": 6,
+  "status": "PASS",
+  "suite_counts": {
+    "census_controls": 5,
+    "comparison_controls": 5,
+    "examples": 6,
+    "inputs": 4,
+    "installed": 555,
+    "maintenance": 291
+  },
+  "tree_excluding_receipts_sha256": "252f44bc36332071616176070809d26e571e34385fa2043b52b8de9803467293",
+  "version": "2.0.0.post2.dev61+build20261215.2",
+  "wheel_sha256": "8affb08c698cd949864cf808eff3b379bf2913b9f517494178ee546f9fcb58b1"
+}

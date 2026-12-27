@@ -51,6 +51,12 @@ What if the second camera returned an empty list? The answer depends on what tha
 
 An active camera that sees nothing provides evidence. A switched-off camera contributes none. Unknown availability causes the program to refuse the update. [Run all four cases in Python](docs/OWN_DATA.md), then map your own observations to the [input fields](docs/OWN_DATA.md#map-a-record-to-an-opportunity).
 
+## Check the installed system
+
+After installation, run `python -I -B docs/examples/calibration.py` from the repository root. The [short S3 and S4 examples](USER_MANUAL.md#calibration-holdouts) reserve the last one and two observations respectively. Their held-out log scores round to −4.058349 and −7.678055.
+
+The [offline end-to-end suite](verification/dev62/end_to_end/README.md) rebuilds the wheel and exercises all 49 `ffbbp` commands and seven `ffbbp-journal` commands. It compares a restarted local service, a late correction and a restored snapshot with fresh batch inference. The [verification summary](verification/dev62/end_to_end/receipts/summary.json) and [command list](verification/dev62/end_to_end/receipts/commands.csv) record the synthetic checks and their scope.
+
 ## Where to go next
 
 | I want to… | Start here |

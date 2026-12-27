@@ -4,6 +4,8 @@ To check a number, start at the [results and comparison tables](results/README.m
 
 The baseline is [DEV61 at b0f2ea6](https://github.com/HMarcusWH/FFBBP/tree/b0f2ea6ef1a1fb8aa620b7c1acfbac518e42a433). The [inventory](INVENTORY.md) identifies which files the research edition preserves. The JSON field `source_revision` names this runtime baseline. Evidence under `verification/dev62/` belongs to the research edition and has its own digests. The [mathematical specification](../../docs/specification/README.md) defines the targets and the [research status](../../RESEARCH_STATUS.md) summarizes current limits.
 
+For current installed behavior, see the [offline end-to-end suite](end_to_end/README.md), [command coverage](end_to_end/receipts/commands.csv) and [repeatability comparison](end_to_end/receipts/comparison.json). These synthetic runs have their own measured revision. They do not change the original decisions or transfer historical passes.
+
 ## How to read an evidence row
 
 Consider **C45**. Its [finite clock model](../dev61/BOUNDS.md) allows a correlated set of acquisition times. It assumes the joint clock law is independent of the physical path. The [smoothing tests](../dev61/tests/test_bounds.py) include a separate enumerator and distinguish missed opportunities from recorded empty scans. This supplies examples for B009, B015 and B020. In a field study, a detector that reports later when the scene is crowded could violate the independence assumption. Using this result there would require modelling the delay or supplying evidence that the independence assumption holds.

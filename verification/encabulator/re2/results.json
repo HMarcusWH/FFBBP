@@ -1,10 +1,10 @@
 {
   "covariance": {
-    "asymmetric": 124,
-    "cox": 222,
-    "invalid": 154,
-    "symmetric": 102,
-    "valid": 72
+    "asymmetric": 125,
+    "cox": 224,
+    "invalid": 155,
+    "symmetric": 103,
+    "valid": 73
   },
   "examples": [],
   "finite_quotient": {
@@ -20,19 +20,19 @@
     "u07_count_laws": "5ab3cb0ee1e1b365f4b931a6726b87881fb64e37ef33fcccec5fa904e9f44820"
   },
   "inventory": {
-    "distinct_matrices": 491,
-    "matrices_sha256": "96e54100812d13a05a966bc12a11fc617a25205ecc2949e1332cbb701e41d4d2",
+    "distinct_matrices": 493,
+    "matrices_sha256": "c56d9f4e7809b4ba64928014e8fadb7452a89e6c4d891532f1a1b35d229a5dcc",
     "repository": {
-      "files_with_literals": 279,
-      "occurrences": 1486,
-      "python_files": 1434
+      "files_with_literals": 281,
+      "occurrences": 1488,
+      "python_files": 1445
     },
     "stage": {
       "files_with_literals": 222,
       "occurrences": 963,
       "python_files": 1091
     },
-    "unique_python_contents": 1529
+    "unique_python_contents": 1540
   },
   "kalman": [
     {
@@ -95,11 +95,11 @@
   "mismatches": {},
   "projections": {
     "common_indefinite": 76,
-    "common_psd": 415,
-    "identity_psd": 491
+    "common_psd": 417,
+    "identity_psd": 493
   },
-  "proofs_sha256": "ae6484816f00aeb29814b1817443895d5c9d815917b0d4b149bdab8ab61b85d8",
+  "proofs_sha256": "e3209e93521ffa2339d6cfaa3047f9b7d1cfe75467317292e3859e289ccce45c",
   "re2": "d5c6fc410671c50657682a88e606fdebc527e5db",
   "runtime": "2.0.0.post2.dev61+build20261215.2",
-  "verified": 1429
+  "verified": 1434
 }

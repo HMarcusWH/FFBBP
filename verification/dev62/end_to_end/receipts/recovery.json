@@ -1,0 +1,13 @@
+{
+  "corrected_max_diff": 5.204170427930421e-18,
+  "correction_generation": 1,
+  "correction_retry_unchanged": true,
+  "entities": 3,
+  "epochs": 4,
+  "missing_sensor_refusal": "all configured sensors require explicit ACTIVE or INACTIVE opportunities",
+  "nonempty_directory_preserved": true,
+  "original_max_diff": 6.938893903907228e-18,
+  "out_of_window_refusal_unchanged": true,
+  "states": 142,
+  "update_retry_unchanged": true
+}

@@ -1,6 +1,8 @@
 # RE2 checks on FFBBP matrices
 
-The [previous build](before.json) produced 104 mismatches in transformed signature covariance and four in Kalman conditioning. The [corrected build](results.json) produced zero on the same inputs. Both runs generated and verified the same 1,429 RE2 receipts. Individual test cases can expose the same defect.
+The [previous build](before.json) produced 104 mismatches in transformed signature covariance and four in Kalman conditioning. The [corrected build](results.json) produced zero on the same inputs. Both runs generated and verified the same 1,434 RE2 receipts. Individual test cases can expose the same defect.
+
+The [original comparison](https://github.com/HMarcusWH/FFBBP/tree/fae5a10d379276a9ff10288aedf26819485ae11d) covered 491 matrices and 1,429 receipts. Its [previous](history/fae5a10/before.json) and [corrected](history/fae5a10/results.json) records are preserved. The end-to-end suite added two rectangular numeric literals, a [replacement observation](../../dev62/end_to_end/service.py) and the [two calibration score checks](../../dev62/end_to_end/verify.py). Rerunning both editions on the expanded inventory produced identical proof files and the same mismatch counts.
 
 ## Reproduce
 
@@ -21,12 +23,12 @@ The optional proofs file contains one input and receipt pair per line. To reprod
 
 ## What was checked
 
-The input scan covers repository Python files outside `verification/encabulator` plus the staged Python tree. The two inventories overlap. Identical file contents share a parse. Each nonempty rectangular list or tuple literal of finite integers and floats contributes its binary64 values. The 491 distinct matrices supply test inputs irrespective of their original purpose. This includes deliberately invalid examples. Dynamically assembled values and functions without such literals fall outside this extraction.
+The input scan covers repository Python files outside `verification/encabulator` plus the staged Python tree. The two inventories overlap. Identical file contents share a parse. Each nonempty rectangular list or tuple literal of finite integers and floats contributes its binary64 values. The 493 distinct matrices supply test inputs irrespective of their original purpose. This includes deliberately invalid examples. Dynamically assembled values and functions without such literals fall outside this extraction.
 
 | FFBBP check | RE2 relation | Result |
 | --- | --- | --- |
-| Observation and Cox covariance admission | Inertia of every symmetric square literal after exact positive rescaling | 102 symmetric inputs. Another 124 failed the symmetry condition directly. All 226 decisions agreed, including the 222 in the Cox dimension range. |
-| Signature covariance propagation | Inertia of symmetric binary64 products with identity and all-ones input noise | 906 positive semidefinite outputs and 76 correct numerical refusals |
+| Observation and Cox covariance admission | Inertia of every symmetric square literal after exact positive rescaling | 103 symmetric inputs. Another 125 failed the symmetry condition directly. All 228 decisions agreed, including the 224 in the Cox dimension range. |
+| Signature covariance propagation | Inertia of symmetric binary64 products with identity and all-ones input noise | 910 positive semidefinite outputs and 76 correct numerical refusals |
 | Finite-state quotient | Closure of block indicator rows under right multiplication by a transposed stochastic kernel | 301 preserved and 40 rejected partitions across 139 kernel inputs. Every valid reduced transition matrix also agreed. |
 | Kalman filtering and smoothing | Schur complement and conditioning coefficient of the observation-state covariance | Both epochs agreed at noise variances `2^-32`, `2^-54`, `2^-60` and `2^-90`. |
 

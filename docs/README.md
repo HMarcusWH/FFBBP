@@ -16,6 +16,8 @@ The quickest way to learn FFBBP is to reproduce a result, change a single observ
 | 4 | [Bring your own data](OWN_DATA.md#map-a-record-to-an-opportunity) | Map source records to physical times and sensor opportunities. Decide if the observation law fits. |
 | 5 | [Use the API](API.md) | Run the filter from Python and choose a separate method for counts, revisions or bounds on past states. |
 
+For time-ordered data, try the [short calibration examples](../USER_MANUAL.md#calibration-holdouts). To check the entire installed workflow, follow the [offline replay instructions](REPRODUCE.md#offline-end-to-end-verification) or inspect the [per-command results](../verification/dev62/end_to_end/receipts/commands.csv).
+
 ## Choose your model
 
 A count, a set of positions and a reading from an instrument can come from the same hidden process. They require different likelihoods. Start with [model families](MODEL_FAMILIES.md). Then check [how to admit observations](SOURCE_ADMISSION.md) and [how evidence moves through the runtime](architecture.md).
