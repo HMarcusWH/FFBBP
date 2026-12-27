@@ -1,0 +1,48 @@
+--- a/ffbbp/finite_extent_reference.py
++++ b/ffbbp/finite_extent_reference.py
+@@ -18,7 +18,7 @@
+ from types import MappingProxyType
+ from typing import Any, Mapping
+ import numpy as np
+-from .common import Budget, BudgetExceeded, Refusal, NumericInconclusive, WorkMeter, check_rows, digest
++from .common import cluster_mass, Budget, BudgetExceeded, Refusal, NumericInconclusive, WorkMeter, check_rows, digest
+ from .gaussian_multisensor_reference import GaussianPhysicalEpoch, GaussianSensorOpportunity
+ from .reference import assemble
+
+@@ -255,9 +255,11 @@
+             alpha=model.birth.copy()
+             for t in range(b,T):
+                 meter.tick()
+-                alpha*=q[t]
+-                for j in idx:
+-                    if parts['records'][marks[j][0]]['t']==t:alpha*=g[j]
++                # Include the incoming state mass before rounding the
++                # no-return and selected-mark product for this epoch.
++                selected = [g[j] for j in idx if parts['records'][marks[j][0]]['t'] == t]
++                for z, previous in enumerate(alpha):
++                    alpha[z] = cluster_mass(previous, q[t, z], *(row[z] for row in selected))
+                 if t>=last:
+                     terminal=np.ones(model.L) if t==T-1 else (1.-model.survival)
+                     total+=float(alpha@terminal)
+@@ -294,15 +296,16 @@
+         rate=math.fsum(float(parts['rates'][b+i,z]) for i,z in enumerate(path))
+         positive+=rho*(-math.expm1(-rate))
+         for mask in blocks:
+-            meter.tick();v=rho*qpath
++            meter.tick()
++            factors = [rho, qpath]
+             for j,(k,_,_) in enumerate(marks):
+                 if not mask>>j&1:continue
+                 t=parts['records'][k]['t']
+                 if t<b or t>=b+len(path):
+-                    v=0.;break
+-                v*=g[j,path[t-b]]
+-                if v==0:break
+-            blocks[mask]+=v
++                    break
++                factors.append(g[j,path[t-b]])
++            else:
++                blocks[mask] += cluster_mass(*factors)
+     if not math.isclose(physical_total,T*float(model.birth.sum()),rel_tol=2e-11,abs_tol=1e-11):
+         raise NumericInconclusive('complete physical path intensity does not normalize')
+     return _finish(model,parts,blocks,positive,'COMPLETE_PHYSICAL_HISTORY_B')

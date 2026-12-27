@@ -31,7 +31,25 @@ N24 = "tests/test_b017_n24_count_composition.py"
 D18 = "tests/test_e7_e3g_d18_initial_pair_extinct.py"
 R4 = "tests/test_p1p2_r4_calibration.py"
 R83 = "tests/test_p1p2_r83_scalar_interval.py"
-MODULES = frozenset((*replay.history.MODULES, N21, N22, N24, D18, successors.R1, R4, successors.R5, R83))
+GROUP_SOURCES = (
+    "ffbbp/interacting_group.py", "ffbbp/variable_group.py",
+    "ffbbp/continuous_influence.py", "ffbbp/multisensor_group.py",
+)
+# These two producers bind the live group implementation and a distinct
+# collection of archived mathematical inputs, outside the N15–N23 replay.
+GROUP_CHECKS = {
+    "tests/test_b017_build3h_common_law.py": (
+        "tools/verify_b017_build3h_independent.py",
+        ("evidence/b017_build3h_stage/BUILD3H_COMMON_INDEX_LAW.json",),
+    ),
+    "tests/test_b017_n25_normalized_continuum.py": (
+        "tools/verify_b017_n25_independent.py",
+        ("evidence/b017_n25/N25_NORMALIZED_CONTINUUM_CERTIFICATE.json",
+         "evidence/b017_n25/N25_INDEPENDENT_NORMALIZATION_REVIEW.json"),
+    ),
+}
+MODULES = frozenset((*replay.history.MODULES, *GROUP_CHECKS, N21, N22, N24, D18,
+                     successors.R1, R4, successors.R5, R83))
 
 
 def inventories(stage):
@@ -49,8 +67,8 @@ def allowed_rebinding(module: str, path: str, original: bytes, changed: bytes) -
         producers = replay.history.MODULES
     elif module in (N21, N22):
         producers = (N21,) if module == N21 else (N21, N22)
-    elif module == N24:
-        producers = (N24,)
+    elif module == N24 or module in GROUP_CHECKS:
+        producers = (module,)
     else:
         return False
     if path not in {"ffbbp/" + name.removeprefix("tests/test_") for name in producers}:
@@ -79,11 +97,11 @@ def metadata(raw, bindings):
 
 def expected_chain(baseline, active):
     # DEV61 projects the frozen DEV57 witness onto the selected interpreter.
-    # Of the maintenance changes only these three enter the source locks.
+    # Update the numerical and group source identities in dependency order.
     witnesses = replay.projected_witnesses(platform.python_version())
     bindings = {baseline[path]: active[path] for path in (
         "ffbbp/common.py", "ffbbp/finite_extent_reference.py",
-        "ffbbp/gaussian_multisensor_reference.py",
+        "ffbbp/gaussian_multisensor_reference.py", *GROUP_SOURCES,
     )}
     expected = {}
     for label, producer, checker, _, cert, review in replay.STEPS:
@@ -313,6 +331,11 @@ def prepare(stage: Path, module: str):
         for path, raw in expected_chain(baseline, active).items():
             if "/" in path:
                 (stage / path).write_bytes(raw)
+    elif module in GROUP_CHECKS:
+        checker, documents = GROUP_CHECKS[module]
+        producer = "ffbbp/" + module.removeprefix("tests/test_")
+        bindings = {baseline[p]: active[p] for p in GROUP_SOURCES}
+        project_files(stage, (producer, checker), documents, bindings)
     elif module in (N21, N22):
         return prepare_index(stage, module, baseline)
     elif module == N24:

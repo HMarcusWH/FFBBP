@@ -1,0 +1,40 @@
+--- a/ffbbp/certificates.py
++++ b/ffbbp/certificates.py
+@@ -12,15 +12,28 @@
+ from .common import Refusal,check_rows
+
+
+-def posterior_box(lower,upper):
+-    lo=np.asarray(lower,float);hi=np.asarray(upper,float)
+-    if lo.ndim!=1 or lo.shape!=hi.shape or not len(lo) or not np.all(np.isfinite(lo)) or not np.all(np.isfinite(hi)) or np.any(lo<0) or np.any(hi<lo) or lo.sum()<=0:raise Refusal('positive-denominator weight enclosures required')
+-    lb=[];ub=[]
+-    for i in range(len(lo)):
+-        ld=lo[i]+sum(hi[j] for j in range(len(lo)) if j!=i);ud=hi[i]+sum(lo[j] for j in range(len(lo)) if j!=i)
+-        if not math.isfinite(ld+ud) or ld<=0 or ud<=0:raise Refusal('posterior denominator arithmetic inconclusive')
+-        lb.append(lo[i]/ld);ub.append(hi[i]/ud)
+-    return {'lower':lb,'upper':ub,'premise':'provided unnormalized weight intervals contain true weights','arithmetic':'binary64, not independently outward-rounded'}
++def posterior_box(lower, upper):
++    """Enclose the normalized mass at every corner of a binary64 weight box."""
++    lo, hi = np.asarray(lower, float), np.asarray(upper, float)
++    if (lo.ndim != 1 or lo.shape != hi.shape or not len(lo)
++            or not np.all(np.isfinite(lo)) or not np.all(np.isfinite(hi))
++            or np.any(lo < 0) or np.any(hi < lo) or not np.any(lo > 0)):
++        raise Refusal('positive-denominator weight enclosures required')
++    # Sum once per side, exactly. Subtracting a dominant weight from a
++    # rounded sum could discard the entire contribution of the other states.
++    low = [Fraction(float(x)) for x in lo]
++    high = [Fraction(float(x)) for x in hi]
++    low_sum, high_sum = sum(low), sum(high)
++    lb, ub = [], []
++    for a, b in zip(low, high):
++        lower_q = a / (high_sum - b + a)
++        upper_q = b / (low_sum - a + b)
++        value = float(lower_q)
++        lb.append(math.nextafter(value, -math.inf) if Fraction(value) > lower_q else value)
++        ub.append(_upper_binary64(upper_q))
++    return {'lower': lb, 'upper': ub,
++            'premise': 'provided unnormalized weight intervals contain true weights',
++            'arithmetic': 'exact ratios of binary64 inputs, endpoints rounded outward'}
+
+
+ def _upper_binary64(q):

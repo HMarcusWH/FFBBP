@@ -11,7 +11,7 @@ from owners import HERE, ROOT, require, sweep
 import study
 
 BASELINE_SOURCE = "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338"
-SOURCE = "5d6a32ca9040ad8cd91ffaeff7e5772481a3a8be6738fdc7d57d3248b4d51066"
+SOURCE = "99b351b64028bf5eb1a263939e41f34bc701c8ec672529cdbdbee3418da2b4d7"
 LEDGER = ROOT / "verification/evidence/DEV54_SWEEP_IDENTITIES.csv"
 EXTENT = "test_extent.py"
 NATIVE = {"tests/test_u06_gp_graph_contract.py", "tests/test_dev54_native_backends.py"}

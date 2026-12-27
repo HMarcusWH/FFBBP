@@ -1,11 +1,12 @@
 # Corrected numerical checks
 
-[cert.py](cert.py) prepares 15 modules covering 510 cases. Each run starts from the [locked maintenance tree](../maintenance/source.json) in a new directory. No generated binding changes the checkout, the wheel or a historical verdict.
+[cert.py](cert.py) prepares 17 modules covering 577 cases. Each run starts from the [locked maintenance tree](../maintenance/source.json) in a new directory. No generated binding changes the checkout, the wheel or a historical verdict.
 
 | Family | Cases | What the maintained tests check |
 | --- | ---: | --- |
 | B017 N15–N20 and N23 | 175 | Source and certificate identity, numerical bounds, independent arithmetic reviews and refusals |
 | B017 N21, N22 and N24 | 75 | Original D4 data, exact indexed reductions and count composition |
+| B017 Build 3H and N25 | 67 | Indexed law, normalization transport and independent rejection of altered inputs |
 | Reporting R1, calibration R4 and dispatch R5 | 188 | Model, profile and case identity, full coordinate comparisons and routing |
 | D18 and R83 | 72 | Independent quadrature, rational enclosures, component provenance and tilted moments |
 
@@ -17,11 +18,15 @@ Run the following command at the repository root in the public CPython 3.12.16 e
 python -I -B verification/maintained/cert.py --verify
 ```
 
-The [DEV61 projection](../dev61/certificates/replay.py) supplies expected data from the pinned DEV57 witness and the selected interpreter. The maintained projection then updates only SHA-256 references to `common.py`, `finite_extent_reference.py`, `gaussian_multisensor_reference.py` and their dependent files. The [binding checker](../diagnostics/dev57_certificates.py) accepts only quoted digest literals in the numerical programs and checks their normalized syntax trees.
+The [DEV61 projection](../dev61/certificates/replay.py) supplies expected data from the pinned DEV57 witness and the selected interpreter. The maintained projection then updates only SHA-256 references to `common.py`, `finite_extent_reference.py`, `gaussian_multisensor_reference.py`, `interacting_group.py`, `variable_group.py`, `continuous_influence.py`, `multisensor_group.py` and their dependent files. The [binding checker](../diagnostics/dev57_certificates.py) accepts only quoted digest literals in the numerical programs and checks their normalized syntax trees.
 
-The module runner also checks the [ten exact producer hashes](certificates/producers.json) for the applicable B017 family.
+The module runner also checks the [twelve exact producer hashes](certificates/producers.json) for the applicable B017 family.
 
 The verification command deletes each prior certificate and any saved review in the temporary tree. It runs each producer and its separate arithmetic checker in fresh interpreters. Both outputs must match the independent projection byte for byte, including every numerical field. It inventories the entire tree and runs all 175 tests with warnings as errors, using the freshly generated evidence. The check requires the 35 source-dependent comparisons and the exact exception traces for 52 refusal controls. The module sweep independently uses the projection. These executions count once per identity.
+
+## Group source checks
+
+Build 3H binds the current continuous influence source. N25 binds the current interacting, variable and continuous group sources. Each check updates the corresponding digest literals in the producer and independent reviewer, plus the same source identities in the expected certificate. N25 also binds the new certificate digest in the expected review. The historical mathematical inputs, including the N19 and N24 inputs to N25, stay unchanged. Both tests require the producer to regenerate the expected bytes and the independent reviewer to check the arithmetic.
 
 ## Original indexed inputs
 

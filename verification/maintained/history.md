@@ -1,6 +1,6 @@
 # D24 history and finite-extent checks
 
-The [earlier census](../../paper/current/README.md#what-happened-to-the-remaining-cases) recorded 394 history regressions. One compared the D24BH source graph with an old file digest. The other 393 encountered source or evidence locks downstream. [history.py](history.py) prepares all 1,364 tests in the 28 D24BH through D24BT modules and 78 tests in four related witness modules. This includes 43 checks that required missing inputs. All original assertions run. The integration suite uses the same D24BN witnesses.
+The [earlier census](../../paper/current/README.md#what-happened-to-the-remaining-cases) recorded 394 history regressions. One compared the D24BH source graph with an old file digest. The other 393 encountered source or evidence locks downstream. [history.py](history.py) prepares all 1,364 tests in the 28 D24BH through D24BT modules and 100 tests in five related witness modules. This includes 43 checks that required missing inputs. The phase 3 assertion checks the new owner digest in the disposable stage. All numerical and refusal assertions run. The integration suite uses the same D24BN witnesses.
 
 ## Reissue and independent review
 
@@ -10,15 +10,17 @@ Run from the repository root in the public maintenance environment with the Hasw
 python -I -B verification/maintained/history.py --verify
 ```
 
-The command creates a disposable copy of the [locked maintenance edition](../maintenance/source.json). It verifies the complete source inventory before work and the exact expected inventory afterward. The JSON result contains 16 updated file digests, 22 regenerated output digests and 28 rejection causes. The digest lists overlap where the certificate itself contains a source commitment.
+The command creates a disposable copy of the [locked maintenance edition](../maintenance/source.json). It verifies the complete source inventory before work and the exact expected inventory afterward. The JSON result contains 73 updated file digests, 22 regenerated output digests and 28 rejection causes. The digest lists overlap where the certificate itself contains a source commitment.
 
-The expected data comes from the issued files. Starting from the verified change to `ffbbp/finite_extent_reference.py`, the preparation code replaces whole quoted digests in dependency order. It requires the original bytes and exact number of substitutions in each file. It compares syntax trees with digest literals masked and checks the exact new hashes of the four runtime files that contain dependent locks. The production wheel and the historical source tree stay unchanged.
+The preparation verifies the three changed inputs in the maintenance manifest. It rebuilds the function graph directly from the finite-extent, variable-group and continuous-influence sources. All owners, edges, claim flags and scopes must agree with the archived graph. The reviewed graph digest also binds the new locations and text hashes.
+
+The [ordered projection](d24-pins.json) identifies 72 additional files. Each row specifies a path, an exact number of quoted SHA-256 substitutions and the resulting digest. The runner requires the archived bytes before substitution and compares Python syntax trees with only digest literals masked. The [runtime check](run.py) permits exactly the reviewed post-projection digests for the 19 affected producers. The earlier D24AQ pointwise study runs in a separate copy with two updated source hashes in the witness and its reviewer. Its 40 samples stay unchanged.
 
 The regeneration step deletes the candidate outputs before executing the corrected producers. Each arithmetic reviewer runs in a fresh interpreter. Every byte must match the independent expectation, including numerical bounds, source observations, native probes and scope limits. The module sweep uses the expected files separately.
 
 | Stage | What the review covers |
 | --- | --- |
-| D24BH | All 11 function texts in the graph are unchanged. Only the file digest for `FiniteExtentModel.gaussian` changes. Both zero-birth certificates match the originals. |
+| D24BH | Rebuild all 11 function records. Validation moved outside the cached population kernel. The conditional population calculation and both zero-birth numerical results remain unchanged. |
 | D24BI | The reviewer assembles 16 late-birth pointwise densities per case in a different order with rational intervals. |
 | D24BJ | The reviewer checks survivor paths and the separate nine-origin synthetic two-return experiment. |
 | D24BM | The reviewer recomputes 32 local binary64 path discrepancies and checks 12 exponential probes per case. The scoped summary matches R6. |

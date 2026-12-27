@@ -1,6 +1,6 @@
 """D24 maintenance witnesses, exclusively for disposable corrected stages.
 
-Historical tests retain their source locks. Derive their expected certificates
+Reissue the source graph and its pinned downstream checks. Derive expected certificates
 by changing only quoted SHA-256 values along known dependency edges. Separately
 regenerate the chain with no expected outputs present, then compare every byte
 and verify the arithmetic in new, independent reviewer processes.
@@ -30,7 +30,8 @@ BA = "tests/test_d24ba_independent_witness.py"
 BD = "tests/test_d24bd_witness.py"
 BP = "tests/test_d24bp_controlled_beta.py"
 BQ = "tests/test_d24bq_sixteenth_whole_history.py"
-WITNESSES = frozenset((AV, AZ, BA, BD))
+AQ = "tests/test_d24aq_pointwise.py"
+WITNESSES = frozenset((AQ, AV, AZ, BA, BD))
 MODULES = WITNESSES | {BP, BQ} | {
     f"tests/test_d24b{name}.py" for name in (
         "h_source_factor_subdag", "i_positive_path_audit", "j_survivor_origin",
@@ -90,14 +91,16 @@ INPUTS = {
 }
 
 
+def _projection():
+    path = Path(__file__).with_name("d24-pins.json")
+    if _digest(path) != "7065b38a865466fd3bd0b8aa16276797d7ef5e9f524912b536900d7a885d1a18":
+        raise ValueError("Unreviewed D24 projection")
+    return json.loads(path.read_bytes())
+
+
 def runtime_pins():
-    """Exact post-bind digests of the only four runtime files touched by D24."""
-    return {
-        "ffbbp/d24bi_positive_path_audit.py": "9852baeec3e66223ac9413264f7b7fdffebb96a63bd7c0bdebea92e87ccac565",
-        "ffbbp/d24bj_survivor_origin_audit.py": "30d62f0e9584903b98a82974130ac3f12323bcf2a8aa3a3312d604e56b815797",
-        "ffbbp/d24bm_executable_rounding_audit.py": "3de4de3036c7667bc058df2646fd90f47b6884a5e7efd1193e5e23f9fdf67e43",
-        "ffbbp/d24bt_phase14_octant.py": "185bfe93565400ed61831eae2adfd3090520c5983affc622d4412dd7e0b4902e",
-    }
+    """Only these producer files can differ, exclusively in quoted digest fields."""
+    return {path: digest for path, _, digest in _projection()["ordered"] if path.startswith("ffbbp/")}
 
 
 def _digest(path):
@@ -127,16 +130,81 @@ def _cert(step, case):
     return f"{DIRECTORIES[step]}/{case}.D24B{step.upper()}_CERT.json"
 
 
-def _bind(stage):
-    extent = _check(stage)
-    bindings = {extent["before"]: extent["after"]}
-    changed = {}
-
-    def bind(path, count):
+def _pointwise(stage):
+    """Retain the archived 40 samples. Only D24AQ gets the two new source pins."""
+    _check(stage)
+    files = ("ffbbp/continuous_influence.py", "ffbbp/variable_group.py")
+    changes = json.loads(SOURCE_LOCK.read_bytes())["changed"]
+    for name in files:
+        if (_digest(ARCHIVE / name) != changes[name]["before"]
+                or _digest(stage / name) != changes[name]["after"]):
+            raise ValueError(f"Unverified D24AQ input {name}")
+    # Restrict edits to each file's quoted digest, exactly once per document.
+    for path, quote in (
+        ("tools/verify_d24aq_pointwise.py", b"'"),
+        ("evidence/d24aq_continuous_beta_pointwise/D24AQ_C06_C08_ORIGINAL_SOURCE_POINTWISE_WITNESS.json", b'"'),
+    ):
         target = stage / path
         raw = (ARCHIVE / path).read_bytes()
         if target.resolve() != stage.resolve() / path or target.stat().st_nlink != 1 or target.read_bytes() != raw:
             raise ValueError(f"Expected original bytes for {path}")
+        updated = raw
+        for name in files:
+            prior = quote + changes[name]["before"].encode() + quote
+            if updated.count(prior) != 1:
+                raise ValueError(f"Expected one D24AQ source pin for {name}")
+            updated = updated.replace(prior, quote + changes[name]["after"].encode() + quote)
+        if path.endswith(".py") and _program(raw) != _program(updated):
+            raise ValueError("D24AQ reviewer logic changed")
+        target.write_bytes(updated)
+
+
+def _bind(stage):
+    """Apply a reviewed, dependency-ordered series of SHA substitutions."""
+    _check(stage)
+    plan = _projection()
+    inputs = json.loads(SOURCE_LOCK.read_bytes())["changed"]
+    bindings, changed = {}, {}
+    for name in (EXTENT, "ffbbp/continuous_influence.py", "ffbbp/variable_group.py"):
+        pair = inputs[name]
+        if _digest(ARCHIVE / name) != pair["before"] or _digest(stage / name) != pair["after"]:
+            raise ValueError(f"Unverified D24 input {name}")
+        bindings[pair["before"]] = pair["after"]
+
+    def original(path):
+        target = stage / path
+        raw = (ARCHIVE / path).read_bytes()
+        if target.resolve() != stage.resolve() / path or target.stat().st_nlink != 1 or target.read_bytes() != raw:
+            raise ValueError(f"Expected original bytes for {path}")
+        return raw
+
+    def install(path, raw, updated, expected):
+        if sha256(updated).hexdigest() != expected:
+            raise ValueError(f"Unexpected D24 projection for {path}")
+        bindings[sha256(raw).hexdigest()] = changed[path] = expected
+        (stage / path).write_bytes(updated)
+
+    # Rebuild line ranges and function digests from actual source. The set
+    # of owners, dependencies and claims stays exactly as issued.
+    raw = original(DAG)
+    with tempfile.TemporaryDirectory() as work:
+        target = Path(work) / "dag.json"
+        _run(stage, "scripts.build_d24bh_dag", "--source", ".", "--output", str(target))
+        updated = target.read_bytes()
+
+    def structure(data):
+        obj = json.loads(data)
+        for node in obj["nodes"]:
+            for key in ("line_start", "line_end", "source_file_sha256", "function_text_sha256"):
+                del node[key]
+        return obj
+
+    if structure(raw) != structure(updated):
+        raise ValueError("D24 function graph changed")
+    install(DAG, raw, updated, plan["dag"])
+
+    for path, count, expected in plan["ordered"]:
+        raw = original(path)
         updated = raw
         replacements = 0
         for before, after in bindings.items():
@@ -146,27 +214,7 @@ def _bind(stage):
                 updated = updated.replace(key, quote + after.encode() + quote)
         if replacements != count or (path.endswith(".py") and _program(raw) != _program(updated)):
             raise ValueError(f"Unexpected digest sites or program changes in {path}")
-        digest = sha256(updated).hexdigest()
-        bindings[sha256(raw).hexdigest()] = changed[path] = digest
-        target.write_bytes(updated)
-
-    bind(DAG, 1)
-    bind("ffbbp/d24bi_positive_path_audit.py", 1)
-    bind("ffbbp/d24bj_survivor_origin_audit.py", 1)
-    for case in CASES:
-        bind(_cert("i", case), 16)
-        bind(_cert("j", case), 2)
-    bind("ffbbp/d24bm_executable_rounding_audit.py", 2)
-    bind("tools/verify_d24bm_independent.py", 2)
-    for case in CASES:
-        bind(_cert("m", case), 1)
-    bind("ffbbp/d24bt_phase14_octant.py", 1)
-    bind("tools/verify_d24bt_phase14_independent.py", 1)
-    bind("tools/verify_d24bn_independent.py", 3)
-    for case in CASES:
-        bind(_cert("n", case), 3)
-    if {p: d for p, d in changed.items() if p.startswith("ffbbp/")} != runtime_pins():
-        raise ValueError("Unexpected D24 runtime projection")
+        install(path, raw, updated, expected)
     return changed
 
 
@@ -210,7 +258,9 @@ def _generate_input(stage, module):
 
 def prepare(stage: Path, module: str) -> dict[str, str]:
     """Prepare a fresh, writable maintenance copy for one historical module."""
-    if module in WITNESSES:
+    if module == AQ:
+        _pointwise(stage)
+    elif module in WITNESSES:
         _check(stage)
     elif module == U01 or module in MODULES:
         _bind(stage)

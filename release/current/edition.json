@@ -12,9 +12,9 @@
     "version": "2.0.0.post2.dev61+build20261215.2",
     "baseline_revision": "c36c5878ac6a324687e8a23354fea3ba6687d775",
     "source_files": 1699,
-    "source_sha256": "5d6a32ca9040ad8cd91ffaeff7e5772481a3a8be6738fdc7d57d3248b4d51066",
-    "wheel_sha256": "8504535667860d0f37f7962d5f443ec856f6fa4032b59de7bed224d798296564",
-    "sdist_sha256": "662a3c9d00b56535658bc52ff64df0a4b44b9fa47d235c7d5618dcb0de1e8a0f"
+    "source_sha256": "99b351b64028bf5eb1a263939e41f34bc701c8ec672529cdbdbee3418da2b4d7",
+    "wheel_sha256": "8affb08c698cd949864cf808eff3b379bf2913b9f517494178ee546f9fcb58b1",
+    "sdist_sha256": "b1967084c4351c8129c59718bbcfb9b74ebf02ffbc2b8e53d9cdfdd4f5bd4cdf"
   },
   "paper_source_sha256": "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338"
 }

@@ -9,12 +9,18 @@ Use these checks to reproduce the failures on the [preceding edition](https://gi
 | Can a finite HMM lose a distinguishing event? | The old checker missed a probability difference of `2^-60`. All 19 decisions now agree with independent RE2 quotient certificates. | [Derivation, witnesses and masks](hmm/README.md) |
 | Can the order of the observations be discarded? | RE3 checked 4,368 schedules through three epochs. Permuting epochs can change total variation even with the same sensor and probe pairs. | [Exact enumeration](hmm/expected.json) |
 | Does the checker find the shortest witness? | Complete histories check 666 pairs on a 36-law grid. Two extra examples attain the dimension bound, including a pulse visible only at step 12. | [Trace controls](hmm/trace-coverage.json) |
-| Do covariance, conditioning and quotient decisions agree with the exact tests? | The same 1,419 RE2 receipts expose 103 transformed covariance mismatches and four conditioning mismatches before correction. All agree after correction. | [Inputs and interpretation](re2/README.md) |
+| Do covariance, conditioning and quotient decisions agree with the exact tests? | The same 1,429 RE2 receipts expose 104 transformed covariance mismatches and four conditioning mismatches before correction. All agree after correction. | [Inputs and interpretation](re2/README.md) |
 | Can a summary hide discarded mass? | Ten pairs of controls gave indistinguishable loss reports before correction. All ten pairs are distinct after correction. | [Tracking and count laws](truncation/README.md) |
 
 These are finite comparisons. Several inputs can expose the same programming error. RE2 takes mathematical problems. The adapter examines every Python file outside the audit harness and every staged Python file for eligible numeric literals, then constructs the matrix questions. The HMM checker separately builds exact operators from FFBBP models. Neither procedure proves arbitrary Python code.
 
 The [maintenance tests](../maintenance/tests) also cover singular observations, unstable distance and covariance calculations, cache-key aliases, exact interval division, and the loss of a cluster with a posterior probability near 0.84 due to an intermediate product rounding to zero. Numerically unresolved conditioning or an unrepresentable positive mass can now raise `NumericInconclusive`. A dense count prefix larger than the configured reference limit raises `BudgetExceeded`.
+
+## Following up on the structural scan
+
+RE3 flagged repeated summation in `certificates.posterior_box`. With fixed weights 1 and 2, the earlier upper endpoint for the first probability rounded below 1/3. The [corner tests](../maintenance/tests/test_posterior_box.py) compare exact fractions, down to the adjacent representable float. The corrected calculation sums each side once and rounds the endpoints outward. Gaussian quadrature likewise computes its [normalizer once](../maintenance/tests/test_group_quadrature.py).
+
+The [group tests](../maintenance/tests/test_group_outcomes.py) exercise a zero mark in a strong field. Computing its probability by subtracting an almost certain one from unity changed the posterior from about 0.594 to 0.5. Both mark probabilities are now evaluated directly. Additional checks cover [zero-weight paths and omitted smoothing mass](../maintenance/tests/test_group_smoothing.py), [finite-extent origins](../maintenance/tests/test_extent_origins.py) and [checkpoint isolation](../maintenance/tests/test_point_snapshot.py).
 
 ## Run the checks
 
@@ -36,7 +42,7 @@ python -I -B "$audit/truncation/check.py" --re3 "$RE3" \
   --source "$work/source" --out "$work/truncation"
 ```
 
-To compare editions, materialize the earlier source with its own builder in a separate checkout. Use that directory as `--source` with these same adapters. Use new output paths and add `--expect original` to the HMM and truncation checks. The matrix runner should report 107 mismatches, exit with status 1 and produce [the earlier report](re2/before.json). Confirm that the two proof files match byte for byte.
+To compare editions, materialize the earlier source with its own builder in a separate checkout. Use that directory as `--source` with these same adapters. Use new output paths and add `--expect original` to the HMM and truncation checks. The matrix runner should report 108 mismatches, exit with status 1 and produce [the earlier report](re2/before.json). Confirm that the two proof files match byte for byte.
 
 ## Run the repository and package scans
 

@@ -1,6 +1,6 @@
 # RE2 checks on FFBBP matrices
 
-The [previous build](before.json) produced 103 mismatches in transformed signature covariance and four in Kalman conditioning. The [corrected build](results.json) produced zero on the same inputs. Both runs generated and verified the same 1,419 RE2 receipts. Individual test cases can expose the same defect.
+The [previous build](before.json) produced 104 mismatches in transformed signature covariance and four in Kalman conditioning. The [corrected build](results.json) produced zero on the same inputs. Both runs generated and verified the same 1,429 RE2 receipts. Individual test cases can expose the same defect.
 
 ## Reproduce
 
@@ -21,13 +21,13 @@ The optional proofs file contains one input and receipt pair per line. To reprod
 
 ## What was checked
 
-The input scan covers repository Python files outside `verification/encabulator` plus the staged Python tree. The two inventories overlap. Identical file contents share a parse. Each nonempty rectangular list or tuple literal of finite integers and floats contributes its binary64 values. The 487 distinct matrices supply test inputs irrespective of their original purpose. This includes deliberately invalid examples. Dynamically assembled values and functions without such literals fall outside this extraction.
+The input scan covers repository Python files outside `verification/encabulator` plus the staged Python tree. The two inventories overlap. Identical file contents share a parse. Each nonempty rectangular list or tuple literal of finite integers and floats contributes its binary64 values. The 491 distinct matrices supply test inputs irrespective of their original purpose. This includes deliberately invalid examples. Dynamically assembled values and functions without such literals fall outside this extraction.
 
 | FFBBP check | RE2 relation | Result |
 | --- | --- | --- |
-| Observation and Cox covariance admission | Inertia of every symmetric square literal after exact positive rescaling | 102 symmetric inputs. Another 122 failed the symmetry condition directly. All 224 decisions agreed, including the 220 in the Cox dimension range. |
-| Signature covariance propagation | Inertia of symmetric binary64 products with identity and all-ones input noise | 899 positive semidefinite outputs and 75 correct numerical refusals |
-| Finite-state quotient | Closure of block indicator rows under right multiplication by a transposed stochastic kernel | 299 preserved and 40 rejected partitions across 138 kernel inputs. Every valid reduced transition matrix also agreed. |
+| Observation and Cox covariance admission | Inertia of every symmetric square literal after exact positive rescaling | 102 symmetric inputs. Another 124 failed the symmetry condition directly. All 226 decisions agreed, including the 222 in the Cox dimension range. |
+| Signature covariance propagation | Inertia of symmetric binary64 products with identity and all-ones input noise | 906 positive semidefinite outputs and 76 correct numerical refusals |
+| Finite-state quotient | Closure of block indicator rows under right multiplication by a transposed stochastic kernel | 301 preserved and 40 rejected partitions across 139 kernel inputs. Every valid reduced transition matrix also agreed. |
 | Kalman filtering and smoothing | Schur complement and conditioning coefficient of the observation-state covariance | Both epochs agreed at noise variances `2^-32`, `2^-54`, `2^-60` and `2^-90`. |
 
 For the projection tests the shorter dimension becomes the row count. Divide each nonzero row by its largest absolute value to create a bounded synthetic Jacobian. At the signature center and unit scales, this is the derivative. The test averages unequal transposed entries before RE2 decides the sign of the represented spectrum. An indefinite product must trigger a numerical refusal. The exact product in real arithmetic would be positive semidefinite.

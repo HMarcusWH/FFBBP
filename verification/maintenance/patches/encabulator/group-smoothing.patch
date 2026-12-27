@@ -1,0 +1,48 @@
+--- a/ffbbp/interacting_group_smoothing.py
++++ b/ffbbp/interacting_group_smoothing.py
+@@ -222,12 +222,13 @@
+                                 'backward_transition_terms':0,
+                                 'genealogy_collapse_warning':ess<max(5.,.05*self.particle_count)})
+         trajectories=_normalize(trajectories,name='joint ancestral paths')
+-        top=sorted(trajectories.items(),key=lambda x:(-x[1],repr(x[0])))[:20]
++        ordered=sorted(trajectories.items(),key=lambda x:(-x[1],repr(x[0])))
++        top=ordered[:20]
+         path_rows=[{'states':[_rows({s:1.})[0] for s in path[0]],
+                     'events':list(path[1]),'probability':p} for path,p in top]
+         return {'method':'ANCESTRAL','epochs':_summaries(self.model,marginals,events,method='ANCESTRAL',diagnostics=diagnostics),
+                 'total_joint_path_support':len(trajectories),'top_joint_histories':path_rows,
+-                'unreported_joint_path_mass':max(0.,1-math.fsum(p for _,p in top)),
++                'unreported_joint_path_mass':math.fsum(p for _,p in ordered[20:]),
+                 'joint_path_representation':'TERMINAL_WEIGHTED_PARTICLE_ANCESTRAL_PATHS',
+                 'full_history_smoothing':True,'future_observations_used':T>1,
+                 'exact_E4_backward_transition':False,
+@@ -317,7 +318,7 @@
+                 'total_joint_path_samples':sample_n,'distinct_sampled_joint_histories':len(history_counts),
+                 'sampled_event_frequencies':[{name:count[name]/sample_n for name in EVENTS} for count in sampled_event_counts] if sample_n else [],
+                 'top_joint_histories':path_rows,
+-                'unreported_joint_path_sample_mass':max(0.,1-sum(k for _,k in top)/sample_n) if sample_n else None,
++                'unreported_joint_path_sample_mass':(sample_n-sum(k for _,k in top))/sample_n if sample_n else None,
+                 'joint_path_representation':'SEEDED_FFBSi_COMPLETE_JOINT_STATE_EVENT_PATH_DRAWS',
+                 'full_history_smoothing':True,'future_observations_used':len(layers)>1,
+                 'exact_E4_backward_transition':True,'backward_transition_terms':used,
+@@ -422,7 +423,7 @@
+                 'top_joint_histories':pathrows,
+                 'sampled_event_frequencies':[{name:row[name]/sampled for name in EVENTS}
+                             for row in sampled_events] if sampled else [],
+-                'unreported_joint_path_sample_mass':max(0.,1-sum(k for _,k in top)/sampled) if sampled else None,
++                'unreported_joint_path_sample_mass':(sampled-sum(k for _,k in top))/sampled if sampled else None,
+                 'joint_path_representation':'EMPIRICAL_CLOUD_EXACT_TRANSITION_FFBSm_AND_SEEDED_FFBSi',
+                 'future_observations_used':len(layers)>1,
+                 'full_history_smoothing':True,
+@@ -447,7 +448,10 @@
+         last={tuple((r['field'],tuple(r['site_states']),tuple(tuple(x) for x in r['groups']),tuple(r['influence_modes']))):r['probability']
+               for r in smooth['epochs'][-1]['state_posterior']}
+         aggregate=defaultdict(float)
+-        for p in self.particle_state:aggregate[p.state]+=p.weight
++        # Zero-likelihood draws remain in the sampling array for ancestry
++        # indexing. They are outside the support of both normalized laws.
++        for p in self.particle_state:
++            if p.weight!=0:aggregate[p.state]+=p.weight
+         if set(last)!=set(aggregate) or max(abs(last[s]-aggregate[s]) for s in aggregate)>1e-9:
+             raise NumericInconclusive('B020 terminal filtering and smoothing disagreement')
+         return smooth

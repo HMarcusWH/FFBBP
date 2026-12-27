@@ -1,0 +1,214 @@
+--- a/ffbbp/interacting_group.py
++++ b/ffbbp/interacting_group.py
+@@ -8,7 +8,7 @@
+ from __future__ import annotations
+
+ from dataclasses import dataclass, asdict
+-from functools import lru_cache
++from functools import lru_cache, wraps
+ from collections import defaultdict, Counter
+ from itertools import product
+ import copy
+@@ -46,6 +46,23 @@
+     if n<0:return 0.
+     if rate==0:return float(n==0)
+     return math.exp(-rate+n*math.log(rate)-math.lgamma(n+1))
++
++
++def _checked_world_cache(size):
++    """Check nested index types before hashing, even on a cache hit."""
++    def decorate(kernel):
++        cached = lru_cache(maxsize=size)(kernel)
++
++        @wraps(kernel)
++        def checked(self, old):
++            self.validate_world(old)
++            return cached(self, old)
++
++        checked.cache_info = cached.cache_info
++        checked.cache_clear = cached.cache_clear
++        checked.cache_parameters = cached.cache_parameters
++        return checked
++    return decorate
+
+
+ def _softmax_positive(log_values):
+@@ -163,6 +180,8 @@
+         for sensor in self.sensors:
+             if not isinstance(sensor,SensorLaw) or len(sensor.detection_by_state)!=self.site_count:
+                 raise Refusal('sensor must be SensorLaw matching site count')
++        if len(self.group_event_weights)!=3:
++            raise Refusal('expected stay, split and merge weights')
+         _distribution(self.group_event_weights,'group event weights')
+         for key in ('population_coupling','group_motion_coupling','nongroup_motion_coupling','field_motion_gain'):
+             if abs(_number(getattr(self,key),key))>5:raise Refusal('finite E4 research energy coefficient cap is 5')
+@@ -189,6 +208,8 @@
+         try:f,sites,part,infl=world
+         except Exception as e:raise Refusal('E4 world tuple shape') from e
+         if type(f) is not int or f<0 or f>=len(self.field_values):raise Refusal('field index')
++        if not (isinstance(world,tuple) and isinstance(sites,tuple) and isinstance(infl,tuple)):
++            raise Refusal('E4 immutable world, site and influence tuples required')
+         if len(sites)!=self.n or len(infl)!=self.n:raise Refusal('E4 world slot dimensions')
+         if any(type(x) is not int or x<-1 or x>=self.site_count for x in sites):raise Refusal('physical site index')
+         if any(type(x) is not int or x<-1 or x>=len(self.influence_options) for x in infl):raise Refusal('influence index')
+@@ -270,10 +291,9 @@
+             choices.append(tuple(sites));logw.append(score)
+         return tuple((sites,p) for sites,p in zip(choices,_softmax_positive(logw)) if p>0)
+
+-    @lru_cache(maxsize=256)
++    @_checked_world_cache(256)
+     def transition_events(self,old:GWorld|None):
+         """Normalized full joint transition with an explicit effective split/merge event label."""
+-        self.validate_world(old)
+         field_row=self.field_initial if old is None else self.field_transition[old[0]]
+         result=defaultdict(float)
+         for field,fp in enumerate(field_row):
+@@ -291,7 +311,7 @@
+             raise NumericInconclusive('joint G-family transition not normalized')
+         return tuple((state,event,p) for (state,event),p in sorted(result.items()) if p>0)
+
+-    @lru_cache(maxsize=256)
++    @_checked_world_cache(256)
+     def transitions(self,old:GWorld|None):
+         z=defaultdict(float)
+         for state,event,p in self.transition_events(old):z[state]+=p
+--- a/ffbbp/interacting_group_backward.py
++++ b/ffbbp/interacting_group_backward.py
+@@ -193,13 +193,14 @@
+         Counts one requested old/new state pair; a tuple of three event probabilities
+         is returned even when the pair is illegal. Only work-limited and rounded.
+         """
++        if new is None:raise Refusal('missing backward successor')
++        m=self.model
++        m.validate_world(old);m.validate_world(new)
+         key=(old,new)
+-        if key in self._pair_cache:return self._pair_cache[key]
++        if key in self._pair_cache:return self._pair_cache[key].copy()
+         if self.pair_evaluations>=self.max_pair_terms:
+             raise BudgetExceeded('extended backward pair-transition budget exhausted')
+         self.pair_evaluations+=1
+-        m=self.model
+-        m.validate_world(old);m.validate_world(new)
+         field,sites,groups,influences=new
+         mask=tuple(int(s>=0) for s in sites)
+         live=tuple(i for i,p in enumerate(mask) if p)
+@@ -230,7 +231,7 @@
+
+     def _store_pair(self,key,row):
+         if len(self._pair_cache)>=self.max_cache_items*16:self._pair_cache.clear()
+-        self._pair_cache[key]=row
++        self._pair_cache[key]=row.copy()
+         return row
+
+     def initial_event(self,state):
+--- a/ffbbp/interacting_group_reference.py
++++ b/ffbbp/interacting_group_reference.py
+@@ -117,10 +117,14 @@
+     return {s:w/z for s,w in possibilities.items() if w>0}
+
+
+-@lru_cache(maxsize=512)
+ def independent_transition_events(model:InteractingGroupModel,old):
+     """Direct normalized probability products in a different decomposition."""
+     model.validate_world(old)
++    return _independent_row(model,old).copy()
++
++
++@lru_cache(maxsize=512)
++def _independent_row(model,old):
+     weights=defaultdict(float)
+     field_row=model.field_initial if old is None else model.field_transition[old[0]]
+     prior_groups=() if old is None else old[2]
+--- a/ffbbp/multisensor_group.py
++++ b/ffbbp/multisensor_group.py
+@@ -171,6 +171,8 @@
+             raise Refusal('sensor mark/state dimensions')
+         tuple(_prob(x, 'detection_by_state') for x in self.detection_by_state)
+         tuple(_prob(x, 'mark_one_by_state') for x in self.mark_one_by_state)
++        if len(self.clutter_mix) != 2:
++            raise Refusal('clutter mix requires two binary categories')
+         _distribution(self.clutter_mix, 'clutter_mix')
+         if _finite(self.clutter_rate, 'clutter_rate') < 0:
+             raise Refusal('clutter rate must be >=0')
+@@ -237,23 +239,34 @@
+
+
+ def canonical_partition(blocks) -> Partition:
+-    rows = tuple(sorted((tuple(sorted(b)) for b in blocks), key=lambda x: (x[0], x)))
++    try:
++        rows = tuple(tuple(b) for b in blocks)
++    except TypeError as error:
++        raise Refusal('expected a sequence of group blocks') from error
+     if any(not b for b in rows):
+         raise Refusal('empty group block')
+     members = [i for b in rows for i in b]
++    if any(type(i) is not int or i < 0 for i in members):
++        raise Refusal('group members must be nonnegative integer indices')
+     if len(members) != len(set(members)):
+         raise Refusal('exclusive group partition overlaps')
+-    return rows
++    return tuple(sorted(tuple(sorted(b)) for b in rows))
++
++
++def all_partitions(members: tuple[int, ...]) -> tuple[Partition, ...]:
++    # Validate before cache lookup. In a tuple False, 0.0 and 0 compare equal.
++    if members == ():
++        return ((),)
++    return _partitions(canonical_partition((members,))[0])
+
+
+ @lru_cache(maxsize=None)
+-def all_partitions(members: tuple[int, ...]) -> tuple[Partition, ...]:
+-    members = tuple(sorted(members))
++def _partitions(members):
+     if not members:
+         return ((),)
+     head, rest = members[0], members[1:]
+     result = set()
+-    for remainder in all_partitions(rest):
++    for remainder in _partitions(rest):
+         result.add(canonical_partition(((head,),)+remainder))
+         for i, block in enumerate(remainder):
+             new = tuple(x for j, x in enumerate(remainder) if i != j)+(block+(head,),)
+--- a/ffbbp/variable_group.py
++++ b/ffbbp/variable_group.py
+@@ -9,13 +9,12 @@
+
+ from collections import Counter, defaultdict
+ from dataclasses import dataclass, asdict
+-from functools import lru_cache
+ from itertools import product
+ import math
+
+ from .common import Refusal, BudgetExceeded, NumericInconclusive, digest
+ from .interacting_group import (InteractingGroupModel, _distribution, _id, _number,
+-                                _poisson, _softmax_positive,
++                                _poisson, _softmax_positive, _checked_world_cache,
+                                 _effective_partition, _candidate_split, _candidate_merge)
+ from .multisensor_group import SensorLaw, PhysicalEpoch, canonical_partition, _shift_pair
+
+@@ -123,6 +122,7 @@
+
+     def validate_world(self,old:VWorld|None):
+         if old is None:return
++        if not isinstance(old,tuple):raise Refusal('B016 world tuple required')
+         try:f,nxt,entities,parts=old
+         except Exception as e:raise Refusal('B016 world tuple malformed') from e
+         if type(f) is not int or not 0<=f<len(self.field_values):raise Refusal('field index')
+@@ -143,7 +143,7 @@
+     def _survival_birth_cap(self,survivors,nxt):
+         return min(self.max_births_per_epoch,self.max_live-survivors,self.max_ever_born-nxt)
+
+-    @lru_cache(maxsize=8192)
++    @_checked_world_cache(8192)
+     def population_kernel(self,old:VWorld|None):
+         """ONE Gibbs-normalized joint law of survivors and Poisson birth count.
+
+@@ -152,7 +152,6 @@
+         k is conditionally capped based on the realized survival set.
+         The whole admissible support is normalized *after* this interaction.
+         """
+-        self.validate_world(old)
+         live=() if old is None else old[2]
+         part=() if old is None else old[3]
+         nxt=0 if old is None else old[1]
