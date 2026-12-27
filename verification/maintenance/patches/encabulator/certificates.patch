@@ -1,0 +1,56 @@
+--- a/ffbbp/e7_s7_real_interval.py
++++ b/ffbbp/e7_s7_real_interval.py
+@@ -32,6 +32,10 @@
+     low: Q
+     high: Q
+     def __post_init__(self):
++        # Direct construction must obey exactly the same policy as IR.exact.
++        # Otherwise reciprocal endpoints can use binary64 division on integers.
++        object.__setattr__(self, 'low', rational_decimal(self.low))
++        object.__setattr__(self, 'high', rational_decimal(self.high))
+         if self.low > self.high:
+             raise CertificateRefusal('reversed interval')
+     @staticmethod
+--- a/ffbbp/e7_s7_s5_nonalias.py
++++ b/ffbbp/e7_s7_s5_nonalias.py
+@@ -76,7 +76,6 @@
+     return weights[x1*2+x2]/z
+
+
+-@lru_cache(maxsize=2000)
+ def ideal_real_one_epoch(m,marks, *, terms=36):
+     """Rigorous Fraction interval for mathematical S5 default one-epoch law.
+
+@@ -92,6 +91,15 @@
+         raise CertificateRefusal('exactly five marks required')
+     if any(x is not None and (type(x) is not int or x not in (0,1)) for x in marks):
+         raise CertificateRefusal('invalid mark')
++    if type(terms) is not int or not 20 <= terms <= 80:
++        raise CertificateRefusal('declared finite Taylor terms must be 20..80')
++    # Python equates 1, True and 1.0 even inside nested tuple keys. Validate
++    # every event before cache lookup, including on repeated calls.
++    return _ideal_real_one_epoch(m, marks, terms)
++
++
++@lru_cache(maxsize=2000)
++def _ideal_real_one_epoch(m, marks, terms):
+     prior_u=(((-1,1) if m in FAMILIES_LATENT else (0,)))
+     physical=((None,None),) if m.startswith('equiv_') else tuple(product((0,1),repeat=2))
+     total=IR.exact(0)
+@@ -177,13 +185,15 @@
+     Sum of per-symbol rigorous absolute-difference intervals encloses TV;
+     returns bounds for this five-opportunity submeasure, not full S5 13-mark.
+     """
++    if a not in FAMILIES or b not in FAMILIES:
++        raise CertificateRefusal('unsupported mechanism')
++    syms=symbols_for_mask(mask)
+     if a==b or frozenset((a,b))==frozenset(('equiv_field','equiv_sensor')):
+         if a!=b:
+             from .e7_s7_observable_law import check_source_specific_alias_identity
+             check_source_specific_alias_identity()
+         return {'status':'EXACT_EQUALITY','tv':{'lower':'0/1','upper':'0/1'},
+                 'scope':'PINNED_SOURCE_IDENTITY_OR_SAME_MODEL_ONLY'}
+-    syms=symbols_for_mask(mask)
+     tv=IR.exact(0)
+     for sym in syms:
+         tv+=abs_enclosure(ideal_real_one_epoch(a,sym,terms=terms)-ideal_real_one_epoch(b,sym,terms=terms))

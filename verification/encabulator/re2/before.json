@@ -1,0 +1,159 @@
+{
+  "covariance": {
+    "asymmetric": 122,
+    "cox": 220,
+    "invalid": 152,
+    "symmetric": 102,
+    "valid": 72
+  },
+  "examples": [
+    [
+      "signature_common",
+      [
+        [
+          -3.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0
+        ],
+        [
+          2.0,
+          5.0
+        ]
+      ]
+    ],
+    [
+      "signature_common",
+      [
+        [
+          -3.0,
+          1.0,
+          7.0
+        ],
+        [
+          2.0,
+          2.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    [
+      "signature_common",
+      [
+        [
+          -2.0,
+          1.0
+        ],
+        [
+          3.0,
+          5.0
+        ]
+      ]
+    ]
+  ],
+  "finite_quotient": {
+    "kernels": 138,
+    "lumpable": 299,
+    "not_lumpable": 40
+  },
+  "implementations": {
+    "finite_quotient": "fa76749f7e16fce1a051b840ef0ac648940f03bd911d8f522e71e058c0ea1983",
+    "geometry": "108e6255123939bd267e8ce6dc88f607267df2d2764eb17a83bc5a26e1f403fb",
+    "kalman": "e71d8c49e01d3ae1a717929c39c6b984fad7916f655b8aed5d1250952ffc3d5e",
+    "observations": "dc7a82ffca74be244792967ade86f78c90a083683d6befaf214f94ba75af1328",
+    "u07_count_laws": "5ab3cb0ee1e1b365f4b931a6726b87881fb64e37ef33fcccec5fa904e9f44820"
+  },
+  "inventory": {
+    "distinct_matrices": 487,
+    "matrices_sha256": "f00aa526a79488146d487eb1746806dad34b12f925be1b9c148f701a1d1ba78e",
+    "repository": {
+      "files_with_literals": 273,
+      "occurrences": 1453,
+      "python_files": 1426
+    },
+    "stage": {
+      "files_with_literals": 222,
+      "occurrences": 959,
+      "python_files": 1091
+    },
+    "unique_python_contents": 1500
+  },
+  "kalman": [
+    {
+      "agrees": false,
+      "exact_variance": "1/4294967297",
+      "expected_mean": 0.9999999997671694,
+      "observed_means": [
+        1.0,
+        1.0
+      ],
+      "observed_variances": [
+        2.3283064365386963e-10,
+        2.3283064359965952e-10
+      ],
+      "power": 32
+    },
+    {
+      "agrees": false,
+      "exact_variance": "1/18014398509481985",
+      "expected_mean": 1.0,
+      "observed_means": [
+        0.0,
+        0.0
+      ],
+      "observed_variances": [
+        0.0,
+        5.551115123125783e-17
+      ],
+      "power": 54
+    },
+    {
+      "agrees": false,
+      "exact_variance": "1/1152921504606846977",
+      "expected_mean": 1.0,
+      "observed_means": [
+        0.0,
+        0.0
+      ],
+      "observed_variances": [
+        0.0,
+        8.673617379884035e-19
+      ],
+      "power": 60
+    },
+    {
+      "agrees": false,
+      "exact_variance": "1/1237940039285380274899124225",
+      "expected_mean": 1.0,
+      "observed_means": [
+        0.0,
+        0.0
+      ],
+      "observed_variances": [
+        0.0,
+        8.077935669463161e-28
+      ],
+      "power": 90
+    }
+  ],
+  "mismatches": {
+    "kalman": 4,
+    "signature_common": 103
+  },
+  "projections": {
+    "common_indefinite": 75,
+    "common_psd": 412,
+    "identity_psd": 487
+  },
+  "proofs_sha256": "d4653c83e644560b803710794159028d5131f2e08d30b246c691566ad3fc672b",
+  "re2": "d5c6fc410671c50657682a88e606fdebc527e5db",
+  "runtime": "2.0.0.post2.dev61+build20261215.1",
+  "verified": 1419
+}

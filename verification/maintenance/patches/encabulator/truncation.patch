@@ -1,0 +1,461 @@
+--- a/ffbbp/assignment.py
++++ b/ffbbp/assignment.py
+@@ -13,11 +13,13 @@
+ from .common import WorkMeter, NumericInconclusive, Refusal
+
+
+-def ranked_assignments(options,new_likelihoods,limit,meter:WorkMeter):
++def ranked_assignments(options,new_likelihoods,limit,meter:WorkMeter,*,with_remainder=False):
+     """options[i] contains (measurement_index or -1, likelihood, payload).
+
+ Return (log partition function, [(log_weight, option-index tuple, unused-mask)])
+ without the old-global-hypothesis weight or common PPP/clutter void factor.
++Set with_remainder=True to include the total log mass of positive assignments
++outside the ranked prefix as a third result.
+ """
+     n=len(options);m=len(new_likelihoods);ALL=(1<<m)-1
+     @lru_cache(None)
+@@ -34,7 +36,7 @@
+             weight=math.log(L);sums.append(weight+child[0]);maximum=max(maximum,weight+child[1])
+         return (float(logsumexp(sums)) if sums else -math.inf),maximum
+     partition,best=tail(0,0)
+-    if best==-math.inf:return partition,[]
++    if best==-math.inf:return (partition,[],-math.inf) if with_remainder else (partition,[])
+     counter=itertools.count();heap=[(-best,next(counter),0,0,0.,())];out=[]
+     while heap and (limit is None or len(out)<limit):
+         meter.tick();_,_,i,used,prefix,choices=heapq.heappop(heap)
+@@ -44,7 +46,40 @@
+             if L<=0 or (j>=0 and used>>j&1):continue
+             u=used|(1<<j) if j>=0 else used;newprefix=prefix+math.log(L);bound=newprefix+tail(i+1,u)[1]
+             if math.isfinite(bound):heapq.heappush(heap,(-bound,next(counter),i+1,u,newprefix,choices+(choice,)))
+-    return partition,out
++    if not with_remainder:
++        return partition,out
++    # The frontier is a disjoint cover of all remaining complete assignments.
++    # Use each subtree's sum. Subtracting rounded partition sums would
++    # lose positive branches when almost all mass is retained.
++    remainder = [prefix + tail(i, used)[0] for _, _, i, used, prefix, _ in heap]
++    return partition, out, float(logsumexp(remainder)) if remainder else -math.inf
++
++
++def ranked_discarded_mass(log_total, local_tails, ranked, retained):
++    """Combine the ungenerated local tails with the globally pruned prefix entries."""
++    omitted = [v for v in local_tails if v != -math.inf]
++    omitted.extend(z for z, _ in ranked[retained:])
++    if not omitted:
++        return 0.
++    log_mass = float(logsumexp(omitted)) - log_total
++    if not math.isfinite(log_mass) or log_mass > 1e-10:
++        raise NumericInconclusive('invalid omitted assignment mass')
++    mass = math.exp(min(0., log_mass))
++    if mass == 0:
++        raise NumericInconclusive('positive omitted assignment mass underflow')
++    return mass
++
++
++def enumerated_discarded_mass(total, ranked, retained):
++    """Direct tail for exhaustive cluster partitions, all structurally positive."""
++    if len(ranked) == retained:
++        return 0.
++    omitted = math.fsum(w for w, _ in ranked[retained:])
++    mass = omitted / total
++    if not 0 < mass <= 1:
++        raise NumericInconclusive('invalid omitted partition mass')
++    return mass
++
+
+ def existence_pair(present, absent):
+     """Normalise independent nonnegative masses without taking a complement.
+--- a/ffbbp/common.py
++++ b/ffbbp/common.py
+@@ -62,6 +62,58 @@
+         if self.used>self.maximum:raise BudgetExceeded(f'work limit {self.maximum} exceeded')
+         if time.monotonic()>self.deadline:raise BudgetExceeded('wall-clock budget exceeded')
+
++def poisson_survival(n, rate):
++    """P(Poisson(rate) > n), evaluated on the upper tail itself."""
++    if n == 0:
++        return -math.expm1(-rate)
++    if rate == 0:
++        return 0.
++    from scipy.special import gammainc
++    tail = float(gammainc(n + 1, rate))
++    if tail > 0:
++        return tail
++    # Some incomplete gamma implementations flush subnormals to zero.
++    # Factor out the first omitted probability before summing the rest.
++    if not rate < n + 2:
++        raise NumericInconclusive('invalid Poisson survival probability')
++    log_first = (n + 1) * math.log(rate) - rate - math.lgamma(n + 2)
++    if log_first - math.log1p(-rate / (n + 2)) < -746.:
++        return 0.
++    scale = term = 1.
++    k = n + 1
++    while True:
++        k += 1
++        term *= rate / k
++        if scale + term == scale:
++            return math.exp(log_first + math.log(scale))
++        scale += term
++
++
++def poisson_prefix(rate, tolerance, limit):
++    """Smallest PPP count prefix whose omitted mass meets the tolerance."""
++    from scipy.stats import poisson
++    if type(limit) is not int or limit < 1:
++        raise Refusal('positive cardinality term budget required')
++    if not 0 < tolerance < 1:
++        raise Refusal('cardinality tail tolerance')
++    if not math.isfinite(rate) or rate < 0:
++        raise NumericInconclusive('invalid Poisson intensity')
++    # Bound the explicit reference sum before allocating its dense prefix.
++    # Doubling visits small cutoffs quickly and never steps past the budget.
++    lo, hi = -1, 0
++    while poisson_survival(hi, rate) > tolerance:
++        if hi == limit - 1:
++            raise BudgetExceeded('Poisson cardinality prefix exceeds reference term budget')
++        lo, hi = hi, min(2 * hi + 1, limit - 1)
++    while hi - lo > 1:
++        mid = (lo + hi) // 2
++        if poisson_survival(mid, rate) > tolerance:
++            lo = mid
++        else:
++            hi = mid
++    return poisson.pmf(np.arange(hi + 1), rate), poisson_survival(hi, rate)
++
++
+ def normalized(a,name='probability'):
+     a = np.asarray(a, float)
+     if not a.size or not np.all(np.isfinite(a)) or np.any(a < 0):
+--- a/ffbbp/pmbm.py
++++ b/ffbbp/pmbm.py
+@@ -14,9 +14,8 @@
+ import copy,math
+ import numpy as np
+ from scipy.special import logsumexp
+-from scipy.stats import poisson
+-from .assignment import ranked_assignments, existence_pair, positive_product, checked_clutter, restore_absence
+-from .common import Budget,WorkMeter,BudgetExceeded,Refusal,NumericInconclusive,ZeroLikelihood
++from .assignment import ranked_assignments, ranked_discarded_mass, existence_pair, positive_product, checked_clutter, restore_absence
++from .common import poisson_prefix, Budget,WorkMeter,BudgetExceeded,Refusal,NumericInconclusive,ZeroLikelihood
+
+ # (physical birth epoch, retained history start epoch, state sequence); -1 = dead.
+ PathKey=tuple[int,int,tuple[int,...]]
+@@ -86,7 +85,7 @@
+             e,paths=_weighted(predicted,gl[j]);c=checked_clutter(kappa,self.model.clutter_density(y,kappa,scan.extra_covariance))
+             L,r,absent=existence_pair(e,c)
+             new.append((L,Bernoulli(f'{scan.event_id}:{j}',r,paths,(f'{scan.event_id}:{j}',),absent)))
+-        candidates=[];partitions=[];m=len(scan.marks)
++        candidates=[];partitions=[];local_tails=[];m=len(scan.marks)
+         for hyp in self.hypotheses:
+             predicted_tracks=[];options=[]
+             for tr in hyp.tracks:
+@@ -103,7 +102,8 @@
+                     z,post=_weighted(paths,gl[j]);L=positive_product(tr.existence,z)
+                     if L>0:opts.append((j,L,Bernoulli(tr.label,1.,post,tr.detections+(f'{scan.event_id}:{j}',))))
+                 options.append(opts)
+-            local_partition, ranked=ranked_assignments(options,[x[0] for x in new],self.budget.max_hypotheses,meter)
++            local_partition, ranked, remainder=ranked_assignments(options,[x[0] for x in new],self.budget.max_hypotheses,meter,with_remainder=True)
++            local_tails.append(math.log(hyp.weight)+remainder)
+             partitions.append(math.log(hyp.weight)+local_partition)
+             for logw,choices,unused in ranked:
+                 final=[options[i][choice][2] for i,choice in enumerate(choices) if options[i][choice][2].existence>0]
+@@ -116,20 +116,20 @@
+         limit=self.budget.max_hypotheses
+         kept=candidates if limit is None else candidates[:limit]
+         log_kept=float(logsumexp([z for z,_ in kept]))
+-        discarded=max(0.,min(1.,-math.expm1(log_kept-logsum)))
++        discarded=ranked_discarded_mass(logsum,local_tails,candidates,len(kept))
+         if any(math.exp(z-log_kept)==0 for z,_ in kept):raise NumericInconclusive('hypothesis weight underflow')
+         self.ppp=new_ppp;self.hypotheses=[Hypothesis(math.exp(z-log_kept),trs) for z,trs in kept]
+         self.epoch=t;self.log_evidence+=increment
+         self.ledger.append({'epoch':t,'ranked_candidates_generated':len(candidates),'normalizer':'EXACT_SUBSET_DYNAMIC_PROGRAMME','retained':len(kept),'discarded_mass_this_update':discarded,
+           'association_work':meter.used,'log_predictive_density':increment,'ppp_live_mass':math.fsum(new_ppp.values()),
+           'retained_path_entries':len(new_ppp)+sum(len(tr.paths) for h in self.hypotheses for tr in h.tracks),
+-          'exact_conditional_history':not any(e['discarded_mass_this_update']>1e-14 for e in self.ledger) and discarded<=1e-14})
++          'exact_conditional_history':all(e['discarded_mass_this_update']==0 for e in self.ledger) and discarded==0})
+         return increment
+
+     def summary(self,cardinality_tail=1e-10):
+-        if not 0<cardinality_tail<1:raise Refusal('cardinality tail tolerance')
+         lam=math.fsum(self.ppp.values());maxn=max(len(h.tracks) for h in self.hypotheses)
+-        pn=int(poisson.ppf(1-cardinality_tail,max(lam,1e-300))) if lam>0 else 0
++        prefix,tail=poisson_prefix(lam,cardinality_tail,self.budget.max_reference_terms)
++        pn=len(prefix)-1
+         n=maxn+pn;pmf=np.zeros(n+1);tracks={};live_phd=np.zeros(self.model.D)
+         for k,v in self.ppp.items():live_phd[k[2][-1]]+=v
+         for hyp in self.hypotheses:
+@@ -148,12 +148,12 @@
+                         rec['state_probability_mass'][seq[-1]]+=mass;live_phd[seq[-1]]+=mass
+                     for i,x in enumerate(seq):
+                         vec=rec['smoothed_state_probability_mass'].setdefault(str(start+i),[0.]*(self.model.D+1));vec[x if x>=0 else self.model.D]+=mass
+-            conv=np.convolve(poly,poisson.pmf(np.arange(pn+1),lam) if lam>0 else [1.]);pmf[:len(conv)]+=hyp.weight*conv
++            conv=np.convolve(poly,prefix);pmf[:len(conv)]+=hyp.weight*conv
+         return {'epoch':self.epoch,'log_evidence':self.log_evidence,'live_ppp_intensity':lam,'live_state_intensity':live_phd.tolist(),
+-          'expected_live_count':float(live_phd.sum()),'cardinality_pmf':pmf.tolist(),'cardinality_unrepresented_tail':max(0.,1-float(pmf.sum())),
++          'expected_live_count':float(live_phd.sum()),'cardinality_pmf':pmf.tolist(),'cardinality_unrepresented_tail':tail,
+           'tracks':sorted(tracks.values(),key=lambda r:r['label']),'association_entropy':-math.fsum(h.weight*math.log(h.weight) for h in self.hypotheses if h.weight>0),
+           'global_hypotheses':len(self.hypotheses),'history_lag':self.budget.history_lag,'approximation_ledger':copy.deepcopy(self.ledger),
+-          'status':'CONDITIONAL_ENUMERATED_BINARY64' if all(e['discarded_mass_this_update']<=1e-14 for e in self.ledger) else 'HYPOTHESIS_TRUNCATED_DIAGNOSTIC'}
++          'status':'CONDITIONAL_ENUMERATED_BINARY64' if all(e['discarded_mass_this_update']==0 for e in self.ledger) else 'HYPOTHESIS_TRUNCATED_DIAGNOSTIC'}
+
+     def state_dict(self):
+         def paths(d):return [[b,s,list(x),p] for (b,s,x),p in sorted(d.items())]
+--- a/ffbbp/gaussian_pmbm.py
++++ b/ffbbp/gaussian_pmbm.py
+@@ -10,9 +10,8 @@
+ import copy,math
+ import numpy as np
+ from scipy.special import logsumexp
+-from scipy.stats import poisson
+-from .common import Budget,WorkMeter,Refusal,BudgetExceeded,NumericInconclusive,ZeroLikelihood,plain
+-from .assignment import ranked_assignments, existence_pair, positive_product, checked_clutter, restore_absence
++from .common import poisson_prefix, Budget,WorkMeter,Refusal,BudgetExceeded,NumericInconclusive,ZeroLikelihood,plain
++from .assignment import ranked_assignments, ranked_discarded_mass, existence_pair, positive_product, checked_clutter, restore_absence
+
+ @dataclass
+ class Component:
+@@ -89,7 +88,7 @@
+             e,components=normalize_components(components);cl=checked_clutter(par['clutter_rate'],model.clutter_density(y,par['clutter_rate'],extra))
+             total,r,absent=existence_pair(e,cl)
+             newcomers.append((total,GaussianBernoulli(f'{scan.event_id}:{j}',r,components,(f'{scan.event_id}:{j}',),absent)))
+-        candidates=[];partitions=[]
++        candidates=[];partitions=[];local_tails=[]
+         for hyp in self.hypotheses:
+             options=[]
+             for tr in hyp.tracks:
+@@ -116,7 +115,9 @@
+                     mass=positive_product(e,tr.existence)
+                     if mass>0:opts.append((j,mass,GaussianBernoulli(tr.label,1.,ds,tr.detections+(f'{scan.event_id}:{j}',),0.)))
+                 options.append(opts)
+-            lp,ranked=ranked_assignments(options,[z for z,_ in newcomers],self.budget.max_hypotheses,meter);partitions.append(math.log(hyp.weight)+lp)
++            lp,ranked,remainder=ranked_assignments(options,[z for z,_ in newcomers],self.budget.max_hypotheses,meter,with_remainder=True)
++            local_tails.append(math.log(hyp.weight)+remainder)
++            partitions.append(math.log(hyp.weight)+lp)
+             for logw,choices,unused in ranked:
+                 final=[options[i][choice][2] for i,choice in enumerate(choices) if options[i][choice][2].existence>0]
+                 final.extend(tr for j,(_,tr) in enumerate(newcomers) if unused>>j&1 and tr.existence>0)
+@@ -125,13 +126,15 @@
+         z=float(logsumexp(partitions));inc=-par['clutter_rate']-detected_mass+z;candidates.sort(key=lambda a:-a[0])
+         if not math.isfinite(inc):raise NumericInconclusive('nonfinite Gaussian evidence')
+         kept=candidates if self.budget.max_hypotheses is None else candidates[:self.budget.max_hypotheses]
+-        zk=float(logsumexp([a for a,_ in kept]));discard=max(0.,-math.expm1(zk-z))
++        zk=float(logsumexp([a for a,_ in kept]));discard=ranked_discarded_mass(z,local_tails,candidates,len(kept))
+         if any(math.exp(a-zk)==0 for a,_ in kept):raise NumericInconclusive('Gaussian hypothesis weight underflow')
+         self.hypotheses=[GaussianHypothesis(math.exp(a-zk),tr) for a,tr in kept];self.ppp=newppp;self.epoch=t;self.log_evidence+=inc
+         self.ledger.append({'epoch':t,'log_predictive_density':inc,'ranked_candidates_generated':len(candidates),'retained':len(kept),'discarded_mass_this_update':discard,'association_work':meter.used,'normalizer':'EXACT_SUBSET_DYNAMIC_PROGRAMME'})
+         return inc
+     def summary(self,cardinality_tail=1e-10):
+-        lam=math.fsum(c.weight for c in self.ppp);pn=int(poisson.ppf(1-cardinality_tail,max(lam,1e-300))) if lam else 0
++        lam=math.fsum(c.weight for c in self.ppp)
++        prefix,tail=poisson_prefix(lam,cardinality_tail,self.budget.max_reference_terms)
++        pn=len(prefix)-1
+         maxn=max(len(h.tracks) for h in self.hypotheses);card=np.zeros(pn+maxn+1);tracks={};expected=lam
+         for hyp in self.hypotheses:
+             poly=np.array([1.])
+@@ -142,10 +145,13 @@
+                 rec['existence_probability']+=hyp.weight*tr.existence;rec['alive_probability']+=hyp.weight*alive
+                 det='|'.join(tr.detections);rec['association_histories'][det]=rec['association_histories'].get(det,0.)+hyp.weight*tr.existence
+                 for c in tr.components:rec['trajectory_components'].append({'birth':c.birth,'start':c.start,'end':c.end,'alive':c.alive,'probability_mass':hyp.weight*tr.existence*c.weight,'mean':c.mean.tolist(),'covariance':c.covariance.tolist()})
+-            conv=np.convolve(poly,poisson.pmf(np.arange(pn+1),lam) if lam else [1.]);card[:len(conv)]+=hyp.weight*conv
++            conv=np.convolve(poly,prefix);card[:len(conv)]+=hyp.weight*conv
+         return {'kind':'continuous_gaussian','epoch':self.epoch,'log_evidence':self.log_evidence,'live_ppp_intensity':lam,'expected_live_count':expected,
+-          'cardinality_pmf':card.tolist(),'cardinality_unrepresented_tail':max(0.,1-float(card.sum())),
++          'cardinality_pmf':card.tolist(),'cardinality_unrepresented_tail':tail,
+           'undetected_live_components':[{'intensity':c.weight,'mean':c.mean[-self.model.X:].tolist(),'covariance':c.covariance[-self.model.X:,-self.model.X:].tolist()} for c in self.ppp],
++          'represented_hypotheses_untruncated':all(
++              row.get('discarded_mass_this_update',row.get('hypothesis_local_discarded_mass',0.))==0
++              for row in self.ledger),
+           'tracks':list(tracks.values()),'global_hypotheses':len(self.hypotheses),'history_lag':self.budget.history_lag,'approximation_ledger':copy.deepcopy(self.ledger)}
+     def state_dict(self):
+         def cp(c):return {'birth':c.birth,'start':c.start,'end':c.end,'alive':c.alive,'weight':c.weight,'mean':c.mean.tolist(),'covariance':c.covariance.tolist()}
+--- a/ffbbp/gaussian_multisensor_pmbm.py
++++ b/ffbbp/gaussian_multisensor_pmbm.py
+@@ -11,7 +11,7 @@
+ import numpy as np
+ from scipy.special import logsumexp
+ from .common import Budget, WorkMeter, Refusal, BudgetExceeded, ZeroLikelihood, NumericInconclusive
+-from .assignment import ranked_assignments, existence_pair, positive_product, checked_clutter
++from .assignment import ranked_assignments, ranked_discarded_mass, existence_pair, positive_product, checked_clutter
+ from .gaussian_pmbm import (GaussianPMBM, GaussianBernoulli, GaussianHypothesis,
+                              Component, predict_component, normalize_components)
+ from .gaussian_multisensor_reference import validate_epochs
+@@ -154,7 +154,7 @@
+             cl=model.clutter_density(np.asarray(y)-sensor['bias'],sensor['clutter'],sensor['extra'])
+             total,r,absent=existence_pair(e,checked_clutter(sensor['clutter'],cl))
+             newcomer.append((total,GaussianBernoulli(f'{op.event_id}:{j}',r,components,(f'{op.event_id}:{j}',),absent)))
+-        candidate=[];totals=[]
++        candidate=[];totals=[];local_tails=[]
+         for hyp in self.hypotheses:
+             options=[]
+             for tr in hyp.tracks:
+@@ -178,7 +178,8 @@
+                     if mass>0:
+                         opts.append((j,mass,GaussianBernoulli(tr.label,1.,detections,tr.detections+(f'{op.event_id}:{j}',),0.)))
+                 options.append(opts)
+-            lp,ranked=ranked_assignments(options,[q for q,_ in newcomer],self.budget.max_hypotheses,meter)
++            lp,ranked,remainder=ranked_assignments(options,[q for q,_ in newcomer],self.budget.max_hypotheses,meter,with_remainder=True)
++            local_tails.append(math.log(hyp.weight)+remainder)
+             totals.append(math.log(hyp.weight)+lp)
+             for v,choices,unused in ranked:
+                 final=[options[i][choice][2] for i,choice in enumerate(choices) if options[i][choice][2].existence>0]
+@@ -192,12 +193,13 @@
+         kept=candidate if self.budget.max_hypotheses is None else candidate[:self.budget.max_hypotheses]
+         zk=float(logsumexp([v for v,_ in kept]))
+         if any(math.exp(v-zk)==0 for v,_ in kept):raise NumericInconclusive('Gaussian multisensor hypothesis weight underflow')
++        discard=ranked_discarded_mass(z,local_tails,candidate,len(kept))
+         self.hypotheses=[GaussianHypothesis(math.exp(v-zk),tr) for v,tr in kept]
+         self.ppp=after_ppp
+         self.log_evidence+=inc
+         self.ledger.append({'epoch':op.epoch,'stage':'POINT_SENSOR_UPDATE_NO_PREDICTION','sensor_id':op.sensor_id,
+                             'event_id':op.event_id,'source_sha256':op.source_sha256, 'raw_origin_sha256':op.source_sha256 if op.raw_origin_sha256 is None else op.raw_origin_sha256, 'event_digest':op.digest,'mark_count':len(op.marks),
+-                            'log_increment':inc,'hypothesis_local_discarded_mass':max(0.,-math.expm1(zk-z)),
++                            'log_increment':inc,'hypothesis_local_discarded_mass':discard,
+                             'association_work':meter.used,
+                             'conditional_sensor_independence':True})
+
+--- a/ffbbp/field.py
++++ b/ffbbp/field.py
+@@ -28,6 +28,13 @@
+         return GaussianPMBM.from_state(model,state,budget)
+     return PMBM.from_state(model,state,budget)
+
++def _mixture_tail(weights,summaries):
++    # All Bernoulli factors are fully convolved. Only the PPP prefixes are
++    # truncated, and different field paths may have different cutoffs.
++    return math.fsum(float(w)*s['cardinality_unrepresented_tail']
++                     for w,s in zip(weights,summaries))
++
++
+ def gaussian_tracking_summary(weights,summaries):
+     length=max(len(s['cardinality_pmf']) for s in summaries);card=np.zeros(length);tracks={};undetected=[];expected=0.
+     for wt,s in zip(weights,summaries):
+@@ -40,7 +47,7 @@
+             for key,value in tr['association_histories'].items():r['association_histories'][key]=r['association_histories'].get(key,0.)+wt*value
+             for c in tr['trajectory_components']:
+                 d=copy.deepcopy(c);d['probability_mass']*=float(wt);r['trajectory_components'].append(d)
+-    return {'kind':'continuous_gaussian','expected_live_count':expected,'cardinality_pmf':card,'cardinality_tail':max(0.,1-float(card.sum())),
++    return {'kind':'continuous_gaussian','expected_live_count':expected,'cardinality_pmf':card,'cardinality_tail':_mixture_tail(weights,summaries),
+       'undetected_live_components':undetected,'tracks':sorted(tracks.values(),key=lambda r:r['label']),'history_lag':summaries[0]['history_lag']}
+
+ @dataclass(frozen=True)
+@@ -159,6 +166,9 @@
+             self.rng.bit_generator.state=previous_rng
+             raise
+         ess=float(1/(w@w));self.log_evidence+=inc;self.scans.append(scan);self.particles=candidates
++        # Include every proposal used in the predictive normalizer, even
++        # when only a subset survives resampling or MH rejuvenation.
++        max_discard=max(p.filter.ledger[-1]['discarded_mass_this_update'] for p in candidates)
+         resampled=False;accepted=attempted=0
+         if self.config.engine=='rbpf' and (ess<self.config.ess_fraction*self.config.particles or len(candidates)!=self.config.particles):
+             # Zero-support particles may disappear; restore target N with inverse CDF.
+@@ -170,7 +180,7 @@
+         distinct=len({digest(p.path) for p in self.particles})
+         self.trace.append({'epoch':scan.epoch,'log_predictive_density':inc,'ess_before_resampling':ess,'population':len(self.particles),
+           'resampled':resampled,'distinct_paths':distinct,'mh_accepted':accepted,'mh_attempted':attempted,
+-          'max_local_hypothesis_discard':max(p.filter.ledger[-1]['discarded_mass_this_update'] for p in self.particles)})
++          'max_local_hypothesis_discard':max(max_discard,max(p.filter.ledger[-1]['discarded_mass_this_update'] for p in self.particles))})
+         return inc
+
+     def run(self,scans):
+@@ -204,9 +214,9 @@
+                     for t,vec in tr['smoothed_state_probability_mass'].items():
+                         r['smoothed_state_probability_mass'].setdefault(t,np.zeros(self.model.D+1));r['smoothed_state_probability_mass'][t]+=wt*np.asarray(vec)
+             tracking={'kind':'finite_state','live_state_intensity':phd,'expected_live_count':float(phd.sum()),'cardinality_pmf':card,
+-              'cardinality_tail':max(0.,1-float(card.sum())),'tracks':sorted(tracks.values(),key=lambda r:r['label']),'history_lag':self.budget.history_lag}
++              'cardinality_tail':_mixture_tail(w,summaries),'tracks':sorted(tracks.values(),key=lambda r:r['label']),'history_lag':self.budget.history_lag}
+         discarded=max((x['max_local_hypothesis_discard'] for x in self.trace),default=0.)
+-        exact=self.config.engine=='finite' and discarded<1e-14
++        exact=self.config.engine=='finite' and discarded==0
+         return plain({'schema_version':'2.0-runtime.1','model_id':self.model.id,'model_digest':self.model.digest,'input_digest':digest([s.to_dict() for s in self.scans]),
+           'status':'ENUMERATED_FINITE_BINARY64' if exact else 'APPROXIMATE_DIAGNOSTIC',
+           'observation_measure':self.model.to_dict()['observation_measure'],'log_evidence':self.log_evidence,
+--- a/ffbbp/finite_extent_pmbm.py
++++ b/ffbbp/finite_extent_pmbm.py
+@@ -11,6 +11,7 @@
+ import math
+ from typing import Any
+ from .common import Budget, BudgetExceeded, Refusal, NumericInconclusive, ZeroLikelihood, WorkMeter, digest
++from .assignment import enumerated_discarded_mass
+ from .pmbm import Bernoulli, Hypothesis, _add
+ from .finite_extent_reference import FiniteExtentModel, _admit
+ from .gaussian_multisensor_reference import GaussianPhysicalEpoch
+@@ -143,7 +144,7 @@
+             if hyp.weight>0:old_assign(options,0,full,hyp.weight,())
+         if not candidate:raise ZeroLikelihood('no legal finite extent target/clutter partition')
+         total=math.fsum(w for w,_ in candidate)
+-        if total<=0 or not math.isfinite(total):raise NumericInconclusive('finite-extent partition evidence underflow')
++        if any(w<=0 for w,_ in candidate) or total<=0 or not math.isfinite(total):raise NumericInconclusive('finite-extent partition evidence underflow')
+         local_clutter=math.fsum(parts['records'][k]['sensor']['clutter_rate'] for k in parts['by_epoch'][t])
+         inc= -local_clutter-mass_positive+math.log(total)
+         if not math.isfinite(inc):raise NumericInconclusive('finite-extent evidence nonfinite')
+@@ -158,7 +159,7 @@
+         led={'epoch':t,'profile':'FINITE_STATE_EXTENT_POISSON_GAUSSIAN',
+              'active_opportunity_ids':active,'observed_marks':count,
+              'candidate_count':len(candidate),'hypotheses_retained':len(post_h),
+-             'discarded_mass_this_update':max(0.,1.-kept_total/total),
++             'discarded_mass_this_update':enumerated_discarded_mass(total,candidate,len(keep)),
+              'undetected_positive_intensity':mass_positive,'local_clutter_rate':local_clutter,
+              'log_predictive_density':inc,'association_work':meter.used,
+              'claim':'SOFT_ONLY'}
+@@ -208,7 +209,7 @@
+         if not math.isclose(math.fsum(h.weight for h in self.hypotheses),1,abs_tol=1e-12,rel_tol=0):
+             raise NumericInconclusive('hypothesis probabilities do not normalize')
+         return {'family':'FINITE_EXTENT_POISSON_CLUSTER_PMBM','model_digest':self.model.digest,
+-                'status':'EXACT_REPRESENTED_FINITE_BINARY64' if all(x['discarded_mass_this_update']<1e-14 for x in self.ledger) else 'HYPOTHESIS_TRUNCATED_DIAGNOSTIC',
++                'status':'EXACT_REPRESENTED_FINITE_BINARY64' if all(x['candidate_count']==x['hypotheses_retained'] for x in self.ledger) else 'HYPOTHESIS_TRUNCATED_DIAGNOSTIC',
+                 'epoch':self.epoch,'log_evidence':self.log_evidence,
+                 'joint_site_extent_state_intensity':live,
+                 'ppp_live_mass':ppp_mass,
+--- a/ffbbp/gaussian_multireturn_pmbm.py
++++ b/ffbbp/gaussian_multireturn_pmbm.py
+@@ -22,6 +22,7 @@
+ from scipy.special import logsumexp
+
+ from .common import Budget, BudgetExceeded, NumericInconclusive, Refusal, WorkMeter, ZeroLikelihood, digest
++from .assignment import enumerated_discarded_mass
+ from .gaussian_pmbm import (
+     Component, GaussianBernoulli, GaussianHypothesis, GaussianPMBM,
+     normalize_components, predict_component,
+@@ -232,7 +233,7 @@
+         if not all_candidates:
+             raise ZeroLikelihood('no positive multi-return association under model')
+         weights=[w for w,_ in all_candidates]
+-        if any(w<0 or not math.isfinite(w) for w in weights):
++        if any(w<=0 or not math.isfinite(w) for w in weights):
+             raise NumericInconclusive('invalid multi-return candidate mass')
+         z=math.fsum(weights)
+         if z<=0:
+@@ -264,9 +265,10 @@
+             'log_predictive_density':inc,
+             'hypothesis_candidates':len(candidates),
+             'hypotheses_retained':len(keep),
+-            'discarded_mass_this_update':max(0.,1.-kept_mass/z),
++            'discarded_mass_this_update':enumerated_discarded_mass(z,candidates,len(keep)),
+             'association_work':meter.used,
+-            'numerical_semantics':'BINARY64_EXACT_REPRESENTED_ASSOCIATIONS',
++            'numerical_semantics':('BINARY64_EXACT_REPRESENTED_ASSOCIATIONS' if len(keep)==len(candidates)
++                                   else 'BINARY64_HYPOTHESIS_TRUNCATED_DIAGNOSTIC'),
+             'scientific_claim':'SOFT_ONLY',
+         }
+         return post_ppp, normalized, inc, ledger
+@@ -342,8 +344,7 @@
+                     'return_profile_digest':self.returns.digest,
+                     'source_epochs_digest':digest([e.to_dict() for e in self._epochs]),
+                     'numerical_scope':'BOUNDED_CONDITIONAL_GAUSSIAN_PPP_MBM_BINARY64',
+-                    'represented_hypotheses_untruncated':self.budget.max_hypotheses is None or
+-                                             all(v['discarded_mass_this_update']==0 for v in self.ledger),
++                    'represented_hypotheses_untruncated':all(v['hypothesis_candidates']==v['hypotheses_retained'] for v in self.ledger),
+                     'scientific_claim':'SOFT_ONLY'})
+         return out
+
+@@ -419,6 +420,9 @@
+     return {'status':'BOUNDED_FINITE_NUISANCE_MIXTURE_OF_CONDITIONAL_POISSON_CLUSTER_PMBM',
+             'log_evidence':z,'nuisance_state_posterior':posterior.tolist(),
+             'represented_nuisance_paths':len(raw),
++            'represented_hypotheses_untruncated':all(
++                row['hypothesis_candidates']==row['hypotheses_retained']
++                for _,_,state in raw for row in state.ledger),
+             'path_evidence':[{'path':list(path),'posterior_weight':float(w),
+                               'conditional_log_evidence':state.log_evidence,
+                               'conditional_posterior_state_digest':digest(state.state_dict()),

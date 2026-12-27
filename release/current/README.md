@@ -1,8 +1,8 @@
-# DEV62-rc.2 research candidate
+# DEV62-rc.3 research candidate
 
 [User manual](../../USER_MANUAL.md) · [Revised article](../../paper/current/FFBBP.pdf) · [Reproduce the figures](../../paper/current/README.md) · [Edition record](edition.json) · [Changes](../../CHANGELOG.md)
 
-This candidate pairs the revised preprint with `ffbbp-runtime 2.0.0.post2.dev61+build20261215.1`. The package uses the corrections merged in [PR 68](https://github.com/HMarcusWH/FFBBP/pull/68). The article and manual use the default root installation. Retain the full local version suffix when recording a result. The [first candidate](../README.md#original-candidate) reproduces the earlier preprint using different package bytes.
+This candidate pairs the revised preprint with `ffbbp-runtime 2.0.0.post2.dev61+build20261215.2`. The [Encabulator audit](../../verification/encabulator/README.md) extends the corrections in [PR 68](https://github.com/HMarcusWH/FFBBP/pull/68). The paper’s archived census and paired studies retain their [original source](../../verification/maintenance/dev62-rc2.json) at [the preceding revision](https://github.com/HMarcusWH/FFBBP/tree/c36c5878ac6a324687e8a23354fea3ba6687d775). The manual uses the current installation. Retain the full local version suffix when recording a result. The [first candidate](../README.md#original-candidate) reproduces the earlier preprint using different package bytes.
 
 ## What changed for users
 
@@ -24,7 +24,7 @@ dest=$(mktemp -d)
 python -I -B release/current/build.py --out "$dest"
 (
   cd "$dest"
-  unzip -q FFBBP_DEV62_rc2_Research_Candidate.zip
+  unzip -q FFBBP_DEV62_rc3_Research_Candidate.zip
   sha256sum -c SHA256SUMS
 )
 ```

@@ -1,0 +1,320 @@
+{
+  "audit": {
+    "colliding_groups": 10,
+    "examples": [
+      {
+        "decisions": 2,
+        "key": [
+          "cluster",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "cluster-limited"
+          ],
+          "e01648afbcec": [
+            "cluster-full"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "compound",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "compound-tiny"
+          ],
+          "e01648afbcec": [
+            "compound-zero"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "extent",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "extent-limited"
+          ],
+          "e01648afbcec": [
+            "extent-full"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "finite",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "finite-limited"
+          ],
+          "e01648afbcec": [
+            "finite-full"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "finite-count",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "finite-count-tiny"
+          ],
+          "e01648afbcec": [
+            "finite-count-zero"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "finite-mixture",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "finite-mixture-tiny"
+          ],
+          "e01648afbcec": [
+            "finite-mixture-zero"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "gaussian",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "gaussian-limited"
+          ],
+          "e01648afbcec": [
+            "gaussian-full"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "gaussian-count",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "gaussian-count-tiny"
+          ],
+          "e01648afbcec": [
+            "gaussian-count-zero"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "gaussian-mixture",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "gaussian-mixture-tiny"
+          ],
+          "e01648afbcec": [
+            "gaussian-mixture-zero"
+          ]
+        },
+        "size": 2
+      },
+      {
+        "decisions": 2,
+        "key": [
+          "multisensor",
+          false
+        ],
+        "sample": {
+          "4d19d2eeaf61": [
+            "multisensor-limited"
+          ],
+          "e01648afbcec": [
+            "multisensor-full"
+          ]
+        },
+        "size": 2
+      }
+    ],
+    "group_size": {
+      "max": 2,
+      "median_low": 2
+    },
+    "groups": 10,
+    "meaning": "A surviving key is sufficient on this frozen population only.",
+    "population": 20,
+    "records_in_colliding_groups": 20,
+    "status": "FALSIFIED_SUFFICIENCY",
+    "universal_authority": false
+  },
+  "re3": "aeeec0fb397c9024d988d3e2b786302a06c00d27",
+  "records": [
+    {
+      "agrees": true,
+      "case": "finite",
+      "expected_positive": false,
+      "id": "finite-full",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "finite",
+      "expected_positive": true,
+      "id": "finite-limited",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "gaussian",
+      "expected_positive": false,
+      "id": "gaussian-full",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "gaussian",
+      "expected_positive": true,
+      "id": "gaussian-limited",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "multisensor",
+      "expected_positive": false,
+      "id": "multisensor-full",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "multisensor",
+      "expected_positive": true,
+      "id": "multisensor-limited",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "extent",
+      "expected_positive": false,
+      "id": "extent-full",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "extent",
+      "expected_positive": true,
+      "id": "extent-limited",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "cluster",
+      "expected_positive": false,
+      "id": "cluster-full",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "cluster",
+      "expected_positive": true,
+      "id": "cluster-limited",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "compound",
+      "expected_positive": false,
+      "id": "compound-zero",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "finite-count",
+      "expected_positive": false,
+      "id": "finite-count-zero",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "finite-mixture",
+      "expected_positive": false,
+      "id": "finite-mixture-zero",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "gaussian-count",
+      "expected_positive": false,
+      "id": "gaussian-count-zero",
+      "reported_positive": false
+    },
+    {
+      "agrees": true,
+      "case": "gaussian-mixture",
+      "expected_positive": false,
+      "id": "gaussian-mixture-zero",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "compound",
+      "expected_positive": true,
+      "id": "compound-tiny",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "finite-count",
+      "expected_positive": true,
+      "id": "finite-count-tiny",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "finite-mixture",
+      "expected_positive": true,
+      "id": "finite-mixture-tiny",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "gaussian-count",
+      "expected_positive": true,
+      "id": "gaussian-count-tiny",
+      "reported_positive": false
+    },
+    {
+      "agrees": false,
+      "case": "gaussian-mixture",
+      "expected_positive": true,
+      "id": "gaussian-mixture-tiny",
+      "reported_positive": false
+    }
+  ]
+}

@@ -16,12 +16,12 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "verification/dev61"))
 import edition
 
-VERSION = edition.VERSION + ".1"
+VERSION = edition.VERSION + ".2"
 LOCK = HERE / "source.json"
 
 
-def patches():
-    files = sorted((HERE / "patches").glob("*.patch"))
+def patches(layer):
+    files = sorted(layer.glob("*.patch"))
     if not files or any(f.is_symlink() or not f.is_file() for f in files):
         raise ValueError("Missing or redirected maintenance patches")
     return files
@@ -31,12 +31,18 @@ def prepare(stage):
     """Apply textual corrections to a new disposable tree, retaining its original file set."""
     base = edition.materialize(stage)
     before = edition.inventory(stage)
-    files = patches()
-    changes = {p.name: p.read_bytes() for p in files}
+    root = HERE / "patches"
+    changes = {}
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     # The patch set is bound to the exact input and output digests, including unchanged files.
-    subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "-"],
-                   input=b"".join(changes.values()), cwd=stage, env=env, check=True)
+    # Each correction uses the previous layer as its input, including files
+    # touched in both rounds. Digest the very bytes supplied to Git.
+    for layer in (root, root / "encabulator"):
+        for path in patches(layer):
+            raw = path.read_bytes()
+            changes[path.relative_to(root).as_posix()] = raw
+            subprocess.run(["git", "apply", "--no-index", "--whitespace=nowarn", "-"],
+                           input=raw, cwd=stage, env=env, check=True)
     for name in edition.parent.VERSION_FILES:
         path = stage / name
         raw = path.read_bytes()

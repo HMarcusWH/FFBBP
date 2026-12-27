@@ -1,0 +1,89 @@
+--- a/ffbbp/kalman.py
++++ b/ffbbp/kalman.py
+@@ -1,10 +1,52 @@
+ """Independent linear-Gaussian field reference with full RTS smoothing."""
++from fractions import Fraction
+ import math
+ import numpy as np
+ from .common import Refusal, NumericInconclusive
+ from .observations import checked_psd
+
+
++def _conditional_mean(mean, covariance, matrix, noise, target, gain, residual):
++    """Avoid losing a small posterior in two nearly cancelling updates."""
++    result = mean + gain @ residual
++    scale = abs(mean) + abs(gain) @ (abs(target) + abs(matrix) @ abs(mean))
++    if not np.any((scale > 0) & (abs(result) <= math.sqrt(np.finfo(float).eps) * scale)):
++        return result
++
++    # Repeating the final addition at higher precision cannot recover bits
++    # already lost from the innovation covariance, gain or residual. Rebuild
++    # this conditional from the incoming binary64 moments.
++    try:
++        rational = np.vectorize(Fraction, otypes=[object])
++        m, p, h, r, z = map(rational, (mean, covariance, matrix, noise, target))
++        cross = h @ p
++        a, b = cross @ h.T + r, z - h @ m
++        # The innovation (or prediction) must be positive definite.
++        for i in range(len(b)):
++            if a[i, i] <= 0:
++                raise NumericInconclusive('nonpositive Kalman pivot')
++            factors = a[i+1:, i] / a[i, i]
++            a[i+1:, i:] -= factors[:, None] * a[i, i:]
++            b[i+1:] -= factors * b[i]
++        for i in reversed(range(len(b))):
++            b[i] = (b[i] - a[i, i+1:] @ b[i+1:]) / a[i, i]
++        exact = m + cross.T @ b
++        result = np.asarray(exact, float)
++    except (OverflowError, ZeroDivisionError, ValueError) as error:
++        raise NumericInconclusive('unresolved Kalman conditional') from error
++    if np.any((exact != 0) & (result == 0)):
++        raise NumericInconclusive('Kalman conditional underflow')
++    return result
++
++
++def _symmetric(a):
++    # Average the two paths only where they differ. Equal entries, including
++    # subnormals and values near the overflow limit, already agree.
++    different = a != a.T
++    a[different] = .5 * a[different] + .5 * a.T[different]
++    return a
++
++
+ def filter_smooth(y,A,Q,H,R,mean0,cov0):
+     y=np.asarray(y,float);A=np.asarray(A,float);Q=np.asarray(Q,float);H=np.asarray(H,float);R=np.asarray(R,float)
+     mu=np.asarray(mean0,float)
+@@ -20,7 +62,7 @@
+         raise Refusal('nonfinite parameter or observation, use NaN for missing observations')
+     T=len(y);filtered=[];covs=[];preds=[];predcovs=[];ll=0.
+     for t in range(T):
+-        if t:mu=A@mu;P=A@P@A.T+Q
++        if t:mu=A@mu;P=_symmetric(A@P@A.T+Q)
+         preds.append(mu.copy());predcovs.append(P.copy())
+         mask=np.isfinite(y[t])
+         if np.any(mask):
+@@ -31,7 +73,9 @@
+                 K=np.linalg.solve(S,h@P).T
+             except np.linalg.LinAlgError as error:
+                 raise NumericInconclusive('singular innovation covariance') from error
+-            mu=mu+K@v;I=np.eye(len(mu));P=(I-K@h)@P@(I-K@h).T+K@r@K.T;P=(P+P.T)/2
++            mu = _conditional_mean(mu, P, h, r, y[t,mask], K, v)
++            B = np.eye(len(mu)) - K @ h
++            P = _symmetric(B @ P @ B.T + K @ r @ K.T)
+             ll+=-.5*(len(v)*math.log(2*math.pi)+2*np.log(np.diag(L)).sum()+v@Sinvv)
+         filtered.append(mu.copy());covs.append(P.copy())
+     sm=np.asarray(filtered);sc=np.asarray(covs)
+@@ -40,7 +84,12 @@
+             J=np.linalg.solve(predcovs[t+1],A@covs[t]).T
+         except np.linalg.LinAlgError as error:
+             raise NumericInconclusive('singular RTS prediction covariance') from error
+-        sm[t]=filtered[t]+J@(sm[t+1]-preds[t+1]);sc[t]=covs[t]+J@(sc[t+1]-predcovs[t+1])@J.T
++        sm[t] = _conditional_mean(filtered[t], covs[t], A, Q, sm[t+1], J,
++                                  sm[t+1] - preds[t+1])
++        # Total covariance. The conditional covariance in Joseph form avoids
++        # subtracting a nearly equal predicted variance in the RTS recursion.
++        B = np.eye(len(mu)) - J @ A
++        sc[t] = _symmetric(B @ covs[t] @ B.T + J @ Q @ J.T + J @ sc[t+1] @ J.T)
+     if not math.isfinite(ll) or not np.isfinite(sm).all() or not np.isfinite(sc).all():
+         raise NumericInconclusive('nonfinite Kalman result')
+     return {'mean':sm,'covariance':sc,'filtered_mean':np.asarray(filtered),'log_evidence':float(ll)}

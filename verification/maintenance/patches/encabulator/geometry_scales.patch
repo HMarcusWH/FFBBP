@@ -1,0 +1,32 @@
+--- a/ffbbp/geometry.py
++++ b/ffbbp/geometry.py
+@@ -30,7 +30,11 @@
+         if covariance is not None:
+             C=checked_psd(covariance,'signature covariance')
+             if C.shape!=(len(x),len(x)):raise Refusal('signature covariance')
+-            J=P@np.diag((1-np.tanh(u/self.clip)**2)/(scale*ell))
++            # sech^2 is positive even when binary64 tanh has rounded to 1.
++            with np.errstate(over='ignore', under='ignore'):
++                decay = np.exp(-np.abs(u / self.clip))
++                sech = 2 * decay / (1 + decay * decay)
++                J = P @ np.diag((sech / scale) * (sech / ell))
+             with np.errstate(over='ignore',invalid='ignore'):
+                 cov=J@C@J.T
+             if not np.all(np.isfinite(cov)):raise Refusal('signature covariance overflow')
+@@ -112,7 +116,15 @@
+     if not (np.all(np.isfinite(X)) and np.all(np.isfinite(U))
+             and math.isfinite(lengthscale) and math.isfinite(variance)):
+         raise Refusal('nonfinite spatial GP basis')
+-    Phi=np.exp(-np.sum((X[:,None]-U[None,:])**2,axis=2)/(2*lengthscale**2));K=len(U)
++    # Compute dimensionless differences before squaring. For opposite signs
++    # the subtraction itself can overflow, even if the scaled result is small.
++    with np.errstate(over='ignore', under='ignore'):
++        delta = X[:, None] - U[None, :]
++        i, j, k = np.nonzero(np.isinf(delta))
++        delta /= lengthscale
++        delta[i, j, k] = X[i, k] / lengthscale - U[j, k] / lengthscale
++        Phi = np.exp(-.5 * np.sum(delta**2, axis=2))
++    K = len(U)
+     H=np.repeat(Phi[:,None,:],base.M,axis=1)
+     s=base.to_dict();s['id']=base.id+'_spatial_gp';s['field_response']=H.tolist()
+     s['birth_response']=(.1*Phi).tolist();s['survival_response']=(.1*Phi).tolist();s['detection_response']=(.1*Phi).tolist();s['motion_response']=np.zeros((base.D,base.D,K)).tolist()

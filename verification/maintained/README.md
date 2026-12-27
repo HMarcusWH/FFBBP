@@ -28,6 +28,8 @@ The public ledger abbreviates parameter values. Search by the SHA-256 of the ful
 
 ### Corrected baseline
 
+The [archived source manifest](../maintenance/dev62-rc2.json) identifies the edition used for the published census. The [current source](../maintenance/source.json) has a separate digest. The runner checks both identities and requires new executions for the current source. For S7-D, stricter checks on epochs and masks change the seed of the protocol generator. The runner checks the new observations against a separate digest and scores the original observations with their original truth labels.
+
 The [primary outcome ranges](baseline.json) come from a fresh unadapted sweep before fixture repairs. They use inclusive zero-based row numbers in the pinned DEV54 ledger, excluding the header. All unlisted rows passed. The runner checks the source, historical ledger and disposition totals against the published census. The unobserved group consists of the 26 U01 cases blocked by collection. The 109 inherited observations used the original R6 fixtures with the corrected source. The 40 custody cases used the unmodified public overlay.
 
 | Unadapted primary outcome | Historical count | Required in CI | External |

@@ -59,6 +59,7 @@ An active camera that sees nothing provides evidence. A switched-off camera cont
 | Understand the inference algorithms | [Architecture](docs/architecture.md) · [Mathematical specification](docs/specification/README.md) |
 | Reproduce a paper result | [Paper and citation](paper/README.md) · [Current calculations](paper/current/README.md) · [Reproduction guide](docs/REPRODUCE.md) |
 | Check a claim or a proof | [Claim register](verification/dev62/CLAIMS.md) · [Proof map](docs/specification/proof-map.md) · [Open requirements](verification/dev62/REQUIREMENTS.md) |
+| Reproduce the numerical audit | [Encabulator checks](verification/encabulator/README.md) · [Maintained test profiles](verification/maintained/README.md) |
 | Find earlier work | [Research history](docs/history/README.md) · [Changelog](CHANGELOG.md) |
 
 ## Scope and citation

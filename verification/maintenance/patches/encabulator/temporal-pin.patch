@@ -1,0 +1,22 @@
+--- a/ffbbp/e7_s8_g_source_envelope.py
++++ b/ffbbp/e7_s8_g_source_envelope.py
+@@ -28,7 +28,7 @@
+ PINNED_SOURCE_SHA256={
+     'e7_mechanism_reference.py':'a715e09580cfd9b4a4ca670dbb01de0ba8bc00ae89d813d89c79c27e4bc05d66',
+     'e7_s5_reference_integrity.py':'d8f832418cff614f0eaac851934e5a3e8db060666f53f525086a144f7d5107f4',
+-    'e7_s7_d_temporal.py':'56854659b5366b3a6523da247f4620a7dc44f9f26cd259779ca0def719a9dc87',
++    'e7_s7_d_temporal.py':'7d3447ab724bed28b5c53b952b4c0ddca05e0fd7641e1d3495493e5ce13f6f88',
+     'e7_s8_e_joint_observation.py':'10aed8bf7cdeed4d036256bf502bda205b76b4bd04a9cd4fb428d091484bf25f',
+     'e7_s8_f_parameter_envelope.py':'ee8dbcc99f7a9dca814842725a36dd91a9ee49ea2d29202e9d2adeec194f4f64',
+ }
+--- a/ffbbp/e7_s8_h_temporal_envelope.py
++++ b/ffbbp/e7_s8_h_temporal_envelope.py
+@@ -28,7 +28,7 @@
+ )
+
+ SCHEMA='FFBBP_E7_S8_H_SOURCE_REAL_TEMPORAL_NUISANCE_ENVELOPE_V1'
+-SOURCE_G_SHA256='e733047cc59ae522f325a6efc2e55e05820dd2345e113a5a426be9814a0285cf'
++SOURCE_G_SHA256='1b4db0abb645a30b6c224e387d4d62a2ba154407f7995683422954f561150937'
+ CAP_EPOCHS=4
+ CAP_LEAVES=32
+ FIELD=('physical_field','field_plus_interaction')

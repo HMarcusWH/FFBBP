@@ -10,7 +10,8 @@ import owners
 from owners import HERE, ROOT, require, sweep
 import study
 
-SOURCE = "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338"
+BASELINE_SOURCE = "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338"
+SOURCE = "5d6a32ca9040ad8cd91ffaeff7e5772481a3a8be6738fdc7d57d3248b4d51066"
 LEDGER = ROOT / "verification/evidence/DEV54_SWEEP_IDENTITIES.csv"
 EXTENT = "test_extent.py"
 NATIVE = {"tests/test_u06_gp_graph_contract.py", "tests/test_dev54_native_backends.py"}
@@ -36,7 +37,7 @@ def baseline(raw):
     require(sweep.sha(data) == "ec2ea26a44ff6dec069e577504217781357a739a9a2ef4207b227495fb13a1cb",
             "baseline projection drift")
     census = json.loads((ROOT / "paper/current/census.json").read_bytes())
-    require(census["source"] == SOURCE and census["ledger"] == sweep.sha(LEDGER.read_bytes()),
+    require(census["source"] == BASELINE_SOURCE and census["ledger"] == sweep.sha(LEDGER.read_bytes()),
             "wrong comparison edition")
     outcomes = ["passed"] * len(raw)
     for verdict, ranges in json.loads(data).items():
@@ -52,6 +53,8 @@ def baseline(raw):
 
 
 def manifest():
+    require(json.loads(owners.maintenance.LOCK.read_bytes())["source_sha256"] == SOURCE,
+            "unreviewed maintenance edition")
     require(sweep.sha(LEDGER.read_bytes()) == "016a17a390f8e492ac3dfc02740ab8a2124d020eb076a4823f43d14471995f18",
             "historical ledger drift")
     with LEDGER.open(newline="") as stream:

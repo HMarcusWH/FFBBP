@@ -93,10 +93,10 @@ INPUTS = {
 def runtime_pins():
     """Exact post-bind digests of the only four runtime files touched by D24."""
     return {
-        "ffbbp/d24bi_positive_path_audit.py": "016b7b63e789d69aef9a903c682159f9006cf46e4c34c9fb184cfc9264fc5f2f",
-        "ffbbp/d24bj_survivor_origin_audit.py": "7146fdd583e773d062d9334652102e7873b9399a7993c3703cb8607187c8b286",
-        "ffbbp/d24bm_executable_rounding_audit.py": "7d8b3eff1d7c119dd86b85af2731d7a1f7543f3d977225db4bae463d082388b0",
-        "ffbbp/d24bt_phase14_octant.py": "f62bb277540cefaa80d45390946fc71b6c9813e18c08c983b7b05bab143a83e2",
+        "ffbbp/d24bi_positive_path_audit.py": "9852baeec3e66223ac9413264f7b7fdffebb96a63bd7c0bdebea92e87ccac565",
+        "ffbbp/d24bj_survivor_origin_audit.py": "30d62f0e9584903b98a82974130ac3f12323bcf2a8aa3a3312d604e56b815797",
+        "ffbbp/d24bm_executable_rounding_audit.py": "3de4de3036c7667bc058df2646fd90f47b6884a5e7efd1193e5e23f9fdf67e43",
+        "ffbbp/d24bt_phase14_octant.py": "185bfe93565400ed61831eae2adfd3090520c5983affc622d4412dd7e0b4902e",
     }
 
 

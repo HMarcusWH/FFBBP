@@ -47,6 +47,6 @@ The default installation includes the [mathematical corrections](../verification
 python -I -B -c "from importlib.metadata import version; import ffbbp; print(version('ffbbp-runtime')); print(ffbbp.__file__)"
 ```
 
-Expect `2.0.0.post2.dev61+build20261215.1` and a path inside the installed environment. See the [source manifest](../verification/maintenance/source.json) and [release review](../release/README.md).
+Expect `2.0.0.post2.dev61+build20261215.2` and a path inside the installed environment. See the [source manifest](../verification/maintenance/source.json) and [release review](../release/README.md).
 
 [Research history](history/README.md) · [Changelog](../CHANGELOG.md) · [Back to the project](../README.md)

@@ -1,0 +1,225 @@
+--- a/ffbbp/common.py
++++ b/ffbbp/common.py
+@@ -61,6 +61,31 @@
+         self.used+=amount
+         if self.used>self.maximum:raise BudgetExceeded(f'work limit {self.maximum} exceeded')
+         if time.monotonic()>self.deadline:raise BudgetExceeded('wall-clock budget exceeded')
++
++def cluster_mass(*factors):
++    """Multiply a bounded cluster's nonnegative factors with a separate exponent.
++
++    An intensity, a return rate and a Gaussian density can each be finite,
++    while either pair underflows before the final factor restores the scale.
++    Only the final positive mass needs to fit the binary64 exponent range.
++    """
++    mantissa, exponent = 1., 0
++    for value in factors:
++        if not math.isfinite(value) or value < 0:
++            raise NumericInconclusive('invalid cluster mass factor')
++        if value == 0:
++            return 0.
++        fraction, power = math.frexp(value)
++        mantissa *= fraction
++        exponent += power
++    try:
++        mass = math.ldexp(mantissa, exponent)
++    except OverflowError as exc:
++        raise NumericInconclusive('positive cluster mass overflow') from exc
++    if mass == 0:
++        raise NumericInconclusive('positive cluster mass underflow')
++    return mass
++
+
+ def poisson_survival(n, rate):
+     """P(Poisson(rate) > n), evaluated on the upper tail itself."""
+--- a/ffbbp/finite_extent_reference.py
++++ b/ffbbp/finite_extent_reference.py
+@@ -152,6 +152,20 @@
+         return math.exp(-0.5*float(v@v)-math.fsum(math.log(float(a)) for a in np.diag(L))-0.5*d*math.log(2*math.pi))
+
+
++def _mark_intensity(model, rate, row, mean, covariance):
++    # All admitted Gaussian marks have full support. A binary64 zero is
++    # a legitimate structural zero only when the intensity vanishes.
++    if rate == 0:
++        return 0.
++    try:
++        value = float(rate) * model.gaussian(row, mean, covariance)
++    except OverflowError as exc:
++        raise NumericInconclusive('finite-extent mark density overflow') from exc
++    if not 0 < value < math.inf:
++        raise NumericInconclusive('positive finite-extent mark intensity outside binary64 range')
++    return value
++
++
+ def _admit(model,epochs,budget):
+     if not isinstance(model,FiniteExtentModel):raise Refusal('requires FiniteExtentModel')
+     if not isinstance(epochs,(list,tuple)) or not 1<=len(epochs)<=4:
+@@ -181,7 +195,9 @@
+             k=len(records);records.append(item);by_epoch[t].append(k)
+             for j,row in enumerate(op.marks):
+                 marks.append((k,tuple(row),f'{op.event_id}:{j}'))
+-                sensor=item['sensor'];clutter.append(sensor['clutter_rate']*model.gaussian(row,sensor['clutter_mean'],sensor['clutter_covariance']))
++                sensor=item['sensor']
++                clutter.append(_mark_intensity(model,sensor['clutter_rate'],row,
++                                               sensor['clutter_mean'],sensor['clutter_covariance']))
+         if len(ep.opportunities)>6:raise BudgetExceeded('at most six opportunities per epoch')
+     if len(marks)>6:raise BudgetExceeded('at most six observed marks')
+     # Zero active opportunities is a legitimate period of sensor unavailability.
+@@ -199,7 +215,7 @@
+         sensor=records[k]['sensor']
+         for z in range(model.L):
+             rate=sensor['rates'][z]
+-            g[i,z]=0. if rate==0. else rate*model.gaussian(row,sensor['means'][z],sensor['covariances'][z])
++            g[i,z]=_mark_intensity(model,rate,row,sensor['means'][z],sensor['covariances'][z])
+     if not np.all(np.isfinite(g)) or np.any(g<0) or not np.all(np.isfinite(q)):
+         raise NumericInconclusive('nonfinite finite-extent Gaussian factors')
+     clutter_void=math.fsum(item['sensor']['clutter_rate'] for item in records)
+--- a/ffbbp/gaussian_multireturn_pmbm.py
++++ b/ffbbp/gaussian_multireturn_pmbm.py
+@@ -21,7 +21,7 @@
+ import numpy as np
+ from scipy.special import logsumexp
+
+-from .common import Budget, BudgetExceeded, NumericInconclusive, Refusal, WorkMeter, ZeroLikelihood, digest
++from .common import cluster_mass, Budget, BudgetExceeded, NumericInconclusive, Refusal, WorkMeter, ZeroLikelihood, digest
+ from .assignment import enumerated_discarded_mass
+ from .gaussian_pmbm import (
+     Component, GaussianBernoulli, GaussianHypothesis, GaussianPMBM,
+@@ -43,22 +43,17 @@
+     for c in components:
+         if not c.alive or c.weight <= 0:
+             continue
+-        weight = c.weight * q0
++        factors = [c.weight, q0]
+         updated = c
+         for item, y in observations:
+             lam = item['return_lambda']
+             if lam <= 0:
+-                weight = 0.
+-                break
++                return 0., []
+             like, updated = conditioned_component(updated, y, model, item)
+-            weight *= lam * like
+-            if weight == 0.:
+-                break
+-        if weight > 0.:
+-            if not math.isfinite(weight):
+-                raise NumericInconclusive('nonfinite Gaussian cluster component weight')
+-            out.append(Component(updated.birth, updated.start, updated.end,
+-                                 updated.alive, weight, updated.mean, updated.covariance))
++            factors.extend((lam, like))
++        weight = cluster_mass(*factors)
++        out.append(Component(updated.birth, updated.start, updated.end,
++                             updated.alive, weight, updated.mean, updated.covariance))
+     return normalize_components(out)
+
+
+@@ -148,12 +143,12 @@
+         rate = math.fsum(v['return_lambda'] for v in items)
+         q0 = math.exp(-rate)
+         positive = -math.expm1(-rate)*math.fsum(c.weight for c in pp)
+-        post_ppp = [Component(c.birth,c.start,c.end,c.alive,c.weight*q0,c.mean,c.covariance)
+-                    for c in pp if c.weight*q0>0]
++        post_ppp = [Component(c.birth,c.start,c.end,c.alive,cluster_mass(c.weight,q0),c.mean,c.covariance)
++                    for c in pp if c.weight>0]
+         clutter = []
+         for item,y,_ in marks:
+             c=self.model.clutter_density(y-item['bias'],item['clutter'],item['extra'])
+-            if c<0 or not math.isfinite(c):
++            if c<0 or (c==0 and item['clutter']>0) or not math.isfinite(c):
+                 raise NumericInconclusive('invalid clutter mark density')
+             clutter.append(c)
+         void = -math.fsum(v['clutter'] for v in items)-positive
+@@ -177,9 +172,9 @@
+                 no_return=[]
+                 for c in tr.components:
+                     factor=q0 if c.alive else 1.
+-                    if factor*c.weight>0:
++                    if c.weight>0:
+                         no_return.append(Component(c.birth,c.start,c.end,c.alive,
+-                                                   c.weight*factor,c.mean,c.covariance))
++                                                   cluster_mass(c.weight,factor),c.mean,c.covariance))
+                 q, no_return=normalize_components(no_return)
+                 l0=1.-tr.existence+tr.existence*q
+                 pertrack=[]
+--- a/ffbbp/gaussian_multireturn_reference.py
++++ b/ffbbp/gaussian_multireturn_reference.py
+@@ -22,7 +22,7 @@
+ import numpy as np
+ from scipy.linalg import block_diag
+ from scipy.special import logsumexp
+-from .common import Budget, BudgetExceeded, Refusal, NumericInconclusive, WorkMeter, digest
++from .common import cluster_mass, Budget, BudgetExceeded, Refusal, NumericInconclusive, WorkMeter, digest
+ from .reference import assemble
+ from .gaussian_multisensor_reference import GaussianPhysicalEpoch, GaussianSensorOpportunity, prepared
+
+@@ -113,6 +113,9 @@
+     if not isinstance(profile,PoissonReturnProfile):
+         raise Refusal('explicit PoissonReturnProfile is required')
+     p,opps,by_time,marks,clutter,meter=prepared(model,epochs,fields,budget,clock_mode=clock_mode,_prefix=_prefix)
++    for (k,_), value in zip(marks,clutter):
++        if not math.isfinite(value) or (value==0 and opps[k]['clutter']>0):
++            raise NumericInconclusive('Gaussian clutter intensity outside binary64 range')
+     seen=set()
+     for item in opps:
+         op=item['op']
+@@ -178,30 +181,31 @@
+                 meter.tick()
+                 mean=p[born]['birth_means'][c].copy()
+                 cov=model.birth_covariances[c].copy()
+-                weight=float(beta)
++                factors=[float(beta)]
+                 for t in range(born,last+1):
+                     meter.tick()
+                     if t>born:
+                         A=p[t]['A']; mean=A@mean+p[t]['u']
+                         cov=A@cov@A.T+model.process_covariance
+-                        weight*=p[t]['survival']
+-                    weight*=q0[t]
++                        factors.append(p[t]['survival'])
++                        if factors[-1]==0:break
++                    factors.append(q0[t])
+                     for k,row in selected_by_time.get(t,()):
+                         item=opps[k]
+                         lam=item['return_lambda']
+                         if lam == 0.:
+-                            weight=0.; break
++                            factors.append(0.); break
+                         H=item['H']; R=item['R']; innovation=row-H@mean-item['offset']
+                         S=H@cov@H.T+R
+                         dens=model.density(innovation,np.zeros(model.M),S)
+-                        weight*=lam*dens
++                        factors.extend((lam,dens))
+                         gain=np.linalg.solve(S,H@cov).T
+                         mean=mean+gain@innovation
+                         IK=np.eye(len(mean))-gain@H
+                         cov=IK@cov@IK.T+gain@R@gain.T
+                         cov=(cov+cov.T)/2
+-                    if weight==0:break
+-                wsum+=weight*tail[last]
++                    if factors[-1]==0:break
++                wsum+=cluster_mass(*factors,tail[last])
+         weights[mask]=float(wsum)
+     return _result('FIRST_RETURN_KALMAN_A',model,epochs,profile,parts,weights,positive)
+
+@@ -236,10 +240,8 @@
+                     meter.tick()
+                     if any(opps[marks[j][0]]['t']<b or opps[marks[j][0]]['t']>end for j in idx):
+                         continue
+-                    count_weight=physical*q0
+-                    for j in idx:
+-                        count_weight*=opps[marks[j][0]]['return_lambda']
+-                    if count_weight==0:continue
++                    rates=[opps[marks[j][0]]['return_lambda'] for j in idx]
++                    if physical==0 or 0. in rates:continue
+                     Hjoint=np.zeros((len(idx)*model.M,len(mean)))
+                     ys=[];offset=[];rs=[]
+                     for v,j in enumerate(idx):
+@@ -249,5 +251,5 @@
+                         ys.extend(y);offset.extend(item['offset']);rs.append(item['R'])
+                     mu=Hjoint@mean+np.asarray(offset)
+                     S=Hjoint@covariance@Hjoint.T+block_diag(*rs)
+-                    weights[mask]+=count_weight*model.density(np.asarray(ys),mu,S)
++                    weights[mask]+=cluster_mass(physical,q0,*rates,model.density(np.asarray(ys),mu,S))
+     return _result('COMPLETE_HISTORY_DENSE_B',model,epochs,profile,parts,weights,positive)

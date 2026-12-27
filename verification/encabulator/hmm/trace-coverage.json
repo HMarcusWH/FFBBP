@@ -1,0 +1,81 @@
+{
+  "delayed_pulse": {
+    "checked_word_probability": "-1",
+    "length": 12,
+    "precision": "EXACT_FRACTION",
+    "probability_a": "0",
+    "probability_b": "1",
+    "rank_before_witness": 12,
+    "signed_gap": "-1",
+    "status": "PROVED_DISTINCT_BY_OBSERVABLE_WITNESS",
+    "word": [
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        null
+      ],
+      [
+        0
+      ]
+    ]
+  },
+  "grid": {
+    "all_horizons": 71,
+    "first_difference_1": 496,
+    "first_difference_2": 99,
+    "first_difference_3": 0,
+    "history_checks": 1404,
+    "laws": 36,
+    "pairs_including_self": 666,
+    "words_per_law": 39
+  },
+  "two_state_limit": {
+    "checked_word_probability": "-3/64",
+    "length": 3,
+    "precision": "EXACT_FRACTION",
+    "probability_a": "17/64",
+    "probability_b": "5/16",
+    "rank_before_witness": 3,
+    "signed_gap": "-3/64",
+    "status": "PROVED_DISTINCT_BY_OBSERVABLE_WITNESS",
+    "word": [
+      [
+        0
+      ],
+      [
+        null
+      ],
+      [
+        0
+      ]
+    ]
+  }
+}

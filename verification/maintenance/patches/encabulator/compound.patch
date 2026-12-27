@@ -1,0 +1,47 @@
+--- a/ffbbp/finite_extent_reference.py
++++ b/ffbbp/finite_extent_reference.py
+@@ -292,6 +292,35 @@
+     return _finish(model,parts,blocks,positive,'COMPLETE_PHYSICAL_HISTORY_B')
+
+
++def _compound_tail(birth, lambdas, intensity, cumulants):
++    """Positive first-crossing expansion of the integrated count tail.
++
++    The number N of nonempty target clusters plus clutter singletons is
++    Poisson(intensity). Given their number, sizes are iid positive jumps.
++    If S_t is the sum of t jumps, the events S_(t-1) <= n < S_t, N >= t
++    partition the tail for t = 1, ..., n+1. No CDF subtraction is needed.
++    """
++    from .common import poisson_survival
++    if intensity == 0:
++        return 0.
++    n = len(cumulants) - 1
++    jump = np.asarray(cumulants) / intensity
++    # Clutter is a singleton, so only targets contribute above size j>=1.
++    above = np.array([1.] + [
++        math.fsum(float(b)*poisson_survival(j, float(lam))
++                  for b, lam in zip(birth, lambdas) if b and lam) / intensity
++        for j in range(1, n+1)])
++    below = np.zeros(n+1)
++    below[0] = 1.
++    terms = []
++    for t in range(n+1):
++        crossing = float(below @ above[::-1])
++        terms.append(crossing * poisson_survival(t, intensity))
++        if t < n:
++            below = np.convolve(below, jump)[:n+1]
++    return min(1., math.fsum(terms))
++
++
+ def count_pgf(model, *, sensor_ids:tuple[str,...], max_count:int=12):
+     """One-epoch *integrated-mark* count PGF coefficients (independent oracle).
+
+@@ -315,7 +344,7 @@
+     for n in range(1,max_count+1):
+         coeff.append(math.fsum(j*cumulants[j]*coeff[n-j] for j in range(1,n+1))/n)
+     return {'status':'FINITE_COMPOUND_POISSON_COUNT_PGF','count_pmf':coeff,
+-            'unrepresented_tail':max(0.,1.-math.fsum(coeff)),
++            'unrepresented_tail':_compound_tail(model.birth,lambdas,-a0,cumulants),
+             'expected_count':float(model.birth@lambdas)+kappa,
+             'zero_count_probability':coeff[0], 'model_digest':model.digest,
+             'claim':'SOFT_ONLY'}

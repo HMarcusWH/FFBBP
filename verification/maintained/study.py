@@ -363,12 +363,24 @@ def paired_study(stage, study):
         for root, folder in ((ORIGINAL, old), (stage, fresh)):
             for step in ("freeze", "generate"):
                 execute(root, script, step, option, folder)
-        require(digest(old / public) == paired["archive_observations"] != paired["new_worlds"] ==
-                digest(fresh / public), f"{study} seed or observations changed")
         original, corrected = read(old / protocol), read(fresh / protocol)
         first, second = original.pop("source_hashes"), corrected.pop("source_hashes")
+        expected_changes = list(paired["changed_source_files"])
+        worlds = paired["new_worlds"]
+        if s7:
+            # S7-D includes the epoch and mask validator in the seed. Compare
+            # its new population separately. The observations used for scoring
+            # below still come from the original generation protocol.
+            path = "ffbbp/e7_s7_d_temporal.py"
+            require(second[path] == "7d3447ab724bed28b5c53b952b4c0ddca05e0fd7641e1d3495493e5ce13f6f88"
+                    and worlds == "6de9b57f2ff1130b44ace6bfe1a9d5e54c351d999b4a13512bdca8804a1890c0",
+                    "unexpected S7-D revision")
+            worlds = "25ffb93121d56ea648693e7ce56096bead0c6ab2a07f891f35f04ef244454d30"
+            expected_changes.append(path)
+        require(digest(old / public) == paired["archive_observations"] != worlds ==
+                digest(fresh / public), f"{study} seed or observations changed")
         require(original == corrected and first.keys() == second.keys() and
-                sorted(k for k in first if first[k] != second[k]) == paired["changed_source_files"],
+                sorted(k for k in first if first[k] != second[k]) == sorted(expected_changes),
                 f"{study} protocol changed beyond reviewed source hashes")
         acquired = read(old / receipt)
         key = "protocol_sha256" if s7 else "frozen_protocol_sha256"

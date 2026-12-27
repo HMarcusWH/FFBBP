@@ -1,0 +1,178 @@
+--- a/ffbbp/e7_s7_automaton.py
++++ b/ffbbp/e7_s7_automaton.py
+@@ -30,6 +30,12 @@
+ def rational_string(x):
+     x = _r(x)
+     return str(x.numerator) if x.denominator == 1 else f'{x.numerator}/{x.denominator}'
++
++
++def _binary_symbol(symbol, width):
++    return len(symbol) == width and all(
++        v is None or (type(v) is int and v in (0, 1)) for v in symbol
++    )
+
+
+ def binary_symbols(width, masks=None):
+@@ -59,16 +65,28 @@
+     emissions: tuple[tuple[F, ...], ...]  # per-state row indexed by symbols
+
+     def __post_init__(self):
++        # Freeze the validated data itself. Integer pivots otherwise use
++        # binary64 division, which can discard an exact distinguishing word.
++        try:
++            object.__setattr__(self, 'state_names', tuple(self.state_names))
++            object.__setattr__(self, 'initial', tuple(map(_r, self.initial)))
++            object.__setattr__(self, 'transition', tuple(tuple(map(_r, row)) for row in self.transition))
++            object.__setattr__(self, 'symbols', tuple(tuple(y) for y in self.symbols))
++            object.__setattr__(self, 'emissions', tuple(tuple(map(_r, row)) for row in self.emissions))
++        except TypeError as exc:
++            raise ScopeRefusal('invalid HMM table shape') from exc
+         n = len(self.state_names)
+         if not 1 <= n <= 12 or len(set(self.state_names)) != n or not self.measure:
+             raise ScopeRefusal('missing or oversized HMM state/measure identity')
+         if len(self.initial) != n or len(self.transition) != n or len(self.emissions) != n:
+             raise ScopeRefusal('HMM shape mismatch')
+-        if not self.symbols or len(self.symbols) > 81 or len(set(self.symbols)) != len(self.symbols):
++        if not self.symbols or len(self.symbols) > 81:
+             raise ScopeRefusal('alphabet invalid/oversized')
+         width = len(self.symbols[0])
+-        if not 1 <= width <= 4 or any(len(s) != width or any(v is not None and (type(v) is not int or v not in (0,1)) for v in s) for s in self.symbols):
++        if not 1 <= width <= 4 or any(not _binary_symbol(s, width) for s in self.symbols):
+             raise ScopeRefusal('only explicit binary or unavailable observations')
++        if len(set(self.symbols)) != len(self.symbols):
++            raise ScopeRefusal('alphabet invalid/oversized')
+         masks = {}
+         for j, symbol in enumerate(self.symbols):
+             mask = tuple(v is not None for v in symbol)
+@@ -77,41 +95,47 @@
+             expected = set(binary_symbols(width, (mask,)))
+             if {self.symbols[j] for j in indices} != expected:
+                 raise ScopeRefusal('incomplete binary counting-measure alphabet for availability')
+-        prior = tuple(_r(x) for x in self.initial)
+-        if min(prior) < 0 or sum(prior) != 1:
++        if min(self.initial) < 0 or sum(self.initial) != 1:
+             raise ScopeRefusal('prior must be nonnegative and normalized')
+         for row in self.transition:
+-            if len(row) != n or any(_r(x) < 0 for x in row) or sum(map(_r,row)) != 1:
++            if len(row) != n or min(row) < 0 or sum(row) != 1:
+                 raise ScopeRefusal('transition row not normalized')
+         for row in self.emissions:
+-            if len(row) != len(self.symbols) or any(not 0 <= _r(x) <= 1 for x in row):
++            if len(row) != len(self.symbols) or any(not 0 <= x <= 1 for x in row):
+                 raise ScopeRefusal('emission shape/nonprobability')
+             for indices in masks.values():
+-                if sum(_r(row[j]) for j in indices) != 1:
++                if sum(row[j] for j in indices) != 1:
+                     raise ScopeRefusal('emissions must normalize SEPARATELY for each availability mask')
+
+
+ def from_conditional_emission(name: str, measure: str, states: tuple[str, ...],
+                               initial, transition, symbols, emitter: Callable):
+     """Construct independent rational emission table; all floats fail validation."""
+-    em = tuple(tuple(_r(emitter(s, sym)) for sym in symbols) for s in states)
+-    return RationalObservationHMM(name, measure, tuple(states), tuple(map(_r, initial)),
+-        tuple(tuple(map(_r, row)) for row in transition), tuple(symbols), em)
++    states = tuple(states)
++    symbols = tuple(tuple(y) for y in symbols)
++    em = tuple(tuple(emitter(s, sym) for sym in symbols) for s in states)
++    return RationalObservationHMM(name, measure, states, initial, transition, symbols, em)
+
+
+ def probability_forward(model: RationalObservationHMM, observations):
+     """Exact non-normalized matrix product; consumes one physical epoch per symbol."""
+     state = list(model.initial)
+     lookup = {y: j for j, y in enumerate(model.symbols)}
++    seen = False
+     for t, obs in enumerate(observations):
+-        obs = tuple(obs)
+-        if obs not in lookup:
++        seen = True
++        try:
++            obs = tuple(obs)
++        except TypeError as exc:
++            raise ScopeRefusal('observation mask/value outside declared alphabet') from exc
++        # Python tuple keys equate True, 1.0 and 1. Only the integer is a mark.
++        if not _binary_symbol(obs, len(model.symbols[0])) or obs not in lookup:
+             raise ScopeRefusal('observation mask/value outside declared alphabet')
+         if t:
+             state = [sum(state[i]*model.transition[i][j] for i in range(len(state))) for j in range(len(state))]
+         j = lookup[obs]
+         state = [state[i]*model.emissions[i][j] for i in range(len(state))]
+-    if not observations:
++    if not seen:
+         raise ScopeRefusal('empty history outside current observation contract')
+     return sum(state)
+
+@@ -181,13 +205,22 @@
+             'claim_scope':'ONLY_THIS_EXPLICIT_RATIONAL_LAW_AND_DECLARED_AVAILABILITY_SYMBOLS'}
+
+
++def _fixed_support(model, mask):
++    try:
++        frozen = tuple(mask)
++    except TypeError as exc:
++        raise ScopeRefusal('invalid availability mask') from exc
++    ys = binary_symbols(len(model.symbols[0]), (frozen,))
++    if not set(ys).issubset(model.symbols):
++        raise ScopeRefusal('missing support for requested fixed mask')
++    return ys
++
++
+ def exact_one_epoch_tv(a,b, mask):
+     """EXACT total variation for a *single fixed mask* only."""
+     if a.measure != b.measure or a.symbols != b.symbols:
+         raise ScopeRefusal('TV requires matching counting measure')
+-    ys=binary_symbols(len(mask), (tuple(mask),))
+-    if not set(ys).issubset(a.symbols):
+-        raise ScopeRefusal('missing support for requested fixed mask')
++    ys = _fixed_support(a, mask)
+     return sum(abs(probability_forward(a, (y,))-probability_forward(b,(y,))) for y in ys)/2
+
+
+@@ -207,7 +240,7 @@
+     upper_survival = F(1)
+     per_epoch=[]
+     for mask in masks:
+-        ys = binary_symbols(len(a.symbols[0]), (tuple(mask),))
++        ys = _fixed_support(a, mask)
+         idx = [a.symbols.index(y) for y in ys]
+         delta = max(sum(abs(a.emissions[i][j]-b.emissions[i][j]) for j in idx)/2
+                     for i in range(len(a.state_names)))
+--- a/ffbbp/e7_s7_identifiability.py
++++ b/ffbbp/e7_s7_identifiability.py
+@@ -15,6 +15,11 @@
+     """Event difference lower-bounds total variation; NEVER upper-bounds it."""
+     if a.measure!=b.measure or a.symbols!=b.symbols:
+         return {'status':'OUT_OF_SCOPE','reason':'MEASURE_MISMATCH'}
++    # Both laws and the displayed witness must use precisely the same event.
++    try:
++        observations = tuple(tuple(symbol) for symbol in observations)
++    except TypeError as exc:
++        raise ScopeRefusal('invalid observation history') from exc
+     pa=probability_forward(a,observations)
+     pb=probability_forward(b,observations)
+     return {'status':'RIGOROUS_BOUND','direction':'LOWER',
+--- a/ffbbp/e7_s7_history_reference.py
++++ b/ffbbp/e7_s7_history_reference.py
+@@ -10,6 +10,7 @@
+
+
+ def complete_history_probability(model, observations, *, max_paths=4096):
++    observations = tuple(observations)
+     if not observations:
+         raise ValueError('nonempty history required')
+     n = len(model.initial)
+@@ -19,8 +20,11 @@
+     lookup = {symbol: j for j, symbol in enumerate(model.symbols)}
+     words = []
+     for x in observations:
+-        key = tuple(x)
+-        if key not in lookup:
++        try:
++            key = tuple(x)
++        except TypeError as exc:
++            raise ValueError('observation not in the declared finite law') from exc
++        if any(v is not None and type(v) is not int for v in key) or key not in lookup:
+             raise ValueError('observation not in the declared finite law')
+         words.append(lookup[key])
+     total = Fraction(0)
