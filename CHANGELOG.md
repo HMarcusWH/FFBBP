@@ -1,5 +1,13 @@
 # Changelog
 
+## DEV62-rc.3 numerical corrections · 27 December 2026
+
+- Fixed an exact HMM equality decision that could lose a difference smaller than binary64 precision. Interval reciprocals retain rational endpoints. Cached likelihoods and equality shortcuts validate the requested event first.
+- Preserved small Kalman conditional means and smoothed variances, tightened rank checks and stabilized signature and spatial calculations at extreme scales.
+- Corrected lost mass and truncation status in ranked and cluster association, cardinality summaries and field mixtures. Protected small cluster weights from intermediate underflow.
+- Preserved rare group observations, excluded zero-weight draws from smoothing support and isolated checkpoint histories. Posterior boxes now use exact sums of the supplied binary64 values and outward rounding.
+- Added [replayable Encabulator checks](verification/encabulator/README.md) and preserved [the earlier package manifest](verification/maintenance/dev62-rc2.json) for the archived paper studies. The root build now installs the local version ending in `.2`. Replay original inputs into fresh outputs when changing versions.
+
 ## DEV62 revised research candidate · 15 December 2026
 
 - Added the [revised preprint](paper/current/FFBBP.pdf), editable source, six reproducible calculations and four figures. The 47-page edition remains available.

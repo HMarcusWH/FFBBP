@@ -1,0 +1,37 @@
+--- a/ffbbp/kalman.py
++++ b/ffbbp/kalman.py
+@@ -47,6 +47,17 @@
+     return a
+
+
++def _resolved_cholesky(matrix, name):
++    # A singular matrix may produce a positive last pivot through rounding.
++    # Compare each pivot with its own marginal scale to respect channel units.
++    factor = np.linalg.cholesky(matrix)
++    threshold = math.sqrt(32 * len(matrix) * np.finfo(float).eps)
++    if (not np.isfinite(factor).all()
++            or np.any(np.diag(factor) <= threshold * np.sqrt(np.diag(matrix)))):
++        raise NumericInconclusive('numerically unresolved ' + name)
++    return factor
++
++
+ def filter_smooth(y,A,Q,H,R,mean0,cov0):
+     y=np.asarray(y,float);A=np.asarray(A,float);Q=np.asarray(Q,float);H=np.asarray(H,float);R=np.asarray(R,float)
+     mu=np.asarray(mean0,float)
+@@ -68,7 +79,7 @@
+         if np.any(mask):
+             h=H[mask];r=R[np.ix_(mask,mask)];v=y[t,mask]-h@mu;S=h@P@h.T+r
+             try:
+-                L=np.linalg.cholesky(S)
++                L=_resolved_cholesky(S, 'innovation covariance')
+                 Sinvv=np.linalg.solve(L.T,np.linalg.solve(L,v))
+                 K=np.linalg.solve(S,h@P).T
+             except np.linalg.LinAlgError as error:
+@@ -81,6 +92,7 @@
+     sm=np.asarray(filtered);sc=np.asarray(covs)
+     for t in range(T-2,-1,-1):
+         try:
++            _resolved_cholesky(predcovs[t+1], 'RTS prediction covariance')
+             J=np.linalg.solve(predcovs[t+1],A@covs[t]).T
+         except np.linalg.LinAlgError as error:
+             raise NumericInconclusive('singular RTS prediction covariance') from error

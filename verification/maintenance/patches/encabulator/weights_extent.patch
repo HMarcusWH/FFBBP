@@ -1,0 +1,99 @@
+--- a/ffbbp/finite_extent_pmbm.py
++++ b/ffbbp/finite_extent_pmbm.py
+@@ -11,16 +11,25 @@
+ import math
+ from typing import Any
+ from .common import Budget, BudgetExceeded, Refusal, NumericInconclusive, ZeroLikelihood, WorkMeter, digest
+-from .assignment import enumerated_discarded_mass
++from .common import cluster_mass
++from .assignment import enumerated_discarded_mass, positive_product
+ from .pmbm import Bernoulli, Hypothesis, _add
+ from .finite_extent_reference import FiniteExtentModel, _admit
+ from .gaussian_multisensor_reference import GaussianPhysicalEpoch
+
+
+-def _weighted(paths, multiplier):
+-    rows={key:float(w)*multiplier(key[2][-1]) for key,w in paths.items()}
+-    mass=math.fsum(rows.values())
+-    return mass,({k:v/mass for k,v in rows.items() if v>0} if mass>0 else {})
++def _weighted(paths, factors):
++    # A no-return factor times a mark intensity can round to zero even
++    # when the complete term including the PPP path is representable.
++    rows = {key: cluster_mass(w, *factors(key[2][-1])) for key, w in paths.items()}
++    try:
++        mass = math.fsum(rows.values())
++    except OverflowError as error:
++        raise NumericInconclusive('finite-extent path mass overflow') from error
++    post = {key: value / mass for key, value in rows.items() if value > 0}
++    if any(p == 0 for p in post.values()):
++        raise NumericInconclusive('finite-extent posterior path underflow')
++    return mass, post
+
+
+ class FiniteExtentClusterPMBM:
+@@ -48,10 +57,10 @@
+                 if keep_dead:self._put(result,b,start,seq+(-1,),weight)
+                 continue
+             surv=self.model.survival[z]
+-            if keep_dead and surv<1:self._put(result,b,start,seq+(-1,),weight*(1.-surv))
++            if keep_dead and surv<1:self._put(result,b,start,seq+(-1,),positive_product(weight, 1.-surv))
+             for nz,p in enumerate(self.model.transition[z]):
+                 if p>0 and surv>0:
+-                    self._put(result,b,start,seq+(nz,),weight*surv*p)
++                    self._put(result,b,start,seq+(nz,),cluster_mass(weight, surv, p))
+         if len(result)>self.budget.max_paths:raise BudgetExceeded('joint-state trajectory prediction budget exceeded')
+         return result
+
+@@ -88,21 +97,20 @@
+         labels=[label for _,_,_,label in offset_marks]
+         active=[parts['records'][k]['op'].event_id for k in parts['by_epoch'][t]]
+         mass_positive=math.fsum(w*float(parts['hit'][t,key[2][-1]]) for key,w in ppp.items())
+-        retained_ppp={key:w*float(q[key[2][-1]]) for key,w in ppp.items() if w*q[key[2][-1]]>0}
++        retained_ppp={key:positive_product(w, q[key[2][-1]]) for key,w in ppp.items()}
+         meter=WorkMeter(self.budget.max_associations,self.budget.timeout_seconds)
+         masks=range(1,full+1)
+-        def target_multiplier(mask):
+-            def fn(z):
+-                if z<0:return 0.
+-                value=float(q[z])
+-                for i in range(count):
+-                    if mask>>i&1:value*=float(factors[i][z])
+-                return value
+-            return fn
++        def target_factors(mask):
++            selected = [factors[i] for i in range(count) if mask >> i & 1]
++            def values(z):
++                if z < 0:
++                    return (0.,)
++                return (q[z], *(row[z] for row in selected))
++            return values
+         target_by_mask={}
+         for mask in masks:
+             meter.tick()
+-            mass,post=_weighted(ppp,target_multiplier(mask))
++            mass,post=_weighted(ppp,target_factors(mask))
+             if mass>0:
+                 hits=tuple(labels[i] for i in range(count) if mask>>i&1)
+                 target_by_mask[mask]=(mass,Bernoulli('extent-cluster/'+ '|'.join(hits),1.,post,hits))
+@@ -130,16 +138,17 @@
+             options=[]
+             for track in hyp.tracks:
+                 opts=[]
+-                qmiss,post=_weighted(track.paths,lambda z:(float(q[z]) if z>=0 else 1.))
++                qmiss,post=_weighted(track.paths,lambda z: (q[z] if z >= 0 else 1.,))
+                 like=1.-track.existence+track.existence*qmiss
+                 if like>0:
+                     opts.append((0,like,Bernoulli(track.label,track.existence*qmiss/like,post,track.detections)))
+                 for mask in masks:
+                     meter.tick()
+-                    mass,post=_weighted(track.paths,target_multiplier(mask))
+-                    if track.existence*mass>0:
++                    mass,post=_weighted(track.paths,target_factors(mask))
++                    observed = positive_product(track.existence, mass)
++                    if observed > 0:
+                         hits=tuple(labels[i] for i in range(count) if mask>>i&1)
+-                        opts.append((mask,track.existence*mass,Bernoulli(track.label,1.,post,track.detections+hits)))
++                        opts.append((mask,observed,Bernoulli(track.label,1.,post,track.detections+hits)))
+                 options.append(opts)
+             if hyp.weight>0:old_assign(options,0,full,hyp.weight,())
+         if not candidate:raise ZeroLikelihood('no legal finite extent target/clutter partition')

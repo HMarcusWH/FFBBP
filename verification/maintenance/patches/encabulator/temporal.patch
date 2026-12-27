@@ -1,0 +1,31 @@
+--- a/ffbbp/e7_s7_d_temporal.py
++++ b/ffbbp/e7_s7_d_temporal.py
+@@ -167,7 +167,7 @@
+     keys={'epoch','channels','physical_probes','environment_probe','calibration_checks','reference_audits'}
+     marks=[]
+     for t,r in enumerate(records):
+-        if type(r) is not dict or set(r)!=keys or r['epoch']!=t:
++        if type(r) is not dict or set(r)!=keys or type(r['epoch']) is not int or r['epoch']!=t:
+             raise CertificateRefusal('S7-D source observation schema mismatch')
+         c=r['calibration_checks']; a=r['reference_audits']
+         if type(c) is not dict or type(a) is not dict or set(c)!={'physical_probe','environment_probe'} or set(a)!={'physical_probe','environment_probe'}:
+@@ -282,7 +282,8 @@
+     """Exact interval for TWO-epoch TV on a fixed 2-mark-per-epoch submeasure.
+     No reference/audit marks are included in this finite 16-outcome enumeration.
+     """
+-    if not isinstance(mask,tuple) or len(mask)!=13 or sum(mask)!=2:
++    if (type(mask) is not tuple or len(mask)!=13 or
++            any(type(v) is not bool for v in mask) or sum(mask)!=2):
+         raise CertificateRefusal('S7-D 2-epoch TV requires exactly two active signal marks')
+     if any(mask[i] for i in range(5,13)):
+         raise CertificateRefusal('S7-D TV small-enumeration excludes reference/audit marks')
+@@ -397,7 +398,8 @@
+
+
+ def tv_one_epoch(family_a,family_b,mask):
+-    if not isinstance(mask,tuple) or len(mask)!=13 or sum(mask)!=2 or any(mask[5:]):
++    if (type(mask) is not tuple or len(mask)!=13 or
++            any(type(v) is not bool for v in mask) or sum(mask)!=2 or any(mask[5:])):
+         raise CertificateRefusal('S7-D one-epoch 2-signal TV mask refused')
+     totals=ZERO
+     for sym in masked_symbols(mask):

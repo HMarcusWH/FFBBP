@@ -1,0 +1,218 @@
+--- a/ffbbp/continuous_influence.py
++++ b/ffbbp/continuous_influence.py
+@@ -20,7 +20,8 @@
+ import math
+ from .common import Refusal,BudgetExceeded,NumericInconclusive,digest
+ from .variable_group import (VariableCardinalityGroupModel,_grouped,_choice,_poisson)
+-from .interacting_group import _logit_shift,_id
++from .interacting_group import _id
++from .multisensor_group import _shift_pair
+ from .multisensor_group import PhysicalEpoch,canonical_partition
+
+ # field index, ever-born upper bound, ((monotone birth ID, site, (w1,w2)),...), partition
+@@ -146,9 +147,10 @@
+     def sensor_outcomes(self,world,member,sensor):
+         _,site,w=member
+         detect=sensor.detection_by_state[site]
+-        p=_logit_shift(sensor.mark_one_by_state[site],
+-                       sensor.field_gain*self.response(world[0],w))
+-        return ((-1,1-detect),(0,detect*(1-p)),(1,detect*p))
++        if detect==0:return ((-1,1.),(0,0.),(1,0.))
++        zero,one=_shift_pair(sensor.mark_one_by_state[site],
++                             sensor.field_gain*self.response(world[0],w))
++        return ((-1,1-detect),(0,detect*zero),(1,detect*one))
+
+     def transition_density(self,old:CWorld|None,new:CWorld,event,*,max_spatial_assignments=200000):
+         """Continuous density w.r.t. dW and counting measure on discrete worlds.
+--- a/ffbbp/continuous_influence_reference.py
++++ b/ffbbp/continuous_influence_reference.py
+@@ -30,12 +30,15 @@
+     return math.exp(-rate+n*math.log(rate)-math.lgamma(n+1))
+
+
+-def _mark_prob(base,field,w,sensor,site):
++def _mark_pair(base,field,w,sensor,site):
+     p=sensor.mark_one_by_state[site]
+-    if p==0 or p==1:return p
+     dot=base.field_values[field][0]*w[0]+base.field_values[field][1]*w[1]
++    if p==0 or p==1 or sensor.field_gain*dot==0 or sensor.detection_by_state[site]==0:
++        return 1-p,p
+     logit=math.log(p/(1-p))+sensor.field_gain*dot
+-    return 1./(1+math.exp(-logit)) if logit>=0 else math.exp(logit)/(1+math.exp(logit))
++    t=math.exp(-abs(logit))
++    if not t>0:raise NumericInconclusive('unrepresentable B017 sensor outcome')
++    return (t/(1+t),1/(1+t)) if logit>=0 else (1/(1+t),t/(1+t))
+
+
+ def _obs_prob(model,field,site,w,epoch):
+@@ -53,9 +56,9 @@
+         if site is None:
+             product*=clutter;continue
+         detection=sensor.detection_by_state[site]
+-        mark_one=_mark_prob(model.base,field,w,sensor,site)
++        mark_zero,mark_one=_mark_pair(model.base,field,w,sensor,site)
+         factor=(1-detection)*clutter
+-        factor+=detection*((1-mark_one)*_rate_poisson(a-1,c0)*_rate_poisson(b,c1)+
++        factor+=detection*(mark_zero*_rate_poisson(a-1,c0)*_rate_poisson(b,c1)+
+                            mark_one*_rate_poisson(a,c0)*_rate_poisson(b-1,c1))
+         product*=factor
+     return product
+--- a/ffbbp/interacting_group.py
++++ b/ffbbp/interacting_group.py
+@@ -16,7 +16,7 @@
+
+ from .common import Refusal, BudgetExceeded, NumericInconclusive, digest
+ from .multisensor_group import (SensorLaw, PhysicalEpoch, ObservationOpportunity,
+-                                canonical_partition, all_partitions)
++                                canonical_partition, all_partitions, _shift_pair)
+ from .evidence_graph import graph_for_epochs
+
+ MEASURE='CATEGORICAL_COUNT_POISSON_V1'
+@@ -40,16 +40,6 @@
+     vals=tuple(_number(x,name) for x in xs)
+     if min(vals)<0 or abs(math.fsum(vals)-1)>1e-12:raise Refusal(name+' must be normalized')
+     return vals
+-
+-
+-def _logistic(a):
+-    if a>=0:return 1/(1+math.exp(-a))
+-    e=math.exp(a);return e/(1+e)
+-
+-
+-def _logit_shift(p,s):
+-    if p in (0.,1.):return p
+-    return _logistic(math.log(p/(1-p))+s)
+
+
+ def _poisson(n,rate):
+@@ -311,8 +301,9 @@
+         f,sites,grp,infl=state
+         x=sites[i];p=sensor.detection_by_state[x]
+         baseline=sensor.mark_one_by_state[x]
+-        one=_logit_shift(baseline,sensor.field_gain*self.effective_response(f,infl[i]))
+-        return ((-1,1-p),(0,p*(1-one)),(1,p*one))
++        if p==0:return ((-1,1.),(0,0.),(1,0.))
++        zero,one=_shift_pair(baseline,sensor.field_gain*self.effective_response(f,infl[i]))
++        return ((-1,1-p),(0,p*zero),(1,p*one))
+
+
+ def _sensor_a(model:InteractingGroupModel,state:GWorld,sensor:SensorLaw,marks):
+--- a/ffbbp/interacting_group_reference.py
++++ b/ffbbp/interacting_group_reference.py
+@@ -153,14 +153,23 @@
+         weights=model.influence_options[state[3][i]]
+         field=model.field_values[state[0]]
+         response=weights[0]*field[0]+weights[1]*field[1]
+-        if base in (0,1):one=base
++        if base in (0,1) or p==0 or law.field_gain*response==0:
++            zero,one=1-base,base
+         else:
+             k=math.log(base/(1-base))+law.field_gain*response
+-            one=1/(1+math.exp(-k)) if k>=0 else math.exp(k)/(1+math.exp(k))
++            # Evaluate the two coefficients independently of the model's helper.
++            if k>=0:
++                odds=math.exp(-k)
++                zero,one=odds/(1+odds),1/(1+odds)
++            else:
++                odds=math.exp(k)
++                zero,one=1/(1+odds),odds/(1+odds)
++            if not (zero>0 and one>0):
++                raise NumericInconclusive('unrepresentable E4 sensor outcome')
+         next_coeff=defaultdict(float)
+         for (a,b),w in coeff.items():
+             next_coeff[a,b]+=w*(1-p)
+-            if a<n0:next_coeff[a+1,b]+=w*p*(1-one)
++            if a<n0:next_coeff[a+1,b]+=w*p*zero
+             if b<n1:next_coeff[a,b+1]+=w*p*one
+         coeff=next_coeff
+     return math.fsum(w*_category_poisson(n0-a,law.clutter_rate*law.clutter_mix[0])*
+--- a/ffbbp/multisensor_group.py
++++ b/ffbbp/multisensor_group.py
+@@ -48,17 +48,16 @@
+     return a
+
+
+-def _sigmoid(z):
+-    if z >= 0:
+-        return 1/(1+math.exp(-z))
+-    v = math.exp(z)
+-    return v/(1+v)
+-
+-
+-def _shift_probability(p, shift):
+-    if p == 0 or p == 1:
+-        return p
+-    return _sigmoid(math.log(p/(1-p)) + shift)
++def _shift_pair(p, shift):
++    """Return both binary probabilities without subtracting from a rounded one."""
++    if p == 0 or p == 1 or shift == 0:
++        return 1-p, p
++    logit = math.log(p/(1-p)) + shift
++    odds = math.exp(-abs(logit))
++    if not odds > 0:
++        raise NumericInconclusive('binary outcome outside representable range')
++    small, large = odds/(1+odds), 1/(1+odds)
++    return (small, large) if logit >= 0 else (large, small)
+
+
+ def _identity(value):
+@@ -380,9 +379,9 @@
+         p=self.response(i,f)
+         x=prev[i]
+         if x<0:
+-            birth=_shift_probability(self.birth_probability[i],self.birth_field_gain*p)
+-            return ((-1,1-birth),)+tuple((y,birth*q) for y,q in enumerate(self.birth_state) if birth*q>0)
+-        survive=_shift_probability(self.survival_probability[i],self.survival_field_gain*p)
++            absent,birth=_shift_pair(self.birth_probability[i],self.birth_field_gain*p)
++            return ((-1,absent),)+tuple((y,birth*q) for y,q in enumerate(self.birth_state) if birth*q>0)
++        absent,survive=_shift_pair(self.survival_probability[i],self.survival_field_gain*p)
+         logits=[]
+         for y,base in enumerate(self.motion_transition[x]):
+             same=sum(1 for j,z in enumerate(prev) if j!=i and z==y and _cogroup(prior_group,i,j))
+@@ -390,7 +389,7 @@
+             logits.append(0. if base==0 else base*math.exp(shift))
+         z=math.fsum(logits)
+         if z<=0 or not math.isfinite(z):raise NumericInconclusive('normalized interaction motion')
+-        return ((-1,1-survive),)+tuple((y,survive*w/z) for y,w in enumerate(logits) if survive*w>0)
++        return ((-1,absent),)+tuple((y,survive*w/z) for y,w in enumerate(logits) if survive*w>0)
+
+     def transitions(self, previous:WorldState|None):
+         if previous is None:
+@@ -415,8 +414,9 @@
+
+     def sensor_outcomes(self, i:int, x:int, f:int, law:SensorLaw):
+         det=law.detection_by_state[x]
+-        one=_shift_probability(law.mark_one_by_state[x],law.field_gain*self.response(i,f))
+-        return ((-1,1-det),(0,det*(1-one)),(1,det*one))
++        if det==0:return ((-1,1.),(0,0.),(1,0.))
++        zero,one=_shift_pair(law.mark_one_by_state[x],law.field_gain*self.response(i,f))
++        return ((-1,1-det),(0,det*zero),(1,det*one))
+
+
+ def _poisson_category(rate:float,k:int):
+--- a/ffbbp/variable_group.py
++++ b/ffbbp/variable_group.py
+@@ -15,9 +15,9 @@
+
+ from .common import Refusal, BudgetExceeded, NumericInconclusive, digest
+ from .interacting_group import (InteractingGroupModel, _distribution, _id, _number,
+-                                _logit_shift, _poisson, _softmax_positive,
++                                _poisson, _softmax_positive,
+                                 _effective_partition, _candidate_split, _candidate_merge)
+-from .multisensor_group import SensorLaw, PhysicalEpoch, canonical_partition
++from .multisensor_group import SensorLaw, PhysicalEpoch, canonical_partition, _shift_pair
+
+ # (field index, monotonically increasing next birth ID,
+ #  ((unique birth ID, categorical site, influence-mode index), ...),
+@@ -250,8 +250,9 @@
+     def sensor_outcomes(self,world,member,sensor):
+         _,site,mode=member
+         p=sensor.detection_by_state[site]
+-        one=_logit_shift(sensor.mark_one_by_state[site],sensor.field_gain*self.response(world[0],mode))
+-        return ((-1,1-p),(0,p*(1-one)),(1,p*one))
++        if p==0:return ((-1,1.),(0,0.),(1,0.))
++        zero,one=_shift_pair(sensor.mark_one_by_state[site],sensor.field_gain*self.response(world[0],mode))
++        return ((-1,1-p),(0,p*zero),(1,p*one))
+
+
+ def _sensor_A(model,world,sensor,marks):

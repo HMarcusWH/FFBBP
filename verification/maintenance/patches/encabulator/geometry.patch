@@ -1,0 +1,48 @@
+--- a/ffbbp/geometry.py
++++ b/ffbbp/geometry.py
+@@ -9,7 +9,7 @@
+ import numpy as np
+ from scipy.optimize import minimize
+ from scipy.special import expit
+-from .common import Refusal,digest,plain
++from .common import Refusal,NumericInconclusive,digest,plain
+ from .model import Model
+ from .observations import checked_psd
+
+@@ -34,6 +34,16 @@
+             with np.errstate(over='ignore',invalid='ignore'):
+                 cov=J@C@J.T
+             if not np.all(np.isfinite(cov)):raise Refusal('signature covariance overflow')
++            # The two dot products for a symmetric pair can round differently.
++            # Average only differing entries, preserving exact diagonal values.
++            different = cov != cov.T
++            cov[different] = .5 * cov[different] + .5 * cov.T[different]
++            try:
++                checked_psd(cov, 'transformed signature covariance')
++            except Refusal as error:
++                # A singular PSD input can round to an indefinite output.
++                # Do not silently add noise to a deterministic direction.
++                raise NumericInconclusive('indefinite transformed signature covariance') from error
+         return out,cov
+     @property
+     def digest(self):return digest(asdict(self))
+@@ -75,6 +85,17 @@
+     if X.ndim!=2 or not np.all(np.isfinite(X)) or k<1:raise Refusal('similarity graph')
+     edges=[]
+     for i,x in enumerate(X):
+-        d=np.sum((X-x)**2,axis=1)
+-        for j in sorted((j for j in range(len(X)) if j!=i),key=lambda j:(d[j],j))[:k]:edges.append({'source':i,'target':j,'distance_squared':float(d[j]),'weight':math.exp(-.5*d[j]),'authority':'CANDIDATE_ONLY'})
++        with np.errstate(over='ignore', under='ignore'):
++            d = np.sum((X-x)**2, axis=1)
++        # Keep the ordinary ordering and rounding whenever representable.
++        # If squaring collapsed distinct distances, rank by scaled norms.
++        rescale = not np.all(np.isfinite(d)) or np.any((d == 0) & np.any(X != x, axis=1))
++        order = [math.dist(x, row) for row in X] if rescale else d
++        choices = sorted((j for j in range(len(X)) if j != i), key=lambda j: (order[j], j))
++        for j in choices[:k]:
++            squared = order[j] * order[j] if rescale else float(d[j])
++            if not math.isfinite(squared) or (squared == 0 and not np.array_equal(x, X[j])):
++                raise NumericInconclusive('unrepresentable squared signature distance')
++            edges.append({'source':i, 'target':j, 'distance_squared':squared,
++                          'weight':math.exp(-.5*squared), 'authority':'CANDIDATE_ONLY'})
+     return edges

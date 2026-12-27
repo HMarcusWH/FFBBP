@@ -1,0 +1,11 @@
+--- a/ffbbp/e7_s7_automaton.py
++++ b/ffbbp/e7_s7_automaton.py
+@@ -186,7 +186,7 @@
+             return {'status':'PROVED_DISTINCT_BY_OBSERVABLE_WITNESS','precision':'EXACT_FRACTION',
+                     'word':[list(x) for x in word], 'length':len(word),
+                     'probability_a':rational_string(pa),'probability_b':rational_string(pb),
+-                    'signed_gap':rational_string(diff), 'rank_before_witness':len(pivots),
++                    'signed_gap':rational_string(diff), 'rank_before_witness':len(pivots)-1,
+                     'checked_word_probability':rational_string(pa-pb)}
+         if len(pivots) > n:
+             raise AssertionError('reachability dimension exceeded finite state space')

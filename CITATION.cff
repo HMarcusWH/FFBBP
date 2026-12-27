@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Hermansson
     given-names: Marcus
-version: "DEV62-rc.2"
+version: "DEV62-rc.3"
 repository-code: "https://github.com/HMarcusWH/FFBBP"
 abstract: >-
   Research software for finite Bayesian inference with uncertain associations,

@@ -1,0 +1,11 @@
+--- a/ffbbp/pmbm.py
++++ b/ffbbp/pmbm.py
+@@ -158,7 +158,7 @@
+     def state_dict(self):
+         def paths(d):return [[b,s,list(x),p] for (b,s,x),p in sorted(d.items())]
+         return {'schema':1,'model_digest':self.model.digest,'epoch':self.epoch,'log_evidence':self.log_evidence,'ppp':paths(self.ppp),
+-          'hypotheses':[{'weight':h.weight,'tracks':[{'label':t.label,'r':t.existence,'absence':float(t.absence),'paths':paths(t.paths),'detections':list(t.detections)} for t in h.tracks]} for h in self.hypotheses],'ledger':self.ledger}
++          'hypotheses':[{'weight':h.weight,'tracks':[{'label':t.label,'r':t.existence,'absence':float(t.absence),'paths':paths(t.paths),'detections':list(t.detections)} for t in h.tracks]} for h in self.hypotheses],'ledger':copy.deepcopy(self.ledger)}
+
+     @classmethod
+     def from_state(cls,model,state,budget=Budget()):

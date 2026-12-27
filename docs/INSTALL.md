@@ -2,7 +2,7 @@
 
 **Start here for the two-sensor experiment.** You need Linux x86-64, a CPU, Git, Bash, CPython 3.12.16 with `venv` and access to a package index. The inputs are synthetic. You can run the demo without an external dataset, model weights, a camera or a Lean installation.
 
-The **DEV62 research edition** uses **`ffbbp-runtime 2.0.0.post2.dev61+build20261215.1`**. That is the expected installed version. The paper and guides use DEV62 to identify the research edition. All commands below use a corrected build of the DEV61 runtime. For the original paper baseline, follow the [maintenance guide](../verification/maintenance/README.md).
+The **DEV62 research edition** uses **`ffbbp-runtime 2.0.0.post2.dev61+build20261215.2`**. That is the expected installed version. The paper and guides use DEV62 to identify the research edition. All commands below use a corrected build of the DEV61 runtime. For the original paper baseline, follow the [maintenance guide](../verification/maintenance/README.md).
 
 Already installed? [Check the active environment](#check-the-active-environment) or go to the [quickstart](QUICKSTART.md). For a machine without a package index, [prepare a local bundle](#repeat-with-the-package-index-disabled) on a matching system first.
 
@@ -78,7 +78,7 @@ python -m venv "$cold/env"
 source "$cold/env/bin/activate"
 python -m pip install --no-compile --no-index --find-links wheels --only-binary=:all: \
   -r requirements-replay.txt -r requirements-build.txt -r requirements-extended.txt \
-  ffbbp-runtime==2.0.0.post2.dev61+build20261215.1
+  ffbbp-runtime==2.0.0.post2.dev61+build20261215.2
 python -m pip check
 python -I -B verify.py -v
 ```

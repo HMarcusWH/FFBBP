@@ -1,6 +1,6 @@
 # Build and verify the corrected runtime
 
-The repository root installs `ffbbp-runtime 2.0.0.post2.dev61+build20261215.1`. Its local version suffix identifies the corrections in the [mathematical audit](../../docs/audit/README.md). The [preprint](../../paper/README.md) and [candidate manifest](../../release/RELEASE_ID.json) describe the earlier build. Both remain reproducible. This change creates no tag or release.
+The repository root installs `ffbbp-runtime 2.0.0.post2.dev61+build20261215.2`. Its local version suffix identifies the corrections in the [mathematical audit](../../docs/audit/README.md) and [Encabulator replay](../encabulator/README.md). The [preprint](../../paper/README.md) and [candidate manifest](../../release/RELEASE_ID.json) describe the earlier build. Both remain reproducible. This change creates no tag or release.
 
 ## Use the corrections
 
@@ -30,9 +30,13 @@ python -I -B verification/maintenance/ffbbp_maintenance.py --stage "$work/curren
 diff -ru "$work/base" "$work/current" > "$work/changes.diff" || test "$?" -eq 1
 ```
 
-The [builder](ffbbp_maintenance.py) verifies the DEV61 stage, applies the [patches](patches) in filename order with Git, updates the local version, then checks the exact file set and digests against [source.json](source.json). The first argument to each patch is a staged path. Earlier transformations have already run when these patches apply. The manifest records the original and corrected hashes for every changed member, including version stamps and dependent model identifiers. The source count remains 1,699.
+The [builder](ffbbp_maintenance.py) verifies the DEV61 stage, applies the [patches](patches) in filename order with Git, first in the parent directory and then in its [encabulator subdirectory](patches/encabulator), updates the local version, then checks the exact file set and digests against [source.json](source.json). The first argument to each patch is a staged path. Earlier transformations have already run when these patches apply. The manifest records the original and corrected hashes for every changed member, including version stamps and dependent model identifiers. The source count remains 1,699.
 
 Use `--print-lock` only when maintaining the source manifest. Compare the proposed lock with the previous one and inspect every affected model identity before accepting new bytes.
+
+## Reproduce the previous corrected package
+
+For the revised article’s stored census and paired studies, use [the previous checkout](https://github.com/HMarcusWH/FFBBP/tree/c36c5878ac6a324687e8a23354fea3ba6687d775) with its own root build. Compare its source manifest with [dev62-rc2.json](dev62-rc2.json). A new installation requires a fresh replay.
 
 ## Reproduce the original paper baseline
 

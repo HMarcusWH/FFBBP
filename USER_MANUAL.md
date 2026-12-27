@@ -43,7 +43,7 @@ python -I -B -c 'import ffbbp; print(ffbbp.__version__, ffbbp.__file__)'
 ffbbp doctor
 ```
 
-Look for `2.0.0.post2.dev61+build20261215.1` and `LOCAL_RESEARCH`. Both paths should be inside the environment you activated. The help banner retains the word “private” from a development build. The CLI works locally. The first run below does not start a server.
+Look for `2.0.0.post2.dev61+build20261215.2` and `LOCAL_RESEARCH`. Both paths should be inside the environment you activated. The help banner retains the word “private” from a development build. The CLI works locally. The first run below does not start a server.
 
 ## Two cameras
 

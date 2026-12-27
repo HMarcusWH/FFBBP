@@ -67,7 +67,7 @@ def run():
         # missing primer or a cold cache must never satisfy these controls.
         reviewers = {
             "i": (vi.review, vi.Reject, "source file commitment mismatch"),
-            "j": (vj.inspect, vj.Reject, "mutated source file ffbbp/d24bi_positive_path_audit.py"),
+            "j": (vj.inspect, vj.Reject, "mutated source file ffbbp/continuous_influence.py"),
             "m": (vm.review, vm.Refusal, "mismatched parent proof"),
             "n": (vn.check_one, vn.Reject, "source instruction owner bytes replaced or claim forged"),
         }

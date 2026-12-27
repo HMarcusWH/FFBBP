@@ -1,0 +1,66 @@
+--- a/ffbbp/continuous_influence_smc.py
++++ b/ffbbp/continuous_influence_smc.py
+@@ -153,7 +153,7 @@
+                  'expected_live_count':math.fsum(p.weight*len(p.state[2]) for p in current),
+                  'group_event_posterior':events,'spatial_rejection_draws_total':self.sampler.spatial_draws,
+                  'log_predictive_estimate':increment})
+-            return math.exp(increment) if increment>-740 else 0.
++            return math.exp(increment)
+         except Exception:
+             (self.particles,self.epochs,self.factors,self.graph_digest,self.trace,
+              self.log_evidence,rng,self.sampler.spatial_draws,self.sampler.spatial_accepted)=saved
+--- a/ffbbp/gaussian_group_bridge_smc.py
++++ b/ffbbp/gaussian_group_bridge_smc.py
+@@ -118,7 +118,7 @@
+                                       for ev in ('STAY','SPLIT','MERGE')},
+                 'spatial_rejection_draws_total':self.sampler.spatial_draws,
+                 'log_predictive_estimate':incr})
+-            return math.exp(incr) if incr>-740 else 0.
++            return math.exp(incr)
+         except Exception:
+             (self.particles,self.epochs,self.factors,self.origins,self.trace,self.log_evidence,rng,
+              self.sampler.spatial_draws,self.sampler.spatial_accepted)=saved
+--- a/ffbbp/interacting_group_rejuvenated.py
++++ b/ffbbp/interacting_group_rejuvenated.py
+@@ -247,7 +247,7 @@
+                 'effective_group_events':ev,
+                 'proposal_draws_total':self.sampler.draws+self.move_sampler.draws})
+             self.move_acceptance.append((attempted,accepted))
+-            return math.exp(inc) if inc>-740 else 0.
++            return math.exp(inc)
+         except Exception:
+             self._restore(saved)
+             raise
+--- a/ffbbp/interacting_group_smc.py
++++ b/ffbbp/interacting_group_smc.py
+@@ -322,7 +322,7 @@
+                'proposal_draws_total':self.sampler.draws,
+                'population_acceptance':self.sampler.accepted_population/max(1,self.sampler.population_draws),
+                'motion_acceptance':self.sampler.accepted_site/max(1,self.sampler.site_draws)})
+-            return math.exp(log_predictive) if log_predictive>-740 else 0.
++            return math.exp(log_predictive)
+         except Exception:
+             (self.particle_state,self.epochs,self.factor_ids,self.graph_digest,self.log_evidence,self.trace,
+              rng,pd,sd,pa,sa)=old
+--- a/ffbbp/u05_joint_smc.py
++++ b/ffbbp/u05_joint_smc.py
+@@ -136,7 +136,7 @@
+                            'expected_population':base['mean_population'],
+                            'group_events':base['group_events'],
+                            'rejection_draws_total':self.sampler.spatial_draws})
+-        return math.exp(inc) if inc>-740 else 0.
++        return math.exp(inc)
+
+     def run(self,epochs):
+         for e in epochs:self.update(e)
+--- a/ffbbp/variable_group_smc.py
++++ b/ffbbp/variable_group_smc.py
+@@ -156,7 +156,7 @@
+                'expected_live':math.fsum(p.weight*len(p.state[2]) for p in ens),
+                'effective_group_events':events,'log_predictive_estimate':inc,
+                'spatial_rejection_draws_total':self.sampler.spatial_draws})
+-            return math.exp(inc) if inc>-740 else 0.
++            return math.exp(inc)
+         except Exception:
+             (self.particles,self.epochs,self.factors,self.graph_digest,self.trace,
+              self.log_evidence,rng,self.sampler.spatial_draws,self.sampler.spatial_accepted)=backup

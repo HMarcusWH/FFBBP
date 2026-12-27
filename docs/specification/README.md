@@ -1,6 +1,6 @@
 # FFBBP mathematical specification
 
-**DEV62 research edition · runtime `2.0.0.post2.dev61+build20261215.1`**
+**DEV62 research edition · runtime `2.0.0.post2.dev61+build20261215.2`**
 
 The question that fixes a posterior is *which experiment produced this observation?* An empty scan, a scheduled report that never arrived and a sensor that was never scheduled can all serialize to a list of length zero. Their likelihoods differ. So do a count vector, a uniformly shuffled list and a set of continuous returns. Start with the experiment and its measure, then choose the computation and the guarantee.
 

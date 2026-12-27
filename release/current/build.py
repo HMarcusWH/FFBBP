@@ -14,11 +14,12 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "verification/maintenance"))
 import ffbbp_maintenance as backend
 
-BUNDLE = "FFBBP_DEV62_rc2_Research_Candidate.zip"
+BUNDLE = "FFBBP_DEV62_rc3_Research_Candidate.zip"
 STUDIES = ("probe", "forecast", "conditioning", "bridge", "clock", "interval")
 FILES = (
     "USER_MANUAL.md", "CITATION.cff", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md",
     "governance/PUBLICATION_SCOPE.md", "verification/maintenance/source.json",
+    "verification/maintenance/dev62-rc2.json",
     "release/current/edition.json", "release/current/README.md",
     "docs/manual/guide_walkthrough.py", "docs/manual/guide_walkthrough.txt",
     "docs/manual/check_commands.py", "docs/INSTALL.md", "docs/QUICKSTART.md",
@@ -50,19 +51,26 @@ def validate(files):
     for key in ("release_authorized", "redistribution_approved", "independent_acceptance",
                 "operational_authority"):
         require(record[key] is False, f"Unexpected decision for {key}")
-    require(record["project_license"] is None and record["edition"] == "DEV62-rc.2",
+    require(record["project_license"] is None and record["edition"] == "DEV62-rc.3",
             "Review the edition and rights")
     require(record["paper_sha256"] == digest(files["paper/current/FFBBP.pdf"]), "PDF differs")
     runtime = record["runtime"]
     for key in ("source_files", "source_sha256", "version"):
         require(runtime[key] == lock[key], f"Wrong source {key}")
+    historical = files["verification/maintenance/dev62-rc2.json"]
+    require(digest(historical) == "09a0c420cb274d606dc571843370cb52411686ff8f3525fbf982d7eaf3543608",
+            "The archived source manifest changed")
+    paper = json.loads(historical)
+    require(paper["source_sha256"] == record["paper_source_sha256"] ==
+            "b68323e3afd93cc83f5f4561f616be097ad6926e1271cc63b4b22a6561743338",
+            "The historical studies must identify the original corrected source")
     census = json.loads(files["paper/current/census.json"])
-    require(census["source"] == lock["source_sha256"] and census["transferred_passes"] == 0,
+    require(census["source"] == paper["source_sha256"] and census["transferred_passes"] == 0,
             "Census provenance changed")
     require(sum(census["primary_disposition"].values()) == 8028, "Historical identity count changed")
     for study in ("paired", "regenerated"):
         data = json.loads(files[f"paper/current/{study}.json"])
-        require(data["source_sha256"] == lock["source_sha256"], f"Wrong source for {study}")
+        require(data["source_sha256"] == paper["source_sha256"], f"Wrong source for {study}")
     return runtime
 
 
@@ -92,7 +100,7 @@ def assemble(out):
     with tempfile.TemporaryDirectory() as work:
         files.update(packages(Path(work), runtime))
     files["START_HERE.md"] = (
-        "# FFBBP DEV62-rc.2\n\nOwner review copy. Existing rights reserved. "
+        "# FFBBP DEV62-rc.3\n\nOwner review copy. Existing rights reserved. "
         "No redistribution approval or project-wide license grant.\n\n"
         "Read [the paper](paper/current/FFBBP.pdf) and [the manual](USER_MANUAL.md). "
         "The dist folder contains the corrected Python wheel and source distribution. "
