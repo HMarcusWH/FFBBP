@@ -1,0 +1,180 @@
+name: Maintained historical checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maintained-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Replay ${{ matrix.profile }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [public-0, public-1, public-2, public-3, public-4, public-5, public-6, public-7, native, arithmetic]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    container: python:3.12.16-trixie
+    env:
+      PROFILE: ${{ matrix.profile }}
+      OPENBLAS_CORETYPE: Haswell
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NPY_DISABLE_CPU_FEATURES: AVX512F,AVX512CD,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install the pinned research build environment
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipts"
+          if ! python -c "import ctypes; ctypes.CDLL('libmpfr.so.6')"; then
+            apt-get update
+            apt-get install -y --no-install-recommends libmpfr6
+          fi
+          python -m venv "$RUNNER_TEMP/engineering-env"
+          echo "$RUNNER_TEMP/engineering-env/bin" >> "$GITHUB_PATH"
+          if [[ "$PROFILE" == native ]]; then
+            "$RUNNER_TEMP/engineering-env/bin/python" -m pip install --only-binary=:all: --require-hashes -r runtime/requirements-native-dev54.txt
+          else
+            "$RUNNER_TEMP/engineering-env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt -r runtime/requirements-extended.txt
+          fi
+          "$RUNNER_TEMP/engineering-env/bin/python" -m pip check
+      - name: Replay locked identities
+        if: matrix.profile != 'arithmetic'
+        run: |
+          python -I -B verification/maintained/run.py --profile "$PROFILE" --out "$RUNNER_TEMP/receipts" --commit "$GITHUB_SHA"
+      - name: Regenerate and independently verify arithmetic
+        if: matrix.profile == 'arithmetic'
+        run: |
+          set -euo pipefail
+          python -I -B verification/maintained/test_gate.py -v
+          python -I -B verification/maintained/history.py --verify > "$RUNNER_TEMP/receipts/history.json"
+          python -I -B verification/maintained/cert.py --verify > "$RUNNER_TEMP/receipts/cert.json"
+      - name: Retain environment observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: maintained-${{ matrix.profile }}
+          path: ${{ runner.temp }}/receipts
+          if-no-files-found: error
+          retention-days: 30
+
+  host:
+    name: Governed Linux worker and broker
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - name: Install pinned public research dependencies in a dedicated environment
+        run: |
+          set -euo pipefail
+          umask 022
+          host_env=/opt/ffbbp-dev58-host-env
+          test ! -e "$host_env"
+          test ! -L "$host_env"
+          sudo -n install -d -m 0755 -o "$(id -u)" -g "$(id -g)" "$host_env"
+          python -m venv --copies "$host_env"
+          "$host_env/bin/python" -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+          "$host_env/bin/python" -m pip check
+          # Freeze only the dedicated public dependency environment.
+          # Do not change access to runner home, workspace, test data or host policy.
+          sudo -n chown -R root:root "$host_env"
+          sudo -n chmod -R go-w "$host_env"
+      - name: Preflight the public interpreter as the intended worker identity
+        run: |
+          set -euo pipefail
+          cd /
+          sudo -n -u '#65534' -g '#65534' -- /usr/bin/env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B - <<'PY'
+          import os
+          import sys
+          import numpy
+          import scipy
+          import pytest
+
+          prefix = "/opt/ffbbp-dev58-host-env"
+          if (os.geteuid(), os.getegid()) != (65534, 65534):
+              raise SystemExit("unexpected preflight identity")
+          if sys.prefix != prefix or sys.version_info[:3] != (3, 12, 16):
+              raise SystemExit("unexpected public interpreter")
+          for path in (prefix, sys.executable, os.path.dirname(sys.executable)):
+              if os.access(path, os.W_OK):
+                  raise SystemExit("worker can modify the public interpreter environment")
+          print("PASS_INTERPRETER_PREFLIGHT: public Python and required libraries are usable")
+          PY
+      - name: Execute all four governed modules
+        run: |
+          mkdir "$RUNNER_TEMP/receipts"
+          sudo -n env -i PATH=/usr/bin:/bin LANG=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+            /opt/ffbbp-dev58-host-env/bin/python -I -B verification/maintained/run.py \
+            --profile host --out "$RUNNER_TEMP/receipts" --commit "$GITHUB_SHA"
+      - name: Retain environment observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: maintained-host
+          path: ${{ runner.temp }}/receipts
+          if-no-files-found: error
+          retention-days: 30
+
+  coverage:
+    name: Reconcile all 8028 historical identities
+    if: always()
+    needs: [checks, host]
+    runs-on: ubuntu-latest
+    container: python:3.12.16-trixie
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          pattern: maintained-*
+          path: ${{ runner.temp }}/inputs
+      - name: Verify the exact union and publish external prerequisites
+        shell: bash
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          HOST: ${{ needs.host.result }}
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: -r runtime/requirements-replay.txt
+          mkdir "$RUNNER_TEMP/reports"
+          for name in public-{0..7} native host; do
+            file="$RUNNER_TEMP/inputs/maintained-$name/$name.json"
+            if [[ -f "$file" ]]; then cp "$file" "$RUNNER_TEMP/reports/"; fi
+          done
+          python -I -B verification/maintained/publish.py --reports "$RUNNER_TEMP/reports" \
+            --arithmetic "$RUNNER_TEMP/inputs/maintained-arithmetic" --out "$RUNNER_TEMP/receipts" --commit "$GITHUB_SHA"
+          test "$CHECKS" = success
+          test "$HOST" = success
+      - name: Retain environment observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: maintained-census
+          path: ${{ runner.temp }}/receipts
+          if-no-files-found: error
+          retention-days: 30

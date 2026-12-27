@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "ef15278a8c3b4d48d69a6184c99418599973874f355fe6da6601d35adc0a1d29",
+  "categorical_sha256": {
+    "S2": "e40d3a1817ecef16ee341cbfa3a6adfa771046420963d18c0a1d7e0f38eb4d81",
+    "S7D": "bd1082e8397d74e85a71cba29bce67e9ef8a1cfd4765d181a98385a04761c42d",
+    "S8A": "c21ed858c6073920a7a6f4e1b0bc4a17d0670fb3399f08bf48ba0e7bd454bc33"
+  },
+  "d20_stage_sha256": {
+    "G1_FULL_MIX": "5cfe4ef630dae9836616ac986a2b398d0d7b01d1fb4af9765a79a4df5556e1c4",
+    "G2_MOMENTS": "c1ccc7509942ea0abb994c1b69a41edf22337875ff4335c9fb726546ad2394f6"
+  },
+  "d21_inherited_sha256": {
+    "D14": {
+      "D14_ADAPTIVE_LEAVES_64.json": "8179976a72152c95d918ae3ac6b6079a64a88b921cc6a5c543ea8ce164828b19"
+    },
+    "D20": {
+      "D20_PAIR_G2_FULL_MIX_MOMENTS.json": "7958e5ac490782a23d37bc9ef244422dd20bbc596952c92d7de2b1e1641941e4",
+      "D20_SOURCE_Q2.json": "453b060595f8a1c36b5b9942eaa9785be71594cc43768cf78eca85263b15a0c3"
+    }
+  },
+  "d24i": {
+    "D23_frozen_math_certificate_sha256": "f05436db3186cdca24208f8741f64c2ab4a0cf686a831e6395701bfb62bfe006",
+    "D9_historical_archive_bytes_verified": false,
+    "mandatory_abstention": true
+  },
+  "d24j": {
+    "e7_e3g_d24i_mixed_births.py": "89f6dcafc11493539f3f2a14182b637d8f06d6560fcc412f24102a2e2085ece6",
+    "e7_e3g_d24i_pair_grid_refinement.py": "bfb275c13a6f250fdf76c2ae55becd66c16522ac029d9e72b28c9ef087e79af5"
+  },
+  "gaussian_observations_sha256": {
+    "A": "2487b056a937854461d4228618f07fd47fc374b677aaf3478cc98de176de588c",
+    "B": "dc3cfd7b3877d8c41ca3c0ba75c98fa067dcdc2bee4bd73d2fed063656305ba1"
+  },
+  "observations_sha256": {
+    "e7_frozen_science": {
+      "CONFIRM": "a29172974a291e982e7487f52ee35f9052dc961349447efa188e20db794f52fb",
+      "SELECT": "18e947f6a7cb52b333b6048d3779383f53ef1ded6460a5bc963f43512ac9020b"
+    },
+    "e7_s2_science": {
+      "CONFIRM": "724e735456e8e0ac35a4c7dc11f92f289a61c16beca06abcd6f9ac78612e35fc",
+      "SELECT": "ce0c6e9806356ec405b6c5730feb6e20f09fa4fc5c8cd66fd316e6172ad24ed0",
+      "TRAIN": "e53e90ae1c8e1f5cedc57381d8821f1164abf86e7d8624dfd31397d09ada4b01"
+    }
+  },
+  "s8a_calibration_sha256": "4dde16df394fc1a8674eebcf6906bea06915b531146614e17b74703d85c81aec"
+}
