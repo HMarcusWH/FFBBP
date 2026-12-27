@@ -1,0 +1,46 @@
+{
+  "audit": "PASS",
+  "commands": [
+    "keys",
+    "serve"
+  ],
+  "duplicate_kept_head": true,
+  "listener": "loopback",
+  "max_hypotheses": 48,
+  "particles": 6,
+  "restart_preserved_receipt": true,
+  "seed": 0,
+  "snapshot_posterior_matches_clean_batch": true,
+  "steps": [
+    {
+      "decision": "SOFT_ONLY",
+      "log_evidence": -3.5459145063110302,
+      "matched_batch": true,
+      "operation": "FULL_REPLAY",
+      "phase": "initial",
+      "scans": 2,
+      "seq": 2,
+      "verified_receipt": true
+    },
+    {
+      "decision": "SOFT_ONLY",
+      "log_evidence": -8.99594455220139,
+      "matched_batch": true,
+      "operation": "APPEND_RESUME",
+      "phase": "appended",
+      "scans": 5,
+      "seq": 5,
+      "verified_receipt": true
+    },
+    {
+      "decision": "SOFT_ONLY",
+      "log_evidence": -8.779495307445998,
+      "matched_batch": true,
+      "operation": "FULL_REPLAY",
+      "phase": "corrected",
+      "scans": 5,
+      "seq": 6,
+      "verified_receipt": true
+    }
+  ]
+}

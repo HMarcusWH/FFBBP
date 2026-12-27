@@ -1,0 +1,91 @@
+{
+  "commands": [
+    "demo",
+    "init",
+    "token",
+    "current",
+    "export",
+    "revise",
+    "verify"
+  ],
+  "report": {
+    "adaptive_oracle": {
+      "absolute_differences": [
+        {
+          "covariance": 0.0,
+          "log_evidence": 0.0,
+          "mean": 5.551115123125783e-17
+        },
+        {
+          "covariance": 8.326672684688674e-17,
+          "log_evidence": 0.0,
+          "mean": 1.1102230246251565e-16
+        },
+        {
+          "covariance": 1.6653345369377348e-16,
+          "log_evidence": 8.881784197001252e-16,
+          "mean": 1.3877787807814457e-16
+        },
+        {
+          "covariance": 0.0,
+          "log_evidence": 0.0,
+          "mean": 5.551115123125783e-17
+        },
+        {
+          "covariance": 5.551115123125783e-17,
+          "log_evidence": 0.0,
+          "mean": 4.163336342344337e-17
+        },
+        {
+          "covariance": 1.1102230246251565e-16,
+          "log_evidence": 6.661338147750939e-16,
+          "mean": 1.3877787807814457e-16
+        }
+      ],
+      "cutoff_sd": 10,
+      "rigorous_bound": false,
+      "tolerance": 2e-05
+    },
+    "anchor": {
+      "certificate_digest": "a89c036d72b93b3efec684a6fdb0cd43d3e177e5fa0ff3d4e5f2978eeefbef91",
+      "contract_digest": "731c2eeb24fb1fdc27d0ac082a3484b93e95258392af5ebcd701d599bd7b0fe8",
+      "generation": 5,
+      "head": "ac92bbec6de4d4d6601427cca04419acc98c6c15dc24eb62145031524dba0fd3",
+      "request_digest": "0b54d88f170e006778da3c67bc1463c129f83e1e554cfb9bdf1656615353ab83",
+      "result_digest": "8ac13292e50922b6c5860ecf30da63accfb1a42f8feac34e29085fad9e939e12",
+      "source_digest": "f5692273578e90c2bb30ff60f10c819238a50dbe94e2efe685b796b19e02093c"
+    },
+    "certificates_recomputed": true,
+    "full_targets_recomputed": true,
+    "independent_administration": false,
+    "programme_release": "DENY_FULL_RELEASE",
+    "verified_generations": 6
+  },
+  "updates": [
+    {
+      "generation": 1,
+      "mean": 0.6513527916634279,
+      "status": "OBSERVED"
+    },
+    {
+      "generation": 2,
+      "mean": 0.1907908826031051,
+      "status": "WITHDRAWN"
+    },
+    {
+      "generation": 3,
+      "mean": 0.2645790871236413,
+      "status": "OBSERVED"
+    },
+    {
+      "generation": 4,
+      "mean": 0.10733125997145034,
+      "status": "OBSERVED"
+    },
+    {
+      "generation": 5,
+      "mean": 0.19734914071669593,
+      "status": "UNAVAILABLE"
+    }
+  ]
+}
